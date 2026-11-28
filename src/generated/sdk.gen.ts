@@ -22948,6 +22948,8 @@ export const getConversionMetrics = <ThrowOnError extends boolean = false>(optio
  * It mirrors the structured log we write on every successful send:
  *
  * - `eventName`
+ * - `eventId`
+ * - `hasClickId`
  * - `conversationId`
  * - `eventsReceived`
  * - `eventsFailed`

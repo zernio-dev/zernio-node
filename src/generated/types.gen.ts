@@ -16469,7 +16469,7 @@ export type InboundActivity = {
  *
  * On Instagram Click-to-Direct, Meta usually delivers the ad post first as an attachment-only `share` / `ig_post` message with no referral, then attaches the referral to the next message.
  *
- * WhatsApp exception: when Meta omits `ctwa_clid` from the referral, a later Meta automatic event can supply it and refresh `ctwa_captured_at`. Treat `ctwa_captured_at` as when Zernio stored the value, not when the click happened.
+ * WhatsApp exception: when Meta omits `ctwa_clid` from the referral, a later Meta automatic event can supply it; `ctwa_captured_at` keeps the time the referral was stored.
  *
  * **Two key families, one per surface, never together:**
  *
@@ -16526,6 +16526,10 @@ export type InboxConversationAdMetadata = {
      * WhatsApp only. When Zernio stored this referral. Always present when a WhatsApp referral was captured.
      */
     ctwa_captured_at?: string;
+    /**
+     * WhatsApp only. The wamid of the inbound message the referral arrived on, the `id` of that message in the messages list. When only a Meta automatic event supplied the click id, the message Meta flagged.
+     */
+    ctwa_message_id?: string;
     /**
      * Instagram and Facebook only. The Meta ad ID the user clicked. Present for ad clicks; absent when the capture came from an ig.me / m.me ref link.
      */
@@ -86705,6 +86709,14 @@ export type ListWhatsAppConversionsResponse = ({
          * One of LeadSubmitted, QualifiedLead, Purchase, AddToCart, InitiateCheckout, ViewContent, OrderCreated, OrderCanceled, OrderReturned.
          */
         eventName?: string;
+        /**
+         * The eventId sent on the POST. Null for events sent before it was recorded.
+         */
+        eventId?: (string) | null;
+        /**
+         * Whether the event carried a ctwa_clid. Null for events sent before it was recorded.
+         */
+        hasClickId?: (boolean) | null;
         conversationId?: (string) | null;
         /**
          * Number of events Meta accepted on this send (usually 1).
@@ -86822,6 +86834,21 @@ export type SendWhatsAppConversionData = {
          *
          */
         testCode?: string;
+    };
+    headers?: {
+        /**
+         * Optional client-generated unique key (e.g. a UUID) that makes retries safe.
+         *
+         * - Same key + same body: replays the original response.
+         * - Same key + different body: 422.
+         * - Key still processing: 409.
+         *
+         * A request cut off mid-handler (e.g. by a function timeout) can leave its key in progress, answering 409 until the key expires after 24 hours.
+         *
+         * On the Ads create, boost and duplicate endpoints, a same-body retry runs again once the cut-off request started more than 15 minutes ago.
+         *
+         */
+        'Idempotency-Key'?: string;
     };
 };
 
