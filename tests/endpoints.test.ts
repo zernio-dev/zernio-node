@@ -764,6 +764,11 @@ describe('Endpoint Methods', () => {
       expect(client.connect.connectKlaviyoCredentials).toBeTypeOf('function');
     });
 
+    it('should have connectMailchimpCredentials method', () => {
+      expect(client.connect.connectMailchimpCredentials).toBeDefined();
+      expect(client.connect.connectMailchimpCredentials).toBeTypeOf('function');
+    });
+
     it('should have connectAttentiveCredentials method', () => {
       expect(client.connect.connectAttentiveCredentials).toBeDefined();
       expect(client.connect.connectAttentiveCredentials).toBeTypeOf('function');

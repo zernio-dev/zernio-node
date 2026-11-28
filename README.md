@@ -448,6 +448,7 @@ try {
 | `connect.connectImpactCredentials()` | Connect an Impact program |
 | `connect.connectKlaviyoCredentials()` | Connect a Klaviyo account |
 | `connect.connectLineCredentials()` | Connect LINE Official Account |
+| `connect.connectMailchimpCredentials()` | Connect a Mailchimp account |
 | `connect.connectOpenAIAdsCredentials()` | Connect an OpenAI Ads account |
 | `connect.connectOutbrainAdsCredentials()` | Connect an Outbrain marketer |
 | `connect.connectShopifyWithToken()` | Connect a Shopify store with a custom-app Admin token |
