@@ -3929,7 +3929,7 @@ export type AnalyticsDeltaEntry = {
         clicks: number;
         views: number;
         /**
-         * Follows attributed to this post (Instagram feed and stories, Facebook Reels, TikTok business lane)
+         * Follows attributed to this post (Instagram feed and stories, Facebook Reels, TikTok business lane, LinkedIn personal posts; 0 on LinkedIn organization posts)
          */
         follows: number;
         /**
@@ -3950,7 +3950,7 @@ export type AnalyticsDeltaEntry = {
          */
         completionRate: number;
         /**
-         * Instagram feed posts (images and carousels; 0 on Reels and Stories) and TikTok business lane: profile views attributed to the post
+         * Instagram feed posts (images and carousels; 0 on Reels and Stories), TikTok business lane and LinkedIn personal posts: profile views attributed to the post
          */
         profileViews: number;
         /**
@@ -20389,7 +20389,7 @@ export type PostAnalytics = {
     /**
      * Accounts that started following from this post.
      *
-     * - Reported for Instagram feed posts and stories (organic follows), Facebook Reels (Meta post_video_followers) and the TikTok business lane.
+     * - Reported for Instagram feed posts and stories (organic follows), Facebook Reels (Meta post_video_followers), the TikTok business lane and LinkedIn personal posts.
      * - Null on Instagram Reels and non-Reels video, and on Facebook posts that are not Reels, where Meta does not expose this metric for the media.
      * - 0 for other platforms.
      */
@@ -20419,7 +20419,12 @@ export type PostAnalytics = {
      */
     completionRate?: number;
     /**
-     * Instagram feed posts (images and carousels; 0 on Reels and Stories) and TikTok accounts connected through the TikTok for Business app: profile views from users who reached the profile through this post (TikTok T+24-48h). 0 for other platforms.
+     * Profile views from users who reached the profile through this post.
+     *
+     * - Instagram feed posts (images and carousels; 0 on Reels and Stories).
+     * - TikTok accounts connected through the TikTok for Business app (T+24-48h).
+     * - LinkedIn personal posts (0 on organization posts).
+     * - 0 for other platforms.
      */
     profileViews?: number;
     /**
@@ -37005,7 +37010,7 @@ export type GetPostTimelineResponse = ({
          */
         views?: number;
         /**
-         * Follows attributed to the post on this date (Instagram feed and stories, Facebook Reels, TikTok business lane). Null on Instagram Reels and video and on Facebook posts that are not Reels, where Meta has no follows metric; 0 on other platforms.
+         * Follows attributed to the post on this date (Instagram feed and stories, Facebook Reels, TikTok business lane, LinkedIn personal posts). Null on Instagram Reels and video and on Facebook posts that are not Reels, where Meta has no follows metric; 0 on other platforms.
          */
         follows?: (number) | null;
         /**
@@ -37013,7 +37018,7 @@ export type GetPostTimelineResponse = ({
          */
         completionRate?: number;
         /**
-         * Instagram feed posts (images and carousels; 0 on Reels and Stories) and TikTok business lane: profile views attributed to the post on this date; 0 elsewhere
+         * Instagram feed posts (images and carousels; 0 on Reels and Stories), TikTok business lane and LinkedIn personal posts: profile views attributed to the post on this date; 0 elsewhere
          */
         profileViews?: number;
         /**
@@ -48678,9 +48683,17 @@ export type GetLinkedInPostAnalyticsResponse = ({
          */
         sends?: number;
         /**
-         * Clicks on the post (organization accounts only)
+         * Organization accounts: all clicks on the post (LinkedIn clickCount). Personal accounts: clicks on links in the post.
          */
         clicks?: number;
+        /**
+         * Profile views that came from the post (personal accounts only; 0 for organization accounts)
+         */
+        profileViews?: number;
+        /**
+         * Follows gained from the post (personal accounts only; 0 for organization accounts)
+         */
+        follows?: number;
         /**
          * Video views (video posts only)
          */
