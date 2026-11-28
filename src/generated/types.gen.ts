@@ -10497,7 +10497,10 @@ export type ConversionEvent = {
          */
         ctwaClid?: string;
         /**
+         * WhatsApp: sent as `page_id` next to `whatsapp_business_account_id` only when `ctwaClid` is absent, which Meta then needs together with at least one hashed identifier in `user`.
+         *
          * Messenger: Facebook Page id, sent as `page_id`. Instagram Direct: when `instagramBusinessAccountId` is absent, Zernio reads the Instagram professional account linked to this Page and sends its id as `ig_account_id`; if none is linked or the lookup fails, `page_id` is sent instead.
+         *
          */
         pageId?: string;
         /**
@@ -86762,7 +86765,8 @@ export type SendWhatsAppConversionData = {
          * Zernio Conversation `_id` (preferred lookup). The
          * conversation must have a captured `ctwa_clid` in metadata
          * (set automatically by the WhatsApp webhook on the first
-         * inbound message after a CTWA ad click).
+         * inbound message after a CTWA ad click), unless `pageId`
+         * is sent.
          *
          */
         conversationId?: string;
@@ -86770,10 +86774,23 @@ export type SendWhatsAppConversionData = {
          * Contact phone number, digits only with no '+'. When used
          * in lieu of `conversationId`, the handler resolves to the
          * most recent CTWA-attributed conversation for this phone
-         * on the supplied account.
+         * on the supplied account. When `pageId` is sent and no such
+         * conversation exists, the event is sent without a click id.
          *
          */
         phoneE164?: string;
+        /**
+         * Numeric id of the Facebook Page linked to the WABA. Needed
+         * when the conversation has no `ctwa_clid`, and sent to Meta
+         * only then.
+         *
+         * Meta matches on the hashed phone or `email` (one is
+         * required, 422 otherwise) and may still not attribute the
+         * event. Zernio does not check that the Page is the one
+         * linked to the WABA.
+         *
+         */
+        pageId?: string;
         /**
          * Conversion value (e.g. order total).
          */
