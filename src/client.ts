@@ -901,6 +901,7 @@ import {
   listEventDestinations,
   listEventNames,
   listEvents,
+  listFacebookAlbums,
   listFacebookBlockedUsers,
   listFacebookPages,
   listFacebookTaggedPosts,
@@ -2169,6 +2170,7 @@ export class Zernio {
   accountsettings = {
     getFacebookPageInfo: this._bind(getFacebookPageInfo),
     updateFacebookPageInfo: this._bind(updateFacebookPageInfo),
+    listFacebookAlbums: this._bind(listFacebookAlbums),
     listFacebookBlockedUsers: this._bind(listFacebookBlockedUsers),
     blockFacebookUser: this._bind(blockFacebookUser),
     unblockFacebookUser: this._bind(unblockFacebookUser),

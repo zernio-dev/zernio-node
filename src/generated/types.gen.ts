@@ -13954,6 +13954,26 @@ export type ExternalPostWebhookPost = {
  */
 export type source3 = 'external';
 
+export type FacebookAlbum = {
+    /**
+     * Facebook album ID.
+     */
+    id: string;
+    /**
+     * Album title.
+     */
+    name: (string) | null;
+    description: (string) | null;
+    /**
+     * Approximate number of photos in the album as Meta counts them.
+     */
+    count: (number) | null;
+    /**
+     * Creation time as Meta returns it (ISO 8601).
+     */
+    createdTime: (string) | null;
+};
+
 export type FacebookBlockedUser = {
     /**
      * The id Meta lists the blocked person under.
@@ -48557,6 +48577,35 @@ export type UpdateFacebookPageInfoData = {
 export type UpdateFacebookPageInfoResponse = (FacebookPageInfo);
 
 export type UpdateFacebookPageInfoError = (ErrorResponse);
+
+export type ListFacebookAlbumsData = {
+    path: {
+        /**
+         * The ID of a connected Facebook account.
+         */
+        accountId: string;
+    };
+    query?: {
+        /**
+         * The `nextCursor` of the previous page.
+         */
+        cursor?: string;
+        /**
+         * Page size.
+         */
+        limit?: number;
+    };
+};
+
+export type ListFacebookAlbumsResponse = ({
+    data: Array<FacebookAlbum>;
+    /**
+     * Pass as `cursor` to read the next page. Null when there are no more pages.
+     */
+    nextCursor: (string) | null;
+});
+
+export type ListFacebookAlbumsError = (ErrorResponse);
 
 export type GetLinkedInOrganizationsData = {
     path: {

@@ -493,6 +493,7 @@ try {
 ### Account Settings
 | Method | Description |
 |--------|-------------|
+| `accountSettings.listFacebookAlbums()` | List a Facebook Page's photo albums |
 | `accountSettings.listFacebookBlockedUsers()` | List the people blocked on a Facebook Page |
 | `accountSettings.getFacebookPageInfo()` | Get a Facebook Page's public info |
 | `accountSettings.getInstagramIceBreakers()` | Get IG ice breakers |
