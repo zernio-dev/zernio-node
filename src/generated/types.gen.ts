@@ -54982,9 +54982,12 @@ export type GetInboxConversationMessagesResponse = ({
         attachments?: Array<{
             id?: string;
             /**
+             * Usually one of `image`, `video`, `audio`, `file`, `sticker`, `share`, `template` or `unsupported_type`, but treat it as an open string: on Instagram and Facebook a Meta attachment type Zernio does not map is returned verbatim, such as `ephemeral` (view-once media) or `fallback`.
+             *
              * On Instagram and Facebook a shared reel, post or ad reaches Zernio with no type of its own (Meta's `unsupported_type`) and is resolved from the media's Content-Type at ingest into `image`, `video`, `audio` or `file` with `originalType: "unsupported_type"`. `unsupported_type` is returned only when the CDN could not be classified in time.
+             *
              */
-            type?: 'image' | 'video' | 'audio' | 'file' | 'sticker' | 'share' | 'template' | 'unsupported_type';
+            type?: string;
             /**
              * Instagram and Facebook only, and present only when it differs from `type`. Meta's own type before normalization:
              *
