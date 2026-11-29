@@ -10554,9 +10554,9 @@ export type CreateCreatorCampaignRequest = {
     brandName: string;
     economics: CreatorCampaignEconomics;
     /**
-     * Omitted, the campaign starts with authenticityThreshold 40 and no other caps.
+     * Omitted, the campaign starts with authenticityThreshold 40 and no other caps. Sent without `authenticityThreshold`, that one starts at 40 too.
      */
-    caps?: (CreatorCampaignCaps);
+    caps?: (CreatorCampaignCapsInput);
     /**
      * Platforms creators may post on. At least one is needed to activate. `twitter` (X) needs usage-based billing: X reads are billed at cost, up to `caps.maxXReadSpendCents`, and X views are the post's impressions. `facebook` takes Page reels and videos only.
      */
@@ -11092,7 +11092,14 @@ export type CreatorCampaignBranding = {
     };
 };
 
-export type CreatorCampaignCaps = {
+export type CreatorCampaignCaps = CreatorCampaignCapsInput & {
+    /**
+     * A submission whose authenticity score falls below this is flagged `low_authenticity`. It is never rejected automatically. Defaults to 40 on create, whether `caps` is left out or sent without it.
+     */
+    authenticityThreshold: number;
+};
+
+export type CreatorCampaignCapsInput = {
     /**
      * Invites and joins past this count answer 403.
      */
@@ -11115,9 +11122,9 @@ export type CreatorCampaignCaps = {
      */
     maxXReadSpendCents?: number;
     /**
-     * A submission whose authenticity score falls below this is flagged `low_authenticity`. It is never rejected automatically. Defaults to 40 on create.
+     * A submission whose authenticity score falls below this is flagged `low_authenticity`. It is never rejected automatically. Defaults to 40 on create, whether `caps` is left out or sent without it.
      */
-    authenticityThreshold: number;
+    authenticityThreshold?: number;
 };
 
 /**
