@@ -14051,6 +14051,15 @@ export type FacebookPlatformData = {
      * Target Facebook Page ID for multi-page posting. If omitted, uses the default page. Use GET /v1/accounts/{id}/facebook-page to list pages.
      */
     pageId?: string;
+    /**
+     * Numeric ID of the Facebook album to add the photo to. Use GET /v1/accounts/{accountId}/facebook-albums to list the albums of the default Page. The album must belong to the Page the post goes to.
+     *
+     * Only for feed posts with exactly one photo: a text, video, multi-photo, carousel, story or reel post returns 400, and so does facebookSettings.draft.
+     *
+     * Zernio drafts (isDraft) are stored without this check, which runs at the latest when they are published.
+     *
+     */
+    albumId?: string;
     geoRestriction?: GeoRestriction;
     /**
      * Facebook Page IDs (numeric, up to 10 unique) to invite as collaborators. Reels only (contentType=reel), sent after the Reel is published, never for drafts. Each Page must accept. Meta allows 10 invites per Page per 24 hours; rejected invites are listed in failedCollaborators. Other values are ignored with a warning.
