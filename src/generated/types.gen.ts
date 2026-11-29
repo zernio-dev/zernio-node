@@ -83586,7 +83586,7 @@ export type CreateAdAudienceData = {
      */
     event?: string;
     /**
-     * Required for lookalike audiences
+     * Required for lookalike audiences. The seed audience: its id on the ad platform, or the Zernio audience id this endpoint returned (it must be in the same ad account and already exist on the platform).
      */
     sourceAudienceId?: string;
     /**
