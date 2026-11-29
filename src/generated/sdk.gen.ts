@@ -1342,6 +1342,17 @@ export const joinCreatorCampaign = <ThrowOnError extends boolean = false>(option
  * The creator comes back to their participant page, or to the connect window's result screen
  * when `windowUrl` is sent.
  *
+ * With `returnUrl` the creator ends on your site instead, once the account is saved. We add
+ * `zernio_status` (`connected` or `failed`), `zernio_platform` and, on a failure,
+ * `zernio_error` (a short code such as `access_denied` or `connect_expired`).
+ *
+ * Treat them as a hint for what to show: read the portal (`GET /public/creator-campaigns/{token}`)
+ * for the connected accounts. The origin is checked again at that moment, so a `returnUrl`
+ * whose origin you removed from the campaign ends on our participant page.
+ *
+ * While the campaign's `hostedJoinPage` is false, a connect without `returnUrl` ends on the
+ * campaign's `creatorPortalUrl` with the same parameters.
+ *
  */
 export const startCreatorConnect = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<StartCreatorConnectData, ThrowOnError>) => {
     return (options?.client ?? client).post<StartCreatorConnectResponse, StartCreatorConnectError, ThrowOnError>({

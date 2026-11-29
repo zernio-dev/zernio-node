@@ -10607,6 +10607,21 @@ export type CreateCreatorCampaignRequest = {
      * Days after a sample is approved before a creator with no post since shows as owing content.
      */
     sampleContentDueDays?: number;
+    /**
+     * Up to 5 origins a creator may be sent back to after connecting an account or setting up payouts (`returnUrl` on the creator portal endpoints).
+     *
+     * Each is `https://` plus a host and an optional port, with no path, for example `https://app.brand.com`. A `returnUrl` must match one exactly: same scheme, host and port. IP addresses, wildcards, usernames and `localhost` are refused.
+     *
+     */
+    creatorReturnOrigins?: Array<(string)>;
+    /**
+     * Set false when you run your own creator area. Our join and link recovery pages then only say the campaign runs on your site, linking to `creatorPortalUrl`, so creators cannot connect, submit or set up payouts there. The creator portal endpoints keep working.
+     */
+    hostedJoinPage?: boolean;
+    /**
+     * Your creator area, linked from our join pages while `hostedJoinPage` is false. Must be on one of `creatorReturnOrigins`, otherwise 400 `invalid_field_value` (`param: creatorPortalUrl`).
+     */
+    creatorPortalUrl?: (string) | null;
 };
 
 export type settlement = 'none' | 'external' | 'treasury';
@@ -10935,6 +10950,18 @@ export type CreatorCampaign = {
      * Days after a sample is approved before a creator with no post since shows as owing content (`contentOwed`).
      */
     sampleContentDueDays: number;
+    /**
+     * Origins (`https://brand.com`) the creator portal endpoints may send a creator back to with `returnUrl`.
+     */
+    creatorReturnOrigins: Array<(string)>;
+    /**
+     * False when you run your own creator area: our join pages then only point creators to `creatorPortalUrl`.
+     */
+    hostedJoinPage: boolean;
+    /**
+     * Your creator area, linked from our join pages while `hostedJoinPage` is false.
+     */
+    creatorPortalUrl: (string) | null;
     createdAt: string;
     updatedAt: string;
     /**
@@ -24753,6 +24780,21 @@ export type UpdateCreatorCampaignRequest = {
      * Days after a sample is approved before a creator with no post since shows as owing content.
      */
     sampleContentDueDays?: number;
+    /**
+     * Up to 5 origins a creator may be sent back to after connecting an account or setting up payouts (`returnUrl` on the creator portal endpoints).
+     *
+     * Each is `https://` plus a host and an optional port, with no path, for example `https://app.brand.com`. A `returnUrl` must match one exactly: same scheme, host and port. IP addresses, wildcards, usernames and `localhost` are refused.
+     *
+     */
+    creatorReturnOrigins?: Array<(string)>;
+    /**
+     * Set false when you run your own creator area. Our join and link recovery pages then only say the campaign runs on your site, linking to `creatorPortalUrl`, so creators cannot connect, submit or set up payouts there. The creator portal endpoints keep working.
+     */
+    hostedJoinPage?: boolean;
+    /**
+     * Your creator area, linked from our join pages while `hostedJoinPage` is false. Must be on one of `creatorReturnOrigins`, otherwise 400 `invalid_field_value` (`param: creatorPortalUrl`).
+     */
+    creatorPortalUrl?: (string) | null;
 };
 
 /**
@@ -36672,6 +36714,10 @@ export type StartCreatorConnectData = {
          * The Zernio connect window the participant page opened (`/connect/complete` with its `window` id). Any other URL answers 400 `invalid_field_value`.
          */
         windowUrl?: string;
+        /**
+         * Where to send the creator when the connect is done: a URL on one of the campaign's `creatorReturnOrigins`. Any other URL, or both `returnUrl` and `windowUrl`, answers 400 `invalid_field_value` (`param: returnUrl`).
+         */
+        returnUrl?: string;
     };
     path: {
         /**
@@ -36879,6 +36925,10 @@ export type StartCreatorPayoutsData = {
          * ISO 3166-1 alpha-2 country the creator lives in. Required on the first call.
          */
         country?: string;
+        /**
+         * Where to send the creator after Stripe: a URL on one of the campaign's `creatorReturnOrigins`, which gets `zernio_payouts=complete` (details submitted) or `zernio_payouts=pending`. Stripe itself returns to Zernio first, which renews an expired link and checks the origin again. Any other URL answers 400 `invalid_field_value` (`param: returnUrl`).
+         */
+        returnUrl?: string;
     };
     path: {
         /**
@@ -36890,7 +36940,7 @@ export type StartCreatorPayoutsData = {
 
 export type StartCreatorPayoutsResponse = ({
     /**
-     * Stripe-hosted onboarding page. Send the creator here; Stripe returns them to their Zernio creator page when done. Expires after a few minutes, so request it when the creator clicks.
+     * Stripe-hosted onboarding page. Send the creator here; when done they come back to `returnUrl`, or to their Zernio creator page without one. Expires after a few minutes, so request it when the creator clicks.
      */
     url: string;
     /**
