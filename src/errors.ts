@@ -192,22 +192,27 @@ export function parseApiError(
 /**
  * Thrown by `zernio.track()` when the event was not accepted. `field` is the track() option to fix (e.g.
  * `currency`, `user.email`) when the API named one, `code` the API's error code, and `attempts` how many requests
- * were made (0 when the input was refused before sending).
+ * were made (0 when the input was refused before sending). `statusCode` 0: the API could not be reached; `cause`
+ * then holds the last network error.
  */
 export class TrackError extends ZernioApiError {
   public readonly field?: string;
   public readonly attempts: number;
+  /** The network error of the last attempt, when the API never answered. */
+  public readonly cause?: unknown;
 
-  constructor({ message, statusCode, field, attempts, body }: {
+  constructor({ message, statusCode, field, attempts, body, cause }: {
     message: string;
     statusCode: number;
     field?: string;
     attempts: number;
     body?: ZernioErrorBody;
+    cause?: unknown;
   }) {
     super(message, statusCode, body?.code, body?.details, body);
     this.name = 'TrackError';
     this.field = field;
     this.attempts = attempts;
+    if (cause !== undefined) this.cause = cause;
   }
 }

@@ -11,6 +11,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `zernio.track(eventName, options)`: sends one conversion event to `POST /v1/events`. It returns the event's `eventId` (defaults to `orderId`, else a random UUID) to share with a browser pixel, retries rate limits, server errors and network failures with backoff (3 attempts in total) (respecting `Retry-After`, one `Idempotency-Key` across attempts), and throws a `TrackError` with the API's `code` and the `field` to fix. User data is sent in plain text because the API hashes it per platform; a SHA-256 `email` or `phone` is refused.
 - `fetch` client option: a custom fetch used for every request, for logging, tracing, proxying or guarding calls. It receives the final `Request` with the auth header set, and a `fetch` passed to a single call replaces it for that call.
 
+### Changed
+- `track()` throws a `TrackError` when the last attempt fails on the network (fetch's `TypeError`), instead of the raw error: `statusCode` 0 (the API could not be reached), `attempts` says how many requests were made, and `cause` holds the network error. Timeouts and aborts still reject with their own `DOMException`, unretried.
+
 ### Fixed
 - The `timeout` client option is now applied to every request (it was previously ignored). The default is 300000 ms, and a timed-out call rejects with a `TimeoutError` DOMException. A per-call `signal` replaces the timeout for that call. If you set `timeout` by hand and use `publishNow`, allow for publishes that take minutes. A timed-out create can still complete on the server, so retry it with the same `Idempotency-Key`.
 

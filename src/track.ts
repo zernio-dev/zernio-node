@@ -179,7 +179,8 @@ export async function sendTrackedEvent({ connection, eventName, options }: {
     try {
       response = await postEvents({ connection, body, idempotencyKey, signal });
     } catch (error) {
-      if (!isNetworkFailure(error) || attempt >= maxAttempts) throw error;
+      if (!isNetworkFailure(error)) throw error;
+      if (attempt >= maxAttempts) throw networkFailure({ eventName, error, attempts: attempt });
       await sleep({ ms: backoffMs(attempt), signal });
       continue;
     }
@@ -297,7 +298,7 @@ function isRetryableStatus(status: number): boolean {
 }
 
 // fetch rejects with a TypeError when the request never got an answer. Timeouts and aborts are not retried.
-function isNetworkFailure(error: unknown): boolean {
+function isNetworkFailure(error: unknown): error is TypeError {
   return error instanceof TypeError;
 }
 
@@ -370,6 +371,22 @@ function apiFailure({ eventName, status, body, attempts }: {
     attempts,
     body,
   });
+}
+
+function networkFailure({ eventName, error, attempts }: { eventName: string; error: TypeError; attempts: number }): TrackError {
+  const tries = attempts > 1 ? ` after ${attempts} attempts` : '';
+  return new TrackError({
+    message: `track("${eventName}") could not reach the Zernio API${tries}: ${networkReason(error)}`,
+    statusCode: 0,
+    attempts,
+    cause: error,
+  });
+}
+
+// undici rejects with a generic "fetch failed" and keeps the reason (ECONNREFUSED, ENOTFOUND...) on its cause.
+function networkReason(error: TypeError): string {
+  const code = ((error as { cause?: unknown }).cause as { code?: unknown } | undefined)?.code;
+  return typeof code === 'string' ? `${error.message} (${code})` : error.message;
 }
 
 function inputFailure({ eventName, field, message }: { eventName: string; field: string; message: string }): TrackError {
