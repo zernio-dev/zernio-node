@@ -168,6 +168,8 @@ const { eventId } = await zernio.track('Lead', { profileId, user: { email, ip, u
 fbq('track', 'Lead', {}, { eventID: eventId });
 ```
 
+Two events for the same order share an event id by default: pass distinct `eventId`s for `InitiateCheckout` and `Purchase`, or a platform may drop the second as a duplicate.
+
 Rate limits (`Retry-After` respected), server errors and network failures are retried with backoff, up to 3 attempts in total. A refused event throws a `TrackError` with the API's `code`, its message and `field`, the `track()` option to fix:
 
 ```typescript
@@ -180,7 +182,7 @@ try {
 }
 ```
 
-When the API stays unreachable through the last attempt, the `TrackError` has no `statusCode` and carries the network error as `cause`; a timeout or an abort rejects as it is, without retries. One destination failing does not fail the call: check `response.destinations[i].error` and `eventsFailed`. Works on Node 18+ and edge runtimes with `fetch` (Vercel Edge, Cloudflare Workers, Deno). See [examples/send-conversion.ts](examples/send-conversion.ts).
+When the API stays unreachable through the last attempt, the `TrackError` has `statusCode` 0 (the API could not be reached) and carries the network error as `cause`; a timeout or an abort rejects as it is, without retries. One destination failing does not fail the call: check `response.destinations[i].error` and `eventsFailed`. Works on Node 18+ and edge runtimes with `fetch` (Vercel Edge, Cloudflare Workers, Deno). See [examples/send-conversion.ts](examples/send-conversion.ts).
 
 ## Error Handling
 

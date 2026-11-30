@@ -22,8 +22,7 @@ export interface ZernioErrorBody {
 }
 
 export class ZernioApiError extends Error {
-  /** The HTTP status, or undefined when the API never answered (a `TrackError` after network failures). */
-  public readonly statusCode: number | undefined;
+  public readonly statusCode: number;
   public readonly code?: string;
   public readonly details?: Record<string, unknown>;
   /** Error class, e.g. invalid_request_error, platform_error, rate_limit_error. */
@@ -41,7 +40,7 @@ export class ZernioApiError extends Error {
 
   constructor(
     message: string,
-    statusCode: number | undefined,
+    statusCode: number,
     code?: string,
     details?: Record<string, unknown>,
     body?: ZernioErrorBody
@@ -193,8 +192,8 @@ export function parseApiError(
 /**
  * Thrown by `zernio.track()` when the event was not accepted. `field` is the track() option to fix (e.g.
  * `currency`, `user.email`) when the API named one, `code` the API's error code, and `attempts` how many requests
- * were made (0 when the input was refused before sending). When every attempt failed on the network, `statusCode` is
- * undefined and `cause` holds the last network error.
+ * were made (0 when the input was refused before sending). `statusCode` 0: the API could not be reached; `cause`
+ * then holds the last network error.
  */
 export class TrackError extends ZernioApiError {
   public readonly field?: string;
@@ -204,7 +203,7 @@ export class TrackError extends ZernioApiError {
 
   constructor({ message, statusCode, field, attempts, body, cause }: {
     message: string;
-    statusCode: number | undefined;
+    statusCode: number;
     field?: string;
     attempts: number;
     body?: ZernioErrorBody;

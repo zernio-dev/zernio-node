@@ -12,7 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `fetch` client option: a custom fetch used for every request, for logging, tracing, proxying or guarding calls. It receives the final `Request` with the auth header set, and a `fetch` passed to a single call replaces it for that call.
 
 ### Changed
-- `track()` throws a `TrackError` when the last attempt fails on the network (fetch's `TypeError`), instead of the raw error: `statusCode` is undefined, `attempts` says how many requests were made, and `cause` holds the network error. Timeouts and aborts still reject with their own `DOMException`, unretried. This changes how `track()` fails since 0.2.1904: code that catches `TypeError` from it must check for `TrackError` instead. `ZernioApiError.statusCode` is now typed `number | undefined` to allow it, so strict TypeScript that assigns it to a `number` needs a check.
+- `track()` throws a `TrackError` when the last attempt fails on the network (fetch's `TypeError`), instead of the raw error: `statusCode` 0 (the API could not be reached), `attempts` says how many requests were made, and `cause` holds the network error. Timeouts and aborts still reject with their own `DOMException`, unretried.
 
 ### Fixed
 - The `timeout` client option is now applied to every request (it was previously ignored). The default is 300000 ms, and a timed-out call rejects with a `TimeoutError` DOMException. A per-call `signal` replaces the timeout for that call. If you set `timeout` by hand and use `publishNow`, allow for publishes that take minutes. A timed-out create can still complete on the server, so retry it with the same `Idempotency-Key`.

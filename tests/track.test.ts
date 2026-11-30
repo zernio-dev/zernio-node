@@ -330,7 +330,7 @@ describe('track() retries', () => {
 
     expect(sent).toHaveLength(3);
     expect(error).toBeInstanceOf(TrackError);
-    expect(error).toMatchObject({ statusCode: undefined, attempts: 3 });
+    expect(error).toMatchObject({ statusCode: 0, attempts: 3 });
     expect(error.cause).toBe(lastFailure);
     expect(error.message).toBe('track("Lead") could not reach the Zernio API after 3 attempts: fetch failed');
   });
@@ -341,7 +341,7 @@ describe('track() retries', () => {
     const error = await client.track('Lead', { profileId: PROFILE_ID, maxAttempts: 1 }).catch((e) => e);
 
     expect(sent).toHaveLength(1);
-    expect(error).toMatchObject({ name: 'TrackError', statusCode: undefined, attempts: 1 });
+    expect(error).toMatchObject({ name: 'TrackError', statusCode: 0, attempts: 1 });
     expect(error.message).toBe('track("Lead") could not reach the Zernio API: fetch failed');
   });
 

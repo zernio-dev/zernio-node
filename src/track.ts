@@ -377,7 +377,7 @@ function networkFailure({ eventName, error, attempts }: { eventName: string; err
   const tries = attempts > 1 ? ` after ${attempts} attempts` : '';
   return new TrackError({
     message: `track("${eventName}") could not reach the Zernio API${tries}: ${networkReason(error)}`,
-    statusCode: undefined,
+    statusCode: 0,
     attempts,
     cause: error,
   });
