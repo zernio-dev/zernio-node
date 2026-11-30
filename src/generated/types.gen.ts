@@ -30437,10 +30437,12 @@ export type WebhookPayloadMessageSent = {
          * `participantUsername`.
          *
          * `participantId` is always set. On a thread the business started,
-         * `participantUsername` and `participantName` can be empty on the
-         * first events; Zernio fills them shortly after when Meta returns the
-         * contact (`participantName` then holds the @username until the
-         * contact writes and their profile is read).
+         * `participantUsername` and `participantName` are set when Meta returns
+         * the contact within a few seconds, and are filled shortly after
+         * otherwise.
+         *
+         * Until the contact writes and their profile is read, `participantName`
+         * holds the @username.
          *
          */
         sender: {
