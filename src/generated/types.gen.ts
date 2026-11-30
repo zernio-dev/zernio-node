@@ -23538,7 +23538,7 @@ export type TargetingSpec = {
      * - LinkedIn: segment ids (the platformAudienceId from GET /v1/ads/audiences). Zernio resolves it to the targetable LinkedIn ad segment; an unknown id returns 400.
      * - Google: user list ids.
      * - X: custom audience ids.
-     * - Reddit: ids of custom audiences built in Reddit Ads Manager (GET /v1/ads/audiences does not list Reddit audiences).
+     * - Reddit: custom audience ids, as returned by GET /v1/ads/audiences (audiences created through Zernio or in Reddit Ads Manager).
      * - OpenAI: not supported (400).
      */
     audienceInclude?: Array<(string)>;
