@@ -14639,7 +14639,7 @@ export type ForwardingRule = {
     /**
      * Event sources forwarded to this destination; null forwards events from every source.
      */
-    sources?: Array<('api' | 'relay' | 'hubspot' | 'meta_leads' | 'google_leads' | 'linkedin_leads' | 'tiktok_leads' | 'shopify' | 'woocommerce' | 'stripe' | 'paddle' | 'web' | 'salesforce' | 'gohighlevel' | 'postback' | 'form_leads')> | null;
+    sources?: Array<('api' | 'relay' | 'hubspot' | 'meta_leads' | 'google_leads' | 'linkedin_leads' | 'tiktok_leads' | 'shopify' | 'woocommerce' | 'stripe' | 'paddle' | 'whop' | 'chargebee' | 'web' | 'salesforce' | 'gohighlevel' | 'postback' | 'form_leads')> | null;
     /**
      * Only when an `apiSecret` was saved by this request. Google Analytics never confirms a Measurement Protocol API secret, so it is `false` there: the first events in GA4 Realtime prove the secret is right.
      */
@@ -19832,24 +19832,6 @@ export type status52 = 'pending_payment' | 'pending_regulatory' | 'regulatory_de
 
 export type metaVerificationStatus = 'pending' | 'code_requested' | 'verified' | 'expired';
 
-export type PaddleSettings = {
-    /**
-     * Zernio account ID of the Paddle connection.
-     */
-    _id: string;
-    platform: 'paddle';
-    /**
-     * Whether the account's sales go to the profile's forwarding rules.
-     */
-    forwardSales: boolean;
-    /**
-     * When forwarding was turned on. Only sales paid from then on are sent; null while it is off.
-     */
-    forwardSalesSince: (string) | null;
-};
-
-export type platform16 = 'paddle';
-
 export type Pagination = {
     page?: number;
     limit?: number;
@@ -22089,7 +22071,7 @@ export type ReviewWebhookReview = {
 /**
  * Platform the review originated on (Google Business Profile or Facebook Pages).
  */
-export type platform17 = 'googlebusiness' | 'facebook';
+export type platform16 = 'googlebusiness' | 'facebook';
 
 /**
  * Facebook only. Whether the reviewer recommended the Page.
@@ -22196,7 +22178,7 @@ export type SalesforceSettings = {
     reportOpportunitiesToAds: boolean;
 };
 
-export type platform18 = 'salesforce';
+export type platform17 = 'salesforce';
 
 /**
  * Whether the org was connected through login.salesforce.com or test.salesforce.com.
@@ -22207,6 +22189,24 @@ export type environment = 'production' | 'sandbox';
  * What a person new to Salesforce is created as.
  */
 export type createAs = 'lead' | 'contact';
+
+export type SalesSettings = {
+    /**
+     * Zernio account ID of the billing connection (Paddle, Whop or Chargebee).
+     */
+    _id: string;
+    platform: 'paddle' | 'whopads' | 'chargebee';
+    /**
+     * Whether the account's sales go to the profile's forwarding rules.
+     */
+    forwardSales: boolean;
+    /**
+     * When forwarding was turned on. Only sales paid from then on are sent; null while it is off.
+     */
+    forwardSalesSince: (string) | null;
+};
+
+export type platform18 = 'paddle' | 'whopads' | 'chargebee';
 
 /**
  * One check of a scheduled automation.
@@ -22548,7 +22548,7 @@ export type contentType3 = 'story' | 'saved_story' | 'spotlight';
 
 export type SocialAccount = {
     _id: string;
-    platform: 'tiktok' | 'instagram' | 'facebook' | 'youtube' | 'linkedin' | 'twitter' | 'threads' | 'pinterest' | 'reddit' | 'bluesky' | 'googlebusiness' | 'telegram' | 'snapchat' | 'discord' | 'slack' | 'whatsapp' | 'shopify' | 'wordpress' | 'wix' | 'linkedinads' | 'metaads' | 'pinterestads' | 'tiktokads' | 'xads' | 'googleads' | 'openaiads' | 'redditads' | 'sms' | 'phone' | 'rcs' | 'whopads' | 'applovinads' | 'snapchatads' | 'taboolaads' | 'outbrainads' | 'klaviyo' | 'attentive' | 'mailchimp' | 'impact' | 'awin' | 'google' | 'microsoft' | 'imap' | 'hubspot' | 'salesforce' | 'webflow' | 'googleanalytics' | 'imessage' | 'tiktokshop' | 'microsoftads' | 'line' | 'wechat' | 'googletagmanager' | 'stripe' | 'paddle' | 'googlesearchconsole' | 'campaignmanager360' | 'tradedeskads' | 'tradedeskdsp' | 'amazonads' | 'gohighlevel';
+    platform: 'tiktok' | 'instagram' | 'facebook' | 'youtube' | 'linkedin' | 'twitter' | 'threads' | 'pinterest' | 'reddit' | 'bluesky' | 'googlebusiness' | 'telegram' | 'snapchat' | 'discord' | 'slack' | 'whatsapp' | 'shopify' | 'wordpress' | 'wix' | 'linkedinads' | 'metaads' | 'pinterestads' | 'tiktokads' | 'xads' | 'googleads' | 'openaiads' | 'redditads' | 'sms' | 'phone' | 'rcs' | 'whopads' | 'applovinads' | 'snapchatads' | 'taboolaads' | 'outbrainads' | 'klaviyo' | 'attentive' | 'mailchimp' | 'impact' | 'awin' | 'google' | 'microsoft' | 'imap' | 'hubspot' | 'salesforce' | 'webflow' | 'googleanalytics' | 'imessage' | 'tiktokshop' | 'microsoftads' | 'line' | 'wechat' | 'googletagmanager' | 'stripe' | 'paddle' | 'chargebee' | 'googlesearchconsole' | 'campaignmanager360' | 'tradedeskads' | 'tradedeskdsp' | 'amazonads' | 'gohighlevel';
     profileId: (string | Profile);
     username?: string;
     displayName?: string;
@@ -22695,7 +22695,7 @@ export type SocialAccount = {
     };
 };
 
-export type platform19 = 'tiktok' | 'instagram' | 'facebook' | 'youtube' | 'linkedin' | 'twitter' | 'threads' | 'pinterest' | 'reddit' | 'bluesky' | 'googlebusiness' | 'telegram' | 'snapchat' | 'discord' | 'slack' | 'whatsapp' | 'shopify' | 'wordpress' | 'wix' | 'linkedinads' | 'metaads' | 'pinterestads' | 'tiktokads' | 'xads' | 'googleads' | 'openaiads' | 'redditads' | 'sms' | 'phone' | 'rcs' | 'whopads' | 'applovinads' | 'snapchatads' | 'taboolaads' | 'outbrainads' | 'klaviyo' | 'attentive' | 'mailchimp' | 'impact' | 'awin' | 'google' | 'microsoft' | 'imap' | 'hubspot' | 'salesforce' | 'webflow' | 'googleanalytics' | 'imessage' | 'tiktokshop' | 'microsoftads' | 'line' | 'wechat' | 'googletagmanager' | 'stripe' | 'paddle' | 'googlesearchconsole' | 'campaignmanager360' | 'tradedeskads' | 'tradedeskdsp' | 'amazonads' | 'gohighlevel';
+export type platform19 = 'tiktok' | 'instagram' | 'facebook' | 'youtube' | 'linkedin' | 'twitter' | 'threads' | 'pinterest' | 'reddit' | 'bluesky' | 'googlebusiness' | 'telegram' | 'snapchat' | 'discord' | 'slack' | 'whatsapp' | 'shopify' | 'wordpress' | 'wix' | 'linkedinads' | 'metaads' | 'pinterestads' | 'tiktokads' | 'xads' | 'googleads' | 'openaiads' | 'redditads' | 'sms' | 'phone' | 'rcs' | 'whopads' | 'applovinads' | 'snapchatads' | 'taboolaads' | 'outbrainads' | 'klaviyo' | 'attentive' | 'mailchimp' | 'impact' | 'awin' | 'google' | 'microsoft' | 'imap' | 'hubspot' | 'salesforce' | 'webflow' | 'googleanalytics' | 'imessage' | 'tiktokshop' | 'microsoftads' | 'line' | 'wechat' | 'googletagmanager' | 'stripe' | 'paddle' | 'chargebee' | 'googlesearchconsole' | 'campaignmanager360' | 'tradedeskads' | 'tradedeskdsp' | 'amazonads' | 'gohighlevel';
 
 /**
  * TikTok accounts only. The account type TikTok reported when the account was connected.
@@ -22981,7 +22981,7 @@ export type StoredEvent = {
      */
     profileId?: string;
     /**
-     * Where the event came from: `api`, `relay`, `web`, `shopify`, `woocommerce`, `stripe`, `paddle`, `hubspot`, `salesforce`, `gohighlevel`, `meta_leads`, `google_leads`, `linkedin_leads`, `tiktok_leads`, `form_leads` (a website form or `POST /v1/leads`) or `postback` (an affiliate network's postback to a tracking link).
+     * Where the event came from: `api`, `relay`, `web`, `shopify`, `woocommerce`, `stripe`, `paddle`, `whop`, `chargebee`, `hubspot`, `salesforce`, `gohighlevel`, `meta_leads`, `google_leads`, `linkedin_leads`, `tiktok_leads`, `form_leads` (a website form or `POST /v1/leads`) or `postback` (an affiliate network's postback to a tracking link).
      */
     source?: string;
     eventName?: string;
@@ -28899,7 +28899,7 @@ export type WebhookPayloadConversion = {
         eventTime: string;
         receivedAt: string;
         /**
-         * Who sent it: `api`, `relay`, a lead form (`meta_leads`, `google_leads`, `linkedin_leads`, `tiktok_leads`, `form_leads`), a store (`shopify`, `woocommerce`), a billing platform (`stripe`, `paddle`), `hubspot`, `salesforce`, `gohighlevel`, `web` or `postback` (an affiliate network's postback to a tracking link).
+         * Who sent it: `api`, `relay`, a lead form (`meta_leads`, `google_leads`, `linkedin_leads`, `tiktok_leads`, `form_leads`), a store (`shopify`, `woocommerce`), a billing platform (`stripe`, `paddle`, `whop`, `chargebee`), `hubspot`, `salesforce`, `gohighlevel`, `web` or `postback` (an affiliate network's postback to a tracking link).
          */
         source: string;
         actionSource?: (string) | null;
@@ -40011,7 +40011,7 @@ export type GetAllAccountsHealthData = {
         /**
          * Filter by platform
          */
-        platform?: 'facebook' | 'instagram' | 'linkedin' | 'twitter' | 'tiktok' | 'youtube' | 'threads' | 'pinterest' | 'reddit' | 'bluesky' | 'googlebusiness' | 'telegram' | 'snapchat' | 'discord' | 'slack' | 'whatsapp' | 'shopify' | 'wordpress' | 'wix' | 'linkedinads' | 'metaads' | 'pinterestads' | 'tiktokads' | 'xads' | 'googleads' | 'openaiads' | 'redditads' | 'microsoftads' | 'whopads' | 'applovinads' | 'snapchatads' | 'taboolaads' | 'outbrainads' | 'klaviyo' | 'attentive' | 'mailchimp' | 'impact' | 'awin' | 'hubspot' | 'salesforce' | 'gohighlevel' | 'webflow' | 'googleanalytics' | 'line' | 'wechat' | 'googletagmanager' | 'googlesearchconsole' | 'stripe' | 'paddle' | 'campaignmanager360' | 'tradedeskads' | 'tradedeskdsp' | 'amazonads';
+        platform?: 'facebook' | 'instagram' | 'linkedin' | 'twitter' | 'tiktok' | 'youtube' | 'threads' | 'pinterest' | 'reddit' | 'bluesky' | 'googlebusiness' | 'telegram' | 'snapchat' | 'discord' | 'slack' | 'whatsapp' | 'shopify' | 'wordpress' | 'wix' | 'linkedinads' | 'metaads' | 'pinterestads' | 'tiktokads' | 'xads' | 'googleads' | 'openaiads' | 'redditads' | 'microsoftads' | 'whopads' | 'applovinads' | 'snapchatads' | 'taboolaads' | 'outbrainads' | 'klaviyo' | 'attentive' | 'mailchimp' | 'impact' | 'awin' | 'hubspot' | 'salesforce' | 'gohighlevel' | 'webflow' | 'googleanalytics' | 'line' | 'wechat' | 'googletagmanager' | 'googlesearchconsole' | 'stripe' | 'paddle' | 'chargebee' | 'campaignmanager360' | 'tradedeskads' | 'tradedeskdsp' | 'amazonads';
         /**
          * Filter by profile ID
          */
@@ -46909,6 +46909,102 @@ export type ConnectPaddleCredentialsError = (ErrorResponse | unknown | {
     };
 });
 
+export type ConnectChargebeeCredentialsData = {
+    body: {
+        /**
+         * The Chargebee site name, the part of its URL before .chargebee.com (e.g. acme or acme-test).
+         */
+        site: string;
+        /**
+         * A Full-Access Chargebee API key for that site.
+         */
+        apiKey: string;
+        /**
+         * Optional display name for the account.
+         */
+        name?: string;
+        /**
+         * Your Zernio profile ID
+         */
+        profileId: string;
+        /**
+         * Optional URL to redirect to after a successful connection, echoed back as redirectUrl.
+         */
+        redirect_url?: string;
+    };
+};
+
+export type ConnectChargebeeCredentialsResponse = ({
+    accountId?: string;
+    /**
+     * The site name.
+     */
+    platformUserId?: string;
+    accountName?: string;
+    redirectUrl?: string;
+});
+
+export type ConnectChargebeeCredentialsError = (ErrorResponse | unknown | {
+    /**
+     * Human-readable error message suitable for end-user display.
+     */
+    error: string;
+    /**
+     * Machine-readable error code. Stable across versions.
+     */
+    code: 'PAYMENT_REQUIRED';
+    /**
+     * Discriminator for which gate fired.
+     */
+    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required';
+    /**
+     * Link to the relevant documentation page.
+     */
+    documentation_url?: string;
+    /**
+     * Deep-link to send the end-user to. For
+     * `free_tier_exceeded` and `twitter_passthrough` this opens
+     * the add-payment-method drawer on the Zernio billing page.
+     * For `enterprise_required` this is the Zernio enterprise
+     * contact page.
+     *
+     */
+    dashboard_url?: string;
+    /**
+     * Structured context for SDK clients that want to render their own UX. Keys vary by `reason`.
+     */
+    details?: {
+        /**
+         * How many accounts the free tier allows. Only set when reason=free_tier_exceeded.
+         */
+        free_tier_account_limit?: number;
+        /**
+         * How many accounts the team currently has connected. Set when reason=free_tier_exceeded or reason=enterprise_required.
+         */
+        current_account_count?: number;
+        /**
+         * Whether the team currently has a card on file in Stripe. Set when reason=free_tier_exceeded or reason=twitter_passthrough.
+         */
+        has_payment_method?: boolean;
+        /**
+         * Whether the caller can add the card themselves (the payer, or an owner, admin or billing admin of the workspace). False for a member or a viewer: the workspace owner has to add it. Set for the card reasons.
+         */
+        can_add_card?: boolean;
+        /**
+         * One-time card verification charge in USD cents, credited to usage. Only set when reason=card_verification_required.
+         */
+        verification_amount_cents?: number;
+        /**
+         * The negotiated connected-account cap from the
+         * team's enterprise contract. Self-service teams
+         * have no cap and never receive this reason. Only
+         * set when reason=enterprise_required.
+         *
+         */
+        effective_account_limit?: number;
+    };
+});
+
 export type ConnectAttentiveCredentialsData = {
     body: {
         /**
@@ -47627,6 +47723,10 @@ export type ConnectWhopAdsCredentialsResponse = ({
      */
     whopAccountId?: string;
     accountName?: string;
+    /**
+     * Whether Zernio registered its sales webhook on the account. False when the key lacks the developer:manage_webhook permission: the pixel works and sales are not counted.
+     */
+    salesWebhookRegistered?: boolean;
     redirectUrl?: string;
 });
 
@@ -51051,7 +51151,7 @@ export type GetPaddleSettingsData = {
 };
 
 export type GetPaddleSettingsResponse = ({
-    account?: PaddleSettings;
+    account?: SalesSettings;
 });
 
 export type GetPaddleSettingsError = (ErrorResponse | unknown);
@@ -51070,10 +51170,72 @@ export type UpdatePaddleSettingsData = {
 
 export type UpdatePaddleSettingsResponse = ({
     message?: string;
-    account?: PaddleSettings;
+    account?: SalesSettings;
 });
 
 export type UpdatePaddleSettingsError = (ErrorResponse | unknown);
+
+export type GetWhopSettingsData = {
+    path: {
+        accountId: string;
+    };
+};
+
+export type GetWhopSettingsResponse = ({
+    account?: SalesSettings;
+});
+
+export type GetWhopSettingsError = (ErrorResponse | unknown);
+
+export type UpdateWhopSettingsData = {
+    body: {
+        /**
+         * Send new sales through the profile's forwarding rules that take the `whop` source.
+         */
+        forwardSales: boolean;
+    };
+    path: {
+        accountId: string;
+    };
+};
+
+export type UpdateWhopSettingsResponse = ({
+    message?: string;
+    account?: SalesSettings;
+});
+
+export type UpdateWhopSettingsError = (ErrorResponse | unknown);
+
+export type GetChargebeeSettingsData = {
+    path: {
+        accountId: string;
+    };
+};
+
+export type GetChargebeeSettingsResponse = ({
+    account?: SalesSettings;
+});
+
+export type GetChargebeeSettingsError = (ErrorResponse | unknown);
+
+export type UpdateChargebeeSettingsData = {
+    body: {
+        /**
+         * Send new sales through the profile's forwarding rules that take the `chargebee` source.
+         */
+        forwardSales: boolean;
+    };
+    path: {
+        accountId: string;
+    };
+};
+
+export type UpdateChargebeeSettingsResponse = ({
+    message?: string;
+    account?: SalesSettings;
+});
+
+export type UpdateChargebeeSettingsError = (ErrorResponse | unknown);
 
 export type GetSlackSettingsData = {
     path: {
@@ -84754,7 +84916,7 @@ export type ListEventsData = {
         /**
          * Only events from this source, such as `stripe` for the payments of a connected Stripe account.
          */
-        source?: 'api' | 'relay' | 'hubspot' | 'meta_leads' | 'google_leads' | 'linkedin_leads' | 'tiktok_leads' | 'shopify' | 'woocommerce' | 'stripe' | 'paddle' | 'web' | 'salesforce' | 'gohighlevel' | 'postback' | 'form_leads';
+        source?: 'api' | 'relay' | 'hubspot' | 'meta_leads' | 'google_leads' | 'linkedin_leads' | 'tiktok_leads' | 'shopify' | 'woocommerce' | 'stripe' | 'paddle' | 'whop' | 'chargebee' | 'web' | 'salesforce' | 'gohighlevel' | 'postback' | 'form_leads';
         /**
          * Only events before this time (ISO 8601, on the event time).
          */
@@ -85878,7 +86040,7 @@ export type CreateForwardingRuleData = {
         /**
          * Forward only events from these sources, such as only `web` for a tracked website. Leave it out to forward events from every source.
          */
-        sources?: Array<('api' | 'relay' | 'hubspot' | 'meta_leads' | 'google_leads' | 'linkedin_leads' | 'tiktok_leads' | 'shopify' | 'woocommerce' | 'stripe' | 'paddle' | 'web' | 'salesforce' | 'gohighlevel' | 'postback' | 'form_leads')>;
+        sources?: Array<('api' | 'relay' | 'hubspot' | 'meta_leads' | 'google_leads' | 'linkedin_leads' | 'tiktok_leads' | 'shopify' | 'woocommerce' | 'stripe' | 'paddle' | 'whop' | 'chargebee' | 'web' | 'salesforce' | 'gohighlevel' | 'postback' | 'form_leads')>;
         eventNameMap?: ForwardingRuleEventNameMap;
         valueOverride?: ForwardingRuleValueOverride;
         valueCondition?: ForwardingRuleValueCondition;

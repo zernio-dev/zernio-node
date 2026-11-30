@@ -240,6 +240,26 @@ describe('Endpoint Methods', () => {
       expect(client.accounts.updatePaddleSettings).toBeTypeOf('function');
     });
 
+    it('should have getWhopSettings method', () => {
+      expect(client.accounts.getWhopSettings).toBeDefined();
+      expect(client.accounts.getWhopSettings).toBeTypeOf('function');
+    });
+
+    it('should have updateWhopSettings method', () => {
+      expect(client.accounts.updateWhopSettings).toBeDefined();
+      expect(client.accounts.updateWhopSettings).toBeTypeOf('function');
+    });
+
+    it('should have getChargebeeSettings method', () => {
+      expect(client.accounts.getChargebeeSettings).toBeDefined();
+      expect(client.accounts.getChargebeeSettings).toBeTypeOf('function');
+    });
+
+    it('should have updateChargebeeSettings method', () => {
+      expect(client.accounts.updateChargebeeSettings).toBeDefined();
+      expect(client.accounts.updateChargebeeSettings).toBeTypeOf('function');
+    });
+
     it('should have getSlackSettings method', () => {
       expect(client.accounts.getSlackSettings).toBeDefined();
       expect(client.accounts.getSlackSettings).toBeTypeOf('function');
@@ -782,6 +802,11 @@ describe('Endpoint Methods', () => {
     it('should have connectPaddleCredentials method', () => {
       expect(client.connect.connectPaddleCredentials).toBeDefined();
       expect(client.connect.connectPaddleCredentials).toBeTypeOf('function');
+    });
+
+    it('should have connectChargebeeCredentials method', () => {
+      expect(client.connect.connectChargebeeCredentials).toBeDefined();
+      expect(client.connect.connectChargebeeCredentials).toBeTypeOf('function');
     });
 
     it('should have connectAttentiveCredentials method', () => {

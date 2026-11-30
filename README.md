@@ -233,6 +233,7 @@ try {
 | `accounts.getAccountHealth()` | Check account health |
 | `accounts.getAccountPosts()` | List posts published on the platform |
 | `accounts.getBlueskySettings()` | Get Bluesky account settings |
+| `accounts.getChargebeeSettings()` | Get Chargebee sales settings |
 | `accounts.getFollowerStats()` | Get follower stats |
 | `accounts.getGohighlevelFunnelTracking()` | Get HighLevel funnel tracking |
 | `accounts.getGohighlevelSettings()` | Get HighLevel account settings |
@@ -247,8 +248,10 @@ try {
 | `accounts.getStoreSettings()` | Get Shopify or WooCommerce store settings |
 | `accounts.getStripeSettings()` | Get Stripe account settings |
 | `accounts.getTikTokCreatorInfo()` | Get TikTok creator info |
+| `accounts.getWhopSettings()` | Get Whop sales settings |
 | `accounts.updateAccount()` | Update account |
 | `accounts.updateBlueskySettings()` | Update Bluesky account settings |
+| `accounts.updateChargebeeSettings()` | Update Chargebee sales settings |
 | `accounts.updateGohighlevelSettings()` | Update HighLevel account settings |
 | `accounts.updateHubSpotSettings()` | Update HubSpot account settings |
 | `accounts.updatePaddleSettings()` | Update Paddle sales settings |
@@ -256,6 +259,7 @@ try {
 | `accounts.updateSlackSettings()` | Update Slack account settings |
 | `accounts.updateStoreSettings()` | Update Shopify or WooCommerce store settings |
 | `accounts.updateStripeSettings()` | Update Stripe account settings |
+| `accounts.updateWhopSettings()` | Update Whop sales settings |
 | `accounts.deleteAccount()` | Disconnect account |
 | `accounts.deleteGoogleBusinessReviewReply()` | Delete a review reply |
 | `accounts.batchGetGoogleBusinessReviews()` | Batch get reviews |
@@ -479,6 +483,7 @@ try {
 | `connect.connectAttentiveCredentials()` | Connect an Attentive company |
 | `connect.connectAwinCredentials()` | Connect an Awin advertiser |
 | `connect.connectBlueskyCredentials()` | Connect Bluesky account |
+| `connect.connectChargebeeCredentials()` | Connect a Chargebee site |
 | `connect.connectDiscordChannel()` | Connect a Discord channel |
 | `connect.connectImpactCredentials()` | Connect an Impact program |
 | `connect.connectKlaviyoCredentials()` | Connect a Klaviyo account |
