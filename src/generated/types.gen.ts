@@ -32701,6 +32701,10 @@ export type WorkflowNode = {
      *
      * **webhook**: `{ url, method: GET|POST|PUT|PATCH|DELETE, headers, bodyTemplate, saveAs }`. SSRF-guarded (private/loopback/metadata IPs rejected). The response is saved as `{ status, ok, body }` to `vars[saveAs]`. Edges: `'success'` on 2xx, `'error'` otherwise.
      *
+     * Webhook header values are write-only: every response (and the version reads) returns `********` for each value of `headers`, and templates carry no `headers` at all.
+     *
+     * Sending `********` back keeps the stored value of that header on the same node id and `url`; a `********` with no stored value there (a new node, a new header or a changed `url`) is a 400 naming `nodes[i].config.headers.<name>`, so send the real value.
+     *
      * **hubspot_upsert_contact**: `{ email, phone, firstName, lastName, properties, saveAs }`. Creates or updates the run contact in the profile's connected HubSpot portal.
      *
      * - Updates the contact already linked by inbox sync, else one matching by email, then phone; otherwise creates one.
