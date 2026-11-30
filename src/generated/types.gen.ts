@@ -30196,7 +30196,7 @@ export type WebhookPayloadMessage = {
             type?: string;
         };
         /**
-         * Instagram / Facebook Messenger only. Set when the message carries nothing an integrator can render: a `template` attachment with no text and no parseable content, or Meta's own `is_unsupported` flag.
+         * Instagram / Facebook Messenger only. Set when the message carries nothing an integrator can render: a `template` attachment with no text and no parseable content, an Instagram story reply that arrives with neither text nor attachments (Meta strips its media without setting `is_unsupported`), or Meta's own `is_unsupported` flag.
          *
          * Sibling of `unsupported` above (WhatsApp only, carries Meta's error code/title/details and unsupported type); this field has no error envelope, only the boolean.
          *
@@ -55387,7 +55387,7 @@ export type GetInboxConversationMessagesResponse = ({
         /**
          * Instagram and Facebook Messenger only; absent on other platforms. True when Meta withholds the content of this message from the API (its `is_unsupported` flag): `message` is empty, `attachments` is empty, and there is nothing to fetch, now or later.
          *
-         * Distinguishes such a message from an ordinary empty one, such as a story reply with no text.
+         * Also set on an Instagram story reply delivered by webhook with neither text nor attachments, since Meta strips its media without setting `is_unsupported`.
          *
          */
         noRenderableContent?: boolean;
