@@ -180,7 +180,7 @@ try {
 }
 ```
 
-One destination failing does not fail the call: check `response.destinations[i].error` and `eventsFailed`. Works on Node 18+ and edge runtimes with `fetch` (Vercel Edge, Cloudflare Workers, Deno). See [examples/send-conversion.ts](examples/send-conversion.ts).
+When the API stays unreachable through the last attempt, the `TrackError` has no `statusCode` and carries the network error as `cause`; a timeout or an abort rejects as it is, without retries. One destination failing does not fail the call: check `response.destinations[i].error` and `eventsFailed`. Works on Node 18+ and edge runtimes with `fetch` (Vercel Edge, Cloudflare Workers, Deno). See [examples/send-conversion.ts](examples/send-conversion.ts).
 
 ## Error Handling
 

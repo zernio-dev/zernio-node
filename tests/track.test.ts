@@ -318,6 +318,58 @@ describe('track() retries', () => {
     expect(sent).toHaveLength(2);
   });
 
+  it('throws a TrackError with the network error as cause when every attempt fails on the network', async () => {
+    vi.useFakeTimers();
+    vi.spyOn(Math, 'random').mockReturnValue(0);
+    const lastFailure = new TypeError('fetch failed');
+    const { client, sent } = clientAnswering(new TypeError('fetch failed'), new TypeError('fetch failed'), lastFailure);
+
+    const result = client.track('Lead', { profileId: PROFILE_ID }).catch((e) => e);
+    await vi.advanceTimersByTimeAsync(750);
+    const error = await result;
+
+    expect(sent).toHaveLength(3);
+    expect(error).toBeInstanceOf(TrackError);
+    expect(error).toMatchObject({ statusCode: undefined, attempts: 3 });
+    expect(error.cause).toBe(lastFailure);
+    expect(error.message).toBe('track("Lead") could not reach the Zernio API after 3 attempts: fetch failed');
+  });
+
+  it('wraps a network failure with maxAttempts 1 without retrying', async () => {
+    const { client, sent } = clientAnswering(new TypeError('fetch failed'));
+
+    const error = await client.track('Lead', { profileId: PROFILE_ID, maxAttempts: 1 }).catch((e) => e);
+
+    expect(sent).toHaveLength(1);
+    expect(error).toMatchObject({ name: 'TrackError', statusCode: undefined, attempts: 1 });
+    expect(error.message).toBe('track("Lead") could not reach the Zernio API: fetch failed');
+  });
+
+  it('names the network reason undici keeps on the cause', async () => {
+    const failure = Object.assign(new TypeError('fetch failed'), { cause: { code: 'ECONNREFUSED' } });
+    const { client } = clientAnswering(failure);
+
+    const error = await client.track('Lead', { profileId: PROFILE_ID, maxAttempts: 1 }).catch((e) => e);
+
+    expect(error.message).toBe('track("Lead") could not reach the Zernio API: fetch failed (ECONNREFUSED)');
+  });
+
+  it('leaves cause unset on a TrackError the API answered', async () => {
+    const { client } = clientAnswering(json(400, { error: 'Bad currency' }));
+
+    const error = await client.track('Lead', { profileId: PROFILE_ID }).catch((e) => e);
+
+    expect(Object.prototype.hasOwnProperty.call(error, 'cause')).toBe(false);
+  });
+
+  it('keeps a timeout as the TimeoutError fetch rejected with', async () => {
+    const timeout = new DOMException('The operation timed out.', 'TimeoutError');
+    const { client, sent } = clientAnswering(timeout);
+
+    await expect(client.track('Lead', { profileId: PROFILE_ID })).rejects.toBe(timeout);
+    expect(sent).toHaveLength(1);
+  });
+
   it('does not retry an abort', async () => {
     const abort = new DOMException('The operation was aborted.', 'AbortError');
     const { client, sent } = clientAnswering(abort);
