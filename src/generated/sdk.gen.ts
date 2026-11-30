@@ -18256,6 +18256,18 @@ export const updateAdTrackingTags = <ThrowOnError extends boolean = false>(optio
  *
  * Use the ad comment reply, hide and delete operations below to moderate TikTok comments.
  *
+ * ### LinkedIn
+ *
+ * Comments are read from the post the ad promotes (the creative's post URN, stored during sync), through a connected LinkedIn account: the Company Page behind any of your team's ads connections to the ad account first, then a connected personal profile.
+ *
+ * Each comment's `from` carries the commenter's `name`, `headline` and `profileUrl`.
+ *
+ * - 400 `ad_not_commentable`: LinkedIn did not return the ad's post (common on paused or older ads).
+ * - 422 `linked_account_required`: no connected LinkedIn account stands behind the ads connection.
+ * - 403 `ad_not_commentable`: no connected account can read the post. A Company Page reads its own posts only, so a Thought Leader ad (a post written by a person) needs that person's LinkedIn profile connected.
+ *
+ * `meta.postUrn` and `meta.linkedinAccountId` can be passed to /v1/inbox/comments/{postId} to reply or delete. `placement`, `since` and `until` do not apply.
+ *
  * ### Other platforms
  *
  * Other platforms return feature_not_available.

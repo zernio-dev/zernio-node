@@ -57261,6 +57261,14 @@ export type GetInboxPostCommentsResponse = ({
             picture?: (string) | null;
             isOwner?: boolean;
             /**
+             * LinkedIn only: the commenter's headline. Absent when LinkedIn does not return it.
+             */
+            headline?: string;
+            /**
+             * LinkedIn only: the commenter's public profile URL. Absent when LinkedIn does not return it.
+             */
+            profileUrl?: string;
+            /**
              * X verified badge type. Only present for X comments.
              */
             verifiedType?: ('blue' | 'government' | 'business' | 'none') | null;
@@ -75548,7 +75556,15 @@ export type GetAdCommentsResponse = ({
         /**
          * Platform of the comments.
          */
-        platform: 'facebook' | 'instagram' | 'tiktok';
+        platform: 'facebook' | 'instagram' | 'tiktok' | 'linkedin';
+        /**
+         * LinkedIn-only. The post the ad promotes, whose comments these are.
+         */
+        postUrn?: string;
+        /**
+         * LinkedIn-only. The connected LinkedIn account (Company Page or personal profile) these comments were read through. Pass it as `accountId` (with `postUrn` as the postId) to /v1/inbox/comments to reply or delete.
+         */
+        linkedinAccountId?: string;
         /**
          * The placement these comments are for, useful when you didn't pass ?placement= and want to know which one you got.
          */
