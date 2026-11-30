@@ -15890,6 +15890,8 @@ export const getAdChange = <ThrowOnError extends boolean = false>(options: Optio
  *
  * Such an edit answers what that route answers when it refuses the body, and the change stays as it was. A request without a body has nothing to edit (`409`).
  *
+ * Two edits of one change sent at once never both store: the second answers `409` `invalid_resource_state`, and the change keeps the first. Read it again and send the edit again.
+ *
  * ### Refresh
  *
  * Send no body. The object is read again with the body the change already holds. Use it on a change that reads `stale: true` after a confirm answered `409` `change_target_changed`: once refreshed it can be confirmed.
