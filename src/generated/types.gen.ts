@@ -14856,7 +14856,7 @@ export type GohighlevelSettings = {
      */
     writeBackAttribution: boolean;
     /**
-     * Relayed conversions are forwarded to the profile's ad platforms. A new connection starts with this on when its profile already sends events to an ad account, else off; reconnecting keeps the value.
+     * Relayed conversions are forwarded to the profile's ad platforms. A new connection starts with this on when its profile already sends events to an ad account, else off; reconnecting keeps the value. Saving a forwarding rule that takes HighLevel events turns it on, unless it was set through this endpoint.
      */
     reportToAds: boolean;
     /**
@@ -14879,6 +14879,31 @@ export type GohighlevelSettings = {
      * Telegram, LINE, WeChat, iMessage and RCS messages go into the contact's Conversations thread under the Zernio channel (answerable from HighLevel) instead of a note. Default true.
      */
     mirrorConversations: boolean;
+    /**
+     * What stands between this connection's conversions and the profile's ad accounts. The ad platforms are read only while no forwarding rule takes HighLevel events.
+     */
+    adsSetup: {
+        /**
+         * A forwarding rule of the profile takes HighLevel events (its sources include gohighlevel, or it has no sources filter).
+         */
+        ruleTakesGohighlevel: boolean;
+        /**
+         * The profile has an ad account that can receive conversions. Always true while ruleTakesGohighlevel is true.
+         */
+        hasAdAccount: boolean;
+        /**
+         * The ad accounts of each platform where the profile has several and no forwarding rule yet: pick one with a forwarding rule (createForwardingRule). Empty while ruleTakesGohighlevel is true.
+         */
+        adAccountsToChoose: Array<{
+            /**
+             * The connected ad platform account.
+             */
+            accountId: string;
+            platform: string;
+            adAccountId: (string) | null;
+            name: (string) | null;
+        }>;
+    };
 };
 
 export type platform10 = 'gohighlevel';
