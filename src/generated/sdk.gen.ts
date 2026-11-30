@@ -18230,6 +18230,8 @@ export const updateAdTrackingTags = <ThrowOnError extends boolean = false>(optio
  *
  * TikTok searches by ad group, so Zernio filters each page to this ad. A page can be empty while `pagination.hasMore` is true. Reuse `pagination.cursor` with the same `limit`; the cursor retains the date window.
  *
+ * For Smart+ ads TikTok does not report which ad a comment came from, so Zernio matches by the ad's video item. A Smart+ ad without a video item ID returns every Smart+ comment of its ad group.
+ *
  * #### Lookups
  *
  * Listing needs no identity or video item ID. `meta.tiktokItemId: null` does not prevent listing.
