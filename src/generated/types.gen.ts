@@ -23514,6 +23514,10 @@ export type TargetingSpec = {
      */
     jobFunctions?: Array<(string)>;
     /**
+     * LinkedIn B2B only. Job title id fragments, or the full urn:li:title:* URN from LinkedIn's adTargetingEntities typeahead on the titles facet. /v1/ads/targeting/search has no title dimension. Values are ORed. Cannot be combined with seniorities or jobFunctions: POST /v1/ads/create and /v1/ads/boost return 400 mutually_exclusive_fields, and on targeting updates LinkedIn rejects the combination.
+     */
+    jobTitles?: Array<(string)>;
+    /**
      * LinkedIn B2B only. Member skills (e.g. Python, Recruiting): skill URN id fragments, or the full urn:li:skill:* URN from /v1/ads/targeting/search?dimension=skill. Values are ORed; the facet is ANDed with the other facets. On an ad set update an empty list removes the skills.
      */
     skills?: Array<(string)>;
@@ -79212,6 +79216,7 @@ export type BoostPostData = {
          * Same geo/demographic fields as the `TargetingSpec` used by /v1/ads/create. Geo keys (`regions`/`cities`/`zips`/`metros`) resolve via GET /v1/ads/targeting/search?dimension=geo.
          *
          * - Meta only: city radius and lat/lng `customLocations`. They preserve the boosted post's social proof (the ad references the existing post).
+         * - LinkedIn: the B2B fields of `TargetingSpec` apply (`industries`, `companySizes`, `seniorities`, `jobFunctions`, `jobTitles`, `skills`).
          * - Reddit: the whole `TargetingSpec` applies, including `communities`, `excludedCommunities`, `conversationKeywords`, `excludedConversationKeywords`, `interests`, `audienceInclude` / `audienceExclude` and `excludedLocations`. Without any geo the ad targets the US.
          *
          */
