@@ -20920,6 +20920,8 @@ export const listAdImages = <ThrowOnError extends boolean = false>(options: Opti
  *
  * By default the endpoint waits until Meta reports the video ready and answers 201. Chunked upload + transcode can take minutes; the handler runs up to 800 s.
  *
+ * When the transfer leaves too little of that time for Meta to finish processing, the endpoint answers 202 with `video.status: processing` and the video id instead of timing out. Then poll `GET /v1/ads/videos/{videoId}` until `status` is `ready`. No `ad.video.processed` webhook fires for a video uploaded without `async: true`.
+ *
  * ### Async mode
  *
  * Send `async: true` to get a 202 as soon as Meta has accepted the bytes, with `video.status: processing`. Then either:
