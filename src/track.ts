@@ -171,26 +171,27 @@ export async function sendTrackedEvent({ connection, eventName, options }: {
   const eventId = options.eventId ?? options.orderId ?? randomId();
   const body = JSON.stringify(buildRequestBody({ eventName, eventId, options }));
   const idempotencyKey = randomId();
-  const maxAttempts = Math.max(1, options.maxAttempts ?? 3);
+  const maxAttempts = attemptsAllowed(options.maxAttempts);
+  const signal = options.signal;
 
   for (let attempt = 1; ; attempt++) {
     let response: Response;
     try {
-      response = await postEvents({ connection, body, idempotencyKey, signal: options.signal });
+      response = await postEvents({ connection, body, idempotencyKey, signal });
     } catch (error) {
       if (!isNetworkFailure(error) || attempt >= maxAttempts) throw error;
-      await sleep(backoffMs(attempt));
+      await sleep({ ms: backoffMs(attempt), signal });
       continue;
     }
 
     if (response.ok) return { eventId, response: (await response.json()) as TrackResponse };
 
     const errorBody = await readErrorBody(response);
-    const waitMs = isRetryableStatus(response.status) ? retryWaitMs(response, attempt) : undefined;
+    const waitMs = isRetryableStatus(response.status) ? retryWaitMs({ response, attempt }) : undefined;
     if (waitMs === undefined || attempt >= maxAttempts) {
       throw apiFailure({ eventName, status: response.status, body: errorBody, attempts: attempt });
     }
-    await sleep(waitMs);
+    await sleep({ ms: waitMs, signal });
   }
 }
 
@@ -238,6 +239,7 @@ export function trackFieldOf(param: string | undefined): string | undefined {
   return eventField
     .replace(/^user\.ipAddress$/, 'user.ip')
     .replace(/^user\.clickIds\./, 'user.')
+    .replace(/^platformData\.order_id$/, 'orderId')
     .replace(/^platformData\b/, 'properties');
 }
 
@@ -275,6 +277,7 @@ async function postEvents({ connection, body, idempotencyKey, signal }: {
   signal: AbortSignal | undefined;
 }): Promise<Response> {
   const doFetch = connection.fetch ?? globalThis.fetch;
+  if (typeof doFetch !== 'function') throw new Error('track() needs fetch: run on Node 18+ or pass the fetch client option.');
   return doFetch(`${connection.baseURL.replace(/\/+$/, '')}/v1/events`, {
     method: 'POST',
     headers: {
@@ -298,13 +301,13 @@ function isNetworkFailure(error: unknown): boolean {
   return error instanceof TypeError;
 }
 
-function retryWaitMs(response: Response, attempt: number): number | undefined {
-  const askedMs = retryAfterMs(response.headers);
+function retryWaitMs({ response, attempt }: { response: Response; attempt: number }): number | undefined {
+  const askedMs = retryAfterMs({ headers: response.headers, rateLimited: response.status === 429 });
   if (askedMs === undefined) return backoffMs(attempt);
   return askedMs <= MAX_WAIT_MS ? askedMs : undefined;
 }
 
-function retryAfterMs(headers: Headers): number | undefined {
+function retryAfterMs({ headers, rateLimited }: { headers: Headers; rateLimited: boolean }): number | undefined {
   const retryAfter = headers.get('Retry-After');
   if (retryAfter !== null) {
     const seconds = Number(retryAfter);
@@ -312,6 +315,7 @@ function retryAfterMs(headers: Headers): number | undefined {
     const date = Date.parse(retryAfter);
     if (!Number.isNaN(date)) return Math.max(0, date - Date.now());
   }
+  if (!rateLimited) return undefined;
   const reset = Number(headers.get('X-RateLimit-Reset'));
   return reset > 0 ? Math.max(0, reset * 1000 - Date.now()) : undefined;
 }
@@ -321,8 +325,23 @@ function backoffMs(attempt: number): number {
   return ceiling / 2 + Math.random() * (ceiling / 2);
 }
 
-function sleep(ms: number): Promise<void> {
-  return new Promise((resolve) => setTimeout(resolve, ms));
+function attemptsAllowed(maxAttempts: number | undefined): number {
+  return maxAttempts !== undefined && Number.isFinite(maxAttempts) && maxAttempts >= 1 ? Math.floor(maxAttempts) : 3;
+}
+
+function sleep({ ms, signal }: { ms: number; signal: AbortSignal | undefined }): Promise<void> {
+  return new Promise((resolve, reject) => {
+    if (signal?.aborted) return reject(signal.reason);
+    const onAbort = () => {
+      clearTimeout(timer);
+      reject(signal?.reason);
+    };
+    const timer = setTimeout(() => {
+      signal?.removeEventListener('abort', onAbort);
+      resolve();
+    }, ms);
+    signal?.addEventListener('abort', onAbort, { once: true });
+  });
 }
 
 async function readErrorBody(response: Response): Promise<ZernioErrorBody | undefined> {

@@ -459,13 +459,12 @@ ${namespaceProps.join('\n\n')}
    * @example
    * const { eventId } = await zernio.track('Purchase', { profileId, value: 49.9, currency: 'EUR', orderId: 'ord_1', user: { email } });
    */
-  track(eventName: string, options: TrackOptions): Promise<TrackResult> {
-    return sendTrackedEvent({
+  track = (eventName: string, options: TrackOptions): Promise<TrackResult> =>
+    sendTrackedEvent({
       connection: { apiKey: this.apiKey, baseURL: this.baseURL, headers: this._headers, fetch: this._fetch, timeout: this._timeout },
       eventName,
       options,
     });
-  }
 
   /**
    * Create a new Zernio API client.

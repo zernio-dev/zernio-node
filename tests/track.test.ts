@@ -55,6 +55,14 @@ describe('track() request', () => {
     expect(sent[0].body.events[0]).toMatchObject({ eventName: 'Purchase', value: 49.9, currency: 'EUR', user: {} });
   });
 
+  it('works detached from the client, like the namespace methods', async () => {
+    const { client, sent } = clientAnswering();
+    const { track } = client;
+
+    await track('Lead', { profileId: PROFILE_ID });
+    expect(sent[0].headers['Authorization']).toBe('Bearer sk_test');
+  });
+
   it('sends eventTime as unix seconds, now by default', async () => {
     vi.useFakeTimers({ now: new Date('2026-11-30T10:00:00.900Z'), toFake: ['Date'] });
     const { client, sent } = clientAnswering(json(200, OK_BODY), json(200, OK_BODY));
@@ -272,6 +280,36 @@ describe('track() retries', () => {
     expect(error).toMatchObject({ name: 'TrackError', statusCode: 429, code: 'rate_limit_exceeded', attempts: 1 });
   });
 
+  it('backs off on a 5xx instead of waiting for X-RateLimit-Reset', async () => {
+    vi.spyOn(Math, 'random').mockReturnValue(0);
+    const reset = String(Math.floor(Date.now() / 1000) + 3600);
+    const { client, sent } = clientAnswering(json(503, {}, { 'X-RateLimit-Reset': reset }), json(200, OK_BODY));
+
+    await expect(client.track('Lead', { profileId: PROFILE_ID })).resolves.toMatchObject({ response: OK_BODY });
+    expect(sent).toHaveLength(2);
+  });
+
+  it('stops waiting between attempts when the signal aborts', async () => {
+    vi.useFakeTimers();
+    const controller = new AbortController();
+    const { client, sent } = clientAnswering(json(429, {}, { 'Retry-After': '30' }));
+
+    const result = client.track('Lead', { profileId: PROFILE_ID, signal: controller.signal }).catch((e) => e);
+    await vi.advanceTimersByTimeAsync(10);
+    controller.abort();
+
+    expect(await result).toMatchObject({ name: 'AbortError' });
+    expect(sent).toHaveLength(1);
+  });
+
+  it.each([NaN, 0, Infinity])('falls back to 3 attempts for maxAttempts %s', async (maxAttempts) => {
+    vi.spyOn(Math, 'random').mockReturnValue(0);
+    const { client, sent } = clientAnswering(json(500, {}), json(500, {}), json(500, {}), json(500, {}));
+
+    await expect(client.track('Lead', { profileId: PROFILE_ID, maxAttempts })).rejects.toMatchObject({ attempts: 3 });
+    expect(sent).toHaveLength(3);
+  });
+
   it('retries a network failure', async () => {
     vi.spyOn(Math, 'random').mockReturnValue(0);
     const { client, sent } = clientAnswering(new TypeError('fetch failed'), json(200, OK_BODY));
@@ -342,7 +380,8 @@ describe('track() errors', () => {
     ['events.0.currency', 'currency'],
     ['events.0.user.ipAddress', 'user.ip'],
     ['events.0.user.clickIds.fbc', 'user.fbc'],
-    ['events.0.platformData.order_id', 'properties.order_id'],
+    ['events.0.platformData.order_id', 'orderId'],
+    ['events.0.platformData.content_type', 'properties.content_type'],
     ['events.0.eventTime', 'eventTime'],
     ['profileId', 'profileId'],
     ['destinations.0.accountId', 'destinations.0.accountId'],

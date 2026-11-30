@@ -168,7 +168,7 @@ const { eventId } = await zernio.track('Lead', { profileId, user: { email, ip, u
 fbq('track', 'Lead', {}, { eventID: eventId });
 ```
 
-Rate limits (`Retry-After` respected), server errors and network failures are retried up to 3 times with backoff. A refused event throws a `TrackError` with the API's `code`, its message and `field`, the `track()` option to fix:
+Rate limits (`Retry-After` respected), server errors and network failures are retried with backoff, up to 3 attempts in total. A refused event throws a `TrackError` with the API's `code`, its message and `field`, the `track()` option to fix:
 
 ```typescript
 import Zernio, { TrackError } from '@zernio/node';
