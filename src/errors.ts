@@ -188,3 +188,26 @@ export function parseApiError(
 
   return new ZernioApiError(message, response.status, code, details, body);
 }
+
+/**
+ * Thrown by `zernio.track()` when the event was not accepted. `field` is the track() option to fix (e.g.
+ * `currency`, `user.email`) when the API named one, `code` the API's error code, and `attempts` how many requests
+ * were made (0 when the input was refused before sending).
+ */
+export class TrackError extends ZernioApiError {
+  public readonly field?: string;
+  public readonly attempts: number;
+
+  constructor({ message, statusCode, field, attempts, body }: {
+    message: string;
+    statusCode: number;
+    field?: string;
+    attempts: number;
+    body?: ZernioErrorBody;
+  }) {
+    super(message, statusCode, body?.code, body?.details, body);
+    this.name = 'TrackError';
+    this.field = field;
+    this.attempts = attempts;
+  }
+}

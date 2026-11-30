@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- `zernio.track(eventName, options)`: sends one conversion event to `POST /v1/events`. It returns the event's `eventId` (defaults to `orderId`, else a random UUID) to share with a browser pixel, retries rate limits, server errors and network failures up to 3 times with backoff (respecting `Retry-After`, one `Idempotency-Key` across attempts), and throws a `TrackError` with the API's `code` and the `field` to fix. User data is sent in plain text because the API hashes it per platform; a SHA-256 `email` or `phone` is refused.
 - `fetch` client option: a custom fetch used for every request, for logging, tracing, proxying or guarding calls. It receives the final `Request` with the auth header set, and a `fetch` passed to a single call replaces it for that call.
 
 ### Fixed

@@ -70,3 +70,26 @@ Deno.test('two instances keep their own credentials', async () => {
     `instances leaked credentials: ${JSON.stringify(authHeaders)}`
   );
 });
+
+Deno.test('track() sends a valid Request with Web Crypto event ids under Deno', async () => {
+  const requests: Request[] = [];
+  globalThis.fetch = ((input: Request | URL | string, init?: RequestInit) => {
+    requests.push(new Request(input, init));
+    return Promise.resolve(
+      new Response(JSON.stringify({ eventsReceived: 1, stored: true, testCode: null, destinations: [] }), {
+        status: 200,
+        headers: { 'content-type': 'application/json' },
+      })
+    );
+  }) as typeof fetch;
+
+  const client = new Zernio({ apiKey: 'sk_deno_ci' });
+  const { eventId } = await client.track('Purchase', { profileId: '665f1c2b9a1e4d0012345678', value: 1 });
+
+  assert(requests.length === 1, 'expected exactly one request');
+  assert(requests[0].url === 'https://zernio.com/api/v1/events', `unexpected url: ${requests[0].url}`);
+  assert(requests[0].headers.get('Authorization') === 'Bearer sk_deno_ci', 'expected the client auth header');
+  const body = await requests[0].json();
+  assert(body.events[0].eventId === eventId, 'expected the returned eventId to be the one sent');
+  assert(/^[0-9a-f-]{36}$/.test(eventId), `unexpected eventId: ${eventId}`);
+});

@@ -197,7 +197,8 @@ import {
 ${allFunctions.map(f => `  ${f},`).join('\n')}
 } from './generated/sdk.gen';
 
-import { ZernioApiError, ValidationError, parseApiError } from './errors';`;
+import { ZernioApiError, ValidationError, parseApiError } from './errors';
+import { sendTrackedEvent, type TrackOptions, type TrackResult } from './track';`;
 
   // Generate interface
   const interfaceCode = `
@@ -338,6 +339,10 @@ export interface ClientOptions {
 export class Zernio {
   private _timeout: number | undefined;
 
+  private _fetch: typeof fetch | undefined;
+
+  private _headers: Record<string, string> = {};
+
   /**
    * HTTP client owned by this instance. Every namespace method below is bound
    * to it, so two Zernio instances in the same process never see each other's
@@ -446,6 +451,23 @@ export class Zernio {
 ${namespaceProps.join('\n\n')}
 
   /**
+   * Send one conversion event to every destination saved for the profile (\`POST /v1/events\`). Rate limits, server
+   * errors and network failures are retried with backoff; a refused event throws a \`TrackError\` naming the field
+   * to fix. Resolves with the event's \`eventId\` (generated when you pass none), so your browser pixel can send
+   * the same one and the platforms count the conversion once.
+   *
+   * @example
+   * const { eventId } = await zernio.track('Purchase', { profileId, value: 49.9, currency: 'EUR', orderId: 'ord_1', user: { email } });
+   */
+  track(eventName: string, options: TrackOptions): Promise<TrackResult> {
+    return sendTrackedEvent({
+      connection: { apiKey: this.apiKey, baseURL: this.baseURL, headers: this._headers, fetch: this._fetch, timeout: this._timeout },
+      eventName,
+      options,
+    });
+  }
+
+  /**
    * Create a new Zernio API client.
    *
    * @param options - Configuration options for the client
@@ -478,13 +500,15 @@ ${namespaceProps.join('\n\n')}
     // (not via the interceptor) because Node 20's undici treats User-Agent as a
     // forbidden header on already-constructed Request objects, silently
     // dropping \`headers.set('User-Agent', …)\`.
+    this._headers = {
+      'User-Agent': \`zernio-node/\${packageJson.version}\`,
+      ...(options.defaultHeaders ?? {}),
+    };
+    this._fetch = options.fetch;
     this._client = createClient(
       createConfig({
         baseUrl: this.baseURL,
-        headers: {
-          'User-Agent': \`zernio-node/\${packageJson.version}\`,
-          ...(options.defaultHeaders ?? {}),
-        },
+        headers: this._headers,
         fetch: options.fetch,
       })
     );
