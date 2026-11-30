@@ -20923,7 +20923,7 @@ export const searchAdInterests = <ThrowOnError extends boolean = false>(options:
  * - `income`: the household-income tiers the platform can target (Meta, TikTok, Google) (details below)
  * - `language`: Google-only
  * - `workPosition`, `workEmployer`, `workIndustry`: the Meta-only work demographics, whose ids feed `TargetingSpec.workPositions`/`workEmployers`/`workIndustries`
- * - `industry`, `jobFunction`, `seniority`, `companySize`, `skill`: the LinkedIn-only B2B facets, whose URNs feed `TargetingSpec.industries`/`jobFunctions`/`seniorities`/`companySizes`/`skills`
+ * - `industry`, `jobFunction`, `jobTitle`, `seniority`, `companySize`, `skill`: the LinkedIn-only B2B facets, whose URNs feed `TargetingSpec.industries`/`jobFunctions`/`jobTitles`/`seniorities`/`companySizes`/`skills`
  * - `community`: Reddit only. Subreddits matching `q`. The id is the subreddit name for `TargetingSpec.communities` / `excludedCommunities`, `platformId` is Reddit's own id, and `audienceSize` its subscriber count when Reddit reports it
  * - `conversationKeyword`: Reddit only. Reddit's keyword suggestions for the seed `q`. The id is the keyword for `TargetingSpec.conversationKeywords` / `excludedConversationKeywords`
  *
@@ -21009,15 +21009,16 @@ export const searchAdInterests = <ThrowOnError extends boolean = false>(options:
  *
  * ### LinkedIn B2B
  *
- * LinkedIn B2B searches (`industry`, `jobFunction`, `seniority`, `companySize`, `skill`) return the full URN to pass straight back, so no URN id fragment has to be assembled by hand:
+ * LinkedIn B2B searches (`industry`, `jobFunction`, `jobTitle`, `seniority`, `companySize`, `skill`) return the full URN to pass straight back, so no URN id fragment has to be assembled by hand:
  *
  * - `urn:li:industry:4`
  * - `urn:li:function:8`
+ * - `urn:li:title:9`
  * - `urn:li:seniority:6`
  * - `urn:li:staffCountRange:(51,200)`
  * - `urn:li:skill:1346`
  *
- * Only `industry` and `skill` are server-side name searches (LinkedIn's typeahead finder).
+ * Only `industry`, `jobTitle` and `skill` are server-side name searches (LinkedIn's typeahead finder).
  *
  * LinkedIn exposes no typeahead for job functions, seniorities and company sizes. Zernio fetches each whole table (26, 10 and 9 entries), caches it, and does the matching, ranking and `limit` cutoff itself. Those three never carry `audienceSize`.
  *
