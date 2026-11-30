@@ -16491,6 +16491,14 @@ export type ImessageSenderLifecycle = {
      * The messaging account created at activation
      */
     accountId?: (string) | null;
+    /**
+     * Whether callForwardingNumber can be set: true on phone senders ordered through Zernio, false on email senders and senders registered from your own provider account.
+     */
+    callForwardingAvailable?: boolean;
+    /**
+     * E.164 number that calls to this sender are forwarded to; null when forwarding is off.
+     */
+    callForwardingNumber?: (string) | null;
     createdAt?: string;
 };
 
@@ -59544,6 +59552,10 @@ export type UpdateImessageSenderData = {
              */
             photoUrl?: string;
         };
+        /**
+         * E.164 number (leading +) that calls to this sender ring through to, in the same country as the sender. null turns forwarding off.
+         */
+        callForwardingNumber?: (string) | null;
     };
     path: {
         senderId: string;
