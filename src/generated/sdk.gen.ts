@@ -9881,7 +9881,7 @@ export const unpinInboxComment = <ThrowOnError extends boolean = false>(options:
 
 /**
  * Like comment
- * Like or upvote a comment on a post. Supported platforms: Facebook, X, Bluesky, Reddit, LinkedIn, TikTok, and Instagram in limited release (see below).
+ * Like or upvote a comment on a post. Supported platforms: Facebook, X, Bluesky, Reddit, LinkedIn, TikTok, and Instagram (see below).
  *
  * ### Platform notes
  *
@@ -9890,11 +9890,7 @@ export const unpinInboxComment = <ThrowOnError extends boolean = false>(options:
  * - LinkedIn: accounts connected before the social-feed scopes were requested get a 403 with code `linkedin_reconnect_required`.
  * - TikTok: works only on accounts connected through the TikTok Business (Accounts API) connection. An account on the older developer-app connection gets a 400 with code `PLATFORM_LIMITATION`.
  *
- * ### Instagram (limited release)
- *
- * Instagram is in LIMITED RELEASE and not generally available. The call needs `instagram_manage_engagement`, which Meta has so far granted this app only under Standard Access.
- *
- * It works for app admins, developers and testers of our Meta app, and returns a 403 with code `PLATFORM_BETA_RESTRICTED` for every other account. That restriction lifts when Meta App Review grants Advanced Access; the constraints below apply once it does.
+ * ### Instagram
  *
  * Instagram covers comments and replies on feed posts, reels and carousels. Only an account connected through Facebook Login can be granted `instagram_manage_engagement`.
  *
@@ -9915,11 +9911,11 @@ export const likeInboxComment = <ThrowOnError extends boolean = false>(options: 
 /**
  * Unlike comment
  * Remove a like from a comment. Supported platforms: Facebook, X, Bluesky,
- * Reddit, LinkedIn, TikTok, and Instagram in limited release.
+ * Reddit, LinkedIn, TikTok, and Instagram.
  *
  * - Bluesky: the likeUri query parameter is required.
  * - TikTok: works only on accounts connected through the TikTok Business (Accounts API) connection. An account on the older developer-app connection gets a 400 with code `PLATFORM_LIMITATION`.
- * - Instagram: the same limited release, Facebook Login, `instagram_manage_engagement` and burst-limit constraints as liking.
+ * - Instagram: the same Facebook Login, `instagram_manage_engagement` and burst-limit constraints as liking.
  *
  */
 export const unlikeInboxComment = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<UnlikeInboxCommentData, ThrowOnError>) => {
@@ -9935,7 +9931,7 @@ export const unlikeInboxComment = <ThrowOnError extends boolean = false>(options
  *
  * ### Platform support
  *
- * - Supported: LinkedIn, X, Facebook, YouTube, Bluesky, and Instagram in limited release (see below).
+ * - Supported: LinkedIn, X, Facebook, YouTube, Bluesky, and Instagram (see below).
  * - Threads, TikTok and Pinterest expose no like endpoint in their APIs and return 400.
  * - Reddit returns 400 too, pointing at `POST /v1/accounts/{accountId}/reddit-vote`, which covers upvote, downvote and clear on both posts and comments.
  *
@@ -9951,11 +9947,7 @@ export const unlikeInboxComment = <ThrowOnError extends boolean = false>(options
  *
  * YouTube spends 50 quota units per call.
  *
- * ### Instagram (limited release)
- *
- * Instagram is in LIMITED RELEASE and not generally available. The call needs `instagram_manage_engagement`, which Meta has so far granted this app only under Standard Access.
- *
- * So it works for app admins, developers and testers of our Meta app, and returns a 403 with code `PLATFORM_BETA_RESTRICTED` for every other account. That restriction lifts when Meta App Review grants Advanced Access; the constraints below apply once it does.
+ * ### Instagram
  *
  * - Instagram covers feed images, reels and carousels (stories and private-account media are not likeable).
  * - Only an account connected through Facebook Login can be granted `instagram_manage_engagement`. An Instagram Login connection returns a 400 with code `instagram_likes_require_facebook_login`.
@@ -9974,10 +9966,10 @@ export const likePost = <ThrowOnError extends boolean = false>(options: OptionsL
  * Unlike post
  * Remove this account's like from a post.
  *
- * Supported platforms: LinkedIn, X, Facebook, YouTube, Bluesky, and Instagram in limited release.
+ * Supported platforms: LinkedIn, X, Facebook, YouTube, Bluesky, and Instagram.
  *
  * - YouTube: this clears the rating.
- * - Instagram: has the same limited release, Facebook Login, `instagram_manage_engagement` and burst-limit constraints as liking.
+ * - Instagram: has the same Facebook Login, `instagram_manage_engagement` and burst-limit constraints as liking.
  * - Bluesky: `likeUri` (returned when the post was liked) is required.
  * - Reddit: uses `POST /v1/accounts/{accountId}/reddit-vote` with `direction: 0`.
  *
