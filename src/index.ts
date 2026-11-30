@@ -28,8 +28,20 @@ export {
   LateApiError,
   RateLimitError,
   ValidationError,
+  TrackError,
   parseApiError,
 } from './errors';
+
+export type {
+  TrackOptions,
+  TrackResult,
+  TrackResponse,
+  TrackDestinationResult,
+  TrackUser,
+  TrackClickIds,
+  TrackConsent,
+  TrackConsentSignal,
+} from './track';
 
 // Re-export generated types for advanced usage
 export * from './generated/types.gen';

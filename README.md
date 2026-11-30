@@ -149,6 +149,39 @@ for (const account of data.accounts) {
 }
 ```
 
+## Send conversions
+
+```typescript
+const zernio = new Zernio();
+const { eventId } = await zernio.track('Purchase', { profileId: 'prof_xxx', value: 49.9, currency: 'EUR', orderId: 'ord_1', user: { email, ip, userAgent, fbp, fbc } });
+```
+
+`track()` sends the event to every ad platform destination saved for the profile (`POST /v1/events`). Pass `email`, `phone` and names in plain text: Zernio normalizes and hashes them for each platform and stores them only as SHA-256 hashes, so a value you hash yourself would not match (`track()` refuses one).
+
+**Share the eventId with your browser pixel** so each platform counts the conversion once. `eventId` defaults to `orderId`, else a random UUID, and is returned either way:
+
+```typescript
+// Server: create the id, send the event, hand the id to the page
+const { eventId } = await zernio.track('Lead', { profileId, user: { email, ip, userAgent } });
+
+// Browser: the same id on the pixel event
+fbq('track', 'Lead', {}, { eventID: eventId });
+```
+
+Rate limits (`Retry-After` respected), server errors and network failures are retried with backoff, up to 3 attempts in total. A refused event throws a `TrackError` with the API's `code`, its message and `field`, the `track()` option to fix:
+
+```typescript
+import Zernio, { TrackError } from '@zernio/node';
+
+try {
+  await zernio.track('Purchase', { profileId, currency: 'EURO' });
+} catch (error) {
+  if (error instanceof TrackError) console.log(error.field, error.code, error.message); // "currency", "invalid_field_value", ...
+}
+```
+
+One destination failing does not fail the call: check `response.destinations[i].error` and `eventsFailed`. Works on Node 18+ and edge runtimes with `fetch` (Vercel Edge, Cloudflare Workers, Deno). See [examples/send-conversion.ts](examples/send-conversion.ts).
+
 ## Error Handling
 
 ```typescript
