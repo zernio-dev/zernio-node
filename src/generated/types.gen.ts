@@ -49056,6 +49056,10 @@ export type GetLinkedInPostAnalyticsResponse = ({
          */
         follows?: number;
         /**
+         * Clicks on the author's LinkedIn Premium custom button from this post (personal accounts only; 0 for organization accounts)
+         */
+        premiumCtaClicks?: number;
+        /**
          * Video views (video posts only)
          */
         views?: number;

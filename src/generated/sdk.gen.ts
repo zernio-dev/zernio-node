@@ -5823,7 +5823,7 @@ export const getLinkedInAggregateAnalytics = <ThrowOnError extends boolean = fal
 
 /**
  * Get LinkedIn post stats
- * Returns analytics for a specific LinkedIn post by URN. Works for both personal and organization accounts. Saves, sends, profile views and follows are only populated for personal accounts (LinkedIn does not expose these metrics on the organization analytics endpoint).
+ * Returns analytics for a specific LinkedIn post by URN. Works for both personal and organization accounts. Saves, sends, profile views, follows and premium custom button clicks are only populated for personal accounts (LinkedIn does not expose these metrics on the organization analytics endpoint).
  */
 export const getLinkedInPostAnalytics = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<GetLinkedInPostAnalyticsData, ThrowOnError>) => {
     return (options?.client ?? client).get<GetLinkedInPostAnalyticsResponse, GetLinkedInPostAnalyticsError, ThrowOnError>({
