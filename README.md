@@ -208,6 +208,7 @@ try {
 | `accounts.getHubSpotSettings()` | Get HubSpot account settings |
 | `accounts.getInstagramFollowStatus()` | Check whether an Instagram user follows the account |
 | `accounts.getLinkedInMentions()` | Resolve LinkedIn mention |
+| `accounts.getPaddleSettings()` | Get Paddle sales settings |
 | `accounts.getSalesforceSettings()` | Get Salesforce account settings |
 | `accounts.getSlackSettings()` | Get Slack account settings |
 | `accounts.getStoreSettings()` | Get Shopify or WooCommerce store settings |
@@ -217,6 +218,7 @@ try {
 | `accounts.updateBlueskySettings()` | Update Bluesky account settings |
 | `accounts.updateGohighlevelSettings()` | Update HighLevel account settings |
 | `accounts.updateHubSpotSettings()` | Update HubSpot account settings |
+| `accounts.updatePaddleSettings()` | Update Paddle sales settings |
 | `accounts.updateSalesforceSettings()` | Update Salesforce account settings |
 | `accounts.updateSlackSettings()` | Update Slack account settings |
 | `accounts.updateStoreSettings()` | Update Shopify or WooCommerce store settings |
@@ -451,6 +453,7 @@ try {
 | `connect.connectMailchimpCredentials()` | Connect a Mailchimp account |
 | `connect.connectOpenAIAdsCredentials()` | Connect an OpenAI Ads account |
 | `connect.connectOutbrainAdsCredentials()` | Connect an Outbrain marketer |
+| `connect.connectPaddleCredentials()` | Connect a Paddle account |
 | `connect.connectShopifyWithToken()` | Connect a Shopify store with a custom-app Admin token |
 | `connect.connectSlackChannel()` | Connect a Slack channel |
 | `connect.connectSnapchatAdsCredentials()` | Connect a Snapchat Ads pixel |

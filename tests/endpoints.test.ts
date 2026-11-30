@@ -230,6 +230,16 @@ describe('Endpoint Methods', () => {
       expect(client.accounts.updateStoreSettings).toBeTypeOf('function');
     });
 
+    it('should have getPaddleSettings method', () => {
+      expect(client.accounts.getPaddleSettings).toBeDefined();
+      expect(client.accounts.getPaddleSettings).toBeTypeOf('function');
+    });
+
+    it('should have updatePaddleSettings method', () => {
+      expect(client.accounts.updatePaddleSettings).toBeDefined();
+      expect(client.accounts.updatePaddleSettings).toBeTypeOf('function');
+    });
+
     it('should have getSlackSettings method', () => {
       expect(client.accounts.getSlackSettings).toBeDefined();
       expect(client.accounts.getSlackSettings).toBeTypeOf('function');
@@ -767,6 +777,11 @@ describe('Endpoint Methods', () => {
     it('should have connectMailchimpCredentials method', () => {
       expect(client.connect.connectMailchimpCredentials).toBeDefined();
       expect(client.connect.connectMailchimpCredentials).toBeTypeOf('function');
+    });
+
+    it('should have connectPaddleCredentials method', () => {
+      expect(client.connect.connectPaddleCredentials).toBeDefined();
+      expect(client.connect.connectPaddleCredentials).toBeTypeOf('function');
     });
 
     it('should have connectAttentiveCredentials method', () => {
