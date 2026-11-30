@@ -19541,9 +19541,13 @@ export type OAuthApp = {
      */
     accountCount: number;
     /**
-     * The OAuth redirect URI to allow in your app's settings on the platform.
+     * The OAuth redirect URI to allow in your app's settings on the platform. On your connect domain when `callbackOnConnectDomain` is true and the domain is active, otherwise on zernio.com.
      */
     redirectUri: string;
+    /**
+     * Whether the OAuth callback runs on your active connect domain, so the platform can verify your brand. False by default: set it to true to move the callback.
+     */
+    callbackOnConnectDomain?: boolean;
     /**
      * Facebook and Instagram only; null on platforms with nothing to set up. Meta delivers comments and messages to your app's own webhook.
      *
@@ -41646,7 +41650,7 @@ export type GetConnectUrlData = {
         /**
          * Comma-separated permission areas to request instead of the platform's full permission set.
          *
-         * **Values:** `posting`, `analytics`, `comments`, `messaging`, `ads`; on google and microsoft, `email`, `calendar`, `files`, `contacts`, `directory`; on microsoft only, `shared_mailboxes`. `directory` adds people search (Google: `directory.readonly` and `contacts.other.readonly`; Microsoft: `People.Read` and `User.ReadBasic.All`).
+         * **Values:** `posting`, `analytics`, `comments`, `messaging`, `ads`, `ads_read`; on google and microsoft, `email`, `calendar`, `files`, `contacts`, `directory`; on microsoft only, `shared_mailboxes`. `directory` adds people search (Google: `directory.readonly` and `contacts.other.readonly`; Microsoft: `People.Read` and `User.ReadBasic.All`).
          *
          * `shared_mailboxes` (Microsoft only) adds `Mail.ReadWrite.Shared` and `Mail.Send.Shared`, so the account can add shared mailboxes it has access to with `POST /v1/email/shared-mailboxes`. Pass it next to `email`. To add it to a connected account, reconnect with `scopes=email,shared_mailboxes`.
          *
@@ -41689,6 +41693,13 @@ export type GetConnectUrlData = {
          * | microsoft | `Mail.ReadWrite`, `Mail.Send` | `Calendars.ReadWrite` | `Files.ReadWrite` | `Contacts.Read` | `openid`, `profile`, `email`, `offline_access`, `User.Read` |
          *
          * Areas accumulate: reconnecting with more areas widens the grant, and `GET /v1/accounts/{accountId}/health` reports the result.
+         *
+         * `ads_read` (facebook, linkedin, pinterest) connects ads read-only:
+         *
+         * - It asks only for the ads read scopes: facebook `ads_read`; linkedin `r_ads` and `r_ads_reporting`; pinterest `ads:read` and `pins:read`. Nothing that can change ads or audiences, or read leads, is requested.
+         * - Ad reads and insights work. Every ad write through a connection made with `ads_read` and without `ads` answers 403 `ads_connection_read_only`.
+         * - Reconnect with `ads` to give it write access.
+         * - To connect a Meta ad account read-only, use `GET /v1/connect/facebook/ads?scopes=ads_read`.
          *
          * On tiktok, a connect without `posting` returns 409 `INVALID_RESOURCE_STATE` (`param: scopes`) when the profile already holds an account from Zernio's older TikTok app: that account can only be replaced by a grant that includes posting.
          *
@@ -42068,6 +42079,17 @@ export type ConnectAdsData = {
          *
          */
         redirect_url?: string;
+        /**
+         * `ads_read` connects read-only: the platform is asked only for its ads read scopes (Meta `ads_read`, LinkedIn `r_ads` and `r_ads_reporting`, Pinterest `ads:read` and `pins:read`), and every ad write through the connection answers 403 `ads_connection_read_only`. Reads and insights work as usual.
+         *
+         * Available on facebook, linkedin and pinterest with the standard login; 400 `INVALID_FIELD_VALUE` (`param: scopes`) elsewhere and with `loginMode=business`. For Meta use `facebook`: the Instagram variant of the login always asks for Page permissions, and both land on the same Meta ads connection.
+         *
+         * A reconnect never narrows: `ads_read` on a full connection keeps it full, and `ads` (the default) on a read-only one gives it write access.
+         *
+         * When the profile's posting account holds more than `ads_read` and must sign in again, the request answers 409 `INVALID_RESOURCE_STATE` (`param: scopes`). Add `ads_read` to that account first with `GET /v1/connect/{platform}?scopes=<its areas>,ads_read`.
+         *
+         */
+        scopes?: 'ads' | 'ads_read';
         /**
          * When `true`, `authUrl` opens on the Zernio-hosted welcome screen with your brand, as on GET /v1/connect/{platform}, naming the ads platform ("<brandName> wants to connect to your Meta Ads").
          *
@@ -45807,6 +45829,10 @@ export type CreateOAuthAppData = {
          * Areas this app requests. Defaults to every area the platform supports; an area the platform cannot request separately is a 400.
          */
         scopeAreas?: Array<('posting' | 'analytics' | 'comments' | 'messaging')>;
+        /**
+         * Put the OAuth callback on your active connect domain, so the platform can verify your brand. Allow the returned `redirectUri` in your app's settings.
+         */
+        callbackOnConnectDomain?: boolean;
     };
 };
 
@@ -45850,6 +45876,10 @@ export type UpdateOAuthAppData = {
          * Replaces the areas new connects request. Accounts already connected keep what they were granted until they reconnect.
          */
         scopeAreas?: Array<('posting' | 'analytics' | 'comments' | 'messaging')>;
+        /**
+         * Move the OAuth callback to your active connect domain (true) or back to zernio.com (false). Allow the new `redirectUri` in your app's settings first, or connects fail.
+         */
+        callbackOnConnectDomain?: boolean;
     };
     path: {
         appId: string;
