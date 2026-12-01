@@ -73388,6 +73388,13 @@ export type UpdateAdSetData = {
              *
              * Meta runs a schedule only on a lifetime budget. Before writing anything, Zernio takes `budget.type` from the same request or reads the ad set's budget (or its campaign's under Advantage campaign budget). A daily one is a 400 with `param: platformSpecificData.adSchedule`.
              *
+             * After the write, Zernio reads `adset_schedule` back:
+             *
+             * - Meta can answer success yet keep the previous schedule on some ad sets (seen on delivering ad sets built in Ads Manager).
+             * - That is a 502 `platform_error` with `param: platformSpecificData.adSchedule` naming the schedule Meta kept, not a silent 200.
+             * - Other fields in the same request are already saved.
+             * - Change the schedule in Ads Manager, or create a new ad set with it.
+             *
              * Read it back with `GET /v1/ads/ad-sets/{adSetId}` (`adset_schedule`, `pacing_type`) or as `adSchedule` on `GET /v1/ads/accounts/live`.
              *
              */
