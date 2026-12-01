@@ -13394,6 +13394,7 @@ export const detachNumberFromSipTrunk = <ThrowOnError extends boolean = false>(o
  *
  * - `smsCapable: false`: the number type can't do SMS at all.
  * - `notReady: true`: the number is still provisioning at the carrier; try again once provisioning finishes.
+ * - `pending: true`: the carrier refused to enable messaging on the number for now. SMS stays off, and we keep retrying and turn it on automatically once the carrier allows it.
  *
  * ### US registration
  *

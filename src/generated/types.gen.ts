@@ -65046,7 +65046,7 @@ export type EnableSmsOnNumberData = {
 export type EnableSmsOnNumberResponse = ({
     enabled?: boolean;
     /**
-     * The SMS account ID (present when enabled).
+     * The SMS account ID (present when enabled or pending).
      */
     id?: string;
     phoneNumber?: string;
@@ -65065,6 +65065,10 @@ export type EnableSmsOnNumberResponse = ({
      * Number is still provisioning at the carrier; retry shortly.
      */
     notReady?: boolean;
+    /**
+     * The carrier refused to enable messaging on the number for now. SMS turns on automatically once it allows it.
+     */
+    pending?: boolean;
     /**
      * US only; a carrier registration is required before delivery.
      */
