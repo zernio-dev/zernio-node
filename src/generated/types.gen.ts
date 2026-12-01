@@ -34170,7 +34170,7 @@ export type GetAnalyticsData = {
          */
         page?: number;
         /**
-         * Filter by platform (default "all")
+         * Filter by platform (default "all"). Send one platform or a comma-separated list, such as instagram,twitter,linkedin.
          */
         platform?: string;
         /**
@@ -38803,6 +38803,9 @@ export type ListPostsData = {
          * Page number (1-based)
          */
         page?: number;
+        /**
+         * Filter posts to those with at least one destination on one of these platforms. Send one platform or a comma-separated list. Unknown platform names are ignored; when none is known the list is empty.
+         */
         platform?: string;
         /**
          * Filter posts to a specific profile (24-char hex ObjectId), including drafts filed under it without platforms. Omit it, or send `all` or an empty value, to list posts across every profile.

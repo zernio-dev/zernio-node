@@ -22090,6 +22090,11 @@ export const getConversionsQuality = <ThrowOnError extends boolean = false>(opti
  * - TikTok: 1000. Microsoft: its offline conversion cap per request. X: 500. Other destinations are sent in their platform's own batch size or one event at a time.
  * - An event a platform would refuse (too old, no usable identifier) is listed in `failures` and the rest of its chunk is still sent, except on Google Ads and OpenAI Ads.
  *
+ * ### Limits
+ *
+ * - The request body is limited to 4 MB (413 `payload_too_large`), one event to 32 KB of JSON, 16 levels of nesting and 8,192 characters in any text field; `eventName` and `eventId` to 256 characters (400 with the event's index in `param`).
+ * - A 503 means Zernio could not take the events right now: send the same request again after `Retry-After`. Destinations skip an event id they already took, so a retry does not double count.
+ *
  * ### Dedup
  *
  * Pass a stable `eventId` on every event:
@@ -22394,6 +22399,11 @@ export const listEvents = <ThrowOnError extends boolean = false>(options?: Optio
  * - Events sent with `testCode` are forwarded but not stored.
  * - Sending an event again with the same `eventId` replaces the stored one.
  * - A stored `Purchase`, `Lead` or `QualifiedLead` tied to one of your campaigns (see `campaign` on each event) counts in `GET /v1/ads/campaign-results` and in ad rules as `sales` and `revenue`, `leads` or `qualified_leads`.
+ *
+ * ### Limits
+ *
+ * - The request body is limited to 4 MB (413 `payload_too_large`), one event to 32 KB of JSON, 16 levels of nesting and 8,192 characters in any text field; `eventName` and `eventId` to 256 characters (400 with the event's index in `param`).
+ * - A 503 means Zernio could not take the events right now: send the same request again after `Retry-After`. Destinations skip an event id they already took, so a retry does not double count.
  *
  */
 export const sendEvents = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<SendEventsData, ThrowOnError>) => {
