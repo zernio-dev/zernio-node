@@ -16456,6 +16456,7 @@ export const updateCampaignAdSchedule = <ThrowOnError extends boolean = false>(o
  * - `COST_CAP` + `bidAmount`: Target CPA
  * - `LOWEST_COST_WITH_MIN_ROAS` + `roasAverageFloor`: Target ROAS
  * - `LOWEST_COST_WITH_BID_CAP` + `bidAmount`: Maximize Clicks with a CPC ceiling
+ * - `LOWEST_COST_WITH_BID_CAP` without `bidAmount`: Maximize Clicks with no CPC ceiling
  *
  * A campaign on a portfolio strategy returns `portfolio` (id + name) and `bidSpec.portfolioBidStrategyId` instead of the triplet.
  *
@@ -16523,6 +16524,7 @@ export const getAdCampaignDetails = <ThrowOnError extends boolean = false>(optio
  * - `COST_CAP` + `bidAmount` = Target CPA
  * - `LOWEST_COST_WITH_MIN_ROAS` + `roasAverageFloor` = Target ROAS
  * - `LOWEST_COST_WITH_BID_CAP` + `bidAmount` = Maximize Clicks with a CPC ceiling
+ * - `LOWEST_COST_WITH_BID_CAP` without `bidAmount` = Maximize Clicks with no CPC ceiling (on a campaign that had one, the ceiling is removed)
  * - `portfolioBidStrategyId` attaches a portfolio strategy instead (exclusive with `bidStrategy`)
  * - `targetImpressionShare` switches the campaign to Target impression share
  * - `manualCpc: { maxCpc }` switches to Manual CPC: every ad group of the campaign gets `maxCpc` as its bid, in the same mutate
@@ -20459,7 +20461,7 @@ export const replaceGoogleListingGroupFilters = <ThrowOnError extends boolean = 
  * - Omitted or LOWEST_COST_WITHOUT_CAP: Maximize Conversions.
  * - COST_CAP plus bidAmount: target CPA.
  * - LOWEST_COST_WITH_MIN_ROAS plus roasAverageFloor: target ROAS.
- * - LOWEST_COST_WITH_BID_CAP plus bidAmount: target CPC.
+ * - LOWEST_COST_WITH_BID_CAP plus bidAmount: target CPC. Without bidAmount: Maximize clicks with no target CPC.
  *
  * The created ad carries the native `platformCampaignId`, `platformAdSetId` (ad group) and `platformAdId`. After creation:
  *
