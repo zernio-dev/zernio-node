@@ -26361,7 +26361,7 @@ export const listTikTokAdPixels = <ThrowOnError extends boolean = false>(options
  * List partnership ad content
  * Lists a creator's Instagram posts you can run as Partnership Ads, looked up by creator or post link (private beta).
  *
- * Lists creator Instagram posts available to the advertiser for Partnership Ads. Supply creatorUsername or postUrl. Requires instagram_branded_content_ads_brand permission and an advertiser Instagram Business Account.
+ * Lists creator Instagram posts available to the advertiser for Partnership Ads. Supply creatorUsername or postUrl. Requires instagram_branded_content_ads_brand permission and an advertiser Instagram Business Account whose Facebook Page belongs to a Meta business portfolio. Returns up to 50 posts.
  *
  */
 export const listPartnershipAdContent = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<ListPartnershipAdContentData, ThrowOnError>) => {

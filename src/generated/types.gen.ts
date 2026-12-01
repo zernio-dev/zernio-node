@@ -91936,7 +91936,7 @@ export type ListPartnershipAdContentData = {
          */
         creatorUsername?: string;
         /**
-         * Return only creators with account-level permission.
+         * With creatorUsername, return only posts that are ready to run as ads. Ignored with postUrl.
          */
         onlyAllowlisted?: boolean;
         /**
@@ -91951,10 +91951,26 @@ export type ListPartnershipAdContentResponse = ({
         id?: string;
         permalink?: string;
         ownerId?: string;
+        /**
+         * True when Meta reports the post as AD_READY or NEEDS_ATTENTION.
+         */
         hasPermissionForPartnershipAd?: boolean;
-        isCreatorAllowlisted?: boolean;
+        /**
+         * Meta's eligibility for the post: AD_READY, NEEDS_ATTENTION, INELIGIBLE or EXCLUDED.
+         */
+        adEligibility?: string;
+        /**
+         * Meta's permission type for the post, passed through.
+         */
+        permissionType?: string;
+        /**
+         * Meta's permission status for the post, passed through.
+         */
+        permissionStatus?: string;
+        /**
+         * Why Meta will not run the post, or what needs attention.
+         */
         eligibilityErrors?: Array<(string)>;
-        recommendedCampaignObjectives?: Array<(string)>;
     }>;
 });
 
