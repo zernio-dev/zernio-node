@@ -1506,6 +1506,7 @@ try {
 | `leadGen.createTestLead()` | Create a test lead |
 | `leadGen.getLeadForm()` | Get a lead form |
 | `leadGen.updateLead()` | Update a lead's status |
+| `leadGen.deleteLead()` | Delete a Meta lead |
 | `leadGen.deleteTestLead()` | Delete a test lead |
 | `leadGen.archiveLeadForm()` | Archive a lead form |
 | `leadGen.countLeads()` | Count leads by status |

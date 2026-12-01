@@ -79545,7 +79545,7 @@ export type BoostPostData = {
          */
         platformPostId?: string;
         /**
-         * Zernio account id. Normally the connected posting account (facebook, instagram, tiktok, linkedin, pinterest, twitter), a googleads account or a redditads account.
+         * Zernio account id. Normally the connected posting account (facebook, instagram, tiktok, linkedin, pinterest, twitter) or a redditads account. A Google Ads account (googleads) is a 400: a Google ad needs its own images and copy, so create it with POST /v1/ads/create.
          *
          * TikTok: the TikTok Ads connection (platform tiktokads) is also accepted when the post brings its own authorization (sparkAuthCode or sparkPosts), so Spark ads need no organic TikTok account connected. Such a call cannot use a Zernio postId: send the TikTok item id (as platformPostId, or in postId).
          */
@@ -79560,11 +79560,11 @@ export type BoostPostData = {
          */
         campaignName?: string;
         /**
-         * Exact name for the ad-group level this boost provisions. Omitted keeps the default `<name> - Ad Group`. Meta: ad set; TikTok, Pinterest, Google: ad group; X: line item; LinkedIn: the campaign under the campaign group. Ignored on the Meta attach shape.
+         * Exact name for the ad-group level this boost provisions. Omitted keeps the default `<name> - Ad Group`. Meta: ad set; TikTok, Pinterest: ad group; X: line item; LinkedIn: the campaign under the campaign group. Ignored on the Meta attach shape.
          */
         adSetName?: string;
         /**
-         * Available goals vary by platform. Meta (Facebook/Instagram) and TikTok support all 7. LinkedIn supports all except app_promotion. X supports engagement, traffic, awareness, video_views, app_promotion. Pinterest and Google Ads support only engagement, traffic, awareness, video_views. Reddit supports traffic, awareness, video_views, lead_generation and conversions.
+         * Available goals vary by platform. Meta (Facebook/Instagram) and TikTok support all 7. LinkedIn supports all except app_promotion. X supports engagement, traffic, awareness, video_views, app_promotion. Pinterest supports only engagement, traffic, awareness, video_views. Reddit supports traffic, awareness, video_views, lead_generation and conversions.
          */
         goal: 'engagement' | 'traffic' | 'awareness' | 'video_views' | 'lead_generation' | 'conversions' | 'app_promotion';
         /**
@@ -79674,7 +79674,7 @@ export type BoostPostData = {
             ageMin?: number;
             ageMax?: number;
             /**
-             * Applied on Meta, TikTok, Pinterest and Reddit. Ignored on Google, LinkedIn and X.
+             * Applied on Meta, TikTok, Pinterest and Reddit. Ignored on LinkedIn and X.
              */
             gender?: 'all' | 'male' | 'female';
             /**
@@ -79747,10 +79747,6 @@ export type BoostPostData = {
              */
             advantage_audience?: (0 | 1 | boolean);
         };
-        /**
-         * Google only (400 elsewhere). Written on the campaign the boost creates.
-         */
-        locationTargetingType?: (GoogleLocationTargetingType);
         /**
          * Meta only. A Meta-native targeting spec (e.g. `{ "geo_locations": { "cities": [{ "key": "...", "radius": 15, "distance_unit": "kilometer" }] } }`). Sent alone, it is forwarded unchanged. Use it for advanced fields the structured object does not expose (flexible_spec, excluded audiences, business places, user_os, wireless_carrier).
          *
@@ -79889,7 +79885,7 @@ export type BoostPostData = {
          *
          * **Reddit**: the ad's `click_url`, where a click on the promoted post lands.
          *
-         * Ignored on LinkedIn / Pinterest / X / Google, which infer the destination
+         * Ignored on LinkedIn / Pinterest / X, which infer the destination
          * from the boosted post.
          *
          */
@@ -80065,7 +80061,7 @@ export type BoostPostData = {
         /**
          * Every platform, same semantics as POST /v1/ads/create. Sets the switch of the new ad set alone and overrides `status` for it. Omitted, it follows `status`.
          *
-         * The ad set is the ad group on Google, TikTok and Pinterest; the campaign on LinkedIn (it stays DRAFT when held); the line item on X.
+         * The ad set is the ad group on TikTok and Pinterest; the campaign on LinkedIn (it stays DRAFT when held); the line item on X.
          *
          * **Precedence.** A level status (`campaignStatus`, `adSetStatus`, `adStatus`) always wins for its level. `status: PAUSED` then holds the top-most new object without a level status, only when no level status is PAUSED; every other new object is switched on.
          *
@@ -82101,6 +82097,42 @@ export type UpdateLeadResponse = ({
 });
 
 export type UpdateLeadError = (ErrorResponse | unknown);
+
+export type DeleteLeadData = {
+    path: {
+        /**
+         * Zernio lead id, or the Meta leadgenId (then accountId is required).
+         */
+        id: string;
+    };
+    query?: {
+        /**
+         * Required when `{id}` is a Meta leadgenId: the facebook or metaads account that received the lead.
+         */
+        accountId?: string;
+    };
+};
+
+export type DeleteLeadResponse = ({
+    status: string;
+    deleted: {
+        /**
+         * Zernio lead id.
+         */
+        id: string;
+        /**
+         * Meta lead id.
+         */
+        leadgenId: string;
+    };
+    metaDeletion: 'deleted' | 'not_found' | 'kept' | 'failed';
+    /**
+     * Why Meta could not be reached. Only when metaDeletion is failed.
+     */
+    metaError?: string;
+});
+
+export type DeleteLeadError = (ErrorResponse | unknown);
 
 export type CreateLeadData = {
     body: {

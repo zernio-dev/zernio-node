@@ -331,6 +331,7 @@ import {
   deleteInboxMessage,
   deleteInboxReviewReply,
   deleteInstagramIceBreakers,
+  deleteLead,
   deleteMessengerGetStarted,
   deleteMessengerGreeting,
   deleteMessengerIceBreakers,
@@ -3194,6 +3195,7 @@ export class Zernio {
     listLeads: this._bind(listLeads),
     countLeads: this._bind(countLeads),
     updateLead: this._bind(updateLead),
+    deleteLead: this._bind(deleteLead),
     createLead: this._bind(createLead),
     listLeadForms: this._bind(listLeadForms),
     createLeadForm: this._bind(createLeadForm),
@@ -4125,6 +4127,8 @@ export class Zernio {
     countLeads: this._bind(countLeads),
     /** @deprecated Use `zernio.leadgen.updateLead` instead. */
     updateLead: this._bind(updateLead),
+    /** @deprecated Use `zernio.leadgen.deleteLead` instead. */
+    deleteLead: this._bind(deleteLead),
     /** @deprecated Use `zernio.leadgen.createLead` instead. */
     createLead: this._bind(createLead),
     /** @deprecated Use `zernio.leadgen.listLeadForms` instead. */
