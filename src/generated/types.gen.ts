@@ -25901,13 +25901,15 @@ export type WebhookPayloadAccountAdsSyncFailed = {
          */
         failureCount: number;
         /**
-         * ad_account_not_listed = the platform no longer returns the ad account to this
-         * connection (access removed, or a platform-side change); sync_error = the platform
-         * returned an error, see `error`; stale = no sync succeeded and no error was
-         * recorded. New values may be added.
+         * Why the ad account stopped syncing. New values may be added.
+         *
+         * - `ad_account_not_listed`: the platform no longer returns the ad account to this connection (access removed, or a platform-side change).
+         * - `ad_account_inactive`: the platform still returns the ad account but reports it disabled, closed or restricted. Resolve it with the platform; a reconnect does not help.
+         * - `sync_error`: the platform returned an error, see `error`.
+         * - `stale`: no sync succeeded and no error was recorded.
          *
          */
-        errorCategory: 'ad_account_not_listed' | 'sync_error' | 'stale';
+        errorCategory: 'ad_account_not_listed' | 'ad_account_inactive' | 'sync_error' | 'stale';
         /**
          * Human-readable detail, for display and debugging. Branch on errorCategory.
          */
@@ -25922,13 +25924,15 @@ export type WebhookPayloadAccountAdsSyncFailed = {
 export type event2 = 'account.ads.sync_failed';
 
 /**
- * ad_account_not_listed = the platform no longer returns the ad account to this
- * connection (access removed, or a platform-side change); sync_error = the platform
- * returned an error, see `error`; stale = no sync succeeded and no error was
- * recorded. New values may be added.
+ * Why the ad account stopped syncing. New values may be added.
+ *
+ * - `ad_account_not_listed`: the platform no longer returns the ad account to this connection (access removed, or a platform-side change).
+ * - `ad_account_inactive`: the platform still returns the ad account but reports it disabled, closed or restricted. Resolve it with the platform; a reconnect does not help.
+ * - `sync_error`: the platform returned an error, see `error`.
+ * - `stale`: no sync succeeded and no error was recorded.
  *
  */
-export type errorCategory3 = 'ad_account_not_listed' | 'sync_error' | 'stale';
+export type errorCategory3 = 'ad_account_not_listed' | 'ad_account_inactive' | 'sync_error' | 'stale';
 
 /**
  * Webhook payload for `account.ads.sync_recovered` events. Fired once when an ad account
