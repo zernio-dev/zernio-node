@@ -20737,7 +20737,7 @@ export type PostCreateResponse = {
     message?: string;
     post?: Post;
     /**
-     * Advisory notices about a post that was still created: media truncated for a platform, a recycling caveat, or a field that was ignored because it sat outside platforms[].platformSpecificData. Absent when there are none.
+     * Advisory notices about a post that was still created: truncated media, a recycling caveat, a field outside platforms[].platformSpecificData, or another platform's name for an option (e.g. `madeWithAi` on Instagram, which reads `isAiGenerated`). Absent when there are none.
      */
     warnings?: Array<(string)>;
 };
