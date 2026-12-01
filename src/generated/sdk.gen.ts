@@ -17806,13 +17806,22 @@ export const generateAdPreviews = <ThrowOnError extends boolean = false>(options
 
 /**
  * Render previews of an existing ad
- * Shows how an existing Meta ad looks in each placement, as embeddable previews.
+ * Shows how an existing Meta, LinkedIn, Pinterest or X ad looks, as embeddable previews.
  *
- * Renders an EXISTING ad per placement via Meta's `/{ad_id}/previews`. Each preview is an HTML
- * `<iframe>` snippet embeddable directly. Unknown `formats` values return Meta's 400 verbatim.
+ * Each preview's `html` is an `<iframe>` snippet you can embed directly. Each network renders it with its own preview API:
+ *
+ * | Network | Platform API | `format` values | Notes |
+ * |---|---|---|---|
+ * | Meta | `/{ad_id}/previews` | the `formats` you ask for (Meta `ad_format`) | Unknown `formats` values return Meta's 400 verbatim. |
+ * | LinkedIn | `/rest/adPreviews` (`q=creative`) | `{placementName}_{contentPresentationType}`, e.g. `FEED_DESKTOP_WEBSITE`, `FEED_MOBILE_WEBSITE` | One preview per placement. The iframes expire after 3 hours. |
+ * | Pinterest | `/ad_accounts/{id}/ad_previews`, from the ad's Pin | `PIN` | `url` carries the preview page, which expires after 7 days. |
+ * | X | `/accounts/{id}/tweet_previews`, from the promoted post | `TWEET` | |
+ *
+ * `formats` applies to Meta only; LinkedIn, Pinterest and X ignore it. Other ad networks (Google, TikTok, ...) answer 501.
  *
  * **Meta ads that are not synced yet.** Pass `accountId` with a Meta platform ad id that is not in
  * Zernio's store to render it live through that connection; the response carries `synced: false`.
+ * LinkedIn, Pinterest and X ads must be in Zernio's store.
  *
  */
 export const getAdPreviews = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<GetAdPreviewsData, ThrowOnError>) => {

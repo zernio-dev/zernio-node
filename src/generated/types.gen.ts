@@ -29512,7 +29512,7 @@ export type WebhookPayloadFilePicked = {
 export type event67 = 'file.picked';
 
 /**
- * Webhook payload for lead.received events (Meta Lead Gen / Instant Forms).
+ * Webhook payload for lead.received events (Meta, TikTok, Google Ads and LinkedIn lead forms, tracked website forms and POST /v1/leads).
  */
 export type WebhookPayloadLead = {
     /**
@@ -29531,15 +29531,15 @@ export type WebhookPayloadLead = {
          */
         id: string;
         /**
-         * The ad network the lead came from.
+         * The ad network the lead came from, or `web` for a tracked website form or a lead sent to POST /v1/leads.
          */
-        platform?: ('meta' | 'google' | 'linkedin' | 'tiktok') | null;
+        platform?: ('meta' | 'google' | 'linkedin' | 'tiktok' | 'web') | null;
         /**
-         * The network's lead id: Meta's leadgen_id, or the Google lead form submission id
+         * The source's lead id: Meta's leadgen_id, the Google, LinkedIn or TikTok form submission id, or for a web lead the tracking hit id or the leadId sent to POST /v1/leads
          */
         leadgenId: string;
         /**
-         * Lead Gen form ID the lead was submitted against
+         * ID of the form the lead was submitted against: the network's lead form ID, or for a web lead the website form's id (`form` when it has none) or the formId sent to POST /v1/leads (`api` when omitted)
          */
         formId: string;
         /**
@@ -29547,7 +29547,7 @@ export type WebhookPayloadLead = {
          */
         formName?: (string) | null;
         /**
-         * Meta ad ID that drove the lead (null for organic/test leads)
+         * The network's ad ID that drove the lead (null for organic, test and web leads)
          */
         adId?: (string) | null;
         adsetId?: (string) | null;
@@ -29568,20 +29568,23 @@ export type WebhookPayloadLead = {
          */
         isOrganic: boolean;
         /**
-         * Meta's lead creation time (ISO 8601)
+         * When the lead was submitted, as the source reports it (ISO 8601). For POST /v1/leads, the submittedAt sent, or when Zernio received the lead.
          */
         createdAt: string;
     };
     account: {
         /**
-         * Account ID (the facebook account owning the Page)
+         * Zernio id of what received the lead: the connected account (the Facebook account owning the Page, or the Google Ads, LinkedIn Ads or TikTok Ads connection), or for a web lead the tracking site, or the profile for POST /v1/leads.
          */
         id: string;
         /**
          * Account ID (same as id); canonical field for account filtering.
          */
         accountId?: string;
-        platform: 'facebook';
+        /**
+         * The connection platform behind `account.id`: `facebook` (Meta), `googleads`, `linkedinads`, `tiktokads`, or `web` for a tracked website form or POST /v1/leads.
+         */
+        platform: 'facebook' | 'googleads' | 'linkedinads' | 'tiktokads' | 'web';
         /**
          * Profile ID of the account that received the lead. Null when the lead has no profile on record.
          */
@@ -29594,11 +29597,6 @@ export type WebhookPayloadLead = {
 };
 
 export type event68 = 'lead.received';
-
-/**
- * The ad network the lead came from.
- */
-export type platform26 = 'meta' | 'google' | 'linkedin' | 'tiktok';
 
 /**
  * Webhook payload for mention received events (Instagram, Facebook, LinkedIn).
@@ -29665,7 +29663,7 @@ export type WebhookPayloadMention = {
 
 export type event69 = 'mention.received';
 
-export type platform27 = 'instagram' | 'facebook' | 'linkedin';
+export type platform26 = 'instagram' | 'facebook' | 'linkedin';
 
 /**
  * Null on LinkedIn.
@@ -30782,7 +30780,7 @@ export type event74 = 'message.sent';
 /**
  * Every platform whose outgoing messages Zernio observes. sms is absent on purpose: its carrier receipts update delivery status and never raise message.sent.
  */
-export type platform28 = 'instagram' | 'facebook' | 'telegram' | 'whatsapp' | 'twitter' | 'reddit' | 'bluesky' | 'slack' | 'tiktok' | 'imessage' | 'line' | 'wechat';
+export type platform27 = 'instagram' | 'facebook' | 'telegram' | 'whatsapp' | 'twitter' | 'reddit' | 'bluesky' | 'slack' | 'tiktok' | 'imessage' | 'line' | 'wechat';
 
 /**
  * WhatsApp send origin. Absent on non-WhatsApp platforms.
@@ -31734,7 +31732,7 @@ export type WebhookPayloadWhatsAppAccountAlertReceived = {
 
 export type event91 = 'whatsapp.account.alert_received';
 
-export type platform29 = 'whatsapp';
+export type platform28 = 'whatsapp';
 
 /**
  * Webhook payload for the `whatsapp.account.name_status_updated` event, fired when Meta finishes reviewing a WhatsApp display-name change on a connected number. Maps Meta's `phone_number_name_update` WABA webhook field onto our event envelope.
@@ -74732,7 +74730,7 @@ export type GenerateAdPreviewsError = (unknown | ErrorResponse);
 export type GetAdPreviewsData = {
     path: {
         /**
-         * Zernio ad id (24-char hex) or Meta platform ad id.
+         * Zernio ad id (24-char hex), or a numeric Meta, LinkedIn or Pinterest platform ad id. X ads take the Zernio id.
          */
         adId: string;
     };
@@ -74754,11 +74752,11 @@ export type GetAdPreviewsData = {
          */
         accountId?: string;
         /**
-         * Comma-separated Meta ad_format values (max 10), one preview per format. Defaults to DESKTOP_FEED_STANDARD.
+         * Meta only. Comma-separated Meta ad_format values (max 10), one preview per format. Defaults to DESKTOP_FEED_STANDARD.
          */
         formats?: string;
         /**
-         * Comma-separated Meta catalog product item ids or `catalog_id:base64url(retailer_id)` values (max 50) to render in a catalog ad, forwarded as Meta's `product_item_ids`. Without it Meta picks products from the ad's product set.
+         * Meta only. Comma-separated Meta catalog product item ids or `catalog_id:base64url(retailer_id)` values (max 50) to render in a catalog ad, forwarded as Meta's `product_item_ids`. Without it Meta picks products from the ad's product set.
          */
         productItemIds?: string;
     };
@@ -74767,15 +74765,26 @@ export type GetAdPreviewsData = {
 export type GetAdPreviewsResponse = ({
     adId?: string;
     /**
+     * The ad's platform: facebook, instagram, linkedin, pinterest or twitter (X).
+     */
+    platform?: string;
+    /**
      * False when the ad was read live from Meta because it is not in Zernio's store (request made with `accountId`).
      */
     synced?: boolean;
+    /**
+     * One entry per Meta format or LinkedIn placement, one entry on Pinterest and X. Empty when the ad has no Pin or post to preview.
+     */
     previews?: Array<{
         format?: string;
         /**
-         * Meta's <iframe> snippet; null when Meta returned no preview for the format.
+         * The network's <iframe> snippet; null when it returned no preview.
          */
         html?: (string) | null;
+        /**
+         * Pinterest only: the preview page the iframe loads.
+         */
+        url?: string;
     }>;
 });
 
@@ -84503,13 +84512,29 @@ export type SendConversionsResponse = ({
      */
     eventsReceived?: number;
     /**
-     * Events rejected (see failures).
+     * Events rejected (see failures). Events the platform refused only for now are queued instead (see `queued`).
      */
     eventsFailed?: number;
     /**
      * Events not sent because the visitor did not consent (see `consent`).
      */
     eventsDropped?: number;
+    /**
+     * Events the platform refused only for now (rate limit, quota, an outage), which Zernio queued and sends again on its own. Do not resend them: a resend is not sent twice.
+     */
+    eventsQueued?: number;
+    /**
+     * The queued events, with the reason the platform gave for now. Their final outcome shows on `GET /v1/events/{id}`.
+     */
+    queued?: Array<{
+        /**
+         * Index into the submitted events array.
+         */
+        eventIndex?: number;
+        eventId?: string;
+        message?: string;
+        code?: (string | number);
+    }>;
     drops?: Array<ConsentDrop>;
     failures?: Array<{
         /**
