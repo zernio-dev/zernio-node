@@ -40735,7 +40735,7 @@ export type GetInstagramFollowStatusData = {
     };
     query?: {
         /**
-         * Bypass the cache and re-query Meta
+         * Re-query Meta even when it could not resolve this user in the last 2 minutes. A known follow status is always re-checked live.
          */
         refresh?: boolean;
     };
