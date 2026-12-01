@@ -82334,6 +82334,12 @@ export type CreateLeadFormData = {
      * Meta can restrict this parameter to apps holding a capability. When it does, the create fails with a 422 naming platformSpecificData.isPhoneSmsVerifyEnabled, and the toggle must then be set in Meta's form builder.
      */
     isPhoneSmsVerifyEnabled?: boolean;
+    /**
+     * Requires a business-domain address on the form's email answer, so Meta rejects personal addresses such as Gmail before submit (Meta should_enforce_work_email). Pair it with a WORK_EMAIL question. Accepted only inside platformSpecificData: a top-level shouldEnforceWorkEmail is a 400.
+     *
+     * Meta exposes no API setting to turn off autofill of email answers, so there is no field for it here.
+     */
+    shouldEnforceWorkEmail?: boolean;
     blockDisplayForNonTargetedViewer?: boolean;
     questionPageCustomHeadline?: string;
     contextCard?: {
