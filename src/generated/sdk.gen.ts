@@ -2614,6 +2614,8 @@ export const retryPost = <ThrowOnError extends boolean = false>(options: Options
  * The decision, the optional `comment`, the reviewer's user id and the time are kept on the post as `metadata.review`.
  * Returns 409 when the post is not `pending_approval`.
  *
+ * Any team member who can write in one of the post's profiles may review it, and so may an `approver` (a role that can only see and review posts in its profiles). A `viewer` cannot.
+ *
  */
 export const reviewPost = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<ReviewPostData, ThrowOnError>) => {
     return (options?.client ?? client).post<ReviewPostResponse, ReviewPostError, ThrowOnError>({

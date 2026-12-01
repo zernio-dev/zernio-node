@@ -32878,7 +32878,7 @@ export type Workspace = {
     /**
      * The caller's role in this workspace.
      */
-    role?: 'owner' | 'admin' | 'billing_admin' | 'member' | 'viewer';
+    role?: 'owner' | 'admin' | 'billing_admin' | 'member' | 'viewer' | 'approver';
     createdAt?: string;
     /**
      * When a scheduled deletion runs; null when none is scheduled.
@@ -32889,7 +32889,7 @@ export type Workspace = {
 /**
  * The caller's role in this workspace.
  */
-export type role = 'owner' | 'admin' | 'billing_admin' | 'member' | 'viewer';
+export type role = 'owner' | 'admin' | 'billing_admin' | 'member' | 'viewer' | 'approver';
 
 /**
  * A workspace, plus `billing` for owners, admins and billing admins.
@@ -39522,7 +39522,7 @@ export type GetCurrentUserResponse = ({
     email?: string;
     image?: (string) | null;
     /**
-     * One of owner, admin, billing_admin, member or viewer. Always owner when isRoot is true.
+     * One of owner, admin, billing_admin, member, viewer or approver. Always owner when isRoot is true.
      */
     role?: (string) | null;
     /**
@@ -41397,9 +41397,10 @@ export type CreateInviteTokenData = {
          * - 'admin': manages the team (invite/remove members, change roles and access) and billing, but not ownership transfer or account deletion.
          * - 'billing_admin' (displayed as Billing Manager): manages billing only.
          * - 'viewer': a read-only member who can view everything in their profile scope but cannot perform any content mutation (publish, edit, delete, connect accounts).
+         * - 'approver': sees only the posts and calendar of their profile scope and approves or rejects posts in `pending_approval` there (`POST /v1/posts/{postId}/review`). Every other write is refused with 403, and so are reads outside publishing and accounts. Approvers are free: billing is per connected account, never per member.
          *
          */
-        role?: 'admin' | 'member' | 'billing_admin' | 'viewer';
+        role?: 'admin' | 'member' | 'billing_admin' | 'viewer' | 'approver';
         /**
          * Resource groups the invitee may not use once they join (the same groups as restricted API keys). Omitted or empty means full access.
          *
@@ -41408,7 +41409,7 @@ export type CreateInviteTokenData = {
          */
         disabledResourceGroups?: Array<('publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce')>;
         /**
-         * Deprecated. Use role 'viewer' instead. When true, the invite is created with role 'viewer'. Cannot be combined with role 'billing_admin' or 'admin'.
+         * Deprecated. Use role 'viewer' instead. When true, the invite is created with role 'viewer'. Cannot be combined with role 'billing_admin', 'admin' or 'approver'.
          * @deprecated
          */
         readOnly?: boolean;
