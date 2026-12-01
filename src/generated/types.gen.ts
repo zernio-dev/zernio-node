@@ -13547,7 +13547,7 @@ export type ErrorResponse = {
      * - `meta_ad_consent_required`: the Page or Instagram owner chose Meta without ads or less personalized ads (subcode 3858231, 3858412).
      * - `instagram_account_restricted`: Meta restricted the Instagram account the ad runs as (subcode 2207070).
      * - `insufficient_permissions`: the ad account cannot use the Instagram account, or the Facebook user has no advertiser permission on the Page (subcode 1815199, 1815202, 1885499, 1341012, and the Advertise permission case below).
-     * - `whatsapp_number_not_linked`: the WhatsApp number is no longer linked to the Page (subcode 2446880).
+     * - `whatsapp_number_not_linked`: the WhatsApp number is no longer linked to the Page (subcode 2446880), or the Page has no verified WhatsApp Business number (subcode 2446125, also returned when pausing an existing click-to-WhatsApp ad; pause its ad set instead).
      * - `invalid_targeting`: Meta refused the audience or a placement (subcode 1487079, 1870247, 2909035, 1870189, 1870188, 1487756, 1487843, 2490562).
      * - `post_not_boostable`: Meta does not allow the post to be promoted (subcode 2446187, 2875030, 1487472).
      * - `budget_too_low`: the budget is below Meta's minimum, which `platformError.error_user_msg` states (subcode 1885272).
