@@ -71269,6 +71269,15 @@ export type ListCampaignResultMetricsResponse = ({
 
 export type ListCampaignResultMetricsError = (ErrorResponse);
 
+export type ListCampaignResultConversionActionsResponse = ({
+    conversionActions: Array<{
+        id: string;
+        name: string;
+    }>;
+});
+
+export type ListCampaignResultConversionActionsError = (ErrorResponse);
+
 export type SetCampaignResultMetricData = {
     body: {
         label: string;

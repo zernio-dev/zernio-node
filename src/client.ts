@@ -857,6 +857,7 @@ import {
   listCampaignParticipants,
   listCampaignPayables,
   listCampaignPayoutBatches,
+  listCampaignResultConversionActions,
   listCampaignResultMetrics,
   listCampaignResults,
   listCampaignSamples,
@@ -3022,6 +3023,7 @@ export class Zernio {
     getCampaignResultProfit: this._bind(getCampaignResultProfit),
     setCampaignResultProfit: this._bind(setCampaignResultProfit),
     listCampaignResultMetrics: this._bind(listCampaignResultMetrics),
+    listCampaignResultConversionActions: this._bind(listCampaignResultConversionActions),
     setCampaignResultMetric: this._bind(setCampaignResultMetric),
     deleteCampaignResultMetric: this._bind(deleteCampaignResultMetric),
   };

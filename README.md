@@ -655,6 +655,7 @@ try {
 ### Ad Campaign Results
 | Method | Description |
 |--------|-------------|
+| `adCampaignResults.listCampaignResultConversionActions()` | List Google conversion actions for formulas |
 | `adCampaignResults.listCampaignResultMetrics()` | List your result metrics |
 | `adCampaignResults.listCampaignResults()` | List your results per campaign |
 | `adCampaignResults.getCampaignResultEvents()` | List the events that count as campaign results |
