@@ -92085,6 +92085,111 @@ export type RemovePartnershipApprovedCreatorResponse = ({
 
 export type RemovePartnershipApprovedCreatorError = (ErrorResponse | unknown);
 
+export type ListPartnershipCreatorPostsData = {
+    query: {
+        /**
+         * Zernio SocialAccount ID.
+         */
+        accountId: string;
+    };
+};
+
+export type ListPartnershipCreatorPostsResponse = ({
+    posts?: Array<{
+        id?: string;
+        permalink?: string;
+        caption?: string;
+        mediaType?: string;
+        thumbnailUrl?: string;
+        publishedAt?: string;
+    }>;
+});
+
+export type ListPartnershipCreatorPostsError = (ErrorResponse | unknown);
+
+export type CreatePartnershipAdCodeData = {
+    body: {
+        accountId: string;
+        /**
+         * Instagram media ID of one of the creator account posts.
+         */
+        mediaId: string;
+    };
+};
+
+export type CreatePartnershipAdCodeResponse = ({
+    mediaId?: string;
+    adCode?: string;
+});
+
+export type CreatePartnershipAdCodeError = (ErrorResponse | unknown);
+
+export type DeletePartnershipAdCodeData = {
+    query: {
+        /**
+         * Zernio SocialAccount ID.
+         */
+        accountId: string;
+        /**
+         * Instagram media ID of one of the creator account posts.
+         */
+        mediaId: string;
+    };
+};
+
+export type DeletePartnershipAdCodeResponse = ({
+    mediaId?: string;
+    deleted?: boolean;
+});
+
+export type DeletePartnershipAdCodeError = (ErrorResponse | unknown);
+
+export type ListPartnershipBoostAccessData = {
+    query: {
+        /**
+         * Zernio SocialAccount ID.
+         */
+        accountId: string;
+        /**
+         * Instagram media ID of one of the creator account posts.
+         */
+        mediaId: string;
+    };
+};
+
+export type ListPartnershipBoostAccessResponse = ({
+    mediaId?: string;
+    sponsorIds?: Array<(string)>;
+});
+
+export type ListPartnershipBoostAccessError = (ErrorResponse | unknown);
+
+export type SetPartnershipBoostAccessData = {
+    body: {
+        accountId: string;
+        /**
+         * Instagram media ID of one of the creator account posts.
+         */
+        mediaId: string;
+        brandUsername: string;
+        /**
+         * True lets the brand boost the post, false withdraws it.
+         */
+        allowed: boolean;
+    };
+};
+
+export type SetPartnershipBoostAccessResponse = ({
+    mediaId?: string;
+    /**
+     * Instagram account ID of the brand.
+     */
+    sponsorId?: string;
+    allowed?: boolean;
+});
+
+export type SetPartnershipBoostAccessError = (ErrorResponse | unknown);
+
 export type PrepareMediaData = {
     body: {
         /**

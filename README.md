@@ -763,7 +763,10 @@ try {
 | `adCreatives.listAdVideos()` | Ad video library |
 | `adCreatives.listPartnershipAdContent()` | List partnership ad content |
 | `adCreatives.listPartnershipAdPermissions()` | List partnership permissions |
+| `adCreatives.listPartnershipBoostAccess()` | List brands allowed to boost a post |
+| `adCreatives.listPartnershipCreatorPosts()` | List creator posts |
 | `adCreatives.createAdCreative()` | Create a standalone creative |
+| `adCreatives.createPartnershipAdCode()` | Create a partnership ad code |
 | `adCreatives.getAdCreative()` | Creative details |
 | `adCreatives.getAdMedia()` | Direct video and image URLs for an ad |
 | `adCreatives.getAdPreviews()` | Render previews of an existing ad |
@@ -771,11 +774,13 @@ try {
 | `adCreatives.updateAdCreative()` | Rename a creative |
 | `adCreatives.deleteAdCreative()` | Delete a creative |
 | `adCreatives.deleteAdVideo()` | Delete an ad video |
+| `adCreatives.deletePartnershipAdCode()` | Delete a partnership ad code |
 | `adCreatives.approvePartnershipCreator()` | Approve a creator |
 | `adCreatives.checkPartnershipApprovedCreators()` | Check approved creators |
 | `adCreatives.generateAdPreviews()` | Render pre-create ad previews |
 | `adCreatives.removePartnershipApprovedCreator()` | Remove an approved creator |
 | `adCreatives.setPartnershipAdPermission()` | Set partnership permission |
+| `adCreatives.setPartnershipBoostAccess()` | Allow or stop a brand boosting a post |
 | `adCreatives.uploadAdImage()` | Upload an ad image from base64 |
 | `adCreatives.uploadAdVideo()` | Upload an ad video |
 

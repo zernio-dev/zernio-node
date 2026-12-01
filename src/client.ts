@@ -216,6 +216,7 @@ import {
   createMessagingAd,
   createMicrosoftOrgConnection,
   createOAuthApp,
+  createPartnershipAdCode,
   createPayeeOnboardingLink,
   createPhoneNumberKycLink,
   createPhoneNumberPortIn,
@@ -336,6 +337,7 @@ import {
   deleteMessengerMenu,
   deleteOAuthApp,
   deleteOrgConnection,
+  deletePartnershipAdCode,
   deletePhoneNumberStockWatch,
   deletePost,
   deleteProfile,
@@ -960,6 +962,8 @@ import {
   listPageUsers,
   listPartnershipAdContent,
   listPartnershipAdPermissions,
+  listPartnershipBoostAccess,
+  listPartnershipCreatorPosts,
   listPayees,
   listPhoneNumberCountries,
   listPhoneNumberPortIns,
@@ -1212,6 +1216,7 @@ import {
   setMessengerIceBreakers,
   setMessengerMenu,
   setPartnershipAdPermission,
+  setPartnershipBoostAccess,
   setPostCommentsEnabled,
   setRedditPostFlair,
   setTagNewAds,
@@ -3043,6 +3048,11 @@ export class Zernio {
     checkPartnershipApprovedCreators: this._bind(checkPartnershipApprovedCreators),
     approvePartnershipCreator: this._bind(approvePartnershipCreator),
     removePartnershipApprovedCreator: this._bind(removePartnershipApprovedCreator),
+    listPartnershipCreatorPosts: this._bind(listPartnershipCreatorPosts),
+    createPartnershipAdCode: this._bind(createPartnershipAdCode),
+    deletePartnershipAdCode: this._bind(deletePartnershipAdCode),
+    listPartnershipBoostAccess: this._bind(listPartnershipBoostAccess),
+    setPartnershipBoostAccess: this._bind(setPartnershipBoostAccess),
   };
 
   /**
@@ -3915,6 +3925,16 @@ export class Zernio {
     approvePartnershipCreator: this._bind(approvePartnershipCreator),
     /** @deprecated Use `zernio.adcreatives.removePartnershipApprovedCreator` instead. */
     removePartnershipApprovedCreator: this._bind(removePartnershipApprovedCreator),
+    /** @deprecated Use `zernio.adcreatives.listPartnershipCreatorPosts` instead. */
+    listPartnershipCreatorPosts: this._bind(listPartnershipCreatorPosts),
+    /** @deprecated Use `zernio.adcreatives.createPartnershipAdCode` instead. */
+    createPartnershipAdCode: this._bind(createPartnershipAdCode),
+    /** @deprecated Use `zernio.adcreatives.deletePartnershipAdCode` instead. */
+    deletePartnershipAdCode: this._bind(deletePartnershipAdCode),
+    /** @deprecated Use `zernio.adcreatives.listPartnershipBoostAccess` instead. */
+    listPartnershipBoostAccess: this._bind(listPartnershipBoostAccess),
+    /** @deprecated Use `zernio.adcreatives.setPartnershipBoostAccess` instead. */
+    setPartnershipBoostAccess: this._bind(setPartnershipBoostAccess),
     /** @deprecated Use `zernio.adaudiences.listMetaSavedAudiences` instead. */
     listMetaSavedAudiences: this._bind(listMetaSavedAudiences),
     /** @deprecated Use `zernio.adaudiences.getMetaSavedAudience` instead. */
