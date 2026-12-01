@@ -84064,7 +84064,7 @@ export type CreateAdAudienceData = {
      */
     engagementSource?: 'page' | 'instagram' | 'video';
     /**
-     * Required for meta_engagement: the Page / IG account / video id.
+     * Required for meta_engagement: the Page / IG account / video id, as a string (a JSON number above 2^53 is rounded before it reaches Zernio). For `video` without a `rule` it must be all digits.
      */
     sourceId?: string;
     /**
