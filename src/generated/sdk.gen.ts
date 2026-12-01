@@ -17223,7 +17223,7 @@ export const deleteAdSet = <ThrowOnError extends boolean = false>(options: Optio
  * Read an ad group's targeting and schedule
  * Shows a Reddit ad group's live targeting and schedule in the same shape PUT /v1/ads/ad-sets/{adSetId} takes, so you can prefill an editor.
  *
- * It is read live from the platform on every call. Reddit and Amazon only; every other platform returns 501.
+ * It is read live from the platform on every call. Reddit, Amazon, Snapchat and LinkedIn; every other platform returns 501.
  *
  * ### How fields come back
  *
@@ -17235,6 +17235,19 @@ export const deleteAdSet = <ThrowOnError extends boolean = false>(options: Optio
  * ### Amazon
  *
  * On Amazon it reads the ad group's live targets and negative targets in Amazon's own expression shape: `targeting` is `{ product, targets, negativeTargets }`, each target with `targetId`, `state`, `expressionType`, `expression` and `bid`. Keywords are read through `GET /v1/ads/keywords`. Editing Amazon targets is not available yet.
+ *
+ * ### LinkedIn
+ *
+ * On LinkedIn the ad set is the LinkedIn campaign. `targeting` comes back in the shape `PUT /v1/ads/{adId}` takes as `targeting` for any ad in the ad set, and sending it back leaves the campaign's targeting unchanged.
+ *
+ * - Countries `countries` accepts come back as ISO codes. Every other location, including a country without a built-in code, comes back under `regions` as `{ key }` with the LinkedIn geo URN. Excluded locations map to `excludedLocations.countries` only when every one is such a country, otherwise they stay in `unmappedTargeting`.
+ * - Industries, company sizes, seniorities, job functions, job titles, skills, interests and behaviors come back as LinkedIn URNs, which an update takes as they are.
+ * - `ageMin` / `ageMax` cover LinkedIn's age buckets (no `ageMax` when the oldest bucket is included). `languages` are ISO 639-1 codes. `audienceInclude` / `audienceExclude` are ad segment ids, retargeting and list audiences alike.
+ * - Targeting the fields cannot rebuild exactly (other facets, OR groups that mix facets, an age span with a gap, profile locations) comes back verbatim under `unmappedTargeting` and is never in `targeting`. An update keeps it.
+ *
+ * `creatives` lists the ad set's ads, each with `platformAdId` (usable as `{adId}`), its LinkedIn `status`, and `creative` in the shape `PUT /v1/ads/{adId}` takes.
+ *
+ * `creative` is null for formats the creative update cannot rebuild (carousel, document, event, text, lead-gen and other ads). `imageUrl` and `videoUrl` are LinkedIn's signed download links, which expire: download the media before sending it back.
  *
  */
 export const getAdSetTargeting = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<GetAdSetTargetingData, ThrowOnError>) => {
@@ -20570,7 +20583,8 @@ export const replaceGoogleListingGroupFilters = <ThrowOnError extends boolean = 
  *
  * LinkedIn creates an ad backed by a Direct Sponsored Content "dark post" authored by a Company Page (see `organizationId`). An `imageUrl` with `linkUrl` publishes an article link ad by default; set `platformSpecificData.imageLinkFormat: "single_image"` for a Single Image Ad. A `video` publishes a Single Video Ad.
  *
- * - Supported goals: engagement, traffic, awareness, and video_views.
+ * - Supported goals: engagement, traffic, awareness, video_views, lead_generation, job_applicants and conversions.
+ * - `conversions` creates a `WEBSITE_CONVERSION` campaign; `platformSpecificData.conversionRuleIds` links your conversion rules to it.
  * - Video ads use the `video` field; video_views requires a video.
  * - Traffic ads require `linkUrl`.
  *

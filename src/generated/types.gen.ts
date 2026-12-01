@@ -17864,7 +17864,8 @@ export type LinkedInAdsPlatformData = {
      *
      * - `awareness`: `MAX_IMPRESSION`.
      * - `video_views`: `MAX_VIDEO_VIEW`.
-     * - Every other goal: `MAX_CLICK`. That includes `lead_generation` and `conversions`, because `MAX_LEAD` and `MAX_CONVERSION` need a lead gen form or a conversion rule that neither creation flow attaches.
+     * - `lead_generation`: `MAX_LEAD`.
+     * - Every other goal: `MAX_CLICK`. That includes `conversions`, because `MAX_CONVERSION` needs a conversion rule on the campaign and `conversionRuleIds` are linked only after the campaign is created.
      *
      * The default applies only to `SPONSORED_UPDATES` campaigns (every boost, and the image, video and carousel standalone ads), never to the `TEXT_AD`, `DYNAMIC` and `SPONSORED_INMAILS` campaigns the other creative formats produce.
      *
@@ -17888,6 +17889,13 @@ export type LinkedInAdsPlatformData = {
      * Restrict delivery to Connected TV inventory.
      */
     connectedTelevisionOnly?: boolean;
+    /**
+     * LinkedIn conversion rules (ids or `urn:lla:llaPartnerConversion:N` URNs, as listed by GET /v1/ads/conversions/destinations) linked to the Campaign that POST /v1/ads/create makes for `goal: "conversions"`. Optional: without it the campaign is created with no conversion, as LinkedIn allows.
+     *
+     * If LinkedIn refuses a rule, nothing is created and the 400 names it. Returns 400 on another goal, when attaching to an existing Campaign (`adSetId`) and on boost.
+     *
+     */
+    conversionRuleIds?: Array<(string)>;
     /**
      * LinkedIn shape of an `imageUrl` with `linkUrl` ad on POST /v1/ads/create.
      *
@@ -73471,7 +73479,7 @@ export type DeleteAdSetError = (ErrorResponse | unknown);
 export type GetAdSetTargetingData = {
     path: {
         /**
-         * Reddit ad group ID
+         * Reddit ad group ID, or the LinkedIn campaign ID
          */
         adSetId: string;
     };
@@ -73479,7 +73487,7 @@ export type GetAdSetTargetingData = {
         /**
          * Disambiguates when the same adSetId string exists on more than one connected platform.
          */
-        platform?: 'reddit' | 'amazon' | 'snapchat';
+        platform?: 'reddit' | 'amazon' | 'snapchat' | 'linkedin';
     };
 };
 
@@ -73497,6 +73505,54 @@ export type GetAdSetTargetingResponse = ({
      * The ad group's end_time, null when it runs continuously.
      */
     endDate?: (string) | null;
+    /**
+     * LinkedIn only. Live targeting facets `targeting` cannot express, in LinkedIn's targetingCriteria shape (`include.and` OR clauses, `exclude.or`). Null when everything maps.
+     */
+    unmappedTargeting?: {
+        include?: {
+            and?: Array<{
+                or?: {
+                    [key: string]: Array<(string)>;
+                };
+            }>;
+        };
+        exclude?: {
+            or?: {
+                [key: string]: Array<(string)>;
+            };
+        };
+    } | null;
+    /**
+     * LinkedIn only. The ad set's ads, read live.
+     */
+    creatives?: Array<{
+        /**
+         * The LinkedIn creative id, accepted as {adId}.
+         */
+        platformAdId?: string;
+        /**
+         * LinkedIn's intendedStatus, e.g. ACTIVE, PAUSED, DRAFT.
+         */
+        status?: (string) | null;
+        /**
+         * The creative fields PUT /v1/ads/{adId} takes. Null for a format the creative update cannot rebuild.
+         */
+        creative?: {
+            headline?: string;
+            body?: string;
+            description?: string;
+            callToAction?: string;
+            linkUrl?: string;
+            /**
+             * Signed LinkedIn download link; it expires.
+             */
+            imageUrl?: string;
+            /**
+             * Signed LinkedIn download link; it expires.
+             */
+            videoUrl?: string;
+        } | null;
+    }>;
 });
 
 export type GetAdSetTargetingError = (ErrorResponse | unknown);
@@ -80591,7 +80647,8 @@ export type CreateStandaloneAdData = {
          * - `engagement`, `traffic`, `awareness`, `video_views`: standalone Direct Sponsored Content ads. `traffic` requires `linkUrl`; `video_views` requires `video`.
          * - `lead_generation`: requires `leadGenFormId` (an adForm ID from POST /v1/ads/lead-forms). Sets the campaign objective to MAX_LEAD and the creative's `leadgenCallToAction` destination to `urn:li:adForm:{id}`.
          * - `job_applicants`: requires a `platformSpecificData.jobs` creative.
-         * - `conversions` or promoting an existing post: use POST /v1/ads/boost.
+         * - `conversions`: a `WEBSITE_CONVERSION` campaign. Optional `platformSpecificData.conversionRuleIds` links your conversion rules to it.
+         * - Promoting an existing post: use POST /v1/ads/boost.
          *
          * **OpenAI Ads**
          *
