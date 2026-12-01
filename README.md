@@ -662,6 +662,7 @@ try {
 | `adCampaignResults.getCampaignResultsTotals()` | Get your results totals |
 | `adCampaignResults.getCampaignResultsUpload()` | Check a results upload |
 | `adCampaignResults.getTagNewAds()` | Get the Tag new ads setting |
+| `adCampaignResults.deleteCampaignResultMetric()` | Delete a formula |
 | `adCampaignResults.setCampaignResultEvents()` | Choose the events that count as campaign results |
 | `adCampaignResults.setCampaignResultMetric()` | Name a result metric or define a formula |
 | `adCampaignResults.setCampaignResultProfit()` | Set your margin and cost per order |

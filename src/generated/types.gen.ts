@@ -19175,6 +19175,18 @@ export type MetaLeadForm = {
 
 export type style = 'LIST_STYLE' | 'PARAGRAPH_STYLE';
 
+/**
+ * Meta messaging add-on, sent as `asset_feed_spec.message_extensions`.
+ */
+export type MetaMessageExtensions = [
+    {
+        /**
+         * The messaging app the add-on button opens.
+         */
+        type: 'whatsapp';
+    }
+];
+
 export type MetaPageOwnership = {
     /**
      * Facebook Page id.
@@ -23683,6 +23695,27 @@ export type ThreadsPlatformData = {
         content?: string;
         mediaItems?: Array<MediaItem>;
     }>;
+};
+
+/**
+ * TikTok options for platformSpecificData on POST /v1/ads/boost and /v1/ads/create. Unknown keys are rejected, not dropped.
+ */
+export type TikTokAdsPlatformData = {
+    /**
+     * The apps the new ad group delivers on (TikTok `placement_type: PLACEMENT_TYPE_NORMAL` with these `placements`). Omit it for automatic placements, the default.
+     *
+     * - `PLACEMENT_TIKTOK`: TikTok.
+     * - `PLACEMENT_PANGLE`: TikTok Ad Network (formerly Pangle). Leave it out to keep ads off third-party apps.
+     * - `PLACEMENT_GLOBAL_APP_BUNDLE`: News Feed App Series (CapCut, Fizzo).
+     *
+     * Rules:
+     *
+     * - A 400 with `smartPlus: true` (Smart+ picks its own placements) and with `adSetId` (change an existing ad group with PUT /v1/ads/ad-sets/{adSetId}).
+     * - `targeting.behaviors` works only with TikTok as the sole placement, so it takes only `["PLACEMENT_TIKTOK"]` (400 otherwise). Without this field, behaviors still pin the ad group to TikTok.
+     * - TikTok may refuse a placement for an objective (Product Sales runs on TikTok only); its error is returned as is.
+     *
+     */
+    placements?: Array<('PLACEMENT_TIKTOK' | 'PLACEMENT_PANGLE' | 'PLACEMENT_GLOBAL_APP_BUNDLE')>;
 };
 
 export type TikTokAdsPlatformQueryBody = {
@@ -71231,6 +71264,18 @@ export type SetCampaignResultMetricResponse = ({
 
 export type SetCampaignResultMetricError = (ErrorResponse);
 
+export type DeleteCampaignResultMetricData = {
+    path: {
+        key: string;
+    };
+};
+
+export type DeleteCampaignResultMetricResponse = (void);
+
+export type DeleteCampaignResultMetricError = (ErrorResponse | {
+    error?: string;
+});
+
 export type ListAdCampaignsData = {
     query?: {
         /**
@@ -73216,10 +73261,21 @@ export type UpdateAdSetData = {
         valueRulesApplied?: boolean;
         /**
          * Platform-specific post-launch delivery settings. The platform is implied by the
-         * `platform` body param. Meta only; other platforms return 400. Unknown keys are rejected.
+         * `platform` body param. Meta and TikTok (`placements` only); other platforms return 400. Unknown keys are rejected.
          *
          */
         platformSpecificData?: {
+            /**
+             * TikTok only. Changes the ad group's placements with TikTok's `/adgroup/update/`.
+             *
+             * - **A list:** the ad group delivers only on those apps (`placement_type: PLACEMENT_TYPE_NORMAL`). Send `["PLACEMENT_TIKTOK", "PLACEMENT_GLOBAL_APP_BUNDLE"]` to drop TikTok Ad Network (Pangle).
+             * - **`null`:** returns the ad group to automatic placements.
+             * - **Omitted:** placements are left as they are.
+             *
+             * A 400 on a Smart+ ad group, which picks its own placements. The response echoes it as `placements`. TikTok refuses placements other than TikTok alone on an ad group with behavior targeting; its error is returned as is. Read the current value from `nativeSettings` on `GET /v1/ads/ad-sets?live=true`.
+             *
+             */
+            placements?: Array<('PLACEMENT_TIKTOK' | 'PLACEMENT_PANGLE' | 'PLACEMENT_GLOBAL_APP_BUNDLE')> | null;
             /**
              * Meta ad-set optimization_goal (e.g. OFFSITE_CONVERSIONS, LANDING_PAGE_VIEWS).
              *
@@ -74074,6 +74130,10 @@ export type UpdateAdData = {
              */
             promotion?: MetaPromotion;
             creativeFeatures?: MetaCreativeFeatures;
+            /**
+             * Meta only. Rebuilds the creative with this messaging add-on and repoints the ad at it. A rebuild that does not send it keeps the add-on the creative already has. Returns 400 with `existingCreativeId` or on another network.
+             */
+            messageExtensions?: MetaMessageExtensions;
             /**
              * Meta catalog template ads only. Rebuilds the creative with this `template_data.format_option` (same mapping as on create) and repoints the ad at the new creative.
              *
@@ -79018,7 +79078,7 @@ export type GetAdAccountLiveEntitiesData = {
          */
         accountId: string;
         /**
-         * Meta ad account id (act_<n>) or TikTok advertiser id (digits).
+         * Meta ad account id (act_<n>), TikTok advertiser id (digits) or Pinterest ad account id (digits).
          */
         adAccountId: string;
         /**
@@ -79037,7 +79097,9 @@ export type GetAdAccountLiveEntitiesData = {
          * Comma-separated Meta `effective_status` values to keep: ACTIVE, PAUSED, IN_PROCESS,
          * WITH_ISSUES, DELETED, ARCHIVED, and CAMPAIGN_PAUSED (ad sets only; the campaigns level
          * ignores it). Defaults to every status except DELETED and ARCHIVED. An unknown value is a 400.
-         * TikTok takes a single value: ACTIVE, PAUSED or DELETED (see the description).
+         *
+         * TikTok takes a single value: ACTIVE, PAUSED or DELETED. Pinterest takes ACTIVE, PAUSED
+         * and ARCHIVED (see the description).
          */
         status?: string;
     };
@@ -79046,7 +79108,7 @@ export type GetAdAccountLiveEntitiesData = {
 export type GetAdAccountLiveEntitiesResponse = ({
     accountId?: string;
     adAccountId?: string;
-    platform?: 'facebook' | 'tiktok';
+    platform?: 'facebook' | 'tiktok' | 'pinterest';
     /**
      * ISO 4217 code every budget and bid amount is expressed in.
      */
@@ -79097,13 +79159,23 @@ export type GetAdAccountLiveEntitiesResponse = ({
          */
         budgetRemaining?: (number) | null;
         /**
-         * Campaign spending limit (Meta `spend_cap`) in whole units of `currency`. Null when none is set, and always on TikTok.
+         * Campaign spending limit in whole units of `currency` (Meta `spend_cap`; Pinterest's spend cap on a campaign without campaign budget optimization). Null when none is set, and always on TikTok.
          */
         spendCap?: (number) | null;
         /**
-         * Meta `bid_strategy`, set on campaigns with a campaign budget. Null on TikTok.
+         * Meta `bid_strategy`, set on campaigns with a campaign budget. Null on TikTok and Pinterest.
          */
         bidStrategy?: (string) | null;
+        /**
+         * Pinterest only: the campaign's run dates. Null when Pinterest reports none; absent on Meta and TikTok, where the dates live on the ad sets.
+         */
+        schedule?: {
+            startDate?: string;
+            /**
+             * Absent when the campaign runs until it is stopped.
+             */
+            endDate?: string;
+        } | null;
     }>;
     /**
      * Absent when `level=campaign`.
@@ -79813,8 +79885,8 @@ export type BoostPostData = {
         /**
          * Platform-specific options. The platform is derived from `accountId`;
          * sending options for a different platform returns a 400. LinkedIn
-         * (campaign bidding and delivery controls) and Meta (the bid trio)
-         * have options today.
+         * (campaign bidding and delivery controls), Meta (the bid trio) and
+         * TikTok (`placements`) have options today.
          *
          * **Meta**: `bidStrategy`, `bidAmount` and `roasAverageFloor` may be
          * sent here instead of at the root, which is the preferred home going forward.
@@ -79822,7 +79894,7 @@ export type BoostPostData = {
          * (`mutually_exclusive_fields`).
          *
          */
-        platformSpecificData?: (LinkedInAdsPlatformData | MetaAdsPlatformData);
+        platformSpecificData?: (LinkedInAdsPlatformData | MetaAdsPlatformData | TikTokAdsPlatformData);
         /**
          * Meta only, except `pixelId`, which also picks the Reddit pixel of the new ad group (`promotedObject.pixelId` wins when both are sent). Tracking specs (pixel, URL tags).
          */
@@ -80641,6 +80713,10 @@ export type CreateStandaloneAdData = {
              */
             callToAction?: string;
         }>;
+        /**
+         * Meta only. Adds a messaging add-on to each new creative, for example a WhatsApp button on a website or traffic ad (Meta's `asset_feed_spec.message_extensions`). The Page must have a WhatsApp number connected. Returns 400 with `existingCreativeId` or on another network.
+         */
+        messageExtensions?: MetaMessageExtensions;
         /**
          * Meta only. Multi-advertiser ads: whether Meta may show this ad alongside other advertisers' in one unit. Meta auto-enrols since Aug 2024, so send OPT_OUT to leave. It is a top-level creative field, NOT a `creativeFeatures` key, and Meta rejects it there.
          */
@@ -81782,7 +81858,7 @@ export type CreateStandaloneAdData = {
          */
         valueRulesApplied?: boolean;
         /**
-         * Platform-specific options. The platform is derived from `accountId`; options for a different platform return a 400. LinkedIn (campaign bidding and delivery controls), Meta (the bid trio) Amazon Ads (required: the ad product, products, creative and targeting) and AppLovin (the campaign and creative set) have options today.
+         * Platform-specific options. The platform is derived from `accountId`; options for a different platform return a 400. LinkedIn (campaign bidding and delivery controls), Meta (the bid trio), Amazon Ads (required: the ad product, products, creative and targeting), AppLovin (the campaign and creative set) and TikTok (`placements`, see `TikTokAdsPlatformData`) have options today.
          *
          * **Amazon Ads**: see `AmazonAdsPlatformData`. Amazon has no dry run, so `validateOnly` returns a 501.
          *
@@ -81799,7 +81875,7 @@ export type CreateStandaloneAdData = {
          * - `dailyMinSpendTarget` / `lifetimeMinSpendTarget` set the new ad set's minimum spend and live here only; also rejected in `adSetId` attach mode.
          *
          */
-        platformSpecificData?: (LinkedInAdsPlatformData | MetaAdsPlatformData | AmazonAdsPlatformData | AppLovinAdsPlatformData);
+        platformSpecificData?: (LinkedInAdsPlatformData | MetaAdsPlatformData | AmazonAdsPlatformData | AppLovinAdsPlatformData | TikTokAdsPlatformData);
         /**
          * Legal entity that benefits from the ad. Required when targeting EU users
          * (EU DSA, Article 26). Optional if the ad account has a default beneficiary:

@@ -294,6 +294,7 @@ import {
   deleteBusinessAgentUiSkill,
   deleteBusinessAgentWebsite,
   deleteCalendarEvent,
+  deleteCampaignResultMetric,
   deleteCommentAutomation,
   deleteCommerceCatalogSync,
   deleteCommerceCollection,
@@ -3022,6 +3023,7 @@ export class Zernio {
     setCampaignResultProfit: this._bind(setCampaignResultProfit),
     listCampaignResultMetrics: this._bind(listCampaignResultMetrics),
     setCampaignResultMetric: this._bind(setCampaignResultMetric),
+    deleteCampaignResultMetric: this._bind(deleteCampaignResultMetric),
   };
 
   /**
