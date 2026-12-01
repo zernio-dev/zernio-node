@@ -23673,6 +23673,10 @@ export type TelegramPlatformData = {
      * Protect message content from forwarding and saving
      */
     protectContent?: boolean;
+    /**
+     * Forum topic (message thread) id to post into, in a supergroup with topics.
+     */
+    messageThreadId?: number;
 };
 
 /**
