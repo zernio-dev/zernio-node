@@ -24309,7 +24309,7 @@ export type TrackingSiteConsentMode = 'eu_opt_in' | 'opt_in' | 'opt_out';
  */
 export type TrackingSitePeriodTotals = {
     /**
-     * Page views without bots.
+     * Page views without bots or hits held as suspicious.
      */
     visits?: number;
     /**
@@ -24317,11 +24317,15 @@ export type TrackingSitePeriodTotals = {
      */
     bots?: number;
     /**
+     * Hits of any event held as suspicious (an automated browser, or a form bot that filled a hidden field), bots aside: stored, never sent to ad platforms and never counted in `visits`, `purchases`, `leads` or `checkouts`.
+     */
+    held?: number;
+    /**
      * Page views with ad storage consent, at most `visits`.
      */
     consented?: number;
     /**
-     * Purchases recorded on the site.
+     * Purchases recorded on the site without hits held as suspicious.
      */
     purchases?: number;
     /**
@@ -24329,11 +24333,11 @@ export type TrackingSitePeriodTotals = {
      */
     recovered?: number;
     /**
-     * Leads recorded on the site without bots.
+     * Leads recorded on the site without bots or hits held as suspicious.
      */
     leads?: number;
     /**
-     * Checkouts started on the site without bots.
+     * Checkouts started on the site without bots or hits held as suspicious.
      */
     checkouts?: number;
 };
