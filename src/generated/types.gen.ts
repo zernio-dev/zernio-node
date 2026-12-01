@@ -59781,8 +59781,17 @@ export type CreateVoiceWebSessionResponse = ({
 
 export type CreateVoiceWebSessionError = (ErrorResponse | unknown);
 
+export type CreateVoiceWebInboundSessionData = {
+    body?: {
+        /**
+         * The phone number to ring this browser for (the `id` from GET /v1/phone-numbers). Required with an API key or OAuth token.
+         */
+        phoneNumberId?: string;
+    };
+};
+
 export type CreateVoiceWebInboundSessionResponse = ({
-    enabled?: boolean;
+    enabled: boolean;
     /**
      * Login token for the browser WebRTC SDK. Present when enabled.
      */
@@ -59790,7 +59799,9 @@ export type CreateVoiceWebInboundSessionResponse = ({
     sdk?: string;
 });
 
-export type CreateVoiceWebInboundSessionError = (ErrorResponse | unknown);
+export type CreateVoiceWebInboundSessionError = (ErrorResponse | unknown | {
+    error?: string;
+});
 
 export type DialVoiceWebCallData = {
     body: {
@@ -64704,7 +64715,7 @@ export type EnableVoiceOnNumberData = {
          */
         forwardTo?: string;
         /**
-         * Ring the owner's open Zernio dashboard tabs first (registered via POST /v1/voice/calls/web/inbound). Unanswered after 20 seconds, declined, or with no tab open, the call takes the forward destination, else voicemail. Superseded by an active IVR.
+         * Ring the browsers registered via POST /v1/voice/calls/web/inbound first: the number's own (registered with its phoneNumberId) and the owner's open Zernio dashboard tabs. Unanswered after 20 seconds, declined, or with no tab open, the call takes the forward destination, else voicemail. Superseded by an active IVR.
          */
         ringInBrowser?: boolean;
         recordingEnabled?: boolean;
