@@ -4664,6 +4664,14 @@ export type AuthProviderError = {
 export type Automation = (AdRuleAutomationDefinition & AutomationRecord & {
     kind?: "ad_rule";
     graph?: AutomationGraph;
+    /**
+     * The IANA timezone `trigger.times` and `trigger.quietHours` run in. `UTC` when the ad account has no stored timezone. Null when the trigger has neither (an interval alone).
+     */
+    timezone: (string) | null;
+    /**
+     * `ad_account` when `timezone` is the ad account's own timezone, `default_utc` when the ad account has none stored so the schedule runs in UTC. Null with a null `timezone`.
+     */
+    timezoneSource: ('ad_account' | 'default_utc') | null;
 }) | (EventAutomationDefinition & AutomationRecord & {
     kind?: "event";
     graph?: AutomationGraph;
@@ -4711,6 +4719,11 @@ export type Automation = (AdRuleAutomationDefinition & AutomationRecord & {
      */
     platform: string;
 });
+
+/**
+ * `ad_account` when `timezone` is the ad account's own timezone, `default_utc` when the ad account has none stored so the schedule runs in UTC. Null with a null `timezone`.
+ */
+export type timezoneSource = 'ad_account' | 'default_utc';
 
 export type AutomationAction = AutomationActionResult & {
     id: string;
