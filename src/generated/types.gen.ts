@@ -92013,6 +92013,78 @@ export type SetPartnershipAdPermissionResponse = ({
 
 export type SetPartnershipAdPermissionError = (ErrorResponse | unknown);
 
+export type CheckPartnershipApprovedCreatorsData = {
+    query: {
+        /**
+         * Zernio SocialAccount ID.
+         */
+        accountId: string;
+        /**
+         * Comma-separated creator usernames, between 1 and 25.
+         */
+        creatorUsernames: string;
+    };
+};
+
+export type CheckPartnershipApprovedCreatorsResponse = ({
+    creators?: Array<{
+        username?: string;
+        /**
+         * Instagram account ID. Null when Instagram cannot find a professional account with that username.
+         */
+        id?: (string) | null;
+        approved?: boolean;
+    }>;
+});
+
+export type CheckPartnershipApprovedCreatorsError = (ErrorResponse | unknown);
+
+export type ApprovePartnershipCreatorData = {
+    body: {
+        accountId: string;
+        creatorUsername: string;
+    };
+};
+
+export type ApprovePartnershipCreatorResponse = ({
+    creator?: {
+        username?: string;
+        /**
+         * Instagram account ID. Null when Instagram cannot find a professional account with that username.
+         */
+        id?: (string) | null;
+        approved?: boolean;
+    };
+});
+
+export type ApprovePartnershipCreatorError = (ErrorResponse | unknown);
+
+export type RemovePartnershipApprovedCreatorData = {
+    query: {
+        /**
+         * Zernio SocialAccount ID.
+         */
+        accountId: string;
+        /**
+         * Username of the creator to remove.
+         */
+        creatorUsername: string;
+    };
+};
+
+export type RemovePartnershipApprovedCreatorResponse = ({
+    creator?: {
+        username?: string;
+        /**
+         * Instagram account ID. Null when Instagram cannot find a professional account with that username.
+         */
+        id?: (string) | null;
+        approved?: boolean;
+    };
+});
+
+export type RemovePartnershipApprovedCreatorError = (ErrorResponse | unknown);
+
 export type PrepareMediaData = {
     body: {
         /**

@@ -771,7 +771,10 @@ try {
 | `adCreatives.updateAdCreative()` | Rename a creative |
 | `adCreatives.deleteAdCreative()` | Delete a creative |
 | `adCreatives.deleteAdVideo()` | Delete an ad video |
+| `adCreatives.approvePartnershipCreator()` | Approve a creator |
+| `adCreatives.checkPartnershipApprovedCreators()` | Check approved creators |
 | `adCreatives.generateAdPreviews()` | Render pre-create ad previews |
+| `adCreatives.removePartnershipApprovedCreator()` | Remove an approved creator |
 | `adCreatives.setPartnershipAdPermission()` | Set partnership permission |
 | `adCreatives.uploadAdImage()` | Upload an ad image from base64 |
 | `adCreatives.uploadAdVideo()` | Upload an ad video |

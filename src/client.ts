@@ -37,6 +37,7 @@ import {
   approveCampaignParticipant,
   approveCampaignSample,
   approveCampaignSubmission,
+  approvePartnershipCreator,
   approveWhatsAppGroupJoinRequests,
   archiveLeadForm,
   askSupportQuestion,
@@ -80,6 +81,7 @@ import {
   changeCommerceProductChannels,
   changeCommerceProductState,
   changeCommerceProductTags,
+  checkPartnershipApprovedCreators,
   checkPhoneNumberAvailability,
   checkPhoneNumberPortability,
   checkTrackingSiteProxy,
@@ -1090,6 +1092,7 @@ import {
   removeImessageSandboxContact,
   removeMessageReaction,
   removePageUser,
+  removePartnershipApprovedCreator,
   removeRcsTestDevice,
   removeTrackingTagFromStore,
   removeTrackingTagSharedAccount,
@@ -3037,6 +3040,9 @@ export class Zernio {
     listPartnershipAdContent: this._bind(listPartnershipAdContent),
     listPartnershipAdPermissions: this._bind(listPartnershipAdPermissions),
     setPartnershipAdPermission: this._bind(setPartnershipAdPermission),
+    checkPartnershipApprovedCreators: this._bind(checkPartnershipApprovedCreators),
+    approvePartnershipCreator: this._bind(approvePartnershipCreator),
+    removePartnershipApprovedCreator: this._bind(removePartnershipApprovedCreator),
   };
 
   /**
@@ -3903,6 +3909,12 @@ export class Zernio {
     listPartnershipAdPermissions: this._bind(listPartnershipAdPermissions),
     /** @deprecated Use `zernio.adcreatives.setPartnershipAdPermission` instead. */
     setPartnershipAdPermission: this._bind(setPartnershipAdPermission),
+    /** @deprecated Use `zernio.adcreatives.checkPartnershipApprovedCreators` instead. */
+    checkPartnershipApprovedCreators: this._bind(checkPartnershipApprovedCreators),
+    /** @deprecated Use `zernio.adcreatives.approvePartnershipCreator` instead. */
+    approvePartnershipCreator: this._bind(approvePartnershipCreator),
+    /** @deprecated Use `zernio.adcreatives.removePartnershipApprovedCreator` instead. */
+    removePartnershipApprovedCreator: this._bind(removePartnershipApprovedCreator),
     /** @deprecated Use `zernio.adaudiences.listMetaSavedAudiences` instead. */
     listMetaSavedAudiences: this._bind(listMetaSavedAudiences),
     /** @deprecated Use `zernio.adaudiences.getMetaSavedAudience` instead. */
