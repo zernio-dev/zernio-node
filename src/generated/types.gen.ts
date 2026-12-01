@@ -4622,6 +4622,10 @@ export type AudienceUploadUser = {
      */
     externalId?: string;
     /**
+     * The person's X @handle (with or without the @), or SHA-256 of it without the @ and lowercased. X only.
+     */
+    xHandle?: string;
+    /**
      * Where the person is (ISO country, or US-CA). With no granted consent, EEA, UK and CH people are dropped before upload.
      */
     region?: string;
@@ -39275,6 +39279,10 @@ export type ReviewPostData = {
          * approve schedules the post; reject returns it to draft.
          */
         decision: 'approve' | 'reject';
+        /**
+         * Optional note for the post author, for example what to change. Stored as metadata.review.comment.
+         */
+        comment?: string;
     };
     path: {
         postId: string;

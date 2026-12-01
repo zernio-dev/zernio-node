@@ -2608,6 +2608,8 @@ export const retryPost = <ThrowOnError extends boolean = false>(options: Options
  * Approves or rejects a post saved with `requiresApproval: true` (status `pending_approval`).
  * `approve` schedules the post for its `scheduledFor` and fires the `post.scheduled` webhook. When that time has already passed, the post publishes within a couple of minutes.
  * `reject` returns the post to `draft`.
+ *
+ * The decision, the optional `comment`, the reviewer's user id and the time are kept on the post as `metadata.review`.
  * Returns 409 when the post is not `pending_approval`.
  *
  */
@@ -21855,7 +21857,7 @@ export const deleteAdAudience = <ThrowOnError extends boolean = false>(options: 
  *
  * ### Hashing it yourself
  *
- * Hash the normalized value, or it will not match: email trimmed and lowercased; first and last name lowercased without punctuation; `birthYear` as `YYYY`, `birthMonth` and `birthDay` as two digits; `gender` as `m` or `f`; `country` as a lowercase ISO 3166-1 alpha-2 code.
+ * Hash the normalized value, or it will not match: email trimmed and lowercased; first and last name lowercased without punctuation; `birthYear` as `YYYY`, `birthMonth` and `birthDay` as two digits; `gender` as `m` or `f`; `country` as a lowercase ISO 3166-1 alpha-2 code; `xHandle` lowercased without the `@`.
  *
  * Phone is the one key the platforms disagree on: Meta hashes the digits with the country code and no `+` (`14155551234`), Google wants E.164 with the `+` (`+14155551234`). Send phones in plaintext to match on both; a hashed phone is sent unchanged to each platform.
  *
@@ -21863,9 +21865,10 @@ export const deleteAdAudience = <ThrowOnError extends boolean = false>(options: 
  *
  * | Platform | Keys used |
  * |---|---|
- * | Meta | every key |
+ * | Meta | every key except `xHandle` |
  * | Google | `email`, `phone`, and the address (`firstName`, `lastName`, `country`, `zip`) when all four are present with `country` and `zip` in plaintext |
- * | TikTok, LinkedIn, Pinterest, X, Reddit | `email` |
+ * | X | `email`, `xHandle` |
+ * | TikTok, LinkedIn, Pinterest, Reddit | `email` |
  *
  * Keys a platform does not use are ignored. A row with none of the keys that platform uses counts in `numInvalid`.
  *
