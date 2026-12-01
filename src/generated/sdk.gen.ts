@@ -23377,6 +23377,8 @@ export const sendWhatsAppConversion = <ThrowOnError extends boolean = false>(opt
  *
  * If Meta creates a new ad set without the requested `whatsappPhoneNumber`, the 201 response carries a `warnings` entry. This can happen even when the number is linked (Meta can drop a Page's second linked number).
  *
+ * A field this endpoint does not accept (for example `bodies` or `headlines` arrays) does not fail the request: the response lists it in `ignoredFields`, with a `warnings` entry, and nothing is applied from it.
+ *
  * ### Idempotency
  *
  * This endpoint is not idempotent at the platform level: a blind retry creates a second campaign/ad set/ad. Send an `Idempotency-Key` header to make retries safe.

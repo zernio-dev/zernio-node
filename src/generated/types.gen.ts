@@ -12632,9 +12632,14 @@ export type CtwaMultiResponse = {
      * - A multi-destination ad set (`destinations` including whatsapp) that Meta kept without the requested `whatsappPhoneNumber` in its promoted_object, which an existing ad set cannot change. A WhatsApp-only ad set returns no such warning, because every ad routes conversations by the number on its WhatsApp button.
      * - The ad set joined a CBO campaign (`existingCampaignId`) whose own bid strategy applies, so a different `bidStrategy`, or a `roasAverageFloor` that strategy cannot take, was not applied.
      * - An entry starting with `activation_failed:` when Meta refused the final switch to ACTIVE. Nothing was deleted; the entry names what was kept PAUSED and what was switched ACTIVE, and quotes Meta's error and the status calls that switch the PAUSED ones on later.
+     * - An entry starting with `Ignored fields` (POST /v1/ads/messaging): the request carried fields this endpoint does not accept, listed in `ignoredFields`.
      *
      */
     warnings?: Array<(string)>;
+    /**
+     * POST /v1/ads/messaging only. Request fields this endpoint does not accept, so nothing was applied from them, top level or per creative (as `creatives[1].bodies`). A matching entry is added to `warnings`. The request still succeeds.
+     */
+    ignoredFields?: Array<(string)>;
 };
 
 export type adType2 = 'multi';
@@ -12661,9 +12666,14 @@ export type CtwaSingleResponse = {
      * - Multi-destination ad set (`destinations` including whatsapp) that Meta kept without the requested `whatsappPhoneNumber` in its promoted_object, which an existing ad set cannot change. A WhatsApp-only ad set returns no such warning, because every ad routes conversations by the number on its WhatsApp button.
      * - The ad set joined a CBO campaign (`existingCampaignId`) whose own bid strategy applies, so a different `bidStrategy` or a `roasAverageFloor` that strategy cannot take was not applied.
      * - An entry starting with `activation_failed:`: Meta refused the final switch to ACTIVE. Nothing was deleted. The entry names what was kept PAUSED and what was switched ACTIVE, and quotes Meta's error and the status calls that switch the PAUSED ones on later.
+     * - An entry starting with `Ignored fields` (POST /v1/ads/messaging): the request carried fields this endpoint does not accept, listed in `ignoredFields`.
      *
      */
     warnings?: Array<(string)>;
+    /**
+     * POST /v1/ads/messaging only. Request fields this endpoint does not accept, so nothing was applied from them, top level or per creative (as `creatives[1].bodies`). A matching entry is added to `warnings`. The request still succeeds.
+     */
+    ignoredFields?: Array<(string)>;
 };
 
 export type adType3 = 'single';
@@ -87940,6 +87950,14 @@ export type CreateMessagingAdResponse = ({
         reason?: string;
     }>;
     message: string;
+    /**
+     * Request fields this endpoint does not accept, top level or per creative (as `creatives[1].bodies`). Nothing is applied from them.
+     */
+    ignoredFields?: Array<(string)>;
+    /**
+     * Present with `ignoredFields` and names the ignored fields.
+     */
+    warnings?: Array<(string)>;
 } | (CtwaSingleResponse | CtwaMultiResponse));
 
 export type CreateMessagingAdError = (unknown | ErrorResponse);
