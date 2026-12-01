@@ -74041,7 +74041,7 @@ export type UpdateAdData = {
          *
          * - Meta + TikTok: demographics/interests.
          * - Google: keyword and device bid adjustment edits only.
-         * - LinkedIn: locations, B2B facets, audiences.
+         * - LinkedIn: locations, B2B facets, interests, behaviors, age, gender, languages, audiences. `interests` and `behaviors` take `{ id }` or a bare id; a malformed entry is a 400.
          * - Pinterest / X: return 501.
          *
          * **Partial update** on Meta, TikTok and LinkedIn: every targeting setting you do not send is preserved.
@@ -74131,12 +74131,19 @@ export type UpdateAdData = {
              */
             languages?: Array<(string)>;
             /**
-             * Interest objects from /v1/ads/interests. Each must include id and name.
+             * Interests from GET /v1/ads/targeting/search, as `{ id, name? }` or a bare id. Empty or null clears them. A malformed entry returns 400.
              */
-            interests?: Array<{
-                id: string;
-                name: string;
-            }>;
+            interests?: Array<(string | {
+    id: string;
+    name?: string;
+})> | null;
+            /**
+             * Behaviors from GET /v1/ads/targeting/search, as `{ id, name? }` or a bare id. Empty or null clears them. A malformed entry returns 400.
+             */
+            behaviors?: Array<(string | {
+    id: string;
+    name?: string;
+})> | null;
             /**
              * Meta only. Omit to preserve the existing setting on update. 0 or false = disabled, 1 or true = enabled (booleans are sent to Meta as 1/0). Also accepted as `advantageAudience`.
              */
@@ -82363,6 +82370,10 @@ export type ListLeadFormsData = {
         adAccountId?: string;
         cursor?: string;
         limit?: number;
+        /**
+         * Meta only. Acts on this Facebook Page instead of the connection's default one, for a Facebook or Meta ads connection that manages several Pages (a business login, for example). Must be a Page the connection manages, else a 400. Omit it to use the default Page.
+         */
+        pageId?: string;
     };
 };
 
@@ -82386,6 +82397,10 @@ export type CreateLeadFormData = {
          */
         stage?: boolean;
         accountId: string;
+        /**
+         * Meta only. Acts on this Facebook Page instead of the connection's default one, for a Facebook or Meta ads connection that manages several Pages (a business login, for example). Must be a Page the connection manages (a 400 otherwise). Omit it to use the default Page.
+         */
+        pageId?: string;
         name: string;
         /**
          * Deprecated (Meta legacy shape): use platformSpecificData.questions.
@@ -82628,6 +82643,10 @@ export type GetLeadFormData = {
          *
          */
         fields?: string;
+        /**
+         * Meta only. Acts on this Facebook Page instead of the connection's default one, for a Facebook or Meta ads connection that manages several Pages (a business login, for example). Must be a Page the connection manages, else a 400. Omit it to use the default Page.
+         */
+        pageId?: string;
     };
 };
 
@@ -82656,6 +82675,10 @@ export type ArchiveLeadFormData = {
          */
         accountId: string;
         /**
+         * Meta only. Acts on this Facebook Page instead of the connection's default one, for a Facebook or Meta ads connection that manages several Pages (a business login, for example). Must be a Page the connection manages, else a 400. Omit it to use the default Page.
+         */
+        pageId?: string;
+        /**
          * Send true to store this write as a staged change instead of applying it. The response is `202` with the change, and POST /v1/ads/changes/{changeId}/confirm applies it later.
          */
         stage?: boolean;
@@ -82681,6 +82704,10 @@ export type ListFormLeadsData = {
          */
         cursor?: string;
         limit?: number;
+        /**
+         * Meta only. Reads a form on this Facebook Page instead of the connection's default one, with that Page's token. Must be a Page the connection manages, else a 400, and the form must belong to it, else a 404.
+         */
+        pageId?: string;
         /**
          * Unix seconds.
          */
