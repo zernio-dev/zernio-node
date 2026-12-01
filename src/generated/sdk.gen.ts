@@ -21132,7 +21132,7 @@ export const searchAdInterests = <ThrowOnError extends boolean = false>(options:
  *
  * Results are scoped to the advertiser's targetable markets (pass `adAccountId` when the connection holds several advertisers). A two-letter `q` also matches a country by ISO code (`q=GB` returns the United Kingdom first).
  *
- * A `country` result's id is its ISO 3166-1 alpha-2 code, for `targeting.countries`. Every other id is TikTok's numeric location id, usable in `regions`/`cities`/`metros` keys on `POST /v1/ads/create`.
+ * A `country` result's id is its ISO 3166-1 alpha-2 code, for `targeting.countries`. Every other id is TikTok's numeric location id, usable in `regions`/`cities`/`metros` keys on `POST /v1/ads/create`, `POST /v1/ads/boost` and `PUT /v1/ads/{adId}`.
  *
  * ### LinkedIn geo
  *

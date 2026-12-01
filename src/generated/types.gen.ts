@@ -74710,6 +74710,10 @@ export type GenerateAdPreviewsData = {
         creativeSpec?: {
             [key: string]: unknown;
         };
+        /**
+         * Meta catalog product item ids (or `catalog_id:base64url(retailer_id)`) to render in a catalog (Advantage+ catalog) creative, forwarded as Meta's `product_item_ids`. Without it Meta picks products from the creative's product set.
+         */
+        productItemIds?: Array<(string)>;
     };
 };
 
@@ -74753,6 +74757,10 @@ export type GetAdPreviewsData = {
          * Comma-separated Meta ad_format values (max 10), one preview per format. Defaults to DESKTOP_FEED_STANDARD.
          */
         formats?: string;
+        /**
+         * Comma-separated Meta catalog product item ids or `catalog_id:base64url(retailer_id)` values (max 50) to render in a catalog ad, forwarded as Meta's `product_item_ids`. Without it Meta picks products from the ad's product set.
+         */
+        productItemIds?: string;
     };
 };
 
