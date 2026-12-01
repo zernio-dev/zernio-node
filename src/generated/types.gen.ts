@@ -30689,7 +30689,7 @@ export type WebhookPayloadMessageSent = {
     conversation: InboxWebhookConversation;
     account: InboxWebhookAccount;
     /**
-     * Platform-specific context for the sent message: a quote-reply reference, a WhatsApp location pin, WhatsApp contact cards, WhatsApp template name, language, header, footer and buttons, Meta's reason a WhatsApp Business app echo has no renderable body, the TikTok message type, or outgoing Instagram/Facebook buttons, quick replies and template.
+     * Platform-specific context for the sent message: a quote-reply reference, a WhatsApp location pin, WhatsApp contact cards, WhatsApp template name, language, header, footer and buttons, Meta's reason a WhatsApp Business app echo has no renderable body, the TikTok message type, or outgoing Instagram/Facebook buttons, quick replies, template and no-renderable-content flag.
      *
      * The key is present only when the send carried some context: it is never null and never an empty object. Read it to tell a location or contact-card message from a text one without a GET on the message.
      *
@@ -30773,6 +30773,10 @@ export type WebhookPayloadMessageSent = {
              */
             type?: string;
         };
+        /**
+         * Instagram and Facebook Messenger only. Set when the sent message carries nothing an integrator can render: a `template` attachment with no text and no parseable content, a story reply with neither text nor attachments, or Meta's `is_unsupported` flag. Absence means not flagged, never checked and renderable.
+         */
+        noRenderableContent?: boolean;
         /**
          * Instagram/Facebook only. The buttons, quickReplies and/or template this outgoing message carried, as sent (tracked urls included when link tracking wrapped a button). Absent when the send carried none.
          */
@@ -54744,6 +54748,9 @@ export type ListInboxConversationsResponse = ({
          * True when this team does not retain content, so the content fields of this row are null. Identifiers and metadata stay.
          */
         contentNotRetained?: boolean;
+        /**
+         * Avatar URL, or null when none is known. Instagram serves a signed CDN link that expires after a few days. An expired or missing Instagram picture is re-fetched when the conversation is listed (at most every 6 hours per participant), so a refreshed link may appear on the next read.
+         */
         participantPicture?: (string) | null;
         /**
          * X verified badge type. Only present for X conversations.
