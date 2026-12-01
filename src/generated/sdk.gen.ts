@@ -2609,6 +2609,8 @@ export const retryPost = <ThrowOnError extends boolean = false>(options: Options
  * `approve` schedules the post for its `scheduledFor` and fires the `post.scheduled` webhook. When that time has already passed, the post publishes within a couple of minutes.
  * `reject` returns the post to `draft`.
  *
+ * Team members who can approve a post get one email every 15 minutes listing the posts sent for their approval.
+ *
  * The decision, the optional `comment`, the reviewer's user id and the time are kept on the post as `metadata.review`.
  * Returns 409 when the post is not `pending_approval`.
  *
