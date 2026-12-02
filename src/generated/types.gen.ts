@@ -82167,6 +82167,14 @@ export type CreateStandaloneAdData = {
             values: Array<(string)>;
         }>;
         /**
+         * Google Search only (other campaign types return 422). Phone numbers shown with the ad. Each becomes one
+         * Asset (`call_asset`) plus a CampaignAsset link with field_type CALL, in the
+         * same mutate as the other extensions. Response's creative.callAssets[] echoes
+         * each input plus its Google resourceName.
+         *
+         */
+        callAssets?: Array<GoogleCallAsset>;
+        /**
          * Meta only. Controls the Advantage audience feature (targeting_automation). 0 or false = disabled (default), 1 or true = enabled (booleans are sent to Meta as 1/0). Meta Marketing API requires this field on all ad set creation requests.
          */
         advantageAudience?: (0 | 1 | boolean);

@@ -20733,7 +20733,7 @@ export const replaceGoogleListingGroupFilters = <ThrowOnError extends boolean = 
  * - Accepted language codes: sq, bg, hr, cs, da, nl, en, et, fi, fr, de, el, hu, it, ja, lv, lt, mt, no, nb, pl, pt, ro, sk, sl, es, sv, zh-TW and zh-Hant.
  * - `excludedLocations` returns 422.
  * - Negative keywords match `exact` or `phrase` (a bare string is `phrase`); `broad` returns 422.
- * - Bid fields, sitelinks, callouts, structured snippets, `businessName`, `longHeadline` and a `campaignType` other than `search` return 422.
+ * - Bid fields, sitelinks, callouts, structured snippets, call assets, `businessName`, `longHeadline` and a `campaignType` other than `search` return 422.
  *
  * Without `status`, every level is switched on and the campaign spends once Microsoft approves the ad: send `status: PAUSED` to create it paused. A failed step deletes the campaign the call created.
  *
