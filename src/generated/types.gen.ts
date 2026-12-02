@@ -13548,7 +13548,7 @@ export type ErrorResponse = {
      * - `lead_ads_terms_not_accepted`: the Facebook Page has not accepted the Lead Ads terms (subcode 1815089).
      * - `verified_advertiser_required`: the market requires a verified beneficiary and payer; send `regionalRegulationIdentities` (subcode 3858634, 3858636, 3858442, 3858548, 3858495).
      * - `ad_account_unusable`: the ad account is not active, or the business is restricted from advertising (subcode 1885316, 2446325, and 2490592, 4841021 below).
-     * - `meta_security_check_required`: the Facebook user behind the connection is held at a security check (code 31).
+     * - `meta_security_check_required`: the login behind the connection is held at a security check (code 31). When the connection records that login, `details.heldLogin` names it (`{ kind: "facebook_user", facebookUserId }` or `{ kind: "system_user", businessId }`) and `details.hint` says who clears it.
      * - `meta_action_blocked`: Meta temporarily blocked the Facebook user from this action (subcode 2859015).
      * - `meta_ad_consent_required`: the Page or Instagram owner chose Meta without ads or less personalized ads (subcode 3858231, 3858412).
      * - `instagram_account_restricted`: Meta restricted the Instagram account the ad runs as (subcode 2207070).

@@ -14815,7 +14815,9 @@ export const listCommentAutomations = <ThrowOnError extends boolean = false>(opt
  *
  * Comments on Instagram and Facebook arrive by webhook. Every 10 minutes Zernio also reads the latest comments and replies back and runs any comment the webhook did not deliver, so a dropped webhook still fires.
  *
- * That read covers the bound post, or the 5 newest posts for an account-wide automation, up to 20 Graph reads per account per run. A post not fully read is picked up again on the next run. A comment is answered at most once, whichever path sees it first.
+ * That read covers the bound post, or for an account-wide automation the 5 newest posts plus up to 5 older Instagram posts whose comment count grew, up to 20 Graph reads per account per run.
+ *
+ * A post not fully read is picked up again on the next run. A comment is answered at most once, whichever path sees it first.
  *
  * An automation answers only comments posted while it is active. A comment posted before the automation was created, or before it was last switched on with `isActive: true`, never fires on either path, even when its webhook arrives late.
  *
@@ -16589,7 +16591,7 @@ export const getAdCampaignDetails = <ThrowOnError extends boolean = false>(optio
  * | `networkSettings` | 400 | Search only | 400 |
  * | `trackingUrlTemplate`, `finalUrlSuffix` | 400 | Yes | 400 |
  * | `sharedBudgetId` | 400 | Yes | 400 |
- * | `budget` (CBO; ABO returns 409) | Yes | Daily only | OpenAI and Reddit: daily or lifetime; Amazon: daily, or the lifetime type a Sponsored Brands campaign was created with; The Trade Desk: lifetime, on the running flight (or the next one before the campaign starts); others 501 |
+ * | `budget` (CBO; ABO returns 409) | Yes | Daily only | OpenAI and Reddit: daily or lifetime; Amazon: daily, or the lifetime type a Sponsored Brands campaign was created with; Pinterest: on a campaign with campaign budget optimization (409 when its ad groups hold the budgets); The Trade Desk: lifetime, on the running flight (or the next one before the campaign starts); others 501 |
  * | `name` | Yes | Yes | Microsoft and OpenAI: 501; others Yes |
  * | `platformSpecificData.spendCap` | Yes | 400 | 400 |
  * | `accountId` (empty campaigns) | Yes | - | - |
