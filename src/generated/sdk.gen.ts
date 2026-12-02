@@ -16930,7 +16930,7 @@ export const getCampaignTargeting = <ThrowOnError extends boolean = false>(optio
  * - A list cannot be both included and excluded: 400 before anything is written. Moving one between the sides in the same request is atomic.
  * - On Search, an included list observes (adjusts bids) rather than restricts.
  * - Not available on Performance Max (asset group signals) or Demand Gen (ad group audiences).
- * - Not stageable yet: `stage: true` returns 400 `staging_not_supported`.
+ * - GET returns the current sets as `audienceInclude` / `audienceExclude`, so a client can add one list to what is there.
  *
  * Example: `{ "platform": "google", "targeting": { "audienceExclude": ["9353377531"] } }`.
  *
@@ -16938,7 +16938,7 @@ export const getCampaignTargeting = <ThrowOnError extends boolean = false>(optio
  *
  * The removes and the creates go out in ONE Google `googleAds:mutate`, so a failed edit leaves the campaign's previous set intact rather than a half-applied one.
  *
- * The response includes the refreshed `devices`/`locations`/`excludedLocations`/`languages` state read back from Google after the edit. It also invalidates the cached copy `GET` on this campaign would otherwise keep serving.
+ * The response includes the refreshed `devices`/`locations`/`excludedLocations`/`languages`/`audienceInclude`/`audienceExclude` state read back from Google after the edit. It also invalidates the cached copy `GET` on this campaign would otherwise keep serving.
  *
  * ### Demand Gen
  *
@@ -16954,7 +16954,7 @@ export const getCampaignTargeting = <ThrowOnError extends boolean = false>(optio
  *
  * Send `stage: true` to store the edit as an ad change of type `campaign_targeting` instead of applying it. The answer is `202` with the change.
  *
- * Its diff has one entry per value under `targeting`. `before` comes from the campaign's devices, locations, excluded locations, languages and location targeting type, read live from Google.
+ * Its diff has one entry per value under `targeting`. `before` comes from the campaign's devices, locations, excluded locations, languages, location targeting type and user lists, read live from Google.
  *
  * Confirm reads them again and answers `409` if any of them changed.
  *

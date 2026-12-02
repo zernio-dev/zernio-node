@@ -72479,6 +72479,14 @@ export type GetCampaignTargetingResponse = ({
      */
     locationTargetingType?: ('presence' | 'presence_or_interest') | null;
     /**
+     * Google Ads user list ids the campaign includes (the value PUT `audienceInclude` replaces).
+     */
+    audienceInclude?: Array<(string)>;
+    /**
+     * Google Ads user list ids the campaign excludes (the value PUT `audienceExclude` replaces).
+     */
+    audienceExclude?: Array<(string)>;
+    /**
      * When this targeting was fetched from Google. Null when it was never served from cache.
      */
     cachedAt?: (string) | null;
@@ -72584,7 +72592,15 @@ export type UpdateCampaignTargetingResponse = ({
     /**
      * Which targeting fields were applied.
      */
-    updated?: Array<('devices' | 'locations' | 'excludedLocations' | 'languages' | 'locationTargetingType')>;
+    updated?: Array<('devices' | 'locations' | 'excludedLocations' | 'languages' | 'locationTargetingType' | 'audienceInclude' | 'audienceExclude')>;
+    /**
+     * User list ids the campaign includes, read back from Google after the edit.
+     */
+    audienceInclude?: Array<(string)>;
+    /**
+     * User list ids the campaign excludes, read back from Google after the edit.
+     */
+    audienceExclude?: Array<(string)>;
     /**
      * The value read back from Google after the edit.
      */
