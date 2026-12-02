@@ -228,7 +228,7 @@ try {
 | `accounts.getAllAccountsHealth()` | Check accounts health |
 | `accounts.listAccounts()` | List accounts |
 | `accounts.listBusinessPartners()` | List partner businesses of the Page |
-| `accounts.listGohighlevelAudienceSyncs()` | List HighLevel tag audience syncs |
+| `accounts.listGohighlevelAudienceSyncs()` | List LeadConnector tag audience syncs |
 | `accounts.listHubSpotContactProperties()` | List HubSpot contact properties |
 | `accounts.listTikTokCommercialMusic()` | List trending commercial music |
 | `accounts.getAccount()` | Get account |
@@ -237,8 +237,8 @@ try {
 | `accounts.getBlueskySettings()` | Get Bluesky account settings |
 | `accounts.getChargebeeSettings()` | Get Chargebee sales settings |
 | `accounts.getFollowerStats()` | Get follower stats |
-| `accounts.getGohighlevelFunnelTracking()` | Get HighLevel funnel tracking |
-| `accounts.getGohighlevelSettings()` | Get HighLevel account settings |
+| `accounts.getGohighlevelFunnelTracking()` | Get LeadConnector funnel tracking |
+| `accounts.getGohighlevelSettings()` | Get LeadConnector account settings |
 | `accounts.getGoogleBusinessReview()` | Get a review |
 | `accounts.getGoogleBusinessReviews()` | Get reviews |
 | `accounts.getHubSpotSettings()` | Get HubSpot account settings |
@@ -254,7 +254,7 @@ try {
 | `accounts.updateAccount()` | Update account |
 | `accounts.updateBlueskySettings()` | Update Bluesky account settings |
 | `accounts.updateChargebeeSettings()` | Update Chargebee sales settings |
-| `accounts.updateGohighlevelSettings()` | Update HighLevel account settings |
+| `accounts.updateGohighlevelSettings()` | Update LeadConnector account settings |
 | `accounts.updateHubSpotSettings()` | Update HubSpot account settings |
 | `accounts.updatePaddleSettings()` | Update Paddle sales settings |
 | `accounts.updateSalesforceSettings()` | Update Salesforce account settings |
@@ -270,10 +270,10 @@ try {
 | `accounts.replyToGoogleBusinessReview()` | Reply to a review |
 | `accounts.revokeBusinessPartner()` | Revoke a partner business from the Page |
 | `accounts.searchTikTokLocations()` | Search TikTok location tags |
-| `accounts.sendGohighlevelPastWonDeals()` | Send past HighLevel won deals as conversions |
-| `accounts.startGohighlevelAudienceSync()` | Sync a HighLevel tag to ad audiences |
-| `accounts.stopGohighlevelAudienceSync()` | Stop a HighLevel tag audience sync |
-| `accounts.verifyGohighlevelFunnelTracking()` | Check the Zernio tag on a HighLevel funnel page |
+| `accounts.sendGohighlevelPastWonDeals()` | Send past LeadConnector won deals as conversions |
+| `accounts.startGohighlevelAudienceSync()` | Sync a LeadConnector tag to ad audiences |
+| `accounts.stopGohighlevelAudienceSync()` | Stop a LeadConnector tag audience sync |
+| `accounts.verifyGohighlevelFunnelTracking()` | Check the Zernio tag on a LeadConnector funnel page |
 
 ### Profiles
 | Method | Description |
@@ -437,7 +437,7 @@ try {
 | `connect.getEmailConnectUrl()` | Get a hosted link to connect any mailbox |
 | `connect.getFacebookPages()` | List Facebook pages |
 | `connect.getGmbLocations()` | List Google Business Profile locations |
-| `connect.getGohighlevelConnectUrl()` | Get HighLevel OAuth connect URL |
+| `connect.getGohighlevelConnectUrl()` | Get LeadConnector OAuth connect URL |
 | `connect.getGoogleAnalyticsConnectUrl()` | Get Google Analytics OAuth connect URL |
 | `connect.getGoogleSearchConsoleConnectUrl()` | Get Google Search Console OAuth connect URL |
 | `connect.getHubSpotConnectUrl()` | Get HubSpot OAuth connect URL |

@@ -11729,7 +11729,7 @@ export type CreatorPortalSubmission = {
 export type CrmActivity = {
     id: string;
     /**
-     * HubSpot `note` or `communication` (WhatsApp, SMS); Salesforce `task`; HighLevel `note`.
+     * HubSpot `note` or `communication` (WhatsApp, SMS); Salesforce `task`; LeadConnector `note`.
      */
     objectType: 'note' | 'communication' | 'task';
     contactId: string;
@@ -11739,20 +11739,20 @@ export type CrmActivity = {
     body: string;
     occurredAt: string;
     /**
-     * The Salesforce Task, or the HubSpot or HighLevel contact whose record shows it.
+     * The Salesforce Task, or the HubSpot or LeadConnector contact whose record shows it.
      */
     url: string;
 };
 
 /**
- * HubSpot `note` or `communication` (WhatsApp, SMS); Salesforce `task`; HighLevel `note`.
+ * HubSpot `note` or `communication` (WhatsApp, SMS); Salesforce `task`; LeadConnector `note`.
  */
 export type objectType = 'note' | 'communication' | 'task';
 
 export type channel4 = 'whatsapp' | 'sms' | 'email' | 'call' | 'meeting' | 'instagram' | 'messenger' | 'telegram' | 'other';
 
 /**
- * A person in the connected CRM, in the same shape for HubSpot, Salesforce and HighLevel.
+ * A person in the connected CRM, in the same shape for HubSpot, Salesforce and LeadConnector.
  */
 export type CrmContact = {
     /**
@@ -11771,7 +11771,7 @@ export type CrmContact = {
      */
     phone: (string) | null;
     /**
-     * HubSpot `company`; Salesforce Lead `Company` or Contact Account name; HighLevel `companyName`.
+     * HubSpot `company`; Salesforce Lead `Company` or Contact Account name; LeadConnector `companyName`.
      */
     company: (string) | null;
     ownerId: (string) | null;
@@ -11801,7 +11801,7 @@ export type CrmContact = {
 export type objectType2 = 'contact' | 'lead';
 
 /**
- * Unified fields, mapped to HubSpot `firstname`, `lastname`, `email`, `phone`, `company`, `hubspot_owner_id`, Salesforce `FirstName`, `LastName`, `Email`, `Phone`, `Company` (Leads), `OwnerId` and HighLevel `firstName`, `lastName`, `email`, `phone`, `companyName`, `assignedTo`.
+ * Unified fields, mapped to HubSpot `firstname`, `lastname`, `email`, `phone`, `company`, `hubspot_owner_id`, Salesforce `FirstName`, `LastName`, `Email`, `Phone`, `Company` (Leads), `OwnerId` and LeadConnector `firstName`, `lastName`, `email`, `phone`, `companyName`, `assignedTo`.
  */
 export type CrmContactInput = {
     firstName?: (string) | null;
@@ -11817,28 +11817,28 @@ export type CrmContactInput = {
 };
 
 /**
- * A HubSpot deal, a Salesforce Opportunity or a HighLevel opportunity.
+ * A HubSpot deal, a Salesforce Opportunity or a LeadConnector opportunity.
  */
 export type CrmDeal = {
     id: string;
     objectType: 'deal' | 'opportunity';
     name: (string) | null;
     /**
-     * HubSpot stage id (`closedwon`), Salesforce `StageName` (`Closed Won`) or HighLevel pipeline stage id. A HighLevel opportunity's won or lost `status` is a native field (`properties=status`).
+     * HubSpot stage id (`closedwon`), Salesforce `StageName` (`Closed Won`) or LeadConnector pipeline stage id. A LeadConnector opportunity's won or lost `status` is a native field (`properties=status`).
      */
     stage: (string) | null;
     amount: (number) | null;
     /**
-     * ISO 4217. HubSpot sets it on multi-currency portals only. Salesforce gives the Opportunity's currency on multi-currency orgs, else the org currency read from its Currency Locale. Null on HighLevel.
+     * ISO 4217. HubSpot sets it on multi-currency portals only. Salesforce gives the Opportunity's currency on multi-currency orgs, else the org currency read from its Currency Locale. Null on LeadConnector.
      */
     currency: (string) | null;
     /**
-     * Null on HighLevel, whose opportunities have no close date.
+     * Null on LeadConnector, whose opportunities have no close date.
      */
     closeDate: (string) | null;
     ownerId: (string) | null;
     /**
-     * Associated HubSpot contacts, the Opportunity's contact roles (primary first), or the HighLevel opportunity's contact.
+     * Associated HubSpot contacts, the Opportunity's contact roles (primary first), or the LeadConnector opportunity's contact.
      */
     contactIds: Array<(string)>;
     createdAt: (string) | null;
@@ -11855,7 +11855,7 @@ export type CrmDeal = {
 export type objectType3 = 'deal' | 'opportunity';
 
 /**
- * Native fields by internal name (HubSpot `lifecyclestage`, Salesforce `LeadSource` or `Industry__c`). On HighLevel, a record field (`source`, an opportunity `status`) or else a custom field id or key. A unified field of the same request wins over its native twin. `null` clears a field.
+ * Native fields by internal name (HubSpot `lifecyclestage`, Salesforce `LeadSource` or `Industry__c`). On LeadConnector, a record field (`source`, an opportunity `status`) or else a custom field id or key. A unified field of the same request wins over its native twin. `null` clears a field.
  */
 export type CrmNativeProperties = {
     [key: string]: ((string | number | boolean) | null);
@@ -14778,7 +14778,7 @@ export type GeoRestriction = {
 export type GohighlevelAudienceSync = {
     id: string;
     /**
-     * The HighLevel tag, lowercased.
+     * The LeadConnector tag, lowercased.
      */
     tag: string;
     status: 'syncing' | 'ready' | 'error';
@@ -14802,7 +14802,7 @@ export type status41 = 'syncing' | 'ready' | 'error';
 
 export type GohighlevelAudienceSyncOverview = {
     /**
-     * The sub-account's tags, null when HighLevel does not let Zernio read them. Any tag still syncs.
+     * The sub-account's tags, null when LeadConnector does not let Zernio read them. Any tag still syncs.
      */
     tags: Array<(string)> | null;
     /**
@@ -14868,7 +14868,7 @@ export type GohighlevelSettings = {
     _id: string;
     platform: 'gohighlevel';
     /**
-     * The HighLevel sub-account (location) id.
+     * The LeadConnector sub-account (location) id.
      */
     locationId: string;
     /**
@@ -14877,7 +14877,7 @@ export type GohighlevelSettings = {
     companyId: (string) | null;
     locationName: (string) | null;
     /**
-     * The HighLevel user who installed the app.
+     * The LeadConnector user who installed the app.
      */
     installedBy: (string) | null;
     /**
@@ -14885,19 +14885,19 @@ export type GohighlevelSettings = {
      */
     relayConversions: boolean;
     /**
-     * Relayed conversions are written back onto the HighLevel contact. Default true.
+     * Relayed conversions are written back onto the LeadConnector contact. Default true.
      */
     writeBackAttribution: boolean;
     /**
-     * Relayed conversions are forwarded to the profile's ad platforms. A new connection starts with this on when its profile already sends events to an ad account, else off; reconnecting keeps the value. Saving a forwarding rule that takes HighLevel events turns it on, unless it was set through this endpoint.
+     * Relayed conversions are forwarded to the profile's ad platforms. A new connection starts with this on when its profile already sends events to an ad account, else off; reconnecting keeps the value. Saving a forwarding rule that takes LeadConnector events turns it on, unless it was set through this endpoint.
      */
     reportToAds: boolean;
     /**
-     * Inbox contacts are matched to HighLevel contacts by phone, then email, and created there when none matches. Default true.
+     * Inbox contacts are matched to LeadConnector contacts by phone, then email, and created there when none matches. Default true.
      */
     syncContacts: boolean;
     /**
-     * Inbox messages from every channel (both directions) are logged on the HighLevel contact as one note per channel and day. Default true.
+     * Inbox messages from every channel (both directions) are logged on the LeadConnector contact as one note per channel and day. Default true.
      */
     logMessages: boolean;
     /**
@@ -14905,19 +14905,19 @@ export type GohighlevelSettings = {
      */
     logDeliveryStatus: boolean;
     /**
-     * Leads from the profile's ad network lead forms become HighLevel contacts, deduplicated by email, then phone. Default true.
+     * Leads from the profile's ad network lead forms become LeadConnector contacts, deduplicated by email, then phone. Default true.
      */
     syncAdLeads: boolean;
     /**
-     * Telegram, LINE, WeChat, iMessage and RCS messages go into the contact's Conversations thread under the Zernio channel (answerable from HighLevel) instead of a note. Default true.
+     * Telegram, LINE, WeChat, iMessage and RCS messages go into the contact's Conversations thread under the Zernio channel (answerable from LeadConnector) instead of a note. Default true.
      */
     mirrorConversations: boolean;
     /**
-     * What stands between this connection's conversions and the profile's ad accounts. The ad platforms are read only while no forwarding rule takes HighLevel events.
+     * What stands between this connection's conversions and the profile's ad accounts. The ad platforms are read only while no forwarding rule takes LeadConnector events.
      */
     adsSetup: {
         /**
-         * A forwarding rule of the profile takes HighLevel events (its sources include gohighlevel, or it has no sources filter).
+         * A forwarding rule of the profile takes LeadConnector events (its sources include gohighlevel, or it has no sources filter).
          */
         ruleTakesGohighlevel: boolean;
         /**
@@ -19967,12 +19967,12 @@ export type ParameterCatalogTokenAccountId = string;
 export type ParameterCreatorPortalToken = string;
 
 /**
- * The connected HubSpot, Salesforce or HighLevel account (`GET /v1/accounts?platform=hubspot`, `salesforce` or `gohighlevel`).
+ * The connected HubSpot, Salesforce or LeadConnector account (`GET /v1/accounts?platform=hubspot`, `salesforce` or `gohighlevel`).
  */
 export type ParameterCrmAccountId = string;
 
 /**
- * The CRM's own id. HubSpot contact id, Salesforce Contact (`003...`) or Lead (`00Q...`) id, or HighLevel contact id.
+ * The CRM's own id. HubSpot contact id, Salesforce Contact (`003...`) or Lead (`00Q...`) id, or LeadConnector contact id.
  */
 export type ParameterCrmContactId = string;
 
@@ -19982,7 +19982,7 @@ export type ParameterCrmContactId = string;
 export type ParameterCrmCursor = string;
 
 /**
- * HubSpot deal id, Salesforce Opportunity id (`006...`) or HighLevel opportunity id.
+ * HubSpot deal id, Salesforce Opportunity id (`006...`) or LeadConnector opportunity id.
  */
 export type ParameterCrmDealId = string;
 
@@ -19994,7 +19994,7 @@ export type ParameterCrmIncludeRaw = boolean;
 export type ParameterCrmLimit = number;
 
 /**
- * Comma-separated native field names to return in `properties` (at most 50), for example `lifecyclestage,hs_lead_status` or `LeadSource,Industry__c`. On HighLevel, a field of the record (`source`, `status`), or a custom field by id or key.
+ * Comma-separated native field names to return in `properties` (at most 50), for example `lifecyclestage,hs_lead_status` or `LeadSource,Industry__c`. On LeadConnector, a field of the record (`source`, `status`), or a custom field by id or key.
  */
 export type ParameterCrmProperties = string;
 
@@ -32652,7 +32652,7 @@ export type WorkflowEdge = {
      * - **webhook**: `'success'` (2xx) | `'error'` (non-2xx / fetch failed)
      * - **hubspot_upsert_contact**: `'success'` | `'error'` (not connected / HubSpot refused)
      * - **salesforce_upsert_contact**: `'success'` | `'error'` (not connected / Salesforce refused)
-     * - **gohighlevel_upsert_contact**: `'success'` | `'error'` (not connected / HighLevel refused)
+     * - **gohighlevel_upsert_contact**: `'success'` | `'error'` (not connected / LeadConnector refused)
      * - **crm_upsert_deal**, **crm_add_note**, **crm_create_task**: `'success'` | `'error'` (not connected / the CRM refused)
      * - **ai**: `'success'` (text/JSON response) | `'tool:<toolName>'` (model invoked that tool) | `'error'` (upstream failure / non-JSON in JSON mode)
      * - **agent**: `'complete'` | `'handoff'` (only with `handoffPolicy: follow_edge`) | `'timeout'` | `'error'`
@@ -32831,14 +32831,14 @@ export type WorkflowNode = {
      * - Saves `{ id, type, created }` (`type` is `Lead` or `Contact`), or `{ error }`, to `vars[saveAs]` (default `salesforceContact`).
      * - Edges: `'success'` | `'error'` (Salesforce not connected, or Salesforce refused the write, such as a validation rule or a required field).
      *
-     * **gohighlevel_upsert_contact**: `{ email, phone, firstName, lastName, tags, properties, saveAs }`. Creates or updates the run contact in the profile's connected HighLevel sub-account.
+     * **gohighlevel_upsert_contact**: `{ email, phone, firstName, lastName, tags, properties, saveAs }`. Creates or updates the run contact in the profile's connected LeadConnector sub-account.
      *
      * - Updates the contact already linked by inbox sync, else one matching by email, then phone; otherwise creates one.
      * - An existing contact gets only the fields the node sets (a value that resolves to an empty string is skipped). `tags` are added, never replaced.
      * - A new one also takes the Zernio contact's name, email and phone for anything left out.
      * - `properties` maps standard contact fields (`companyName`, `source`, `city`, `state`, `country`, `postalCode`, `address1`, `website`, `timezone`, `dateOfBirth`, `assignedTo`) or custom field keys to values (at most 50).
      * - Saves `{ id, created }`, or `{ error }`, to `vars[saveAs]` (default `gohighlevelContact`).
-     * - Edges: `'success'` | `'error'` (HighLevel not connected, or HighLevel refused the write).
+     * - Edges: `'success'` | `'error'` (LeadConnector not connected, or LeadConnector refused the write).
      *
      * **CRM record steps** (`crm_upsert_deal`, `crm_add_note`, `crm_create_task`) take `crm` (`hubspot` | `salesforce` | `gohighlevel`) and write to the profile's connected CRM.
      *
@@ -32856,7 +32856,7 @@ export type WorkflowNode = {
      *
      * **crm_add_note**: `{ crm, contactId, dealId, subject, body, includeTranscript, transcriptMessages, saveAs }`. Logs a note on the contact, or on `dealId` (HubSpot and Salesforce).
      *
-     * - HubSpot logs a note. Salesforce logs a completed Task, and HighLevel a contact note.
+     * - HubSpot logs a note. Salesforce logs a completed Task, and LeadConnector a contact note.
      * - `includeTranscript` appends the last `transcriptMessages` (1 to 50, default 20) messages of the run's conversation.
      * - A profile that keeps no message content gets the note without them, and a note that would be empty is not written (`vars[saveAs]` is `{ skipped }`).
      * - Needs `body` or `includeTranscript`. Saves `{ id, contactId }` or `{ id, dealId }` to `vars[saveAs]` (default `crmNote`).
@@ -43189,7 +43189,7 @@ export type GetGohighlevelConnectUrlData = {
          */
         profileId: string;
         /**
-         * The GoHighLevel location connection being reconnected. In a workspace with no billing set up, the connect is allowed only when it returns to that same location.
+         * The LeadConnector location connection being reconnected. In a workspace with no billing set up, the connect is allowed only when it returns to that same location.
          */
         reconnectAccountId?: string;
         /**
@@ -43201,7 +43201,7 @@ export type GetGohighlevelConnectUrlData = {
 
 export type GetGohighlevelConnectUrlResponse = ({
     /**
-     * HighLevel URL to open in the user agent.
+     * LeadConnector URL to open in the user agent.
      */
     authUrl: string;
     /**
@@ -50759,11 +50759,11 @@ export type GetGohighlevelSettingsError = (ErrorResponse | unknown);
 export type UpdateGohighlevelSettingsData = {
     body: {
         /**
-         * Relay HighLevel CRM events (new contacts, won opportunities, appointments, paid invoices and orders) as conversions with `source` `gohighlevel`.
+         * Relay LeadConnector CRM events (new contacts, won opportunities, appointments, paid invoices and orders) as conversions with `source` `gohighlevel`.
          */
         relayConversions?: boolean;
         /**
-         * Write each relayed conversion onto the `Zernio Conversions` custom field of the HighLevel contact.
+         * Write each relayed conversion onto the `Zernio Conversions` custom field of the LeadConnector contact.
          */
         writeBackAttribution?: boolean;
         /**
@@ -50771,11 +50771,11 @@ export type UpdateGohighlevelSettingsData = {
          */
         reportToAds?: boolean;
         /**
-         * Match inbox contacts to HighLevel contacts (phone, then email) and create the ones that do not exist.
+         * Match inbox contacts to LeadConnector contacts (phone, then email) and create the ones that do not exist.
          */
         syncContacts?: boolean;
         /**
-         * Log inbox messages from every channel on the matched HighLevel contact, one note per channel and UTC day.
+         * Log inbox messages from every channel on the matched LeadConnector contact, one note per channel and UTC day.
          */
         logMessages?: boolean;
         /**
@@ -50783,11 +50783,11 @@ export type UpdateGohighlevelSettingsData = {
          */
         logDeliveryStatus?: boolean;
         /**
-         * Create or update a HighLevel contact for every lead from the profile's ad network lead forms (Meta, TikTok, LinkedIn, Google), tagged with the network, campaign and form.
+         * Create or update a LeadConnector contact for every lead from the profile's ad network lead forms (Meta, TikTok, LinkedIn, Google), tagged with the network, campaign and form.
          */
         syncAdLeads?: boolean;
         /**
-         * Put Telegram, LINE, WeChat, iMessage and RCS messages into the contact's Conversations thread under the Zernio channel, so a HighLevel user reads and answers them there. Off logs them as notes.
+         * Put Telegram, LINE, WeChat, iMessage and RCS messages into the contact's Conversations thread under the Zernio channel, so a LeadConnector user reads and answers them there. Off logs them as notes.
          */
         mirrorConversations?: boolean;
     };
@@ -50806,7 +50806,7 @@ export type UpdateGohighlevelSettingsError = (ErrorResponse | unknown);
 export type ListGohighlevelAudienceSyncsData = {
     path: {
         /**
-         * The HighLevel account id from `listAccounts`.
+         * The LeadConnector account id from `listAccounts`.
          */
         accountId: string;
     };
@@ -50819,7 +50819,7 @@ export type ListGohighlevelAudienceSyncsError = (ErrorResponse | unknown);
 export type StartGohighlevelAudienceSyncData = {
     body: {
         /**
-         * The HighLevel tag, matched case-insensitively.
+         * The LeadConnector tag, matched case-insensitively.
          */
         tag: string;
         /**
@@ -50842,7 +50842,7 @@ export type StartGohighlevelAudienceSyncData = {
     };
     path: {
         /**
-         * The HighLevel account id from `listAccounts`.
+         * The LeadConnector account id from `listAccounts`.
          */
         accountId: string;
     };
@@ -50861,7 +50861,7 @@ export type StartGohighlevelAudienceSyncError = (ErrorResponse | unknown);
 export type StopGohighlevelAudienceSyncData = {
     path: {
         /**
-         * The HighLevel account id from `listAccounts`.
+         * The LeadConnector account id from `listAccounts`.
          */
         accountId: string;
         /**
@@ -50880,7 +50880,7 @@ export type StopGohighlevelAudienceSyncError = (ErrorResponse | unknown);
 export type GetGohighlevelFunnelTrackingData = {
     path: {
         /**
-         * The HighLevel account id from `listAccounts`.
+         * The LeadConnector account id from `listAccounts`.
          */
         accountId: string;
     };
@@ -50899,7 +50899,7 @@ export type VerifyGohighlevelFunnelTrackingData = {
     };
     path: {
         /**
-         * The HighLevel account id from `listAccounts`.
+         * The LeadConnector account id from `listAccounts`.
          */
         accountId: string;
     };
@@ -50912,7 +50912,7 @@ export type VerifyGohighlevelFunnelTrackingError = (ErrorResponse | unknown);
 export type SendGohighlevelPastWonDealsData = {
     path: {
         /**
-         * The HighLevel account id from `listAccounts`.
+         * The LeadConnector account id from `listAccounts`.
          */
         accountId: string;
     };
@@ -50990,7 +50990,7 @@ export type UpdateSalesforceSettingsError = (ErrorResponse | unknown);
 export type SearchCrmContactsData = {
     path: {
         /**
-         * The connected HubSpot, Salesforce or HighLevel account (`GET /v1/accounts?platform=hubspot`, `salesforce` or `gohighlevel`).
+         * The connected HubSpot, Salesforce or LeadConnector account (`GET /v1/accounts?platform=hubspot`, `salesforce` or `gohighlevel`).
          */
         accountId: string;
     };
@@ -51010,7 +51010,7 @@ export type SearchCrmContactsData = {
          */
         phone?: string;
         /**
-         * Comma-separated native field names to return in `properties` (at most 50), for example `lifecyclestage,hs_lead_status` or `LeadSource,Industry__c`. On HighLevel, a field of the record (`source`, `status`), or a custom field by id or key.
+         * Comma-separated native field names to return in `properties` (at most 50), for example `lifecyclestage,hs_lead_status` or `LeadSource,Industry__c`. On LeadConnector, a field of the record (`source`, `status`), or a custom field by id or key.
          */
         properties?: string;
         /**
@@ -51033,13 +51033,13 @@ export type SearchCrmContactsError = (ErrorResponse);
 export type CreateCrmContactData = {
     body: (CrmContactInput & {
     /**
-     * Salesforce only. Defaults to the connection's `createAs` setting. Ignored on HubSpot and HighLevel.
+     * Salesforce only. Defaults to the connection's `createAs` setting. Ignored on HubSpot and LeadConnector.
      */
     createAs?: 'lead' | 'contact';
 });
     path: {
         /**
-         * The connected HubSpot, Salesforce or HighLevel account (`GET /v1/accounts?platform=hubspot`, `salesforce` or `gohighlevel`).
+         * The connected HubSpot, Salesforce or LeadConnector account (`GET /v1/accounts?platform=hubspot`, `salesforce` or `gohighlevel`).
          */
         accountId: string;
     };
@@ -51054,11 +51054,11 @@ export type CreateCrmContactError = (ErrorResponse);
 export type GetCrmContactData = {
     path: {
         /**
-         * The connected HubSpot, Salesforce or HighLevel account (`GET /v1/accounts?platform=hubspot`, `salesforce` or `gohighlevel`).
+         * The connected HubSpot, Salesforce or LeadConnector account (`GET /v1/accounts?platform=hubspot`, `salesforce` or `gohighlevel`).
          */
         accountId: string;
         /**
-         * The CRM's own id. HubSpot contact id, Salesforce Contact (`003...`) or Lead (`00Q...`) id, or HighLevel contact id.
+         * The CRM's own id. HubSpot contact id, Salesforce Contact (`003...`) or Lead (`00Q...`) id, or LeadConnector contact id.
          */
         contactId: string;
     };
@@ -51068,7 +51068,7 @@ export type GetCrmContactData = {
          */
         includeRaw?: boolean;
         /**
-         * Comma-separated native field names to return in `properties` (at most 50), for example `lifecyclestage,hs_lead_status` or `LeadSource,Industry__c`. On HighLevel, a field of the record (`source`, `status`), or a custom field by id or key.
+         * Comma-separated native field names to return in `properties` (at most 50), for example `lifecyclestage,hs_lead_status` or `LeadSource,Industry__c`. On LeadConnector, a field of the record (`source`, `status`), or a custom field by id or key.
          */
         properties?: string;
     };
@@ -51084,11 +51084,11 @@ export type UpdateCrmContactData = {
     body: CrmContactInput;
     path: {
         /**
-         * The connected HubSpot, Salesforce or HighLevel account (`GET /v1/accounts?platform=hubspot`, `salesforce` or `gohighlevel`).
+         * The connected HubSpot, Salesforce or LeadConnector account (`GET /v1/accounts?platform=hubspot`, `salesforce` or `gohighlevel`).
          */
         accountId: string;
         /**
-         * The CRM's own id. HubSpot contact id, Salesforce Contact (`003...`) or Lead (`00Q...`) id, or HighLevel contact id.
+         * The CRM's own id. HubSpot contact id, Salesforce Contact (`003...`) or Lead (`00Q...`) id, or LeadConnector contact id.
          */
         contactId: string;
     };
@@ -51107,7 +51107,7 @@ export type CreateCrmActivityData = {
          */
         body: string;
         /**
-         * Salesforce Task subject (default `<Channel> activity (<direction>)`); on HubSpot, the bold first line; on HighLevel, the note's first line.
+         * Salesforce Task subject (default `<Channel> activity (<direction>)`); on HubSpot, the bold first line; on LeadConnector, the note's first line.
          */
         subject?: string;
         channel?: 'whatsapp' | 'sms' | 'email' | 'call' | 'meeting' | 'instagram' | 'messenger' | 'telegram' | 'other';
@@ -51119,11 +51119,11 @@ export type CreateCrmActivityData = {
     };
     path: {
         /**
-         * The connected HubSpot, Salesforce or HighLevel account (`GET /v1/accounts?platform=hubspot`, `salesforce` or `gohighlevel`).
+         * The connected HubSpot, Salesforce or LeadConnector account (`GET /v1/accounts?platform=hubspot`, `salesforce` or `gohighlevel`).
          */
         accountId: string;
         /**
-         * The CRM's own id. HubSpot contact id, Salesforce Contact (`003...`) or Lead (`00Q...`) id, or HighLevel contact id.
+         * The CRM's own id. HubSpot contact id, Salesforce Contact (`003...`) or Lead (`00Q...`) id, or LeadConnector contact id.
          */
         contactId: string;
     };
@@ -51138,7 +51138,7 @@ export type CreateCrmActivityError = (ErrorResponse);
 export type ListCrmDealsData = {
     path: {
         /**
-         * The connected HubSpot, Salesforce or HighLevel account (`GET /v1/accounts?platform=hubspot`, `salesforce` or `gohighlevel`).
+         * The connected HubSpot, Salesforce or LeadConnector account (`GET /v1/accounts?platform=hubspot`, `salesforce` or `gohighlevel`).
          */
         accountId: string;
     };
@@ -51153,11 +51153,11 @@ export type ListCrmDealsData = {
         includeRaw?: boolean;
         limit?: number;
         /**
-         * Comma-separated native field names to return in `properties` (at most 50), for example `lifecyclestage,hs_lead_status` or `LeadSource,Industry__c`. On HighLevel, a field of the record (`source`, `status`), or a custom field by id or key.
+         * Comma-separated native field names to return in `properties` (at most 50), for example `lifecyclestage,hs_lead_status` or `LeadSource,Industry__c`. On LeadConnector, a field of the record (`source`, `status`), or a custom field by id or key.
          */
         properties?: string;
         /**
-         * Only deals in this stage. HubSpot takes the stage's internal id (`closedwon`, `appointmentscheduled`); Salesforce the `StageName` (`Closed Won`); HighLevel the pipeline stage id.
+         * Only deals in this stage. HubSpot takes the stage's internal id (`closedwon`, `appointmentscheduled`); Salesforce the `StageName` (`Closed Won`); LeadConnector the pipeline stage id.
          */
         stage?: string;
         /**
@@ -51180,11 +51180,11 @@ export type ListCrmDealsError = (ErrorResponse);
 export type GetCrmDealData = {
     path: {
         /**
-         * The connected HubSpot, Salesforce or HighLevel account (`GET /v1/accounts?platform=hubspot`, `salesforce` or `gohighlevel`).
+         * The connected HubSpot, Salesforce or LeadConnector account (`GET /v1/accounts?platform=hubspot`, `salesforce` or `gohighlevel`).
          */
         accountId: string;
         /**
-         * HubSpot deal id, Salesforce Opportunity id (`006...`) or HighLevel opportunity id.
+         * HubSpot deal id, Salesforce Opportunity id (`006...`) or LeadConnector opportunity id.
          */
         dealId: string;
     };
@@ -51194,7 +51194,7 @@ export type GetCrmDealData = {
          */
         includeRaw?: boolean;
         /**
-         * Comma-separated native field names to return in `properties` (at most 50), for example `lifecyclestage,hs_lead_status` or `LeadSource,Industry__c`. On HighLevel, a field of the record (`source`, `status`), or a custom field by id or key.
+         * Comma-separated native field names to return in `properties` (at most 50), for example `lifecyclestage,hs_lead_status` or `LeadSource,Industry__c`. On LeadConnector, a field of the record (`source`, `status`), or a custom field by id or key.
          */
         properties?: string;
     };
@@ -51210,7 +51210,7 @@ export type UpdateCrmDealData = {
     body: {
         name?: string;
         /**
-         * HubSpot stage id, Salesforce `StageName` or HighLevel pipeline stage id.
+         * HubSpot stage id, Salesforce `StageName` or LeadConnector pipeline stage id.
          */
         stage?: string;
         amount?: (number) | null;
@@ -51227,11 +51227,11 @@ export type UpdateCrmDealData = {
     };
     path: {
         /**
-         * The connected HubSpot, Salesforce or HighLevel account (`GET /v1/accounts?platform=hubspot`, `salesforce` or `gohighlevel`).
+         * The connected HubSpot, Salesforce or LeadConnector account (`GET /v1/accounts?platform=hubspot`, `salesforce` or `gohighlevel`).
          */
         accountId: string;
         /**
-         * HubSpot deal id, Salesforce Opportunity id (`006...`) or HighLevel opportunity id.
+         * HubSpot deal id, Salesforce Opportunity id (`006...`) or LeadConnector opportunity id.
          */
         dealId: string;
     };
@@ -51246,7 +51246,7 @@ export type UpdateCrmDealError = (ErrorResponse);
 export type ListCrmOwnersData = {
     path: {
         /**
-         * The connected HubSpot, Salesforce or HighLevel account (`GET /v1/accounts?platform=hubspot`, `salesforce` or `gohighlevel`).
+         * The connected HubSpot, Salesforce or LeadConnector account (`GET /v1/accounts?platform=hubspot`, `salesforce` or `gohighlevel`).
          */
         accountId: string;
     };

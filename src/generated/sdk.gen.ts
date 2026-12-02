@@ -4093,13 +4093,13 @@ export const getHubSpotConnectUrl = <ThrowOnError extends boolean = false>(optio
 };
 
 /**
- * Get HighLevel OAuth connect URL
- * Initiates OAuth (authorization code, no PKCE) for the Zernio HighLevel Marketplace app. Each HighLevel sub-account (location) becomes one connected account with `platform: gohighlevel`. An agency that installs the app across its sub-accounts gets one connected account per installed sub-account.
+ * Get LeadConnector OAuth connect URL
+ * Initiates OAuth (authorization code, no PKCE) for the Zernio LeadConnector Marketplace app. Each LeadConnector sub-account (location) becomes one connected account with `platform: gohighlevel`. An agency that installs the app across its sub-accounts gets one connected account per installed sub-account.
  *
  * ### Flow
  *
- * 1. Redirect the user to `authUrl` (HighLevel's install screen).
- * 2. After the install, HighLevel returns the browser to Zernio's callback.
+ * 1. Redirect the user to `authUrl` (LeadConnector's install screen).
+ * 2. After the install, LeadConnector returns the browser to Zernio's callback.
  * 3. Zernio redirects to `redirect_url` (or the dashboard when omitted).
  *
  * On success the redirect carries `connected=gohighlevel`, `profileId` and `accountId`. On failure it carries `error` (`gohighlevel_access_denied`, `gohighlevel_invalid_state` or `gohighlevel_connection_failed`), `platform=gohighlevel` and `error_message`.
@@ -6652,8 +6652,8 @@ export const listHubSpotContactProperties = <ThrowOnError extends boolean = fals
 };
 
 /**
- * Get HighLevel account settings
- * Read a connected HighLevel sub-account and what Zernio relays from it and writes back to it.
+ * Get LeadConnector account settings
+ * Read a connected LeadConnector sub-account and what Zernio relays from it and writes back to it.
  */
 export const getGohighlevelSettings = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<GetGohighlevelSettingsData, ThrowOnError>) => {
     return (options?.client ?? client).get<GetGohighlevelSettingsResponse, GetGohighlevelSettingsError, ThrowOnError>({
@@ -6663,8 +6663,8 @@ export const getGohighlevelSettings = <ThrowOnError extends boolean = false>(opt
 };
 
 /**
- * Update HighLevel account settings
- * Turn the conversion relay, the write-back to HighLevel contacts, forwarding to the profile's ad platforms, contact sync, conversation logging, delivery marks or the ad lead sync on or off for a connected HighLevel sub-account. Send at least one field; omitted fields keep their value. Settings survive reconnecting the same sub-account.
+ * Update LeadConnector account settings
+ * Turn the conversion relay, the write-back to LeadConnector contacts, forwarding to the profile's ad platforms, contact sync, conversation logging, delivery marks or the ad lead sync on or off for a connected LeadConnector sub-account. Send at least one field; omitted fields keep their value. Settings survive reconnecting the same sub-account.
  */
 export const updateGohighlevelSettings = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<UpdateGohighlevelSettingsData, ThrowOnError>) => {
     return (options?.client ?? client).patch<UpdateGohighlevelSettingsResponse, UpdateGohighlevelSettingsError, ThrowOnError>({
@@ -6674,8 +6674,8 @@ export const updateGohighlevelSettings = <ThrowOnError extends boolean = false>(
 };
 
 /**
- * List HighLevel tag audience syncs
- * List the tags of a connected HighLevel sub-account that Zernio keeps as customer list audiences on Meta and Reddit ad accounts, the ad accounts a tag can sync to (`targetChoices`), and the sub-account's tags. Pass a `targetChoices` entry to `startGohighlevelAudienceSync` to start a sync.
+ * List LeadConnector tag audience syncs
+ * List the tags of a connected LeadConnector sub-account that Zernio keeps as customer list audiences on Meta and Reddit ad accounts, the ad accounts a tag can sync to (`targetChoices`), and the sub-account's tags. Pass a `targetChoices` entry to `startGohighlevelAudienceSync` to start a sync.
  */
 export const listGohighlevelAudienceSyncs = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<ListGohighlevelAudienceSyncsData, ThrowOnError>) => {
     return (options?.client ?? client).get<ListGohighlevelAudienceSyncsResponse, ListGohighlevelAudienceSyncsError, ThrowOnError>({
@@ -6685,8 +6685,8 @@ export const listGohighlevelAudienceSyncs = <ThrowOnError extends boolean = fals
 };
 
 /**
- * Sync a HighLevel tag to ad audiences
- * Keep every HighLevel contact with a tag as a customer list audience on one or more Meta or Reddit ad accounts of the profile. Take `targets` from `targetChoices` of `listGohighlevelAudienceSyncs`.
+ * Sync a LeadConnector tag to ad audiences
+ * Keep every LeadConnector contact with a tag as a customer list audience on one or more Meta or Reddit ad accounts of the profile. Take `targets` from `targetChoices` of `listGohighlevelAudienceSyncs`.
  *
  * Zernio creates one audience per ad account and fills it within a few minutes. A contact joins or leaves as soon as the tag is added to or removed from it, and every 6 hours Zernio re-reads the tag. Emails and phones are hashed before upload.
  *
@@ -6700,7 +6700,7 @@ export const startGohighlevelAudienceSync = <ThrowOnError extends boolean = fals
 };
 
 /**
- * Stop a HighLevel tag audience sync
+ * Stop a LeadConnector tag audience sync
  * Stop keeping a tag in sync. Its audiences stay on the ad accounts with their current members, so running ads keep their targeting; delete an audience with `deleteAdAudience`. Needs a read-write key.
  */
 export const stopGohighlevelAudienceSync = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<StopGohighlevelAudienceSyncData, ThrowOnError>) => {
@@ -6711,10 +6711,10 @@ export const stopGohighlevelAudienceSync = <ThrowOnError extends boolean = false
 };
 
 /**
- * Get HighLevel funnel tracking
- * Get the Zernio tag for a connected HighLevel sub-account's funnels and websites, created on the first call, and the line to paste into each funnel's tracking code (the funnel's Settings, then Head tracking code).
+ * Get LeadConnector funnel tracking
+ * Get the Zernio tag for a connected LeadConnector sub-account's funnels and websites, created on the first call, and the line to paste into each funnel's tracking code (the funnel's Settings, then Head tracking code).
  *
- * Each funnel and website says whether it already carries the tag, and `live` whether the tag has sent its first visit. Visits on tagged pages tie ad clicks to the leads and sales HighLevel records.
+ * Each funnel and website says whether it already carries the tag, and `live` whether the tag has sent its first visit. Visits on tagged pages tie ad clicks to the leads and sales LeadConnector records.
  */
 export const getGohighlevelFunnelTracking = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<GetGohighlevelFunnelTrackingData, ThrowOnError>) => {
     return (options?.client ?? client).get<GetGohighlevelFunnelTrackingResponse, GetGohighlevelFunnelTrackingError, ThrowOnError>({
@@ -6724,7 +6724,7 @@ export const getGohighlevelFunnelTracking = <ThrowOnError extends boolean = fals
 };
 
 /**
- * Check the Zernio tag on a HighLevel funnel page
+ * Check the Zernio tag on a LeadConnector funnel page
  * Load a live funnel or website page and report whether it carries the sub-account's Zernio tag. A page that does adds its domain to the tag's domains, so visits there are tied to the contacts who fill its forms.
  *
  * Returns the same funnel tracking state as `getGohighlevelFunnelTracking`, with `verified` set. Needs a read-write key.
@@ -6737,8 +6737,8 @@ export const verifyGohighlevelFunnelTracking = <ThrowOnError extends boolean = f
 };
 
 /**
- * Send past HighLevel won deals as conversions
- * Send the opportunities a connected HighLevel sub-account won in the last 90 days through the conversion relay. Each is stored as a Purchase conversion and forwarded to the profile's ad platforms when `reportToAds` is on.
+ * Send past LeadConnector won deals as conversions
+ * Send the opportunities a connected LeadConnector sub-account won in the last 90 days through the conversion relay. Each is stored as a Purchase conversion and forwarded to the profile's ad platforms when `reportToAds` is on.
  *
  * Each call sends up to 50 and skips deals Zernio already holds, so calling again goes on with the rest. `remaining` says how many are left. A deal that fails is picked again on the next call, so stop when a call sends none.
  *
@@ -6777,12 +6777,12 @@ export const updateSalesforceSettings = <ThrowOnError extends boolean = false>(o
  * Search CRM contacts
  * Find people in the connected CRM by free text, email or phone. Send exactly one of `q`, `email` or `phone`.
  *
- * HubSpot searches contacts. Salesforce searches Contacts and Leads that are not converted (`objectType` tells which), newest change first. HighLevel searches the location's contacts.
+ * HubSpot searches contacts. Salesforce searches Contacts and Leads that are not converted (`objectType` tells which), newest change first. LeadConnector searches the location's contacts.
  *
  * - `email` is an exact match.
  * - `phone` takes an international number and matches it however the CRM stored it ("+44 7911 123456", "07911 123456").
  * - `q` searches names, emails, phones and company. On Salesforce, `q` and `phone` use the search index, so a record saved in the last few minutes may not show yet; `email` never lags.
- * - On HighLevel, `email` and `phone` use the location's duplicate check: at most one contact, with no next page.
+ * - On LeadConnector, `email` and `phone` use the location's duplicate check: at most one contact, with no next page.
  */
 export const searchCrmContacts = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<SearchCrmContactsData, ThrowOnError>) => {
     return (options?.client ?? client).get<SearchCrmContactsResponse, SearchCrmContactsError, ThrowOnError>({
@@ -6797,7 +6797,7 @@ export const searchCrmContacts = <ThrowOnError extends boolean = false>(options:
  *
  * Salesforce requires `lastName` on both, and `company` on a Lead (`[not provided]` when you send none). A Contact takes its company from its Account: set `properties.AccountId` instead.
  *
- * HighLevel creates a contact in the connected location. A location that does not allow duplicates answers 409 with the existing contact.
+ * LeadConnector creates a contact in the connected location. A location that does not allow duplicates answers 409 with the existing contact.
  *
  * Anything the CRM refuses (a required field, a validation rule, a duplicate rule) comes back as 422 or 409 with the CRM's own errors in `details.errors`.
  */
@@ -6838,7 +6838,7 @@ export const updateCrmContact = <ThrowOnError extends boolean = false>(options: 
  *
  * - HubSpot: a Communication on the contact's timeline for `channel` `whatsapp` or `sms`, otherwise a Note. The subject and direction lead the text.
  * - Salesforce: a completed Task on the Contact or Lead (`WhoId`), dated `occurredAt`, with `body` as its comments. `channel: call` logs a call.
- * - HighLevel: a plain-text note on the contact. HighLevel dates a note when it is logged, so the subject (or channel), direction and `occurredAt` lead its text.
+ * - LeadConnector: a plain-text note on the contact. LeadConnector dates a note when it is logged, so the subject (or channel), direction and `occurredAt` lead its text.
  *
  * To log inbox conversations automatically instead, turn on `logMessages` in the CRM settings.
  */
@@ -6851,9 +6851,9 @@ export const createCrmActivity = <ThrowOnError extends boolean = false>(options:
 
 /**
  * List CRM deals
- * List deals (HubSpot) or Opportunities (Salesforce), most recently changed first, or a HighLevel location's opportunities in HighLevel's own order.
+ * List deals (HubSpot) or Opportunities (Salesforce), most recently changed first, or a LeadConnector location's opportunities in LeadConnector's own order.
  *
- * HubSpot needs the portal to have granted `crm.objects.deals.read`; otherwise 403 `crm_scope_missing`. HighLevel cannot filter by update time: `updatedSince` answers 400 there.
+ * HubSpot needs the portal to have granted `crm.objects.deals.read`; otherwise 403 `crm_scope_missing`. LeadConnector cannot filter by update time: `updatedSince` answers 400 there.
  */
 export const listCrmDeals = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<ListCrmDealsData, ThrowOnError>) => {
     return (options?.client ?? client).get<ListCrmDealsResponse, ListCrmDealsError, ThrowOnError>({
@@ -6864,7 +6864,7 @@ export const listCrmDeals = <ThrowOnError extends boolean = false>(options: Opti
 
 /**
  * Get a CRM deal
- * Read one deal (HubSpot), Opportunity (Salesforce) or opportunity (HighLevel) with its contacts.
+ * Read one deal (HubSpot), Opportunity (Salesforce) or opportunity (LeadConnector) with its contacts.
  */
 export const getCrmDeal = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<GetCrmDealData, ThrowOnError>) => {
     return (options?.client ?? client).get<GetCrmDealResponse, GetCrmDealError, ThrowOnError>({
@@ -6879,9 +6879,9 @@ export const getCrmDeal = <ThrowOnError extends boolean = false>(options: Option
  *
  * HubSpot needs `crm.objects.deals.write`, an optional scope portals approve when they connect; without it, 403 `crm_scope_missing` asks to reconnect HubSpot. `currency` only works on multi-currency HubSpot portals and Salesforce orgs.
  *
- * HighLevel: `stage` is the pipeline stage id, `amount` the opportunity value, and `properties.status` (`open`, `won`, `lost`, `abandoned`) marks it won or lost. Its opportunities have no close date or currency of their own: `closeDate` and `currency` answer 400.
+ * LeadConnector: `stage` is the pipeline stage id, `amount` the opportunity value, and `properties.status` (`open`, `won`, `lost`, `abandoned`) marks it won or lost. Its opportunities have no close date or currency of their own: `closeDate` and `currency` answer 400.
  *
- * Updating needs `opportunities.write`, which the Zernio HighLevel app does not request yet, so this call answers 403 `crm_scope_missing` on HighLevel for now.
+ * Updating needs `opportunities.write`, which the Zernio LeadConnector app does not request yet, so this call answers 403 `crm_scope_missing` on LeadConnector for now.
  */
 export const updateCrmDeal = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<UpdateCrmDealData, ThrowOnError>) => {
     return (options?.client ?? client).patch<UpdateCrmDealResponse, UpdateCrmDealError, ThrowOnError>({
@@ -6892,9 +6892,9 @@ export const updateCrmDeal = <ThrowOnError extends boolean = false>(options: Opt
 
 /**
  * List CRM owners
- * List the users records can be assigned to: HubSpot owners, active standard Salesforce users, or the HighLevel location's users. Use an `id` as `ownerId` on contacts and deals.
+ * List the users records can be assigned to: HubSpot owners, active standard Salesforce users, or the LeadConnector location's users. Use an `id` as `ownerId` on contacts and deals.
  *
- * HubSpot needs `crm.objects.owners.read`, an optional scope portals approve when they connect; without it, 403 `crm_scope_missing` asks to reconnect HubSpot. HighLevel needs `users.readonly`: a location installed before Zernio asked for it answers 403 `crm_scope_missing` until it reconnects.
+ * HubSpot needs `crm.objects.owners.read`, an optional scope portals approve when they connect; without it, 403 `crm_scope_missing` asks to reconnect HubSpot. LeadConnector needs `users.readonly`: a location installed before Zernio asked for it answers 403 `crm_scope_missing` until it reconnects.
  */
 export const listCrmOwners = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<ListCrmOwnersData, ThrowOnError>) => {
     return (options?.client ?? client).get<ListCrmOwnersResponse, ListCrmOwnersError, ThrowOnError>({
