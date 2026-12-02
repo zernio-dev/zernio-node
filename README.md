@@ -1490,6 +1490,7 @@ try {
 ### Instagram
 | Method | Description |
 |--------|-------------|
+| `instagram.listInstagramCollaborationInvites()` | List the collaboration invites an Instagram account received |
 | `instagram.listInstagramLiveMedia()` | List the live broadcasts of an Instagram account |
 | `instagram.listInstagramMediaCollaborators()` | List the collaborators of an Instagram post |
 | `instagram.listInstagramStories()` | List active Instagram stories |
@@ -1500,6 +1501,7 @@ try {
 | `instagram.getInstagramMentionedMedia()` | Get a post that mentions an Instagram account in its caption |
 | `instagram.getInstagramPublishingLimit()` | Get Instagram publishing limit |
 | `instagram.getInstagramStoryInsights()` | Get Instagram story insights |
+| `instagram.respondToInstagramCollaborationInvite()` | Accept or decline an Instagram collaboration invite |
 | `instagram.searchInstagramAudio()` | Search Instagram audio |
 | `instagram.searchInstagramHashtag()` | Search public Instagram media by hashtag |
 

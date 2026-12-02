@@ -17486,6 +17486,25 @@ export type InstagramBusinessDiscovery = {
     }>;
 };
 
+export type InstagramCollaborationInvite = {
+    /**
+     * Instagram media ID of the post the account is invited to. Pass it to accept or decline.
+     */
+    mediaId: string;
+    /**
+     * Instagram handle of the account that sent the invite.
+     */
+    mediaOwnerUsername: (string) | null;
+    /**
+     * Caption of the post.
+     */
+    caption: (string) | null;
+    /**
+     * URL of the media. Meta omits it for some videos, for example with copyrighted audio.
+     */
+    mediaUrl: (string) | null;
+};
+
 export type InstagramDemographicsResponse = {
     success?: boolean;
     /**
@@ -49776,6 +49795,68 @@ export type ListInstagramTaggedMediaResponse = ({
 });
 
 export type ListInstagramTaggedMediaError = (ErrorResponse);
+
+export type ListInstagramCollaborationInvitesData = {
+    path: {
+        /**
+         * The ID of a connected Instagram account (Facebook Login).
+         */
+        accountId: string;
+    };
+    query?: {
+        /**
+         * The `nextCursor` of the previous page.
+         */
+        cursor?: string;
+        /**
+         * Page size.
+         */
+        limit?: number;
+    };
+};
+
+export type ListInstagramCollaborationInvitesResponse = ({
+    data: Array<InstagramCollaborationInvite>;
+    /**
+     * Pass as `cursor` to read the next page. Null when there are no more pages.
+     */
+    nextCursor: (string) | null;
+});
+
+export type ListInstagramCollaborationInvitesError = (ErrorResponse);
+
+export type RespondToInstagramCollaborationInviteData = {
+    body: {
+        /**
+         * accept to co-author the post, decline to refuse the invite.
+         */
+        action: 'accept' | 'decline';
+    };
+    path: {
+        /**
+         * The ID of a connected Instagram account (Facebook Login).
+         */
+        accountId: string;
+        /**
+         * The `mediaId` of a pending invite (digits only).
+         */
+        mediaId: string;
+    };
+};
+
+export type RespondToInstagramCollaborationInviteResponse = ({
+    /**
+     * Always true.
+     */
+    success: boolean;
+    /**
+     * The media ID of the invite.
+     */
+    mediaId: string;
+    action: 'accept' | 'decline';
+});
+
+export type RespondToInstagramCollaborationInviteError = (ErrorResponse);
 
 export type GetInstagramMentionedMediaData = {
     path: {
