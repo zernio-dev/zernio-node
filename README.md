@@ -565,6 +565,7 @@ try {
 ### Ad Accounts
 | Method | Description |
 |--------|-------------|
+| `adAccounts.listAccountCallAssets()` | List account call assets |
 | `adAccounts.listAccountCallouts()` | List account callouts |
 | `adAccounts.listAccountSitelinks()` | List account sitelinks |
 | `adAccounts.listAccountStructuredSnippets()` | List account snippets |
@@ -604,6 +605,7 @@ try {
 | `adAccounts.getDsaRecommendations()` | Get DSA recommendations |
 | `adAccounts.getIosFourteenCampaignLimits()` | Get iOS 14 campaign limits |
 | `adAccounts.getValueRuleSet()` | Read a value rule set |
+| `adAccounts.updateAccountCallAssets()` | Update account call assets |
 | `adAccounts.updateAccountCallouts()` | Update account callouts |
 | `adAccounts.updateAccountSitelinks()` | Update account sitelinks |
 | `adAccounts.updateAccountStructuredSnippets()` | Update account snippets |
@@ -615,6 +617,7 @@ try {
 | `adAccounts.deleteAdComment()` | Delete an ad comment |
 | `adAccounts.deleteAdNegativeKeywordList()` | Delete a negative keyword list |
 | `adAccounts.deleteValueRuleSet()` | Delete a value rule set |
+| `adAccounts.addAccountCallAssets()` | Add account call assets |
 | `adAccounts.addAccountCallouts()` | Add account callouts |
 | `adAccounts.addAccountSitelinks()` | Add account sitelinks |
 | `adAccounts.addAccountStructuredSnippets()` | Add account snippets |
@@ -626,6 +629,7 @@ try {
 | `adAccounts.hideAdComment()` | Hide or unhide an ad comment |
 | `adAccounts.inviteAdAccountToManager()` | Invite a client account to a manager |
 | `adAccounts.inviteAdAccountUser()` | Invite a user to an ad account by email |
+| `adAccounts.removeAccountCallAsset()` | Remove account call asset |
 | `adAccounts.removeAccountCallout()` | Remove account callout |
 | `adAccounts.removeAccountSitelink()` | Remove account sitelink |
 | `adAccounts.removeAccountStructuredSnippet()` | Remove account snippet |

@@ -12069,7 +12069,7 @@ export type CtwaAdRequestBody = {
     /**
      * Only with `carouselCards` (a 400 without them). Single-creative shape; for `creatives[]` set it per entry. Sets the creative's `link_data.multi_share_optimized`.
      *
-     * - `false`: keeps the cards in the order given. Meta then takes at most 5 cards, so `false` with more than 5 `carouselCards` is a 400.
+     * - `false`: keeps the cards in the order given (up to 10, as with `true`).
      * - `true`: lets Meta pick and reorder the cards for performance (up to 10).
      * - Omitted: nothing is sent and Meta's default (`true`) applies.
      *
@@ -15395,6 +15395,7 @@ export type GoogleAssetUpdate = {
         calloutText: string;
     };
     structuredSnippetAsset?: GoogleStructuredSnippet;
+    callAsset?: GoogleCallAsset;
 };
 
 export type GoogleBiddableGoalInput = {
@@ -15565,6 +15566,51 @@ export type GoogleBusinessReview = {
  * Google's string rating
  */
 export type starRating = 'ONE' | 'TWO' | 'THREE' | 'FOUR' | 'FIVE';
+
+/**
+ * A Google Ads call asset: a phone number shown with your ads.
+ */
+export type GoogleCallAsset = {
+    /**
+     * Two-letter ISO 3166-1 alpha-2 country code of the phone number, such as US. Sent to Google in upper case.
+     */
+    countryCode: string;
+    /**
+     * The phone number people call, as you would dial it. Digits, spaces, +, -, . and parentheses.
+     */
+    phoneNumber: string;
+    /**
+     * How calls from this asset count as conversions: the account's call conversion setting, the conversion action in conversionAction, or not at all. Google uses the account setting when omitted.
+     */
+    conversionReportingState?: 'USE_ACCOUNT_LEVEL_CALL_CONVERSION_ACTION' | 'USE_RESOURCE_LEVEL_CALL_CONVERSION_ACTION' | 'DISABLED';
+    /**
+     * Conversion action resource name that counts calls from this asset. Required when conversionReportingState is USE_RESOURCE_LEVEL_CALL_CONVERSION_ACTION, and only allowed then.
+     */
+    conversionAction?: string;
+    /**
+     * When the call asset can show. It shows at all times when omitted.
+     */
+    adSchedule?: Array<GoogleCallAssetScheduleWindow>;
+};
+
+/**
+ * How calls from this asset count as conversions: the account's call conversion setting, the conversion action in conversionAction, or not at all. Google uses the account setting when omitted.
+ */
+export type conversionReportingState = 'USE_ACCOUNT_LEVEL_CALL_CONVERSION_ACTION' | 'USE_RESOURCE_LEVEL_CALL_CONVERSION_ACTION' | 'DISABLED';
+
+/**
+ * A window when the call asset can show, in the ad account's time zone. It must end after it starts. Google accepts at most 6 non-overlapping windows per day.
+ */
+export type GoogleCallAssetScheduleWindow = {
+    dayOfWeek: 'MONDAY' | 'TUESDAY' | 'WEDNESDAY' | 'THURSDAY' | 'FRIDAY' | 'SATURDAY' | 'SUNDAY';
+    startHour: number;
+    startMinute?: 0 | 15 | 30 | 45;
+    /**
+     * 24 means midnight at the end of the day, and then endMinute must be 0.
+     */
+    endHour: number;
+    endMinute?: 0 | 15 | 30 | 45;
+};
 
 export type GoogleCampaignConversionGoals = {
     campaignId?: string;
@@ -15765,6 +15811,20 @@ export type GoogleDemandGenUpdate = {
      * Attach an existing Google Audience by numeric id instead of audience.
      */
     audienceId?: string;
+};
+
+export type GoogleListedCallAsset = {
+    countryCode?: string;
+    phoneNumber?: string;
+    /**
+     * Empty when Google returned no setting.
+     */
+    conversionReportingState?: string;
+    /**
+     * Empty unless the asset uses its own conversion action.
+     */
+    conversionAction?: string;
+    adSchedule?: Array<GoogleCallAssetScheduleWindow>;
 };
 
 /**
@@ -22814,7 +22874,7 @@ export type StagedAdChange = {
         /**
          * The operationId of the staged write. Every write in this list accepts `stage: true` in its body, or `?stage=true` when it has no body.
          */
-        operation: 'addAccountCallouts' | 'addAccountSitelinks' | 'addAccountStructuredSnippets' | 'addAdKeywords' | 'applyGoogleRecommendations' | 'archiveLeadForm' | 'assignAdAccountUser' | 'assignPageUser' | 'attachAdGroupAssets' | 'attachAdLabel' | 'attachCampaignAssets' | 'boostPost' | 'bulkUpdateAdCampaignStatus' | 'createAdAudience' | 'createAdCreative' | 'createAdLabel' | 'createAdNegativeKeywordList' | 'createBidStrategy' | 'createCallAd' | 'createConversionAction' | 'createCtwaAd' | 'createCustomConversionGoal' | 'createGoogleAssetGroup' | 'createHighDemandPeriod' | 'createLeadForm' | 'createMessagingAd' | 'createSharedBudget' | 'createValueRuleSet' | 'deleteAd' | 'deleteAdAudience' | 'deleteAdCampaign' | 'deleteAdCreative' | 'deleteAdNegativeKeywordList' | 'deleteAdSet' | 'deleteAdVideo' | 'deleteValueRuleSet' | 'detachAdLabel' | 'dismissGoogleRecommendations' | 'duplicateAd' | 'duplicateAdCampaign' | 'duplicateAdSet' | 'editAdNegativeKeywordListKeywords' | 'editCampaignNegativeKeywordLists' | 'editCampaignNegativeKeywords' | 'editGoogleAssetGroupAssets' | 'inviteAdAccountToManager' | 'inviteAdAccountUser' | 'removeAccountCallout' | 'removeAccountSitelink' | 'removeAccountStructuredSnippet' | 'removeAdAccountUser' | 'removeAdGroupAssets' | 'removeAdKeyword' | 'removeAdLabel' | 'removeCampaignAssets' | 'removeCustomConversionGoal' | 'removeGoogleAssetGroup' | 'removePageUser' | 'replaceAdAudienceCompanies' | 'replaceAdNegativeKeywordListKeywords' | 'replaceCampaignNegativeKeywordLists' | 'replaceCampaignNegativeKeywords' | 'replaceGoogleListingGroupFilters' | 'revokeAdAccountUserInvitation' | 'setPartnershipAdPermission' | 'setUpAdAccountBilling' | 'updateAccountCallouts' | 'updateAccountSitelinks' | 'updateAccountStructuredSnippets' | 'updateAdAccount' | 'updateAdAccountManagerLink' | 'updateAdAudience' | 'updateAdConversionGoals' | 'updateAdCreative' | 'updateAdGroupAssets' | 'updateAdKeyword' | 'updateAdLabel' | 'updateAdNegativeKeywordList' | 'updateAdTrackingTags' | 'updateBidStrategy' | 'updateCampaignAdSchedule' | 'updateCampaignAssets' | 'updateCampaignConversionGoals' | 'updateConversionAction' | 'updateCustomConversionGoal' | 'updateGoogleAssetGroup' | 'updateValueRuleSet' | 'withdrawAdAccountUserInvitationApproval';
+        operation: 'addAccountCallAssets' | 'addAccountCallouts' | 'addAccountSitelinks' | 'addAccountStructuredSnippets' | 'addAdKeywords' | 'applyGoogleRecommendations' | 'archiveLeadForm' | 'assignAdAccountUser' | 'assignPageUser' | 'attachAdGroupAssets' | 'attachAdLabel' | 'attachCampaignAssets' | 'boostPost' | 'bulkUpdateAdCampaignStatus' | 'createAdAudience' | 'createAdCreative' | 'createAdLabel' | 'createAdNegativeKeywordList' | 'createBidStrategy' | 'createCallAd' | 'createConversionAction' | 'createCtwaAd' | 'createCustomConversionGoal' | 'createGoogleAssetGroup' | 'createHighDemandPeriod' | 'createLeadForm' | 'createMessagingAd' | 'createSharedBudget' | 'createValueRuleSet' | 'deleteAd' | 'deleteAdAudience' | 'deleteAdCampaign' | 'deleteAdCreative' | 'deleteAdNegativeKeywordList' | 'deleteAdSet' | 'deleteAdVideo' | 'deleteValueRuleSet' | 'detachAdLabel' | 'dismissGoogleRecommendations' | 'duplicateAd' | 'duplicateAdCampaign' | 'duplicateAdSet' | 'editAdNegativeKeywordListKeywords' | 'editCampaignNegativeKeywordLists' | 'editCampaignNegativeKeywords' | 'editGoogleAssetGroupAssets' | 'inviteAdAccountToManager' | 'inviteAdAccountUser' | 'removeAccountCallAsset' | 'removeAccountCallout' | 'removeAccountSitelink' | 'removeAccountStructuredSnippet' | 'removeAdAccountUser' | 'removeAdGroupAssets' | 'removeAdKeyword' | 'removeAdLabel' | 'removeCampaignAssets' | 'removeCustomConversionGoal' | 'removeGoogleAssetGroup' | 'removePageUser' | 'replaceAdAudienceCompanies' | 'replaceAdNegativeKeywordListKeywords' | 'replaceCampaignNegativeKeywordLists' | 'replaceCampaignNegativeKeywords' | 'replaceGoogleListingGroupFilters' | 'revokeAdAccountUserInvitation' | 'setPartnershipAdPermission' | 'setUpAdAccountBilling' | 'updateAccountCallAssets' | 'updateAccountCallouts' | 'updateAccountSitelinks' | 'updateAccountStructuredSnippets' | 'updateAdAccount' | 'updateAdAccountManagerLink' | 'updateAdAudience' | 'updateAdConversionGoals' | 'updateAdCreative' | 'updateAdGroupAssets' | 'updateAdKeyword' | 'updateAdLabel' | 'updateAdNegativeKeywordList' | 'updateAdTrackingTags' | 'updateBidStrategy' | 'updateCampaignAdSchedule' | 'updateCampaignAssets' | 'updateCampaignConversionGoals' | 'updateConversionAction' | 'updateCustomConversionGoal' | 'updateGoogleAssetGroup' | 'updateValueRuleSet' | 'withdrawAdAccountUserInvitationApproval';
         method: 'POST' | 'PUT' | 'PATCH' | 'DELETE';
         /**
          * The path of the write, for example /v1/ads/keywords.
@@ -22975,7 +23035,7 @@ export type type32 = 'campaign_status' | 'ad_set_status' | 'ad_status' | 'campai
 /**
  * The operationId of the staged write. Every write in this list accepts `stage: true` in its body, or `?stage=true` when it has no body.
  */
-export type operation = 'addAccountCallouts' | 'addAccountSitelinks' | 'addAccountStructuredSnippets' | 'addAdKeywords' | 'applyGoogleRecommendations' | 'archiveLeadForm' | 'assignAdAccountUser' | 'assignPageUser' | 'attachAdGroupAssets' | 'attachAdLabel' | 'attachCampaignAssets' | 'boostPost' | 'bulkUpdateAdCampaignStatus' | 'createAdAudience' | 'createAdCreative' | 'createAdLabel' | 'createAdNegativeKeywordList' | 'createBidStrategy' | 'createCallAd' | 'createConversionAction' | 'createCtwaAd' | 'createCustomConversionGoal' | 'createGoogleAssetGroup' | 'createHighDemandPeriod' | 'createLeadForm' | 'createMessagingAd' | 'createSharedBudget' | 'createValueRuleSet' | 'deleteAd' | 'deleteAdAudience' | 'deleteAdCampaign' | 'deleteAdCreative' | 'deleteAdNegativeKeywordList' | 'deleteAdSet' | 'deleteAdVideo' | 'deleteValueRuleSet' | 'detachAdLabel' | 'dismissGoogleRecommendations' | 'duplicateAd' | 'duplicateAdCampaign' | 'duplicateAdSet' | 'editAdNegativeKeywordListKeywords' | 'editCampaignNegativeKeywordLists' | 'editCampaignNegativeKeywords' | 'editGoogleAssetGroupAssets' | 'inviteAdAccountToManager' | 'inviteAdAccountUser' | 'removeAccountCallout' | 'removeAccountSitelink' | 'removeAccountStructuredSnippet' | 'removeAdAccountUser' | 'removeAdGroupAssets' | 'removeAdKeyword' | 'removeAdLabel' | 'removeCampaignAssets' | 'removeCustomConversionGoal' | 'removeGoogleAssetGroup' | 'removePageUser' | 'replaceAdAudienceCompanies' | 'replaceAdNegativeKeywordListKeywords' | 'replaceCampaignNegativeKeywordLists' | 'replaceCampaignNegativeKeywords' | 'replaceGoogleListingGroupFilters' | 'revokeAdAccountUserInvitation' | 'setPartnershipAdPermission' | 'setUpAdAccountBilling' | 'updateAccountCallouts' | 'updateAccountSitelinks' | 'updateAccountStructuredSnippets' | 'updateAdAccount' | 'updateAdAccountManagerLink' | 'updateAdAudience' | 'updateAdConversionGoals' | 'updateAdCreative' | 'updateAdGroupAssets' | 'updateAdKeyword' | 'updateAdLabel' | 'updateAdNegativeKeywordList' | 'updateAdTrackingTags' | 'updateBidStrategy' | 'updateCampaignAdSchedule' | 'updateCampaignAssets' | 'updateCampaignConversionGoals' | 'updateConversionAction' | 'updateCustomConversionGoal' | 'updateGoogleAssetGroup' | 'updateValueRuleSet' | 'withdrawAdAccountUserInvitationApproval';
+export type operation = 'addAccountCallAssets' | 'addAccountCallouts' | 'addAccountSitelinks' | 'addAccountStructuredSnippets' | 'addAdKeywords' | 'applyGoogleRecommendations' | 'archiveLeadForm' | 'assignAdAccountUser' | 'assignPageUser' | 'attachAdGroupAssets' | 'attachAdLabel' | 'attachCampaignAssets' | 'boostPost' | 'bulkUpdateAdCampaignStatus' | 'createAdAudience' | 'createAdCreative' | 'createAdLabel' | 'createAdNegativeKeywordList' | 'createBidStrategy' | 'createCallAd' | 'createConversionAction' | 'createCtwaAd' | 'createCustomConversionGoal' | 'createGoogleAssetGroup' | 'createHighDemandPeriod' | 'createLeadForm' | 'createMessagingAd' | 'createSharedBudget' | 'createValueRuleSet' | 'deleteAd' | 'deleteAdAudience' | 'deleteAdCampaign' | 'deleteAdCreative' | 'deleteAdNegativeKeywordList' | 'deleteAdSet' | 'deleteAdVideo' | 'deleteValueRuleSet' | 'detachAdLabel' | 'dismissGoogleRecommendations' | 'duplicateAd' | 'duplicateAdCampaign' | 'duplicateAdSet' | 'editAdNegativeKeywordListKeywords' | 'editCampaignNegativeKeywordLists' | 'editCampaignNegativeKeywords' | 'editGoogleAssetGroupAssets' | 'inviteAdAccountToManager' | 'inviteAdAccountUser' | 'removeAccountCallAsset' | 'removeAccountCallout' | 'removeAccountSitelink' | 'removeAccountStructuredSnippet' | 'removeAdAccountUser' | 'removeAdGroupAssets' | 'removeAdKeyword' | 'removeAdLabel' | 'removeCampaignAssets' | 'removeCustomConversionGoal' | 'removeGoogleAssetGroup' | 'removePageUser' | 'replaceAdAudienceCompanies' | 'replaceAdNegativeKeywordListKeywords' | 'replaceCampaignNegativeKeywordLists' | 'replaceCampaignNegativeKeywords' | 'replaceGoogleListingGroupFilters' | 'revokeAdAccountUserInvitation' | 'setPartnershipAdPermission' | 'setUpAdAccountBilling' | 'updateAccountCallAssets' | 'updateAccountCallouts' | 'updateAccountSitelinks' | 'updateAccountStructuredSnippets' | 'updateAdAccount' | 'updateAdAccountManagerLink' | 'updateAdAudience' | 'updateAdConversionGoals' | 'updateAdCreative' | 'updateAdGroupAssets' | 'updateAdKeyword' | 'updateAdLabel' | 'updateAdNegativeKeywordList' | 'updateAdTrackingTags' | 'updateBidStrategy' | 'updateCampaignAdSchedule' | 'updateCampaignAssets' | 'updateCampaignConversionGoals' | 'updateConversionAction' | 'updateCustomConversionGoal' | 'updateGoogleAssetGroup' | 'updateValueRuleSet' | 'withdrawAdAccountUserInvitationApproval';
 
 export type method5 = 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 
@@ -71983,7 +72043,7 @@ export type UpdateAdCampaignData = {
             type: 'daily' | 'lifetime';
         };
         /**
-         * **Meta, Reddit and AppLovin.** Rename the campaign.
+         * Rename the campaign. Every network except Microsoft and OpenAI (501 there).
          */
         name?: string;
         /**
@@ -74573,6 +74633,10 @@ export type ListCampaignAssetsResponse = ({
         header?: string;
         values?: Array<(string)>;
     }>;
+    callAssets?: Array<({
+    assetResourceName?: string;
+    campaignAssetResourceName?: string;
+} & GoogleListedCallAsset)>;
     images?: Array<{
         assetResourceName?: string;
         campaignAssetResourceName?: string;
@@ -74617,6 +74681,7 @@ export type AttachCampaignAssetsData = {
         sitelinks?: Array<GoogleSitelink>;
         callouts?: Array<(string)>;
         structuredSnippets?: Array<GoogleStructuredSnippet>;
+        callAssets?: Array<GoogleCallAsset>;
         /**
          * Public image URLs, uploaded to Google as image assets. Landscape 1.91:1 (min 600x314) or square 1:1 (min 300x300), up to 5 MB each.
          */
@@ -74635,6 +74700,7 @@ export type AttachCampaignAssetsResponse = ({
     sitelinkAssetResourceNames?: Array<(string)>;
     calloutAssetResourceNames?: Array<(string)>;
     structuredSnippetAssetResourceNames?: Array<(string)>;
+    callAssetResourceNames?: Array<(string)>;
     imageAssetResourceNames?: Array<(string)>;
 });
 
@@ -74755,6 +74821,10 @@ export type ListAdGroupAssetsResponse = ({
         header?: string;
         values?: Array<(string)>;
     }>;
+    callAssets?: Array<({
+    assetResourceName?: string;
+    adGroupAssetResourceName?: string;
+} & GoogleListedCallAsset)>;
     images?: Array<{
         assetResourceName?: string;
         adGroupAssetResourceName?: string;
@@ -74799,6 +74869,7 @@ export type AttachAdGroupAssetsData = {
         sitelinks?: Array<GoogleSitelink>;
         callouts?: Array<(string)>;
         structuredSnippets?: Array<GoogleStructuredSnippet>;
+        callAssets?: Array<GoogleCallAsset>;
         /**
          * Public image URLs, uploaded to Google as image assets. Landscape 1.91:1 (min 600x314) or square 1:1 (min 300x300), up to 5 MB each.
          */
@@ -74817,6 +74888,7 @@ export type AttachAdGroupAssetsResponse = ({
     sitelinkAssetResourceNames?: Array<(string)>;
     calloutAssetResourceNames?: Array<(string)>;
     structuredSnippetAssetResourceNames?: Array<(string)>;
+    callAssetResourceNames?: Array<(string)>;
     imageAssetResourceNames?: Array<(string)>;
 });
 
@@ -77397,7 +77469,7 @@ export type CreateAdCreativeData = {
         /**
          * Only with `carouselCards` (a 400 without them). Sets `link_data.multi_share_optimized`:
          *
-         * - `false`: keeps the cards in the order given. Meta then takes at most 5 cards, so `false` with more than 5 cards is a 400.
+         * - `false`: keeps the cards in the order given (up to 10).
          * - `true`: lets Meta reorder them for performance.
          * - Omitted: nothing is sent and Meta's default (`true`) applies.
          *
@@ -78668,6 +78740,138 @@ export type RemoveAccountStructuredSnippetResponse = ({
 });
 
 export type RemoveAccountStructuredSnippetError = (ErrorResponse | unknown);
+
+export type ListAccountCallAssetsData = {
+    query: {
+        accountId: string;
+        adAccountId?: string;
+        /**
+         * @deprecated
+         */
+        customerId?: string;
+    };
+};
+
+export type ListAccountCallAssetsResponse = ({
+    customerId?: string;
+    callAssets?: Array<({
+    assetId?: string;
+    status?: string;
+    assetResourceName?: string;
+    customerAssetResourceName?: string;
+} & GoogleListedCallAsset)>;
+    /**
+     * Time of the cached Google read. Null when no cache was used.
+     */
+    cachedAt?: (string) | null;
+    /**
+     * True when exhausted quota required returning the last successful read.
+     */
+    stale?: boolean;
+});
+
+export type ListAccountCallAssetsError = (ErrorResponse | unknown);
+
+export type AddAccountCallAssetsData = {
+    body: {
+        /**
+         * Send true to store this write as a staged change instead of applying it. The response is `202` with the change, and POST /v1/ads/changes/{changeId}/confirm applies it later. Cannot be combined with `validateOnly`.
+         */
+        stage?: boolean;
+        /**
+         * Zernio Google Ads connection id.
+         */
+        accountId: string;
+        /**
+         * Platform ad account ID (Google customer ID, digits only). Required when the connection has multiple customers.
+         */
+        adAccountId?: string;
+        /**
+         * Alias of adAccountId, kept for existing callers
+         * @deprecated
+         */
+        customerId?: string;
+        callAssets: Array<GoogleCallAsset>;
+    };
+};
+
+export type AddAccountCallAssetsResponse = ({
+    customerId?: string;
+    callAssets?: Array<({
+    assetId?: string;
+} & GoogleCallAsset)>;
+});
+
+export type AddAccountCallAssetsError = (ErrorResponse | unknown);
+
+export type UpdateAccountCallAssetsData = {
+    body: {
+        /**
+         * Send true to store this write as a staged change instead of applying it. The response is `202` with the change, and POST /v1/ads/changes/{changeId}/confirm applies it later. Cannot be combined with `validateOnly`.
+         */
+        stage?: boolean;
+        /**
+         * Zernio Google Ads connection id.
+         */
+        accountId: string;
+        /**
+         * Platform ad account ID (Google customer ID, digits only). Required when the connection has multiple customers.
+         */
+        adAccountId?: string;
+        /**
+         * Alias of adAccountId, kept for existing callers
+         * @deprecated
+         */
+        customerId?: string;
+        updates: Array<{
+            /**
+             * Asset resource name returned by a list operation. Must belong to the selected customer.
+             */
+            assetResourceName: string;
+            callAsset?: GoogleCallAsset;
+        }>;
+    };
+};
+
+export type UpdateAccountCallAssetsResponse = ({
+    updated?: number;
+    customerId?: string;
+});
+
+export type UpdateAccountCallAssetsError = (ErrorResponse | unknown);
+
+export type RemoveAccountCallAssetData = {
+    query: {
+        /**
+         * Zernio Google Ads connection id.
+         */
+        accountId: string;
+        /**
+         * Platform ad account ID (Google customer ID, digits only). Required when the connection has multiple customers.
+         */
+        adAccountId?: string;
+        /**
+         * Numeric Google Ads asset id.
+         */
+        assetId: string;
+        /**
+         * Alias of adAccountId, kept for existing callers
+         * @deprecated
+         */
+        customerId?: string;
+        /**
+         * Send true to store this write as a staged change instead of applying it. The response is `202` with the change, and POST /v1/ads/changes/{changeId}/confirm applies it later.
+         */
+        stage?: boolean;
+    };
+};
+
+export type RemoveAccountCallAssetResponse = ({
+    removed?: boolean;
+    customerId?: string;
+});
+
+export type RemoveAccountCallAssetError = (ErrorResponse | unknown);
 
 export type GetAdAccountHierarchyData = {
     query: {
@@ -81766,7 +81970,7 @@ export type CreateStandaloneAdData = {
         /**
          * Meta only (a 400 on any other platform), and only with `carouselCards` (a 400 without them). Sets the creative's `link_data.multi_share_optimized`.
          *
-         * - `false`: keeps the cards in the order given. Meta then takes at most 5 cards, so `false` with more than 5 `carouselCards` is a 400.
+         * - `false`: keeps the cards in the order given (up to 10, as with `true`).
          * - `true`: Meta picks and reorders the cards for performance (up to 10).
          * - Omitted: nothing is sent and Meta's default (`true`) applies.
          *

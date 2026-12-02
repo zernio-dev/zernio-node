@@ -6,6 +6,7 @@ import {
   activateCreatorCampaign,
   activateSequence,
   activateWorkflow,
+  addAccountCallAssets,
   addAccountCallouts,
   addAccountSitelinks,
   addAccountStructuredSnippets,
@@ -774,6 +775,7 @@ import {
   likeInboxComment,
   likePost,
   linkWhatsAppCatalog,
+  listAccountCallAssets,
   listAccountCallouts,
   listAccountGroups,
   listAccountSitelinks,
@@ -1077,6 +1079,7 @@ import {
   releaseWhatsAppPhoneNumber,
   remediatePhoneNumber,
   remediateWhatsAppNumber,
+  removeAccountCallAsset,
   removeAccountCallout,
   removeAccountSitelink,
   removeAccountStructuredSnippet,
@@ -1274,6 +1277,7 @@ import {
   unpinPost,
   unpublishPost,
   updateAccount,
+  updateAccountCallAssets,
   updateAccountCallouts,
   updateAccountGroup,
   updateAccountSitelinks,
@@ -3206,6 +3210,10 @@ export class Zernio {
     addAccountStructuredSnippets: this._bind(addAccountStructuredSnippets),
     updateAccountStructuredSnippets: this._bind(updateAccountStructuredSnippets),
     removeAccountStructuredSnippet: this._bind(removeAccountStructuredSnippet),
+    listAccountCallAssets: this._bind(listAccountCallAssets),
+    addAccountCallAssets: this._bind(addAccountCallAssets),
+    updateAccountCallAssets: this._bind(updateAccountCallAssets),
+    removeAccountCallAsset: this._bind(removeAccountCallAsset),
     getAdAccountHierarchy: this._bind(getAdAccountHierarchy),
     inviteAdAccountToManager: this._bind(inviteAdAccountToManager),
     updateAdAccountManagerLink: this._bind(updateAdAccountManagerLink),
@@ -3843,6 +3851,14 @@ export class Zernio {
     updateAccountStructuredSnippets: this._bind(updateAccountStructuredSnippets),
     /** @deprecated Use `zernio.adaccounts.removeAccountStructuredSnippet` instead. */
     removeAccountStructuredSnippet: this._bind(removeAccountStructuredSnippet),
+    /** @deprecated Use `zernio.adaccounts.listAccountCallAssets` instead. */
+    listAccountCallAssets: this._bind(listAccountCallAssets),
+    /** @deprecated Use `zernio.adaccounts.addAccountCallAssets` instead. */
+    addAccountCallAssets: this._bind(addAccountCallAssets),
+    /** @deprecated Use `zernio.adaccounts.updateAccountCallAssets` instead. */
+    updateAccountCallAssets: this._bind(updateAccountCallAssets),
+    /** @deprecated Use `zernio.adaccounts.removeAccountCallAsset` instead. */
+    removeAccountCallAsset: this._bind(removeAccountCallAsset),
     /** @deprecated Use `zernio.adaccounts.getAdAccountHierarchy` instead. */
     getAdAccountHierarchy: this._bind(getAdAccountHierarchy),
     /** @deprecated Use `zernio.adaccounts.inviteAdAccountToManager` instead. */
