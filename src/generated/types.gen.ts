@@ -15374,7 +15374,7 @@ export type GoogleAssetGroupAssetUnlink = {
 };
 
 /**
- * Supply fields for exactly one asset type per update. finalUrls may accompany sitelinkAsset. Shared asset edits affect every attachment using the asset.
+ * Supply fields for exactly one asset type per update. finalUrls may accompany sitelinkAsset. Sitelink text goes inside sitelinkAsset: a top-level linkText, description1, description2 or any other unknown field returns 400 naming where it belongs. Shared asset edits affect every attachment using the asset.
  */
 export type GoogleAssetUpdate = {
     /**
@@ -16126,6 +16126,9 @@ export type GoogleRecommendationResult = {
 export type status46 = 'applied' | 'dismissed' | 'failed';
 
 export type GoogleRsaDescription = {
+    /**
+     * 90 characters at most as Google counts them: a {KeyWord:default}, {LOCATION(City):default} or {CUSTOMIZER.name:default} tag counts its default text, an {=IF(...,text):default} function its longer branch, and a {COUNTDOWN(...)} 8 characters.
+     */
     text: string;
     /**
      * Optional fixed description position. Omit to leave the asset unpinned.
@@ -16139,6 +16142,9 @@ export type GoogleRsaDescription = {
 export type pinnedField = 'DESCRIPTION_1' | 'DESCRIPTION_2';
 
 export type GoogleRsaHeadline = {
+    /**
+     * 30 characters at most as Google counts them: a {KeyWord:default}, {LOCATION(City):default} or {CUSTOMIZER.name:default} tag counts its default text, an {=IF(...,text):default} function its longer branch, and a {COUNTDOWN(...)} 8 characters.
+     */
     text: string;
     /**
      * Optional fixed headline position. Omit to leave the asset unpinned.
