@@ -2485,6 +2485,8 @@ export type AdRuleCondition = {
      *
      * `result:<key>` reads one of your own results (see [Campaign results](/guides/campaign-results)), on campaign rules only: the values you sent for the window, or a formula over them and the platform's numbers. A campaign with no value for it never matches.
      *
+     * `result:zernio_roas` is your own revenue over spend, while `roas` is the purchase value the ad network reports over spend.
+     *
      */
     metric: ('spend' | 'impressions' | 'clicks' | 'conversions' | 'ctr' | 'cpc' | 'cpm' | 'cpa' | 'roas' | 'reach' | 'frequency' | 'daily_budget' | 'budget_used' | 'day_of_month' | 'working_day_of_month' | 'search_impression_share' | 'search_budget_lost_impression_share' | 'search_rank_lost_impression_share' | unknown);
     /**
@@ -7856,7 +7858,7 @@ export type CampaignResultMetric = {
      */
     formula: (string) | null;
     /**
-     * One of the formulas every team has (`cac_percent`, `cost_per_sale`, `cost_per_qualified_lead`, `lead_to_sale`, `qualified_rate`, plus `profit`, `poas` and `profit_after_ads` once a margin is set). Setting the same key replaces it for your team.
+     * One of the formulas every team has (`cac_percent`, `cost_per_sale`, `cost_per_qualified_lead`, `lead_to_sale`, `qualified_rate`, `zernio_roas`, plus `profit`, `poas` and `profit_after_ads` once a margin is set). Setting the same key replaces it for your team.
      */
     builtIn: boolean;
 };
