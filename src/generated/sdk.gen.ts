@@ -16889,12 +16889,12 @@ export const getCampaignTargeting = <ThrowOnError extends boolean = false>(optio
 };
 
 /**
- * Edit a Google campaign's device, location, excluded location, or language targeting
- * Changes a Google campaign's device, location, excluded location or language targeting after it was created. Google only; every other platform returns 501.
+ * Edit a Google campaign's device, location, excluded location, language, or user list targeting
+ * Changes a Google campaign's device, location, excluded location, language or user list targeting after it was created. Google only; every other platform returns 501.
  *
  * Google Ads compliance row M.10: geo and language targeting set at creation must stay editable afterwards.
  *
- * Send at least one of `devices`, `locations`, `excludedLocations`, `languages`, `locationTargetingType`. Each provided field REPLACES that field's existing criteria on the campaign (a full set, not a delta). Fields left out of the body are untouched.
+ * Send at least one of `devices`, `locations`, `excludedLocations`, `languages`, `locationTargetingType`, `audienceInclude`, `audienceExclude`. Each provided field REPLACES that field's existing criteria on the campaign (a full set, not a delta). Fields left out of the body are untouched.
  *
  * ### Fields
  *
@@ -16902,6 +16902,7 @@ export const getCampaignTargeting = <ThrowOnError extends boolean = false>(optio
  * - `locations`: see below.
  * - `excludedLocations`: see below.
  * - `languages`: an array of Google's language codes (ISO 639-1, plus variants such as `zh_CN`). An unknown code returns 400.
+ * - `audienceInclude` / `audienceExclude`: see below.
  * - `locationTargetingType`: switches who the location targeting reaches. `presence` (people in or regularly in the locations) or `presence_or_interest` (also people searching for or interested in them). Example: `{ "platform": "google", "targeting": { "locationTargetingType": "presence" } }`.
  *
  * ### Locations
@@ -16920,6 +16921,18 @@ export const getCampaignTargeting = <ThrowOnError extends boolean = false>(optio
  * - Moving a place from one side to the other in the same request is applied atomically.
  *
  * Example: `{ "platform": "google", "targeting": { "excludedLocations": { "countries": ["CA"], "regions": ["21137"] } } }`.
+ *
+ * ### User lists
+ *
+ * `audienceInclude` and `audienceExclude` take numeric Google Ads user list ids (GET /v1/ads/audiences). Each replaces the campaign's included or excluded user lists (audience segments).
+ *
+ * - `[]` or `null` clears that side; a side left out is untouched.
+ * - A list cannot be both included and excluded: 400 before anything is written. Moving one between the sides in the same request is atomic.
+ * - On Search, an included list observes (adjusts bids) rather than restricts.
+ * - Not available on Performance Max (asset group signals) or Demand Gen (ad group audiences).
+ * - Not stageable yet: `stage: true` returns 400 `staging_not_supported`.
+ *
+ * Example: `{ "platform": "google", "targeting": { "audienceExclude": ["9353377531"] } }`.
  *
  * ### Atomic writes and response
  *

@@ -72557,6 +72557,14 @@ export type UpdateCampaignTargetingData = {
 })>;
 });
             locationTargetingType?: GoogleLocationTargetingType;
+            /**
+             * Google Ads user list ids the campaign includes. Replaces the included set; [] or null clears it.
+             */
+            audienceInclude?: Array<(string)> | null;
+            /**
+             * Google Ads user list ids the campaign excludes. Replaces the excluded set; [] or null clears it.
+             */
+            audienceExclude?: Array<(string)> | null;
         };
     };
     path: {
