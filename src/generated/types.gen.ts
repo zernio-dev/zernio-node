@@ -6141,6 +6141,10 @@ export type AutoRecharge = {
      * Auto top-ups this calendar month (UTC), paid or being paid, before tax.
      */
     monthRechargedCents: number;
+    /**
+     * True while auto top-up is on but will not charge the saved card until the billing owner adds funds once (paying from the dashboard funding step, which shows the auto top-up line, also counts). Until then a balance at $0 answers 402 `insufficient_balance`.
+     */
+    awaitsFirstPayment: boolean;
 };
 
 /**
