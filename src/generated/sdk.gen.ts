@@ -22444,6 +22444,7 @@ export const listEvents = <ThrowOnError extends boolean = false>(options?: Optio
  * - `sourceUrl` keeps only its origin, path and attribution parameters (`utm_*`, `zrn`, `zcid`, `gclid`, `gbraid`, `wbraid`, `fbclid`, `ttclid`, `twclid`, `msclkid`, `li_fat_id`, `epik`, `rdt_cid`, `oppref`, `aleid`, `alart`), each also under a `z`-prefixed copy such as `zgclid`.
  * - Events sent with `testCode` are forwarded but not stored.
  * - Sending an event again with the same `eventId` replaces the stored one.
+ * - Keep `eventId` the same on every retry of an event, never a new random value per attempt: Zernio and the platforms dedupe on it, while `Idempotency-Key` only covers resending the same request. The source record's id (order, lead or payment id) is the simplest choice.
  * - A stored `Purchase`, `Lead` or `QualifiedLead` tied to one of your campaigns (see `campaign` on each event) counts in `GET /v1/ads/campaign-results` and in ad rules as `sales` and `revenue`, `leads` or `qualified_leads`.
  *
  * ### Limits
