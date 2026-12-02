@@ -32469,6 +32469,16 @@ export type WhatsAppCommerceSettings = {
     isCatalogVisible?: boolean;
 };
 
+/**
+ * Present when the number is live on another app (Meta reports it CONNECTED on the Cloud API, or another app is subscribed on its WABA). The number is connected; show the message to the user.
+ */
+export type WhatsAppConnectWarning = {
+    code: 'WHATSAPP_NUMBER_LIVE_ON_ANOTHER_APP';
+    message: string;
+};
+
+export type code6 = 'WHATSAPP_NUMBER_LIVE_ON_ANOTHER_APP';
+
 export type WhatsAppContactIdentity = {
     /**
      * The user's WhatsApp phone number (wa_id), null when Meta did not send it (a username adopter who hides it).
@@ -32708,7 +32718,7 @@ export type WhatsAppTemplateLookupError = {
 
 export type type42 = 'platform_error';
 
-export type code6 = 'platform_api_error';
+export type code7 = 'platform_api_error';
 
 export type phase = 'template_lookup';
 
@@ -48258,6 +48268,10 @@ export type CompleteWhatsAppPhoneSelectionData = {
          * Optional URL to receive the post-connection redirect target
          */
         redirect_url?: string;
+        /**
+         * Omit to connect and get a `warning` when the number is live on another app. Send false to get a 409 WHATSAPP_NUMBER_LIVE_ON_ANOTHER_APP instead, so you can ask the user first, then true once they confirm.
+         */
+        acknowledgeLiveOnAnotherApp?: boolean;
     };
     headers?: {
         /**
@@ -48277,6 +48291,7 @@ export type CompleteWhatsAppPhoneSelectionResponse = ({
      * Present only if redirect_url was provided in the request
      */
     redirect_url?: string;
+    warning?: WhatsAppConnectWarning;
     account?: {
         accountId?: string;
         platform?: 'whatsapp';
@@ -48349,6 +48364,7 @@ export type ConnectWhatsAppEmbeddedSignupResponse = ({
      * Present only when `redirect_url` was sent; also present on error responses.
      */
     redirectUrl?: string;
+    warning?: WhatsAppConnectWarning;
 });
 
 export type ConnectWhatsAppEmbeddedSignupError = (ErrorResponse | {
