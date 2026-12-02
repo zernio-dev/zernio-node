@@ -10528,6 +10528,8 @@ export type ConversionEvent = {
      *
      * Meta accepts only its business messaging event names here: `LeadSubmitted`, `QualifiedLead`, `Purchase`, `AddToCart`, `InitiateCheckout`, `ViewContent`, `OrderCreated`, `OrderShipped`, `OrderDelivered`, `OrderCanceled`, `OrderReturned`, `CartAbandoned`, `RatingProvided`, `ReviewProvided`. `eventName` is forwarded unchanged.
      *
+     * Messenger events count only on the Page's own dataset: send them with the Facebook Page `accountId` and the `datasetId` from `POST /v1/facebook/dataset`. The Page must be connected (or reconnected) so it grants `page_events`.
+     *
      */
     messaging?: {
         channel: 'whatsapp' | 'messenger' | 'instagram_direct';
@@ -62524,6 +62526,24 @@ export type CreateWhatsAppDatasetResponse = ({
 
 export type CreateWhatsAppDatasetError = (ErrorResponse | unknown);
 
+export type CreateFacebookDatasetData = {
+    body: {
+        /**
+         * Facebook Page account ID
+         */
+        accountId: string;
+    };
+};
+
+export type CreateFacebookDatasetResponse = ({
+    /**
+     * Meta dataset ID of the Page. Use it as `destinationId` on `POST /v1/ads/conversions`
+     */
+    datasetId?: string;
+});
+
+export type CreateFacebookDatasetError = (ErrorResponse | unknown);
+
 export type ListPhoneNumbersData = {
     query?: {
         /**
@@ -84710,7 +84730,7 @@ export type GetConversionsQualityError = (ErrorResponse | unknown);
 export type SendConversionsData = {
     body: {
         /**
-         * SocialAccount ID (metaads, googleads, linkedinads, tiktokads, openaiads, pinterestads, or redditads).
+         * SocialAccount ID (metaads, googleads, linkedinads, tiktokads, openaiads, pinterestads, or redditads). For Messenger events (`actionSource` `business_messaging` with `messaging.channel` `messenger`), the connected Facebook Page account instead, with the Page dataset from `POST /v1/facebook/dataset` as `destinationId`.
          */
         accountId: string;
         /**

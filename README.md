@@ -1182,6 +1182,7 @@ try {
 | `conversions.createConversionDestination()` | Create a conversion destination |
 | `conversions.createCustomConversionGoal()` | Create a custom conversion goal |
 | `conversions.createEventDestination()` | Add an event destination |
+| `conversions.createFacebookDataset()` | Get the Page dataset for Messenger events |
 | `conversions.createForwardingRule()` | Add a forwarding rule |
 | `conversions.createTrackingSite()` | Turn on server-side tracking for a website |
 | `conversions.getAdConversionDestination()` | Get a conversion destination |
