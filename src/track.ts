@@ -1,4 +1,4 @@
-import { TrackError, type ZernioErrorBody } from './errors';
+import { parseRetryAfterMs, TrackError, type ZernioErrorBody } from './errors';
 
 /** Click and browser ids from the ad click or the site's cookies. Sent to the platforms unhashed. */
 export interface TrackClickIds {
@@ -309,13 +309,8 @@ function retryWaitMs({ response, attempt }: { response: Response; attempt: numbe
 }
 
 function retryAfterMs({ headers, rateLimited }: { headers: Headers; rateLimited: boolean }): number | undefined {
-  const retryAfter = headers.get('Retry-After');
-  if (retryAfter !== null) {
-    const seconds = Number(retryAfter);
-    if (Number.isFinite(seconds)) return Math.max(0, seconds * 1000);
-    const date = Date.parse(retryAfter);
-    if (!Number.isNaN(date)) return Math.max(0, date - Date.now());
-  }
+  const askedMs = parseRetryAfterMs(headers);
+  if (askedMs !== undefined) return askedMs;
   if (!rateLimited) return undefined;
   const reset = Number(headers.get('X-RateLimit-Reset'));
   return reset > 0 ? Math.max(0, reset * 1000 - Date.now()) : undefined;

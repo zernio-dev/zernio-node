@@ -313,3 +313,18 @@ describe('parseApiError carries the whole envelope', () => {
     expect(err.statusCode).toBe(500);
   });
 });
+
+describe('parseApiError on a 429', () => {
+  it('carries Retry-After seconds as retryAfter', () => {
+    const response = new Response(null, { status: 429, headers: { 'Retry-After': '30', 'X-RateLimit-Reset': '1735689600' } });
+    const error = parseApiError(response, { error: 'Too many requests' });
+
+    expect(error).toBeInstanceOf(RateLimitError);
+    expect((error as RateLimitError).retryAfter).toBe(30);
+  });
+
+  it('leaves retryAfter undefined without the header', () => {
+    const error = parseApiError(new Response(null, { status: 429 }), { error: 'Too many requests' });
+    expect((error as RateLimitError).retryAfter).toBeUndefined();
+  });
+});
