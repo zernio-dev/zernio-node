@@ -478,6 +478,11 @@ describe('Endpoint Methods', () => {
       expect(client.analytics.getGoogleBusinessSearchKeywords).toBeTypeOf('function');
     });
 
+    it('should have listExternalPosts method', () => {
+      expect(client.analytics.listExternalPosts).toBeDefined();
+      expect(client.analytics.listExternalPosts).toBeTypeOf('function');
+    });
+
     it('should have syncExternalPosts method', () => {
       expect(client.analytics.syncExternalPosts).toBeDefined();
       expect(client.analytics.syncExternalPosts).toBeTypeOf('function');

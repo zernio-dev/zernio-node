@@ -39187,6 +39187,39 @@ export type CreatePostError = ({
     };
 });
 
+export type ListExternalPostsData = {
+    query: {
+        /**
+         * The connected account to list.
+         */
+        accountId: string;
+        /**
+         * Page size. Values above 200 are treated as 200.
+         */
+        limit?: number;
+        /**
+         * 1-based page number.
+         */
+        page?: number;
+    };
+};
+
+export type ListExternalPostsResponse = ({
+    posts?: Array<(ExternalPostSummary & {
+    /**
+     * Zernio id of the synced post.
+     */
+    _id?: string;
+    /**
+     * True when the team does not retain content, so `content` is null.
+     */
+    contentNotRetained?: boolean;
+})>;
+    pagination?: Pagination;
+});
+
+export type ListExternalPostsError = (ErrorResponse);
+
 export type SyncExternalPostsData = {
     body: {
         /**
@@ -56239,7 +56272,7 @@ export type SendInboxMessageData = {
             oneTime?: boolean;
         };
         /**
-         * Facebook messaging type. Required when using messageTag.
+         * Facebook messaging type. Send MESSAGE_TAG with messageTag on Facebook. Instagram ignores it and needs only messageTag.
          */
         messagingType?: 'RESPONSE' | 'UPDATE' | 'MESSAGE_TAG';
         /**
@@ -68570,6 +68603,10 @@ export type CreateCommentAutomationData = {
 
 export type CreateCommentAutomationResponse = ({
     success?: boolean;
+    /**
+     * Settings saved on the automation that will not take effect, such as actions.likeComment on Instagram, where Meta keeps liking comments in limited release. Present only when there is one.
+     */
+    warnings?: Array<(string)>;
     automation?: {
         id?: string;
         name?: string;
@@ -68838,6 +68875,10 @@ export type UpdateCommentAutomationData = {
 
 export type UpdateCommentAutomationResponse = ({
     success?: boolean;
+    /**
+     * Settings saved on the automation that will not take effect, such as actions.likeComment on Instagram, where Meta keeps liking comments in limited release. Present only when there is one.
+     */
+    warnings?: Array<(string)>;
     automation?: {
         id?: string;
         name?: string;
@@ -83655,7 +83696,7 @@ export type SearchAdLibraryData = {
          */
         languages?: string;
         /**
-         * Rows per page. LinkedIn accepts at most 25.
+         * Rows per page, up to 100 on Meta. LinkedIn and `includeMedia=true` accept at most 25 (400 above that).
          */
         limit?: number;
         /**

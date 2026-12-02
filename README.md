@@ -288,6 +288,7 @@ try {
 ### Analytics
 | Method | Description |
 |--------|-------------|
+| `analytics.listExternalPosts()` | List an account's synced posts |
 | `analytics.listFacebookTaggedPosts()` | List the posts a Facebook Page is tagged in |
 | `analytics.listFacebookVisitorPosts()` | List visitor posts on a Facebook Page |
 | `analytics.listGoogleSearchConsoleSitemaps()` | List Google Search Console sitemaps |
