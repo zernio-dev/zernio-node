@@ -16265,9 +16265,9 @@ export const listCampaignResultMetrics = <ThrowOnError extends boolean = false>(
 
 /**
  * List Google conversion actions for formulas
- * The Google Ads conversion actions that counted conversions on the ad accounts your key can see, by name. Each `id` is the one in the `google_*_<id>` keys a formula reads (see `PUT /v1/ads/campaign-results/metrics/{key}`).
+ * The Google Ads conversion actions on the ad accounts your key can see, sorted by name: each account's enabled actions, plus any action whose conversions Zernio already synced. Each `id` is the one in the `google_*_<id>` keys a formula reads (see `PUT /v1/ads/campaign-results/metrics/{key}`).
  *
- * An action appears after the account's next sync records a conversion for it.
+ * Current actions are read from Google for at most 50 ad accounts and kept for up to 10 minutes. An account Google refuses is skipped. A formula shows an action's values after the account's next sync.
  *
  */
 export const listCampaignResultConversionActions = <ThrowOnError extends boolean = false>(options?: OptionsLegacyParser<unknown, ThrowOnError>) => {
