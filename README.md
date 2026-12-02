@@ -193,7 +193,7 @@ try {
   await zernio.posts.createPost({ body: { /* ... */ } });
 } catch (error) {
   if (error instanceof RateLimitError) {
-    console.log(`Rate limited. Retry in ${error.getSecondsUntilReset()}s`);
+    console.log(`Rate limited. Retry in ${error.retryAfter ?? error.getSecondsUntilReset()}s`);
   } else if (error instanceof ValidationError) {
     console.log('Invalid request:', error.fields);
   } else if (error instanceof ZernioApiError) {

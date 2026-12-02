@@ -116,13 +116,16 @@ export class RateLimitError extends ZernioApiError {
   public readonly limit?: number;
   public readonly remaining?: number;
   public readonly resetAt?: Date;
+  /** Seconds to wait before retrying, from the `Retry-After` header. */
+  public readonly retryAfter?: number;
 
   constructor(
     message: string,
     limit?: number,
     remaining?: number,
     resetAt?: Date,
-    body?: ZernioErrorBody
+    body?: ZernioErrorBody,
+    retryAfter?: number
   ) {
     // The envelope's own code wins when the API sent one: a Google Ads quota
     // 429 and a Zernio rate limit are different failures.
@@ -131,6 +134,7 @@ export class RateLimitError extends ZernioApiError {
     this.limit = limit;
     this.remaining = remaining;
     this.resetAt = resetAt;
+    this.retryAfter = retryAfter;
   }
 
   /**
@@ -155,6 +159,16 @@ export class ValidationError extends ZernioApiError {
   }
 }
 
+/** `Retry-After` in milliseconds, as delay-seconds or an HTTP date; undefined when absent or unparseable. */
+export function parseRetryAfterMs(headers: Headers): number | undefined {
+  const retryAfter = headers.get('Retry-After');
+  if (retryAfter === null) return undefined;
+  const seconds = Number(retryAfter);
+  if (Number.isFinite(seconds)) return Math.max(0, seconds * 1000);
+  const date = Date.parse(retryAfter);
+  return Number.isNaN(date) ? undefined : Math.max(0, date - Date.now());
+}
+
 /**
  * Parse an error response from the API
  */
@@ -171,13 +185,15 @@ export function parseApiError(
     const limit = response.headers.get('X-RateLimit-Limit');
     const remaining = response.headers.get('X-RateLimit-Remaining');
     const reset = response.headers.get('X-RateLimit-Reset');
+    const retryAfterMs = parseRetryAfterMs(response.headers);
 
     return new RateLimitError(
       message,
       limit ? parseInt(limit, 10) : undefined,
       remaining ? parseInt(remaining, 10) : undefined,
       reset ? new Date(parseInt(reset, 10) * 1000) : undefined,
-      body
+      body,
+      retryAfterMs === undefined ? undefined : Math.ceil(retryAfterMs / 1000)
     );
   }
 
