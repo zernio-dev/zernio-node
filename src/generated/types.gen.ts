@@ -32722,14 +32722,14 @@ export type WorkflowNode = {
      */
     id: string;
     /**
-     * Node kind. The 23 supported types break into four groups:
-     * messaging (send_message),
+     * Node kind. The 24 supported types break into four groups:
+     * messaging (send_message, reply_to_comment),
      * control flow (trigger, condition, delay, wait_for_reply, a_b_split, end),
      * data ops (set_variable, set_field, add_tag, remove_tag, enroll_sequence),
      * integrations (webhook, hubspot_upsert_contact, salesforce_upsert_contact, gohighlevel_upsert_contact, crm_upsert_deal, crm_add_note, crm_create_task, ai, agent, handoff, start_call).
      *
      */
-    type: 'trigger' | 'send_message' | 'wait_for_reply' | 'condition' | 'set_variable' | 'delay' | 'webhook' | 'hubspot_upsert_contact' | 'salesforce_upsert_contact' | 'gohighlevel_upsert_contact' | 'crm_upsert_deal' | 'crm_add_note' | 'crm_create_task' | 'ai' | 'agent' | 'handoff' | 'start_call' | 'a_b_split' | 'set_field' | 'enroll_sequence' | 'add_tag' | 'remove_tag' | 'end';
+    type: 'trigger' | 'send_message' | 'reply_to_comment' | 'wait_for_reply' | 'condition' | 'set_variable' | 'delay' | 'webhook' | 'hubspot_upsert_contact' | 'salesforce_upsert_contact' | 'gohighlevel_upsert_contact' | 'crm_upsert_deal' | 'crm_add_note' | 'crm_create_task' | 'ai' | 'agent' | 'handoff' | 'start_call' | 'a_b_split' | 'set_field' | 'enroll_sequence' | 'add_tag' | 'remove_tag' | 'end';
     /**
      * Type-specific settings. Every string field supports `{{variable}}` interpolation against the run's variable bag, resolved at execution time.
      *
@@ -32891,6 +32891,10 @@ export type WorkflowNode = {
      *
      * **add_tag** / **remove_tag**: `{ tag }`. Push or pull a tag on the Contact. No-op on `api_call` runs.
      *
+     * **reply_to_comment**: `{ text, variations? }` (each 1-2200 characters, up to 20 variations). Posts a public reply under the comment that started a comment-triggered run, picking at random among `text` and `variations`.
+     *
+     * A refused reply is recorded on the step and the run continues. On a run not started by a comment the node is skipped. Single output.
+     *
      * **end**: no config. Terminates the run as `completed`.
      *
      */
@@ -32911,14 +32915,14 @@ export type WorkflowNode = {
 };
 
 /**
- * Node kind. The 23 supported types break into four groups:
- * messaging (send_message),
+ * Node kind. The 24 supported types break into four groups:
+ * messaging (send_message, reply_to_comment),
  * control flow (trigger, condition, delay, wait_for_reply, a_b_split, end),
  * data ops (set_variable, set_field, add_tag, remove_tag, enroll_sequence),
  * integrations (webhook, hubspot_upsert_contact, salesforce_upsert_contact, gohighlevel_upsert_contact, crm_upsert_deal, crm_add_note, crm_create_task, ai, agent, handoff, start_call).
  *
  */
-export type type43 = 'trigger' | 'send_message' | 'wait_for_reply' | 'condition' | 'set_variable' | 'delay' | 'webhook' | 'hubspot_upsert_contact' | 'salesforce_upsert_contact' | 'gohighlevel_upsert_contact' | 'crm_upsert_deal' | 'crm_add_note' | 'crm_create_task' | 'ai' | 'agent' | 'handoff' | 'start_call' | 'a_b_split' | 'set_field' | 'enroll_sequence' | 'add_tag' | 'remove_tag' | 'end';
+export type type43 = 'trigger' | 'send_message' | 'reply_to_comment' | 'wait_for_reply' | 'condition' | 'set_variable' | 'delay' | 'webhook' | 'hubspot_upsert_contact' | 'salesforce_upsert_contact' | 'gohighlevel_upsert_contact' | 'crm_upsert_deal' | 'crm_add_note' | 'crm_create_task' | 'ai' | 'agent' | 'handoff' | 'start_call' | 'a_b_split' | 'set_field' | 'enroll_sequence' | 'add_tag' | 'remove_tag' | 'end';
 
 export type Workspace = {
     id?: string;
@@ -55132,7 +55136,7 @@ export type CreateInboxConversationError = (({
 } | WhatsAppTemplateLookupError) | ({
     error?: string;
     code?: 'rate_limited' | 'new_contact_limit';
-} | WhatsAppTemplateLookupError) | WhatsAppTemplateLookupError);
+} | WhatsAppTemplateLookupError) | (ErrorResponse | WhatsAppTemplateLookupError) | WhatsAppTemplateLookupError);
 
 export type GetInboxUnreadCountData = {
     query?: {
