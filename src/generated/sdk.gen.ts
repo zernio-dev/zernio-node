@@ -3040,6 +3040,10 @@ export const deleteAccount = <ThrowOnError extends boolean = false>(options: Opt
  *
  * An account the platform has restricted or banned (for example a WhatsApp number Meta reports as BANNED) is `error`, with the platform's reason in `issues`. `needsReconnect` stays false, since reconnecting does not lift it.
  *
+ * A WhatsApp number whose incoming messages stopped reaching Zernio (seen by the hourly check of the number at Meta) adds an entry to `issues` and is at least `warning`.
+ *
+ * When Meta routes the number through a WhatsApp Business Account Zernio cannot access (another provider took it), it is `error` and the issue says to reconnect the number in Zernio.
+ *
  */
 export const getAllAccountsHealth = <ThrowOnError extends boolean = false>(options?: OptionsLegacyParser<GetAllAccountsHealthData, ThrowOnError>) => {
     return (options?.client ?? client).get<GetAllAccountsHealthResponse, GetAllAccountsHealthError, ThrowOnError>({
@@ -3122,6 +3126,8 @@ export const verifyWhatsAppNumber = <ThrowOnError extends boolean = false>(optio
  *
  * - When the Meta link is dead, `platformConnection.status` is `disconnected` and the overall `status` is `error`.
  * - When Meta reports that the number's inbound message webhook does not reach Zernio, or subscribing the number's WhatsApp Business Account to Zernio's webhooks failed at connect, `platformConnection.inboundWebhookSubscribed` is `false`, an entry is added to `issues`, and the overall `status` is at least `warning`.
+ * - When the hourly check saw Meta route the number through a WhatsApp Business Account Zernio cannot access (another provider took the number), `platformConnection.movedToAnotherProvider` is `true` and `inboundWebhookSubscribed` is `false`.
+ * - When `platformConnection.movedToAnotherProvider` is `true`, the issue says the number is now connected to another provider in Meta, the recommendation is to reconnect it in Zernio, and the overall `status` is `error`.
  * - When `platformConnection.phoneStatus` is anything other than `CONNECTED`, an entry is added to `issues` and the overall `status` is at least `warning`; `BANNED` makes it `error`. `disconnectReason` stays null, since reconnecting does not lift a Meta status.
  * - When Meta reports `platformConnection.canSendMessage` as `BLOCKED` (for example a payment-method error on the WhatsApp Business Account), an entry is added to `issues` with Meta's own reason, the recommendation is Meta's suggested fix, and the overall `status` is at least `warning`. `LIMITED` does not change `status`. Reconnecting does not lift it.
  * - When sends to one country keep failing with error 130497 (3 failures within 7 days, none delivered there since), an entry naming the country is added to `issues` and `status` is at least `warning`. The recommendation says how Meta lifts it. A delivered send there clears it.

@@ -40610,6 +40610,10 @@ export type GetAccountHealthResponse = ({
          */
         inboundWebhookSubscribed?: (boolean) | null;
         /**
+         * `true` when Meta routes this number through a WhatsApp Business Account Zernio cannot access (another provider took it): incoming messages and delivery updates go there, and only reconnecting the number in Zernio restores them. Raises `status` to `error`.
+         */
+        movedToAnotherProvider?: boolean;
+        /**
          * Top-level `can_send_message` from the phone number's Meta health_status: `AVAILABLE`, `LIMITED` or `BLOCKED`. `BLOCKED` adds an issue and raises `status` to at least `warning`. `null` when Meta did not report it.
          */
         canSendMessage?: (string) | null;
