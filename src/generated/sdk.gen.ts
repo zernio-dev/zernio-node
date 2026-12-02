@@ -16929,7 +16929,7 @@ export const getCampaignTargeting = <ThrowOnError extends boolean = false>(optio
  * - `[]` or `null` clears that side; a side left out is untouched.
  * - A list cannot be both included and excluded: 400 before anything is written. Moving one between the sides in the same request is atomic.
  * - On Search, an included list observes (adjusts bids) rather than restricts.
- * - Not available on Performance Max (asset group signals) or Demand Gen (ad group audiences).
+ * - Not available on Performance Max (asset group signals), Demand Gen or Display. Display takes user lists on the ad group: send them with `targeting` when creating it (`POST /v1/ads/create`, also with `existingCampaignId`).
  * - GET returns the current sets as `audienceInclude` / `audienceExclude`, so a client can add one list to what is there.
  *
  * Example: `{ "platform": "google", "targeting": { "audienceExclude": ["9353377531"] } }`.
