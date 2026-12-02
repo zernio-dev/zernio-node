@@ -21966,7 +21966,7 @@ export const addUsersToAdAudience = <ThrowOnError extends boolean = false>(optio
  *
  * - customer_list audiences only. Every other audience type returns 422, and a network without audiences returns 422 with code `feature_not_available`.
  * - Max 10,000 users per request. The platform applies the removal asynchronously, so the audience size does not drop immediately.
- * - TikTok, LinkedIn, Pinterest, X and Reddit match on email only: a row without an email counts in `invalid`, and a request with no email at all returns 400. Google matches on email, phone and name with address, and Snapchat on email and phone, like the upload.
+ * - TikTok, LinkedIn, Pinterest and Reddit match on email only: a row without an email counts in `invalid`, and a request with no email at all returns 400. X matches on email and `xHandle`, Google on email, phone and name with address, and Snapchat on email and phone, like the upload.
  * - TikTok refuses a removal that would leave the audience under 1,000 people.
  * - LinkedIn removes them right away. On a list created before 2026-11-24, Zernio removes them from the list it keeps and uploads what is left about a minute later.
  * - `invalidEntrySamples` is filled on Meta only.
