@@ -3979,7 +3979,7 @@ export const selectGoogleSearchConsoleSite = <ThrowOnError extends boolean = fal
 
 /**
  * Get Campaign Manager 360 OAuth connect URL
- * **Coming soon.** Google is still verifying the `dfatrafficking` permission Zernio requests. Until it approves, connecting may not work for your Google account.
+ * **Coming soon.** Campaign Manager 360 opens to every account after its first live connection is tested. Until then only the Zernio team can connect it.
  *
  * Starts Google OAuth for Campaign Manager 360 (Floodlight). Each connected CM360 user profile becomes an account with platform `campaignmanager360`; it receives the conversions you forward to its Floodlight activities and does not post.
  *
