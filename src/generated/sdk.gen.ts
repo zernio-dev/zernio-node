@@ -14847,7 +14847,7 @@ export const listCommentAutomations = <ThrowOnError extends boolean = false>(opt
  *
  * Comments on Instagram and Facebook arrive by webhook. Every 10 minutes Zernio also reads the latest comments and replies back and runs any comment the webhook did not deliver, so a dropped webhook still fires.
  *
- * That read covers the bound post, or for an account-wide automation the 5 newest posts plus up to 5 older Instagram posts whose comment count grew, up to 20 Graph reads per account per run.
+ * That read covers the bound post, or for an account-wide automation the 5 newest posts plus up to 5 older Instagram or Facebook posts whose comment count grew, up to 20 Graph reads per account per run.
  *
  * A post not fully read is picked up again on the next run. A comment is answered at most once, whichever path sees it first.
  *
