@@ -198,7 +198,9 @@ ${allFunctions.map(f => `  ${f},`).join('\n')}
 } from './generated/sdk.gen';
 
 import { ZernioApiError, ValidationError, parseApiError } from './errors';
-import { sendTrackedEvent, type TrackOptions, type TrackResult } from './track';`;
+import { sendTrackedEvent, type TrackOptions, type TrackResult } from './track';
+import { createV2Client, type V2Client } from './v2/client';
+import type { V2Options } from './v2/types';`;
 
   // Generate interface
   const interfaceCode = `
@@ -230,6 +232,8 @@ export interface ClientOptions {
    * @default globalThis.fetch
    */
   fetch?: typeof fetch;
+
+  v2?: V2Options;
 }`;
 
   // Generate namespace properties
@@ -366,6 +370,8 @@ export class Zernio {
    * Base URL for API requests.
    */
   baseURL: string;
+
+  v2: V2Client;
 
   /**
    * Routes a generated operation through this instance's client, preserving the
@@ -504,6 +510,12 @@ ${namespaceProps.join('\n\n')}
       ...(options.defaultHeaders ?? {}),
     };
     this._fetch = options.fetch;
+    this.v2 = createV2Client({
+      apiKey: () => this.apiKey,
+      headers: options.defaultHeaders,
+      fetch: options.fetch,
+      options: options.v2,
+    });
     this._client = createClient(
       createConfig({
         baseUrl: this.baseURL,

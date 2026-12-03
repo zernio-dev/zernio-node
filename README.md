@@ -202,6 +202,43 @@ try {
 }
 ```
 
+## API v2
+
+> API v2 is available from December 7, 2026. API v1 (every namespace above) stays supported until March 7, 2027.
+
+The same client and API key reach v2 under `client.v2`, at `https://api.zernio.com/v2`. Namespaces follow the v2 tags and method names follow the v2 operation ids.
+
+```typescript
+import Zernio, { ZernioV2Error, ZernioV2JobError } from '@zernio/node';
+
+const zernio = new Zernio({ v2: { timeout: 60_000, maxRetries: 3 } });
+
+const page = await zernio.v2.posts.listPosts({ query: { limit: 20 } });
+
+for await (const post of zernio.v2.posts.listPostsAll({ query: { status: 'scheduled' } })) {
+  console.log(post.id);
+}
+
+try {
+  const job = await zernio.v2.posts.createPostJob({ body: { /* ... */ } });
+  const finished = await zernio.v2.waitForJob(job, { timeoutMs: 120_000 });
+  console.log(finished.result);
+} catch (error) {
+  if (error instanceof ZernioV2JobError) console.log(error.reason, error.job);
+  else if (error instanceof ZernioV2Error) console.log(error.status, error.code, error.param, error.requestId);
+}
+```
+
+- v2 methods resolve with the response body and throw a `ZernioV2Error` (`status`, `code`, `type`, `message`, `param`, `issues`, `accepted`, `details`, `retryable`, `requestId`, `docUrl`).
+- Operations that require an `Idempotency-Key` get a random one when you pass none (`idempotencyKey` or the header), and every retry of that call reuses it.
+- Retries: up to `maxRetries` (3) for GETs and operations that require an `Idempotency-Key` (the API ignores a key sent to any other operation, so it does not make that call replayable) when the error is `retryable`, a 429 or a 503, or the network failed, honouring `Retry-After`, else exponential backoff with jitter.
+- Other writes are sent again only when a Zernio rate limit refused them before any work (a 429 with `details.scope`) or the connection was refused; a 5xx, a platform 429, a timeout or a lost response is thrown without a retry.
+- Read-only POSTs without an idempotency key, such as the platform queries under `metrics`, are not replayed after a timeout or a lost response either.
+- `timeout` (60 s by default, `0` disables it) applies to each attempt; a per-call `timeout` or `signal` is also accepted.
+- Every list paged with a cursor has an `...All` method that yields each item across pages.
+- `waitForJob(jobOrId, { timeoutMs, intervalMs })` polls `GET /jobs/{id}` until the job succeeds and throws a `ZernioV2JobError` when it fails or the wait runs out.
+- v2 types are exported under the `V2` namespace: `import type { V2 } from '@zernio/node'`.
+
 ## SDK Reference
 
 ### Posts

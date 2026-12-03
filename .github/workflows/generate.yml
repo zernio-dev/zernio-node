@@ -59,10 +59,26 @@ jobs:
         run: npm ci
 
       - name: Fetch latest OpenAPI spec
+        env:
+          V1_SPEC_URL: ${{ github.event.client_payload.v1Url || 'https://zernio.com/openapi.yaml' }}
         run: |
-          curl -f --retry 5 --retry-delay 2 --retry-all-errors --max-time 60 -o openapi.yaml https://zernio.com/openapi.yaml
+          curl -f --retry 5 --retry-delay 2 --retry-all-errors --max-time 60 -o openapi.yaml "$V1_SPEC_URL"
           echo "Fetched OpenAPI spec:"
           head -20 openapi.yaml
+
+      - name: Fetch latest OpenAPI v2 spec
+        id: v2spec
+        env:
+          V2_SPEC_URL: ${{ github.event.client_payload.v2Url || 'https://zernio.com/openapi-v2.yaml' }}
+        run: |
+          if curl -f --retry 3 --retry-delay 2 --retry-all-errors --max-time 60 -o openapi-v2.yaml "$V2_SPEC_URL" && grep -q '^openapi:' openapi-v2.yaml; then
+            echo "available=true" >> $GITHUB_OUTPUT
+            head -5 openapi-v2.yaml
+          else
+            rm -f openapi-v2.yaml
+            echo "available=false" >> $GITHUB_OUTPUT
+            echo "::warning::OpenAPI v2 spec not available at $V2_SPEC_URL; keeping the committed v2 client."
+          fi
 
       - name: Generate SDK
         run: |
@@ -70,6 +86,10 @@ jobs:
           npm run generate
           echo "Generation complete. Checking generated files:"
           ls -la src/generated/
+
+      - name: Generate SDK v2
+        if: steps.v2spec.outputs.available == 'true'
+        run: npm run generate:v2
 
       - name: Generate README SDK Reference
         run: |

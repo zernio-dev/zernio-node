@@ -1448,6 +1448,8 @@ import {
 
 import { ZernioApiError, ValidationError, parseApiError } from './errors';
 import { sendTrackedEvent, type TrackOptions, type TrackResult } from './track';
+import { createV2Client, type V2Client } from './v2/client';
+import type { V2Options } from './v2/types';
 export interface ClientOptions {
   /**
    * API key for authentication. Defaults to process.env['ZERNIO_API_KEY'] (falls back to LATE_API_KEY).
@@ -1476,6 +1478,8 @@ export interface ClientOptions {
    * @default globalThis.fetch
    */
   fetch?: typeof fetch;
+
+  v2?: V2Options;
 }
 /**
  * API Client for the Zernio API.
@@ -1532,6 +1536,8 @@ export class Zernio {
    * Base URL for API requests.
    */
   baseURL: string;
+
+  v2: V2Client;
 
   /**
    * Routes a generated operation through this instance's client, preserving the
@@ -4283,6 +4289,12 @@ export class Zernio {
       ...(options.defaultHeaders ?? {}),
     };
     this._fetch = options.fetch;
+    this.v2 = createV2Client({
+      apiKey: () => this.apiKey,
+      headers: options.defaultHeaders,
+      fetch: options.fetch,
+      options: options.v2,
+    });
     this._client = createClient(
       createConfig({
         baseUrl: this.baseURL,
