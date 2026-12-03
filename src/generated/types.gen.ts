@@ -84133,7 +84133,7 @@ export type EstimateAdReachData = {
          */
         accountId: string;
         /**
-         * Required. The platform ad-account ID the reach call runs against (Meta act_..., LinkedIn numeric sponsoredAccount ID, Pinterest ad-account ID, X account ID) - every backing reach API is scoped to one ad account. Get it from GET /v1/ads/accounts.
+         * Required. The platform ad-account ID the reach call runs against (Meta act_..., LinkedIn numeric sponsoredAccount ID, Pinterest ad-account ID) - every backing reach API is scoped to one ad account. Get it from GET /v1/ads/accounts.
          */
         adAccountId: string;
         /**
