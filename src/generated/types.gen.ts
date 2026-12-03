@@ -1362,6 +1362,10 @@ export type AdLead = {
      * On LinkedIn, this is the LinkedIn Campaign id, which corresponds to platformAdSetId on GET /v1/ads (LinkedIn's Campaign Group is Zernio's campaign).
      */
     campaignId?: (string) | null;
+    /**
+     * Meta leads only: where the lead was submitted, read from the platform field of Meta's lead (`fb` or `ig`). Null for other networks, for leads stored before 2026-12-03, and when Meta does not return it.
+     */
+    publisherPlatform?: ('facebook' | 'instagram') | null;
     isOrganic?: boolean;
     /**
      * ISO 8601.
@@ -1439,6 +1443,11 @@ export type AdLead = {
  * The ad network the lead came from. `web` is a lead from your own form: a tracked website with lead capture on, or `POST /v1/leads`.
  */
 export type platform3 = 'meta' | 'google' | 'linkedin' | 'tiktok' | 'web';
+
+/**
+ * Meta leads only: where the lead was submitted, read from the platform field of Meta's lead (`fb` or `ig`). Null for other networks, for leads stored before 2026-12-03, and when Meta does not return it.
+ */
+export type publisherPlatform = 'facebook' | 'instagram';
 
 /**
  * Meta leads only. `contacted` is set when the first WhatsApp message of a lead_received workflow is delivered, `unreachable` when it fails or the phone number is not valid.
@@ -29736,6 +29745,10 @@ export type WebhookPayloadLead = {
          * Sent on every delivery since 2026-10-25. Absent when an older event is redelivered, since redeliveries replay the stored payload.
          */
         consents?: (AdLeadConsents);
+        /**
+         * Meta leads only: where the lead was submitted, read from the platform field of Meta's lead (`fb` or `ig`). Null for other networks and when Meta does not return it. Absent on redeliveries of events sent before 2026-12-03.
+         */
+        publisherPlatform?: ('facebook' | 'instagram') | null;
         /**
          * True when the lead came from an organic post rather than a paid ad
          */
@@ -83240,6 +83253,10 @@ export type ListFormLeadsResponse = ({
             [key: string]: unknown;
         }>;
         consents?: AdLeadConsents;
+        /**
+         * Where the lead was submitted, from the platform field of Meta's lead. Null when Meta does not return it, and on leads stored before 2026-12-03.
+         */
+        publisherPlatform?: ('facebook' | 'instagram') | null;
     }>;
     pagination?: {
         hasMore?: boolean;
