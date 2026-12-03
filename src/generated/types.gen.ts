@@ -22248,6 +22248,34 @@ export type ReviewWebhookReview = {
         text: string;
         createdAt: string;
     };
+    /**
+     * Facebook only: every comment on the review, the Page's own replies and the reviewer's answers alike, in thread order (each top-level comment, oldest first, followed by its answers).
+     *
+     * Up to 25 top-level comments and 25 answers to each. reply is the first top-level comment of the Page. Empty on review.new. Absent on Google Business Profile.
+     */
+    replies?: Array<{
+        /**
+         * The Facebook comment id.
+         */
+        id: string;
+        text: string;
+        createdAt: string;
+        /**
+         * The comment this one answers, null for a comment on the review itself.
+         */
+        parentId: (string) | null;
+        /**
+         * Whether the Page wrote it.
+         */
+        fromPage: boolean;
+        author: {
+            id: (string) | null;
+            /**
+             * Null when Facebook hides the author.
+             */
+            name: (string) | null;
+        };
+    }>;
 };
 
 /**
@@ -31753,7 +31781,9 @@ export type event85 = 'review.restored';
  *
  * When a reply is present, review.hasReply is true and review.reply is populated.
  *
- * On Facebook Pages it fires when the reviewer edits their review and when the Page adds, edits or removes a reply, with the review read live from the Page. A reply sent through the API produces only the review.updated from Meta's webhook, with no immediate delivery.
+ * On Facebook Pages it fires when the reviewer edits their review and when anyone adds, edits or removes a comment on it (the Page's replies and the reviewer's answers alike), with the review read live from the Page.
+ *
+ * review.replies carries the whole thread. A reply sent through the API produces only the review.updated from Meta's webhook, with no immediate delivery.
  *
  */
 export type WebhookPayloadReviewUpdated = {
@@ -58817,6 +58847,34 @@ export type ListInboxReviewsResponse = ({
              */
             created?: string;
         };
+        /**
+         * Facebook only: every comment on the review, the Page's own replies and the reviewer's answers alike, in thread order (each top-level comment, oldest first, followed by its answers).
+         *
+         * Up to 25 top-level comments and 25 answers to each. reply is the first top-level comment of the Page. Absent on Google Business Profile, which keeps a single reply.
+         */
+        replies?: Array<{
+            /**
+             * The Facebook comment id.
+             */
+            id: string;
+            text: string;
+            created: string;
+            /**
+             * The comment this one answers, null for a comment on the review itself.
+             */
+            parentId: (string) | null;
+            /**
+             * Whether the Page wrote it.
+             */
+            fromPage: boolean;
+            author: {
+                id: (string) | null;
+                /**
+                 * Null when Facebook hides the author.
+                 */
+                name: (string) | null;
+            };
+        }>;
         reviewUrl?: (string) | null;
     }>;
     pagination?: {
