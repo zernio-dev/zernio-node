@@ -13587,6 +13587,8 @@ export type ErrorResponse = {
      *
      * Meta's own error stays in the message and in `platformError`.
      *
+     * **TikTok unpaid balance.** A TikTok create or boost refused because the advertiser has an outstanding payment or no valid payment method answers 422 `ad_account_payment_required` on `adAccountId`, with `details.hint` (settle the balance or add a payment method in TikTok Ads Manager). TikTok's own message stays in the message and in `platformError`.
+     *
      * **Private replies.** The private-reply endpoint adds:
      *
      * - `privateReplyConsumed` on a 400: the comment's single reply is already spent.
