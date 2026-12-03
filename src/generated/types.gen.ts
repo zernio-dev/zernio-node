@@ -15463,6 +15463,28 @@ export type GoogleBiddableGoalInput = {
 };
 
 /**
+ * Where Google stands on a campaign's business name or logo. Google reviews them after the create: a new one is usually PENDING with ASSET_UNDER_REVIEW. A disapproved name or logo does not stop the ads: they show the display URL instead.
+ */
+export type GoogleBusinessAssetReview = {
+    /**
+     * Serving state of the campaign link (`campaign_asset.primary_status`): ELIGIBLE, LIMITED, NOT_ELIGIBLE, PENDING, PAUSED, REMOVED or UNKNOWN.
+     */
+    primaryStatus?: (string) | null;
+    /**
+     * Why it is not serving at full capacity (`campaign_asset.primary_status_reasons`): ASSET_UNDER_REVIEW, ASSET_DISAPPROVED, ASSET_APPROVED_LABELED, ASSET_LINK_PAUSED or ASSET_LINK_REMOVED.
+     */
+    primaryStatusReasons?: Array<(string)>;
+    /**
+     * Policy approval of the asset (`asset.policy_summary.approval_status`): APPROVED, APPROVED_LIMITED, AREA_OF_INTEREST_ONLY, DISAPPROVED or UNKNOWN.
+     */
+    approvalStatus?: (string) | null;
+    /**
+     * Policy review progress (`asset.policy_summary.review_status`): REVIEW_IN_PROGRESS, REVIEWED, UNDER_APPEAL, ELIGIBLE_MAY_SERVE or UNKNOWN.
+     */
+    reviewStatus?: (string) | null;
+};
+
+/**
  * Text and single image only (no videos). Supports STANDARD, EVENT, OFFER, and ALERT post types. Posts appear on Google Business Profile, Google Search, and Maps. Use locationId for multi-location posting. Schedule dates accept both ISO 8601 strings (e.g. '2026-04-15T09:00:00Z') and Google's native {year, month, day} objects.
  */
 export type GoogleBusinessPlatformData = {
@@ -74977,6 +74999,27 @@ export type ListCampaignAssetsResponse = ({
         height?: number;
     }>;
     /**
+     * The campaign's business name (Search), with its approval. Usually one.
+     */
+    businessNames?: Array<({
+    assetResourceName?: string;
+    campaignAssetResourceName?: string;
+    text?: string;
+} & GoogleBusinessAssetReview)>;
+    /**
+     * The campaign's business logo (Search), with its approval. Usually one.
+     */
+    businessLogos?: Array<({
+    assetResourceName?: string;
+    campaignAssetResourceName?: string;
+    /**
+     * Google-hosted copy of the logo.
+     */
+    imageUrl?: string;
+    width?: number;
+    height?: number;
+} & GoogleBusinessAssetReview)>;
+    /**
      * Time of the cached Google read. Null when no cache was used.
      */
     cachedAt?: (string) | null;
@@ -81719,7 +81762,9 @@ export type CreateStandaloneAdData = {
          */
         imageUrl?: string;
         /**
-         * Google Display (Responsive Display Ads) only. Google RDA requires both a landscape (1.91:1) and a square (1:1) marketing image; sending only one is rejected upstream as 'Too few.' (NOT_ENOUGH_*_MARKETING_IMAGE_ASSET). Supply both URLs here.
+         * Google Display (Responsive Display Ads): `landscape` and `square`. Google RDA requires both a landscape (1.91:1) and a square (1:1) marketing image; sending only one is rejected upstream as 'Too few.' (NOT_ENOUGH_*_MARKETING_IMAGE_ASSET). Supply both URLs here.
+         *
+         * Google Search: `logo` only, the campaign's business logo.
          *
          * Either this field or the legacy `imageUrl` can provide the landscape, but `square` has no legacy counterpart, so it must be set here for Display.
          *
@@ -81733,6 +81778,17 @@ export type CreateStandaloneAdData = {
              * Square 1:1 marketing image URL (e.g. 1080x1080). Required for Google Display.
              */
             square?: string;
+            /**
+             * Google Search only (ignored on every other campaign type and on Microsoft Ads). The business logo shown with the ads of the new campaign, attached to it after the create as a campaign asset (`field_type` BUSINESS_LOGO) when Google accepts it.
+             *
+             * It never fails the create: when it is not attached, the response carries a `business_logo_not_attached:` (or `business_identity_not_attached:`) entry in `warnings` with the reason.
+             *
+             * - PNG or JPG, square (1:1), at least 128x128 (1200x1200 recommended), at most 5120 KB. Zernio downloads it first and skips it with a warning when it is not.
+             * - Google accepts it only for an account that completed Advertiser verification and has recent Search activity, when it matches the verified business and appears on the landing page.
+             * - Only a create that makes the campaign attaches it; with `existingCampaignId` or `adSetId` the existing campaign keeps its own.
+             * - The response's `creative.businessLogo` echoes the URL with the Google asset `resourceName`. Read its approval with GET /v1/ads/campaigns/{campaignId}/assets (`businessLogos`).
+             */
+            logo?: string;
         };
         /**
          * Creates a single VIDEO ad. Meta (facebook, instagram), LinkedIn and Reddit. Mutually exclusive with `imageUrl`.
@@ -81874,7 +81930,16 @@ export type CreateStandaloneAdData = {
          */
         existingCreativeId?: string;
         /**
-         * Google Display only
+         * Google Display: the responsive display ad's business name (required).
+         *
+         * Google Search: the business name shown with the ads of the new campaign, attached to it after the create as a campaign asset (`field_type` BUSINESS_NAME) when Google accepts it.
+         *
+         * It never fails the create: when it is not attached, the response carries a `business_name_not_attached:` (or `business_identity_not_attached:`) entry in `warnings` with the reason.
+         *
+         * - Google takes at most 25 characters.
+         * - Google accepts it only for an account that completed Advertiser verification and has recent Search activity, when it exactly matches the verified domain or legal name (or a name covered by brand verification) and appears on the landing page.
+         * - Only a create that makes the campaign attaches it; with `existingCampaignId` or `adSetId` the existing campaign keeps its own.
+         * - The response's `creative.businessNameAssetResourceName` is the Google asset. Read its approval with GET /v1/ads/campaigns/{campaignId}/assets (`businessNames`).
          */
         businessName?: string;
         /**
@@ -82781,7 +82846,9 @@ export type CreateStandaloneAdResponse = ({
     message?: string;
     recoveredWrites?: MetaRecoveredWrites;
     /**
-     * Meta only, present only when needed.
+     * Meta and Google Search, present only when needed. The create itself succeeded.
+     *
+     * - Google Search: a `business_name_not_attached:`, `business_logo_not_attached:` or `business_identity_not_attached:` entry names the `businessName` or `images.logo` left off the new campaign and quotes the reason (Google's refusal, a logo that fails the checks, a name over 25 characters, or a create joining an existing campaign).
      *
      * An `activation_failed:` entry means Meta refused the final switch to ACTIVE. The entry names what was kept PAUSED (the ad, plus its ad set or campaign when Meta refused those) and what was switched ACTIVE, and quotes Meta's error and the status calls that switch the PAUSED ones on later.
      *
