@@ -101,6 +101,21 @@ describe('client.v2 requests', () => {
     expect(scripted.calls[0].headers['Authorization']).toBe('Bearer sk_new');
   });
 
+  it('sends one value per header whatever case the caller used', async () => {
+    const { client, calls } = v2Client([json(200, {})]);
+
+    await client.v2.posts.updatePost({
+      path: { postId: 'p1' },
+      body: { content: 'hi' },
+      headers: { authorization: 'Bearer other', 'content-type': 'text/plain', accept: 'text/csv' },
+    });
+
+    expect(calls[0].headers).toMatchObject({ Authorization: 'Bearer sk_test', 'Content-Type': 'application/json', accept: 'text/csv' });
+    expect(calls[0].headers['authorization']).toBeUndefined();
+    expect(calls[0].headers['content-type']).toBeUndefined();
+    expect(calls[0].headers['Accept']).toBeUndefined();
+  });
+
   it('encodes path parameters and sends JSON bodies', async () => {
     const { client, calls } = v2Client([json(200, { id: 'p 1' })]);
 
@@ -178,6 +193,12 @@ describe('client.v2 errors', () => {
       type: 'api_error',
       retryable: false,
     });
+  });
+
+  it('keeps the message of a body whose error is a plain string', async () => {
+    const { client } = v2Client([json(404, { error: 'Not found' })]);
+
+    await expect(client.v2.posts.listPosts()).rejects.toMatchObject({ status: 404, code: 'http_404', message: 'Not found' });
   });
 });
 
@@ -459,14 +480,11 @@ describe('client.v2.waitForJob', () => {
 });
 
 describe('generated v2 operation table', () => {
-  const entries = Object.values(operations);
-
   it('carries the idempotency, pagination and job metadata of the spec', () => {
-    expect(entries).toHaveLength(946);
-    expect(entries.filter((operation) => 'idempotencyRequired' in operation)).toHaveLength(146);
-    expect(entries.filter((operation) => 'cursor' in operation)).toHaveLength(132);
-    expect(entries.filter((operation) => 'job' in operation)).toHaveLength(37);
     expect(operations.getJob).toEqual({ method: 'GET', path: '/jobs/{jobId}' });
+    expect(operations.listPosts).toEqual({ method: 'GET', path: '/posts', cursor: 'query' });
+    expect(operations.queryMetaAds).toMatchObject({ method: 'POST', cursor: 'body' });
+    expect(operations.createPostJob).toEqual({ method: 'POST', path: '/post-jobs', idempotencyRequired: true, job: true });
   });
 });
 

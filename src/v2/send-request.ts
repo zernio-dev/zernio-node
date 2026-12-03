@@ -51,17 +51,13 @@ function prepareRequest({ connection, operation, input }: {
   input: RequestInput | undefined;
 }): PreparedRequest {
   const url = `${connection.baseURL.replace(/\/+$/, '')}${resolvePath(operation.path, input?.path)}${queryString(input?.query)}`;
-  const headers: Record<string, string> = {
-    Accept: 'application/json',
-    ...connection.headers,
-    ...withoutIdempotencyKey(input?.headers),
-    Authorization: `Bearer ${connection.apiKey()}`,
-  };
+  const headers = mergeHeaders([{ Accept: 'application/json' }, connection.headers, input?.headers]);
+  setHeader(headers, ['Authorization', `Bearer ${connection.apiKey()}`]);
   const idempotencyKey = input?.idempotencyKey ?? idempotencyKeyOf(input?.headers) ?? (operation.idempotencyRequired ? randomId() : undefined);
-  if (idempotencyKey !== undefined) headers['Idempotency-Key'] = idempotencyKey;
+  if (idempotencyKey !== undefined) setHeader(headers, ['Idempotency-Key', idempotencyKey]);
   const init: RequestInit = { method: operation.method, headers };
   if (input?.body !== undefined) {
-    headers['Content-Type'] = 'application/json';
+    setHeader(headers, ['Content-Type', 'application/json']);
     init.body = JSON.stringify(input.body);
   }
   return {
@@ -107,8 +103,19 @@ function idempotencyKeyOf(headers: Record<string, string> | undefined): string |
   return entry?.[1];
 }
 
-function withoutIdempotencyKey(headers: Record<string, string> | undefined): Record<string, string> {
-  return Object.fromEntries(Object.entries(headers ?? {}).filter(([name]) => name.toLowerCase() !== 'idempotency-key'));
+function mergeHeaders(sources: Array<Record<string, string> | undefined>): Record<string, string> {
+  const merged: Record<string, string> = {};
+  for (const source of sources) {
+    for (const entry of Object.entries(source ?? {})) setHeader(merged, entry);
+  }
+  return merged;
+}
+
+function setHeader(headers: Record<string, string>, [name, value]: [string, string]): void {
+  for (const existing of Object.keys(headers)) {
+    if (existing.toLowerCase() === name.toLowerCase()) delete headers[existing];
+  }
+  headers[name] = value;
 }
 
 async function attemptOnce({ connection, prepared, timeout, signal }: {

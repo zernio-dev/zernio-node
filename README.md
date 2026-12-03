@@ -231,7 +231,7 @@ try {
 
 - v2 methods resolve with the response body and throw a `ZernioV2Error` (`status`, `code`, `type`, `message`, `param`, `issues`, `accepted`, `details`, `retryable`, `requestId`, `docUrl`).
 - Operations that require an `Idempotency-Key` get a random one when you pass none (`idempotencyKey` or the header), and every retry of that call reuses it.
-- Retries: up to `maxRetries` (3) when the error is `retryable`, a 429 or a 503, or the network failed, honouring `Retry-After`, else exponential backoff with jitter. A call without an idempotency key that is not a GET is never replayed after a timeout or a lost response.
+- Retries: up to `maxRetries` (3) when the error is `retryable`, a 429 or a 503, or the network failed, honouring `Retry-After`, else exponential backoff with jitter. Only GETs and operations that require an `Idempotency-Key` are replayed after a timeout or a lost response; a key you pass to any other operation does not make it replayable.
 - `timeout` (60 s by default, `0` disables it) applies to each attempt; a per-call `timeout` or `signal` is also accepted.
 - Every list paged with a cursor has an `...All` method that yields each item across pages.
 - `waitForJob(jobOrId, { timeoutMs, intervalMs })` polls `GET /jobs/{id}` until the job succeeds and throws a `ZernioV2JobError` when it fails or the wait runs out.

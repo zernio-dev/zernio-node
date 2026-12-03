@@ -76,14 +76,15 @@ interface ErrorEnvelope {
 }
 
 export function errorFromResponse({ response, body }: { response: Response; body: unknown }): ZernioV2Error {
-  const envelope = (body as ErrorEnvelope | undefined)?.error;
+  const rawError = (body as { error?: unknown } | undefined)?.error;
+  const envelope = typeof rawError === 'object' && rawError !== null ? (rawError as ErrorEnvelope['error']) : undefined;
   const requestId = envelope?.requestId ?? response.headers.get('x-request-id');
   if (!envelope || typeof envelope.code !== 'string') {
     return new ZernioV2Error({
       status: response.status,
       code: `http_${response.status}`,
       type: 'api_error',
-      message: `HTTP ${response.status}${response.statusText ? ` ${response.statusText}` : ''}`,
+      message: typeof rawError === 'string' ? rawError : `HTTP ${response.status}${response.statusText ? ` ${response.statusText}` : ''}`,
       retryable: false,
       requestId,
     });
