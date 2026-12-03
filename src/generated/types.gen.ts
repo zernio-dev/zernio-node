@@ -3396,6 +3396,16 @@ export type AdTreeCampaign = {
     results?: {
         [key: string]: (number);
     };
+    /**
+     * Only with `results=true`, on a Google campaign. Why a formula that reads Google Ads per-conversion-action values has no value in `results`, by metric key:
+     *
+     * - `loading`: those values are still syncing for the range. They usually land within minutes of saving the formula.
+     * - `before_history`: the range starts more than 90 days ago, and those values are not stored for it.
+     *
+     */
+    resultStates?: {
+        [key: string]: ('loading' | 'before_history');
+    };
     platformCampaignId?: string;
     platform?: 'facebook' | 'instagram' | 'tiktok' | 'linkedin' | 'pinterest' | 'google' | 'twitter' | 'openai' | 'reddit' | 'microsoft' | 'amazon';
     campaignName?: string;
