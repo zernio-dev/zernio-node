@@ -270,15 +270,43 @@ describe('client.v2 retries', () => {
     expect(calls).toHaveLength(2);
   });
 
-  it('retries an error the API marks retryable, even on a non-idempotent POST', async () => {
+  it('retries an error the API marks retryable on a GET', async () => {
+    const { client, calls } = v2Client([apiError(500, { code: 'internal', retryable: true }, { 'Retry-After': '0' }), json(200, {})]);
+
+    await client.v2.accounts.listAccounts();
+
+    expect(calls).toHaveLength(2);
+  });
+
+  it.each([
+    ['a retryable 503', apiError(503, { code: 'unavailable', retryable: true }, { 'Retry-After': '0' })],
+    ['a retryable 500', apiError(500, { code: 'internal', retryable: true }, { 'Retry-After': '0' })],
+    ['a 429 without details.scope', apiError(429, { code: 'platform_rate_limited', retryable: true }, { 'Retry-After': '0' })],
+  ])('sends a non-keyed POST once when it gets %s', async (_name, refusal) => {
+    const { client, calls } = v2Client([refusal, json(200, {})]);
+
+    await expect(client.v2.connections.discoverImapSettings({ body: { email: 'a@example.com' } })).rejects.toBeInstanceOf(ZernioV2Error);
+    expect(calls).toHaveLength(1);
+  });
+
+  it('retries a non-keyed POST refused by a Zernio limit (429 with details.scope)', async () => {
     const { client, calls } = v2Client([
-      apiError(500, { code: 'internal', retryable: true }, { 'Retry-After': '0' }),
+      apiError(429, { code: 'rate_limited', retryable: true, details: { scope: 'minute', limit: 20, retryAfterSeconds: 0 } }, { 'Retry-After': '0' }),
       json(200, {}),
     ]);
 
     await client.v2.connections.discoverImapSettings({ body: { email: 'a@example.com' } });
 
     expect(calls).toHaveLength(2);
+  });
+
+  it('treats a non-required POST with a caller key as replay-safe', async () => {
+    const { client, calls } = v2Client([apiError(503, { code: 'unavailable', retryable: true }, { 'Retry-After': '0' }), json(200, {})]);
+
+    await client.v2.connections.discoverImapSettings({ body: { email: 'a@example.com' }, idempotencyKey: 'k1' });
+
+    expect(calls).toHaveLength(2);
+    expect(calls[1].headers['Idempotency-Key']).toBe('k1');
   });
 
   it('does not retry a 500 the API marks not retryable', async () => {
@@ -430,6 +458,22 @@ describe('client.v2 cursor iterators', () => {
     expect(JSON.parse(calls[1].init.body as string)).toEqual({ ...body, cursor: 'n1' });
   });
 
+  it('refuses to loop when the API answers the cursor it was sent', async () => {
+    const { client, calls } = v2Client([
+      json(200, { data: [{ id: 'a' }], pagination: { nextCursor: 'c1', hasMore: true } }),
+      json(200, { data: [{ id: 'b' }], pagination: { nextCursor: 'c1', hasMore: true } }),
+    ]);
+
+    const seen: unknown[] = [];
+    const walk = async () => {
+      for await (const account of client.v2.accounts.listAccountsAll()) seen.push(account);
+    };
+
+    await expect(walk()).rejects.toThrow('answered the cursor it was sent (c1)');
+    expect(seen).toHaveLength(2);
+    expect(calls).toHaveLength(2);
+  });
+
   it('stops when the page says there is no more', async () => {
     const { client, calls } = v2Client([json(200, { data: [{ id: 'a' }], pagination: { nextCursor: 'x', hasMore: false } })]);
 
@@ -466,6 +510,17 @@ describe('client.v2.waitForJob', () => {
 
     expect(error).toBeInstanceOf(ZernioV2JobError);
     expect(error).toMatchObject({ jobId: 'job_1', reason: 'failed', message: 'Job job_1 failed: Duplicate post', job: failed });
+  });
+
+  it('throws a ZernioV2JobError with reason timeout when the deadline passes inside a poll, without retrying', async () => {
+    const { client, calls } = v2Client(['hang', json(200, job('succeeded'))]);
+
+    await expect(client.v2.waitForJob('job_1', { timeoutMs: 50 })).rejects.toMatchObject({
+      name: 'ZernioV2JobError',
+      reason: 'timeout',
+      jobId: 'job_1',
+    });
+    expect(calls).toHaveLength(1);
   });
 
   it('throws a ZernioV2JobError with reason timeout when the wait runs out', async () => {

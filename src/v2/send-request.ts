@@ -53,7 +53,8 @@ function prepareRequest({ connection, operation, input }: {
   const url = `${connection.baseURL.replace(/\/+$/, '')}${resolvePath(operation.path, input?.path)}${queryString(input?.query)}`;
   const headers = mergeHeaders([{ Accept: 'application/json' }, connection.headers, input?.headers]);
   setHeader(headers, ['Authorization', `Bearer ${connection.apiKey()}`]);
-  const idempotencyKey = input?.idempotencyKey ?? idempotencyKeyOf(input?.headers) ?? (operation.idempotencyRequired ? randomId() : undefined);
+  const callerKey = input?.idempotencyKey ?? idempotencyKeyOf(input?.headers);
+  const idempotencyKey = callerKey ?? (operation.idempotencyRequired ? randomId() : undefined);
   if (idempotencyKey !== undefined) setHeader(headers, ['Idempotency-Key', idempotencyKey]);
   const init: RequestInit = { method: operation.method, headers };
   if (input?.body !== undefined) {
@@ -63,7 +64,7 @@ function prepareRequest({ connection, operation, input }: {
   return {
     url,
     init,
-    replaySafe: operation.method === 'GET' || operation.idempotencyRequired === true,
+    replaySafe: operation.method === 'GET' || operation.idempotencyRequired === true || callerKey !== undefined,
     binary: operation.binary === true,
   };
 }
@@ -143,14 +144,23 @@ async function attemptOnce({ connection, prepared, timeout, signal }: {
   }
 }
 
-function startDeadline({ timeout, signal }: { timeout: number | undefined; signal: AbortSignal | undefined }) {
+interface Deadline {
+  signal: AbortSignal;
+  clear: () => void;
+}
+
+export function startDeadline({ timeout, signal, reason }: {
+  timeout: number | undefined;
+  signal: AbortSignal | undefined;
+  reason?: () => unknown;
+}): Deadline {
   const controller = new AbortController();
   const abortFromCaller = () => controller.abort(signal?.reason);
   if (signal?.aborted) controller.abort(signal.reason);
   else signal?.addEventListener('abort', abortFromCaller, { once: true });
   const timer = timeout === undefined
     ? undefined
-    : setTimeout(() => controller.abort(new DOMException('The operation timed out.', 'TimeoutError')), timeout);
+    : setTimeout(() => controller.abort(reason ? reason() : new DOMException('The operation timed out.', 'TimeoutError')), timeout);
   return {
     signal: controller.signal,
     clear: () => {
@@ -201,11 +211,16 @@ function retryWaitMs({ outcome, attempt, maxRetries, replaySafe }: {
   if (attempt > maxRetries) return undefined;
   if (outcome.kind === 'unsent') return backoffMs(attempt);
   if (outcome.kind === 'lost') return replaySafe ? backoffMs(attempt) : undefined;
-  if (!isRetryableRefusal(outcome.error)) return undefined;
+  const retryable = replaySafe ? isRetryableRefusal(outcome.error) : refusedBeforeAnyWork(outcome.error);
+  if (!retryable) return undefined;
   if (outcome.retryAfterMs === undefined) return backoffMs(attempt);
   return outcome.retryAfterMs <= MAX_RETRY_WAIT_MS ? outcome.retryAfterMs : undefined;
 }
 
 function isRetryableRefusal(error: ZernioV2Error): boolean {
   return error.retryable || error.status === 429 || error.status === 503;
+}
+
+function refusedBeforeAnyWork(error: ZernioV2Error): boolean {
+  return error.status === 429 && typeof error.details?.['scope'] === 'string';
 }

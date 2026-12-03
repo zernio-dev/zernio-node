@@ -46,8 +46,8 @@ export function createV2Client({ apiKey, headers, fetch, options }: {
       waitForJob({
         job,
         options: waitOptions,
-        fetchJob: ({ jobId, signal, timeout }) =>
-          sendRequest<Job>({ connection, operation: operations.getJob, input: { path: { jobId }, signal, timeout } }),
+        fetchJob: ({ jobId, signal }) =>
+          sendRequest<Job>({ connection, operation: operations.getJob, input: { path: { jobId }, signal } }),
       }),
   };
 }

@@ -10,13 +10,17 @@ export async function* paginate<TResponse>({ operation, input, fetchPage }: {
   input: RequestInput | undefined;
   fetchPage: (input: RequestInput | undefined) => Promise<TResponse>;
 }): AsyncGenerator<PageItem<TResponse>, void, undefined> {
+  const location = operation.cursor ?? 'query';
   let pageInput = input;
+  let cursor = cursorOf({ input, location });
   for (;;) {
     const page = (await fetchPage(pageInput)) as CursorPage<PageItem<TResponse>>;
     yield* page.data ?? [];
     const nextCursor = page.pagination?.nextCursor;
     if (!page.pagination?.hasMore || !nextCursor) return;
-    pageInput = withCursor({ input, location: operation.cursor ?? 'query', cursor: nextCursor });
+    if (nextCursor === cursor) throw new Error(`${operation.method} ${operation.path} answered the cursor it was sent (${cursor}); stopping to avoid an endless loop.`);
+    cursor = nextCursor;
+    pageInput = withCursor({ input, location, cursor });
   }
 }
 
@@ -27,4 +31,9 @@ function withCursor({ input, location, cursor }: {
 }): RequestInput {
   if (location === 'body') return { ...input, body: { ...(input?.body as Record<string, unknown> | undefined), cursor } };
   return { ...input, query: { ...input?.query, cursor } };
+}
+
+function cursorOf({ input, location }: { input: RequestInput | undefined; location: 'query' | 'body' }): unknown {
+  const source = location === 'body' ? (input?.body as Record<string, unknown> | undefined) : input?.query;
+  return source?.['cursor'];
 }
