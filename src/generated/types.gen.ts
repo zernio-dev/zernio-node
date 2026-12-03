@@ -13578,8 +13578,11 @@ export type ErrorResponse = {
      * - `whatsapp_number_not_linked`: the WhatsApp number is no longer linked to the Page (subcode 2446880, 1487246), or the Page has no verified WhatsApp Business number (subcode 2446125, also returned when pausing an existing click-to-WhatsApp ad; pause its ad set instead).
      * - `invalid_targeting`: Meta refused the audience or a placement (subcode 1487079, 1870247, 2909035, 1870189, 1870188, 1487756, 1487843, 2490562).
      * - `post_not_boostable`: Meta does not allow the post to be promoted (subcode 2446187, 2875030, 1487472).
-     * - `budget_too_low`: the budget is below Meta's minimum, which `platformError.error_user_msg` states (subcode 1885272).
+     * - `budget_too_low`: the budget or the campaign spend cap is below Meta's minimum, which `platformError.error_user_msg` states (subcode 1885272, and 2446307 on `platformSpecificData.spendCap`).
      * - `invalid_field_value` on `imageUrl`: Meta could not download an image of the ad, which `platformError.error_user_msg` names; send a public https URL that serves the image without a login or redirect (subcode 3858258).
+     * - `invalid_field_value` on `startDate`: an ad set that already started cannot change its start time (subcode 1487057).
+     * - `invalid_field_value` on `platformSpecificData`: a published ad set cannot change its pixel, conversion event or optimization; create a new ad set with `POST /v1/ads/ad-sets` (subcode 3260011).
+     * - `invalid_field_value` on `callToAction`: the button is not allowed for the objective in a dynamic creative ad set (subcode 1885396).
      * - `meta_object_not_accessible`: Meta cannot load an object the request names (wrong ID, deleted, or no access); `platformError.message` names the ID (subcode 33, on ads routes only).
      *
      * Meta's own error stays in the message and in `platformError`.
