@@ -814,6 +814,11 @@ describe('Endpoint Methods', () => {
       expect(client.connect.connectChargebeeCredentials).toBeTypeOf('function');
     });
 
+    it('should have connectCustomEndpointCredentials method', () => {
+      expect(client.connect.connectCustomEndpointCredentials).toBeDefined();
+      expect(client.connect.connectCustomEndpointCredentials).toBeTypeOf('function');
+    });
+
     it('should have connectAttentiveCredentials method', () => {
       expect(client.connect.connectAttentiveCredentials).toBeDefined();
       expect(client.connect.connectAttentiveCredentials).toBeTypeOf('function');

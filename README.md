@@ -487,6 +487,7 @@ try {
 | `connect.connectAwinCredentials()` | Connect an Awin advertiser |
 | `connect.connectBlueskyCredentials()` | Connect Bluesky account |
 | `connect.connectChargebeeCredentials()` | Connect a Chargebee site |
+| `connect.connectCustomEndpointCredentials()` | Connect a custom endpoint |
 | `connect.connectDiscordChannel()` | Connect a Discord channel |
 | `connect.connectImpactCredentials()` | Connect an Impact program |
 | `connect.connectKlaviyoCredentials()` | Connect a Klaviyo account |
@@ -1230,6 +1231,7 @@ try {
 | `conversions.rotateTrackingSiteKey()` | Rotate a tracking site's key |
 | `conversions.sendConversions()` | Send conversion events to one destination (legacy) |
 | `conversions.sendEvents()` | Send events to every destination |
+| `conversions.testCustomEndpoint()` | Send a test event to a custom endpoint |
 
 ### Creator Campaigns
 | Method | Description |
