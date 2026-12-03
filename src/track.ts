@@ -316,7 +316,7 @@ function retryAfterMs({ headers, rateLimited }: { headers: Headers; rateLimited:
   return reset > 0 ? Math.max(0, reset * 1000 - Date.now()) : undefined;
 }
 
-function backoffMs(attempt: number): number {
+export function backoffMs(attempt: number): number {
   const ceiling = BASE_DELAY_MS * 2 ** (attempt - 1);
   return ceiling / 2 + Math.random() * (ceiling / 2);
 }
@@ -325,7 +325,7 @@ function attemptsAllowed(maxAttempts: number | undefined): number {
   return maxAttempts !== undefined && Number.isFinite(maxAttempts) && maxAttempts >= 1 ? Math.floor(maxAttempts) : 3;
 }
 
-function sleep({ ms, signal }: { ms: number; signal: AbortSignal | undefined }): Promise<void> {
+export function sleep({ ms, signal }: { ms: number; signal: AbortSignal | undefined }): Promise<void> {
   return new Promise((resolve, reject) => {
     if (signal?.aborted) return reject(signal.reason);
     const onAbort = () => {
@@ -396,7 +396,7 @@ function inputFailure({ eventName, field, message }: { eventName: string; field:
 
 // Node 18 has no global Web Crypto unless started with --experimental-global-webcrypto, and importing node:crypto
 // would break edge bundles. The id is a dedup key, not a secret, so Math.random is enough there.
-function randomId(): string {
+export function randomId(): string {
   const webCrypto = (globalThis as { crypto?: { randomUUID?: () => string } }).crypto;
   if (webCrypto?.randomUUID) return webCrypto.randomUUID();
   return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => {

@@ -6,6 +6,7 @@ dist/
 
 # OpenAPI spec (fetched during build)
 openapi.yaml
+openapi-v2.yaml
 
 # IDE
 .idea/

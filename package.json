@@ -1,6 +1,6 @@
 {
   "name": "@zernio/node",
-  "version": "0.2.1980",
+  "version": "0.3.0",
   "description": "The official Node.js library for the Zernio API",
   "main": "dist/index.js",
   "module": "dist/index.mjs",
@@ -27,6 +27,7 @@
   "scripts": {
     "generate": "openapi-ts -i openapi.yaml -o src/generated -c @hey-api/client-fetch && npm run generate:client",
     "generate:client": "npx tsx scripts/generate-client.ts",
+    "generate:v2": "npx tsx scripts/generate-v2.ts",
     "build": "tsup src/index.ts --format cjs,esm --dts --clean",
     "dev": "tsup src/index.ts --format cjs,esm --dts --watch",
     "lint": "eslint src",
@@ -35,7 +36,8 @@
     "test:watch": "vitest",
     "test:deno": "deno test --allow-read --allow-env tests/deno/smoke.ts",
     "prepublishOnly": "npm run build",
-    "fetch-spec": "curl -o openapi.yaml https://zernio.com/openapi.yaml"
+    "fetch-spec": "curl -o openapi.yaml https://zernio.com/openapi.yaml",
+    "fetch-spec:v2": "curl -f -o openapi-v2.yaml https://zernio.com/openapi-v2.yaml"
   },
   "keywords": [
     "zernio",
