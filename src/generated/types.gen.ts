@@ -3579,7 +3579,20 @@ export type AdTreeResponse = {
      * Meta only. Present and true while historical data is being backfilled.
      */
     backfillPending?: boolean;
+    /**
+     * The `depth` this answer was built at (the request's, or `ad` by default). At `campaign` every `adSets[]` is empty and at `adset` every `ads[]` is empty, while the counts still count them.
+     */
+    depth?: 'campaign' | 'adset' | 'ad';
+    /**
+     * Only when `depth` cut a level: what was left out and the `depth` that returns it, for example `adSets omitted at depth=campaign; pass depth=adset for ad sets or depth=ad for ad sets and ads.`
+     */
+    depthNote?: string;
 };
+
+/**
+ * The `depth` this answer was built at (the request's, or `ad` by default). At `campaign` every `adSets[]` is empty and at `adset` every `ads[]` is empty, while the counts still count them.
+ */
+export type depth = 'campaign' | 'adset' | 'ad';
 
 /**
  * The answer to a single-object Meta write sent with validateOnly: Meta checked every write and nothing was changed on Meta or in Zernio.
