@@ -23826,6 +23826,7 @@ export type TargetingSpec = {
      * - Google: user list ids.
      * - X: custom audience ids.
      * - Reddit: custom audience ids, as returned by GET /v1/ads/audiences (audiences created through Zernio or in Reddit Ads Manager).
+     * - Microsoft Ads: numeric customer list ids (platformAudienceId). On a new ad group, included audiences are target and bid: its ads serve only to those audiences. Excluded ones become negative audiences.
      * - OpenAI: not supported (400).
      */
     audienceInclude?: Array<(string)>;
