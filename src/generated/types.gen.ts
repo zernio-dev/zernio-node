@@ -13562,7 +13562,7 @@ export type ErrorResponse = {
      *
      * **Meta ads refusals.** The ones customers hit most come back with their own `code` instead of `platform_api_error`, the field to fix in `param`, and an English `details.hint` saying how to fix it. `details.fix` ({ label, url }) links the Meta page that resolves it, when there is one.
      *
-     * The code is picked from Meta's numeric `code` and `error_subcode`, never from the message, so it is the same whatever language Meta wrote `error_user_msg` in. Branch on `code` and show `details.hint`.
+     * The code is picked from Meta's numeric `code` and `error_subcode` (and Meta's English developer `message` for the carousel case below), never from `error_user_msg`, so it is the same whatever language Meta wrote `error_user_msg` in. Branch on `code` and show `details.hint`.
      *
      * - `ad_account_payment_required`: the ad account has no usable payment method (subcode 1815010, 1359188).
      * - `ad_account_policy_not_accepted`: a business admin has to accept Meta's non-discrimination policy (subcode 2859002, 2859024).
@@ -13577,7 +13577,7 @@ export type ErrorResponse = {
      * - `insufficient_permissions`: the ad account cannot use the Instagram account, or the Facebook user has no advertiser permission on the Page (subcode 1815199, 1815202, 1885499, 1341012, and the Advertise permission case below).
      * - `whatsapp_number_not_linked`: the WhatsApp number is no longer linked to the Page (subcode 2446880, 1487246), or the Page has no verified WhatsApp Business number (subcode 2446125, also returned when pausing an existing click-to-WhatsApp ad; pause its ad set instead).
      * - `invalid_targeting`: Meta refused the audience or a placement (subcode 1487079, 1870247, 2909035, 1870189, 1870188, 1487756, 1487843, 2490562).
-     * - `post_not_boostable`: Meta does not allow the post to be promoted (subcode 2446187, 2875030, 1487472).
+     * - `post_not_boostable`: Meta does not allow the post to be promoted (subcode 2446187, 2875030, 1487472), or the boosted Instagram carousel has more than 10 items, which a Meta carousel ad cannot hold.
      * - `budget_too_low`: the budget or the campaign spend cap is below Meta's minimum, which `platformError.error_user_msg` states (subcode 1885272, and 2446307 on `platformSpecificData.spendCap`).
      * - `invalid_field_value` on `imageUrl`: Meta could not download an image of the ad, which `platformError.error_user_msg` names; send a public https URL that serves the image without a login or redirect (subcode 3858258).
      * - `invalid_field_value` on `startDate`: an ad set that already started cannot change its start time (subcode 1487057).
@@ -13586,6 +13586,8 @@ export type ErrorResponse = {
      * - `meta_object_not_accessible`: Meta cannot load an object the request names (wrong ID, deleted, or no access); `platformError.message` names the ID (subcode 33, on ads routes only).
      *
      * Meta's own error stays in the message and in `platformError`.
+     *
+     * **TikTok unpaid balance.** A TikTok create or boost refused because the advertiser has an outstanding payment or no valid payment method answers 422 `ad_account_payment_required` on `adAccountId`, with `details.hint` (settle the balance or add a payment method in TikTok Ads Manager). TikTok's own message stays in the message and in `platformError`.
      *
      * **Private replies.** The private-reply endpoint adds:
      *
@@ -74685,7 +74687,8 @@ export type UpdateAdData = {
          * **TikTok**: patch-style. Pass any subset.
          *
          * - `headline` is ignored (no headline slot).
-         * - `body` becomes the in-feed `ad_text`; `linkUrl` becomes `landing_page_url`; `videoUrl` triggers a fresh upload.
+         * - `body` becomes the in-feed `ad_text`; `videoUrl` triggers a fresh upload; `platformPostId` swaps the Spark post.
+         * - `callToAction`, `linkUrl` and `sparkAuthCode` return 400 `invalid_field_value`: TikTok's update cannot change them on an existing ad, so create a new ad in the same ad group instead.
          * - `description`, `videoId` and `existingCreativeId` are Meta-only and return 400.
          *
          * **LinkedIn**: requires new media (image via `imageUrl` or video via `videoUrl`); a text-only update returns 400.
@@ -85350,6 +85353,13 @@ export type SendConversionsResponse = ({
      */
     eventsDropped?: number;
     /**
+     * Left out when there is nothing to warn about. `consent_missing`: events whose visitor is in the EEA, UK or Switzerland were not sent because the request carries no consent; send `consent.adUserData` "GRANTED" when the visitor agreed to ads (`consent.analyticsStorage` for Google Analytics).
+     */
+    warnings?: Array<{
+        code?: 'consent_missing';
+        message?: string;
+    }>;
+    /**
      * Events the platform refused only for now (rate limit, quota, an outage), which Zernio queued and sends again on its own. Do not resend them: a resend is not sent twice.
      */
     eventsQueued?: number;
@@ -86021,10 +86031,13 @@ export type SendEventsResponse = ({
      */
     testCode?: (string) | null;
     /**
-     * Left out when there is nothing to warn about. `no_destination`: no forwarding rule took the events, so they were stored but sent to no platform.
+     * Left out when there is nothing to warn about.
+     *
+     * - `no_destination`: no forwarding rule took the events, so they were stored but sent to no platform.
+     * - `consent_missing`: events whose visitor is in the EEA, UK or Switzerland were not sent to some platforms because the request does not grant consent. Send `consent.adUserData` "GRANTED" (`consent.analyticsStorage` for Google Analytics), on the request or on each event, when the visitor agreed.
      */
     warnings?: Array<{
-        code?: 'no_destination';
+        code?: 'no_destination' | 'consent_missing';
         message?: string;
     }>;
     destinations?: Array<{
