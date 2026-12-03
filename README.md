@@ -539,6 +539,7 @@ try {
 |--------|-------------|
 | `accountSettings.listFacebookAlbums()` | List a Facebook Page's photo albums |
 | `accountSettings.listFacebookBlockedUsers()` | List the people blocked on a Facebook Page |
+| `accountSettings.getFacebookPageImages()` | Get a Facebook Page's profile picture and cover |
 | `accountSettings.getFacebookPageInfo()` | Get a Facebook Page's public info |
 | `accountSettings.getInstagramIceBreakers()` | Get IG ice breakers |
 | `accountSettings.getMessengerGetStarted()` | Get FB Get Started button |
@@ -547,6 +548,7 @@ try {
 | `accountSettings.getMessengerMenu()` | Get persistent menu |
 | `accountSettings.getTelegramCommands()` | Get TG bot commands |
 | `accountSettings.getWechatServerConfig()` | Get WeChat server config |
+| `accountSettings.updateFacebookPageImages()` | Set a Facebook Page's profile picture or cover |
 | `accountSettings.updateFacebookPageInfo()` | Update a Facebook Page's public info |
 | `accountSettings.deleteInstagramIceBreakers()` | Delete IG ice breakers |
 | `accountSettings.deleteMessengerGetStarted()` | Delete FB Get Started button |

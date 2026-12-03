@@ -14109,6 +14109,25 @@ export type FacebookBlockedUserRef = {
     userId?: string;
 };
 
+export type FacebookPageImages = {
+    /**
+     * Temporary Facebook CDN URL of the large profile picture.
+     */
+    pictureUrl: (string) | null;
+    /**
+     * True while the Page shows Facebook's default avatar.
+     */
+    isDefaultPicture: boolean;
+    /**
+     * Facebook photo ID of the cover, null when the Page has none.
+     */
+    coverPhotoId: (string) | null;
+    /**
+     * Temporary Facebook CDN URL of the cover photo.
+     */
+    coverUrl: (string) | null;
+};
+
 export type FacebookPageInfo = {
     /**
      * Short description, shown as Description in the Page's Edit Page Info.
@@ -14154,7 +14173,7 @@ export type FacebookPlatformData = {
      */
     firstComment?: string;
     /**
-     * When true, Facebook shows its AI-disclosure label on the post. Forwarded as is_ai_generated on Reels (contentType=reel) and video Stories (contentType=story with a video). Meta documents no such parameter for feed posts, feed videos or photo Stories, so the flag is accepted with a warning and no label there.
+     * When true, Facebook shows its AI-disclosure label on the video. Forwarded as is_ai_generated on feed videos, Reels and video Stories. Meta has no such parameter for photo or text posts and photo Stories, so the flag is accepted with a warning and no label there.
      */
     isAiGenerated?: boolean;
     /**
@@ -23870,6 +23889,10 @@ export type ThreadsPlatformData = {
      *
      */
     firstComment?: string;
+    /**
+     * When true, Threads shows its AI info label on the post. Forwarded as is_made_with_ai on text, image, video and carousel posts, and on every post in threadItems. false adds no disclosure and does not stop Threads labeling AI content on its own.
+     */
+    isAiGenerated?: boolean;
     /**
      * Complete sequence of posts in a Threads thread. The first item becomes the root post, subsequent items are chained as replies. When threadItems is provided, the top-level content field is used only for display and search purposes, it is NOT published. You must include your first post as threadItems[0].
      *
@@ -49269,6 +49292,42 @@ export type UpdateFacebookPageInfoResponse = (FacebookPageInfo);
 
 export type UpdateFacebookPageInfoError = (ErrorResponse);
 
+export type GetFacebookPageImagesData = {
+    path: {
+        /**
+         * The ID of a connected Facebook account.
+         */
+        accountId: string;
+    };
+};
+
+export type GetFacebookPageImagesResponse = (FacebookPageImages);
+
+export type GetFacebookPageImagesError = (ErrorResponse);
+
+export type UpdateFacebookPageImagesData = {
+    body: {
+        /**
+         * Public http(s) URL of the new profile picture. Square images of at least 180x180 work best.
+         */
+        pictureUrl?: string;
+        /**
+         * Public http(s) URL of the new cover photo. Facebook recommends 851x315 or larger.
+         */
+        coverUrl?: string;
+    };
+    path: {
+        /**
+         * The ID of a connected Facebook account.
+         */
+        accountId: string;
+    };
+};
+
+export type UpdateFacebookPageImagesResponse = (FacebookPageImages);
+
+export type UpdateFacebookPageImagesError = (ErrorResponse);
+
 export type ListFacebookAlbumsData = {
     path: {
         /**
@@ -69223,6 +69282,10 @@ export type ListAdsData = {
          * Start of metrics date range (YYYY-MM-DD). Defaults to 90 days ago.
          */
         fromDate?: string;
+        /**
+         * Set `false` to read the ads without metrics: no `metrics` field, no metrics read and no metrics backfill, so a call that only needs names and ids is cheap.
+         */
+        includeMetrics?: boolean;
         limit?: number;
         /**
          * Page number (1-based)
@@ -71718,6 +71781,10 @@ export type ListAdCampaignsData = {
          *
          */
         includeEmpty?: boolean;
+        /**
+         * Set `false` to list the campaigns without metrics: no `metrics` field, no metrics read and no reach overlay, newest campaign first. A delivery filter (`hasDelivery=true`, or `minSpend` above 0) needs metrics and answers 400 with it.
+         */
+        includeMetrics?: boolean;
         limit?: number;
         /**
          * Read the on/off switches live from the platform instead of returning synced values. See "Status freshness" in the operation description.
