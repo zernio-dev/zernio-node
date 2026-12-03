@@ -14680,6 +14680,10 @@ export type ForwardingRule = {
      */
     apiSecretVerified?: boolean;
     /**
+     * Only when the destination needs a tracking tag Zernio could not set up for it (OpenAI Ads sends with the Conversions API key of the account tag, which this request mints for the rule pixel when missing). The rule is saved, but its events fail until the tag exists.
+     */
+    trackingTagProblem?: string;
+    /**
      * Renames events for this destination, such as `{ "Lead": "Purchase" }`; null sends every event under its own name.
      */
     eventNameMap?: {
