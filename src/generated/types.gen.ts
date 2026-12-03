@@ -24008,12 +24008,11 @@ export type TikTokDryRunVerdict = {
  */
 export type TikTokPlatformData = {
     /**
-     * When true, sends the post to the TikTok Creator Inbox as a draft instead of publishing immediately. The creator gets an inbox notification to complete posting via TikTok's editing flow.
+     * When true, sends the media to the creator's TikTok inbox (drafts) instead of publishing. The creator finishes the post in the TikTok app.
      *
-     * - true: maps to TikTok API post_mode: "MEDIA_UPLOAD" (photos) or the dedicated inbox endpoint (videos).
-     * - false or omitted: publishes directly via post_mode: "DIRECT_POST".
+     * Video drafts carry the video only: TikTok's video draft APIs do not apply the caption, cover, privacy or interaction settings, so the creator adds them in the app.
      *
-     * publish_type is not a supported field; use this field instead.
+     * publish_type is not supported; use this field.
      *
      */
     draft?: boolean;
@@ -31793,7 +31792,9 @@ export type event85 = 'review.restored';
  *
  * On Facebook Pages it fires when the reviewer edits their review and when anyone adds, edits or removes a comment on it (the Page's replies and the reviewer's answers alike), with the review read live from the Page.
  *
- * review.replies carries the whole thread. A reply sent through the API produces only the review.updated from Meta's webhook, with no immediate delivery.
+ * review.replies carries the whole thread.
+ *
+ * It fires only when the review as sent changed (the reviewer photo, a signed URL, does not count), and its id names that change, so a retried delivery keeps its id. A reply sent through the API produces only the review.updated from Meta's webhook, with no immediate delivery.
  *
  */
 export type WebhookPayloadReviewUpdated = {
@@ -41235,7 +41236,7 @@ export type VerifyCredentialResponse = ({
      */
     name?: (string) | null;
     /**
-     * Email of the credential's owner.
+     * Email of the credential's owner. Null for an OAuth token whose grant lacks the email scope, unless the user approved it before 16 December 2026. Use GET /api/oauth/userinfo with the email scope to read it.
      */
     email?: (string) | null;
     authType?: 'api_key' | 'oauth' | 'session';
