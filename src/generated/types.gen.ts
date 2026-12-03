@@ -26073,6 +26073,10 @@ export type WebhookPayloadAccountAdsInitialSyncCompleted = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'account.ads.initial_sync_completed';
     account: {
         /**
@@ -26202,6 +26206,10 @@ export type WebhookPayloadAccountAdsSyncFailed = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'account.ads.sync_failed';
     account: WebhookAdsSyncAccount;
     adAccount: WebhookAdsSyncAdAccount;
@@ -26260,6 +26268,10 @@ export type WebhookPayloadAccountAdsSyncRecovered = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'account.ads.sync_recovered';
     account: WebhookAdsSyncAccount;
     adAccount: WebhookAdsSyncAdAccount;
@@ -26291,6 +26303,10 @@ export type WebhookPayloadAccountConnected = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'account.connected';
     account: {
         /**
@@ -26334,6 +26350,10 @@ export type WebhookPayloadAccountDisconnected = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'account.disconnected';
     account: {
         /**
@@ -26400,6 +26420,10 @@ export type WebhookPayloadAccountPermissionsChanged = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'account.permissions_changed';
     account: {
         accountId: string;
@@ -26435,6 +26459,10 @@ export type WebhookPayloadAccountPrivacyRequest = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'account.privacy_request';
     account: {
         accountId: string;
@@ -26495,6 +26523,10 @@ export type WebhookPayloadAccountRateLimited = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'account.rate_limited';
     account: {
         accountId: string;
@@ -26523,6 +26555,10 @@ export type WebhookPayloadAccountRecovered = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'account.recovered';
     account: {
         accountId: string;
@@ -26563,6 +26599,10 @@ export type WebhookPayloadAccountRestricted = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'account.restricted';
     account: {
         accountId: string;
@@ -26621,6 +26661,10 @@ export type WebhookPayloadAdAccountStatusChanged = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'ad_account.status_changed';
     account: WebhookAdsAccount;
     adAccount: {
@@ -26668,6 +26712,10 @@ export type WebhookPayloadAdCreated = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'ad.created';
     account: WebhookAdsAccount;
     adObject: {
@@ -26747,6 +26795,10 @@ export type WebhookPayloadAdDeliveryIssue = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'ad.delivery_issue';
     account: WebhookAdsAccount;
     adObject: {
@@ -26817,6 +26869,10 @@ export type WebhookPayloadAdReview = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'ad.review.approved' | 'ad.review.rejected';
     account: WebhookAdsAccount;
     adObject: {
@@ -26881,6 +26937,10 @@ export type WebhookPayloadAdRuleTriggered = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'ad_rule.triggered';
     account: WebhookAdsAccount;
     rule: {
@@ -27051,6 +27111,10 @@ export type WebhookPayloadAdSetCreated = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'ad_set.created';
     account: WebhookAdsAccount;
     adObject: {
@@ -27114,6 +27178,10 @@ export type WebhookPayloadAdSetUpdated = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'ad_set.updated';
     account: WebhookAdsAccount;
     adObject: {
@@ -27182,6 +27250,10 @@ export type WebhookPayloadAdStatusChanged = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'ad.status_changed';
     /**
      * The connected ad-platform account that owns the ad object.
@@ -27310,6 +27382,10 @@ export type WebhookPayloadAdUpdated = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'ad.updated';
     account: WebhookAdsAccount;
     adObject: {
@@ -27377,6 +27453,10 @@ export type WebhookPayloadAdVideoProcessed = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'ad.video.processed';
     /**
      * The connected ads account the video was uploaded with.
@@ -27454,6 +27534,10 @@ export type WebhookPayloadAnalyticsSynced = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'analytics.synced';
     account: {
         /**
@@ -27504,6 +27588,10 @@ export type WebhookPayloadApiChangelogPublished = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'api.changelog.published';
     entry: ApiChangelogEntry;
     /**
@@ -27530,6 +27618,10 @@ export type WebhookPayloadAutomationAction = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'automation.action.applied' | 'automation.action.failed' | 'automation.action.unknown';
     automation: WebhookAutomationRef;
     /**
@@ -27591,6 +27683,10 @@ export type WebhookPayloadAutomationAlert = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'automation.alert.opened' | 'automation.alert.escalated' | 'automation.alert.resolved';
     automation: WebhookAutomationRef;
     /**
@@ -27641,6 +27737,10 @@ export type WebhookPayloadAutomationCheckCompleted = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'automation.check.completed';
     automation: WebhookAutomationRef;
     /**
@@ -27681,6 +27781,10 @@ export type WebhookPayloadBalanceCharged = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'balance.charged';
     topup: {
         /**
@@ -27742,6 +27846,10 @@ export type WebhookPayloadBalanceEmpty = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'balance.empty';
     balance: {
         /**
@@ -27779,6 +27887,10 @@ export type WebhookPayloadBalanceLow = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'balance.low';
     balance: {
         /**
@@ -27811,6 +27923,10 @@ export type WebhookPayloadBillingPublishingBlocked = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'billing.publishing_blocked';
     billing: {
         reason: 'payment_failed' | 'no_payment_method' | 'invalid_billing_address';
@@ -27836,6 +27952,10 @@ export type WebhookPayloadBillingPublishingUnblocked = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'billing.publishing_unblocked';
     billing: {
         blockedAt: (string) | null;
@@ -27856,6 +27976,10 @@ export type WebhookPayloadCalendarEvent = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'calendar.event.created' | 'calendar.event.updated' | 'calendar.event.deleted';
     account: {
         accountId?: string;
@@ -27893,6 +28017,10 @@ export type WebhookPayloadCallEnded = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     /**
      * Stable webhook event ID: the dedupe key, also sent as the X-Zernio-Event-Id header and identical on every retry and redelivery. It identifies the event only, never an account or other resource.
      */
@@ -27975,6 +28103,10 @@ export type WebhookPayloadCallFailed = {
      */
     test?: boolean;
     /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
+    /**
      * Stable webhook event ID: the dedupe key, also sent as the X-Zernio-Event-Id header and identical on every retry and redelivery. It identifies the event only, never an account or other resource.
      */
     id: string;
@@ -28014,6 +28146,10 @@ export type WebhookPayloadCallPermissionRequest = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     /**
      * Stable webhook event ID: the dedupe key, also sent as the X-Zernio-Event-Id header and identical on every retry and redelivery. It identifies the event only, never an account or other resource.
      */
@@ -28058,6 +28194,10 @@ export type WebhookPayloadCallReceived = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     /**
      * Stable webhook event ID: the dedupe key, also sent as the X-Zernio-Event-Id header and identical on every retry and redelivery. It identifies the event only, never an account or other resource.
      */
@@ -28125,6 +28265,10 @@ export type WebhookPayloadCallRecordingReady = {
      */
     test?: boolean;
     /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
+    /**
      * Stable webhook event ID: the dedupe key, also sent as the X-Zernio-Event-Id header and identical on every retry and redelivery. It identifies the event only, never an account or other resource.
      */
     id: string;
@@ -28188,6 +28332,10 @@ export type WebhookPayloadCallTranscriptSegment = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     /**
      * Stable webhook event ID: the dedupe key, also sent as the X-Zernio-Event-Id header and identical on every retry and redelivery. It identifies the event only, never an account or other resource.
      */
@@ -28263,6 +28411,10 @@ export type WebhookPayloadCampaignBudgetDepleted = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'campaign.budget.depleted';
     account: WebhookAdsAccount;
     adObject: {
@@ -28317,6 +28469,10 @@ export type WebhookPayloadCampaignCreated = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'campaign.created';
     account: WebhookAdsAccount;
     adObject: {
@@ -28362,6 +28518,10 @@ export type WebhookPayloadCampaignDraft = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'campaign_draft.submitted' | 'campaign_draft.approved' | 'campaign_draft.revision_requested' | 'campaign_draft.rejected';
     campaign: {
         id: string;
@@ -28420,6 +28580,10 @@ export type WebhookPayloadCampaignParticipant = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'campaign_participant.joined' | 'campaign_participant.pending' | 'campaign_participant.approved' | 'campaign_participant.denied' | 'campaign_participant.suspended' | 'campaign_participant.removed';
     campaign: {
         id: string;
@@ -28460,6 +28624,10 @@ export type WebhookPayloadCampaignPayout = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'campaign_payout.payable' | 'campaign_payout.settled' | 'campaign_payout.failed';
     campaign: {
         id: string;
@@ -28552,6 +28720,10 @@ export type WebhookPayloadCampaignSample = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'campaign_sample.requested' | 'campaign_sample.approved' | 'campaign_sample.shipped' | 'campaign_sample.declined';
     campaign: {
         id: string;
@@ -28607,6 +28779,10 @@ export type WebhookPayloadCampaignStatusChanged = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'campaign.status_changed';
     account: WebhookAdsAccount;
     campaign: {
@@ -28668,6 +28844,10 @@ export type WebhookPayloadCampaignSubmission = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'campaign_submission.received' | 'campaign_submission.flagged' | 'campaign_submission.pending_review' | 'campaign_submission.approved' | 'campaign_submission.rejected';
     campaign: {
         id: string;
@@ -28736,6 +28916,10 @@ export type WebhookPayloadCampaignUpdated = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'campaign.updated';
     account: WebhookAdsAccount;
     adObject: {
@@ -28782,6 +28966,10 @@ export type WebhookPayloadComment = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'comment.received';
     comment: {
         /**
@@ -28944,6 +29132,10 @@ export type WebhookPayloadCommerceOrder = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     id?: string;
     event?: 'commerce.order.created' | 'commerce.order.updated' | 'commerce.order.refunded';
     /**
@@ -28991,6 +29183,10 @@ export type WebhookPayloadCommerceProduct = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     id?: string;
     event?: 'commerce.product.created' | 'commerce.product.updated' | 'commerce.product.deleted';
     /**
@@ -29039,6 +29235,10 @@ export type WebhookPayloadContact = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'contact.updated' | 'contact.deleted';
     account: {
         accountId?: string;
@@ -29063,6 +29263,10 @@ export type WebhookPayloadContactFieldChanged = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     /**
      * Event id, the dedupe key.
      */
@@ -29107,6 +29311,10 @@ export type WebhookPayloadContactTag = {
      */
     test?: boolean;
     /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
+    /**
      * Event id, the dedupe key.
      */
     id: string;
@@ -29139,6 +29347,10 @@ export type WebhookPayloadConversationControlChanged = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     /**
      * Stable webhook event ID: the dedupe key, also sent as the X-Zernio-Event-Id header and identical on every retry and redelivery. It identifies the event only, never an account or other resource.
      */
@@ -29201,6 +29413,10 @@ export type WebhookPayloadConversationStarted = {
      */
     test?: boolean;
     /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
+    /**
      * Stable webhook event ID: the dedupe key, also sent as the X-Zernio-Event-Id header and identical on every retry and redelivery. It identifies the event only, never an account or other resource.
      */
     id: string;
@@ -29236,6 +29452,10 @@ export type WebhookPayloadConversion = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'conversion.received';
     conversion: {
         eventId: string;
@@ -29310,6 +29530,10 @@ export type WebhookPayloadCreatorCampaign = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'creator_campaign.budget_exhausted' | 'creator_campaign.closed';
     campaign: {
         id: string;
@@ -29342,6 +29566,10 @@ export type WebhookPayloadEmailBounced = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'email.bounced';
     account: {
         accountId?: string;
@@ -29452,6 +29680,10 @@ export type WebhookPayloadEmailDeleted = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'email.deleted';
     account: {
         accountId?: string;
@@ -29479,6 +29711,10 @@ export type WebhookPayloadEmailLinkClicked = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'email.link_clicked';
     account: {
         accountId?: string;
@@ -29518,6 +29754,10 @@ export type WebhookPayloadEmailOpened = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'email.opened';
     account: {
         accountId?: string;
@@ -29550,6 +29790,10 @@ export type WebhookPayloadEmailSendFailed = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'email.send_failed';
     account: {
         accountId?: string;
@@ -29584,6 +29828,10 @@ export type WebhookPayloadEmailSent = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'email.sent';
     account: {
         accountId?: string;
@@ -29637,6 +29885,10 @@ export type WebhookPayloadEmailThreadReplied = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'email.thread_replied';
     account: {
         accountId?: string;
@@ -29680,6 +29932,10 @@ export type WebhookPayloadEmailUpdated = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'email.updated';
     account: {
         accountId?: string;
@@ -29741,6 +29997,10 @@ export type WebhookPayloadExternalPost = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'post.external.created' | 'post.external.updated' | 'post.external.deleted';
     post: ExternalPostWebhookPost;
     account: {
@@ -29770,6 +30030,10 @@ export type WebhookPayloadFile = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'file.created' | 'file.updated' | 'file.deleted';
     account: {
         accountId?: string;
@@ -29797,6 +30061,10 @@ export type WebhookPayloadFilePicked = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'file.picked';
     account: {
         accountId?: string;
@@ -29835,6 +30103,10 @@ export type WebhookPayloadLead = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'lead.received';
     lead: {
         /**
@@ -29926,6 +30198,10 @@ export type WebhookPayloadMention = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'mention.received';
     mention: {
         /**
@@ -29998,6 +30274,10 @@ export type WebhookPayloadMessage = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'message.received';
     message: {
         /**
@@ -30636,6 +30916,10 @@ export type WebhookPayloadMessageDeleted = {
      */
     test?: boolean;
     /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
+    /**
      * Stable webhook event ID: the dedupe key, also sent as the X-Zernio-Event-Id header and identical on every retry and redelivery. It identifies the event only, never an account or other resource.
      */
     id: string;
@@ -30671,6 +30955,10 @@ export type WebhookPayloadMessageDeliveryStatus = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     /**
      * Stable webhook event ID: the dedupe key, also sent as the X-Zernio-Event-Id header and identical on every retry and redelivery. It identifies the event only, never an account or other resource.
      */
@@ -30734,6 +31022,10 @@ export type WebhookPayloadMessageEdited = {
      */
     test?: boolean;
     /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
+    /**
      * Stable webhook event ID: the dedupe key, also sent as the X-Zernio-Event-Id header and identical on every retry and redelivery. It identifies the event only, never an account or other resource.
      */
     id: string;
@@ -30775,6 +31067,10 @@ export type WebhookPayloadMessageSent = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'message.sent';
     message: {
         /**
@@ -31143,6 +31439,10 @@ export type WebhookPayloadNotificationSent = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'notification.sent';
     notification: {
         /**
@@ -31247,6 +31547,10 @@ export type WebhookPayloadPhoneNumberStockAvailable = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'phone_number.stock_available';
     stock: {
         /**
@@ -31296,6 +31600,10 @@ export type WebhookPayloadPost = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'post.scheduled' | 'post.pending_approval' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.recycled';
     post: {
         id: string;
@@ -31361,6 +31669,10 @@ export type WebhookPayloadPostAuthenticityChanged = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'post.authenticity_changed';
     post: {
         /**
@@ -31431,6 +31743,10 @@ export type WebhookPayloadPostPlatform = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved';
     post: {
         id: string;
@@ -31552,6 +31868,10 @@ export type WebhookPayloadPostTrackingCompleted = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'post.tracking_completed';
     post: {
         /**
@@ -31613,6 +31933,10 @@ export type WebhookPayloadReaction = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'reaction.received';
     reaction: {
         /**
@@ -31675,6 +31999,10 @@ export type WebhookPayloadReferral = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'referral.received';
     /**
      * Meta's referral object, forwarded verbatim. Same shape as
@@ -31761,6 +32089,10 @@ export type WebhookPayloadReviewDeleted = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'review.deleted';
     review: {
         /**
@@ -31811,6 +32143,10 @@ export type WebhookPayloadReviewNew = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'review.new';
     review: ReviewWebhookReview;
     account: {
@@ -31846,6 +32182,10 @@ export type WebhookPayloadReviewRestored = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'review.restored';
     review: ReviewWebhookReview;
     account: {
@@ -31900,6 +32240,10 @@ export type WebhookPayloadReviewUpdated = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'review.updated';
     review: ReviewWebhookReview;
     account: {
@@ -31924,6 +32268,10 @@ export type WebhookPayloadSequenceEnrollment = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     /**
      * Event id, the dedupe key.
      */
@@ -31962,6 +32310,10 @@ export type WebhookPayloadSupportRun = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     /**
      * Event id, the dedupe key.
      */
@@ -32007,6 +32359,10 @@ export type WebhookPayloadTrackingSite = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'tracking_site.ready';
     trackingSite: TrackingSite;
     profileId: string;
@@ -32034,6 +32390,10 @@ export type WebhookPayloadWhatsAppAccountAlertReceived = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'whatsapp.account.alert_received';
     account: {
         accountId: string;
@@ -32088,6 +32448,10 @@ export type WebhookPayloadWhatsAppAccountNameStatusUpdated = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'whatsapp.account.name_status_updated';
     account: {
         accountId: string;
@@ -32143,6 +32507,10 @@ export type WebhookPayloadWhatsAppAccountQualityUpdated = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'whatsapp.account.quality_updated';
     account: {
         accountId: string;
@@ -32201,6 +32569,10 @@ export type WebhookPayloadWhatsAppAccountStatusUpdated = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'whatsapp.account.status_updated';
     account: {
         accountId: string;
@@ -32279,6 +32651,10 @@ export type WebhookPayloadWhatsAppContactIdentityChanged = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'whatsapp.contact.identity_changed';
     account: {
         accountId: string;
@@ -32335,6 +32711,10 @@ export type WebhookPayloadWhatsAppTemplateCategoryUpdated = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'whatsapp.template.category_updated';
     account: {
         accountId: string;
@@ -32426,6 +32806,10 @@ export type WebhookPayloadWhatsAppTemplateStatusUpdated = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'whatsapp.template.status_updated';
     account: {
         accountId: string;
@@ -32482,6 +32866,10 @@ export type WebhookPayloadWorkflowRun = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     /**
      * Event id, the dedupe key.
      */
