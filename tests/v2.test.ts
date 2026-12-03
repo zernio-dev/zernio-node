@@ -300,13 +300,14 @@ describe('client.v2 retries', () => {
     expect(calls).toHaveLength(2);
   });
 
-  it('treats a non-required POST with a caller key as replay-safe', async () => {
+  it('a caller key on a none POST does not make it replayable (sent once after a 503)', async () => {
     const { client, calls } = v2Client([apiError(503, { code: 'unavailable', retryable: true }, { 'Retry-After': '0' }), json(200, {})]);
 
-    await client.v2.connections.discoverImapSettings({ body: { email: 'a@example.com' }, idempotencyKey: 'k1' });
-
-    expect(calls).toHaveLength(2);
-    expect(calls[1].headers['Idempotency-Key']).toBe('k1');
+    await expect(
+      client.v2.connections.discoverImapSettings({ body: { email: 'a@example.com' }, idempotencyKey: 'k1' }),
+    ).rejects.toMatchObject({ status: 503 });
+    expect(calls).toHaveLength(1);
+    expect(calls[0].headers['Idempotency-Key']).toBe('k1');
   });
 
   it('does not retry a 500 the API marks not retryable', async () => {

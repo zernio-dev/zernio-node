@@ -64,7 +64,7 @@ function prepareRequest({ connection, operation, input }: {
   return {
     url,
     init,
-    replaySafe: operation.method === 'GET' || operation.idempotencyRequired === true || callerKey !== undefined,
+    replaySafe: operation.method === 'GET' || operation.idempotencyRequired === true,
     binary: operation.binary === true,
   };
 }
