@@ -35843,7 +35843,7 @@ export type GetBalanceError = ({
     /**
      * Discriminator for which gate fired.
      */
-    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required';
+    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required' | 'workspace_billing_required';
     /**
      * Link to the relevant documentation page.
      */
@@ -36050,7 +36050,7 @@ export type ListTopupsError = (ErrorResponse | {
     /**
      * Discriminator for which gate fired.
      */
-    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required';
+    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required' | 'workspace_billing_required';
     /**
      * Link to the relevant documentation page.
      */
@@ -36154,7 +36154,7 @@ export type PreviewTopupError = (ErrorResponse | {
     /**
      * Discriminator for which gate fired.
      */
-    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required';
+    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required' | 'workspace_billing_required';
     /**
      * Link to the relevant documentation page.
      */
@@ -36263,7 +36263,7 @@ export type GetTopupReceiptError = (ErrorResponse | {
     /**
      * Discriminator for which gate fired.
      */
-    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required';
+    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required' | 'workspace_billing_required';
     /**
      * Link to the relevant documentation page.
      */
@@ -36364,7 +36364,7 @@ export type GetTopupInvoiceError = (ErrorResponse | {
     /**
      * Discriminator for which gate fired.
      */
-    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required';
+    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required' | 'workspace_billing_required';
     /**
      * Link to the relevant documentation page.
      */
@@ -36465,7 +36465,7 @@ export type GetTopupStatementError = (ErrorResponse | {
     /**
      * Discriminator for which gate fired.
      */
-    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required';
+    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required' | 'workspace_billing_required';
     /**
      * Link to the relevant documentation page.
      */
@@ -36543,7 +36543,7 @@ export type ConfirmTopupError = (ErrorResponse | {
     /**
      * Discriminator for which gate fired.
      */
-    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required';
+    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required' | 'workspace_billing_required';
     /**
      * Link to the relevant documentation page.
      */
@@ -36614,7 +36614,7 @@ export type CancelTopupError = (ErrorResponse | {
     /**
      * Discriminator for which gate fired.
      */
-    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required';
+    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required' | 'workspace_billing_required';
     /**
      * Link to the relevant documentation page.
      */
@@ -36681,7 +36681,7 @@ export type ListPayeesError = ({
     /**
      * Discriminator for which gate fired.
      */
-    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required';
+    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required' | 'workspace_billing_required';
     /**
      * Link to the relevant documentation page.
      */
@@ -36760,7 +36760,7 @@ export type CreatePayeeOnboardingLinkError = (ErrorResponse | {
     /**
      * Discriminator for which gate fired.
      */
-    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required';
+    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required' | 'workspace_billing_required';
     /**
      * Link to the relevant documentation page.
      */
@@ -36866,7 +36866,7 @@ export type ListTransfersError = (ErrorResponse | {
     /**
      * Discriminator for which gate fired.
      */
-    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required';
+    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required' | 'workspace_billing_required';
     /**
      * Link to the relevant documentation page.
      */
@@ -36942,7 +36942,7 @@ export type GetTransferError = (ErrorResponse | {
     /**
      * Discriminator for which gate fired.
      */
-    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required';
+    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required' | 'workspace_billing_required';
     /**
      * Link to the relevant documentation page.
      */
@@ -39934,7 +39934,7 @@ export type CreateProfileError = (unknown | ErrorResponse | {
     /**
      * Discriminator for which gate fired.
      */
-    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required';
+    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required' | 'workspace_billing_required';
     /**
      * Link to the relevant documentation page.
      */
@@ -41920,6 +41920,10 @@ export type GetConnectUrlData = {
          * - `code_already_redeemed`: an earlier request already processed this authorization code and its result could not be replayed (a repeat from the same client gets that result instead). Not a failure: check GET /v1/accounts or wait for the `account.connected` webhook.
          * - `missing_google_permissions` (YouTube, Google Business and Google Ads): the user unchecked permissions on Google's consent screen. Always with `is_user_fixable=true`. When Google reported granted scopes, `missing_scopes` lists the requested scopes not granted (comma-separated). Ask the user to connect again keeping every permission checked.
          * - `no_youtube_channel`: Google authorized the account but it has no YouTube channel we can connect. Always with `is_user_fixable=true` and an `error_message`.
+         * - `account_suspended`: the account owner is on a hold, so no account can be connected until it is lifted. Connecting again does not help.
+         * - `platform_account_limit`: a legacy plan limited to N profiles already has N accounts of this platform connected.
+         * - `oauth_app_unavailable`: the connect named one of your own OAuth apps (`oauthAppId`) that can no longer be used. Comes with `is_user_fixable=true` and an `error_message`.
+         * - `oauth_app_scope_not_allowed`: the platform refused a requested scope for your own OAuth app (`invalid_scope`). Ask for fewer scopes or get the app approved for them.
          *
          * Usual causes of `no_youtube_channel`: the user picked their personal Google identity instead of the Brand Account in Google's account chooser, they only have YouTube Studio access (not Brand Account owner or manager), or the account has no channel yet.
          *
@@ -41935,11 +41939,11 @@ export type GetConnectUrlData = {
          *
          * **Error values.** This list is NOT exhaustive and new values may be added at any time: treat an unrecognized value as a generic failure rather than matching exhaustively. Existing values are not renamed or removed without notice.
          *
-         * - OAuth and callback: `oauth_denied`, `invalid_callback`, `invalid_state`, `unsupported_platform`, `connection_failed`, `internal_error`, `token_exchange_failed`, `byok_config_error`, `personal_account_not_supported`, `missing_google_permissions`, `missing_tiktok_permissions`, `platform_requires_destination`, `reconnect_account_mismatch`, `account_mismatch`, `instagram_login_method_mismatch`, `invalid_request`, `code_already_redeemed`.
-         * - Access and limits: `profile_not_found`, `invalid_profile_id`, `access_denied`, `account_limit_exceeded`, `profile_limit_exceeded`, `payment_required`.
+         * - OAuth and callback: `oauth_denied`, `invalid_callback`, `invalid_state`, `unsupported_platform`, `connection_failed`, `internal_error`, `token_exchange_failed`, `byok_config_error`, `personal_account_not_supported`, `missing_google_permissions`, `missing_tiktok_permissions`, `platform_requires_destination`, `reconnect_account_mismatch`, `account_mismatch`, `instagram_login_method_mismatch`, `invalid_request`, `code_already_redeemed`, `oauth_app_unavailable`, `oauth_app_scope_not_allowed`.
+         * - Access and limits: `profile_not_found`, `invalid_profile_id`, `access_denied`, `account_suspended`, `account_limit_exceeded`, `platform_account_limit`, `profile_limit_exceeded`, `payment_required`.
          * - Destination selection: `no_facebook_pages`, `facebook_pages_error`, `no_google_locations`, `google_locations_error`, `google_permission_denied`, `no_snapchat_public_profiles`, `snapchat_profiles_error`, `no_youtube_channel`, `discord_no_guild`, `slack_no_team`.
          * - WhatsApp: `whatsapp_error`, `one_whatsapp_per_profile`, `whatsapp_number_already_connected`, `whatsapp_number_pinned_to_profile`, `whatsapp_coexistence_not_registered`, `connection_cancelled`.
-         * - Google Ads (platform=googleads): `google_ads_auth_failed`, `google_ads_invalid_state`, `google_ads_config_error`, `google_ads_token_failed`, `google_ads_quota_exhausted`, `google_ads_callback_error`.
+         * - Google Ads (platform=googleads): `google_ads_auth_failed`, `google_ads_invalid_state`, `google_ads_access_denied`, `google_ads_config_error`, `google_ads_token_failed`, `google_ads_quota_exhausted`, `google_ads_no_ad_accounts`, `google_ads_callback_error`.
          * - TikTok Ads (platform=tiktokads): `tiktok_ads_auth_failed`, `tiktok_ads_invalid_state`, `tiktok_ads_access_denied`, `tiktok_ads_config_error`, `tiktok_ads_token_failed`, `tiktok_ads_account_not_found`, `tiktok_ads_callback_error`.
          * - X Ads (platform=xads): `x_ads_denied`, `x_ads_auth_failed`, `x_ads_config_error`, `x_ads_account_not_found`, `x_ads_state_error`, `x_ads_token_failed`, `x_ads_token_missing`, `x_ads_callback_error`.
          * - Reddit Ads (platform=redditads): `reddit_ads_auth_failed`, `reddit_ads_invalid_state`, `reddit_ads_access_denied`, `reddit_ads_scope_not_granted`, `reddit_ads_no_ad_accounts`, `reddit_ads_callback_error`.
@@ -42107,7 +42111,7 @@ export type GetConnectUrlError = (unknown | ErrorResponse | {
     /**
      * Discriminator for which gate fired.
      */
-    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required';
+    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required' | 'workspace_billing_required';
     /**
      * Link to the relevant documentation page.
      */
@@ -42189,7 +42193,7 @@ export type HandleOAuthCallbackError = (unknown | ErrorResponse | {
     /**
      * Discriminator for which gate fired.
      */
-    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required';
+    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required' | 'workspace_billing_required';
     /**
      * Link to the relevant documentation page.
      */
@@ -42455,7 +42459,7 @@ export type ConnectAdsError = (unknown | ErrorResponse | {
     /**
      * Discriminator for which gate fired.
      */
-    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required';
+    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required' | 'workspace_billing_required';
     /**
      * Link to the relevant documentation page.
      */
@@ -42561,7 +42565,7 @@ export type GetShopifyConnectUrlError = (unknown | ErrorResponse | {
     /**
      * Discriminator for which gate fired.
      */
-    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required';
+    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required' | 'workspace_billing_required';
     /**
      * Link to the relevant documentation page.
      */
@@ -42652,7 +42656,7 @@ export type ConnectShopifyWithTokenError = (unknown | ErrorResponse | {
     /**
      * Discriminator for which gate fired.
      */
-    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required';
+    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required' | 'workspace_billing_required';
     /**
      * Link to the relevant documentation page.
      */
@@ -42766,7 +42770,7 @@ export type GetGoogleAnalyticsConnectUrlError = (ErrorResponse | {
     /**
      * Discriminator for which gate fired.
      */
-    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required';
+    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required' | 'workspace_billing_required';
     /**
      * Link to the relevant documentation page.
      */
@@ -42937,7 +42941,7 @@ export type GetGoogleSearchConsoleConnectUrlError = (ErrorResponse | {
     /**
      * Discriminator for which gate fired.
      */
-    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required';
+    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required' | 'workspace_billing_required';
     /**
      * Link to the relevant documentation page.
      */
@@ -43078,7 +43082,7 @@ export type GetCampaignManagerConnectUrlError = (ErrorResponse | {
     /**
      * Discriminator for which gate fired.
      */
-    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required';
+    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required' | 'workspace_billing_required';
     /**
      * Link to the relevant documentation page.
      */
@@ -43225,7 +43229,7 @@ export type GetAmazonAdsConnectUrlError = (ErrorResponse | {
     /**
      * Discriminator for which gate fired.
      */
-    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required';
+    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required' | 'workspace_billing_required';
     /**
      * Link to the relevant documentation page.
      */
@@ -43314,7 +43318,7 @@ export type GetHubSpotConnectUrlError = (ErrorResponse | {
     /**
      * Discriminator for which gate fired.
      */
-    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required';
+    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required' | 'workspace_billing_required';
     /**
      * Link to the relevant documentation page.
      */
@@ -43437,7 +43441,7 @@ export type GetSalesforceConnectUrlError = (ErrorResponse | {
     /**
      * Discriminator for which gate fired.
      */
-    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required';
+    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required' | 'workspace_billing_required';
     /**
      * Link to the relevant documentation page.
      */
@@ -43526,7 +43530,7 @@ export type GetStripeConnectUrlError = (ErrorResponse | {
     /**
      * Discriminator for which gate fired.
      */
-    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required';
+    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required' | 'workspace_billing_required';
     /**
      * Link to the relevant documentation page.
      */
@@ -43615,7 +43619,7 @@ export type GetWordPressAuthUrlError = (unknown | ErrorResponse | {
     /**
      * Discriminator for which gate fired.
      */
-    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required';
+    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required' | 'workspace_billing_required';
     /**
      * Link to the relevant documentation page.
      */
@@ -43704,7 +43708,7 @@ export type GetWixConnectUrlError = (unknown | ErrorResponse | {
     /**
      * Discriminator for which gate fired.
      */
-    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required';
+    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required' | 'workspace_billing_required';
     /**
      * Link to the relevant documentation page.
      */
@@ -43793,7 +43797,7 @@ export type GetWebflowConnectUrlError = (unknown | ErrorResponse | {
     /**
      * Discriminator for which gate fired.
      */
-    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required';
+    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required' | 'workspace_billing_required';
     /**
      * Link to the relevant documentation page.
      */
@@ -43887,7 +43891,7 @@ export type ConnectWebflowWithSiteTokenError = (unknown | ErrorResponse | {
     /**
      * Discriminator for which gate fired.
      */
-    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required';
+    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required' | 'workspace_billing_required';
     /**
      * Link to the relevant documentation page.
      */
@@ -44018,7 +44022,7 @@ export type ConnectWordPressWithApplicationPasswordError = (unknown | {
     /**
      * Discriminator for which gate fired.
      */
-    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required';
+    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required' | 'workspace_billing_required';
     /**
      * Link to the relevant documentation page.
      */
@@ -44408,7 +44412,7 @@ export type SelectInstagramAccountError = (unknown | ErrorResponse | {
     /**
      * Discriminator for which gate fired.
      */
-    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required';
+    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required' | 'workspace_billing_required';
     /**
      * Link to the relevant documentation page.
      */
@@ -46735,7 +46739,7 @@ export type ConnectOpenAiAdsCredentialsError = (ErrorResponse | unknown | {
     /**
      * Discriminator for which gate fired.
      */
-    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required';
+    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required' | 'workspace_billing_required';
     /**
      * Link to the relevant documentation page.
      */
@@ -46855,7 +46859,7 @@ export type ConnectAppLovinAdsCredentialsError = (ErrorResponse | unknown | {
     /**
      * Discriminator for which gate fired.
      */
-    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required';
+    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required' | 'workspace_billing_required';
     /**
      * Link to the relevant documentation page.
      */
@@ -46952,7 +46956,7 @@ export type ConnectSnapchatAdsCredentialsError = (ErrorResponse | unknown | {
     /**
      * Discriminator for which gate fired.
      */
-    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required';
+    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required' | 'workspace_billing_required';
     /**
      * Link to the relevant documentation page.
      */
@@ -47046,7 +47050,7 @@ export type ConnectKlaviyoCredentialsError = (ErrorResponse | unknown | {
     /**
      * Discriminator for which gate fired.
      */
-    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required';
+    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required' | 'workspace_billing_required';
     /**
      * Link to the relevant documentation page.
      */
@@ -47139,7 +47143,7 @@ export type ConnectMailchimpCredentialsError = (ErrorResponse | unknown | {
     /**
      * Discriminator for which gate fired.
      */
-    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required';
+    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required' | 'workspace_billing_required';
     /**
      * Link to the relevant documentation page.
      */
@@ -47228,7 +47232,7 @@ export type ConnectPaddleCredentialsError = (ErrorResponse | unknown | {
     /**
      * Discriminator for which gate fired.
      */
-    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required';
+    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required' | 'workspace_billing_required';
     /**
      * Link to the relevant documentation page.
      */
@@ -47324,7 +47328,7 @@ export type ConnectChargebeeCredentialsError = (ErrorResponse | unknown | {
     /**
      * Discriminator for which gate fired.
      */
-    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required';
+    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required' | 'workspace_billing_required';
     /**
      * Link to the relevant documentation page.
      */
@@ -47417,7 +47421,7 @@ export type ConnectAttentiveCredentialsError = (ErrorResponse | unknown | {
     /**
      * Discriminator for which gate fired.
      */
-    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required';
+    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required' | 'workspace_billing_required';
     /**
      * Link to the relevant documentation page.
      */
@@ -47522,7 +47526,7 @@ export type ConnectImpactCredentialsError = (ErrorResponse | unknown | {
     /**
      * Discriminator for which gate fired.
      */
-    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required';
+    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required' | 'workspace_billing_required';
     /**
      * Link to the relevant documentation page.
      */
@@ -47619,7 +47623,7 @@ export type ConnectAwinCredentialsError = (ErrorResponse | unknown | {
     /**
      * Discriminator for which gate fired.
      */
-    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required';
+    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required' | 'workspace_billing_required';
     /**
      * Link to the relevant documentation page.
      */
@@ -47717,7 +47721,7 @@ export type ConnectTradeDeskAdsCredentialsError = (ErrorResponse | {
     /**
      * Discriminator for which gate fired.
      */
-    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required';
+    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required' | 'workspace_billing_required';
     /**
      * Link to the relevant documentation page.
      */
@@ -47825,7 +47829,7 @@ export type ConnectTradeDeskAdsPartnerError = (ErrorResponse | unknown | {
     /**
      * Discriminator for which gate fired.
      */
-    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required';
+    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required' | 'workspace_billing_required';
     /**
      * Link to the relevant documentation page.
      */
@@ -47918,7 +47922,7 @@ export type ConnectTaboolaAdsCredentialsError = (ErrorResponse | {
     /**
      * Discriminator for which gate fired.
      */
-    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required';
+    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required' | 'workspace_billing_required';
     /**
      * Link to the relevant documentation page.
      */
@@ -48011,7 +48015,7 @@ export type ConnectOutbrainAdsCredentialsError = (ErrorResponse | {
     /**
      * Discriminator for which gate fired.
      */
-    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required';
+    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required' | 'workspace_billing_required';
     /**
      * Link to the relevant documentation page.
      */
@@ -48110,7 +48114,7 @@ export type ConnectWhopAdsCredentialsError = (ErrorResponse | unknown | {
     /**
      * Discriminator for which gate fired.
      */
-    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required';
+    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required' | 'workspace_billing_required';
     /**
      * Link to the relevant documentation page.
      */
@@ -48436,7 +48440,7 @@ export type ConnectWhatsAppEmbeddedSignupError = (ErrorResponse | {
     /**
      * Discriminator for which gate fired.
      */
-    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required';
+    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required' | 'workspace_billing_required';
     /**
      * Link to the relevant documentation page.
      */
@@ -48557,7 +48561,7 @@ export type ConnectDiscordChannelError = (ErrorResponse | {
     /**
      * Discriminator for which gate fired.
      */
-    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required';
+    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required' | 'workspace_billing_required';
     /**
      * Link to the relevant documentation page.
      */
@@ -48716,7 +48720,7 @@ export type ConnectSlackChannelError = (ErrorResponse | {
     /**
      * Discriminator for which gate fired.
      */
-    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required';
+    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required' | 'workspace_billing_required';
     /**
      * Link to the relevant documentation page.
      */
@@ -53283,7 +53287,7 @@ export type SendEmailMessageError = (ErrorResponse | {
     /**
      * Discriminator for which gate fired.
      */
-    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required';
+    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required' | 'workspace_billing_required';
     /**
      * Link to the relevant documentation page.
      */
@@ -53510,7 +53514,7 @@ export type ReplyEmailMessageError = (ErrorResponse | {
     /**
      * Discriminator for which gate fired.
      */
-    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required';
+    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required' | 'workspace_billing_required';
     /**
      * Link to the relevant documentation page.
      */
@@ -53599,7 +53603,7 @@ export type ForwardEmailMessageError = (ErrorResponse | {
     /**
      * Discriminator for which gate fired.
      */
-    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required';
+    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required' | 'workspace_billing_required';
     /**
      * Link to the relevant documentation page.
      */
@@ -53812,7 +53816,7 @@ export type SendEmailDraftError = (ErrorResponse | {
     /**
      * Discriminator for which gate fired.
      */
-    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required';
+    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required' | 'workspace_billing_required';
     /**
      * Link to the relevant documentation page.
      */

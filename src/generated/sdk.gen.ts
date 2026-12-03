@@ -11917,7 +11917,7 @@ export const resendSmsRegistrationOtp = <ThrowOnError extends boolean = false>(o
  * Appeal a rejected campaign
  * Appeals a rejected 10DLC campaign with the carrier registry. On success the registration returns to `pending`.
  *
- * Only a registration that reached campaign creation can be appealed. A brand-level rejection should be fixed and re-verified instead.
+ * Only a rejected registration that reached campaign creation can be appealed. A brand-level rejection should be fixed and re-verified instead.
  *
  * ### Fixing content in the same call
  *
