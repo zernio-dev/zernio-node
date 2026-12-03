@@ -86,6 +86,7 @@ import {
   checkPhoneNumberAvailability,
   checkPhoneNumberPortability,
   checkTrackingSiteProxy,
+  checkTrackingSiteTag,
   checkVerification,
   checkWhatsAppNumberAvailability,
   clearContactFieldValue,
@@ -2725,6 +2726,7 @@ export class Zernio {
     deleteTrackingSite: this._bind(deleteTrackingSite),
     rotateTrackingSiteKey: this._bind(rotateTrackingSiteKey),
     checkTrackingSiteProxy: this._bind(checkTrackingSiteProxy),
+    checkTrackingSiteTag: this._bind(checkTrackingSiteTag),
     listAdConversionDestinations: this._bind(listAdConversionDestinations),
     createAdConversionDestination: this._bind(createAdConversionDestination),
     getAdConversionDestination: this._bind(getAdConversionDestination),
@@ -4097,6 +4099,8 @@ export class Zernio {
     rotateTrackingSiteKey: this._bind(rotateTrackingSiteKey),
     /** @deprecated Use `zernio.conversions.checkTrackingSiteProxy` instead. */
     checkTrackingSiteProxy: this._bind(checkTrackingSiteProxy),
+    /** @deprecated Use `zernio.conversions.checkTrackingSiteTag` instead. */
+    checkTrackingSiteTag: this._bind(checkTrackingSiteTag),
     /** @deprecated Use `zernio.conversions.listAdConversionDestinations` instead. */
     listAdConversionDestinations: this._bind(listAdConversionDestinations),
     /** @deprecated Use `zernio.conversions.createAdConversionDestination` instead. */

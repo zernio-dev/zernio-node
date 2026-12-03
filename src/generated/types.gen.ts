@@ -87101,6 +87101,63 @@ export type CheckTrackingSiteProxyError = (ErrorResponse | {
     error?: string;
 });
 
+export type CheckTrackingSiteTagData = {
+    path: {
+        siteId: string;
+    };
+};
+
+export type CheckTrackingSiteTagResponse = ({
+    /**
+     * What the page shows:
+     *
+     * - `tag`: the site's tag is in the page.
+     * - `tag-manager`: the page loads Google Tag Manager and the tag is not visible. It may be inside the container, which the page does not show.
+     * - `store-pixel`: a Shopify store whose tag runs in the app's web pixel, which the page does not show.
+     * - `missing`: none of these.
+     * - `unreachable`: the page did not load (see `failure`).
+     *
+     */
+    result: 'tag' | 'tag-manager' | 'store-pixel' | 'missing' | 'unreachable';
+    /**
+     * The page that was loaded.
+     */
+    url: string;
+    /**
+     * How the tag found is installed: the pasted line, the site's own path (`proxyPath`), its own subdomain, or a store app (Shopify, WordPress, Wix, Webflow). Null unless `result` is `tag`.
+     */
+    form: ('script' | 'own-path' | 'own-subdomain' | 'app') | null;
+    /**
+     * Why the page did not load. Null unless `result` is `unreachable`.
+     */
+    failure: {
+        /**
+         * `status`: the page answered with an error status. `timeout`: no answer within 8 seconds. `off-site-redirect`: the page redirects to another domain. `unreachable`: no answer at all.
+         */
+        reason: 'status' | 'timeout' | 'off-site-redirect' | 'unreachable';
+        /**
+         * The HTTP status for `status`.
+         */
+        status: (number) | null;
+        /**
+         * The host the page redirects to for `off-site-redirect`.
+         */
+        redirectHost: (string) | null;
+    } | null;
+    /**
+     * The Google Tag Manager containers the page loads (`GTM-XXXX`).
+     */
+    tagManagerIds: Array<(string)>;
+    /**
+     * What the site is built with (shopify, webflow, wix, squarespace, framer, highlevel, wordpress, nextjs, lovable, vite), when recognized.
+     */
+    platform: (string) | null;
+});
+
+export type CheckTrackingSiteTagError = (ErrorResponse | {
+    error?: string;
+});
+
 export type ListTrackingLinksData = {
     query?: {
         /**

@@ -1219,6 +1219,7 @@ try {
 | `conversions.addConversionAssociations()` | Associate campaigns |
 | `conversions.adjustConversions()` | Adjust uploaded conversions |
 | `conversions.checkTrackingSiteProxy()` | Check a tracking site's own-domain path |
+| `conversions.checkTrackingSiteTag()` | Check the tag on a tracking site's homepage |
 | `conversions.removeAdConversionAssociations()` | Remove associated campaigns |
 | `conversions.removeConversionAssociations()` | Remove associated campaigns |
 | `conversions.removeCustomConversionGoal()` | Remove a custom conversion goal |
