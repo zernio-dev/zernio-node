@@ -74685,7 +74685,8 @@ export type UpdateAdData = {
          * **TikTok**: patch-style. Pass any subset.
          *
          * - `headline` is ignored (no headline slot).
-         * - `body` becomes the in-feed `ad_text`; `linkUrl` becomes `landing_page_url`; `videoUrl` triggers a fresh upload.
+         * - `body` becomes the in-feed `ad_text`; `videoUrl` triggers a fresh upload; `platformPostId` swaps the Spark post.
+         * - `callToAction`, `linkUrl` and `sparkAuthCode` return 400 `invalid_field_value`: TikTok's update cannot change them on an existing ad, so create a new ad in the same ad group instead.
          * - `description`, `videoId` and `existingCreativeId` are Meta-only and return 400.
          *
          * **LinkedIn**: requires new media (image via `imageUrl` or video via `videoUrl`); a text-only update returns 400.
@@ -85350,6 +85351,13 @@ export type SendConversionsResponse = ({
      */
     eventsDropped?: number;
     /**
+     * Left out when there is nothing to warn about. `consent_missing`: events whose visitor is in the EEA, UK or Switzerland were not sent because the request carries no consent; send `consent.adUserData` "GRANTED" when the visitor agreed to ads (`consent.analyticsStorage` for Google Analytics).
+     */
+    warnings?: Array<{
+        code?: 'consent_missing';
+        message?: string;
+    }>;
+    /**
      * Events the platform refused only for now (rate limit, quota, an outage), which Zernio queued and sends again on its own. Do not resend them: a resend is not sent twice.
      */
     eventsQueued?: number;
@@ -86021,10 +86029,13 @@ export type SendEventsResponse = ({
      */
     testCode?: (string) | null;
     /**
-     * Left out when there is nothing to warn about. `no_destination`: no forwarding rule took the events, so they were stored but sent to no platform.
+     * Left out when there is nothing to warn about.
+     *
+     * - `no_destination`: no forwarding rule took the events, so they were stored but sent to no platform.
+     * - `consent_missing`: events whose visitor is in the EEA, UK or Switzerland were not sent to some platforms because the request does not grant consent. Send `consent.adUserData` "GRANTED" (`consent.analyticsStorage` for Google Analytics), on the request or on each event, when the visitor agreed.
      */
     warnings?: Array<{
-        code?: 'no_destination';
+        code?: 'no_destination' | 'consent_missing';
         message?: string;
     }>;
     destinations?: Array<{
