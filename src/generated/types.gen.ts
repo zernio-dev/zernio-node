@@ -13583,6 +13583,7 @@ export type ErrorResponse = {
      * - `invalid_field_value` on `startDate`: an ad set that already started cannot change its start time (subcode 1487057).
      * - `invalid_field_value` on `platformSpecificData`: a published ad set cannot change its pixel, conversion event or optimization; create a new ad set with `POST /v1/ads/ad-sets` (subcode 3260011).
      * - `invalid_field_value` on `callToAction`: the button is not allowed for the objective in a dynamic creative ad set (subcode 1885396).
+     * - `invalid_field_value` on `promotedObject.customEventType`: Meta does not offer this conversion event for the campaign's objective (subcode 2446814).
      * - `meta_object_not_accessible`: Meta cannot load an object the request names (wrong ID, deleted, or no access); `platformError.message` names the ID (subcode 33, on ads routes only).
      *
      * Meta's own error stays in the message and in `platformError`.
@@ -68938,7 +68939,14 @@ export type CreateCommentAutomationResponse = ({
     };
 });
 
-export type CreateCommentAutomationError = (ErrorResponse | unknown);
+export type CreateCommentAutomationError = (ErrorResponse | (ErrorResponse & {
+    details?: {
+        /**
+         * The active automation that already owns this post.
+         */
+        existingAutomationId?: string;
+    };
+}));
 
 export type GetCommentAutomationData = {
     path: {
@@ -71801,7 +71809,7 @@ export type ListAdCampaignsData = {
          */
         includeEmpty?: boolean;
         /**
-         * Set `false` to list the campaigns without metrics: no `metrics` field, no metrics read and no reach overlay, newest campaign first. A delivery filter (`hasDelivery=true`, or `minSpend` above 0) needs metrics and answers 400 with it.
+         * Set `false` to skip metrics: no `metrics` field, no metrics read, no reach overlay. Campaigns then sort by their newest ad's creation date, newest first; one with no ads (`includeEmpty`) by its own platform creation date, undated last. A delivery filter (`hasDelivery=true`, or `minSpend` above 0) answers 400.
          */
         includeMetrics?: boolean;
         limit?: number;
@@ -71904,6 +71912,9 @@ export type CreateAdCampaignData = {
          *
          */
         validateOnly?: boolean;
+        /**
+         * Meta and Reddit only (400 elsewhere). Reddit takes HOUSING, EMPLOYMENT and CREDIT, sent as `special_ad_categories: [HOUSING_EMPLOYMENT_CREDIT]`; other values return 400.
+         */
         specialAdCategories?: Array<('HOUSING' | 'EMPLOYMENT' | 'CREDIT' | 'ISSUES_ELECTIONS_POLITICS' | 'FINANCIAL_PRODUCTS_SERVICES' | 'ONLINE_GAMBLING_AND_GAMING')>;
         /**
          * Campaign-level (CBO) budget in WHOLE currency units (USD: 50 = $50.00), NOT cents. Meta's own Marketing API takes this same number in minor units, so it is an easy and expensive mix-up. Requires budgetType.
@@ -80642,6 +80653,7 @@ export type BoostPostData = {
          * - TikTok targeting: a 400 names the field for ZIP codes (`targeting.locations.zips`), gender, ages under 18 (`targeting.ageMin`), interest keywords (`keyword:` ids in `targeting.interests`) and hashtag behaviors.
          * - TikTok also refuses Smart Targeting (`smartTargeting`) and lookalike audiences (`targeting.audienceInclude` / `targeting.audienceExclude`). Without an age, the ad group targets 18+.
          * - TikTok sets the category when the campaign is created, so it is a 400 with `smartPlus` or `existingCampaignId`.
+         * - Reddit: HOUSING, EMPLOYMENT and CREDIT, sent as the new campaign's `special_ad_categories: [HOUSING_EMPLOYMENT_CREDIT]`. Other values return 400.
          *
          */
         specialAdCategories?: Array<('HOUSING' | 'EMPLOYMENT' | 'CREDIT' | 'FINANCIAL_PRODUCTS_SERVICES' | 'ISSUES_ELECTIONS_POLITICS' | 'ONLINE_GAMBLING_AND_GAMING')>;
@@ -81470,6 +81482,10 @@ export type CreateStandaloneAdData = {
          */
         websiteOnly?: boolean;
         /**
+         * Reddit only (400 elsewhere). `false` creates the ad post with comments turned off. Defaults to true. Applies to every Reddit create shape, since each one creates a new ad post.
+         */
+        allowComments?: boolean;
+        /**
          * Meta only. `true` returns a 400 elsewhere, `false` is ignored there.
          *
          * When Meta answers a create with a 5xx and reading the parent back by name finds no such object, Zernio sends the create again (at most 3 POSTs per object, never for an object created ACTIVE) and reports it in `recoveredWrites`.
@@ -82097,6 +82113,9 @@ export type CreateStandaloneAdData = {
          * targets 18+.
          * - TikTok sets the category when the campaign is created, so it is a 400 with `smartPlus`,
          * `existingCampaignId` or `adSetId`.
+         * - Reddit: HOUSING, EMPLOYMENT and CREDIT, sent as the new campaign's
+         * `special_ad_categories: [HOUSING_EMPLOYMENT_CREDIT]`. Other values return 400. Reddit sets it at
+         * campaign creation, so it is a 400 with `existingCampaignId` or `adSetId`.
          *
          */
         specialAdCategories?: Array<('HOUSING' | 'EMPLOYMENT' | 'CREDIT' | 'FINANCIAL_PRODUCTS_SERVICES' | 'ISSUES_ELECTIONS_POLITICS' | 'ONLINE_GAMBLING_AND_GAMING')>;
