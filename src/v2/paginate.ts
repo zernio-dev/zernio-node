@@ -12,7 +12,7 @@ export async function* paginate<TResponse>({ operation, input, fetchPage }: {
 }): AsyncGenerator<PageItem<TResponse>, void, undefined> {
   const location = operation.cursor ?? 'query';
   let pageInput = input;
-  let cursor = cursorOf({ input, location });
+  let cursor: unknown = cursorOf({ input, location });
   for (;;) {
     const page = (await fetchPage(pageInput)) as CursorPage<PageItem<TResponse>>;
     yield* page.data ?? [];
@@ -20,7 +20,7 @@ export async function* paginate<TResponse>({ operation, input, fetchPage }: {
     if (!page.pagination?.hasMore || !nextCursor) return;
     if (nextCursor === cursor) throw new Error(`${operation.method} ${operation.path} answered the cursor it was sent (${cursor}); stopping to avoid an endless loop.`);
     cursor = nextCursor;
-    pageInput = withCursor({ input, location, cursor });
+    pageInput = withCursor({ input, location, cursor: nextCursor });
   }
 }
 
