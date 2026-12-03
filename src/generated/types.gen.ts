@@ -71788,11 +71788,15 @@ export type ListAdCampaignsData = {
          */
         hasDelivery?: boolean;
         /**
-         * Meta only. Set true to also list campaigns with ZERO ads, with `adCount: 0` and zeroed metrics.
+         * Set true to also list campaigns with ZERO ads, on every ads network, with `adCount: 0` and zeroed metrics. They come from the campaigns each network's sync stores and those created through Zernio.
          *
-         * Campaign reads aggregate over ad documents, so such campaigns are normally invisible. The two-step create (campaign, then ads via `existingCampaignId`) leaves one behind whenever Meta rejects the ad step.
+         * Campaign reads aggregate over ads, so such campaigns are normally invisible. The two-step create (campaign, then ads via `existingCampaignId`) leaves one behind whenever the network rejects the ad step.
          *
-         * Requires `accountId` and `adAccountId`, since an empty campaign has no ad row to resolve a token or ad account from.
+         * At most 500 campaigns with zero ads are added: the newest by the platform's creation date first, then those without one (most Google, Microsoft Ads and OpenAI campaigns), newest stored in Zernio first.
+         *
+         * In the answer they sort with the others by spend, so they come after every campaign that spent in the range.
+         *
+         * `pageId` matches none of them, since a campaign with no ads has no Page. With a delivery filter (`hasDelivery=true`, or `minSpend` above 0), only campaigns that delivered in the range stay.
          *
          */
         includeEmpty?: boolean;
