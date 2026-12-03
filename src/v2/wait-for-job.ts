@@ -24,7 +24,7 @@ export async function waitForJob({ job, options, fetchJob }: {
   const deadline = Date.now() + timeoutMs;
   let lastSeen: Job | undefined;
   const wait = startDeadline({
-    timeout: normalizeTimeout(timeoutMs) ?? 1,
+    timeout: Number.isFinite(timeoutMs) ? normalizeTimeout(timeoutMs) ?? 1 : undefined,
     signal: options?.signal,
     reason: () => new ZernioV2JobError({ jobId, reason: 'timeout', job: lastSeen }),
   });

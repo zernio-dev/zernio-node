@@ -524,6 +524,13 @@ describe('client.v2.waitForJob', () => {
     expect(calls).toHaveLength(1);
   });
 
+  it('waits without a deadline when timeoutMs is Infinity', async () => {
+    const { client, calls } = v2Client([json(200, job('running')), json(200, job('succeeded'))]);
+
+    await expect(client.v2.waitForJob('job_1', { timeoutMs: Infinity, intervalMs: 20 })).resolves.toMatchObject({ status: 'succeeded' });
+    expect(calls).toHaveLength(2);
+  });
+
   it('throws a ZernioV2JobError with reason timeout when the wait runs out', async () => {
     const { client, calls } = v2Client([json(200, job('running'))]);
 
