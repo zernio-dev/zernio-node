@@ -17084,6 +17084,7 @@ export const updateCampaignTargeting = <ThrowOnError extends boolean = false>(op
  * Controllers that act on a switch should pass `live=true`. It reads the switches from the platform now, stores them, and returns `statusReadAt` (null when the read failed and the stored values were returned).
  *
  * - `live=true` needs a `campaignId` or `adSetId` filter.
+ * - `live=true` takes at most 20 `adSetId` values: more answers 400.
  * - Each listed ad set's own switch (`platformAdSetStatus`) is read live for the first 20 rows of the page. Later rows keep their synced value with `statusReadAt: null`.
  * - To read more ad sets live, page with `limit=20`.
  * - Live reads cover TikTok, Meta, Google, OpenAI and Reddit.
