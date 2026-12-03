@@ -17820,9 +17820,15 @@ export const listCampaignAssets = <ThrowOnError extends boolean = false>(options
 
 /**
  * Attach campaign assets
- * Adds sitelinks, callouts, structured snippets, call assets (phone numbers) and images to a Google campaign in one step.
+ * Adds sitelinks, callouts, structured snippets, call assets (phone numbers), images, and a Search campaign's business name and logo to a Google campaign in one step.
  *
  * Creates and attaches sitelinks, callouts, structured snippets, call assets and image assets in one Google mutation. Google shows images only on accounts it deems eligible (account age, policy history, vertical).
+ *
+ * `businessName` and `businessLogo` are attached after that as the campaign's `BUSINESS_NAME` and `BUSINESS_LOGO` assets, with the same checks as `POST /v1/ads/create`. Google may refuse them (advertiser verification, policy):
+ *
+ * - When anything else in the request was attached, a refused one is listed in `warnings` (`business_name_not_attached:`, `business_logo_not_attached:`).
+ * - When nothing was attached, the request answers `422 invalid_field_value`.
+ * - Read their approval status with GET and remove them with DELETE on this path.
  *
  */
 export const attachCampaignAssets = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<AttachCampaignAssetsData, ThrowOnError>) => {

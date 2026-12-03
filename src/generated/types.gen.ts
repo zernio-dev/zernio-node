@@ -75090,6 +75090,14 @@ export type AttachCampaignAssetsData = {
          * Public image URLs, uploaded to Google as image assets. Landscape 1.91:1 (min 600x314) or square 1:1 (min 300x300), up to 5 MB each.
          */
         images?: Array<(string)>;
+        /**
+         * Search campaigns: the business name Google shows next to the ads (`BUSINESS_NAME` campaign asset).
+         */
+        businessName?: string;
+        /**
+         * Search campaigns: public URL of the business logo (`BUSINESS_LOGO` campaign asset). PNG or JPG, square, at least 128x128 (1200x1200 recommended), up to 5120 KB.
+         */
+        businessLogo?: string;
     };
     path: {
         /**
@@ -75106,6 +75114,18 @@ export type AttachCampaignAssetsResponse = ({
     structuredSnippetAssetResourceNames?: Array<(string)>;
     callAssetResourceNames?: Array<(string)>;
     imageAssetResourceNames?: Array<(string)>;
+    /**
+     * Present when the business name was attached.
+     */
+    businessNameAssetResourceName?: string;
+    /**
+     * Present when the business logo was attached.
+     */
+    businessLogoAssetResourceName?: string;
+    /**
+     * A business name or logo Google refused, while the rest of the request was attached.
+     */
+    warnings?: Array<(string)>;
 });
 
 export type AttachCampaignAssetsError = (ErrorResponse | unknown);
