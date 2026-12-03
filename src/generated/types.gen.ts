@@ -30611,7 +30611,8 @@ export type contactsOrigin = 'contact_request' | 'other';
  * Webhook payload for message.deleted events. Fires when the sender deletes (unsends) a message. Read `message.direction` to tell the directions apart.
  *
  * - Instagram: incoming unsend.
- * - WhatsApp, both directions: an outgoing message the business deleted (via the Cloud API, or from the WhatsApp Business app on a Coexistence number), and an incoming message the customer deleted.
+ * - LINE: incoming unsend.
+ * - WhatsApp (Coexistence numbers), both directions: an outgoing message the business deleted from the WhatsApp Business app, and an incoming message the customer deleted.
  *
  * message.text and message.attachments retain the content from before the delete. The Zernio dashboard does not show it, but authorized API consumers may access it for moderation, compliance, or archival use.
  *
