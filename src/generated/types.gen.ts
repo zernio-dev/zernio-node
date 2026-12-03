@@ -15887,6 +15887,31 @@ export type GoogleDemandGenUpdate = {
     audienceId?: string;
 };
 
+/**
+ * A linked asset of a field type without its own list, such as one Google created automatically (LOGO, PROMOTION, PRICE, LEAD_FORM). Remove the link with its resource name.
+ */
+export type GoogleLinkedAsset = {
+    assetResourceName?: string;
+    assetId?: string;
+    /**
+     * Google Ads AssetFieldType of the link, e.g. LOGO or PROMOTION.
+     */
+    fieldType?: string;
+    /**
+     * Google Ads AssetType, e.g. IMAGE or PROMOTION.
+     */
+    assetType?: (string) | null;
+    name?: (string) | null;
+    /**
+     * Text of a text asset. Null for other asset types.
+     */
+    text?: (string) | null;
+    /**
+     * Google-hosted copy of an image asset. Null for other asset types.
+     */
+    imageUrl?: (string) | null;
+};
+
 export type GoogleListedCallAsset = {
     countryCode?: string;
     phoneNumber?: string;
@@ -75020,6 +75045,12 @@ export type ListCampaignAssetsResponse = ({
     height?: number;
 } & GoogleBusinessAssetReview)>;
     /**
+     * Every other linked asset, such as logos or promotions Google added automatically. Detach one with DELETE using its campaignAssetResourceName.
+     */
+    otherAssets?: Array<({
+    campaignAssetResourceName?: string;
+} & GoogleLinkedAsset)>;
+    /**
      * Time of the cached Google read. Null when no cache was used.
      */
     cachedAt?: (string) | null;
@@ -75207,6 +75238,12 @@ export type ListAdGroupAssetsResponse = ({
         width?: number;
         height?: number;
     }>;
+    /**
+     * Every other linked asset, such as ones Google added automatically. Detach one with DELETE using its adGroupAssetResourceName.
+     */
+    otherAssets?: Array<({
+    adGroupAssetResourceName?: string;
+} & GoogleLinkedAsset)>;
     /**
      * Time of the cached Google read. Null when no cache was used.
      */
