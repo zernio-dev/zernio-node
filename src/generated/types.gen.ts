@@ -7877,7 +7877,7 @@ export type CampaignResultMetric = {
      */
     formula: (string) | null;
     /**
-     * One of the formulas every team has (`cac_percent`, `cost_per_sale`, `cost_per_qualified_lead`, `lead_to_sale`, `qualified_rate`, `zernio_roas`, plus `profit`, `poas` and `profit_after_ads` once a margin is set). Setting the same key replaces it for your team.
+     * One of the formulas every team has (`cac_percent`, `cost_per_sale`, `cost_per_lead`, `cost_per_qualified_lead`, `lead_to_sale`, `qualified_rate`, `zernio_roas`, plus `profit`, `poas` and `profit_after_ads` once a margin is set). Setting the same key replaces it for your team.
      */
     builtIn: boolean;
 };
