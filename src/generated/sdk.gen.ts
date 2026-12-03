@@ -21919,7 +21919,7 @@ export const deleteAdCatalogProductSet = <ThrowOnError extends boolean = false>(
  * List custom audiences
  * Lists the custom audiences in an ad account so you can reuse them for targeting.
  *
- * Supports Meta, Google, TikTok, Pinterest, LinkedIn, X, and Reddit.
+ * Supports Meta, Google, TikTok, Pinterest, LinkedIn, X, Reddit, Snapchat and Microsoft Ads.
  *
  * On Reddit, `size` is the lower bound of Reddit's matched-users range, and `status` is `too_small`
  * while the list has matched fewer than 1,000 people.
@@ -21938,7 +21938,7 @@ export const listAdAudiences = <ThrowOnError extends boolean = false>(options: O
  *
  * ### Audience types by platform
  *
- * - `customer_list`: Meta, Google, X, LinkedIn, TikTok, Pinterest, and Reddit.
+ * - `customer_list`: Meta, Google, X, LinkedIn, TikTok, Pinterest, Reddit, Snapchat and Microsoft Ads.
  * - `website` (pixel/tag visitors): Meta, TikTok, Pinterest, Google, and Reddit.
  * - `lookalike`: Meta, TikTok, Pinterest and Google (Reddit's API cannot create one).
  * - `meta_engagement`: Meta-only.
@@ -22032,7 +22032,7 @@ export const updateAdAudience = <ThrowOnError extends boolean = false>(options: 
  *
  * ### By platform
  *
- * - Deleted: Meta, Google, TikTok, LinkedIn list and engagement segments, X, and Reddit.
+ * - Deleted: Meta, Google, TikTok, LinkedIn list and engagement segments, X, Reddit, Snapchat and Microsoft Ads.
  * - Archived (how those platforms remove them): Pinterest audiences and LinkedIn `website_retargeting` segments.
  * - Local only: `saved_targeting` audiences exist only on Zernio, so only the local record is removed.
  *
@@ -22067,9 +22067,11 @@ export const deleteAdAudience = <ThrowOnError extends boolean = false>(options: 
  * | Meta | every key except `xHandle` |
  * | Google | `email`, `phone`, and the address (`firstName`, `lastName`, `country`, `zip`) when all four are present with `country` and `zip` in plaintext |
  * | X | `email`, `xHandle` |
- * | TikTok, LinkedIn, Pinterest, Reddit | `email` |
+ * | TikTok, LinkedIn, Pinterest, Reddit, Microsoft Ads | `email` |
  *
  * Keys a platform does not use are ignored. A row with none of the keys that platform uses counts in `numInvalid`.
+ *
+ * Microsoft Ads only accepts uploads once the ad account has accepted Microsoft's Customer Match terms in Microsoft Advertising (Tools > Audiences). Zernio never accepts them for you. Until then an upload answers 400 `custom_audience_terms_not_accepted` with a hint.
  *
  * ### Large lists
  *
@@ -22100,7 +22102,7 @@ export const addUsersToAdAudience = <ThrowOnError extends boolean = false>(optio
 
 /**
  * Remove users from audience
- * Removes people from a customer list audience on Meta, Google Ads, TikTok, LinkedIn, Pinterest, X, Reddit or Snapchat. Same body as
+ * Removes people from a customer list audience on Meta, Google Ads, TikTok, LinkedIn, Pinterest, X, Reddit, Snapchat or Microsoft Ads. Same body as
  * `POST /v1/ads/audiences/{audienceId}/users`: plaintext keys are normalized and SHA-256 hashed
  * exactly like an upload and hashed keys are sent as is, so a row removes the person it added.
  *
