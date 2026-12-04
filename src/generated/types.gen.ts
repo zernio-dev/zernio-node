@@ -41467,14 +41467,18 @@ export type GetAccountHealthResponse = ({
      */
     push?: 'active' | 'pending' | 'failed' | 'not_applicable';
     /**
-     * Microsoft only: present while the login has no Exchange Online mailbox (no Exchange license, inactive, soft-deleted or on-premises). Mail and calendar requests then answer 412 `mailbox_not_available`; files are not affected. Absent when the mailbox works. `status` is also `warning`, with the reason in `issues`.
+     * Present while the email area cannot work. `status` is also `warning`, with the reason in `issues`.
+     *
+     * - `no_mailbox` (Microsoft): the login has no Exchange Online mailbox (no Exchange license, inactive, soft-deleted or on-premises). Mail and calendar requests answer 412 `mailbox_not_available`; files are not affected. Cleared once the mailbox works again.
+     * - `gmail_not_enabled` (Google): Gmail answered that it is not enabled for the account (its mail is hosted elsewhere). Mail requests answer 412 `invalid_resource_state` and no `message.received` webhooks are sent; calendar, files and contacts are not affected. Kept until the account reconnects.
+     *
      */
     mailbox?: {
         status?: 'unavailable';
-        reason?: 'no_mailbox';
+        reason?: 'no_mailbox' | 'gmail_not_enabled';
         message?: string;
         /**
-         * When Microsoft last answered that the login has no mailbox.
+         * When the provider last answered that the mailbox is unavailable.
          */
         detectedAt?: string;
     };
