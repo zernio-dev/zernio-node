@@ -3016,7 +3016,7 @@ export type AdSetMetricsResponse = {
 };
 
 export type AdsListResponse = {
-    ads?: Array<Ad>;
+    ads?: Array<AdWithIssues>;
     pagination?: Pagination;
     /**
      * Meta only. Present and true while historical data is being backfilled.
@@ -3593,6 +3593,36 @@ export type AdTreeResponse = {
  * The `depth` this answer was built at (the request's, or `ad` by default). At `campaign` every `adSets[]` is empty and at `adset` every `ads[]` is empty, while the counts still count them.
  */
 export type depth = 'campaign' | 'adset' | 'ad';
+
+/**
+ * An `Ad` with `issuesInfo`.
+ */
+export type AdWithIssues = Ad & {
+    /**
+     * Meta only. The ad's `issues_info` from the last Meta read whose issues Zernio stored: at most 10 issues, each text cut to 500 characters, with credentials redacted. A field Meta left out is absent.
+     *
+     * It can include ad set and account level issues (see `level`), which are not necessarily why an ad was rejected.
+     *
+     * Returned by `GET /v1/ads`, `GET /v1/ads/{adId}` and the ad of the boost and update responses. The ads of `POST /v1/ads/create` carry it too, although that response schema does not list it. An ad with `synced: false` carries the issues just read from Meta, and nothing is stored.
+     *
+     * `null` when that read found no issues, when no read has stored them yet, and on every other network.
+     *
+     * The sync adds no Meta request for this. Its recurring walk reads ads Meta lists as changed, plus the ads of changed campaigns and ad sets. An existing ad fills in when one of those reads, or a single-ad read, covers it.
+     *
+     * A resolved issue can stay here until a later read of the ad finds none, so `null` or a listed issue is not a live answer. Read `GET /v1/ads/{adId}/review` for the issues Meta reports now.
+     *
+     */
+    issuesInfo?: Array<{
+        /**
+         * Meta's `level`, verbatim.
+         */
+        level?: string;
+        error_code?: number;
+        error_type?: string;
+        error_message?: string;
+        error_summary?: string;
+    }> | null;
+};
 
 /**
  * The answer to a single-object Meta write sent with validateOnly: Meta checked every write and nothing was changed on Meta or in Zernio.
@@ -70573,7 +70603,7 @@ export type ListAdsData = {
         /**
          * `full` (default) returns every field. `summary` is about 80% smaller per ad and keeps only:
          *
-         * - `_id`, `name`, `platform`, `status`, `platformStatus`, `servingStatuses` (left out when empty), `configuredStatus`, `reviewStatus`, `rejectionReason`, `goal`.
+         * - `_id`, `name`, `platform`, `status`, `platformStatus`, `servingStatuses` (left out when empty), `configuredStatus`, `reviewStatus`, `issuesInfo` (left out when null), `rejectionReason`, `goal`.
          * - The platform ids, `accountId`, `profileId`, `campaignName`, `adSetName`, `budget`, `currency`, `isExternal`, `creativeType`, `platformCreatedAt`, `createdAt`.
          * - `postId` as the post id, not the expanded post.
          * - `creative` with only `headline`, `body` (cut to 200 characters), `linkUrl`, `callToAction` and `effectiveObjectStoryId`.
@@ -75685,7 +75715,7 @@ export type GetAdData = {
 };
 
 export type GetAdResponse = ({
-    ad?: Ad;
+    ad?: AdWithIssues;
     /**
      * Google RSA details cache timestamp.
      */
@@ -76069,7 +76099,7 @@ export type UpdateAdResponse = ({
      * validateOnly only: one entry, the object Meta validated.
      */
     results?: Array<AdWriteValidationResult>;
-    ad?: Ad;
+    ad?: AdWithIssues;
     message?: string;
 } | {
     change: StagedAdChange;
@@ -83055,7 +83085,7 @@ export type BoostPostResponse = ({
     }>;
     message?: string;
 } | {
-    ad?: Ad;
+    ad?: AdWithIssues;
     message?: string;
     instagramVideoFallback?: InstagramVideoFallback;
     recoveredWrites?: MetaRecoveredWrites;
