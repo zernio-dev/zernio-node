@@ -40166,7 +40166,7 @@ export type CreatePostError = ({
     /**
      * Stable machine-readable cause. Absent for ownership failures.
      */
-    code?: 'ACCOUNT_DISCONNECTED' | 'ACCOUNT_NOT_ENABLED_FOR_POSTING' | 'PROFILE_OVER_LIMIT';
+    code?: 'ACCOUNT_DISCONNECTED' | 'ACCOUNT_NOT_ENABLED_FOR_POSTING' | 'PROFILE_OVER_LIMIT' | 'account_read_only';
 } | {
     error?: string;
     code?: 'account_not_found';
@@ -42890,7 +42890,7 @@ export type GetConnectUrlData = {
         /**
          * Comma-separated permission areas to request instead of the platform's full permission set.
          *
-         * **Values:** `posting`, `analytics`, `comments`, `messaging`, `ads`, `ads_read`; on google and microsoft, `email`, `calendar`, `files`, `contacts`, `directory`; on microsoft only, `shared_mailboxes`. `directory` adds people search (Google: `directory.readonly` and `contacts.other.readonly`; Microsoft: `People.Read` and `User.ReadBasic.All`).
+         * **Values:** `read` (the read-only preset, below), or `posting`, `analytics`, `comments`, `messaging`, `comments_read`, `messaging_read`, `ads`, `ads_read`; on google and microsoft, `email`, `calendar`, `files`, `contacts`, `directory`; on microsoft only, `shared_mailboxes`. `directory` adds people search (Google: `directory.readonly` and `contacts.other.readonly`; Microsoft: `People.Read` and `User.ReadBasic.All`).
          *
          * `shared_mailboxes` (Microsoft only) adds `Mail.ReadWrite.Shared` and `Mail.Send.Shared`, so the account can add shared mailboxes it has access to with `POST /v1/email/shared-mailboxes`. Pass it next to `email`. To add it to a connected account, reconnect with `scopes=email,shared_mailboxes`.
          *
@@ -42906,7 +42906,20 @@ export type GetConnectUrlData = {
          *
          * **Supported on** facebook, instagram (both login methods), linkedin, twitter, tiktok, youtube, threads, reddit, pinterest, googlebusiness and slack (via `GET /v1/connect/slack`).
          *
-         * **Rejected** with 400 `INVALID_FIELD_VALUE` (`param: scopes`) on bluesky, telegram, discord, snapchat and whatsapp (their dialog cannot be reduced), and for an empty list or an unknown area.
+         * **Rejected** with 400 `INVALID_FIELD_VALUE` (`param: scopes`) on bluesky, telegram, discord, snapchat and whatsapp (their dialog cannot be reduced), and for an empty list or an unknown area. Bluesky, Discord and Snapchat still take `read`, `comments_read` and `messaging_read` (see Read-only accounts); Telegram and WhatsApp have no read-only option yet.
+         *
+         * **Read-only accounts.** `scopes=read` connects the account read-only. It expands to `analytics,comments_read,messaging_read`.
+         *
+         * - `comments_read` and `messaging_read` can also be listed on their own, e.g. `scopes=posting,comments_read`.
+         * - A read area asks the platform for the same scopes as its write area where the platform cannot separate read from write (Meta comments and inbox, X, TikTok, Reddit, YouTube). Zernio refuses the writes itself.
+         * - Platforms whose dialog cannot be reduced (e.g. discord) show the full consent and store the account read-only.
+         * - Analytics, comments and the inbox read as usual.
+         * - Publishing (`POST /v1/posts`, `PUT /v1/posts/{postId}`, retry), comment writes (reply, edit, delete, hide, like, pin, private reply) and messages (send, start a conversation) answer 403 `account_read_only` (`permission_error`).
+         * - `details.requiredScope` names the missing area: `posting`, `comments` or `messaging`. With `posting,comments_read`, only comment writes get this 403.
+         * - Posts already scheduled on the account fail with "This account was connected read-only. Reconnect it with Posting to publish, then reschedule the post."
+         * - To give it write access, reconnect it (`reconnectAccountId`) without `scopes` for full access, or with the area it needs.
+         * - Rejected with 400 `INVALID_FIELD_VALUE` on google and microsoft: pass their mailbox areas instead.
+         * - Accounts connected without `scopes`, or with a list that has no read area (e.g. `scopes=analytics`), keep every write.
          *
          * What each area asks for, per platform (Google scopes shortened to their last path segment):
          *
