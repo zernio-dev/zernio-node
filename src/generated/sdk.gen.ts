@@ -5601,7 +5601,7 @@ export const connectOutbrainAdsCredentials = <ThrowOnError extends boolean = fal
 
 /**
  * Connect a Criteo partner
- * Connect a Criteo partner by its partner id, the account your Criteo OneTag sets. Criteo's server-to-server website events endpoint takes no credential, so nothing secret is stored and nothing is checked with Criteo.
+ * Connect a Criteo partner by its partner ID, the account your Criteo OneTag sets. Criteo's server-to-server website events endpoint takes no credential, so nothing secret is stored and nothing is checked with Criteo.
  *
  * The account then receives the conversion events you forward to it (`POST /v1/events`, forwarding rules). Each event needs the person's `email` (sent SHA-256 hashed), `ipAddress` and `sourceUrl`. `Purchase`, `AddToCart`, `InitiateCheckout`, `AddPaymentInfo`, `ViewContent` and `PageView` are sent as Criteo's events; any other name is refused.
  *
@@ -22884,7 +22884,7 @@ export const getConversionsQuality = <ThrowOnError extends boolean = false>(opti
  * - Snapchat: the connection's Snap Pixel ID, e.g. `1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d`. Each event needs an `email`, a `phone`, or `ipAddress` plus `userAgent`; website events also need `sourceUrl`. With `testCode`, events go to Snap's validate endpoint and are not recorded.
  * - Taboola: the connection's numeric Taboola Account ID, e.g. `1234567`. Each event needs `clickIds.tblci`. `eventName` is sent as is and must equal the Event Name of a conversion rule in Realize (case-sensitive). Taboola has no test mode, so an event with `testCode` is not sent (code `TEST_MODE_UNSUPPORTED`).
  * - Outbrain: the connection's Outbrain marketer id, e.g. `00f4b02153ee75f3c9dc4fc128ab0419ab`. Each event needs `clickIds.ob_click_id`. `eventName` is sent as is and must equal the name of an Event-Based Conversion in Amplify (case-sensitive). Outbrain has no test mode, so an event with `testCode` is not sent (code `TEST_MODE_UNSUPPORTED`).
- * - Criteo: the connection's numeric Criteo partner id, e.g. `12345`. Each event needs an `email` (sent SHA-256 hashed), `ipAddress` and `sourceUrl`. Criteo has no test mode, so an event with `testCode` is not sent (code `TEST_MODE_UNSUPPORTED`).
+ * - Criteo: the connection's numeric Criteo partner ID, e.g. `12345`. Each event needs an `email` (sent SHA-256 hashed), `ipAddress` and `sourceUrl`. Criteo has no test mode, so an event with `testCode` is not sent (code `TEST_MODE_UNSUPPORTED`).
  * - Criteo events: `Purchase` is `trackTransaction`, `AddToCart` `addToCart`, `InitiateCheckout` `beginCheckout`, `AddPaymentInfo` `addPaymentInfo`, `ViewContent` `viewItem`, `PageView` `viewPage`; any other name is refused. `Purchase`, `AddToCart` and `InitiateCheckout` need `items` with `id` and `price`.
  * - Klaviyo: the connection's Klaviyo account id. Each event needs an unhashed `email`, a `phone` with its country code, or an `externalId`; `eventId` is the `unique_id`. Klaviyo has no test mode, so an event with `testCode` is not sent (code `TEST_MODE_UNSUPPORTED`).
  * - Klaviyo metrics: `Purchase` is `Placed Order`, `InitiateCheckout` `Started Checkout`, `ViewContent` `Viewed Product`, `AddToCart` `Added to Cart`; any other name is a metric of that name.

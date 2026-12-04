@@ -49371,7 +49371,7 @@ export type ConnectOutbrainAdsCredentialsError = (ErrorResponse | {
 export type ConnectCriteoAdsCredentialsData = {
     body: {
         /**
-         * Criteo partner id, digits only: the account your OneTag sets.
+         * Criteo partner ID, digits only: the account your OneTag sets.
          */
         criteoPartnerId: string;
         /**
@@ -89740,7 +89740,7 @@ export type ListAdConversionDestinationsResponse = ({
          * X Ads: pixel event id (`tw-...`). Snapchat:
          * Snap Pixel ID (a UUID). Taboola: numeric
          * Account ID. Outbrain: marketer id. Criteo:
-         * partner id.
+         * partner ID.
          *
          */
         id?: string;
@@ -90186,7 +90186,7 @@ export type ListConversionDestinationsResponse = ({
          * X Ads: pixel event id (`tw-...`). Snapchat:
          * Snap Pixel ID (a UUID). Taboola: numeric
          * Account ID. Outbrain: marketer id. Criteo:
-         * partner id.
+         * partner ID.
          *
          */
         id?: string;
