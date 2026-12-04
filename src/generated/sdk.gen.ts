@@ -3051,8 +3051,9 @@ export const updateAccount = <ThrowOnError extends boolean = false>(options: Opt
 
 /**
  * Move account to another profile
- * Moves a connected account to a different profile owned by the same
- * user. The target profile must belong to the same user as the account.
+ * Moves a connected account to a different profile of the same team (in
+ * the active workspace, when the request has one). The target profile can
+ * be any profile of that team, not only one created by the account's owner.
  *
  * For API keys restricted to specific profiles, BOTH the source account's
  * current profile AND the target profile must be in the key's allowed set.

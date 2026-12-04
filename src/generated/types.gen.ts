@@ -41171,7 +41171,7 @@ export type UpdateAccountError = (ErrorResponse | unknown | {
 export type MoveAccountToProfileData = {
     body: {
         /**
-         * Target profile ID (must be a valid ObjectId and owned by the same user as the account).
+         * Target profile ID (must be a valid ObjectId and a profile of the same team as the account).
          */
         profileId: string;
     };
