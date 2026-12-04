@@ -11948,6 +11948,17 @@ export type CtwaAdRequestBody = {
      * Meta enhancement settings for single or attached ads, and defaults for creatives[]. An item replaces the entire map, including with an empty object.
      */
     creativeFeatures?: MetaCreativeFeatures;
+    /**
+     * Meta's "Ad includes media created or edited with AI" disclosure (the Ads Manager checkbox), stored on the creative as `generative_asset_spec.transparency_metadata.self_disclosure`, the same as on POST /v1/ads/create.
+     *
+     * - OPT_IN: checks it.
+     * - OPT_OUT: explicitly declares no AI media.
+     * - Omitted: leaves Meta's default.
+     *
+     * Top level only: applied to every creative this request builds (single, creatives[] and `adSetId` attach shapes). This sets the disclosure on the ad; whether and when the viewer-facing label renders is Meta's decision.
+     *
+     */
+    aiDisclosure?: 'OPT_IN' | 'OPT_OUT';
     tracking?: AdTracking;
     /**
      * Facebook or Instagram SocialAccount ID.
@@ -12594,6 +12605,18 @@ export type CtwaAdRequestBody = {
         [key: string]: (string | number);
     };
 };
+
+/**
+ * Meta's "Ad includes media created or edited with AI" disclosure (the Ads Manager checkbox), stored on the creative as `generative_asset_spec.transparency_metadata.self_disclosure`, the same as on POST /v1/ads/create.
+ *
+ * - OPT_IN: checks it.
+ * - OPT_OUT: explicitly declares no AI media.
+ * - Omitted: leaves Meta's default.
+ *
+ * Top level only: applied to every creative this request builds (single, creatives[] and `adSetId` attach shapes). This sets the disclosure on the ad; whether and when the viewer-facing label renders is Meta's decision.
+ *
+ */
+export type aiDisclosure = 'OPT_IN' | 'OPT_OUT';
 
 /**
  * Required unless `adSetId` is set or `existingCampaignId` names a campaign with a campaign budget. `lifetime` requires `endDate`.
@@ -82047,6 +82070,10 @@ export type GetAdBudgetResponse = ({
      * When Zernio last switched the account's campaigns back on after a pause.
      */
     resumedAt: (string) | null;
+    /**
+     * When the account was asked for.
+     */
+    createdAt?: string;
 } & ManagedAdAccountState)>;
     };
 });
@@ -84443,6 +84470,8 @@ export type CreateStandaloneAdData = {
         demandGen?: GoogleDemandGenInput;
         /**
          * Google Search, Microsoft Ads, and Amazon Sponsored Products (MANUAL campaigns) and Sponsored Brands. Keywords on the new ad group; entries are strings (BROAD) or { text, matchType }. Editable later via PUT /v1/ads/{adId} targeting.keywords.
+         *
+         * On Google, start a new campaign with 5 to 15 short, common terms (2 to 3 words) in broad match. Long, very specific phrases get too few searches for a new campaign's ads to show. Add narrower ones once the campaign has impressions.
          */
         keywords?: Array<KeywordEntry>;
         /**
