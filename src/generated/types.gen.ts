@@ -82702,6 +82702,10 @@ export type BoostPostData = {
          * and a boost's only button link is `linkUrl`, a website. Create the ad
          * with POST /v1/ads/create and `callToActionLink` instead.
          *
+         * **Meta** with `leadGenFormId`: the form's button, no `linkUrl` needed. One of
+         * `APPLY_NOW`, `DOWNLOAD`, `GET_QUOTE`, `LEARN_MORE`, `SIGN_UP`, `SUBSCRIBE`
+         * (400 otherwise); omitted is `SIGN_UP`.
+         *
          * **TikTok**: pass-through to `call_to_action` on the Spark Ad creative; the
          * platform validates the value. See TikTok's "Enumeration - Call-to-Action".
          *
@@ -82829,7 +82833,7 @@ export type BoostPostData = {
         /**
          * Lead Gen form ID to attach to the boosted ad's creative. REQUIRED when `goal` is `lead_generation`; ignored for other goals.
          *
-         * - Meta: the leadgen_forms ID (create one via POST /v1/ads/lead-forms).
+         * - Meta: the leadgen_forms ID (create one via POST /v1/ads/lead-forms). The ad set runs on the form, so `optimizationGoal: OFFSITE_CONVERSIONS`, sent or implied by `goal` `conversions` or `lead_conversion`, is a 400 on a new boost (Meta refuses it, 100/2446814); a "Website and instant forms" ad is made with POST /v1/ads/create.
          * - LinkedIn: the adForm ID (create one via POST /v1/ads/lead-forms with a LinkedIn account). The creative's `leadgenCallToAction.destination` is set to `urn:li:adForm:{id}`.
          * - Reddit: rejected with 400 on every goal (Reddit retired its native lead forms).
          */
