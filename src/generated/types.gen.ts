@@ -19749,7 +19749,7 @@ export type MetaPagePartner = {
  * Mapped to the creative's `asset_feed_spec` (`optimization_type: PLACEMENT`) + `asset_customization_rules`.
  *
  * - Each rule can pin one `headline`, `body` and `description`; omitted fields and unmatched placements use the request's top-level copy.
- * - Each rule's `placements` accepts the same fields as the top-level `placements` object. Meta enforces co-selection rules and returns an actionable error.
+ * - Each rule's `placements` accepts the same fields as the top-level `placements` object. A rule's positions get their publisher platform added when `publisherPlatforms` leaves it out (`instagramPositions` adds `instagram`); Meta's other co-selection rules come back as its own error.
  *
  * A block is all-image OR all-video, never mixed (Meta's asset_feed_spec carries one ad format). Exactly one catch-all default is required.
  *
@@ -84396,7 +84396,7 @@ export type CreateStandaloneAdData = {
          *
          * **Text.** Each rule can override `headline`, `body` and `description` with one string per field. Omitted fields and unmatched placements use the top-level copy; `linkUrl` and `callToAction` remain shared. Zernio emits labelled text with `optimization_type: PLACEMENT`. Multiple text options rotating within a placement are not supported by this input.
          *
-         * **Placements.** Each rule's `placements` accepts the same fields as the top-level `placements` object; Meta enforces co-selection rules and returns an actionable error.
+         * **Placements.** Each rule's `placements` accepts the same fields as the top-level `placements` object. A rule's positions get their publisher platform added when `publisherPlatforms` leaves it out (`instagramPositions` adds `instagram`); Meta's other co-selection rules come back as its own error.
          *
          * Meta controls text rendering by placement and format. Validation accepts these fields but does not prove that every field appears in delivery. Preview the ad, and put copy that must always be visible into the image or video itself.
          *
