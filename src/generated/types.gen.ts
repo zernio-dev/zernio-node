@@ -12450,7 +12450,7 @@ export type CtwaAdRequestBody = {
      *
      * Flat fields you also send are layered on top and win per key.
      *
-     * With rawTargeting present the US geo and `advantage_audience: 0` defaults are not injected, so include `targeting_automation` in it (or send `advantageAudience`), as Meta requires it on create.
+     * With rawTargeting present the US geo default is not injected. Meta requires `targeting_automation.advantage_audience` on create: when neither rawTargeting nor `advantageAudience` sets it, Zernio sends `advantage_audience: 0` (off).
      *
      */
     rawTargeting?: {
@@ -12459,7 +12459,7 @@ export type CtwaAdRequestBody = {
     /**
      * The id of a Meta saved audience on `adAccountId` (made in Ads Manager, listed by `GET /v1/ads/saved-audiences`). Its targeting is read live from Meta and used as `rawTargeting` for the new ad set, so flat targeting fields merge on top of it exactly as they do on `rawTargeting`.
      *
-     * Returns 404 when the id is not on the ad account, 400 `mutually_exclusive_fields` with `rawTargeting` or `savedTargetingId`, and 400 with `adSetId` (an existing ad set keeps its targeting). Meta requires `targeting_automation` on create: send `advantageAudience` when the saved audience does not carry it.
+     * Returns 404 when the id is not on the ad account, 400 `mutually_exclusive_fields` with `rawTargeting` or `savedTargetingId`, and 400 with `adSetId` (an existing ad set keeps its targeting). When the saved audience does not set `targeting_automation.advantage_audience`, Zernio sends 0 (off); send `advantageAudience` to turn it on.
      *
      */
     metaSavedAudienceId?: string;
@@ -82560,7 +82560,7 @@ export type BoostPostData = {
          * - The merge goes one level deep inside `geo_locations` and `excluded_geo_locations` (built sub-keys win; raw-only sub-keys such as `location_types` survive).
          * - Array values (`flexible_spec`, ...) are replaced as a whole key, never element-merged.
          *
-         * **`targeting_automation`.** When `rawTargeting` is present, Zernio no longer emits its usual `advantage_audience: 0` default, so it cannot clobber a `targeting_automation` in the raw spec. Meta requires `targeting_automation` on ad set creation: include it in the raw spec, or send `targeting.advantage_audience` (0/1 or false/true), merged over raw as `targeting_automation`.
+         * **`targeting_automation`.** A `targeting_automation.advantage_audience` in the raw spec is kept, and `targeting.advantage_audience` (0/1 or false/true) is merged over it. Meta requires the flag on ad set creation, so when neither sets it Zernio sends `advantage_audience: 0` (off).
          *
          */
         rawTargeting?: {
@@ -82571,7 +82571,7 @@ export type BoostPostData = {
          *
          * Its targeting is read live from Meta and used as `rawTargeting` for the ad set the boost creates, so `targeting` merges on top of it exactly as it does on `rawTargeting`. Also applied with `validateOnly`.
          *
-         * Returns 404 when the id is not on the ad account, 400 `mutually_exclusive_fields` with `rawTargeting`, and 400 with `adSetId` (an existing ad set keeps its targeting) or on another network. Meta requires `targeting_automation` on create: send `targeting.advantage_audience` when the saved audience does not carry it.
+         * Returns 404 when the id is not on the ad account, 400 `mutually_exclusive_fields` with `rawTargeting`, and 400 with `adSetId` (an existing ad set keeps its targeting) or on another network. When the saved audience does not set `targeting_automation.advantage_audience`, Zernio sends 0 (off); send `targeting.advantage_audience` to turn it on.
          *
          */
         metaSavedAudienceId?: string;
@@ -84089,7 +84089,7 @@ export type CreateStandaloneAdData = {
         /**
          * Meta only. The id of a Meta saved audience on `adAccountId` (made in Ads Manager, listed by `GET /v1/ads/saved-audiences`). Its targeting is read live from Meta and used as `rawTargeting` for the new ad set, so camelCase targeting fields merge on top of it exactly as they do on `rawTargeting`.
          *
-         * Returns 404 when the id is not on the ad account, 400 `mutually_exclusive_fields` with `rawTargeting` or `savedTargetingId`, and 400 on another network or with `adSetId` (an existing ad set keeps its targeting). Meta requires `targeting_automation` on create: send `advantageAudience` when the saved audience does not carry it.
+         * Returns 404 when the id is not on the ad account, 400 `mutually_exclusive_fields` with `rawTargeting` or `savedTargetingId`, and 400 on another network or with `adSetId` (an existing ad set keeps its targeting). When the saved audience does not set `targeting_automation.advantage_audience`, Zernio sends 0 (off); send `advantageAudience` to turn it on.
          *
          */
         metaSavedAudienceId?: string;
@@ -84104,9 +84104,9 @@ export type CreateStandaloneAdData = {
          *
          * - Inside `geo_locations` and `excluded_geo_locations` the merge goes one level deep: built sub-keys win, and raw-only sub-keys such as `location_types` survive alongside built `countries`.
          * - Array values (`flexible_spec`, ...) are replaced as a WHOLE key when the camelCase spec builds them, never element-merged.
-         * - With rawTargeting present, the defaults the camelCase builder normally injects (US geo, `targeting_automation.advantage_audience: 0`) are suppressed, so raw values are not clobbered.
+         * - With rawTargeting present, the US geo default the camelCase builder normally injects is suppressed, so raw values are not clobbered.
          *
-         * Include `targeting_automation` in the raw spec (or send `advantageAudience`), as Meta requires it on create. When cloning an EU campaign, also pass `dsaBeneficiary` / `dsaPayor` (separate fields, not part of targeting).
+         * Meta requires `targeting_automation.advantage_audience` on create: a value in the raw spec or `advantageAudience` is kept, otherwise Zernio sends 0 (off). When cloning an EU campaign, also pass `dsaBeneficiary` / `dsaPayor` (separate fields, not part of targeting).
          *
          */
         rawTargeting?: {
