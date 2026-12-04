@@ -18661,6 +18661,285 @@ export type ListedAccount = SocialAccount & {
 };
 
 /**
+ * One of your ad accounts by Zernio.
+ */
+export type ManagedAdAccount = {
+    /**
+     * The ad account by Zernio's id (`managedAdAccountId`).
+     */
+    id: string;
+    /**
+     * The ads account id to use with the other ads endpoints. Null until the account is open.
+     */
+    accountId: (string) | null;
+    platform: 'metaads' | 'googleads';
+    /**
+     * The ad account id on the network. Null until it is created.
+     */
+    platformAdAccountId: (string) | null;
+    status: ManagedAdAccountStatus;
+    /**
+     * Your own monthly spend cap on the account, in USD cents. Null when none.
+     */
+    monthlyCapCents: (number) | null;
+} & ManagedAdAccountState;
+
+export type platform16 = 'metaads' | 'googleads';
+
+/**
+ * Where an ad account by Zernio stands, with the sentence to show.
+ */
+export type ManagedAdAccountState = {
+    /**
+     * `requested` while it opens (see `waitingFor`), `open` once ads can run, `failed` when it could not be opened, `paused` while you paused it, `suspended` while the network disabled it, `settling` from a close until its final charge, `closed` after.
+     */
+    state: 'requested' | 'open' | 'failed' | 'paused' | 'suspended' | 'settling' | 'closed';
+    /**
+     * While `requested`: `enrollment` (the workspace's application is not approved yet), `capacity` (the network has no room for a new account yet) or `provisioning` (being created, usually minutes). Null otherwise.
+     */
+    waitingFor: ('enrollment' | 'capacity' | 'provisioning') | null;
+    /**
+     * The sentence to show. Null while open with nothing to say.
+     */
+    reason: (string) | null;
+    /**
+     * Same as `reason`.
+     */
+    message: (string) | null;
+    /**
+     * True when opening takes longer than usual; `message` says so.
+     */
+    takingLonger: boolean;
+    /**
+     * The network's own status of the account (for example `active`, `disabled`, `unsettled`). Null before the first check.
+     */
+    platformStatus: (string) | null;
+    /**
+     * When the final charge of a settling account runs.
+     */
+    settlesAt: (string) | null;
+    /**
+     * When Zernio closes the account for having no campaigns and no spend. Null unless you were warned.
+     */
+    closesUnusedAt: (string) | null;
+    /**
+     * Whether `POST /v1/ads/accounts/{accountId}/keep` works now: only while warned, once per account.
+     */
+    canKeep: boolean;
+    /**
+     * Whether `POST /v1/ads/accounts/{accountId}/pause` works now.
+     */
+    canPause: boolean;
+    /**
+     * Whether `POST /v1/ads/accounts/{accountId}/resume` works now.
+     */
+    canResume: boolean;
+};
+
+/**
+ * `requested` while it opens (see `waitingFor`), `open` once ads can run, `failed` when it could not be opened, `paused` while you paused it, `suspended` while the network disabled it, `settling` from a close until its final charge, `closed` after.
+ */
+export type state = 'requested' | 'open' | 'failed' | 'paused' | 'suspended' | 'settling' | 'closed';
+
+/**
+ * While `requested`: `enrollment` (the workspace's application is not approved yet), `capacity` (the network has no room for a new account yet) or `provisioning` (being created, usually minutes). Null otherwise.
+ */
+export type waitingFor = 'enrollment' | 'capacity' | 'provisioning';
+
+/**
+ * The account's internal status. Read `state` for what to show.
+ */
+export type ManagedAdAccountStatus = 'requested' | 'provisioning' | 'active' | 'paused_budget' | 'paused_policy' | 'paused_customer' | 'suspended' | 'settling' | 'closed' | 'failed';
+
+export type ManagedAdReviewState = {
+    adId: string;
+    status: 'pending' | 'approved' | 'rejected' | 'paused';
+    /**
+     * Why the ad did not pass or was paused.
+     */
+    reason: (string) | null;
+    /**
+     * `checking` while the automatic check runs (seconds to minutes), `staff_review` while a person checks it, then the decision: `passed`, `not_passed` or `paused`.
+     */
+    stage: 'checking' | 'staff_review' | 'passed' | 'not_passed' | 'paused';
+    /**
+     * The sentence to show.
+     */
+    message: string;
+    /**
+     * When a person should have checked the ad. Only on `staff_review`.
+     */
+    expectedBy: (string) | null;
+};
+
+export type status50 = 'pending' | 'approved' | 'rejected' | 'paused';
+
+/**
+ * `checking` while the automatic check runs (seconds to minutes), `staff_review` while a person checks it, then the decision: `passed`, `not_passed` or `paused`.
+ */
+export type stage2 = 'checking' | 'staff_review' | 'passed' | 'not_passed' | 'paused';
+
+/**
+ * The workspace's application for ad accounts by Zernio (Zernio-managed ad accounts), as the applicant sees it.
+ */
+export type ManagedAdsEnrollment = {
+    id: string;
+    /**
+     * `awaiting_email_verification` until the code emailed to `contactEmail` is confirmed (`POST /v1/ads/managed/enrollment/verify-email`). Then `approved` when the checks passed, or `pending` while Zernio reviews it. `rejected` gives `decisionReason`.
+     */
+    status: 'awaiting_email_verification' | 'pending' | 'approved' | 'rejected';
+    legalName: string;
+    website: string;
+    /**
+     * One of the industry ids `POST /v1/ads/managed/enrollment` accepts.
+     */
+    industry: string;
+    /**
+     * The tax id applied with: an EU VAT number, or the business's tax id elsewhere.
+     */
+    vatId: string;
+    /**
+     * Two-letter country code.
+     */
+    country: string;
+    /**
+     * Always `USD` for now.
+     */
+    currency: string;
+    contactName: string;
+    contactEmail: string;
+    contactEmailVerified: boolean;
+    /**
+     * When the latest confirmation code was sent (ISO 8601). Null once the email is confirmed.
+     */
+    contactEmailVerificationSentAt: (string) | null;
+    /**
+     * When the latest confirmation code expires (ISO 8601). Null once the email is confirmed.
+     */
+    contactEmailVerificationExpiresAt: (string) | null;
+    contactPhone: (string) | null;
+    /**
+     * The registered address. Null when none was sent; the workspace's billing address stands in.
+     */
+    registeredAddress: (string) | null;
+    /**
+     * Whether the company registration document is on file.
+     */
+    registrationDocumentUploaded: boolean;
+    /**
+     * Whether the photo ID of the business's authorized representative is on file.
+     */
+    representativeIdUploaded: boolean;
+    /**
+     * The Zernio fee on media spend the applicant accepted, in basis points (500 = 5%).
+     */
+    feeBps: number;
+    feeAcceptedAt: string;
+    /**
+     * Why the application was rejected. Null otherwise.
+     */
+    decisionReason: (string) | null;
+    decidedAt: (string) | null;
+    createdAt: string;
+};
+
+/**
+ * `awaiting_email_verification` until the code emailed to `contactEmail` is confirmed (`POST /v1/ads/managed/enrollment/verify-email`). Then `approved` when the checks passed, or `pending` while Zernio reviews it. `rejected` gives `decisionReason`.
+ */
+export type status51 = 'awaiting_email_verification' | 'pending' | 'approved' | 'rejected';
+
+/**
+ * The Merchant Center Zernio set up for a Google ad account by Zernio.
+ */
+export type ManagedMerchantCenter = {
+    merchantId: string;
+    websiteUrl: string;
+    /**
+     * `verify_website` until the website carries the meta tag or the DNS record, `linking` while Zernio finishes the setup, `ready` once products can be advertised.
+     */
+    status: 'verify_website' | 'linking' | 'ready';
+    /**
+     * Add either one to prove the website is yours, then call `POST .../merchant-center/check`.
+     */
+    verification: {
+        /**
+         * The meta tag to add to the website's home page.
+         */
+        metaTag?: (string) | null;
+        /**
+         * The DNS TXT record to add to the website's domain.
+         */
+        dnsTxt?: (string) | null;
+    };
+    /**
+     * Where Merchant Center reads the products.
+     */
+    feedUrl: string;
+    lastError: (string) | null;
+    /**
+     * Set when the connected store can carry the tag itself: opening `enableUrl` replaces the copy-paste step.
+     */
+    oneClick?: {
+        enableUrl?: string;
+    } | null;
+};
+
+/**
+ * `verify_website` until the website carries the meta tag or the DNS record, `linking` while Zernio finishes the setup, `ready` once products can be advertised.
+ */
+export type status52 = 'verify_website' | 'linking' | 'ready';
+
+/**
+ * The Facebook Page step of a Meta ad account by Zernio: the Page its ads run as, shared with Zernio's business portfolio. Always `none` on Google and until a Meta account is open.
+ */
+export type ManagedPageConnection = {
+    /**
+     * `approved` once ads can run as the Page; `pending` with the step left in `nextAction`.
+     */
+    status: 'none' | 'pending' | 'approved' | 'failed';
+    pageId: (string) | null;
+    /**
+     * The Instagram account linked to the Page, when there is one.
+     */
+    instagramAccountId: (string) | null;
+    /**
+     * What a `pending` share waits for. Null otherwise.
+     */
+    waitingFor: ('facebook_permission' | 'business_settings_approval' | 'page_portfolio') | null;
+    /**
+     * The one step left for a `pending` share. `type` is `reconnect_facebook` (reconnect the Facebook account `accountId`), `approve_in_business_settings` or `add_page_to_business_portfolio` (open `url`), or `create_business_portfolio` (send `request` with the customer's consent, `consent` being the sentence to show, or do it in Meta at `fallbackUrl`).
+     */
+    nextAction: {
+        type: 'reconnect_facebook' | 'approve_in_business_settings' | 'add_page_to_business_portfolio' | 'create_business_portfolio';
+        accountId?: string;
+        connect?: string;
+        url?: string;
+        request?: string;
+        consent?: string;
+        fallbackUrl?: string;
+    } | null;
+    failureReason: (string) | null;
+    approvedAt: (string) | null;
+    checkedAt: (string) | null;
+    /**
+     * Zernio chose the Page (the only one connected, or the one the account posts as most) rather than you naming it.
+     */
+    pickedAutomatically: boolean;
+};
+
+/**
+ * `approved` once ads can run as the Page; `pending` with the step left in `nextAction`.
+ */
+export type status53 = 'none' | 'pending' | 'approved' | 'failed';
+
+/**
+ * What a `pending` share waits for. Null otherwise.
+ */
+export type waitingFor2 = 'facebook_permission' | 'business_settings_approval' | 'page_portfolio';
+
+export type type27 = 'reconnect_facebook' | 'approve_in_business_settings' | 'add_page_to_business_portfolio' | 'create_business_portfolio';
+
+/**
  * MIME type of the file to upload. Rejected with a 400 (INVALID_FIELD_VALUE on contentType) when it is not one of these values, so generic types such as application/octet-stream are not accepted here.
  */
 export type MediaContentType = 'image/jpeg' | 'image/jpg' | 'image/png' | 'image/webp' | 'image/gif' | 'video/mp4' | 'video/mpeg' | 'video/quicktime' | 'video/avi' | 'video/x-msvideo' | 'video/webm' | 'video/x-m4v' | 'application/pdf' | 'audio/mpeg' | 'audio/mp4' | 'audio/aac' | 'audio/ogg' | 'audio/wav' | 'audio/webm' | 'audio/x-m4a' | 'application/x-subrip' | 'text/vtt';
@@ -18752,7 +19031,7 @@ export type MediaItem = {
 /**
  * Optional when the item names a connected file (`fileId`): inferred from the file's MIME type.
  */
-export type type27 = 'image' | 'video' | 'gif' | 'document';
+export type type28 = 'image' | 'video' | 'gif' | 'document';
 
 export type MediaSubtitle = {
     /**
@@ -19840,7 +20119,7 @@ export type OAuthApp = {
 /**
  * `ok`: the platform accepted the keys at the last check. `unchecked`: the check could not reach a verdict (see lastError). `invalid`: the platform rejected the keys; connects and token refreshes through this app will fail until the secret is rotated.
  */
-export type status50 = 'ok' | 'unchecked' | 'invalid';
+export type status54 = 'ok' | 'unchecked' | 'invalid';
 
 export type OAuthAppSetup = {
     platform: string;
@@ -19865,6 +20144,81 @@ export type OAuthAppSetup = {
  * The webhook object to configure.
  */
 export type OAuthAppWebhookObject = 'page' | 'instagram';
+
+/**
+ * The answer to opening an ad account by Zernio. `conversions` only with `state: open`; `waitingFor`, `takingLonger`, `message` and `enrollment` only with `state: requested`.
+ */
+export type OpenedManagedAdAccount = {
+    state: 'open' | 'requested';
+    account: {
+        /**
+         * The ad account by Zernio's id (`managedAdAccountId`).
+         */
+        id: string;
+        /**
+         * The ads account id to use with the other ads endpoints. Null until the account is open.
+         */
+        accountId: (string) | null;
+        platform: 'metaads' | 'googleads';
+        /**
+         * The ad account id on the network. Null until it is created.
+         */
+        adAccountId: (string) | null;
+        name: string;
+        status: ManagedAdAccountStatus;
+        currency: string;
+        timeZone: string;
+        /**
+         * The Zernio fee on media spend, in basis points (500 = 5%).
+         */
+        feeBps: number;
+        createdAt: string;
+        pageConnection: ManagedPageConnection;
+    };
+    /**
+     * Always true.
+     */
+    managedByZernio: boolean;
+    /**
+     * Whether Zernio connected the profile's conversion tracking to the new account.
+     */
+    conversions?: {
+        state?: 'connected' | 'needs_tag' | 'not_connected';
+        automatic?: boolean;
+        destinations?: Array<{
+            destinationId?: string;
+            eventNames?: Array<(string)> | null;
+        }>;
+        /**
+         * With `not_connected`: why.
+         */
+        reason?: string;
+    };
+    /**
+     * `enrollment`: the workspace's application is not approved yet. `capacity`: the network has no room for a new account yet. `provisioning`: being created, usually minutes.
+     */
+    waitingFor?: 'enrollment' | 'capacity' | 'provisioning';
+    /**
+     * True when opening takes longer than usual; `message` says so.
+     */
+    takingLonger?: boolean;
+    /**
+     * The sentence to show.
+     */
+    message?: string;
+    enrollment?: {
+        /**
+         * The application's status, null before applying.
+         */
+        status?: (string) | null;
+        /**
+         * Where to apply: `POST /v1/ads/managed/enrollment`.
+         */
+        apply?: string;
+    };
+};
+
+export type state2 = 'open' | 'requested';
 
 export type OpenHours = Array<{
     /**
@@ -19916,9 +20270,9 @@ export type OrgConnection = {
     };
 };
 
-export type status51 = 'pending' | 'active' | 'revoked';
+export type status55 = 'pending' | 'active' | 'revoked';
 
-export type type28 = 'google_domain_wide_delegation' | 'microsoft_admin_consent';
+export type type29 = 'google_domain_wide_delegation' | 'microsoft_admin_consent';
 
 /**
  * A number you bought or ported. Null fields are omitted, except `socialAccountId` and `ownerAccountId`. Credentials stored for the number (such as the SIP digest password) are never returned; `sipAuthUsername` is the only SIP credential field exposed.
@@ -20107,7 +20461,7 @@ export type OwnedPhoneNumber = {
     }>;
 };
 
-export type status52 = 'pending_payment' | 'pending_regulatory' | 'regulatory_declined' | 'provisioning' | 'verifying' | 'active' | 'suspended' | 'releasing' | 'released';
+export type status56 = 'pending_payment' | 'pending_regulatory' | 'regulatory_declined' | 'provisioning' | 'verifying' | 'active' | 'suspended' | 'releasing' | 'released';
 
 export type metaVerificationStatus = 'pending' | 'code_requested' | 'verified' | 'expired';
 
@@ -20280,7 +20634,7 @@ export type PayoutBatch = {
 /**
  * `awaiting_payment` until the card charge succeeds (3D Secure included); `paying` during the 7-day card hold and while transfers go out; then `paid`, `partially_failed` (some items failed or were skipped), `failed` (the card was declined, or none paid) or `expired` (the payment was cancelled unpaid, every amount is payable again).
  */
-export type status53 = 'awaiting_payment' | 'paying' | 'paid' | 'partially_failed' | 'failed' | 'expired';
+export type status57 = 'awaiting_payment' | 'paying' | 'paid' | 'partially_failed' | 'failed' | 'expired';
 
 export type method4 = 'card';
 
@@ -20323,7 +20677,7 @@ export type PayoutBatchItem = {
 /**
  * `skipped`: payout setup not finished, or the card payment never completed. `failed`: Stripe refused the transfer. `refunded`: failed or skipped after the card hold; its payout, fee and VAT on the fee went back to the card through a credit note. The amount is payable again in every case.
  */
-export type status54 = 'pending' | 'paid' | 'failed' | 'skipped' | 'refunded';
+export type status58 = 'pending' | 'paid' | 'failed' | 'skipped' | 'refunded';
 
 export type PhoneNumberStockWatch = {
     id: string;
@@ -20441,7 +20795,7 @@ export type PlatformAnalytics = {
     isOwner?: (boolean) | null;
 };
 
-export type status55 = 'published' | 'failed';
+export type status59 = 'published' | 'failed';
 
 /**
  * Sync state of analytics for this platform
@@ -20667,7 +21021,7 @@ export type PortfolioBidStrategy = {
     targetImpressionShare?: (GoogleTargetImpressionShare | null);
 };
 
-export type type29 = 'TARGET_CPA' | 'TARGET_ROAS' | 'MAXIMIZE_CONVERSIONS' | 'MAXIMIZE_CONVERSION_VALUE' | 'TARGET_IMPRESSION_SHARE';
+export type type30 = 'TARGET_CPA' | 'TARGET_ROAS' | 'MAXIMIZE_CONVERSIONS' | 'MAXIMIZE_CONVERSION_VALUE' | 'TARGET_IMPRESSION_SHARE';
 
 export type Post = {
     _id?: string;
@@ -20739,7 +21093,7 @@ export type Post = {
 /**
  * `cancelled` is set by POST /v1/posts/{postId}/unpublish once every platform entry has been removed from its platform (a post with published entries left becomes `partial`); cancelled posts can be edited and rescheduled like drafts. `pending_approval` (set by `requiresApproval: true`) never publishes until POST /v1/posts/{postId}/review approves it.
  */
-export type status56 = 'draft' | 'pending_approval' | 'scheduled' | 'publishing' | 'published' | 'partial' | 'failed' | 'cancelled';
+export type status60 = 'draft' | 'pending_approval' | 'scheduled' | 'publishing' | 'published' | 'partial' | 'failed' | 'cancelled';
 
 export type visibility5 = 'public' | 'private' | 'unlisted';
 
@@ -21438,7 +21792,7 @@ export type Product = {
     publishedAt?: (string) | null;
 };
 
-export type status57 = 'active' | 'draft' | 'archived';
+export type status61 = 'active' | 'draft' | 'archived';
 
 export type ProductImage = {
     url?: string;
@@ -21738,7 +22092,7 @@ export type RcsAgent = {
     createdAt?: string;
 };
 
-export type status58 = 'requested' | 'changes_requested' | 'brand_vetting' | 'agent_review' | 'testing' | 'launch_review' | 'launching' | 'live' | 'rejected' | 'deactivated';
+export type status62 = 'requested' | 'changes_requested' | 'brand_vetting' | 'agent_review' | 'testing' | 'launch_review' | 'launching' | 'live' | 'rejected' | 'deactivated';
 
 export type useCase = 'MULTI_USE' | 'PROMOTIONAL' | 'TRANSACTIONAL' | 'OTP';
 
@@ -21790,7 +22144,7 @@ export type RcsBrand = RcsBrandInput & {
 /**
  * draft = not filed yet (still editable).
  */
-export type status59 = 'draft' | 'vetting' | 'verified' | 'rejected';
+export type status63 = 'draft' | 'vetting' | 'verified' | 'rejected';
 
 export type RcsBrandInput = {
     displayName: string;
@@ -21877,7 +22231,7 @@ export type RcsCarrierApproval = {
 
 export type scope3 = 'carrier' | 'hub' | 'bot';
 
-export type status60 = 'PENDING' | 'SUBMITTED' | 'APPROVED' | 'REJECTED';
+export type status64 = 'PENDING' | 'SUBMITTED' | 'APPROVED' | 'REJECTED';
 
 /**
  * Message content. `suggestions` (max 11) render as chips under the message.
@@ -21903,7 +22257,7 @@ export type RcsContent = {
     suggestions?: Array<RcsSuggestion>;
 };
 
-export type type30 = 'text';
+export type type31 = 'text';
 
 export type orientation = 'VERTICAL' | 'HORIZONTAL';
 
@@ -22016,7 +22370,7 @@ export type RcsSuggestion = {
     postbackData?: string;
 };
 
-export type type31 = 'reply';
+export type type32 = 'reply';
 
 export type application = 'BROWSER' | 'WEBVIEW';
 
@@ -22378,7 +22732,7 @@ export type ReviewWebhookReview = {
 /**
  * Platform the review originated on (Google Business Profile or Facebook Pages).
  */
-export type platform16 = 'googlebusiness' | 'facebook';
+export type platform17 = 'googlebusiness' | 'facebook';
 
 /**
  * Facebook only. Whether the reviewer recommended the Page.
@@ -22485,7 +22839,7 @@ export type SalesforceSettings = {
     reportOpportunitiesToAds: boolean;
 };
 
-export type platform17 = 'salesforce';
+export type platform18 = 'salesforce';
 
 /**
  * Whether the org was connected through login.salesforce.com or test.salesforce.com.
@@ -22513,7 +22867,7 @@ export type SalesSettings = {
     forwardSalesSince: (string) | null;
 };
 
-export type platform18 = 'paddle' | 'whopads' | 'chargebee';
+export type platform19 = 'paddle' | 'whopads' | 'chargebee';
 
 /**
  * One check of a scheduled automation.
@@ -22615,7 +22969,7 @@ export type ScheduledEmail = {
     createdAt?: string;
 };
 
-export type status61 = 'scheduled' | 'sending' | 'sent' | 'failed' | 'cancelled';
+export type status65 = 'scheduled' | 'sending' | 'sent' | 'failed' | 'cancelled';
 
 export type SendEmailRequest = {
     accountId: string;
@@ -23002,7 +23356,7 @@ export type SocialAccount = {
     };
 };
 
-export type platform19 = 'tiktok' | 'instagram' | 'facebook' | 'youtube' | 'linkedin' | 'twitter' | 'threads' | 'pinterest' | 'reddit' | 'bluesky' | 'googlebusiness' | 'telegram' | 'snapchat' | 'discord' | 'slack' | 'whatsapp' | 'shopify' | 'wordpress' | 'wix' | 'linkedinads' | 'metaads' | 'pinterestads' | 'tiktokads' | 'xads' | 'googleads' | 'openaiads' | 'redditads' | 'sms' | 'phone' | 'rcs' | 'whopads' | 'applovinads' | 'snapchatads' | 'taboolaads' | 'outbrainads' | 'klaviyo' | 'attentive' | 'mailchimp' | 'customendpoint' | 'impact' | 'awin' | 'google' | 'microsoft' | 'imap' | 'hubspot' | 'salesforce' | 'webflow' | 'googleanalytics' | 'imessage' | 'tiktokshop' | 'microsoftads' | 'line' | 'wechat' | 'googletagmanager' | 'stripe' | 'paddle' | 'chargebee' | 'googlesearchconsole' | 'campaignmanager360' | 'tradedeskads' | 'tradedeskdsp' | 'amazonads' | 'gohighlevel';
+export type platform20 = 'tiktok' | 'instagram' | 'facebook' | 'youtube' | 'linkedin' | 'twitter' | 'threads' | 'pinterest' | 'reddit' | 'bluesky' | 'googlebusiness' | 'telegram' | 'snapchat' | 'discord' | 'slack' | 'whatsapp' | 'shopify' | 'wordpress' | 'wix' | 'linkedinads' | 'metaads' | 'pinterestads' | 'tiktokads' | 'xads' | 'googleads' | 'openaiads' | 'redditads' | 'sms' | 'phone' | 'rcs' | 'whopads' | 'applovinads' | 'snapchatads' | 'taboolaads' | 'outbrainads' | 'klaviyo' | 'attentive' | 'mailchimp' | 'customendpoint' | 'impact' | 'awin' | 'google' | 'microsoft' | 'imap' | 'hubspot' | 'salesforce' | 'webflow' | 'googleanalytics' | 'imessage' | 'tiktokshop' | 'microsoftads' | 'line' | 'wechat' | 'googletagmanager' | 'stripe' | 'paddle' | 'chargebee' | 'googlesearchconsole' | 'campaignmanager360' | 'tradedeskads' | 'tradedeskdsp' | 'amazonads' | 'gohighlevel';
 
 /**
  * TikTok accounts only. The account type TikTok reported when the account was connected.
@@ -23189,7 +23543,7 @@ export type StagedAdChange = {
 /**
  * Which write was staged: a status route, an update route (campaign, ad set, ad), the campaign targeting route or a create route. `operation` is any other ads write, staged as its request and named by `request`. It has no live read, so its diff shows the sent values only.
  */
-export type type32 = 'campaign_status' | 'ad_set_status' | 'ad_status' | 'campaign_update' | 'ad_set_update' | 'ad_update' | 'campaign_targeting' | 'ad_create' | 'campaign_create' | 'ad_set_create' | 'operation';
+export type type33 = 'campaign_status' | 'ad_set_status' | 'ad_status' | 'campaign_update' | 'ad_set_update' | 'ad_update' | 'campaign_targeting' | 'ad_create' | 'campaign_create' | 'ad_set_create' | 'operation';
 
 /**
  * The operationId of the staged write. Every write in this list accepts `stage: true` in its body, or `?stage=true` when it has no body.
@@ -23205,7 +23559,7 @@ export type method5 = 'POST' | 'PUT' | 'PATCH' | 'DELETE';
  * - `failed`: not applied. `error` says why.
  *
  */
-export type status62 = 'staged' | 'confirming' | 'confirmed' | 'failed';
+export type status66 = 'staged' | 'confirming' | 'confirmed' | 'failed';
 
 /**
  * A staged or failed ad change as the list returns it: what it targets and who staged it, without the diff.
@@ -23279,7 +23633,7 @@ export type StagedAdChangeSummary = {
 /**
  * The status the list was asked for.
  */
-export type status63 = 'staged' | 'failed';
+export type status67 = 'staged' | 'failed';
 
 export type StoredEvent = {
     eventId?: string;
@@ -23370,8 +23724,6 @@ export type StoredEvent = {
      */
     counted?: boolean;
 };
-
-export type platform20 = 'googleads' | 'metaads';
 
 /**
  * `google_click`: the click behind `clickIds.gclid`. `zernio_tag`: the `zrn` ad. `matched`: the campaign Zernio matched the event to. `utm`: only its `utm_campaign`, as `name`.
@@ -23549,7 +23901,7 @@ export type SupportRun = {
 /**
  * queued and running are in progress. needs_human means the assistant handed the question to a person instead of answering; when `supportTicket` is set, a Zernio teammate has been notified and will follow up by email.
  */
-export type status64 = 'queued' | 'running' | 'completed' | 'needs_human' | 'failed';
+export type status68 = 'queued' | 'running' | 'completed' | 'needs_human' | 'failed';
 
 /**
  * Why the run stopped. Null while it is in progress.
@@ -24556,14 +24908,14 @@ export type TrackingSite = {
 /**
  * `paused` while the workspace is over its free website events for the month with no payment method: the site records nothing until one is added.
  */
-export type status65 = 'active' | 'paused' | 'removing';
+export type status69 = 'active' | 'paused' | 'removing';
 
 /**
  * How the tag is installed. `snippet` means you paste it.
  */
 export type method7 = 'shopify' | 'wordpress' | 'wix' | 'webflow' | 'snippet';
 
-export type type33 = 'CNAME';
+export type type34 = 'CNAME';
 
 /**
  * How a visitor with no consent signal is treated. `eu_opt_in` (default): no consent in the EU, UK and other countries that require it, consent elsewhere. `opt_in`: no consent anywhere. `opt_out`: consent everywhere.
@@ -24887,7 +25239,7 @@ export type TrackingWindow = {
     } | null;
 };
 
-export type status66 = 'open' | 'completing' | 'completed' | 'cancelled';
+export type status70 = 'open' | 'completing' | 'completed' | 'cancelled';
 
 /**
  * How the window closed. Null while it is open.
@@ -24981,7 +25333,7 @@ export type purpose = 'balance' | 'payout_batch';
 /**
  * `pending` until the card is charged (or 3D Secure is finished) and credited. `expired` means it ended unpaid: cancelled, or 3D Secure left unfinished for 30 minutes. Only `pending` counts toward pendingTopupCents.
  */
-export type status67 = 'pending' | 'succeeded' | 'failed' | 'expired';
+export type status71 = 'pending' | 'succeeded' | 'failed' | 'expired';
 
 export type TreasuryTransfer = {
     id?: string;
@@ -25022,7 +25374,7 @@ export type TreasuryTransfer = {
 
 export type destinationType = 'creator' | 'ad_account';
 
-export type status68 = 'pending' | 'paid' | 'failed' | 'reversed';
+export type status72 = 'pending' | 'paid' | 'failed' | 'reversed';
 
 /**
  * X-specific post options. The article field creates a long-form X Article and is mutually exclusive with tweet media and tweet-only options. Geo-restriction applies at the media level: media is hidden outside the specified countries while tweet text remains visible.
@@ -25219,7 +25571,7 @@ export type UploadedFile = {
     mimeType?: string;
 };
 
-export type type34 = 'image' | 'video' | 'document';
+export type type35 = 'image' | 'video' | 'document';
 
 export type UploadTokenResponse = {
     token?: string;
@@ -25228,7 +25580,7 @@ export type UploadTokenResponse = {
     status?: 'pending' | 'completed' | 'expired';
 };
 
-export type status69 = 'pending' | 'completed' | 'expired';
+export type status73 = 'pending' | 'completed' | 'expired';
 
 export type UploadTokenStatusResponse = {
     token?: string;
@@ -25796,7 +26148,7 @@ export type Verification = {
     resend?: boolean;
 };
 
-export type status70 = 'pending' | 'approved' | 'expired' | 'max_attempts_reached' | 'canceled' | 'delivery_failed';
+export type status74 = 'pending' | 'approved' | 'expired' | 'max_attempts_reached' | 'canceled' | 'delivery_failed';
 
 export type channel6 = 'sms' | 'whatsapp';
 
@@ -26055,7 +26407,7 @@ export type WebhookLog = {
 /**
  * Delivery outcome
  */
-export type status71 = 'success' | 'failed';
+export type status75 = 'success' | 'failed';
 
 /**
  * Webhook payload for `account.ads.initial_sync_completed` events.
@@ -26173,7 +26525,7 @@ export type event = 'account.ads.initial_sync_completed';
 /**
  * Overall outcome of the initial sync.
  */
-export type status72 = 'success' | 'failure';
+export type status76 = 'success' | 'failure';
 
 /**
  * Stable category for UX branching. New values may be added; existing ones are stable.
@@ -26511,7 +26863,7 @@ export type event7 = 'account.privacy_request';
  *
  * shop_redact: erase the data you hold about the whole shop. Sent 48 hours after the merchant uninstalled the app.
  */
-export type type35 = 'customer_data_request' | 'customer_redact' | 'shop_redact';
+export type type36 = 'customer_data_request' | 'customer_redact' | 'shop_redact';
 
 /**
  * Webhook payload for account.rate_limited: a mailbox entered a sending cooldown.
@@ -26915,7 +27267,7 @@ export type WebhookPayloadAdReview = {
 
 export type event14 = 'ad.review.approved' | 'ad.review.rejected';
 
-export type status73 = 'approved' | 'rejected';
+export type status77 = 'approved' | 'rejected';
 
 /**
  * Webhook payload for the `ad_rule.triggered` event.
@@ -27510,7 +27862,7 @@ export type event20 = 'ad.video.processed';
 /**
  * `ready`: usable as `video.id` on the create endpoints. `error`: Meta could not process it; upload again.
  */
-export type status74 = 'ready' | 'error';
+export type status78 = 'ready' | 'error';
 
 /**
  * Webhook payload for `analytics.synced`. Fired once per connected account each time its analytics sync cycle completes successfully. Poll-driven (roughly hourly per account), not real-time, and never fired for a skipped or failed cycle.
@@ -27663,7 +28015,7 @@ export type WebhookPayloadAutomationAction = {
 
 export type event23 = 'automation.action.applied' | 'automation.action.failed' | 'automation.action.unknown';
 
-export type status75 = 'applied' | 'skipped' | 'failed' | 'unknown';
+export type status79 = 'applied' | 'skipped' | 'failed' | 'unknown';
 
 /**
  * Webhook payload for `automation.alert.opened`, `automation.alert.escalated` and `automation.alert.resolved`: an alert episode of an automation with a lifecycle (an ad rule's `lifecycle`).
@@ -29176,7 +29528,7 @@ export type WebhookPayloadCommerceOrder = {
 
 export type event48 = 'commerce.order.created' | 'commerce.order.updated' | 'commerce.order.refunded';
 
-export type type36 = 'order';
+export type type37 = 'order';
 
 export type WebhookPayloadCommerceProduct = {
     /**
@@ -29223,7 +29575,7 @@ export type WebhookPayloadCommerceProduct = {
 
 export type event49 = 'commerce.product.created' | 'commerce.product.updated' | 'commerce.product.deleted';
 
-export type type37 = 'product';
+export type type38 = 'product';
 
 /**
  * Webhook payload for contact.updated and contact.deleted, fired after a provider contacts sync (Google Contacts, Outlook) changed a contact. contact.updated also fires after a WhatsApp coexistence address-book change (WhatsApp never fires contact.deleted). Read the contact with `GET /v1/contacts/{id}`.
@@ -29656,7 +30008,7 @@ export type event57 = 'email.bounced';
 /**
  * `hard`: 5.x.x, the address does not take mail. `soft`: 4.x.x, a temporary refusal the sending server gave up on. `undetermined`: the report gave no status.
  */
-export type type38 = 'hard' | 'soft' | 'undetermined';
+export type type39 = 'hard' | 'soft' | 'undetermined';
 
 export type category2 = 'user_unknown' | 'mailbox_full' | 'domain_not_found' | 'policy_blocked' | 'spam_blocked' | 'blocklisted' | 'message_too_large' | 'content_rejected' | 'auth_failure' | 'rate_limited' | 'other';
 
@@ -30259,7 +30611,7 @@ export type platform26 = 'instagram' | 'facebook' | 'linkedin';
 /**
  * Null on LinkedIn.
  */
-export type type39 = 'caption' | 'post' | 'comment';
+export type type40 = 'caption' | 'post' | 'comment';
 
 /**
  * Webhook payload for message received events
@@ -31533,7 +31885,7 @@ export type event75 = 'notification.sent';
  */
 export type category3 = 'postFailures' | 'accountIssues' | 'securityAlerts';
 
-export type type40 = 'post_failed' | 'account_disconnected' | 'conversions_failing' | 'api_key_handed_over' | 'whatsapp_inbound_lost';
+export type type41 = 'post_failed' | 'account_disconnected' | 'conversions_failing' | 'api_key_handed_over' | 'whatsapp_inbound_lost';
 
 /**
  * Webhook payload for phone_number.stock_available events
@@ -31844,7 +32196,7 @@ export type event79 = 'post.platform.published' | 'post.platform.failed' | 'post
 /**
  * Terminal status this event fires on. Matches the event suffix.
  */
-export type status76 = 'published' | 'failed' | 'deleted';
+export type status80 = 'published' | 'failed' | 'deleted';
 
 /**
  * Webhook payload for `post.tracking_completed`. Fired once when a post's tracking window ends and its final analytics read has run.
@@ -32489,7 +32841,7 @@ export type event92 = 'whatsapp.account.name_status_updated';
 /**
  * Normalized from Meta's `decision` (REJECTED -> DECLINED, DEFERRED -> PENDING_REVIEW; the review is still open on DEFERRED, not a rejection).
  */
-export type status77 = 'APPROVED' | 'DECLINED' | 'PENDING_REVIEW';
+export type status81 = 'APPROVED' | 'DECLINED' | 'PENDING_REVIEW';
 
 /**
  * Webhook payload for `whatsapp.account.quality_updated`. Fired when a connected
@@ -32631,7 +32983,7 @@ export type event94 = 'whatsapp.account.status_updated';
 /**
  * `active` only on a reinstatement (DISABLED_UPDATE with ban state REINSTATE).
  */
-export type status78 = 'restricted' | 'active';
+export type status82 = 'restricted' | 'active';
 
 /**
  * Webhook payload for the `whatsapp.contact.identity_changed` event. Fired when
@@ -32859,7 +33211,7 @@ export type event97 = 'whatsapp.template.status_updated';
  * request before the template is actually removed.
  *
  */
-export type status79 = 'APPROVED' | 'REJECTED' | 'PENDING' | 'PAUSED' | 'DISABLED' | 'IN_APPEAL' | 'PENDING_DELETION';
+export type status83 = 'APPROVED' | 'REJECTED' | 'PENDING' | 'PAUSED' | 'DISABLED' | 'IN_APPEAL' | 'PENDING_DELETION';
 
 export type WebhookPayloadWorkflowRun = {
     /**
@@ -32927,7 +33279,7 @@ export type event98 = 'workflow.run.started' | 'workflow.run.completed' | 'workf
 /**
  * running on workflow.run.started; completed or exited (ended on purpose before the last node, e.g. a handoff) on workflow.run.completed; failed on workflow.run.failed.
  */
-export type status80 = 'running' | 'waiting' | 'completed' | 'exited' | 'failed';
+export type status84 = 'running' | 'waiting' | 'completed' | 'exited' | 'failed';
 
 /**
  * The profiles this event belongs to, each with the externalId you set on it (null when none is set). Use it to route the event to your tenant without storing Zernio profile ids.
@@ -33213,7 +33565,7 @@ export type WhatsAppTemplateButton = {
     navigate_screen?: string;
 };
 
-export type type41 = 'quick_reply' | 'url' | 'phone_number' | 'otp' | 'copy_code' | 'flow' | 'mpm' | 'catalog';
+export type type42 = 'quick_reply' | 'url' | 'phone_number' | 'otp' | 'copy_code' | 'flow' | 'mpm' | 'catalog';
 
 /**
  * Required when type is otp
@@ -33255,7 +33607,7 @@ export type WhatsAppTemplateLookupError = {
     };
 };
 
-export type type42 = 'platform_error';
+export type type43 = 'platform_error';
 
 export type code7 = 'platform_api_error';
 
@@ -33341,7 +33693,7 @@ export type WorkflowExecutionEvent = {
 
 export type action3 = 'execution_started' | 'execution_completed' | 'execution_exited' | 'execution_paused' | 'execution_resumed' | 'node_started' | 'node_completed' | 'node_failed' | 'node_skipped';
 
-export type status81 = 'success' | 'failed' | 'pending';
+export type status85 = 'success' | 'failed' | 'pending';
 
 /**
  * A node in a workflow graph. `config` shape depends on `type`.
@@ -33552,7 +33904,7 @@ export type WorkflowNode = {
  * integrations (webhook, hubspot_upsert_contact, salesforce_upsert_contact, gohighlevel_upsert_contact, crm_upsert_deal, crm_add_note, crm_create_task, ai, agent, handoff, start_call).
  *
  */
-export type type43 = 'trigger' | 'send_message' | 'reply_to_comment' | 'wait_for_reply' | 'condition' | 'set_variable' | 'delay' | 'webhook' | 'hubspot_upsert_contact' | 'salesforce_upsert_contact' | 'gohighlevel_upsert_contact' | 'crm_upsert_deal' | 'crm_add_note' | 'crm_create_task' | 'ai' | 'agent' | 'handoff' | 'start_call' | 'a_b_split' | 'set_field' | 'enroll_sequence' | 'add_tag' | 'remove_tag' | 'end';
+export type type44 = 'trigger' | 'send_message' | 'reply_to_comment' | 'wait_for_reply' | 'condition' | 'set_variable' | 'delay' | 'webhook' | 'hubspot_upsert_contact' | 'salesforce_upsert_contact' | 'gohighlevel_upsert_contact' | 'crm_upsert_deal' | 'crm_add_note' | 'crm_create_task' | 'ai' | 'agent' | 'handoff' | 'start_call' | 'a_b_split' | 'set_field' | 'enroll_sequence' | 'add_tag' | 'remove_tag' | 'end';
 
 export type Workspace = {
     id?: string;
@@ -33727,7 +34079,7 @@ export type XArticleBlock = {
     entity_ranges?: Array<XArticleEntityRange>;
 };
 
-export type type44 = 'unstyled' | 'header-one' | 'header-two' | 'header-three' | 'unordered-list-item' | 'ordered-list-item' | 'blockquote' | 'atomic';
+export type type45 = 'unstyled' | 'header-one' | 'header-two' | 'header-three' | 'unordered-list-item' | 'ordered-list-item' | 'blockquote' | 'atomic';
 
 /**
  * X's snake_case content-state shape. Standard DraftJS camelCase fields such as entityMap, inlineStyleRanges, and entityRanges are rejected.
@@ -33806,7 +34158,7 @@ export type XArticleEntity = {
 
 export type mutability = 'immutable' | 'mutable' | 'segmented';
 
-export type type45 = 'divider' | 'latex';
+export type type46 = 'divider' | 'latex';
 
 /**
  * The referenced entity must exist, and offset plus length must not exceed the containing block's text length.
@@ -36691,6 +37043,34 @@ export type PreviewTopupError = (ErrorResponse | {
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
 });
+
+export type CreateHostedTopupData = {
+    body: {
+        /**
+         * One per payment attempt. Resend the same body with the same key to read where it stands.
+         */
+        fundingKey: string;
+        /**
+         * Amount to credit to your balance, in cents: $5 to $100,000. Tax is charged on top.
+         */
+        amountCents: number;
+        /**
+         * The `totalCents` from `POST /v1/balance/top-ups/preview`.
+         */
+        expectedTotalCents: number;
+    };
+};
+
+export type CreateHostedTopupResponse = ({
+    topupId: string;
+    status: 'processing' | 'paid' | 'credited' | 'requires_action';
+    /**
+     * Stripe's page to pay on. Null once the top-up is credited, or while its invoice is still being made.
+     */
+    pageUrl: (string) | null;
+});
+
+export type CreateHostedTopupError = (ErrorResponse);
 
 export type GetTopupReceiptData = {
     path: {
@@ -42996,6 +43376,239 @@ export type ConnectAdsError = (unknown | ErrorResponse | {
          */
         effective_account_limit?: number;
     };
+});
+
+export type CreateZernioManagedAdAccountData = {
+    body: {
+        /**
+         * The profile to open the account in.
+         */
+        profileId: string;
+        /**
+         * IANA time zone of the account, for example `Europe/Madrid`. Days of spend are counted in it.
+         */
+        timeZone: string;
+        /**
+         * The legal name of the business the ads are for.
+         */
+        customerLegalName: string;
+        /**
+         * The account's name.
+         */
+        name?: string;
+        /**
+         * Meta: the numeric id of your Facebook Page the ads are for.
+         */
+        endAdvertiserId?: string;
+        /**
+         * Meta: who pays for the ads, as the EU Digital Services Act asks.
+         */
+        dsaPayor?: string;
+        /**
+         * Where account alerts are emailed.
+         */
+        alertEmail?: string;
+    };
+    headers?: {
+        /**
+         * Optional client-generated unique key (e.g. a UUID) that makes retries safe.
+         *
+         * - Same key + same body: replays the original response.
+         * - Same key + different body: 422.
+         * - Key still processing: 409.
+         *
+         * A request cut off mid-handler (e.g. by a function timeout) can leave its key in progress, answering 409 until the key expires after 24 hours.
+         *
+         * On the Ads create, boost and duplicate endpoints, a same-body retry runs again once the cut-off request started more than 15 minutes ago.
+         *
+         */
+        'Idempotency-Key'?: string;
+    };
+    path: {
+        platform: 'metaads' | 'googleads';
+    };
+};
+
+export type CreateZernioManagedAdAccountResponse = (OpenedManagedAdAccount);
+
+export type CreateZernioManagedAdAccountError = (ErrorResponse | {
+    error?: string;
+} | unknown);
+
+export type GetManagedAdAccountPageData = {
+    path: {
+        /**
+         * The ad account by Zernio's id (`account.id` of the open call).
+         */
+        managedAdAccountId: string;
+        platform: 'metaads';
+    };
+};
+
+export type GetManagedAdAccountPageResponse = ({
+    pageConnection: ManagedPageConnection;
+    candidates: Array<{
+        pageId: string;
+        name: (string) | null;
+        /**
+         * The connected Facebook or Instagram account the Page comes from.
+         */
+        accountId: string;
+    }>;
+    suggestedPageId: (string) | null;
+});
+
+export type GetManagedAdAccountPageError = (ErrorResponse | {
+    error?: string;
+});
+
+export type ConnectManagedAdAccountPageData = {
+    body?: {
+        /**
+         * The numeric id of the Facebook Page. Defaults to the profile's only connected Page.
+         */
+        pageId?: string;
+    };
+    path: {
+        /**
+         * The ad account by Zernio's id.
+         */
+        managedAdAccountId: string;
+        platform: 'metaads';
+    };
+};
+
+export type ConnectManagedAdAccountPageResponse = ({
+    pageConnection: ManagedPageConnection;
+});
+
+export type ConnectManagedAdAccountPageError = (ErrorResponse | {
+    error?: string;
+});
+
+export type CheckManagedAdAccountPageData = {
+    path: {
+        /**
+         * The ad account by Zernio's id.
+         */
+        managedAdAccountId: string;
+        platform: 'metaads';
+    };
+};
+
+export type CheckManagedAdAccountPageResponse = ({
+    pageConnection: ManagedPageConnection;
+});
+
+export type CheckManagedAdAccountPageError = (ErrorResponse | {
+    error?: string;
+});
+
+export type CreateManagedAdAccountPagePortfolioData = {
+    body: {
+        /**
+         * Must be true: the person agreed that Meta keeps the portfolio permanently.
+         */
+        consent: boolean;
+        /**
+         * The portfolio's name. Defaults to the Page's name.
+         */
+        name?: string;
+    };
+    path: {
+        /**
+         * The ad account by Zernio's id.
+         */
+        managedAdAccountId: string;
+        platform: 'metaads';
+    };
+};
+
+export type CreateManagedAdAccountPagePortfolioResponse = ({
+    pageConnection: ManagedPageConnection;
+});
+
+export type CreateManagedAdAccountPagePortfolioError = (ErrorResponse | {
+    error?: string;
+});
+
+export type GetManagedMerchantCenterData = {
+    path: {
+        /**
+         * The ad account by Zernio's id.
+         */
+        managedAdAccountId: string;
+        platform: 'googleads';
+    };
+};
+
+export type GetManagedMerchantCenterResponse = ({
+    /**
+     * Null until started.
+     */
+    merchantCenter: (ManagedMerchantCenter | null);
+});
+
+export type GetManagedMerchantCenterError = (ErrorResponse | {
+    error?: string;
+});
+
+export type StartManagedMerchantCenterData = {
+    body: {
+        /**
+         * Your store's website.
+         */
+        websiteUrl: string;
+        /**
+         * A Shopify or WooCommerce store connected in the account's workspace.
+         */
+        storeAccountId?: string;
+        /**
+         * A product feed URL.
+         */
+        feedUrl?: string;
+        /**
+         * Two-letter ISO 639-1 language of the products.
+         */
+        contentLanguage?: string;
+        /**
+         * Two-letter countries the products are sold in. The first is the feed label.
+         */
+        targetCountries: Array<(string)>;
+    };
+    path: {
+        /**
+         * The ad account by Zernio's id.
+         */
+        managedAdAccountId: string;
+        platform: 'googleads';
+    };
+};
+
+export type StartManagedMerchantCenterResponse = ({
+    merchantCenter: ManagedMerchantCenter;
+});
+
+export type StartManagedMerchantCenterError = (ErrorResponse | {
+    error?: string;
+});
+
+export type CheckManagedMerchantCenterData = {
+    path: {
+        /**
+         * The ad account by Zernio's id.
+         */
+        managedAdAccountId: string;
+        platform: 'googleads';
+    };
+};
+
+export type CheckManagedMerchantCenterResponse = ({
+    merchantCenter: ManagedMerchantCenter;
+});
+
+export type CheckManagedMerchantCenterError = (ErrorResponse | {
+    error?: string;
 });
 
 export type CompleteMetaAdsBusinessLoginData = {
@@ -80938,6 +81551,729 @@ export type UpdateAdAccountResponse = ({
 });
 
 export type UpdateAdAccountError = (unknown | ErrorResponse);
+
+export type GetManagedAdsEnrollmentResponse = ({
+    /**
+     * Null until the workspace applies.
+     */
+    enrollment: (ManagedAdsEnrollment | null);
+    googleVerifications: Array<{
+        managedAdAccountId: string;
+        name: string;
+        /**
+         * The Google Ads customer id.
+         */
+        platformAdAccountId: (string) | null;
+        /**
+         * `handled`: Zernio completes the verification, nothing for you to do. `documents_needed`: upload what `needs` lists.
+         */
+        display: 'handled' | 'documents_needed';
+        /**
+         * With `handled`: whether Google verified the advertiser.
+         */
+        verified?: boolean;
+        /**
+         * With `documents_needed`: the documents still missing.
+         */
+        needs?: Array<('representative_id' | 'registration_document')>;
+        /**
+         * With `documents_needed`: Google's deadline.
+         */
+        deadline?: (string) | null;
+    }>;
+    prefill: {
+        /**
+         * The workspace's billing address, to suggest as the registered address. Null when there is none.
+         */
+        registeredAddress?: (string) | null;
+    };
+});
+
+export type GetManagedAdsEnrollmentError = (ErrorResponse | {
+    error?: string;
+});
+
+export type CreateManagedAdsEnrollmentData = {
+    body: {
+        /**
+         * The business's registered name.
+         */
+        legalName: string;
+        /**
+         * The business's website (http or https).
+         */
+        website: string;
+        /**
+         * The business's industry. `crypto`, `gambling`, `finance`, `health`, `weight_loss`, `political`, `dating`, `adult`, `weapons` and `tobacco` are refused (400): Meta and Google restrict them.
+         */
+        industry: 'ecommerce' | 'software' | 'agency' | 'professional_services' | 'education' | 'hospitality' | 'local_services' | 'media' | 'real_estate' | 'nonprofit' | 'other' | 'crypto' | 'gambling' | 'finance' | 'health' | 'weight_loss' | 'political' | 'dating' | 'adult' | 'weapons' | 'tobacco';
+        /**
+         * An EU VAT number (checked with VIES), or the business's tax id elsewhere.
+         */
+        vatId: string;
+        /**
+         * Two-letter country code of the business.
+         */
+        country: string;
+        /**
+         * Only USD for now (the default).
+         */
+        currency?: 'USD';
+        contactName: string;
+        /**
+         * An address on the website's domain. A code to confirm it is emailed to it.
+         */
+        contactEmail: string;
+        contactPhone?: string;
+        /**
+         * The registered address. Defaults to the workspace's billing address.
+         */
+        registeredAddress?: string;
+        /**
+         * Must be true: accepts the Zernio fee on media spend.
+         */
+        acceptFee: boolean;
+        /**
+         * True to switch a per-seat workspace to usage-based billing in the same request.
+         */
+        switchBilling?: boolean;
+    };
+};
+
+export type CreateManagedAdsEnrollmentResponse = ({
+    enrollment: ManagedAdsEnrollment;
+    /**
+     * Only with `switchBilling: true` on a per-seat workspace: the switch to usage-based billing that ran (`status: active`).
+     */
+    billingSwitch?: {
+        status?: 'active' | 'scheduled' | 'pending' | 'needs_card';
+        mode?: string;
+        migratesAt?: (string) | null;
+        switchUrl?: string;
+        /**
+         * The plan paid today compared with usage-based billing. Null when it cannot be read.
+         */
+        pricing?: {
+            [key: string]: unknown;
+        } | null;
+        [key: string]: unknown | string;
+    };
+} | {
+    /**
+     * Always null: the application was not stored.
+     */
+    enrollment: {
+        [key: string]: unknown;
+    } | null;
+    billingSwitch: {
+        status?: 'scheduled' | 'pending';
+        mode?: string;
+        migratesAt?: (string) | null;
+        switchUrl?: string;
+        pricing?: {
+            [key: string]: unknown;
+        } | null;
+        [key: string]: unknown | string;
+    };
+    message: string;
+});
+
+export type CreateManagedAdsEnrollmentError = (ErrorResponse | {
+    error?: string;
+});
+
+export type UpdateManagedAdsEnrollmentData = {
+    body: {
+        registeredAddress?: string;
+        /**
+         * The `documentKey` of an uploaded company registration document.
+         */
+        registrationDocumentKey?: string;
+        /**
+         * The `documentKey` of an uploaded photo ID (passport, ID card or driving licence) of the authorized representative.
+         */
+        representativeIdDocumentKey?: string;
+    };
+};
+
+export type UpdateManagedAdsEnrollmentResponse = ({
+    enrollment: ManagedAdsEnrollment;
+});
+
+export type UpdateManagedAdsEnrollmentError = (ErrorResponse | {
+    error?: string;
+});
+
+export type VerifyManagedAdsContactEmailData = {
+    body: {
+        /**
+         * The 6 digits from the confirmation email.
+         */
+        code: string;
+    };
+};
+
+export type VerifyManagedAdsContactEmailResponse = ({
+    enrollment: ManagedAdsEnrollment;
+});
+
+export type VerifyManagedAdsContactEmailError = (ErrorResponse | {
+    error?: string;
+});
+
+export type ResendManagedAdsVerificationResponse = ({
+    enrollment: ManagedAdsEnrollment;
+});
+
+export type ResendManagedAdsVerificationError = (ErrorResponse | {
+    error?: string;
+});
+
+export type ChangeManagedAdsContactEmailData = {
+    body: {
+        contactEmail: string;
+    };
+};
+
+export type ChangeManagedAdsContactEmailResponse = ({
+    enrollment: ManagedAdsEnrollment;
+});
+
+export type ChangeManagedAdsContactEmailError = (ErrorResponse | {
+    error?: string;
+});
+
+export type PrefillManagedAdsEnrollmentData = {
+    body: {
+        /**
+         * Two-letter country code.
+         */
+        country: string;
+        /**
+         * An EU VAT number.
+         */
+        vatId?: string;
+        /**
+         * UK only: the Companies House company number.
+         */
+        companyNumber?: string;
+    };
+};
+
+export type PrefillManagedAdsEnrollmentResponse = ({
+    prefill: {
+        legalName: (string) | null;
+        registeredAddress: (string) | null;
+        source: ('vies' | 'companies_house') | null;
+    };
+});
+
+export type PrefillManagedAdsEnrollmentError = (ErrorResponse | {
+    error?: string;
+});
+
+export type CreateManagedAdsDocumentUploadData = {
+    body: {
+        contentType: 'application/pdf' | 'image/jpeg' | 'image/png';
+    };
+};
+
+export type CreateManagedAdsDocumentUploadResponse = ({
+    /**
+     * PUT the file here with the `Content-Type` header set to `contentType`.
+     */
+    uploadUrl: string;
+    /**
+     * Send this to `PATCH /v1/ads/managed/enrollment` once uploaded.
+     */
+    documentKey: string;
+    contentType: string;
+    /**
+     * The largest file accepted, in bytes (10 MB).
+     */
+    maxBytes: number;
+    /**
+     * Seconds the link stays valid.
+     */
+    expiresIn: number;
+});
+
+export type CreateManagedAdsDocumentUploadError = (ErrorResponse | {
+    error?: string;
+});
+
+export type AskManagedAdsOwnerResponse = ({
+    /**
+     * How many people were emailed.
+     */
+    asked: number;
+});
+
+export type AskManagedAdsOwnerError = (ErrorResponse | {
+    error?: string;
+});
+
+export type GetManagedAdsCapabilitiesResponse = ({
+    capabilities: {
+        /**
+         * Meta special ad categories refused (400) on an ad account by Zernio.
+         */
+        unavailableSpecialAdCategories?: Array<(string)>;
+        unavailableSpecialAdCategoriesMessage?: string;
+        unavailableCountries?: Array<{
+            code?: string;
+            name?: string;
+        }>;
+        /**
+         * Meta country groups that take in an unavailable country.
+         */
+        unavailableCountryGroups?: Array<(string)>;
+        unavailableCountriesMessage?: string;
+        unavailableCampaignTypes?: Array<(string)>;
+        unavailableCampaignTypesMessage?: string;
+        /**
+         * True: use the Merchant Center Zernio sets up (`POST /v1/connect/googleads/zernio-managed/{managedAdAccountId}/merchant-center`), not your own.
+         */
+        unavailableMerchantCenter?: boolean;
+        reservedBuying?: {
+            available?: boolean;
+            message?: string;
+        };
+        /**
+         * The kinds of ad changes the Zernio check reviews before they go live.
+         */
+        checkedChanges?: Array<(string)>;
+    };
+});
+
+export type GetManagedAdsCapabilitiesError = (ErrorResponse | {
+    error?: string;
+});
+
+export type GetManagedAppAuthorizationData = {
+    query: {
+        /**
+         * The ads account id of the Meta ad account by Zernio.
+         */
+        accountId: string;
+        /**
+         * The numeric Meta app id.
+         */
+        appId: string;
+    };
+};
+
+export type GetManagedAppAuthorizationResponse = ({
+    authorization: {
+        ready: boolean;
+        appId: string;
+        /**
+         * The id to paste, without the `act_` prefix.
+         */
+        adAccountId: string;
+        /**
+         * The app's Advanced settings in Meta for Developers.
+         */
+        settingsUrl: string;
+        steps: Array<(string)>;
+    };
+});
+
+export type GetManagedAppAuthorizationError = (ErrorResponse);
+
+export type ListManagedAdReviewsData = {
+    query?: {
+        limit?: number;
+    };
+};
+
+export type ListManagedAdReviewsResponse = ({
+    reviews: Array<(ManagedAdReviewState & {
+    /**
+     * The ad's name.
+     */
+    name: (string) | null;
+    platform: 'metaads' | 'googleads';
+    managedAdAccountId: string;
+    createdAt: string;
+    decidedAt: (string) | null;
+    /**
+     * An edit of the ad waiting for its own check (`pending`) or refused (`rejected`). Null when none.
+     */
+    pendingChange: {
+        status?: 'pending' | 'rejected';
+        reason?: (string) | null;
+        submittedAt?: string;
+    } | null;
+})>;
+});
+
+export type ListManagedAdReviewsError = (ErrorResponse | {
+    error?: string;
+});
+
+export type DisputeManagedAdReviewData = {
+    body?: {
+        /**
+         * What the reviewer should know.
+         */
+        note?: string;
+    };
+    path: {
+        /**
+         * The Zernio ad id.
+         */
+        adId: string;
+    };
+};
+
+export type DisputeManagedAdReviewResponse = ({
+    review: (ManagedAdReviewState & {
+    disputedAt: (string) | null;
+});
+});
+
+export type DisputeManagedAdReviewError = (ErrorResponse | {
+    error?: string;
+});
+
+export type RecheckManagedAdReviewData = {
+    path: {
+        /**
+         * The Zernio ad id.
+         */
+        adId: string;
+    };
+};
+
+export type RecheckManagedAdReviewResponse = ({
+    review: ManagedAdReviewState;
+    /**
+     * Whether the check passed. The ad stays paused until Zernio switches it back on.
+     */
+    passed: boolean;
+});
+
+export type RecheckManagedAdReviewError = (ErrorResponse | {
+    error?: string;
+});
+
+export type GetAdBudgetResponse = ({
+    adBudget: {
+        /**
+         * `not_enrolled` before applying, `in_review` while the application is reviewed, `rejected`, then `active`, `low` (the balance runs out soon), `empty` (nothing left) or `paused` (an account is paused for the budget).
+         */
+        state: 'not_enrolled' | 'in_review' | 'rejected' | 'active' | 'low' | 'empty' | 'paused';
+        currency: string;
+        /**
+         * The balance available, in cents. Negative while something is owed.
+         */
+        balanceCents: number;
+        /**
+         * What the balance is below zero (usually ad spend reported late); the next top-up pays it first. 0 when nothing is owed.
+         */
+        owedCents: number;
+        /**
+         * The sentence to show while something is owed.
+         */
+        owedExplanation: (string) | null;
+        /**
+         * The Zernio fee on media spend, in basis points (500 = 5%).
+         */
+        feeBps: number;
+        spendTodayCents: number;
+        feeTodayCents: number;
+        spendMonthCents: number;
+        feeMonthCents: number;
+        /**
+         * Whole days of spend the balance covers at the last 7 days' rate. Null without spend.
+         */
+        runwayDays: (number) | null;
+        /**
+         * `low` under 2 days of spend, `critical` under 6 hours.
+         */
+        lowBalance: ('low' | 'critical') | null;
+        /**
+         * The application. Null before applying.
+         */
+        enrollment: {
+            status?: 'pending' | 'approved' | 'rejected';
+            reason?: (string) | null;
+            legalName?: string;
+            feeAcceptedAt?: string;
+        } | null;
+        accounts: Array<({
+    /**
+     * The ad account by Zernio's id (`managedAdAccountId`).
+     */
+    id: string;
+    /**
+     * The ads account id to use with the other ads endpoints. Null until the account is open, and once it is closed.
+     */
+    accountId: (string) | null;
+    profileId: (string) | null;
+    platform: 'metaads' | 'googleads';
+    name: string;
+    platformAdAccountId: (string) | null;
+    status: ManagedAdAccountStatus;
+    /**
+     * Why the account is not delivering, with the sentence to show. Null while it may deliver.
+     */
+    pause: {
+        reason?: 'budget' | 'monthly_limit' | 'charge_failed' | 'policy' | 'paused_by_you' | 'suspended' | 'verification_deadline' | 'verification_failed';
+        message?: string;
+    } | null;
+    /**
+     * Your own monthly cap on the account, in cents. Null when none.
+     */
+    monthlyCapCents: (number) | null;
+    /**
+     * The account's media spend charged this calendar month (UTC), in cents.
+     */
+    spendMonthCents: number;
+    /**
+     * When Zernio last switched the account's campaigns back on after a pause.
+     */
+    resumedAt: (string) | null;
+} & ManagedAdAccountState)>;
+    };
+});
+
+export type GetAdBudgetError = (ErrorResponse | {
+    error?: string;
+});
+
+export type GetAdSpendStatementData = {
+    query: {
+        currency?: 'usd' | 'eur';
+        /**
+         * Start, included (ISO 8601).
+         */
+        from: string;
+        /**
+         * End, excluded (ISO 8601). After `from`.
+         */
+        to: string;
+    };
+};
+
+export type GetAdSpendStatementResponse = ({
+    currency: 'usd' | 'eur';
+    from: string;
+    to: string;
+    /**
+     * The Zernio fee on media spend, in basis points.
+     */
+    feeBps: number;
+    /**
+     * Media spend charged in the period.
+     */
+    spendCents: number;
+    /**
+     * Zernio fee charged in the period.
+     */
+    feeCents: number;
+    accounts: Array<{
+        managedAdAccountId: string;
+        spendCents: number;
+        feeCents: number;
+        days: Array<{
+            /**
+             * The account's local day the charge is for.
+             */
+            day: string;
+            spendCents: number;
+            feeCents: number;
+            /**
+             * True once the charge will not move; false while a true-up may still adjust it.
+             */
+            final: boolean;
+        }>;
+    }>;
+    /**
+     * Only with `currency: usd`.
+     */
+    owedCurrency?: 'usd';
+    /**
+     * Only with `currency: usd`: what the balance is below zero now.
+     */
+    owedCents?: number;
+    /**
+     * Only with `currency: usd`: the sentence to show while something is owed.
+     */
+    owedExplanation?: (string) | null;
+});
+
+export type GetAdSpendStatementError = (ErrorResponse | {
+    /**
+     * Human-readable error message suitable for end-user display.
+     */
+    error: string;
+    /**
+     * Machine-readable error code. Stable across versions.
+     */
+    code: 'PAYMENT_REQUIRED';
+    /**
+     * Discriminator for which gate fired.
+     */
+    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required' | 'workspace_billing_required';
+    /**
+     * Link to the relevant documentation page.
+     */
+    documentation_url?: string;
+    /**
+     * Deep-link to send the end-user to. For
+     * `free_tier_exceeded` and `twitter_passthrough` this opens
+     * the add-payment-method drawer on the Zernio billing page.
+     * For `enterprise_required` this is the Zernio enterprise
+     * contact page.
+     *
+     */
+    dashboard_url?: string;
+    /**
+     * Structured context for SDK clients that want to render their own UX. Keys vary by `reason`.
+     */
+    details?: {
+        /**
+         * How many accounts the free tier allows. Only set when reason=free_tier_exceeded.
+         */
+        free_tier_account_limit?: number;
+        /**
+         * How many accounts the team currently has connected. Set when reason=free_tier_exceeded or reason=enterprise_required.
+         */
+        current_account_count?: number;
+        /**
+         * Whether the team currently has a card on file in Stripe. Set when reason=free_tier_exceeded or reason=twitter_passthrough.
+         */
+        has_payment_method?: boolean;
+        /**
+         * Whether the caller can add the card themselves (the payer, or an owner, admin or billing admin of the workspace). False for a member or a viewer: the workspace owner has to add it. Set for the card reasons.
+         */
+        can_add_card?: boolean;
+        /**
+         * One-time card verification charge in USD cents, credited to usage. Only set when reason=card_verification_required.
+         */
+        verification_amount_cents?: number;
+        /**
+         * The negotiated connected-account cap from the
+         * team's enterprise contract. Self-service teams
+         * have no cap and never receive this reason. Only
+         * set when reason=enterprise_required.
+         *
+         */
+        effective_account_limit?: number;
+    };
+} | {
+    error?: string;
+});
+
+export type SetManagedAdAccountMonthlyCapData = {
+    body: {
+        /**
+         * The cap in USD cents ($1 to $1,000,000), or null to remove it.
+         */
+        monthlyCapCents: (number) | null;
+    };
+    path: {
+        /**
+         * The ads account id of the ad account by Zernio.
+         */
+        accountId: string;
+    };
+};
+
+export type SetManagedAdAccountMonthlyCapResponse = ({
+    account: ManagedAdAccount;
+});
+
+export type SetManagedAdAccountMonthlyCapError = (ErrorResponse | {
+    error?: string;
+});
+
+export type PauseManagedAdAccountData = {
+    path: {
+        /**
+         * The ads account id of the ad account by Zernio.
+         */
+        accountId: string;
+    };
+};
+
+export type PauseManagedAdAccountResponse = ({
+    account: ManagedAdAccount;
+});
+
+export type PauseManagedAdAccountError = (ErrorResponse | {
+    error?: string;
+});
+
+export type ResumeManagedAdAccountData = {
+    path: {
+        /**
+         * The ads account id of the ad account by Zernio.
+         */
+        accountId: string;
+    };
+};
+
+export type ResumeManagedAdAccountResponse = ({
+    account: ManagedAdAccount;
+});
+
+export type ResumeManagedAdAccountError = (ErrorResponse | {
+    error?: string;
+});
+
+export type StopManagedAdAccountSpendData = {
+    path: {
+        /**
+         * The ads account id of the ad account by Zernio.
+         */
+        accountId: string;
+    };
+};
+
+export type StopManagedAdAccountSpendResponse = ({
+    account: ManagedAdAccount;
+});
+
+export type StopManagedAdAccountSpendError = (ErrorResponse | {
+    error?: string;
+});
+
+export type KeepManagedAdAccountData = {
+    path: {
+        /**
+         * The ads account id of the ad account by Zernio.
+         */
+        accountId: string;
+    };
+};
+
+export type KeepManagedAdAccountResponse = ({
+    account: ManagedAdAccount;
+});
+
+export type KeepManagedAdAccountError = (ErrorResponse | {
+    error?: string;
+});
+
+export type CloseManagedAdAccountData = {
+    path: {
+        /**
+         * The ads account id of the ad account by Zernio.
+         */
+        accountId: string;
+    };
+};
+
+export type CloseManagedAdAccountResponse = ({
+    account: ManagedAdAccount;
+});
+
+export type CloseManagedAdAccountError = (ErrorResponse | {
+    error?: string;
+});
 
 export type GetDsaDefaultsData = {
     query: {

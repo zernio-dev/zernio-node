@@ -586,6 +586,7 @@ try {
 | `adAccounts.listAdvertisableApplications()` | List advertisable apps |
 | `adAccounts.listCustomConversions()` | List custom conversions |
 | `adAccounts.listHighDemandPeriods()` | List high-demand periods |
+| `adAccounts.listManagedAdReviews()` | List the Zernio check of ads |
 | `adAccounts.listMetaBusinesses()` | Businesses list |
 | `adAccounts.listMetaBusinessUsers()` | Business users |
 | `adAccounts.listPageUsers()` | Page users of a business |
@@ -596,18 +597,29 @@ try {
 | `adAccounts.createAdNegativeKeywordList()` | Create a negative keyword list |
 | `adAccounts.createCustomConversion()` | Create custom conversion |
 | `adAccounts.createHighDemandPeriod()` | Schedule a budget increase |
+| `adAccounts.createManagedAdAccountPagePortfolio()` | Create a business portfolio for the Page |
+| `adAccounts.createManagedAdsDocumentUpload()` | Get an upload link for a verification document |
+| `adAccounts.createManagedAdsEnrollment()` | Apply for ad accounts by Zernio |
 | `adAccounts.createValueRuleSet()` | Create a value rule set |
+| `adAccounts.createZernioManagedAdAccount()` | Open an ad account by Zernio |
 | `adAccounts.getAdAccountBilling()` | Get ad account billing |
 | `adAccounts.getAdAccountFinance()` | Ad account finances |
 | `adAccounts.getAdAccountHealth()` | Check an ad account before creating ads |
 | `adAccounts.getAdAccountHierarchy()` | Get manager account hierarchy |
 | `adAccounts.getAdAccountLiveEntities()` | Read an ad account's campaigns and ad sets live |
+| `adAccounts.getAdBudget()` | Get the ad budget of ad accounts by Zernio |
 | `adAccounts.getAdComments()` | List comments on an ad |
 | `adAccounts.getAdNegativeKeywordList()` | Get a negative keyword list |
 | `adAccounts.getAdsActivityLog()` | Ad account change / audit log |
+| `adAccounts.getAdSpendStatement()` | Get the ad spend statement |
 | `adAccounts.getDsaDefaults()` | Get ad account DSA defaults |
 | `adAccounts.getDsaRecommendations()` | Get DSA recommendations |
 | `adAccounts.getIosFourteenCampaignLimits()` | Get iOS 14 campaign limits |
+| `adAccounts.getManagedAdAccountPage()` | Get the Page step of a Meta ad account by Zernio |
+| `adAccounts.getManagedAdsCapabilities()` | What ad accounts by Zernio cannot run |
+| `adAccounts.getManagedAdsEnrollment()` | Get the application for ad accounts by Zernio |
+| `adAccounts.getManagedAppAuthorization()` | Check a Meta app's authorization of an ad account by Zernio |
+| `adAccounts.getManagedMerchantCenter()` | Get the Merchant Center of a Google ad account by Zernio |
 | `adAccounts.getValueRuleSet()` | Read a value rule set |
 | `adAccounts.updateAccountCallAssets()` | Update account call assets |
 | `adAccounts.updateAccountCallouts()` | Update account callouts |
@@ -617,6 +629,7 @@ try {
 | `adAccounts.updateAdAccountManagerLink()` | Accept, decline, cancel or end a manager link |
 | `adAccounts.updateAdLabel()` | Update a Google Ads label |
 | `adAccounts.updateAdNegativeKeywordList()` | Rename a negative keyword list |
+| `adAccounts.updateManagedAdsEnrollment()` | Add verification details to the application |
 | `adAccounts.updateValueRuleSet()` | Replace a value rule set |
 | `adAccounts.deleteAdComment()` | Delete an ad comment |
 | `adAccounts.deleteAdNegativeKeywordList()` | Delete a negative keyword list |
@@ -625,14 +638,25 @@ try {
 | `adAccounts.addAccountCallouts()` | Add account callouts |
 | `adAccounts.addAccountSitelinks()` | Add account sitelinks |
 | `adAccounts.addAccountStructuredSnippets()` | Add account snippets |
+| `adAccounts.askManagedAdsOwner()` | Ask an owner to finish the application |
 | `adAccounts.assignAdAccountUser()` | Assign a user to an ad account |
 | `adAccounts.assignPageUser()` | Assign a user to a Page |
 | `adAccounts.attachAdLabel()` | Attach a Google Ads label |
+| `adAccounts.changeManagedAdsContactEmail()` | Change the application's contact email |
+| `adAccounts.checkManagedAdAccountPage()` | Re-check the Page step now |
+| `adAccounts.checkManagedMerchantCenter()` | Check the Merchant Center website now |
+| `adAccounts.closeManagedAdAccount()` | Close an ad account by Zernio |
+| `adAccounts.connectManagedAdAccountPage()` | Connect a Page to a Meta ad account by Zernio |
 | `adAccounts.detachAdLabel()` | Detach a Google Ads label |
+| `adAccounts.disputeManagedAdReview()` | Ask a person to review an ad |
 | `adAccounts.editAdNegativeKeywordListKeywords()` | Add or remove negative list keywords |
 | `adAccounts.hideAdComment()` | Hide or unhide an ad comment |
 | `adAccounts.inviteAdAccountToManager()` | Invite a client account to a manager |
 | `adAccounts.inviteAdAccountUser()` | Invite a user to an ad account by email |
+| `adAccounts.keepManagedAdAccount()` | Keep an unused ad account by Zernio |
+| `adAccounts.pauseManagedAdAccount()` | Pause an ad account by Zernio |
+| `adAccounts.prefillManagedAdsEnrollment()` | Look up the business in a public registry |
+| `adAccounts.recheckManagedAdReview()` | Ask for a recheck of a paused ad |
 | `adAccounts.removeAccountCallAsset()` | Remove account call asset |
 | `adAccounts.removeAccountCallout()` | Remove account callout |
 | `adAccounts.removeAccountSitelink()` | Remove account sitelink |
@@ -642,8 +666,14 @@ try {
 | `adAccounts.removePageUser()` | Remove a user from a Page |
 | `adAccounts.replaceAdNegativeKeywordListKeywords()` | Replace negative list keywords |
 | `adAccounts.replyToAdComment()` | Reply to an ad comment |
+| `adAccounts.resendManagedAdsVerification()` | Resend the contact email code |
+| `adAccounts.resumeManagedAdAccount()` | Resume an ad account by Zernio |
 | `adAccounts.revokeAdAccountUserInvitation()` | Revoke a user access invitation |
+| `adAccounts.setManagedAdAccountMonthlyCap()` | Set the monthly cap of an ad account by Zernio |
 | `adAccounts.setUpAdAccountBilling()` | Set up ad account billing (monthly invoicing) |
+| `adAccounts.startManagedMerchantCenter()` | Set up Merchant Center for a Google ad account by Zernio |
+| `adAccounts.stopManagedAdAccountSpend()` | Stop all ad spend on an ad account by Zernio |
+| `adAccounts.verifyManagedAdsContactEmail()` | Confirm the application's contact email |
 | `adAccounts.withdrawAdAccountUserInvitationApproval()` | Withdraw an invitation awaiting multi-party approval |
 
 ### Ad Audiences
@@ -1786,6 +1816,7 @@ try {
 | `treasury.listPayees()` | List payees |
 | `treasury.listTopups()` | List top-ups |
 | `treasury.listTransfers()` | List transfers |
+| `treasury.createHostedTopup()` | Add funds on a hosted payment page |
 | `treasury.createPayeeOnboardingLink()` | Create a payee onboarding link |
 | `treasury.createTopup()` | Add funds |
 | `treasury.createTransfer()` | Create a transfer (removed) |
