@@ -82721,6 +82721,8 @@ export type BoostPostData = {
          * `app_promotion` is not available on a Spark post.
          *
          * A Smart+ Spark ad uses a dynamic CTA portfolio, sent as ad_configuration.call_to_action_id (TikTok accepts no named call to action there). Zernio creates one per ad account and reuses it; `callToAction` is rejected with a 400 on this path.
+         *
+         * TikTok bids for a Smart+ ad itself: any `bidStrategy` other than LOWEST_COST_WITHOUT_CAP, or a `bidAmount`, is rejected with a 400.
          */
         smartPlus?: boolean;
         /**
