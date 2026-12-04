@@ -854,6 +854,11 @@ describe('Endpoint Methods', () => {
       expect(client.connect.connectOutbrainAdsCredentials).toBeTypeOf('function');
     });
 
+    it('should have connectCriteoAdsCredentials method', () => {
+      expect(client.connect.connectCriteoAdsCredentials).toBeDefined();
+      expect(client.connect.connectCriteoAdsCredentials).toBeTypeOf('function');
+    });
+
     it('should have connectWhopAdsCredentials method', () => {
       expect(client.connect.connectWhopAdsCredentials).toBeDefined();
       expect(client.connect.connectWhopAdsCredentials).toBeTypeOf('function');

@@ -487,6 +487,7 @@ try {
 | `connect.connectAwinCredentials()` | Connect an Awin advertiser |
 | `connect.connectBlueskyCredentials()` | Connect Bluesky account |
 | `connect.connectChargebeeCredentials()` | Connect a Chargebee site |
+| `connect.connectCriteoAdsCredentials()` | Connect a Criteo partner |
 | `connect.connectCustomEndpointCredentials()` | Connect a custom endpoint |
 | `connect.connectDiscordChannel()` | Connect a Discord channel |
 | `connect.connectImpactCredentials()` | Connect an Impact program |
