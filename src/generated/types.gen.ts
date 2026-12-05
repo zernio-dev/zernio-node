@@ -86515,7 +86515,7 @@ export type UploadAdVideoData = {
          */
         name?: string;
         /**
-         * true: answer 202 once Meta accepts the upload instead of waiting for processing. Poll GET /v1/ads/videos/{videoId} or subscribe to ad.video.processed.
+         * true: answer 202 once Meta opens the upload session (videoUrl) or has the bytes (videoBase64), instead of waiting for processing. Poll GET /v1/ads/videos/{videoId} or subscribe to ad.video.processed.
          */
         async?: boolean;
     };

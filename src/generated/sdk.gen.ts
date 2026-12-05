@@ -22126,18 +22126,20 @@ export const listAdImages = <ThrowOnError extends boolean = false>(options: Opti
  *
  * By default the endpoint waits until Meta reports the video ready and answers 201. Chunked upload + transcode can take minutes; the handler runs up to 800 s.
  *
- * When the transfer leaves too little of that time for Meta to finish processing, the endpoint answers 202 with `video.status: processing` and the video id instead of timing out. Then poll `GET /v1/ads/videos/{videoId}` until `status` is `ready`. No `ad.video.processed` webhook fires for a video uploaded without `async: true`.
+ * A `videoUrl` file over 500 MB always answers 202 with `video.status: processing` as soon as Meta opens the upload session. The bytes are sent after the response, as in async mode.
+ *
+ * Such files can take more than 10 minutes to send, so Meta is often still processing when the request's 800 s run out. Then no `ad.video.processed` webhook fires: poll `GET /v1/ads/videos/{videoId}`.
+ *
+ * When the transfer leaves too little of that time for Meta to finish processing, the endpoint answers 202 with `video.status: processing` and the video id instead of timing out. Then poll `GET /v1/ads/videos/{videoId}` until `status` is `ready`. No `ad.video.processed` webhook fires for that case.
  *
  * ### Async mode
  *
- * Send `async: true` to get a 202 as soon as Meta has accepted the bytes, with `video.status: processing`. Then either:
+ * Send `async: true` to get a 202 with `video.status: processing`: for `videoUrl` as soon as Meta opens the upload session, before the bytes are sent; for `videoBase64` once Meta has the bytes. Then either:
  *
  * - poll `GET /v1/ads/videos/{videoId}` until `status` is `ready`, or
- * - subscribe to the `ad.video.processed` webhook.
+ * - subscribe to the `ad.video.processed` webhook. It also fires with `video.status: error` when sending the bytes fails or runs out of time; Zernio then deletes the partial video.
  *
  * A create call that references the video while it is still processing waits up to 30 s, then answers 409 `invalid_resource_state` naming the status endpoint.
- *
- * With `videoUrl` the download and byte transfer still happen inside the request; only Meta's transcode is skipped.
  *
  */
 export const uploadAdVideo = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<UploadAdVideoData, ThrowOnError>) => {
