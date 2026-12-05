@@ -82870,7 +82870,10 @@ export type GetAdBudgetResponse = ({
          * The application. Null before applying.
          */
         enrollment: {
-            status?: 'pending' | 'approved' | 'rejected';
+            /**
+             * `awaiting_email_verification` until the code emailed to the contact email is confirmed, as `GET /v1/ads/managed/enrollment` says.
+             */
+            status?: 'awaiting_email_verification' | 'pending' | 'approved' | 'rejected';
             reason?: (string) | null;
             legalName?: string;
             feeAcceptedAt?: string;
