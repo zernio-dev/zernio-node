@@ -1653,6 +1653,7 @@ export type AdMetrics = {
      * - X and LinkedIn: their reported website/lead conversions (added 2026-07).
      * - Reddit: key conversions (`key_conversion_total_count`, added 2026-10-23; older days read 0).
      * - OpenAI: goal conversions (`conversions`, 30-day click and 1-day view attribution, added 2026-11-22; older days read 0 until re-synced).
+     * - Microsoft Ads: `ConversionsQualified`, the goals with "Include in Conversions" on. The other goals count only in `allConversions`.
      *
      * Meta uses the optimization goal's result: LEAD_GENERATION and QUALITY_LEAD = leads, CONVERSATIONS = messaging conversations started, APP_INSTALLS = installs, LANDING_PAGE_VIEWS = landing page views, LINK_CLICKS = link clicks, THRUPLAY = ThruPlays. REACH, IMPRESSIONS, POST_ENGAGEMENT and PAGE_LIKES report 0.
      *
@@ -1661,7 +1662,7 @@ export type AdMetrics = {
      */
     conversions?: number;
     /**
-     * All conversions, including actions excluded from the Conversions column (Google metrics.all_conversions). 0 on platforms without the concept.
+     * All conversions, including actions excluded from the Conversions column (Google metrics.all_conversions; Microsoft Ads AllConversionsQualified, which adds goals with "Include in Conversions" off, added 2026-12-05). 0 on platforms without the concept.
      */
     allConversions?: number;
     /**
@@ -1682,6 +1683,7 @@ export type AdMetrics = {
      * - TikTok history: website add_to_cart, initiate_checkout, complete_payment and lead were missing before 2026-10-08 (TikTok rejected the metric names we requested). Each sync re-fetches only the last 7 days, so older days lack them until the ad is re-synced from scratch.
      * - X: conversion types (purchase, sign_up, site_visit, download, custom).
      * - LinkedIn: conversion types (post_click, post_view, lead_gen) plus `video_view`. It carries LinkedIn's `videoViews` under the key every other platform uses, so it feeds `engagementBreakdown.videoViews` too. It is an engagement, NOT a conversion, and is excluded from `conversions`.
+     * - Reddit: `<event>_clicks` and `<event>_views` (click-through and view-through conversions) for purchase, lead, sign_up, add_to_cart, add_to_wishlist, page_visit, view_content, search and custom (every custom event together). Added 2026-12; older days lack them until re-synced.
      * - Google: returns {} (its per-action names aren't synced per ad).
      *
      */
@@ -1689,13 +1691,15 @@ export type AdMetrics = {
         [key: string]: (number);
     };
     /**
-     * Monetary mirror of `actions`, from Meta's Insights `action_values[]` array. Meta and TikTok; other platforms return {}. Same history note as `actions`.
+     * Monetary mirror of `actions`, from Meta's Insights `action_values[]` array. Meta, TikTok and Reddit; other platforms return {}. Same history note as `actions`.
      *
      * Same keying as `actions`: values are the revenue attributed to each action_type, in ad-account native currency (same unit as `spend`; see the campaign node's `currency` field). Use it to compute revenue-per-event (e.g. avg purchase value).
      *
      * TikTok: the value TikTok attributes to each key of `actions`, present only when the advertiser sends a value with the event. Keys: purchase and view_content from app events; complete_payment, initiate_checkout, add_to_cart, view_content and lead from the website pixel.
      *
      * initiate_checkout and add_to_cart values are basket values, not revenue. Revenue is complete_payment or place_order (website) and purchase (app).
+     *
+     * Reddit: one value per event, not split by click and view, so keyed by the event alone (purchase, lead, sign_up, add_to_cart, add_to_wishlist, custom).
      *
      */
     actionValues?: {
@@ -3077,7 +3081,7 @@ export type AdsPerformanceResponse = {
             purchaseValue?: number;
             roas?: number;
             /**
-             * `conversions` split by what was counted (Meta action_type or Google conversion action name).
+             * `conversions` split by what was counted (Meta action_type, Google conversion action name or Microsoft Ads conversion goal name). Reddit lists every standard event (`purchase`, `lead`, `sign_up`, `add_to_cart`, `add_to_wishlist`, `page_visit`, `view_content`, `search`, `custom`), each click-through plus view-through, so only the key event's entry is part of `conversions`.
              */
             conversionsByType?: {
                 [key: string]: (number);
@@ -3146,24 +3150,31 @@ export type AdsTimelineResponse = {
          */
         conversions?: number;
         /**
-         * All conversions, including actions excluded from the Conversions column (Google metrics.all_conversions). 0 on platforms without the concept.
+         * All conversions, including actions excluded from the Conversions column (Google metrics.all_conversions; Microsoft Ads AllConversionsQualified, which adds goals with "Include in Conversions" off, added 2026-12-05). 0 on platforms without the concept.
          */
         allConversions?: number;
         /**
-         * `conversions` split by what was counted. Keys are the Meta action_type (e.g. `offsite_conversion.fb_pixel_purchase`) or the Google conversion action name, so a goal change shows as one key ending and another starting. Meta and Google only; empty before 2026-11.
+         * `conversions` split by what was counted. Empty before 2026-11.
+         *
+         * - Meta: keys are the action_type (e.g. `offsite_conversion.fb_pixel_purchase`), so a goal change shows as one key ending and another starting.
+         * - Google: keys are the conversion action name.
+         * - Microsoft Ads (added 2026-12-05): keys are the conversion goal name.
+         * - Reddit (added 2026-12): keys are its standard events (`purchase`, `lead`, `sign_up`, `add_to_cart`, `add_to_wishlist`, `page_visit`, `view_content`, `search`, and `custom` for all custom events together), each click-through plus view-through. Reddit `conversions` counts only the ad's key event, so the other events come on top of it.
+         * - Other platforms: empty.
+         *
          */
         conversionsByType?: {
             [key: string]: (number);
         };
         costPerConversion?: number;
         /**
-         * Per-action-type counts merged across all ads on this day. Keys are platform-native action types.
+         * Per-action-type counts merged across all ads on this day. Keys are platform-native action types. Reddit: `<event>_clicks` and `<event>_views` for each `conversionsByType` event (added 2026-12).
          */
         actions?: {
             [key: string]: (number);
         };
         /**
-         * Monetary mirror of `actions` in native currency.
+         * Monetary mirror of `actions` in native currency. Reddit: keyed by event (`purchase`, `lead`, `sign_up`, `add_to_cart`, `add_to_wishlist`, `custom`), since Reddit reports one value per event.
          */
         actionValues?: {
             [key: string]: (number);
