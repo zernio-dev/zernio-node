@@ -20399,6 +20399,14 @@ export type OAuthClientRegistration = {
      * Present when the logo was kept (see the request field).
      */
     logo_uri?: string;
+    /**
+     * Shown once. Authenticates DELETE on registration_client_uri (RFC 7592).
+     */
+    registration_access_token?: string;
+    /**
+     * https://zernio.com/api/oauth/register/{client_id}.
+     */
+    registration_client_uri?: string;
 };
 
 export type token_endpoint_auth_method = 'none' | 'client_secret_post' | 'client_secret_basic';
@@ -38269,6 +38277,19 @@ export type RevokeOAuthTokenData = {
 export type RevokeOAuthTokenResponse = (unknown);
 
 export type RevokeOAuthTokenError = (OAuthError);
+
+export type DeleteOAuthClientData = {
+    path: {
+        /**
+         * The `client_id`, starting with late_cid_.
+         */
+        clientId: string;
+    };
+};
+
+export type DeleteOAuthClientResponse = (void);
+
+export type DeleteOAuthClientError = (OAuthError);
 
 export type GetOAuthUserInfoResponse = ({
     /**

@@ -1630,6 +1630,7 @@ try {
 | Method | Description |
 |--------|-------------|
 | `oauthServer.getOAuthUserInfo()` | Get the signed-in user |
+| `oauthServer.deleteOAuthClient()` | Delete an OAuth client |
 | `oauthServer.exchangeOAuthToken()` | Exchange a code or refresh token |
 | `oauthServer.registerOAuthClient()` | Register an OAuth client |
 | `oauthServer.revokeOAuthToken()` | Revoke a token |

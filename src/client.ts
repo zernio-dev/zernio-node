@@ -356,6 +356,7 @@ import {
   deleteMessengerIceBreakers,
   deleteMessengerMenu,
   deleteOAuthApp,
+  deleteOAuthClient,
   deleteOrgConnection,
   deletePartnershipAdCode,
   deletePhoneNumberStockWatch,
@@ -1778,6 +1779,7 @@ export class Zernio {
     registerOAuthClient: this._bind(registerOAuthClient),
     exchangeOAuthToken: this._bind(exchangeOAuthToken),
     revokeOAuthToken: this._bind(revokeOAuthToken),
+    deleteOAuthClient: this._bind(deleteOAuthClient),
     getOAuthUserInfo: this._bind(getOAuthUserInfo),
   };
 
