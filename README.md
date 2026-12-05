@@ -298,6 +298,8 @@ try {
 | `analytics.getAnalyticsDashboard()` | Get an analytics dashboard |
 | `analytics.getAnalyticsDelta()` | Analytics changed since a cursor |
 | `analytics.getBestTimeToPost()` | Get best times to post |
+| `analytics.getCampaignManagerFloodlightReport()` | Get a Campaign Manager 360 Floodlight report |
+| `analytics.getCampaignManagerStandardReport()` | Get a Campaign Manager 360 standard report |
 | `analytics.getContentDecay()` | Get content performance decay |
 | `analytics.getDailyMetrics()` | Get daily aggregated metrics |
 | `analytics.getFacebookDemographics()` | Get Facebook Page demographics |

@@ -7746,6 +7746,27 @@ export type CampaignLedgerEntry = {
 
 export type kind5 = 'accrual' | 'approval' | 'hold_release' | 'adjustment' | 'settling' | 'settlement' | 'reversal' | 'topup' | 'transfer' | 'fee' | 'usage' | 'grant';
 
+export type CampaignManagerReportMeta = {
+    accountId?: string;
+    /**
+     * The CM360 user profile the report runs as.
+     */
+    cmProfileId?: string;
+    kind?: 'standard' | 'floodlight';
+    /**
+     * Standard reports only.
+     */
+    advertiserId?: string;
+    /**
+     * Floodlight reports only.
+     */
+    floodlightConfigurationId?: string;
+    fromDate?: string;
+    toDate?: string;
+};
+
+export type kind6 = 'standard' | 'floodlight';
+
 export type CampaignMetricRow = {
     platform: string;
     adAccountId: string;
@@ -7948,7 +7969,7 @@ export type CampaignResultMetric = {
 /**
  * How the value reads: `percent` values are already multiplied by 100.
  */
-export type kind6 = 'count' | 'money' | 'percent' | 'ratio';
+export type kind7 = 'count' | 'money' | 'percent' | 'ratio';
 
 export type CampaignResultProfit = {
     /**
@@ -11689,7 +11710,7 @@ export type CreatorPortalInvite = {
     campaign: CreatorPortalCampaign;
 };
 
-export type kind7 = 'invite';
+export type kind8 = 'invite';
 
 export type CreatorPortalParticipant = {
     kind: 'participant';
@@ -11771,7 +11792,7 @@ export type CreatorPortalParticipant = {
 } | null);
 };
 
-export type kind8 = 'participant';
+export type kind9 = 'participant';
 
 export type CreatorPortalPayoutEntry = {
     id: string;
@@ -13444,7 +13465,7 @@ export type EmailDraft = EmailMessage & {
 /**
  * Fixed when the draft is created. A draft the user wrote in their mail client is read from its headers.
  */
-export type kind9 = 'new' | 'reply' | 'forward';
+export type kind10 = 'new' | 'reply' | 'forward';
 
 /**
  * Always `draft`.
@@ -14684,7 +14705,7 @@ export type FileItem = {
     trashed: boolean;
 };
 
-export type kind10 = 'file' | 'folder';
+export type kind11 = 'file' | 'folder';
 
 export type FilePickerSession = {
     /**
@@ -16811,7 +16832,7 @@ export type source4 = 'preset' | 'mx' | 'autoconfig' | 'ispdb' | 'srv' | 'probe'
  */
 export type confidence = 'high' | 'medium' | 'low';
 
-export type kind11 = 'password' | 'app_password' | 'oauth';
+export type kind12 = 'password' | 'app_password' | 'oauth';
 
 /**
  * Why an `unsupported` route cannot connect:
@@ -16946,7 +16967,7 @@ export type ImessageSenderLifecycle = {
     createdAt?: string;
 };
 
-export type kind12 = 'phone' | 'email';
+export type kind13 = 'phone' | 'email';
 
 export type region = 'US' | 'GB';
 
@@ -18236,7 +18257,7 @@ export type InstagramVideoFallback = {
     };
 };
 
-export type kind13 = 'instagram_video_reuploaded' | 'instagram_video_rehosted_copy';
+export type kind14 = 'instagram_video_reuploaded' | 'instagram_video_rehosted_copy';
 
 /**
  * A Google Search keyword: a bare string (BROAD match), or an object naming the match type.
@@ -25396,7 +25417,7 @@ export type platform24 = 'metaads' | 'openaiads' | 'tiktokads' | 'googleads' | '
 /**
  * Platform-native flavor of the tag (Meta: `pixel`).
  */
-export type kind14 = 'pixel' | 'tag' | 'insight_tag';
+export type kind15 = 'pixel' | 'tag' | 'insight_tag';
 
 /**
  * One health check the platform runs on a tracking tag.
@@ -39120,6 +39141,98 @@ export type InspectGoogleSearchConsoleUrlResponse = ({
 export type InspectGoogleSearchConsoleUrlError = (ErrorResponse | unknown | {
     error?: string;
 });
+
+export type GetCampaignManagerStandardReportData = {
+    query: {
+        /**
+         * Zernio account ID of the Campaign Manager 360 connection.
+         */
+        accountId: string;
+        /**
+         * CM360 advertiser ID, as listed in `adAccountId` by GET /v1/ads/conversions/destinations.
+         */
+        advertiserId: string;
+        /**
+         * First day, inclusive (YYYY-MM-DD). Defaults to 28 days before toDate.
+         */
+        fromDate?: string;
+        /**
+         * Last day, inclusive (YYYY-MM-DD). Defaults to yesterday, Pacific time. At most 366 days after fromDate.
+         */
+        toDate?: string;
+    };
+};
+
+export type GetCampaignManagerStandardReportResponse = ({
+    status?: 'ready';
+    data?: Array<{
+        date?: string;
+        campaignId?: string;
+        campaignName?: string;
+        impressions?: number;
+        clicks?: number;
+        /**
+         * In the advertiser's currency.
+         */
+        mediaCost?: number;
+        totalConversions?: number;
+    }>;
+    meta?: CampaignManagerReportMeta;
+} | {
+    status?: 'processing';
+    retryAfterSeconds?: number;
+    meta?: CampaignManagerReportMeta;
+});
+
+export type GetCampaignManagerStandardReportError = (ErrorResponse | {
+    error?: string;
+} | unknown);
+
+export type GetCampaignManagerFloodlightReportData = {
+    query: {
+        /**
+         * Zernio account ID of the Campaign Manager 360 connection.
+         */
+        accountId: string;
+        /**
+         * Floodlight configuration ID: the part before the colon of a destination `id` from GET /v1/ads/conversions/destinations.
+         */
+        floodlightConfigurationId: string;
+        /**
+         * First day, inclusive (YYYY-MM-DD). Defaults to 28 days before toDate.
+         */
+        fromDate?: string;
+        /**
+         * Last day, inclusive (YYYY-MM-DD). Defaults to yesterday, Pacific time. At most 366 days after fromDate.
+         */
+        toDate?: string;
+    };
+};
+
+export type GetCampaignManagerFloodlightReportResponse = ({
+    status?: 'ready';
+    data?: Array<{
+        date?: string;
+        activityId?: string;
+        activityName?: string;
+        totalConversions?: number;
+        clickThroughConversions?: number;
+        viewThroughConversions?: number;
+        /**
+         * Total Floodlight revenue, in the advertiser's currency.
+         */
+        revenue?: number;
+    }>;
+    meta?: CampaignManagerReportMeta;
+} | {
+    status?: 'processing';
+    retryAfterSeconds?: number;
+    meta?: CampaignManagerReportMeta;
+});
+
+export type GetCampaignManagerFloodlightReportError = (ErrorResponse | {
+    error?: string;
+} | unknown);
 
 export type OpenTrackingWindowData = {
     body: {

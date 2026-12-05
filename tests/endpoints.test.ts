@@ -433,6 +433,16 @@ describe('Endpoint Methods', () => {
       expect(client.analytics.inspectGoogleSearchConsoleUrl).toBeTypeOf('function');
     });
 
+    it('should have getCampaignManagerStandardReport method', () => {
+      expect(client.analytics.getCampaignManagerStandardReport).toBeDefined();
+      expect(client.analytics.getCampaignManagerStandardReport).toBeTypeOf('function');
+    });
+
+    it('should have getCampaignManagerFloodlightReport method', () => {
+      expect(client.analytics.getCampaignManagerFloodlightReport).toBeDefined();
+      expect(client.analytics.getCampaignManagerFloodlightReport).toBeTypeOf('function');
+    });
+
     it('should have openTrackingWindow method', () => {
       expect(client.analytics.openTrackingWindow).toBeDefined();
       expect(client.analytics.openTrackingWindow).toBeTypeOf('function');
