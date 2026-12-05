@@ -22126,9 +22126,13 @@ export const listAdImages = <ThrowOnError extends boolean = false>(options: Opti
  *
  * By default the endpoint waits until Meta reports the video ready and answers 201. Chunked upload + transcode can take minutes; the handler runs up to 800 s.
  *
- * A `videoUrl` file over 500 MB always answers 202 with `video.status: processing` as soon as Meta opens the upload session. The bytes are sent after the response, as in async mode.
+ * A `videoUrl` file over 500 MB always answers 202 with `video.status: processing` as soon as Meta opens the upload session. The bytes are sent after the response, as in async mode, and the `ad.video.processed` webhook fires when it ends.
  *
- * Such files can take more than 10 minutes to send, so Meta is often still processing when the request's 800 s run out. Then no `ad.video.processed` webhook fires: poll `GET /v1/ads/videos/{videoId}`.
+ * Sending a large file can take far longer than 800 s: Zernio sends it in background steps that resume where the previous one stopped, up to about 100 minutes. The host serving `videoUrl` must keep the file unchanged until then.
+ *
+ * Sending the same `videoUrl` to the same ad account again from the same user while it uploads, or within 30 minutes after, answers 202 with the same video id instead of uploading a second copy.
+ *
+ * A re-send in the few seconds while the first one opens its upload session answers 409: retry it.
  *
  * When the transfer leaves too little of that time for Meta to finish processing, the endpoint answers 202 with `video.status: processing` and the video id instead of timing out. Then poll `GET /v1/ads/videos/{videoId}` until `status` is `ready`. No `ad.video.processed` webhook fires for that case.
  *
@@ -22137,7 +22141,7 @@ export const listAdImages = <ThrowOnError extends boolean = false>(options: Opti
  * Send `async: true` to get a 202 with `video.status: processing`: for `videoUrl` as soon as Meta opens the upload session, before the bytes are sent; for `videoBase64` once Meta has the bytes. Then either:
  *
  * - poll `GET /v1/ads/videos/{videoId}` until `status` is `ready`, or
- * - subscribe to the `ad.video.processed` webhook. It also fires with `video.status: error` when sending the bytes fails or runs out of time; Zernio then deletes the partial video.
+ * - subscribe to the `ad.video.processed` webhook. It also fires with `video.status: error` when sending the bytes fails; Zernio then deletes the partial video.
  *
  * A create call that references the video while it is still processing waits up to 30 s, then answers 409 `invalid_resource_state` naming the status endpoint.
  *
