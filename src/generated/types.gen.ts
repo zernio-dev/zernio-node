@@ -10398,13 +10398,21 @@ export type ConversionEvent = {
      */
     user: {
         /**
-         * Plaintext email. Hashed server-side.
+         * Plaintext email, hashed server-side. A SHA-256 hex digest is passed on as it is.
          */
         email?: string;
         /**
-         * Phone number, ideally E.164. Hashed server-side.
+         * Phone number, ideally E.164, hashed server-side. A SHA-256 hex digest is passed on as it is.
          */
         phone?: string;
+        /**
+         * The SHA-256 hex digest of the trimmed, lower-cased email, when you only have it hashed (GA4's `sha256_email_address`). Sent to every platform as it is, never hashed again. A plain `email` sent too wins.
+         */
+        emailSha256?: string;
+        /**
+         * The SHA-256 hex digest of the phone as `+` and digits (GA4's `sha256_phone_number`), never hashed again. Meta, Pinterest, Google and AppLovin hash digits only and may not match it. Not joined to site visits. A plain `phone` wins.
+         */
+        phoneSha256?: string;
         /**
          * Plaintext first name. Hashed server-side.
          */
@@ -88784,6 +88792,10 @@ export type SendEventsData = {
          * `sync` sends to every destination before answering (200, per-destination results). `async` stores and queues the sends, then answers 202 at once; each send is retried while the platform fails for now, and its outcome shows on GET /v1/events/{eventId}. Requests with `testCode` always send now.
          */
         mode?: 'sync' | 'async';
+        /**
+         * The integration sending the request, when it is one Zernio counts: `sgtm` for the Zernio Conversions tag in a server-side Google Tag Manager container. The events are stored with source `api` as any other request.
+         */
+        source?: 'sgtm';
     };
     headers?: {
         /**
