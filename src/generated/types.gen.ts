@@ -18877,6 +18877,10 @@ export type ManagedAdsEnrollment = {
      * `awaiting_email_verification` until the code emailed to `contactEmail` is confirmed (`POST /v1/ads/managed/enrollment/verify-email`). Then `approved` when the checks passed, or `pending` while Zernio reviews it. `rejected` gives `decisionReason`.
      */
     status: 'awaiting_email_verification' | 'pending' | 'approved' | 'rejected';
+    /**
+     * Who applied: a business, or a person (a sole trader, for example).
+     */
+    entityType: 'business' | 'individual';
     legalName: string;
     website: string;
     /**
@@ -18884,7 +18888,7 @@ export type ManagedAdsEnrollment = {
      */
     industry: string;
     /**
-     * The tax id applied with: an EU VAT number, or the business's tax id elsewhere.
+     * The tax id applied with: an EU VAT number, or the business's tax id elsewhere. An empty string when an individual applied without one.
      */
     vatId: string;
     /**
@@ -18936,6 +18940,45 @@ export type ManagedAdsEnrollment = {
  * `awaiting_email_verification` until the code emailed to `contactEmail` is confirmed (`POST /v1/ads/managed/enrollment/verify-email`). Then `approved` when the checks passed, or `pending` while Zernio reviews it. `rejected` gives `decisionReason`.
  */
 export type status52 = 'awaiting_email_verification' | 'pending' | 'approved' | 'rejected';
+
+/**
+ * Who applied: a business, or a person (a sole trader, for example).
+ */
+export type entityType = 'business' | 'individual';
+
+/**
+ * Where the conversion tracking of an ad account by Zernio stands: `connected` (the profile's tracked sales and leads are sent to it), `needs_tag` (the profile tracks no site yet: add the tracking tag first) or `not_connected` (with `reason`).
+ */
+export type ManagedConversions = {
+    state: 'connected' | 'needs_tag' | 'not_connected';
+    /**
+     * With `connected`: true only in the answer of the call that just connected it (when the account opened, or `POST .../conversions`). Later reads, `GET /v1/ads/budget` included, give false.
+     */
+    automatic?: boolean;
+    /**
+     * With `connected`: the conversion destinations sending to the account.
+     */
+    destinations?: Array<{
+        destinationId: string;
+        /**
+         * The events sent. Null for every event.
+         */
+        eventNames: Array<(string)> | null;
+    }>;
+    /**
+     * With `connected`, only right after connecting: events the network refused while the others connected. Set them up from Conversions.
+     */
+    missedEvents?: Array<{
+        eventName: string;
+        reason: string;
+    }>;
+    /**
+     * With `not_connected`: why.
+     */
+    reason?: string;
+};
+
+export type state2 = 'connected' | 'needs_tag' | 'not_connected';
 
 /**
  * The Merchant Center Zernio set up for a Google ad account by Zernio.
@@ -20349,6 +20392,13 @@ export type OpenedManagedAdAccount = {
             eventNames?: Array<(string)> | null;
         }>;
         /**
+         * With `connected`: events the network refused while the others connected. Set them up from Conversions.
+         */
+        missedEvents?: Array<{
+            eventName?: string;
+            reason?: string;
+        }>;
+        /**
          * With `not_connected`: why.
          */
         reason?: string;
@@ -20377,7 +20427,7 @@ export type OpenedManagedAdAccount = {
     };
 };
 
-export type state2 = 'open' | 'requested';
+export type state3 = 'open' | 'requested';
 
 export type OpenHours = Array<{
     /**
@@ -43908,6 +43958,24 @@ export type CheckManagedMerchantCenterResponse = ({
 });
 
 export type CheckManagedMerchantCenterError = (ErrorResponse | {
+    error?: string;
+});
+
+export type ConnectManagedAdAccountConversionsData = {
+    path: {
+        /**
+         * The ad account by Zernio's id.
+         */
+        managedAdAccountId: string;
+        platform: 'metaads' | 'googleads';
+    };
+};
+
+export type ConnectManagedAdAccountConversionsResponse = ({
+    conversions: ManagedConversions;
+});
+
+export type ConnectManagedAdAccountConversionsError = (ErrorResponse | {
     error?: string;
 });
 
@@ -81962,19 +82030,27 @@ export type GetManagedAdsEnrollmentResponse = ({
          */
         platformAdAccountId: (string) | null;
         /**
-         * `handled`: Zernio completes the verification, nothing for you to do. `documents_needed`: upload what `needs` lists.
+         * `handled`: Zernio completes the verification, nothing for you to do. `documents_needed`: upload what `needs` lists. `verify_with_google`: verify at Google, at `link`, which Zernio shared (usually for an individual applicant).
          */
-        display: 'handled' | 'documents_needed';
+        display: 'handled' | 'documents_needed' | 'verify_with_google';
         /**
          * With `handled`: whether Google verified the advertiser.
          */
         verified?: boolean;
         /**
+         * With `handled`: `not_asked` while Google has not asked for verification, `in_progress` once it has, `verified` once Google confirmed the advertiser.
+         */
+        stage?: 'not_asked' | 'in_progress' | 'verified';
+        /**
+         * With `verify_with_google`: Google's verification page.
+         */
+        link?: string;
+        /**
          * With `documents_needed`: the documents still missing.
          */
         needs?: Array<('representative_id' | 'registration_document')>;
         /**
-         * With `documents_needed`: Google's deadline.
+         * With `documents_needed` or `verify_with_google`: Google's deadline.
          */
         deadline?: (string) | null;
     }>;
@@ -81993,7 +82069,11 @@ export type GetManagedAdsEnrollmentError = (ErrorResponse | {
 export type CreateManagedAdsEnrollmentData = {
     body: {
         /**
-         * The business's registered name.
+         * Who applies: a `business`, or an `individual` (a sole trader, for example).
+         */
+        entityType?: 'business' | 'individual';
+        /**
+         * The business's registered name, or the person's full legal name with `entityType: individual`.
          */
         legalName: string;
         /**
@@ -82005,9 +82085,9 @@ export type CreateManagedAdsEnrollmentData = {
          */
         industry: 'ecommerce' | 'software' | 'agency' | 'professional_services' | 'education' | 'hospitality' | 'local_services' | 'media' | 'real_estate' | 'nonprofit' | 'other' | 'crypto' | 'gambling' | 'finance' | 'health' | 'weight_loss' | 'political' | 'dating' | 'adult' | 'weapons' | 'tobacco';
         /**
-         * An EU VAT number (checked with VIES), or the business's tax id elsewhere.
+         * An EU VAT number (checked with VIES), or the business's tax id elsewhere. Required of a business; optional with `entityType: individual`, where an application without it waits for review.
          */
-        vatId: string;
+        vatId?: string;
         /**
          * Two-letter country code of the business.
          */
@@ -82026,6 +82106,10 @@ export type CreateManagedAdsEnrollmentData = {
          * The registered address. Defaults to the workspace's billing address.
          */
         registeredAddress?: string;
+        /**
+         * A business only: the `documentKey` of its company registration document, uploaded with `POST /v1/ads/managed/enrollment/document`.
+         */
+        registrationDocumentKey?: string;
         /**
          * Must be true: accepts the Zernio fee on media spend.
          */
@@ -82181,7 +82265,7 @@ export type CreateManagedAdsDocumentUploadResponse = ({
      */
     uploadUrl: string;
     /**
-     * Send this to `PATCH /v1/ads/managed/enrollment` once uploaded.
+     * Send this to `POST` or `PATCH /v1/ads/managed/enrollment` once uploaded.
      */
     documentKey: string;
     contentType: string;
@@ -82430,7 +82514,7 @@ export type GetAdBudgetResponse = ({
      * Why the account is not delivering, with the sentence to show. Null while it may deliver.
      */
     pause: {
-        reason?: 'budget' | 'monthly_limit' | 'charge_failed' | 'policy' | 'paused_by_you' | 'suspended' | 'verification_deadline' | 'verification_failed';
+        reason?: 'budget' | 'monthly_limit' | 'charge_failed' | 'policy' | 'paused_by_you' | 'paused_by_api' | 'suspended' | 'verification_deadline' | 'verification_failed';
         message?: string;
     } | null;
     /**
@@ -82448,7 +82532,11 @@ export type GetAdBudgetResponse = ({
     /**
      * When the account was asked for.
      */
-    createdAt?: string;
+    createdAt: string;
+    /**
+     * Where the account's conversion tracking stands. Null unless `state` is `open` or `paused`, or when it could not be read.
+     */
+    conversions: (ManagedConversions | null);
 } & ManagedAdAccountState)>;
     };
 });

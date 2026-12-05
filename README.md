@@ -647,6 +647,7 @@ try {
 | `adAccounts.checkManagedAdAccountPage()` | Re-check the Page step now |
 | `adAccounts.checkManagedMerchantCenter()` | Check the Merchant Center website now |
 | `adAccounts.closeManagedAdAccount()` | Close an ad account by Zernio |
+| `adAccounts.connectManagedAdAccountConversions()` | Connect conversion tracking to an ad account by Zernio |
 | `adAccounts.connectManagedAdAccountPage()` | Connect a Page to a Meta ad account by Zernio |
 | `adAccounts.detachAdLabel()` | Detach a Google Ads label |
 | `adAccounts.disputeManagedAdReview()` | Ask a person to review an ad |

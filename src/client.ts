@@ -118,6 +118,7 @@ import {
   connectKlaviyoCredentials,
   connectLineCredentials,
   connectMailchimpCredentials,
+  connectManagedAdAccountConversions,
   connectManagedAdAccountPage,
   connectOpenAiAdsCredentials,
   connectOutbrainAdsCredentials,
@@ -2209,6 +2210,7 @@ export class Zernio {
     getManagedMerchantCenter: this._bind(getManagedMerchantCenter),
     startManagedMerchantCenter: this._bind(startManagedMerchantCenter),
     checkManagedMerchantCenter: this._bind(checkManagedMerchantCenter),
+    connectManagedAdAccountConversions: this._bind(connectManagedAdAccountConversions),
     getAdComments: this._bind(getAdComments),
     replyToAdComment: this._bind(replyToAdComment),
     hideAdComment: this._bind(hideAdComment),
@@ -3865,6 +3867,8 @@ export class Zernio {
     startManagedMerchantCenter: this._bind(startManagedMerchantCenter),
     /** @deprecated Use `zernio.adaccounts.checkManagedMerchantCenter` instead. */
     checkManagedMerchantCenter: this._bind(checkManagedMerchantCenter),
+    /** @deprecated Use `zernio.adaccounts.connectManagedAdAccountConversions` instead. */
+    connectManagedAdAccountConversions: this._bind(connectManagedAdAccountConversions),
     /** @deprecated Use `zernio.adaccounts.getAdComments` instead. */
     getAdComments: this._bind(getAdComments),
     /** @deprecated Use `zernio.adaccounts.replyToAdComment` instead. */
