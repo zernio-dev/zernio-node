@@ -3572,7 +3572,7 @@ export type AdTreeResponse = {
     campaigns?: Array<AdTreeCampaign>;
     pagination?: Pagination;
     /**
-     * When the most recently synced ad on this page was last read from the platform, counting a metrics refresh of the ad account of a campaign with active or in-review ads. Null before the first sync.
+     * When the most recently synced ad on this page was last read from the platform, or a later metrics refresh of an ad account on the page. UTC ending in Z, such as 2026-12-05T03:05:00.000Z. Other ads on the page can have older reads. Null before the first sync.
      */
     syncedAt?: (string) | null;
     /**
