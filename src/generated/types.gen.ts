@@ -18824,6 +18824,22 @@ export type waitingFor = 'enrollment' | 'capacity' | 'provisioning';
  */
 export type ManagedAdAccountStatus = 'requested' | 'provisioning' | 'active' | 'paused_budget' | 'paused_policy' | 'paused_customer' | 'suspended' | 'settling' | 'closed' | 'failed';
 
+/**
+ * Only on an ad account by Zernio. The Zernio check of the new ads: they stay paused until they pass it.
+ */
+export type ManagedAdReview = {
+    /**
+     * Always `pending` here: the decision arrives as `ad.review.approved` or `ad.review.rejected` and in GET /v1/ads/managed/reviews.
+     */
+    status?: 'pending';
+    reason?: (string) | null;
+};
+
+/**
+ * Always `pending` here: the decision arrives as `ad.review.approved` or `ad.review.rejected` and in GET /v1/ads/managed/reviews.
+ */
+export type status50 = 'pending';
+
 export type ManagedAdReviewState = {
     adId: string;
     status: 'pending' | 'approved' | 'rejected' | 'paused';
@@ -18845,7 +18861,7 @@ export type ManagedAdReviewState = {
     expectedBy: (string) | null;
 };
 
-export type status50 = 'pending' | 'approved' | 'rejected' | 'paused';
+export type status51 = 'pending' | 'approved' | 'rejected' | 'paused';
 
 /**
  * `checking` while the automatic check runs (seconds to minutes), `staff_review` while a person checks it, then the decision: `passed`, `not_passed` or `paused`.
@@ -18919,7 +18935,7 @@ export type ManagedAdsEnrollment = {
 /**
  * `awaiting_email_verification` until the code emailed to `contactEmail` is confirmed (`POST /v1/ads/managed/enrollment/verify-email`). Then `approved` when the checks passed, or `pending` while Zernio reviews it. `rejected` gives `decisionReason`.
  */
-export type status51 = 'awaiting_email_verification' | 'pending' | 'approved' | 'rejected';
+export type status52 = 'awaiting_email_verification' | 'pending' | 'approved' | 'rejected';
 
 /**
  * The Merchant Center Zernio set up for a Google ad account by Zernio.
@@ -18960,7 +18976,7 @@ export type ManagedMerchantCenter = {
 /**
  * `verify_website` until the website carries the meta tag or the DNS record, `linking` while Zernio finishes the setup, `ready` once products can be advertised.
  */
-export type status52 = 'verify_website' | 'linking' | 'ready';
+export type status53 = 'verify_website' | 'linking' | 'ready';
 
 /**
  * The Facebook Page step of a Meta ad account by Zernio: the Page its ads run as, shared with Zernio's business portfolio. Always `none` on Google and until a Meta account is open.
@@ -19003,7 +19019,7 @@ export type ManagedPageConnection = {
 /**
  * `approved` once ads can run as the Page; `pending` with the step left in `nextAction`.
  */
-export type status53 = 'none' | 'pending' | 'approved' | 'failed';
+export type status54 = 'none' | 'pending' | 'approved' | 'failed';
 
 /**
  * What a `pending` share waits for. Null otherwise.
@@ -20192,7 +20208,7 @@ export type OAuthApp = {
 /**
  * `ok`: the platform accepted the keys at the last check. `unchecked`: the check could not reach a verdict (see lastError). `invalid`: the platform rejected the keys; connects and token refreshes through this app will fail until the secret is rotated.
  */
-export type status54 = 'ok' | 'unchecked' | 'invalid';
+export type status55 = 'ok' | 'unchecked' | 'invalid';
 
 export type OAuthAppSetup = {
     platform: string;
@@ -20413,7 +20429,7 @@ export type OrgConnection = {
     };
 };
 
-export type status55 = 'pending' | 'active' | 'revoked';
+export type status56 = 'pending' | 'active' | 'revoked';
 
 export type type29 = 'google_domain_wide_delegation' | 'microsoft_admin_consent';
 
@@ -20604,7 +20620,7 @@ export type OwnedPhoneNumber = {
     }>;
 };
 
-export type status56 = 'pending_payment' | 'pending_regulatory' | 'regulatory_declined' | 'provisioning' | 'verifying' | 'active' | 'suspended' | 'releasing' | 'released';
+export type status57 = 'pending_payment' | 'pending_regulatory' | 'regulatory_declined' | 'provisioning' | 'verifying' | 'active' | 'suspended' | 'releasing' | 'released';
 
 export type metaVerificationStatus = 'pending' | 'code_requested' | 'verified' | 'expired';
 
@@ -20777,7 +20793,7 @@ export type PayoutBatch = {
 /**
  * `awaiting_payment` until the card charge succeeds (3D Secure included); `paying` during the 7-day card hold and while transfers go out; then `paid`, `partially_failed` (some items failed or were skipped), `failed` (the card was declined, or none paid) or `expired` (the payment was cancelled unpaid, every amount is payable again).
  */
-export type status57 = 'awaiting_payment' | 'paying' | 'paid' | 'partially_failed' | 'failed' | 'expired';
+export type status58 = 'awaiting_payment' | 'paying' | 'paid' | 'partially_failed' | 'failed' | 'expired';
 
 export type method4 = 'card';
 
@@ -20820,7 +20836,7 @@ export type PayoutBatchItem = {
 /**
  * `skipped`: payout setup not finished, or the card payment never completed. `failed`: Stripe refused the transfer. `refunded`: failed or skipped after the card hold; its payout, fee and VAT on the fee went back to the card through a credit note. The amount is payable again in every case.
  */
-export type status58 = 'pending' | 'paid' | 'failed' | 'skipped' | 'refunded';
+export type status59 = 'pending' | 'paid' | 'failed' | 'skipped' | 'refunded';
 
 export type PhoneNumberStockWatch = {
     id: string;
@@ -20938,7 +20954,7 @@ export type PlatformAnalytics = {
     isOwner?: (boolean) | null;
 };
 
-export type status59 = 'published' | 'failed';
+export type status60 = 'published' | 'failed';
 
 /**
  * Sync state of analytics for this platform
@@ -21236,7 +21252,7 @@ export type Post = {
 /**
  * `cancelled` is set by POST /v1/posts/{postId}/unpublish once every platform entry has been removed from its platform (a post with published entries left becomes `partial`); cancelled posts can be edited and rescheduled like drafts. `pending_approval` (set by `requiresApproval: true`) never publishes until POST /v1/posts/{postId}/review approves it.
  */
-export type status60 = 'draft' | 'pending_approval' | 'scheduled' | 'publishing' | 'published' | 'partial' | 'failed' | 'cancelled';
+export type status61 = 'draft' | 'pending_approval' | 'scheduled' | 'publishing' | 'published' | 'partial' | 'failed' | 'cancelled';
 
 export type visibility5 = 'public' | 'private' | 'unlisted';
 
@@ -21935,7 +21951,7 @@ export type Product = {
     publishedAt?: (string) | null;
 };
 
-export type status61 = 'active' | 'draft' | 'archived';
+export type status62 = 'active' | 'draft' | 'archived';
 
 export type ProductImage = {
     url?: string;
@@ -22235,7 +22251,7 @@ export type RcsAgent = {
     createdAt?: string;
 };
 
-export type status62 = 'requested' | 'changes_requested' | 'brand_vetting' | 'agent_review' | 'testing' | 'launch_review' | 'launching' | 'live' | 'rejected' | 'deactivated';
+export type status63 = 'requested' | 'changes_requested' | 'brand_vetting' | 'agent_review' | 'testing' | 'launch_review' | 'launching' | 'live' | 'rejected' | 'deactivated';
 
 export type useCase = 'MULTI_USE' | 'PROMOTIONAL' | 'TRANSACTIONAL' | 'OTP';
 
@@ -22287,7 +22303,7 @@ export type RcsBrand = RcsBrandInput & {
 /**
  * draft = not filed yet (still editable).
  */
-export type status63 = 'draft' | 'vetting' | 'verified' | 'rejected';
+export type status64 = 'draft' | 'vetting' | 'verified' | 'rejected';
 
 export type RcsBrandInput = {
     displayName: string;
@@ -22374,7 +22390,7 @@ export type RcsCarrierApproval = {
 
 export type scope3 = 'carrier' | 'hub' | 'bot';
 
-export type status64 = 'PENDING' | 'SUBMITTED' | 'APPROVED' | 'REJECTED';
+export type status65 = 'PENDING' | 'SUBMITTED' | 'APPROVED' | 'REJECTED';
 
 /**
  * Message content. `suggestions` (max 11) render as chips under the message.
@@ -23112,7 +23128,7 @@ export type ScheduledEmail = {
     createdAt?: string;
 };
 
-export type status65 = 'scheduled' | 'sending' | 'sent' | 'failed' | 'cancelled';
+export type status66 = 'scheduled' | 'sending' | 'sent' | 'failed' | 'cancelled';
 
 export type SendEmailRequest = {
     accountId: string;
@@ -23436,6 +23452,11 @@ export type SocialAccount = {
      */
     metaAdsSyncEnabled?: boolean;
     /**
+     * Present (always `true`) only on a `metaads` or `googleads` account opened with `POST /v1/connect/{platform}/zernio-managed`: an ad account by Zernio, paid from your Zernio balance. It works with every `/v1/ads` endpoint, cannot be reconnected, and is not counted as a connected account on your plan. Absent on every other account.
+     *
+     */
+    managedByZernio?: boolean;
+    /**
      * End of the account's publishing cooldown. Compare it with the current time: a value in the past means the cooldown has ended (the field is cleared on the next successful publish); null means no cooldown since the last successful publish.
      *
      * **When it starts.** A post to the account fails with `errorCategory` `user_abuse` (spam, abuse or rate-limit errors), or 10 or more posts to it fail within an hour with `user_content`, `platform_error`, `platform_rate_limit` or `unknown`.
@@ -23702,7 +23723,7 @@ export type method5 = 'POST' | 'PUT' | 'PATCH' | 'DELETE';
  * - `failed`: not applied. `error` says why.
  *
  */
-export type status66 = 'staged' | 'confirming' | 'confirmed' | 'failed';
+export type status67 = 'staged' | 'confirming' | 'confirmed' | 'failed';
 
 /**
  * A staged or failed ad change as the list returns it: what it targets and who staged it, without the diff.
@@ -23776,7 +23797,7 @@ export type StagedAdChangeSummary = {
 /**
  * The status the list was asked for.
  */
-export type status67 = 'staged' | 'failed';
+export type status68 = 'staged' | 'failed';
 
 export type StoredEvent = {
     eventId?: string;
@@ -24044,7 +24065,7 @@ export type SupportRun = {
 /**
  * queued and running are in progress. needs_human means the assistant handed the question to a person instead of answering; when `supportTicket` is set, a Zernio teammate has been notified and will follow up by email.
  */
-export type status68 = 'queued' | 'running' | 'completed' | 'needs_human' | 'failed';
+export type status69 = 'queued' | 'running' | 'completed' | 'needs_human' | 'failed';
 
 /**
  * Why the run stopped. Null while it is in progress.
@@ -25051,7 +25072,7 @@ export type TrackingSite = {
 /**
  * `paused` while the workspace is over its free website events for the month with no payment method: the site records nothing until one is added.
  */
-export type status69 = 'active' | 'paused' | 'removing';
+export type status70 = 'active' | 'paused' | 'removing';
 
 /**
  * How the tag is installed. `snippet` means you paste it.
@@ -25382,7 +25403,7 @@ export type TrackingWindow = {
     } | null;
 };
 
-export type status70 = 'open' | 'completing' | 'completed' | 'cancelled';
+export type status71 = 'open' | 'completing' | 'completed' | 'cancelled';
 
 /**
  * How the window closed. Null while it is open.
@@ -25476,7 +25497,7 @@ export type purpose = 'balance' | 'payout_batch';
 /**
  * `pending` until the card is charged (or 3D Secure is finished) and credited. `expired` means it ended unpaid: cancelled, or 3D Secure left unfinished for 30 minutes. Only `pending` counts toward pendingTopupCents.
  */
-export type status71 = 'pending' | 'succeeded' | 'failed' | 'expired';
+export type status72 = 'pending' | 'succeeded' | 'failed' | 'expired';
 
 export type TreasuryTransfer = {
     id?: string;
@@ -25517,7 +25538,7 @@ export type TreasuryTransfer = {
 
 export type destinationType = 'creator' | 'ad_account';
 
-export type status72 = 'pending' | 'paid' | 'failed' | 'reversed';
+export type status73 = 'pending' | 'paid' | 'failed' | 'reversed';
 
 /**
  * X-specific post options. The article field creates a long-form X Article and is mutually exclusive with tweet media and tweet-only options. Geo-restriction applies at the media level: media is hidden outside the specified countries while tweet text remains visible.
@@ -25723,7 +25744,7 @@ export type UploadTokenResponse = {
     status?: 'pending' | 'completed' | 'expired';
 };
 
-export type status73 = 'pending' | 'completed' | 'expired';
+export type status74 = 'pending' | 'completed' | 'expired';
 
 export type UploadTokenStatusResponse = {
     token?: string;
@@ -26291,7 +26312,7 @@ export type Verification = {
     resend?: boolean;
 };
 
-export type status74 = 'pending' | 'approved' | 'expired' | 'max_attempts_reached' | 'canceled' | 'delivery_failed';
+export type status75 = 'pending' | 'approved' | 'expired' | 'max_attempts_reached' | 'canceled' | 'delivery_failed';
 
 export type channel6 = 'sms' | 'whatsapp';
 
@@ -26550,7 +26571,7 @@ export type WebhookLog = {
 /**
  * Delivery outcome
  */
-export type status75 = 'success' | 'failed';
+export type status76 = 'success' | 'failed';
 
 /**
  * Webhook payload for `account.ads.initial_sync_completed` events.
@@ -26668,7 +26689,7 @@ export type event = 'account.ads.initial_sync_completed';
 /**
  * Overall outcome of the initial sync.
  */
-export type status76 = 'success' | 'failure';
+export type status77 = 'success' | 'failure';
 
 /**
  * Stable category for UX branching. New values may be added; existing ones are stable.
@@ -27410,7 +27431,7 @@ export type WebhookPayloadAdReview = {
 
 export type event14 = 'ad.review.approved' | 'ad.review.rejected';
 
-export type status77 = 'approved' | 'rejected';
+export type status78 = 'approved' | 'rejected';
 
 /**
  * Webhook payload for the `ad_rule.triggered` event.
@@ -28005,7 +28026,7 @@ export type event20 = 'ad.video.processed';
 /**
  * `ready`: usable as `video.id` on the create endpoints. `error`: Meta could not process it; upload again.
  */
-export type status78 = 'ready' | 'error';
+export type status79 = 'ready' | 'error';
 
 /**
  * Webhook payload for `analytics.synced`. Fired once per connected account each time its analytics sync cycle completes successfully. Poll-driven (roughly hourly per account), not real-time, and never fired for a skipped or failed cycle.
@@ -28158,7 +28179,7 @@ export type WebhookPayloadAutomationAction = {
 
 export type event23 = 'automation.action.applied' | 'automation.action.failed' | 'automation.action.unknown';
 
-export type status79 = 'applied' | 'skipped' | 'failed' | 'unknown';
+export type status80 = 'applied' | 'skipped' | 'failed' | 'unknown';
 
 /**
  * Webhook payload for `automation.alert.opened`, `automation.alert.escalated` and `automation.alert.resolved`: an alert episode of an automation with a lifecycle (an ad rule's `lifecycle`).
@@ -32339,7 +32360,7 @@ export type event79 = 'post.platform.published' | 'post.platform.failed' | 'post
 /**
  * Terminal status this event fires on. Matches the event suffix.
  */
-export type status80 = 'published' | 'failed' | 'deleted';
+export type status81 = 'published' | 'failed' | 'deleted';
 
 /**
  * Webhook payload for `post.tracking_completed`. Fired once when a post's tracking window ends and its final analytics read has run.
@@ -32984,7 +33005,7 @@ export type event92 = 'whatsapp.account.name_status_updated';
 /**
  * Normalized from Meta's `decision` (REJECTED -> DECLINED, DEFERRED -> PENDING_REVIEW; the review is still open on DEFERRED, not a rejection).
  */
-export type status81 = 'APPROVED' | 'DECLINED' | 'PENDING_REVIEW';
+export type status82 = 'APPROVED' | 'DECLINED' | 'PENDING_REVIEW';
 
 /**
  * Webhook payload for `whatsapp.account.quality_updated`. Fired when a connected
@@ -33126,7 +33147,7 @@ export type event94 = 'whatsapp.account.status_updated';
 /**
  * `active` only on a reinstatement (DISABLED_UPDATE with ban state REINSTATE).
  */
-export type status82 = 'restricted' | 'active';
+export type status83 = 'restricted' | 'active';
 
 /**
  * Webhook payload for the `whatsapp.contact.identity_changed` event. Fired when
@@ -33354,7 +33375,7 @@ export type event97 = 'whatsapp.template.status_updated';
  * request before the template is actually removed.
  *
  */
-export type status83 = 'APPROVED' | 'REJECTED' | 'PENDING' | 'PAUSED' | 'DISABLED' | 'IN_APPEAL' | 'PENDING_DELETION';
+export type status84 = 'APPROVED' | 'REJECTED' | 'PENDING' | 'PAUSED' | 'DISABLED' | 'IN_APPEAL' | 'PENDING_DELETION';
 
 export type WebhookPayloadWorkflowRun = {
     /**
@@ -33422,7 +33443,7 @@ export type event98 = 'workflow.run.started' | 'workflow.run.completed' | 'workf
 /**
  * running on workflow.run.started; completed or exited (ended on purpose before the last node, e.g. a handoff) on workflow.run.completed; failed on workflow.run.failed.
  */
-export type status84 = 'running' | 'waiting' | 'completed' | 'exited' | 'failed';
+export type status85 = 'running' | 'waiting' | 'completed' | 'exited' | 'failed';
 
 /**
  * The profiles this event belongs to, each with the externalId you set on it (null when none is set). Use it to route the event to your tenant without storing Zernio profile ids.
@@ -33836,7 +33857,7 @@ export type WorkflowExecutionEvent = {
 
 export type action3 = 'execution_started' | 'execution_completed' | 'execution_exited' | 'execution_paused' | 'execution_resumed' | 'node_started' | 'node_completed' | 'node_failed' | 'node_skipped';
 
-export type status85 = 'success' | 'failed' | 'pending';
+export type status86 = 'success' | 'failed' | 'pending';
 
 /**
  * A node in a workflow graph. `config` shape depends on `type`.
@@ -81819,6 +81840,10 @@ export type ListAdAccountsResponse = ({
          * - `inScopeOnly=true` lists only the selected ones.
          */
         selected?: boolean;
+        /**
+         * Present (always `true`) only on an ad account by Zernio, opened with POST /v1/connect/{platform}/zernio-managed. Such a connection lists only its own ad account, never other accounts of the business or manager behind it.
+         */
+        managedByZernio?: boolean;
     }>;
     /**
      * Google only. When this list was fetched from Google. Null when it was never served from cache. Absent on other platforms.
@@ -85148,6 +85173,7 @@ export type CreateStandaloneAdResponse = ({
     appliedDefaults?: AdAppliedDefaults;
     message?: string;
     recoveredWrites?: MetaRecoveredWrites;
+    managedReview?: ManagedAdReview;
     /**
      * Meta and Google Search, present only when needed. The create itself succeeded.
      *
@@ -85164,6 +85190,7 @@ export type CreateStandaloneAdResponse = ({
     appliedDefaults?: AdAppliedDefaults;
     message?: string;
     recoveredWrites?: MetaRecoveredWrites;
+    managedReview?: ManagedAdReview;
     /**
      * Meta only, present only when needed.
      *

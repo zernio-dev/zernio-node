@@ -3888,6 +3888,8 @@ export const connectAds = <ThrowOnError extends boolean = false>(options: Option
  * Open an ad account by Zernio
  * "Create an ad account with Zernio": opens a Meta or Google ad account that Zernio owns and pays for, in the profile, funded from your balance. USD only. Every call opens another account: send an `Idempotency-Key` to retry one safely.
  *
+ * Google Ads (`googleads`) is available to every workspace. Meta (`metaads`) is not offered yet and answers 404.
+ *
  * - 201 `state: open`: the account is open. `account.accountId` is the ads account id to use with the other ads endpoints.
  * - 202 `state: requested`: it opens on its own. `waitingFor` says why: `enrollment` (the workspace's application, `POST /v1/ads/managed/enrollment`, is not approved yet), `capacity` (the network has no room yet) or `provisioning` (being created, usually minutes). Follow it with `GET /v1/ads/budget` until its `state` is `open`.
  *
@@ -20682,6 +20684,10 @@ export const createAdAccount = <ThrowOnError extends boolean = false>(options: O
  *
  * The list includes unselected ad accounts by default, except on a Meta or TikTok connection with a selection, which lists them only with `live=true`. Pass `inScopeOnly=true` to get only the ones this connection can use.
  *
+ * ### Ad accounts by Zernio
+ *
+ * A connection opened with `POST /v1/connect/{platform}/zernio-managed` lists exactly one ad account, its own, with `managedByZernio: true`. `live`, `inScopeOnly` and `limit` do not change that.
+ *
  */
 export const listAdAccounts = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<ListAdAccountsData, ThrowOnError>) => {
     return (options?.client ?? client).get<ListAdAccountsResponse, ListAdAccountsError, ThrowOnError>({
@@ -21408,6 +21414,14 @@ export const replaceGoogleListingGroupFilters = <ThrowOnError extends boolean = 
  * Click-to-Message ads use POST /v1/ads/messaging.
  *
  * Works across Meta, Google Ads, Pinterest, TikTok, X, LinkedIn, OpenAI Ads (ChatGPT Ads), Reddit Ads, Microsoft Ads, Snapchat Ads and Amazon Ads (Sponsored Products, Sponsored Brands and Sponsored Display, see `AmazonAdsPlatformData`). Per-platform required fields, budget minimums, and video-ad rules are documented on each property below.
+ *
+ * ### Ad accounts by Zernio
+ *
+ * On an ad account opened with `POST /v1/connect/{platform}/zernio-managed`, the ad is created paused and goes through the Zernio check, then Meta review or Google review, before it delivers.
+ *
+ * - The response carries `managedReview` (`status: pending`). The decision arrives as `ad.review.approved` or `ad.review.rejected`, and in `GET /v1/ads/managed/reviews`.
+ * - Not available on these accounts (`400`): ads about credit, financial products, gambling, social issues or politics, targeting Singapore or Taiwan, and Reach & Frequency (`buyingType: RESERVED`). `GET /v1/ads/managed/capabilities` lists them.
+ * - An account paused for a low balance answers `409` until you top up.
  *
  * ### Request shapes
  *
