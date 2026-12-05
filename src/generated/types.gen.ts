@@ -12664,6 +12664,9 @@ export type CtwaAdRequestBody = {
      * targeting when its delivery system finds better matches.
      * Booleans are sent to Meta as 1/0. Always sent on CREATE (Meta requires it).
      *
+     * With `1`, Meta takes `ageMin` only from 18 to 25 and fixes the maximum age at 65:
+     * a create with a higher `ageMin` or any `ageMax` below 65 answers 400 naming the field.
+     *
      */
     advantageAudience?: (0 | 1 | boolean);
     /**
@@ -85410,7 +85413,7 @@ export type CreateStandaloneAdData = {
          */
         callAssets?: Array<GoogleCallAsset>;
         /**
-         * Meta only. Controls the Advantage audience feature (targeting_automation). 0 or false = disabled (default), 1 or true = enabled (booleans are sent to Meta as 1/0). Meta Marketing API requires this field on all ad set creation requests.
+         * Meta only. Controls the Advantage audience feature (targeting_automation). 0 or false = disabled (default), 1 or true = enabled (booleans are sent to Meta as 1/0). Required by Meta on every ad set create. With 1, ageMin must be 18 to 25 and ageMax 65, else 400.
          */
         advantageAudience?: (0 | 1 | boolean);
         /**
