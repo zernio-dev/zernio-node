@@ -10697,6 +10697,10 @@ export type CreateCreatorCampaignRequest = {
     startsAt?: (string) | null;
     endsAt?: (string) | null;
     trackingDays?: number;
+    /**
+     * `submission` (the default) counts `trackingDays` from when a post is submitted. `publish` counts them from when it went live: later views never count, and an older post is refused.
+     */
+    trackingFrom?: 'submission' | 'publish';
     holdDays?: number;
     /**
      * Optional maximum age in minutes of a post when it is submitted. Null or omitted (the default) accepts any age. Posts published before the campaign started are always refused.
@@ -10713,7 +10717,7 @@ export type CreateCreatorCampaignRequest = {
      */
     codeDiscountPercent?: (number) | null;
     /**
-     * Treasury campaigns only. Pays every ready creator at 15:00 UTC, daily or on Mondays, with one payout batch on your saved card, paid out 7 days later. A refused card charges nothing and we email you. Needs a money mover and a saved card.
+     * Treasury campaigns only. Pays every ready creator at 15:00 UTC, daily, on Mondays or every other Monday, with one payout batch on your saved card, paid out 7 days later. A refused card charges nothing and we email you. Needs a money mover and a saved card.
      */
     autoPayout?: (CreatorCampaignAutoPayout | null);
     /**
@@ -10755,6 +10759,11 @@ export type CreateCreatorCampaignRequest = {
      */
     creatorPortalUrl?: (string) | null;
 };
+
+/**
+ * `submission` (the default) counts `trackingDays` from when a post is submitted. `publish` counts them from when it went live: later views never count, and an older post is refused.
+ */
+export type trackingFrom = 'submission' | 'publish';
 
 export type settlement = 'none' | 'external' | 'treasury';
 
@@ -11038,6 +11047,10 @@ export type CreatorCampaign = {
      */
     trackingDays: number;
     /**
+     * Where each post's `trackingDays` start: `submission` (the default) or `publish`, when the post went live.
+     */
+    trackingFrom: 'submission' | 'publish';
+    /**
      * Days approved earnings are held before they become payable.
      */
     holdDays: number;
@@ -11234,10 +11247,16 @@ export type CreatorCampaignAdResults = {
 
 export type CreatorCampaignAutoPayout = {
     enabled: boolean;
-    cadence: 'weekly' | 'daily';
+    /**
+     * When the payout batch goes out, at 15:00 UTC. `weekly`: every Monday. `daily`: every day. `biweekly`: every other Monday, the Mondays an even number of whole weeks after Monday 1970-01-05 (for example 2026-11-09 and 2026-11-23).
+     */
+    cadence: 'weekly' | 'daily' | 'biweekly';
 };
 
-export type cadence = 'weekly' | 'daily';
+/**
+ * When the payout batch goes out, at 15:00 UTC. `weekly`: every Monday. `daily`: every day. `biweekly`: every other Monday, the Mondays an even number of whole weeks after Monday 1970-01-05 (for example 2026-11-09 and 2026-11-23).
+ */
+export type cadence = 'weekly' | 'daily' | 'biweekly';
 
 /**
  * Branding of the hosted join page, in the connect-link branding shape.
@@ -11484,6 +11503,10 @@ export type CreatorPortalCampaign = {
      * Days each submitted post is tracked for views.
      */
     trackingDays: number;
+    /**
+     * When those days start for each post: `submission`, when it is submitted, or `publish`, when the post went live.
+     */
+    trackingFrom: 'submission' | 'publish';
     /**
      * How many connected accounts can submit posts. Null means no limit.
      */
@@ -25701,6 +25724,10 @@ export type UpdateCreatorCampaignRequest = {
     startsAt?: (string) | null;
     endsAt?: (string) | null;
     trackingDays?: number;
+    /**
+     * `submission` counts `trackingDays` from when a post is submitted, `publish` from when it went live. Changes only while the campaign is a draft; once live it answers 409.
+     */
+    trackingFrom?: 'submission' | 'publish';
     holdDays?: number;
     /**
      * Null removes the limit.
@@ -25719,7 +25746,7 @@ export type UpdateCreatorCampaignRequest = {
      */
     codeDiscountPercent?: (number) | null;
     /**
-     * Treasury campaigns only. Pays every ready creator at 15:00 UTC, daily or on Mondays, with one payout batch on your saved card, paid out 7 days later. A refused card charges nothing and we email you. Needs a money mover and a saved card.
+     * Treasury campaigns only. Pays every ready creator at 15:00 UTC, daily, on Mondays or every other Monday, with one payout batch on your saved card, paid out 7 days later. A refused card charges nothing and we email you. Needs a money mover and a saved card.
      */
     autoPayout?: (CreatorCampaignAutoPayout | null);
     /**
@@ -84161,7 +84188,7 @@ export type CreateStandaloneAdData = {
         /**
          * The ad's call-to-action button.
          *
-         * - **Meta:** required on legacy + attach shapes. Accepts every call to action type Meta itself accepts (the enum lists them), including values such as SEE_DETAILS that ads synced from Meta carry.
+         * - **Meta:** required on legacy + attach shapes. Accepts every call to action type Meta itself accepts (the enum lists them), including values such as SEE_DETAILS that ads synced from Meta carry. WHATSAPP_MESSAGE returns 400 on single image or video, text option, carousel and creatives[] ads: use POST /v1/ads/messaging (destination whatsapp) instead.
          * - **TikTok:** honoured, passed through to the Spark Ad creative's `call_to_action`.
          * - **LinkedIn:** the CTA button on the ad; defaults to LEARN_MORE when `linkUrl` is set. Accepts LEARN_MORE, SIGN_UP, DOWNLOAD, SUBSCRIBE, REGISTER, JOIN, ATTEND, REQUEST_DEMO, VIEW_QUOTE, APPLY, SEE_MORE, SHOP_NOW, BUY_NOW.
          * - **Reddit** (image, video and carousel ads): accepts LEARN_MORE, SHOP_NOW, SIGN_UP, CONTACT_US, DOWNLOAD, GET_QUOTE, SUBSCRIBE, APPLY_NOW, BOOK_NOW, BUY_TICKETS, DONATE_NOW, GET_DIRECTIONS, GET_SHOWTIMES, LISTEN_NOW, ORDER_NOW, SEE_MENU, INSTALL_MOBILE_APP. Other values return 400.
