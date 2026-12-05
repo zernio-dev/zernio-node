@@ -18991,6 +18991,10 @@ export type ManagedAdsEnrollment = {
      */
     status: 'awaiting_email_verification' | 'pending' | 'approved' | 'rejected';
     /**
+     * While pending: `automatic` (the automatic check, usually a few minutes) or `person` (a person at Zernio, usually within a business day: for example a contact email at a public provider). Null once decided.
+     */
+    review?: ('automatic' | 'person') | null;
+    /**
      * Who applied: a business, or a person (a sole trader, for example).
      */
     entityType: 'business' | 'individual';
@@ -19053,6 +19057,11 @@ export type ManagedAdsEnrollment = {
  * `awaiting_email_verification` until the code emailed to `contactEmail` is confirmed (`POST /v1/ads/managed/enrollment/verify-email`). Then `approved` when the checks passed, or `pending` while Zernio reviews it. `rejected` gives `decisionReason`.
  */
 export type status52 = 'awaiting_email_verification' | 'pending' | 'approved' | 'rejected';
+
+/**
+ * While pending: `automatic` (the automatic check, usually a few minutes) or `person` (a person at Zernio, usually within a business day: for example a contact email at a public provider). Null once decided.
+ */
+export type review = 'automatic' | 'person';
 
 /**
  * Who applied: a business, or a person (a sole trader, for example).
@@ -82752,6 +82761,10 @@ export type GetAdBudgetResponse = ({
             reason?: (string) | null;
             legalName?: string;
             feeAcceptedAt?: string;
+            /**
+             * While `pending`: `automatic` while the automatic check decides it (usually a few minutes), `person` once a person at Zernio reviews it (usually within a business day). Null once decided.
+             */
+            review?: ('automatic' | 'person') | null;
         } | null;
         accounts: Array<({
     /**
