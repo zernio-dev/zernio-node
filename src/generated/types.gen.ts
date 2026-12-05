@@ -13783,6 +13783,10 @@ export type ErrorResponse = {
      *
      * The code is picked from Meta's numeric `code` and `error_subcode` (and Meta's English developer `message` for the carousel case below), never from `error_user_msg`, so it is the same whatever language Meta wrote `error_user_msg` in. Branch on `code` and show `details.hint`.
      *
+     * The error `message` starts with that English hint. When the rest of it was only Meta's own wording, written in the ad account's language, it is dropped; a next step Zernio wrote stays after the hint. Meta's error stays whole in `platformError`.
+     *
+     * Meta's wording is kept after the hint when the hint points to a detail only Meta gives: the minimum budget or spend cap, an image URL, a button, an object ID.
+     *
      * - `ad_account_payment_required`: the ad account has no usable payment method (subcode 1815010, 1359188).
      * - `ad_account_policy_not_accepted`: a business admin has to accept Meta's non-discrimination policy (subcode 2859002, 2859024).
      * - `lead_ads_terms_not_accepted`: the Facebook Page has not accepted the Lead Ads terms (subcode 1815089).
@@ -13804,8 +13808,6 @@ export type ErrorResponse = {
      * - `invalid_field_value` on `callToAction`: the button is not allowed for the objective in a dynamic creative ad set (subcode 1885396).
      * - `invalid_field_value` on `promotedObject.customEventType`: Meta does not offer this conversion event for the campaign's objective (subcode 2446814).
      * - `meta_object_not_accessible`: Meta cannot load an object the request names (wrong ID, deleted, or no access); `platformError.message` names the ID (subcode 33, on ads routes only).
-     *
-     * Meta's own error stays in the message and in `platformError`.
      *
      * **TikTok unpaid balance.** A TikTok create or boost refused because the advertiser has an outstanding payment or no valid payment method answers 422 `ad_account_payment_required` on `adAccountId`, with `details.hint` (settle the balance or add a payment method in TikTok Ads Manager). TikTok's own message stays in the message and in `platformError`.
      *
