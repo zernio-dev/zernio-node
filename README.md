@@ -1603,6 +1603,7 @@ try {
 ### Messaging Ads
 | Method | Description |
 |--------|-------------|
+| `messagingAds.listAdPresets()` | List ad presets |
 | `messagingAds.createCallAd()` | Create Click-to-Call ad |
 | `messagingAds.createCtwaAd()` | Create CTWA ad (deprecated) |
 | `messagingAds.createMessagingAd()` | Create messaging ad |

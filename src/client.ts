@@ -831,6 +831,7 @@ import {
   listAdKeywords,
   listAdLabels,
   listAdNegativeKeywordLists,
+  listAdPresets,
   listAdRuleActivity,
   listAdRuleAlerts,
   listAdRuleRuns,
@@ -3442,6 +3443,7 @@ export class Zernio {
    */
   messagingads = {
     createMessagingAd: this._bind(createMessagingAd),
+    listAdPresets: this._bind(listAdPresets),
     createCallAd: this._bind(createCallAd),
     createCtwaAd: this._bind(createCtwaAd),
   };
@@ -4295,6 +4297,8 @@ export class Zernio {
     getConversionMetrics: this._bind(getConversionMetrics),
     /** @deprecated Use `zernio.messagingads.createMessagingAd` instead. */
     createMessagingAd: this._bind(createMessagingAd),
+    /** @deprecated Use `zernio.messagingads.listAdPresets` instead. */
+    listAdPresets: this._bind(listAdPresets),
     /** @deprecated Use `zernio.messagingads.createCallAd` instead. */
     createCallAd: this._bind(createCallAd),
     /** @deprecated Use `zernio.messagingads.createCtwaAd` instead. */

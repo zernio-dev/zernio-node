@@ -10265,6 +10265,10 @@ export type ConversionAuditReport = {
      */
     faviconUrl?: string;
     /**
+     * The site's icon as a small `data:` URI (a 64 px PNG or a small SVG), to show it without another request. Absent when no icon was found during the scan.
+     */
+    faviconData?: string;
+    /**
      * One-paragraph summary of the audit.
      */
     summary: string;
@@ -91158,6 +91162,13 @@ export type CreateMessagingAdData = {
      */
     destinations?: Array<('whatsapp' | 'messenger' | 'instagram_direct')>;
     /**
+     * Applies the Click-to-WhatsApp preset: `destination: whatsapp`, `CONVERSATIONS` optimization, the WhatsApp number linked to the Page (GET /v1/ads/presets shows which) and a default `welcomeMessage`. Fields you send win over the defaults.
+     *
+     * - A 400 with another `destination`, with `destinations`, with `optimizationGoal: LEAD_GENERATION` or with `adSetId`.
+     *
+     */
+    preset?: 'click_to_whatsapp';
+    /**
      * What the ad set optimizes for. Defaults to `CONVERSATIONS`. Cannot be combined with `adSetId` (the existing ad set owns its goal).
      *
      * - `LEAD_GENERATION` needs a single `destination: whatsapp` (a 400 with `destinations` or another destination) and runs the campaign under `OUTCOME_LEADS`.
@@ -91240,6 +91251,51 @@ export type CreateMessagingAdResponse = ({
 } | (CtwaSingleResponse | CtwaMultiResponse));
 
 export type CreateMessagingAdError = (unknown | ErrorResponse);
+
+export type ListAdPresetsData = {
+    query: {
+        /**
+         * A Facebook, Instagram or Meta ads (business login) connection.
+         */
+        accountId: string;
+        /**
+         * Meta ad account id, with the act_ prefix.
+         */
+        adAccountId: string;
+        /**
+         * The Facebook Page when the connection was granted several. Defaults to the Page bound to the connection.
+         */
+        pageId?: string;
+    };
+};
+
+export type ListAdPresetsResponse = ({
+    presets: Array<{
+        preset: 'click_to_whatsapp';
+        destination: 'whatsapp';
+        optimizationGoal: 'CONVERSATIONS';
+        /**
+         * The connected WhatsApp number the ad opens, in E.164.
+         */
+        whatsappPhoneNumber: string;
+        /**
+         * `page`: the number is linked to the Page. `business`: its WhatsApp Business Account is in the Business Manager of the ad account or the Page.
+         */
+        linkedBy: 'page' | 'business';
+        welcomeMessage: {
+            /**
+             * The greeting shown when the chat opens.
+             */
+            text: string;
+            /**
+             * The first message, typed in for the person to send.
+             */
+            prefillText: string;
+        };
+    }>;
+});
+
+export type ListAdPresetsError = (ErrorResponse | unknown);
 
 export type CreateCallAdData = {
     body: (CtwaAdRequestBody & {
