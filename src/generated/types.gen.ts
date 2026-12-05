@@ -88527,7 +88527,7 @@ export type SendEventsData = {
          */
         consent?: (EventConsent);
         /**
-         * Forwarded as each platform test code (see POST /v1/ads/conversions). A root-level `test_event_code` is accepted as an alias. Test events are not stored.
+         * Forwarded as each platform test code (see POST /v1/ads/conversions). A root-level `test_event_code` is accepted as an alias. Test events are not stored. A destination whose platform has no test mode is sent nothing: its events are in `skipped` with code `TEST_MODE_UNSUPPORTED`, not in `failures`.
          */
         testCode?: string;
         /**
@@ -88590,7 +88590,7 @@ export type SendEventsResponse = ({
         eventsDropped?: number;
         drops?: Array<ConsentDrop>;
         /**
-         * Events not sent again because this destination already accepted them (same eventId and eventName within 48 hours), another request is sending them right now, or an earlier event in this request has the same eventId and eventName.
+         * Events not sent to this destination: already accepted (same eventId and eventName within 48 hours), being sent by another request, or repeated earlier in this request. With `testCode`, also those of a platform without a test mode (`TEST_MODE_UNSUPPORTED`).
          */
         eventsSkipped?: number;
         skipped?: Array<{
@@ -88599,6 +88599,14 @@ export type SendEventsResponse = ({
              */
             eventIndex?: number;
             eventId?: string;
+            /**
+             * Set when the skip has a reason of its own: `TEST_MODE_UNSUPPORTED` means the request carried `testCode` and the platform has no test mode, so Zernio sent nothing rather than record a real conversion. Absent for a repeat.
+             */
+            code?: string;
+            /**
+             * The reason in words, set with `code`.
+             */
+            message?: string;
         }>;
         failures?: Array<{
             /**
