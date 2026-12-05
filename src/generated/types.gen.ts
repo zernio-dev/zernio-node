@@ -85188,6 +85188,8 @@ export type CreateStandaloneAdData = {
          * Google Search RSA only. Extra text assets, as strings or objects with text and optional pinnedField. String input remains supported.
          *
          * - The effective create lists, including primary text and after deduplication, must contain 3-15 headlines and 2-4 descriptions. Excess entries return 400.
+         * - Send at least 2 here (3 headlines with `headline`) so you control every headline.
+         * - Missing ones are filled from `businessName`, then from the brand in the link's domain (`brand.myshopify.com` gives `Shop Brand`, `Visit Brand`), never from `name`. A link with no brand to read (an IP address) returns 400 naming `additionalHeadlines`.
          * - Each headline is at most 30 characters (Google's limit). A longer one returns 400 naming the field and index (e.g. `additionalHeadlines[2]`); it is never truncated.
          * - On Search the same limit applies to `headline` and `longHeadline` (30) and to `body` (90).
          *
@@ -85197,6 +85199,7 @@ export type CreateStandaloneAdData = {
          * Google Search RSA only. Extra text assets, as strings or objects with text and optional pinnedField. Existing string input remains supported.
          *
          * - The effective create lists, including primary text and deduplication, must contain 3-15 headlines and 2-4 descriptions; excess entries return 400.
+         * - Send at least 1 here (2 descriptions with `body`) so you control every description. A missing one is filled from the brand in the link's domain (`Learn more about Acme Studio.`, `Visit Acme Studio today.`), never from `name`.
          * - Each description is at most 90 characters (Google's limit). A longer one returns 400 naming the field and index (e.g. `additionalDescriptions[2]`); it is never truncated.
          * - On Search the same limit applies to `headline` and `longHeadline` (30) and to `body` (90).
          *
