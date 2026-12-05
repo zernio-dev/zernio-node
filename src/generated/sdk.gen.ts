@@ -104,7 +104,7 @@ export const validateSubreddit = <ThrowOnError extends boolean = false>(options:
  * List the metrics, groupings and limits of each metrics endpoint
  * Describes each metrics endpoint (`GET /v1/metrics/posts`, `/accounts`, `/insights`, `/inbox`, `/ads`, `/campaigns` and `/ad-accounts`): the scope it needs, the most ids per scope, the longest and default date window, the granularities, sorts, includes, groupBy values, attributions and every metric with its unit, platforms and freshness.
  *
- * Read it once and cache it: it changes only when Zernio adds a metric or a grouping. Filter with `entity` and `platform` to get only what one screen needs. No analytics add-on is needed to read it.
+ * Read it once and cache it: it changes only when Zernio adds a metric or a grouping. Filter with `entity` and `platform` to get only what one screen needs. No analytics access is needed to read it.
  */
 export const getMetricsCatalog = <ThrowOnError extends boolean = false>(options?: OptionsLegacyParser<GetMetricsCatalogData, ThrowOnError>) => {
     return (options?.client ?? client).get<GetMetricsCatalogResponse, GetMetricsCatalogError, ThrowOnError>({
@@ -348,7 +348,7 @@ export const queryTikTokAds = <ThrowOnError extends boolean = false>(options: Op
 
 /**
  * Run a GA4 standard or realtime report on one property
- * Runs a GA4 `standard` report over up to 4 date ranges, paged, or a `realtime` report on the last 30 minutes. Needs the Analytics add-on.
+ * Runs a GA4 `standard` report over up to 4 date ranges, paged, or a `realtime` report on the last 30 minutes. Analytics access is included on usage-based plans; legacy plans need the Analytics add-on.
  *
  * Runs a native query on the platform with the account's own token and answers the platform's rows unchanged, with its own field names, plus its headers, counts and quota in `meta`. Use it for what `/v1/metrics*` does not store; the stored metrics stay cheaper and faster.
  *
@@ -620,7 +620,7 @@ export const getPinterestAccountInsights = <ThrowOnError extends boolean = false
  * - The account needs at least 100 followers (400 `tiktok_insufficient_followers` otherwise).
  * - The account owner must turn on Analytics in the TikTok app and have published at least one video. Until then an account with enough followers gets empty lists.
  * - Requires the user.insights scope, which an account gets by connecting through the TikTok for Business app (412 `tiktok_insights_scope_missing` otherwise). Accounts on the original TikTok integration must reconnect.
- * - Requires the Analytics add-on.
+ * - Analytics access is included on usage-based plans; legacy plans need the Analytics add-on.
  *
  */
 export const getTikTokDemographics = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<GetTikTokDemographicsData, ThrowOnError>) => {
@@ -806,7 +806,7 @@ export const getFacebookDemographics = <ThrowOnError extends boolean = false>(op
  *
  * - Organization accounts only: a personal LinkedIn account answers 400 `personal_account_not_supported`.
  * - Requires the r_organization_social, r_organization_followers and r_organization_admin scopes (412 otherwise).
- * - Requires the Analytics add-on.
+ * - Analytics access is included on usage-based plans; legacy plans need the Analytics add-on.
  *
  */
 export const getLinkedInDemographics = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<GetLinkedInDemographicsData, ThrowOnError>) => {
@@ -1915,7 +1915,7 @@ export const getPostAuthenticity = <ThrowOnError extends boolean = false>(option
 
 /**
  * List authenticity scores
- * Lists the stored authenticity scores for one connected account, newest first. Requires the Analytics add-on.
+ * Lists the stored authenticity scores for one connected account, newest first. Analytics access is included on usage-based plans; legacy plans need the Analytics add-on.
  *
  * Scores are 0 to 100 and come from Zernio's own model over verified platform samples.
  *
@@ -3053,7 +3053,7 @@ export const getProfileLimits = <ThrowOnError extends boolean = false>(options: 
 
 /**
  * List accounts
- * Returns connected accounts. Only includes accounts within the plan limit by default. Follower data requires analytics add-on.
+ * Returns connected accounts. Only includes accounts within the plan limit by default. Follower data requires analytics access.
  *
  * ### Pagination
  *
@@ -3075,7 +3075,7 @@ export const listAccounts = <ThrowOnError extends boolean = false>(options?: Opt
 /**
  * Get follower stats
  * Returns follower count history and growth metrics for connected accounts.
- * Requires analytics add-on subscription. Follower counts are refreshed once per day.
+ * Requires analytics access. Follower counts are refreshed once per day.
  *
  * ### Limits
  *
@@ -15712,8 +15712,8 @@ export const removeAdKeyword = <ThrowOnError extends boolean = false>(options: O
  *
  * Each kind is listed only for callers its own route lets read it; the others are left out, never an error:
  *
- * - **Sequences and comment to DM** need the inbox add-on and a key with the `messages` group, as `/v1/sequences` and `/v1/comment-automations` do.
- * - **Flows** need the inbox add-on and a full-access key, as `/v1/workflows` does.
+ * - **Sequences and comment to DM** need inbox access and a key with the `messages` group, as `/v1/sequences` and `/v1/comment-automations` do.
+ * - **Flows** need inbox access and a full-access key, as `/v1/workflows` does.
  * - **Ad rules, event and scheduled automations** need only access to their profile, as reading, pausing and deleting them does. Creating, editing, activating or previewing an ad rule needs the ads add-on.
  *
  */
@@ -15731,9 +15731,9 @@ export const listAutomations = <ThrowOnError extends boolean = false>(options?: 
  * - **Ad rule**: a `schedule` over campaigns, ad sets, ads, Google keywords or Google search terms, with metric `conditions` and ad `steps`. It stays paused unless `status` is `active`; preview it first with `POST /v1/automations/preview`.
  * - **Event**: a Zernio event in `trigger.type`, such as `post.failed`, with notify steps. It is on unless `status` is `paused`.
  * - **Scheduled**: a `schedule` over a profile's posts, with notify steps and an optional boost. It is on unless `status` is `paused`.
- * - **Sequence**: an `enrollment` trigger on one messaging account, with message steps sent over time. It is on unless `status` is `draft`. It needs what `/v1/sequences` needs: the inbox add-on and a key with the `messages` group.
+ * - **Sequence**: an `enrollment` trigger on one messaging account, with message steps sent over time. It is on unless `status` is `draft`. It needs what `/v1/sequences` needs: inbox access and a key with the `messages` group.
  * - **Comment to DM**: a comment door in `trigger.type`, such as `comment.keyword`, with a `graph` of the shapes `/v1/comment-automations` holds. It is on unless `status` is `paused`, and needs what `/v1/comment-automations` needs. A post that already has an active automation is a 409.
- * - **Flow** (`kind` is `workflow`): a flow trigger such as `inbound_message` (or a `graph` whose trigger node names it) on one account, with the builder's `graph`. It is a draft unless `status` is `active`, which needs a complete graph; `paused` is refused. It needs the inbox add-on and a full-access key.
+ * - **Flow** (`kind` is `workflow`): a flow trigger such as `inbound_message` (or a `graph` whose trigger node names it) on one account, with the builder's `graph`. It is a draft unless `status` is `active`, which needs a complete graph; `paused` is refused. It needs inbox access and a full-access key.
  *
  * Any automation can instead be sent as `name`, `status` and an automation `graph` (`AutomationGraph`; ad rules, event and scheduled automations and sequences answer with it too). The graph's trigger picks the kind, and it is saved exactly as its own shape would be.
  *

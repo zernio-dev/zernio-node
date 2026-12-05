@@ -59,7 +59,7 @@ export type attribution = 'publish' | 'received';
 export type AccountsListResponse = {
     accounts: Array<ListedAccount>;
     /**
-     * Whether user has analytics add-on access
+     * Whether user has analytics access
      */
     hasAnalyticsAccess: boolean;
     /**
@@ -4183,11 +4183,11 @@ export type AnalyticsListResponse = {
     }>;
     pagination?: Pagination;
     /**
-     * Connected accounts (followerCount and followersLastUpdated only included if user has analytics add-on)
+     * Connected accounts (followerCount and followersLastUpdated only included if user has analytics access)
      */
     accounts?: Array<SocialAccount>;
     /**
-     * Whether user has analytics add-on access
+     * Whether user has analytics access
      */
     hasAnalyticsAccess?: boolean;
     /**
@@ -23592,11 +23592,11 @@ export type SocialAccount = {
      */
     needsReconnection?: boolean;
     /**
-     * Follower count (only included if user has analytics add-on)
+     * Follower count (only included if user has analytics access)
      */
     followersCount?: number;
     /**
-     * Last time follower count was updated (only included if user has analytics add-on)
+     * Last time follower count was updated (only included if user has analytics access)
      */
     followersLastUpdated?: string;
     /**
