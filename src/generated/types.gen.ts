@@ -5254,6 +5254,9 @@ export type AutomationEventActionStep = {
 } | {
     id?: string;
     type: "webhook.call";
+    /**
+     * An http or https URL. Without a scheme (`example.com/hook`) it is saved with `https://`.
+     */
     url: string;
     method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
     headers?: {
@@ -34004,6 +34007,8 @@ export type WorkflowNode = {
      * **delay**: `{ delayMinutes:int (max 43200) }`. Suspends the run, resumes via timer.
      *
      * **webhook**: `{ url, method: GET|POST|PUT|PATCH|DELETE, headers, bodyTemplate, saveAs }`. SSRF-guarded (private/loopback/metadata IPs rejected). The response is saved as `{ status, ok, body }` to `vars[saveAs]`. Edges: `'success'` on 2xx, `'error'` otherwise.
+     *
+     * `url` is http or https. Without a scheme (`example.com/hook`) it is saved with `https://`. One holding a `{{variable}}` is saved as sent, and gets `https://` at run time when the filled-in address has no scheme.
      *
      * Webhook header values are write-only: every response (and the version reads) returns `********` for each value of `headers`, and templates carry no `headers` at all.
      *
