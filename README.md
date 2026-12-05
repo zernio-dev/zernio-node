@@ -153,7 +153,7 @@ for (const account of data.accounts) {
 
 ```typescript
 const zernio = new Zernio();
-const { eventId } = await zernio.track('Purchase', { profileId: 'prof_xxx', value: 49.9, currency: 'EUR', orderId: 'ord_1', user: { email, ip, userAgent, fbp, fbc } });
+const { eventId } = await zernio.track('Purchase', { profileId: '66a1f0c2a4b9d3e8f1a2b3c4', value: 49.9, currency: 'EUR', orderId: 'ord_1', user: { email, ip, userAgent, fbp, fbc } });
 ```
 
 `track()` sends the event to every ad platform destination saved for the profile (`POST /v1/events`). Pass `email`, `phone` and names in plain text: Zernio normalizes and hashes them for each platform and stores them only as SHA-256 hashes, so a value you hash yourself would not match (`track()` refuses one).
