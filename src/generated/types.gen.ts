@@ -9616,7 +9616,7 @@ export type ConnectCustomDomain = {
 export type status30 = 'pending' | 'active' | 'failed';
 
 /**
- * An OAuth client (AI assistant / MCP connector) authorized by the user and still
+ * An OAuth client (a third-party app, AI assistant or MCP connector) authorized by the user and still
  * holding at least one live token.
  *
  */
@@ -9626,6 +9626,10 @@ export type ConnectedApp = {
      * Name the client declared at registration. Registration is open, so this is self-declared and not verified.
      */
     clientName?: string;
+    /**
+     * Logo the client registered (`logo_uri`), kept only when it is a public https URL on the same site as every non-loopback redirect URI. Null when it registered none.
+     */
+    logoUri?: (string) | null;
     /**
      * Host of the client's registered redirect URI (non-http schemes are shown as scheme//host). The destination an impostor cannot fake.
      */
@@ -20205,6 +20209,76 @@ export type OAuthAppSetup = {
  * The webhook object to configure.
  */
 export type OAuthAppWebhookObject = 'page' | 'instagram';
+
+export type OAuthClientRegistration = {
+    /**
+     * Starts with late_cid_.
+     */
+    client_id: string;
+    client_name: string;
+    /**
+     * Shown once. Enforced at the token and revocation endpoints when token_endpoint_auth_method is client_secret_post or client_secret_basic. For a public client (none) it is returned for compatibility and never checked: do not rely on it.
+     */
+    client_secret: string;
+    /**
+     * Unix seconds.
+     */
+    client_id_issued_at: number;
+    /**
+     * 0 (never expires).
+     */
+    client_secret_expires_at: number;
+    redirect_uris: Array<(string)>;
+    grant_types: Array<('authorization_code' | 'refresh_token')>;
+    response_types: Array<('code')>;
+    token_endpoint_auth_method: 'none' | 'client_secret_post' | 'client_secret_basic';
+    /**
+     * Space-separated scopes the client may request.
+     */
+    scope: string;
+    /**
+     * Present when the logo was kept (see the request field).
+     */
+    logo_uri?: string;
+};
+
+export type token_endpoint_auth_method = 'none' | 'client_secret_post' | 'client_secret_basic';
+
+/**
+ * Error body of the OAuth endpoints (RFC 6749 section 5.2).
+ */
+export type OAuthError = {
+    /**
+     * invalid_request, invalid_client, invalid_grant, invalid_scope, invalid_target, unsupported_grant_type, invalid_client_metadata, invalid_redirect_uri, invalid_token, too_many_requests or server_error.
+     */
+    error: string;
+    /**
+     * Human-readable detail.
+     */
+    error_description?: string;
+};
+
+export type OAuthTokenResponse = {
+    /**
+     * Send as Authorization: Bearer. Starts with late_at_.
+     */
+    access_token: string;
+    token_type: 'bearer';
+    /**
+     * Seconds until the access token expires (3600).
+     */
+    expires_in: number;
+    /**
+     * Starts with late_rt_. Lasts 30 days and is replaced by a new one on every refresh.
+     */
+    refresh_token: string;
+    /**
+     * Space-separated scopes the tokens carry.
+     */
+    scope: string;
+};
+
+export type token_type = 'bearer';
 
 /**
  * The answer to opening an ad account by Zernio. `conversions` only with `state: open`; `waitingFor`, `takingLonger`, `message` and `enrollment` only with `state: requested`.
@@ -37923,6 +37997,108 @@ export type GetTransferError = (ErrorResponse | {
     error?: string;
 });
 
+export type RegisterOAuthClientData = {
+    body: {
+        /**
+         * Shown on the consent screen and in Connected apps. Cut to 200 characters.
+         */
+        client_name: string;
+        redirect_uris: Array<(string)>;
+        token_endpoint_auth_method?: 'none' | 'client_secret_post' | 'client_secret_basic';
+        /**
+         * Unknown values are ignored. Default [authorization_code]; refresh works either way.
+         */
+        grant_types?: Array<('authorization_code' | 'refresh_token')>;
+        response_types?: Array<('code')>;
+        /**
+         * Space-separated scopes. Unknown scopes are refused.
+         */
+        scope?: string;
+        logo_uri?: string;
+    };
+};
+
+export type RegisterOAuthClientResponse = (OAuthClientRegistration);
+
+export type RegisterOAuthClientError = (OAuthError);
+
+export type ExchangeOAuthTokenData = {
+    body: {
+        grant_type: 'authorization_code' | 'refresh_token';
+        client_id: string;
+        /**
+         * Confidential clients using client_secret_post.
+         */
+        client_secret?: string;
+        /**
+         * authorization_code only.
+         */
+        code?: string;
+        /**
+         * authorization_code only. Must equal the one sent to /oauth/authorize.
+         */
+        redirect_uri?: string;
+        /**
+         * authorization_code only. The PKCE verifier whose S256 hash was the code_challenge.
+         */
+        code_verifier?: string;
+        /**
+         * refresh_token only.
+         */
+        refresh_token?: string;
+        /**
+         * refresh_token only. A subset of the granted scope.
+         */
+        scope?: string;
+        /**
+         * Optional RFC 8707 resource indicator. Must match the one sent to /oauth/authorize, if any.
+         */
+        resource?: string;
+    };
+};
+
+export type ExchangeOAuthTokenResponse = (OAuthTokenResponse);
+
+export type ExchangeOAuthTokenError = (OAuthError);
+
+export type RevokeOAuthTokenData = {
+    body: {
+        token: string;
+        /**
+         * Accepted and ignored.
+         */
+        token_type_hint?: 'access_token' | 'refresh_token';
+        client_id: string;
+        /**
+         * Confidential clients using client_secret_post.
+         */
+        client_secret?: string;
+    };
+};
+
+export type RevokeOAuthTokenResponse = (unknown);
+
+export type RevokeOAuthTokenError = (OAuthError);
+
+export type GetOAuthUserInfoResponse = ({
+    /**
+     * Stable Zernio user id.
+     */
+    sub: string;
+    name?: string;
+    picture?: string;
+    /**
+     * With the email scope.
+     */
+    email?: string;
+    /**
+     * With the email scope.
+     */
+    email_verified?: boolean;
+});
+
+export type GetOAuthUserInfoError = (OAuthError);
+
 export type RecoverCreatorPortalLinksData = {
     body: {
         email: string;
@@ -42174,6 +42350,10 @@ export type VerifyCredentialResponse = ({
      * Resource the OAuth token was issued for (RFC 8707), for example https://mcp.zernio.com/mcp. Null for API keys and for tokens issued without one.
      */
     audience?: (string) | null;
+    /**
+     * The workspace the credential acts in: for an OAuth token, the one the user picked on the consent screen. Key your stored connection on userId and workspaceId. Null for a credential of an account with no workspace yet.
+     */
+    workspaceId?: (string) | null;
 });
 
 export type VerifyCredentialError = (ErrorResponse);

@@ -417,6 +417,7 @@ import {
   endVoiceCall,
   enrollContacts,
   estimateAdReach,
+  exchangeOAuthToken,
   fetchGoogleBusinessVerificationOptions,
   followUser,
   forwardEmailMessage,
@@ -653,6 +654,7 @@ import {
   getMetricsCatalog,
   getNextQueueSlot,
   getOAuthApp,
+  getOAuthUserInfo,
   getOrgConnection,
   getPaddleSettings,
   getPageWebhookSubscription,
@@ -1099,6 +1101,7 @@ import {
   redeliverWebhookEvent,
   refreshBusinessAgentConnectorTools,
   registerImessageSender,
+  registerOAuthClient,
   registerWhatsAppNumber,
   reinstateCampaignParticipant,
   rejectAutomationApproval,
@@ -1188,6 +1191,7 @@ import {
   revokeAdAccountUserInvitation,
   revokeBusinessPartner,
   revokeConnectedApp,
+  revokeOAuthToken,
   rotateSipTrunkCredentials,
   rotateTrackingLinkPostbackToken,
   rotateTrackingSiteKey,
@@ -1762,6 +1766,16 @@ export class Zernio {
     getPayoutBatch: this._bind(getPayoutBatch),
     confirmPayoutBatch: this._bind(confirmPayoutBatch),
     cancelPayoutBatch: this._bind(cancelPayoutBatch),
+  };
+
+  /**
+   * oauthserver API
+   */
+  oauthserver = {
+    registerOAuthClient: this._bind(registerOAuthClient),
+    exchangeOAuthToken: this._bind(exchangeOAuthToken),
+    revokeOAuthToken: this._bind(revokeOAuthToken),
+    getOAuthUserInfo: this._bind(getOAuthUserInfo),
   };
 
   /**

@@ -1623,6 +1623,14 @@ try {
 | `metrics.queryMetaAds()` | Run a Meta Marketing API insights query on one ad account |
 | `metrics.queryTikTokAds()` | Run a TikTok Marketing API report on one advertiser |
 
+### OAuth Server
+| Method | Description |
+|--------|-------------|
+| `oauthServer.getOAuthUserInfo()` | Get the signed-in user |
+| `oauthServer.exchangeOAuthToken()` | Exchange a code or refresh token |
+| `oauthServer.registerOAuthClient()` | Register an OAuth client |
+| `oauthServer.revokeOAuthToken()` | Revoke a token |
+
 ### Phone Numbers
 | Method | Description |
 |--------|-------------|
