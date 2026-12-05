@@ -88846,6 +88846,14 @@ export type GetEventsOverviewResponse = ({
              */
             consentMissing?: number;
             /**
+             * Google: the ad click is older than the conversion action's click-through window.
+             */
+            clickExpired?: number;
+            /**
+             * Google: a gbraid or wbraid was the only click id, and the action counts one conversion per click, which takes neither.
+             */
+            braidOnePerClick?: number;
+            /**
              * Refused before sending as invalid (also counted in `failedToday`).
              */
             invalid?: number;
