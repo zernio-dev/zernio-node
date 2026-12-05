@@ -9738,7 +9738,7 @@ export type ConnectWelcomeScreen = {
 };
 
 /**
- * An event the destination did not get because the visitor did not consent.
+ * An event the destination did not get: the visitor did not consent, or (Google) its click is one the conversion action would refuse.
  */
 export type ConsentDrop = {
     /**
@@ -9747,15 +9747,23 @@ export type ConsentDrop = {
     eventIndex?: number;
     eventId?: string;
     /**
-     * `consent_denied`: a signal the platform needs is `DENIED`. `consent_missing`: the visitor is in the EEA, UK or CH and the signal was never given.
+     * - `consent_denied`: a signal the platform needs is `DENIED`.
+     * - `consent_missing`: the visitor is in the EEA, UK or CH and the signal was never given.
+     * - `click_expired` (Google): the ad click is older than the conversion action's click-through window.
+     * - `braid_one_per_click` (Google): a gbraid or wbraid was the only click id, and the action counts one conversion per click, which takes neither.
+     *
      */
-    reason?: 'consent_denied' | 'consent_missing';
+    reason?: 'consent_denied' | 'consent_missing' | 'click_expired' | 'braid_one_per_click';
 };
 
 /**
- * `consent_denied`: a signal the platform needs is `DENIED`. `consent_missing`: the visitor is in the EEA, UK or CH and the signal was never given.
+ * - `consent_denied`: a signal the platform needs is `DENIED`.
+ * - `consent_missing`: the visitor is in the EEA, UK or CH and the signal was never given.
+ * - `click_expired` (Google): the ad click is older than the conversion action's click-through window.
+ * - `braid_one_per_click` (Google): a gbraid or wbraid was the only click id, and the action counts one conversion per click, which takes neither.
+ *
  */
-export type reason = 'consent_denied' | 'consent_missing';
+export type reason = 'consent_denied' | 'consent_missing' | 'click_expired' | 'braid_one_per_click';
 
 export type ContentRetentionResponse = {
     /**
@@ -89232,7 +89240,7 @@ export type GetEventResponse = ({
         destinationId?: string;
         platform?: ('metaads' | 'googleads' | 'linkedinads' | 'tiktokads' | 'openaiads' | 'pinterestads' | 'redditads' | 'applovinads' | 'microsoftads' | 'xads' | 'snapchatads' | 'taboolaads' | 'outbrainads' | 'criteoads' | 'googleanalytics' | 'klaviyo' | 'attentive' | 'impact' | 'awin' | 'campaignmanager360' | 'tradedeskads' | 'amazonads' | 'hubspot' | 'salesforce' | 'mailchimp' | 'customendpoint') | null;
         /**
-         * `dropped`: not sent because the visitor did not consent; `errorCode` says why (`consent_denied` or `consent_missing`).
+         * `dropped`: not sent; `errorCode` says why (`consent_denied` or `consent_missing`; Google also `click_expired` or `braid_one_per_click`).
          */
         status?: 'sent' | 'retrying' | 'failed' | 'dropped';
         /**
