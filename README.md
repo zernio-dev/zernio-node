@@ -500,6 +500,7 @@ try {
 | `connect.connectShopifyWithToken()` | Connect a Shopify store with a custom-app Admin token |
 | `connect.connectSlackChannel()` | Connect a Slack channel |
 | `connect.connectSnapchatAdsCredentials()` | Connect a Snapchat Ads pixel |
+| `connect.connectSpotifyAdsCredentials()` | Connect Spotify Ads conversions |
 | `connect.connectTaboolaAdsCredentials()` | Connect a Taboola account |
 | `connect.connectTradeDeskAdsCredentials()` | Connect a Trade Desk tracking tag |
 | `connect.connectTradeDeskAdsPartner()` | Connect a Trade Desk partner for ads management |

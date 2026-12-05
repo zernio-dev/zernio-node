@@ -8117,6 +8117,10 @@ export type CampaignSubmission = {
     lastAccruedViews: number;
     accruedCents: number;
     approvedCents: number;
+    /**
+     * The part of `accruedCents` that view bonus tiers paid (see `viewBonuses` on per-post economics).
+     */
+    viewBonusCents: number;
     authenticityScore: (number) | null;
     authenticityConfidence: (number) | null;
     flags: Array<CampaignSubmissionFlag>;
@@ -11334,7 +11338,7 @@ export type attribution2 = 'code_or_link' | 'code' | 'link';
  * Every type carries `budgetCents`, the most the campaign can pay out in total. Once earnings reach it, the campaign stops accruing and `creator_campaign.budget_exhausted` fires.
  *
  * - `cpm`: `ratePer1kCents` per 1,000 of the counted `metric` (views by default), earned once a post reaches `minViewsToEarn` of it, capped per post by `maxPayoutPerClipCents`.
- * - `per_post`: `perApprovedPostCents` for each approved post, at most `maxPostsPerParticipant` per participant.
+ * - `per_post`: `perApprovedPostCents` for each approved post, at most `maxPostsPerParticipant` per participant over the campaign, or per week with `maxPostsPeriod: week`. Optional `viewBonuses` pay stacked bonuses as each post's own views reach each tier.
  * - `pool`: `budgetCents` is split at close among approved posts by eligible views; a post needs `minViewsToQualify` views to share.
  * - `ad_performance`: pays on the results of the ads that run each post (see `GET /v1/creator-campaigns/{campaignId}/ad-results`), counted once a day through the previous UTC day. Only Instagram, Facebook and TikTok posts.
  * - `retainer`: `amountCents` per `period` once the creator has `requiredApprovedPosts` approved posts in it. `mode: smart` tops the period's commission up to `amountCents`.
@@ -11404,9 +11408,28 @@ export type metric2 = 'views' | 'engagements';
 export type CreatorCampaignEconomicsPerPost = {
     type: 'per_post';
     perApprovedPostCents: number;
+    /**
+     * The most posts per participant that earn `perApprovedPostCents`. Posts past it can still be approved: they earn no base pay, but still earn view bonuses.
+     */
     maxPostsPerParticipant?: number;
+    /**
+     * What `maxPostsPerParticipant` counts over. `campaign` (the default when left out) counts every approved post of the participant.
+     *
+     * `week` counts approved posts published in the same Monday-to-Sunday UTC week, by publish time (submission time when the platform reports none). It needs `maxPostsPerParticipant`.
+     *
+     */
+    maxPostsPeriod?: 'campaign' | 'week';
+    viewBonuses?: CreatorCampaignViewBonuses;
     budgetCents: number;
 };
+
+/**
+ * What `maxPostsPerParticipant` counts over. `campaign` (the default when left out) counts every approved post of the participant.
+ *
+ * `week` counts approved posts published in the same Monday-to-Sunday UTC week, by publish time (submission time when the platform reports none). It needs `maxPostsPerParticipant`.
+ *
+ */
+export type maxPostsPeriod = 'campaign' | 'week';
 
 export type CreatorCampaignEconomicsPool = {
     type: 'pool';
@@ -11461,6 +11484,36 @@ export type CreatorCampaignSampleProduct = {
         id: string;
         title: string;
     }>;
+};
+
+/**
+ * Stacked bonuses a post earns as its own counted views reach each tier, on top of `perApprovedPostCents`.
+ *
+ * - Each tier pays once, as its own ledger entry (cause like `$25 bonus: 20k views`), when the post's views first reach it inside its tracking window (`trackingDays`).
+ * - Views of different posts are never added together. Views that drop later never take a paid bonus back.
+ * - Bonuses count against `budgetCents` and wait out `holdDays`: before approval they accrue, on approval they become owed.
+ * - A tier the remaining budget cannot cover whole waits for a budget raise.
+ * - Rejecting the post reverses its bonuses with the rest of its earnings.
+ *
+ */
+export type CreatorCampaignViewBonuses = {
+    /**
+     * From fewest to most views, each tier above the last.
+     */
+    tiers: Array<{
+        /**
+         * Counted views the post needs.
+         */
+        views: number;
+        /**
+         * What reaching this tier adds, in cents.
+         */
+        cents: number;
+    }>;
+    /**
+     * The most all tiers together pay one post. The tier that would pass it pays only up to it. Unset means the sum of the tiers.
+     */
+    maxCentsPerPost?: number;
 };
 
 /**
@@ -11584,6 +11637,11 @@ export type CreatorPortalEconomics = {
     type: 'per_post';
     perApprovedPostCents: number;
     maxPostsPerParticipant?: number;
+    /**
+     * What `maxPostsPerParticipant` counts over. Unset means `campaign`.
+     */
+    maxPostsPeriod?: 'campaign' | 'week';
+    viewBonuses?: CreatorCampaignViewBonuses;
 } | {
     type: 'pool';
     poolCents: number;
@@ -11824,6 +11882,10 @@ export type CreatorPortalSubmission = {
      */
     viewsFromAds: (number) | null;
     earnedCents: number;
+    /**
+     * The part of `earnedCents` that view bonuses paid.
+     */
+    viewBonusCents: number;
     rejectReason: (string) | null;
     /**
      * Creator-safe flags only. Every other review flag shows as `under_review`.
@@ -23448,7 +23510,7 @@ export type contentType3 = 'story' | 'saved_story' | 'spotlight';
 
 export type SocialAccount = {
     _id: string;
-    platform: 'tiktok' | 'instagram' | 'facebook' | 'youtube' | 'linkedin' | 'twitter' | 'threads' | 'pinterest' | 'reddit' | 'bluesky' | 'googlebusiness' | 'telegram' | 'snapchat' | 'discord' | 'slack' | 'whatsapp' | 'shopify' | 'wordpress' | 'wix' | 'linkedinads' | 'metaads' | 'pinterestads' | 'tiktokads' | 'xads' | 'googleads' | 'openaiads' | 'redditads' | 'sms' | 'phone' | 'rcs' | 'whopads' | 'applovinads' | 'snapchatads' | 'taboolaads' | 'outbrainads' | 'criteoads' | 'klaviyo' | 'attentive' | 'mailchimp' | 'customendpoint' | 'impact' | 'awin' | 'google' | 'microsoft' | 'imap' | 'hubspot' | 'salesforce' | 'webflow' | 'googleanalytics' | 'imessage' | 'tiktokshop' | 'microsoftads' | 'line' | 'wechat' | 'googletagmanager' | 'stripe' | 'paddle' | 'chargebee' | 'googlesearchconsole' | 'campaignmanager360' | 'tradedeskads' | 'tradedeskdsp' | 'amazonads' | 'gohighlevel';
+    platform: 'tiktok' | 'instagram' | 'facebook' | 'youtube' | 'linkedin' | 'twitter' | 'threads' | 'pinterest' | 'reddit' | 'bluesky' | 'googlebusiness' | 'telegram' | 'snapchat' | 'discord' | 'slack' | 'whatsapp' | 'shopify' | 'wordpress' | 'wix' | 'linkedinads' | 'metaads' | 'pinterestads' | 'tiktokads' | 'xads' | 'googleads' | 'openaiads' | 'redditads' | 'sms' | 'phone' | 'rcs' | 'whopads' | 'applovinads' | 'snapchatads' | 'taboolaads' | 'outbrainads' | 'criteoads' | 'spotifyads' | 'klaviyo' | 'attentive' | 'mailchimp' | 'customendpoint' | 'impact' | 'awin' | 'google' | 'microsoft' | 'imap' | 'hubspot' | 'salesforce' | 'webflow' | 'googleanalytics' | 'imessage' | 'tiktokshop' | 'microsoftads' | 'line' | 'wechat' | 'googletagmanager' | 'stripe' | 'paddle' | 'chargebee' | 'googlesearchconsole' | 'campaignmanager360' | 'tradedeskads' | 'tradedeskdsp' | 'amazonads' | 'gohighlevel';
     profileId: (string | Profile);
     username?: string;
     displayName?: string;
@@ -23600,7 +23662,7 @@ export type SocialAccount = {
     };
 };
 
-export type platform20 = 'tiktok' | 'instagram' | 'facebook' | 'youtube' | 'linkedin' | 'twitter' | 'threads' | 'pinterest' | 'reddit' | 'bluesky' | 'googlebusiness' | 'telegram' | 'snapchat' | 'discord' | 'slack' | 'whatsapp' | 'shopify' | 'wordpress' | 'wix' | 'linkedinads' | 'metaads' | 'pinterestads' | 'tiktokads' | 'xads' | 'googleads' | 'openaiads' | 'redditads' | 'sms' | 'phone' | 'rcs' | 'whopads' | 'applovinads' | 'snapchatads' | 'taboolaads' | 'outbrainads' | 'criteoads' | 'klaviyo' | 'attentive' | 'mailchimp' | 'customendpoint' | 'impact' | 'awin' | 'google' | 'microsoft' | 'imap' | 'hubspot' | 'salesforce' | 'webflow' | 'googleanalytics' | 'imessage' | 'tiktokshop' | 'microsoftads' | 'line' | 'wechat' | 'googletagmanager' | 'stripe' | 'paddle' | 'chargebee' | 'googlesearchconsole' | 'campaignmanager360' | 'tradedeskads' | 'tradedeskdsp' | 'amazonads' | 'gohighlevel';
+export type platform20 = 'tiktok' | 'instagram' | 'facebook' | 'youtube' | 'linkedin' | 'twitter' | 'threads' | 'pinterest' | 'reddit' | 'bluesky' | 'googlebusiness' | 'telegram' | 'snapchat' | 'discord' | 'slack' | 'whatsapp' | 'shopify' | 'wordpress' | 'wix' | 'linkedinads' | 'metaads' | 'pinterestads' | 'tiktokads' | 'xads' | 'googleads' | 'openaiads' | 'redditads' | 'sms' | 'phone' | 'rcs' | 'whopads' | 'applovinads' | 'snapchatads' | 'taboolaads' | 'outbrainads' | 'criteoads' | 'spotifyads' | 'klaviyo' | 'attentive' | 'mailchimp' | 'customendpoint' | 'impact' | 'awin' | 'google' | 'microsoft' | 'imap' | 'hubspot' | 'salesforce' | 'webflow' | 'googleanalytics' | 'imessage' | 'tiktokshop' | 'microsoftads' | 'line' | 'wechat' | 'googletagmanager' | 'stripe' | 'paddle' | 'chargebee' | 'googlesearchconsole' | 'campaignmanager360' | 'tradedeskads' | 'tradedeskdsp' | 'amazonads' | 'gohighlevel';
 
 /**
  * TikTok accounts only. The account type TikTok reported when the account was connected.
@@ -41571,7 +41633,7 @@ export type GetAllAccountsHealthData = {
         /**
          * Filter by platform
          */
-        platform?: 'facebook' | 'instagram' | 'linkedin' | 'twitter' | 'tiktok' | 'youtube' | 'threads' | 'pinterest' | 'reddit' | 'bluesky' | 'googlebusiness' | 'telegram' | 'snapchat' | 'discord' | 'slack' | 'whatsapp' | 'shopify' | 'wordpress' | 'wix' | 'linkedinads' | 'metaads' | 'pinterestads' | 'tiktokads' | 'xads' | 'googleads' | 'openaiads' | 'redditads' | 'microsoftads' | 'whopads' | 'applovinads' | 'snapchatads' | 'taboolaads' | 'outbrainads' | 'criteoads' | 'klaviyo' | 'attentive' | 'mailchimp' | 'customendpoint' | 'impact' | 'awin' | 'hubspot' | 'salesforce' | 'gohighlevel' | 'webflow' | 'googleanalytics' | 'line' | 'wechat' | 'googletagmanager' | 'googlesearchconsole' | 'stripe' | 'paddle' | 'chargebee' | 'campaignmanager360' | 'tradedeskads' | 'tradedeskdsp' | 'amazonads';
+        platform?: 'facebook' | 'instagram' | 'linkedin' | 'twitter' | 'tiktok' | 'youtube' | 'threads' | 'pinterest' | 'reddit' | 'bluesky' | 'googlebusiness' | 'telegram' | 'snapchat' | 'discord' | 'slack' | 'whatsapp' | 'shopify' | 'wordpress' | 'wix' | 'linkedinads' | 'metaads' | 'pinterestads' | 'tiktokads' | 'xads' | 'googleads' | 'openaiads' | 'redditads' | 'microsoftads' | 'whopads' | 'applovinads' | 'snapchatads' | 'taboolaads' | 'outbrainads' | 'criteoads' | 'spotifyads' | 'klaviyo' | 'attentive' | 'mailchimp' | 'customendpoint' | 'impact' | 'awin' | 'hubspot' | 'salesforce' | 'gohighlevel' | 'webflow' | 'googleanalytics' | 'line' | 'wechat' | 'googletagmanager' | 'googlesearchconsole' | 'stripe' | 'paddle' | 'chargebee' | 'campaignmanager360' | 'tradedeskads' | 'tradedeskdsp' | 'amazonads';
         /**
          * Filter by profile ID
          */
@@ -49740,6 +49802,103 @@ export type ConnectCriteoAdsCredentialsResponse = ({
 });
 
 export type ConnectCriteoAdsCredentialsError = (ErrorResponse | {
+    /**
+     * Human-readable error message suitable for end-user display.
+     */
+    error: string;
+    /**
+     * Machine-readable error code. Stable across versions.
+     */
+    code: 'PAYMENT_REQUIRED';
+    /**
+     * Discriminator for which gate fired.
+     */
+    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required' | 'workspace_billing_required';
+    /**
+     * Link to the relevant documentation page.
+     */
+    documentation_url?: string;
+    /**
+     * Deep-link to send the end-user to. For
+     * `free_tier_exceeded` and `twitter_passthrough` this opens
+     * the add-payment-method drawer on the Zernio billing page.
+     * For `enterprise_required` this is the Zernio enterprise
+     * contact page.
+     *
+     */
+    dashboard_url?: string;
+    /**
+     * Structured context for SDK clients that want to render their own UX. Keys vary by `reason`.
+     */
+    details?: {
+        /**
+         * How many accounts the free tier allows. Only set when reason=free_tier_exceeded.
+         */
+        free_tier_account_limit?: number;
+        /**
+         * How many accounts the team currently has connected. Set when reason=free_tier_exceeded or reason=enterprise_required.
+         */
+        current_account_count?: number;
+        /**
+         * Whether the team currently has a card on file in Stripe. Set when reason=free_tier_exceeded or reason=twitter_passthrough.
+         */
+        has_payment_method?: boolean;
+        /**
+         * Whether the caller can add the card themselves (the payer, or an owner, admin or billing admin of the workspace). False for a member or a viewer: the workspace owner has to add it. Set for the card reasons.
+         */
+        can_add_card?: boolean;
+        /**
+         * One-time card verification charge in USD cents, credited to usage. Only set when reason=card_verification_required.
+         */
+        verification_amount_cents?: number;
+        /**
+         * The negotiated connected-account cap from the
+         * team's enterprise contract. Self-service teams
+         * have no cap and never receive this reason. Only
+         * set when reason=enterprise_required.
+         *
+         */
+        effective_account_limit?: number;
+    };
+} | unknown);
+
+export type ConnectSpotifyAdsCredentialsData = {
+    body: {
+        /**
+         * The Conversions API access token generated for this connection in Spotify Ads Manager. Not the Ads API OAuth token.
+         */
+        accessToken: string;
+        /**
+         * The Connection ID from View Conversions API Instructions in Spotify Ads Manager, a UUID.
+         */
+        spotifyConnectionId: string;
+        /**
+         * Optional display name for the connection.
+         */
+        name?: string;
+        /**
+         * Your Zernio profile ID
+         */
+        profileId: string;
+        /**
+         * Optional state passthrough for the connect flow.
+         */
+        state?: string;
+        /**
+         * Optional URL to redirect to after a successful connection, echoed back as redirectUrl.
+         */
+        redirect_url?: string;
+    };
+};
+
+export type ConnectSpotifyAdsCredentialsResponse = ({
+    accountId?: string;
+    spotifyConnectionId?: string;
+    accountName?: string;
+    redirectUrl?: string;
+});
+
+export type ConnectSpotifyAdsCredentialsError = (ErrorResponse | {
     /**
      * Human-readable error message suitable for end-user display.
      */
@@ -87910,7 +88069,7 @@ export type SendConversionsData = {
 };
 
 export type SendConversionsResponse = ({
-    platform?: 'metaads' | 'googleads' | 'linkedinads' | 'tiktokads' | 'openaiads' | 'pinterestads' | 'redditads' | 'applovinads' | 'microsoftads' | 'xads' | 'snapchatads' | 'taboolaads' | 'outbrainads' | 'criteoads' | 'googleanalytics' | 'klaviyo' | 'attentive' | 'impact' | 'awin' | 'campaignmanager360' | 'tradedeskads' | 'amazonads' | 'hubspot' | 'salesforce' | 'mailchimp' | 'customendpoint';
+    platform?: 'metaads' | 'googleads' | 'linkedinads' | 'tiktokads' | 'openaiads' | 'pinterestads' | 'redditads' | 'applovinads' | 'microsoftads' | 'xads' | 'snapchatads' | 'taboolaads' | 'outbrainads' | 'criteoads' | 'spotifyads' | 'googleanalytics' | 'klaviyo' | 'attentive' | 'impact' | 'awin' | 'campaignmanager360' | 'tradedeskads' | 'amazonads' | 'hubspot' | 'salesforce' | 'mailchimp' | 'customendpoint';
     /**
      * Events accepted by the platform.
      */
@@ -88614,7 +88773,7 @@ export type SendEventsResponse = ({
     destinations?: Array<{
         accountId?: string;
         destinationId?: string;
-        platform?: 'metaads' | 'googleads' | 'linkedinads' | 'tiktokads' | 'openaiads' | 'pinterestads' | 'redditads' | 'applovinads' | 'microsoftads' | 'xads' | 'snapchatads' | 'taboolaads' | 'outbrainads' | 'criteoads' | 'googleanalytics' | 'klaviyo' | 'attentive' | 'impact' | 'awin' | 'campaignmanager360' | 'tradedeskads' | 'amazonads' | 'hubspot' | 'salesforce' | 'mailchimp' | 'customendpoint';
+        platform?: 'metaads' | 'googleads' | 'linkedinads' | 'tiktokads' | 'openaiads' | 'pinterestads' | 'redditads' | 'applovinads' | 'microsoftads' | 'xads' | 'snapchatads' | 'taboolaads' | 'outbrainads' | 'criteoads' | 'spotifyads' | 'googleanalytics' | 'klaviyo' | 'attentive' | 'impact' | 'awin' | 'campaignmanager360' | 'tradedeskads' | 'amazonads' | 'hubspot' | 'salesforce' | 'mailchimp' | 'customendpoint';
         /**
          * Events the platform accepted.
          */
@@ -89452,7 +89611,7 @@ export type GetEventResponse = ({
     deliveries?: Array<{
         accountId?: string;
         destinationId?: string;
-        platform?: ('metaads' | 'googleads' | 'linkedinads' | 'tiktokads' | 'openaiads' | 'pinterestads' | 'redditads' | 'applovinads' | 'microsoftads' | 'xads' | 'snapchatads' | 'taboolaads' | 'outbrainads' | 'criteoads' | 'googleanalytics' | 'klaviyo' | 'attentive' | 'impact' | 'awin' | 'campaignmanager360' | 'tradedeskads' | 'amazonads' | 'hubspot' | 'salesforce' | 'mailchimp' | 'customendpoint') | null;
+        platform?: ('metaads' | 'googleads' | 'linkedinads' | 'tiktokads' | 'openaiads' | 'pinterestads' | 'redditads' | 'applovinads' | 'microsoftads' | 'xads' | 'snapchatads' | 'taboolaads' | 'outbrainads' | 'criteoads' | 'spotifyads' | 'googleanalytics' | 'klaviyo' | 'attentive' | 'impact' | 'awin' | 'campaignmanager360' | 'tradedeskads' | 'amazonads' | 'hubspot' | 'salesforce' | 'mailchimp' | 'customendpoint') | null;
         /**
          * `dropped`: not sent; `errorCode` says why (`consent_denied` or `consent_missing`; Google also `click_expired` or `braid_one_per_click`).
          */
@@ -90143,7 +90302,7 @@ export type ListAdConversionDestinationsData = {
 };
 
 export type ListAdConversionDestinationsResponse = ({
-    platform?: 'metaads' | 'googleads' | 'linkedinads' | 'tiktokads' | 'openaiads' | 'pinterestads' | 'redditads' | 'applovinads' | 'microsoftads' | 'xads' | 'snapchatads' | 'taboolaads' | 'outbrainads' | 'criteoads' | 'googleanalytics' | 'klaviyo' | 'attentive' | 'impact' | 'awin' | 'campaignmanager360' | 'tradedeskads' | 'amazonads' | 'hubspot' | 'salesforce' | 'mailchimp' | 'customendpoint';
+    platform?: 'metaads' | 'googleads' | 'linkedinads' | 'tiktokads' | 'openaiads' | 'pinterestads' | 'redditads' | 'applovinads' | 'microsoftads' | 'xads' | 'snapchatads' | 'taboolaads' | 'outbrainads' | 'criteoads' | 'spotifyads' | 'googleanalytics' | 'klaviyo' | 'attentive' | 'impact' | 'awin' | 'campaignmanager360' | 'tradedeskads' | 'amazonads' | 'hubspot' | 'salesforce' | 'mailchimp' | 'customendpoint';
     destinations?: Array<{
         /**
          * Identifier. Meta: pixel ID. Google:
@@ -90156,6 +90315,8 @@ export type ListAdConversionDestinationsResponse = ({
          * Snap Pixel ID (a UUID). Taboola: numeric
          * Account ID. Outbrain: marketer id. Criteo:
          * partner ID.
+         *
+         * Spotify Ads: connection ID (a UUID).
          *
          */
         id?: string;
@@ -90589,7 +90750,7 @@ export type ListConversionDestinationsData = {
 };
 
 export type ListConversionDestinationsResponse = ({
-    platform?: 'metaads' | 'googleads' | 'linkedinads' | 'tiktokads' | 'openaiads' | 'pinterestads' | 'redditads' | 'applovinads' | 'microsoftads' | 'xads' | 'snapchatads' | 'taboolaads' | 'outbrainads' | 'criteoads' | 'googleanalytics' | 'klaviyo' | 'attentive' | 'impact' | 'awin' | 'campaignmanager360' | 'tradedeskads' | 'amazonads' | 'hubspot' | 'salesforce' | 'mailchimp' | 'customendpoint';
+    platform?: 'metaads' | 'googleads' | 'linkedinads' | 'tiktokads' | 'openaiads' | 'pinterestads' | 'redditads' | 'applovinads' | 'microsoftads' | 'xads' | 'snapchatads' | 'taboolaads' | 'outbrainads' | 'criteoads' | 'spotifyads' | 'googleanalytics' | 'klaviyo' | 'attentive' | 'impact' | 'awin' | 'campaignmanager360' | 'tradedeskads' | 'amazonads' | 'hubspot' | 'salesforce' | 'mailchimp' | 'customendpoint';
     destinations?: Array<{
         /**
          * Identifier. Meta: pixel ID. Google:
@@ -90602,6 +90763,8 @@ export type ListConversionDestinationsResponse = ({
          * Snap Pixel ID (a UUID). Taboola: numeric
          * Account ID. Outbrain: marketer id. Criteo:
          * partner ID.
+         *
+         * Spotify Ads: connection ID (a UUID).
          *
          */
         id?: string;
