@@ -23531,7 +23531,7 @@ export const listEvents = <ThrowOnError extends boolean = false>(options?: Optio
 
 /**
  * Send events to every destination
- * The recommended way to send conversions. Sends conversion events once and forwards them to every ad platform destination saved for the profile (see `POST /v1/events/destinations`), or to the `destinations` given in the request.
+ * The recommended way to send conversions. Sends conversion events once and forwards them to every ad platform destination saved for the profile (see `POST /v1/events/forwarding-rules`), or to the `destinations` given in the request.
  *
  * Ads access is included on usage-based plans; legacy plans need the Ads add-on.
  *
@@ -23698,7 +23698,7 @@ export const listEventNames = <ThrowOnError extends boolean = false>(options?: O
 
 /**
  * Get one stored event and its deliveries
- * Returns one stored event of a profile (the latest copy of it) and, for each destination it was forwarded to, the newest send: `sent`, `retrying` (failed for now and queued again) or `failed` (final).
+ * Returns one stored event of a profile (the latest copy of it) and, for each destination it was forwarded to, the newest send: `sent`, `retrying` (failed for now and queued again), `failed` (final) or `dropped` (left out on purpose, `errorCode` says why).
  *
  * Ads access is included on usage-based plans; legacy plans need the Ads add-on.
  *
@@ -24069,7 +24069,7 @@ export const updateCampaignConversionGoals = <ThrowOnError extends boolean = fal
  * Returns the list of pixels (Meta), conversion actions (Google),
  * conversion rules (LinkedIn), pixels (OpenAI Ads, Reddit) or ad accounts
  * (Pinterest) accessible to the connected ads account. Save the returned `id` as a destination with
- * `POST /v1/events/destinations` (or pass it in `destinations` on `POST /v1/events`).
+ * `POST /v1/events/forwarding-rules` (or pass it in `destinations` on `POST /v1/events`).
  *
  * For Google and LinkedIn, each destination's `type` reflects the
  * conversion type (PURCHASE, LEAD, SIGN_UP, etc.), and the event type is
