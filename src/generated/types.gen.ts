@@ -1625,7 +1625,7 @@ export type AdMetrics = {
      * - **Meta and TikTok fallback:** on a transient platform error the value temporarily falls back to a sum of per-day reach, which overcounts people reached on multiple days or by multiple child ads.
      * - **Not additive (Meta and TikTok):** because reach is de-duplicated, neither daily values nor child nodes sum to the range total.
      * - **LinkedIn:** the campaign's `approximateMemberReach`, de-duplicated by LinkedIn per day and summed over the range here, so it overcounts members reached on more than one day. LinkedIn withholds it below its audience privacy threshold, where it reads 0.
-     * - **Google, X, Pinterest and OpenAI:** 0 (reach not synced).
+     * - **Google, X, Pinterest, Reddit and OpenAI:** 0 (reach not synced).
      *
      * Frequency (impressions / reach) is only meaningful for Meta and TikTok.
      *
@@ -1732,7 +1732,7 @@ export type AdMetrics = {
         [key: string]: (number);
     };
     /**
-     * Clicks leading off Meta's surfaces to the advertiser's destination. Meta-only; other platforms report 0.
+     * Clicks leading off the network to the advertiser's destination. Sources: Meta outbound clicks, Pinterest `OUTBOUND_CLICK_1`. Other platforms report 0.
      */
     outboundClicks?: number;
     /**
@@ -43342,7 +43342,7 @@ export type GetConnectUrlData = {
          *
          * `ads_read` (facebook, linkedin, pinterest) connects ads read-only:
          *
-         * - It asks only for the ads read scopes: facebook `ads_read`; linkedin `r_ads` and `r_ads_reporting`; pinterest `ads:read` and `pins:read`. Nothing that can change ads or audiences, or read leads, is requested.
+         * - It asks for the ads read scopes and the platform's always-requested scopes (table above): facebook `ads_read`, `pages_show_list` and `pages_read_engagement`; linkedin `r_ads` and `r_ads_reporting`; pinterest `ads:read` and `pins:read`. Nothing that can change ads or audiences, or read leads, is requested.
          * - Ad reads and insights work. Every ad write through a connection made with `ads_read` and without `ads` answers 403 `ads_connection_read_only`.
          * - Reconnect with `ads` to give it write access.
          * - To connect a Meta ad account read-only, use `GET /v1/connect/facebook/ads?scopes=ads_read`.
@@ -43736,7 +43736,7 @@ export type ConnectAdsData = {
          *
          * `ads_read` connects read-only: every ad write through the connection answers 403 `ads_connection_read_only`, and reads and insights work as usual.
          *
-         * - facebook, linkedin and pinterest: the platform is asked only for its ads read scopes (Meta `ads_read`, LinkedIn `r_ads` and `r_ads_reporting`, Pinterest `ads:read` and `pins:read`).
+         * - facebook, linkedin and pinterest: the platform is asked only for its ads read scopes (Meta `ads_read`, LinkedIn `r_ads` and `r_ads_reporting`, Pinterest `ads:read` and `pins:read`) and the scopes every connect on it asks for (Meta `pages_show_list` and `pages_read_engagement`).
          * - googleads, microsoftads, snapchatads, tiktok and twitter have no read-only OAuth scope: the consent screen is the same as for `ads`, and only Zernio enforces read-only. For Amazon Ads pass `scopes=ads_read` on `GET /v1/connect/amazonads`.
          * - 400 `INVALID_FIELD_VALUE` (`param: scopes`) on other platforms and with `loginMode=business`. For Meta use `facebook`: the Instagram variant of the login always asks for Page permissions, and both land on the same Meta ads connection.
          *
