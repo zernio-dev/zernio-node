@@ -7,11 +7,16 @@
 import Zernio, { TrackError } from '@zernio/node';
 
 async function main() {
+  const profileId = process.env['ZERNIO_PROFILE_ID'];
+  if (!profileId) {
+    console.error('Set ZERNIO_PROFILE_ID to the id of the profile whose ad accounts should receive the event.');
+    process.exit(1);
+  }
   const zernio = new Zernio();
 
   try {
     const { eventId, response } = await zernio.track('Purchase', {
-      profileId: process.env['ZERNIO_PROFILE_ID'] ?? '',
+      profileId,
       value: 49.9,
       currency: 'EUR',
       orderId: 'ord_1',
