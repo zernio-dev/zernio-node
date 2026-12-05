@@ -8914,7 +8914,7 @@ export const createFolder = <ThrowOnError extends boolean = false>(options: Opti
  *
  * ### Limits
  *
- * - The URL is single-use and expires after 30 minutes; create a new session for every pick.
+ * - The URL is single-use and expires after 2 hours; create a new session for every pick.
  * - Google accounts only: Microsoft accounts answer 400 `platform_not_supported` because OneDrive needs no picker.
  * - Picks are permanent grants: once picked, a file stays readable through the Files endpoints until the user removes Zernio from their Google account.
  *

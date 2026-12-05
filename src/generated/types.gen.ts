@@ -14686,7 +14686,7 @@ export type FilePickerSession = {
      */
     url: string;
     /**
-     * 30 minutes after creation.
+     * 2 hours after creation.
      */
     expiresAt: string;
 };
