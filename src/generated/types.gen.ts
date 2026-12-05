@@ -88721,6 +88721,10 @@ export type GetSurveyAnswersData = {
          */
         fromDate: string;
         /**
+         * Name at most this many answers, most given first, and add up the rest in `other`. Omit for every answer.
+         */
+        limit?: number;
+        /**
          * The profile to read. Omit for every profile you can access.
          */
         profileId?: string;
@@ -88748,6 +88752,23 @@ export type GetSurveyAnswersResponse = ({
          */
         revenue: number;
     }>;
+    /**
+     * Only with `limit`. The answers past the `limit` most given, added up. Null when there are no more.
+     */
+    other?: {
+        /**
+         * How many different answers are added up here.
+         */
+        answers: number;
+        /**
+         * How many orders gave one of them.
+         */
+        orders: number;
+        /**
+         * What those orders are worth now, as sent.
+         */
+        revenue: number;
+    } | null;
 });
 
 export type GetSurveyAnswersError = (ErrorResponse);

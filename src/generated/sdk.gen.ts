@@ -23436,6 +23436,8 @@ export const getConversionPaths = <ThrowOnError extends boolean = false>(options
  * Get post-purchase survey answers
  * How buyers said they heard about the store, from the "How did you hear about us?" block on the Shopify thank-you page. Each answer comes with its orders and their revenue.
  *
+ * Every answer comes back by default. With `limit`, the most given answers up to `limit` come one by one in `answers` and any past them are added up in `other`.
+ *
  * Revenue is what the orders are worth now (refunds taken off), summed across currencies as sent. Without `profileId` it covers every profile you can access. Requires the Ads add-on.
  *
  */
