@@ -36749,6 +36749,19 @@ export type GetBalanceResponse = ({
      */
     availableCents?: number;
     /**
+     * Only while availableCents is below zero (absent otherwise): what made it negative. Counts the latest charges back to when the balance was last at or above $0; a payment into the balance pays the oldest charges first. The two parts add up to minus availableCents.
+     */
+    negativeBreakdown?: {
+        /**
+         * Spend of ad accounts by Zernio and its fee, in USD cents, including spend the ad network reported after your ads paused.
+         */
+        adSpendCents: number;
+        /**
+         * Everything else, in USD cents: pay-per-use such as X API, SMS, calls and phone numbers, and any refunded or disputed payment into the balance.
+         */
+        otherUsageCents: number;
+    };
+    /**
      * True when the account pays pay-per-use from this prepaid balance (new signups). Absent otherwise: that pay-per-use is on the monthly invoice.
      */
     balanceBilling?: boolean;
@@ -82361,6 +82374,19 @@ export type GetAdBudgetResponse = ({
          * The sentence to show while something is owed.
          */
         owedExplanation: (string) | null;
+        /**
+         * Only while owedCents is above 0 (absent otherwise): how much of what is owed is ad spend and how much other usage. Counts the latest charges back to when the balance was last at or above $0. The two parts add up to owedCents.
+         */
+        negativeBreakdown?: {
+            /**
+             * Spend of ad accounts by Zernio and its fee, including spend the ad network reported after your ads paused.
+             */
+            adSpendCents: number;
+            /**
+             * Everything else: pay-per-use such as X API, SMS, calls and phone numbers, and any refunded or disputed payment into the balance.
+             */
+            otherUsageCents: number;
+        };
         /**
          * The Zernio fee on media spend, in basis points (500 = 5%).
          */
