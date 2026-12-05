@@ -167,6 +167,13 @@ export type AccountWithFollowerStats = SocialAccount & {
 };
 
 export type Ad = {
+    /**
+     * The ad id, on single-ad responses (create, boost, update and GET /v1/ads/{adId}).
+     */
+    id?: string;
+    /**
+     * The ad id, on list responses (GET /v1/ads, the ad nodes of GET /v1/ads/tree).
+     */
     _id?: string;
     name?: string;
     platform?: 'facebook' | 'instagram' | 'tiktok' | 'linkedin' | 'pinterest' | 'google' | 'twitter' | 'openai' | 'reddit' | 'microsoft' | 'amazon';
@@ -716,6 +723,107 @@ export type Ad = {
     rejectionReason?: string;
     createdAt?: string;
     updatedAt?: string;
+    /**
+     * The Zernio user that owns the ad.
+     */
+    userId?: string;
+    /**
+     * The connected account the ad was created or synced through: the posting account for ads created with POST /v1/ads/create or /v1/ads/boost, the ads account for synced ones.
+     */
+    accountId?: string;
+    /**
+     * Boosted Zernio posts only. The post id; on GET /v1/ads/{adId} the post itself (`_id`, `content`, `mediaItems`), or null when that post no longer exists.
+     */
+    postId?: (string | {
+    _id?: string;
+    mediaItems?: Array<{
+        [key: string]: unknown;
+    }>;
+    /**
+     * null when the post content is no longer retained (`contentNotRetained`).
+     */
+    content?: (string) | null;
+    contentNotRetained?: boolean;
+} | null);
+    /**
+     * Boosted ads only. The platform id of the boosted post.
+     */
+    platformPostId?: string;
+    /**
+     * The workflow bound to a Meta messaging ad.
+     */
+    workflowId?: string;
+    /**
+     * The raw platform status the delivery `status` was derived from (e.g. Meta `effective_status`).
+     */
+    platformStatus?: string;
+    /**
+     * The raw platform status of the parent campaign.
+     */
+    platformCampaignStatus?: string;
+    /**
+     * The platform issues reported on the parent campaign (Meta `issues_info`).
+     */
+    campaignIssuesInfo?: Array<{
+        [key: string]: unknown;
+    }>;
+    /**
+     * Google campaign channel type (e.g. SEARCH, PERFORMANCE_MAX).
+     */
+    advertisingChannelType?: string;
+    /**
+     * TikTok Smart+ campaign.
+     */
+    isSmartPlus?: boolean;
+    /**
+     * The parent campaign budget, when the budget lives at campaign level.
+     */
+    campaignBudget?: {
+        amount?: number;
+        type?: 'daily' | 'lifetime';
+    };
+    /**
+     * The parent ad set budget, when the budget lives at ad set level.
+     */
+    adSetBudget?: {
+        amount?: number;
+        type?: 'daily' | 'lifetime';
+    };
+    /**
+     * Where the budget lives.
+     */
+    budgetLevel?: 'campaign' | 'adset';
+    /**
+     * Meta budget scheduling is on for the campaign.
+     */
+    isBudgetScheduleEnabled?: boolean;
+    /**
+     * Currency of the ad account, as an ISO 4217 code.
+     */
+    currency?: string;
+    /**
+     * The `tracking` the ad was created with.
+     */
+    tracking?: {
+        pixelId?: string;
+        urlTags?: Array<{
+            key?: string;
+            value?: string;
+        }>;
+        zernioTag?: boolean;
+    };
+    /**
+     * Meta learning phase of the parent ad set.
+     */
+    adSetLearning?: {
+        status?: string;
+        lastSigEditAt?: string;
+        checkedAt?: string;
+    };
+    /**
+     * When the ad was last synced from the platform.
+     */
+    lastSyncedAt?: string;
 };
 
 export type platform = 'facebook' | 'instagram' | 'tiktok' | 'linkedin' | 'pinterest' | 'google' | 'twitter' | 'openai' | 'reddit' | 'microsoft' | 'amazon';
@@ -753,6 +861,11 @@ export type type = 'daily' | 'lifetime';
  * object_story_spec.template_data.format_option, from catalogFormat.
  */
 export type format = 'single_image' | 'carousel_images_multi_items' | 'carousel_images_single_item' | 'carousel_slideshows';
+
+/**
+ * Where the budget lives.
+ */
+export type budgetLevel = 'campaign' | 'adset';
 
 export type AdAccountMetricsResponse = {
     /**
@@ -1039,14 +1152,23 @@ export type AdCampaign = {
      * Special ad categories declared when Zernio created the campaign, read from the ad that created it (its earliest ad), e.g. ["HOUSING"]. Absent when none was declared or the campaign was created outside Zernio.
      */
     specialAdCategories?: Array<(string)>;
-    earliestAd?: string;
-    latestAd?: string;
+    /**
+     * Only on a campaign with no ads (`includeEmpty`): its `platformCampaignId`.
+     */
+    _id?: string;
+    /**
+     * Only on a campaign with no ads (`includeEmpty`): the normalized goal of its Meta objective, when it maps to one.
+     */
+    goal?: string;
+    /**
+     * Creation time of the oldest ad in the campaign. On a campaign with no ads (`includeEmpty`), the campaign creation time on the platform, or null when the platform reports none.
+     */
+    earliestAd?: (string) | null;
+    /**
+     * Creation time of the newest ad in the campaign. On a campaign with no ads (`includeEmpty`), the campaign creation time on the platform, or null when the platform reports none.
+     */
+    latestAd?: (string) | null;
 };
-
-/**
- * Canonical CBO/ABO indicator. See AdTreeCampaign.budgetLevel.
- */
-export type budgetLevel = 'campaign' | 'adset';
 
 export type AdCampaignBudget = AdBudget & {
     /**
@@ -3380,7 +3502,16 @@ export type AdTreeAdSet = {
      * When `timeIncrement=1&dailyLevel=ad`, each entry also carries a `daily[]` array of `AdDailyMetrics`.
      *
      */
-    ads?: Array<Ad>;
+    ads?: Array<(Ad & {
+    /**
+     * Only with `compare=previous`. The same metrics over `previousRange`.
+     */
+    previousMetrics?: (AdMetrics);
+    /**
+     * Only with `timeIncrement=1&dailyLevel=ad`. Per-day metric series for this ad.
+     */
+    daily?: Array<AdDailyMetrics>;
+})>;
     /**
      * Per-day metric series for this ad set. Present only when `GET /v1/ads/tree` is called with `timeIncrement=1` and `dailyLevel` is `adset` or `ad`.
      */
@@ -3614,7 +3745,7 @@ export type AdWithIssues = Ad & {
      *
      * It can include ad set and account level issues (see `level`), which are not necessarily why an ad was rejected.
      *
-     * Returned by `GET /v1/ads`, `GET /v1/ads/{adId}` and the ad of the boost and update responses. The ads of `POST /v1/ads/create` carry it too, although that response schema does not list it. An ad with `synced: false` carries the issues just read from Meta, and nothing is stored.
+     * Returned by `GET /v1/ads`, `GET /v1/ads/{adId}`, the ad of the boost and update responses and the ads of `POST /v1/ads/create`. An ad with `synced: false` carries the issues just read from Meta, and nothing is stored.
      *
      * `null` when that read found no issues, when no read has stored them yet, and on every other network.
      *
@@ -83914,6 +84045,10 @@ export type BoostPostResponse = ({
     instagramVideoFallback?: InstagramVideoFallback;
     recoveredWrites?: MetaRecoveredWrites;
     /**
+     * Only on an ad account opened with `POST /v1/connect/{platform}/zernio-managed`: the boost is created paused and waits for the Zernio check. The decision arrives as `ad.review.approved` or `ad.review.rejected`.
+     */
+    managedReview?: (ManagedAdReview);
+    /**
      * Human-readable notes about the boost.
      *
      * - **With instagramVideoFallback:** one line saying how the Instagram video was boosted.
@@ -85677,7 +85812,7 @@ export type CreateStandaloneAdResponse = ({
     }>;
     message?: string;
 } | ({
-    ad?: Ad;
+    ad: AdWithIssues;
     appliedDefaults?: AdAppliedDefaults;
     message?: string;
     recoveredWrites?: MetaRecoveredWrites;
@@ -85692,7 +85827,7 @@ export type CreateStandaloneAdResponse = ({
      */
     warnings?: Array<(string)>;
 } | {
-    ads?: Array<Ad>;
+    ads: Array<AdWithIssues>;
     platformCampaignId?: string;
     platformAdSetId?: string;
     appliedDefaults?: AdAppliedDefaults;
@@ -89412,9 +89547,34 @@ export type GetEventsOverviewResponse = ({
          */
         lastError?: (string) | null;
         /**
-         * Where to fix a failing destination. Always `null` for now.
+         * Where to fix today's refusals (a Zernio dashboard page or the platform's settings), the most frequent refusal with a known fix first; `null` when none has one.
          */
         fixUrl?: (string) | null;
+        /**
+         * Why today's events did not reach this destination, with where to fix it: the warnings the dashboard shows. One entry for missing consent, and one per refusal reason today with its own count.
+         *
+         * - `consent_missing`: a visitor in the EEA, UK or Switzerland (or a country that could not be told) gave no consent.
+         * - `ad_account_not_selected`: the target ad account is no longer selected on the connection.
+         * - `invalid`: Zernio refused the event before sending, such as an event time the platform would not take.
+         * - `refused`: the platform refused it, and `message` says why. Meta's setup refusals come in English with the fix.
+         *
+         * Other drops (consent denied, an expired Google click) are counted in `droppedToday` only.
+         */
+        warnings?: Array<{
+            code?: 'consent_missing' | 'ad_account_not_selected' | 'invalid' | 'refused';
+            /**
+             * Events affected today.
+             */
+            events?: number;
+            /**
+             * What happened and how to fix it.
+             */
+            message?: string;
+            /**
+             * Where to fix it, or `null`.
+             */
+            fixUrl?: (string) | null;
+        }>;
     }>;
     /**
      * Each source that stored an event in the last 30 days, most recent first.
