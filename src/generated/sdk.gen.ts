@@ -5466,7 +5466,7 @@ export const connectOpenAiAdsCredentials = <ThrowOnError extends boolean = false
  *
  * Connecting again without a key keeps the one already saved.
  *
- * Requires the Ads add-on.
+ * Ads access is included on usage-based plans; legacy plans need the Ads add-on.
  *
  */
 export const connectAppLovinAdsCredentials = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<ConnectAppLovinAdsCredentialsData, ThrowOnError>) => {
@@ -5482,7 +5482,7 @@ export const connectAppLovinAdsCredentials = <ThrowOnError extends boolean = fal
  *
  * Zernio checks the token against the pixel on Snap's validate endpoint before saving it. The account then receives the conversion events you forward to it (`POST /v1/events`, forwarding rules). Connecting the same pixel again replaces its token.
  *
- * Requires the Ads add-on.
+ * Ads access is included on usage-based plans; legacy plans need the Ads add-on.
  *
  */
 export const connectSnapchatAdsCredentials = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<ConnectSnapchatAdsCredentialsData, ThrowOnError>) => {
@@ -5498,7 +5498,7 @@ export const connectSnapchatAdsCredentials = <ThrowOnError extends boolean = fal
  *
  * Zernio reads the key's account once to check it, then sends the events you forward to it (`POST /v1/events`, forwarding rules) to Klaviyo's Events API. Connecting the same account again replaces its key.
  *
- * Requires the Ads add-on.
+ * Ads access is included on usage-based plans; legacy plans need the Ads add-on.
  *
  */
 export const connectKlaviyoCredentials = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<ConnectKlaviyoCredentialsData, ThrowOnError>) => {
@@ -5516,7 +5516,7 @@ export const connectKlaviyoCredentials = <ThrowOnError extends boolean = false>(
  *
  * Each event you forward to one of its audiences (`POST /v1/events`, forwarding rules) adds the email as a transactional contact when it is new (an existing member keeps its status), tags it with the event name and records the event on it.
  *
- * Requires the Ads add-on.
+ * Ads access is included on usage-based plans; legacy plans need the Ads add-on.
  *
  */
 export const connectMailchimpCredentials = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<ConnectMailchimpCredentialsData, ThrowOnError>) => {
@@ -5576,7 +5576,7 @@ export const connectChargebeeCredentials = <ThrowOnError extends boolean = false
  *
  * One connection per URL in a profile: connecting the same URL again replaces its headers and keeps its signing secret, which the response returns again.
  *
- * Requires the Ads add-on.
+ * Ads access is included on usage-based plans; legacy plans need the Ads add-on.
  *
  */
 export const connectCustomEndpointCredentials = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<ConnectCustomEndpointCredentialsData, ThrowOnError>) => {
@@ -5604,7 +5604,7 @@ export const testCustomEndpoint = <ThrowOnError extends boolean = false>(options
  *
  * Zernio reads the key's company from Attentive once to check it, then sends the events you forward to it to Attentive. Connecting the same company again replaces its key.
  *
- * Requires the Ads add-on.
+ * Ads access is included on usage-based plans; legacy plans need the Ads add-on.
  *
  */
 export const connectAttentiveCredentials = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<ConnectAttentiveCredentialsData, ThrowOnError>) => {
@@ -5620,7 +5620,7 @@ export const connectAttentiveCredentials = <ThrowOnError extends boolean = false
  *
  * Zernio lists the account's programs once to check the token, then sends the conversions you forward to it to `<programId>:<eventTypeId>`. Another event type of the same account is another forwarding rule with that `destinationId`.
  *
- * Requires the Ads add-on.
+ * Ads access is included on usage-based plans; legacy plans need the Ads add-on.
  *
  */
 export const connectImpactCredentials = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<ConnectImpactCredentialsData, ThrowOnError>) => {
@@ -5636,7 +5636,7 @@ export const connectImpactCredentials = <ThrowOnError extends boolean = false>(o
  *
  * Zernio checks the key with one test order (`isTest`, not tracked by Awin) before saving it. Events sent with `testCode` reach Awin the same way.
  *
- * Requires the Ads add-on.
+ * Ads access is included on usage-based plans; legacy plans need the Ads add-on.
  *
  */
 export const connectAwinCredentials = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<ConnectAwinCredentialsData, ThrowOnError>) => {
@@ -5652,7 +5652,7 @@ export const connectAwinCredentials = <ThrowOnError extends boolean = false>(opt
  *
  * The Trade Desk does not check either id when it receives events, so a wrong id loses conversions silently: check the tag's conversions in The Trade Desk after the first sends. Connecting the same tag again replaces its advertiser.
  *
- * Requires the Ads add-on.
+ * Ads access is included on usage-based plans; legacy plans need the Ads add-on.
  *
  */
 export const connectTradeDeskAdsCredentials = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<ConnectTradeDeskAdsCredentialsData, ThrowOnError>) => {
@@ -5670,7 +5670,7 @@ export const connectTradeDeskAdsCredentials = <ThrowOnError extends boolean = fa
  *
  * Zernio lists the partner's advertisers with the token before saving anything. Each advertiser becomes an ad account of the connection (`GET /v1/ads/accounts`), and `adAccountIds` keeps only some of them. The token is stored encrypted and never returned.
  *
- * Requires the Ads add-on.
+ * Ads access is included on usage-based plans; legacy plans need the Ads add-on.
  *
  */
 export const connectTradeDeskAdsPartner = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<ConnectTradeDeskAdsPartnerData, ThrowOnError>) => {
@@ -5694,7 +5694,7 @@ export const connectTradeDeskAdsPartner = <ThrowOnError extends boolean = false>
  *
  * Taboola counts an event only when its name equals the Event Name of a conversion rule in Realize. Rename events in the forwarding rule when they differ.
  *
- * Requires the Ads add-on.
+ * Ads access is included on usage-based plans; legacy plans need the Ads add-on.
  *
  */
 export const connectTaboolaAdsCredentials = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<ConnectTaboolaAdsCredentialsData, ThrowOnError>) => {
@@ -5712,7 +5712,7 @@ export const connectTaboolaAdsCredentials = <ThrowOnError extends boolean = fals
  *
  * Outbrain counts an event only when its name equals the name of an Event-Based Conversion in Amplify, case included. Rename events in the forwarding rule when they differ.
  *
- * Requires the Ads add-on.
+ * Ads access is included on usage-based plans; legacy plans need the Ads add-on.
  *
  */
 export const connectOutbrainAdsCredentials = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<ConnectOutbrainAdsCredentialsData, ThrowOnError>) => {
@@ -5730,7 +5730,7 @@ export const connectOutbrainAdsCredentials = <ThrowOnError extends boolean = fal
  *
  * Criteo does not dedupe a server event against the same event from the browser OneTag, so send each event one way only. Your Criteo representative may need to turn on server-to-server events for the partner.
  *
- * Requires the Ads add-on.
+ * Ads access is included on usage-based plans; legacy plans need the Ads add-on.
  *
  */
 export const connectCriteoAdsCredentials = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<ConnectCriteoAdsCredentialsData, ThrowOnError>) => {
@@ -5753,7 +5753,7 @@ export const connectCriteoAdsCredentials = <ThrowOnError extends boolean = false
  * - `eventId` is sent as Spotify's `event_id`, so the same event from the Spotify Pixel and from Zernio counts once.
  * - `PageView`, `ViewContent`, `AddToCart`, `InitiateCheckout`, `Purchase`, `Lead` and `CompleteRegistration` map to Spotify's events; `CUSTOM_EVENT_1` to `CUSTOM_EVENT_5` pass through.
  *
- * Requires the Ads add-on.
+ * Ads access is included on usage-based plans; legacy plans need the Ads add-on.
  *
  */
 export const connectSpotifyAdsCredentials = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<ConnectSpotifyAdsCredentialsData, ThrowOnError>) => {
@@ -10124,7 +10124,7 @@ export const getMessageAttachment = <ThrowOnError extends boolean = false>(optio
  *
  * ### Meta ads
  *
- * For users with the Ads add-on (accounts on usage-based billing always qualify), the user's Meta ads (boosted/dark posts) are included too.
+ * For users with ads access (included on usage-based plans; legacy plans need the Ads add-on), the user's Meta ads (boosted/dark posts) are included too.
  *
  * There's one row per (ad, placement-with-comments). An ad that runs on both Facebook feed and Instagram feed produces up to two rows, since the Page dark post and the IG media have separate comment threads.
  *
@@ -12862,7 +12862,9 @@ export const createWhatsAppDataset = <ThrowOnError extends boolean = false>(opti
  * Returns the dataset of a connected Facebook Page (Meta creates it the first time, a Page has one). Messenger
  * conversion events count only on this dataset: send them with `POST /v1/ads/conversions` using the Facebook Page
  * `accountId`, this `datasetId` as `destinationId`, `actionSource` `business_messaging` and `messaging.channel`
- * `messenger`. Requires the Ads add-on.
+ * `messenger`.
+ *
+ * Ads access is included on usage-based plans; legacy plans need the Ads add-on.
  *
  * The Page must be connected, or reconnected, so it grants the `page_events` permission. Without it the endpoint
  * returns 422 asking the user to reconnect the Page.
@@ -18760,7 +18762,7 @@ export const updateAdTrackingTags = <ThrowOnError extends boolean = false>(optio
  *
  * Useful for moderating or analyzing engagement on dark posts (ad creatives that never went live organically). The regular GET /v1/inbox/comments/{postId} endpoint cannot serve these because dark posts are not in Zernio's post database.
  *
- * Requires the Ads add-on. Response shape matches GET /v1/inbox/comments/{postId}.
+ * Ads access is included on usage-based plans; legacy plans need the Ads add-on. Response shape matches GET /v1/inbox/comments/{postId}.
  *
  * ### Ad identifiers
  *
@@ -21021,7 +21023,7 @@ export const getManagedAdsCapabilities = <ThrowOnError extends boolean = false>(
  * - 400 `invalid_field_value` on `accountId`: not an ad account by Zernio. Your own ad accounts are authorized in your app as usual.
  * - 503 `temporarily_unavailable`: Meta did not answer. Try again in a minute.
  *
- * Needs the Ads add-on.
+ * Ads access is included on usage-based plans; legacy plans need the Ads add-on.
  *
  */
 export const getManagedAppAuthorization = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<GetManagedAppAuthorizationData, ThrowOnError>) => {
@@ -21156,7 +21158,9 @@ export const setManagedAdAccountMonthlyCap = <ThrowOnError extends boolean = fal
  * - 400 `invalid_field_value` on `accountId`: not an ad account by Zernio.
  * - 409 `invalid_resource_state`: the account is neither running nor paused for its budget (still opening, paused by Zernio after a policy check, suspended, closing or closed). The message says which.
  *
- * Answers 404 unless ad accounts by Zernio are enabled for the account's workspace. Needs the Ads add-on.
+ * Answers 404 unless ad accounts by Zernio are enabled for the account's workspace.
+ *
+ * Ads access is included on usage-based plans; legacy plans need the Ads add-on.
  *
  */
 export const pauseManagedAdAccount = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<PauseManagedAdAccountData, ThrowOnError>) => {
@@ -21175,7 +21179,9 @@ export const pauseManagedAdAccount = <ThrowOnError extends boolean = false>(opti
  * - 400 `invalid_field_value` on `accountId`: not an ad account by Zernio.
  * - 409 `invalid_resource_state`: the account is not paused by you and not running (still opening, paused by Zernio after a policy check, suspended, closing or closed). The message says which.
  *
- * Answers 404 unless ad accounts by Zernio are enabled for the account's workspace. Needs the Ads add-on.
+ * Answers 404 unless ad accounts by Zernio are enabled for the account's workspace.
+ *
+ * Ads access is included on usage-based plans; legacy plans need the Ads add-on.
  *
  */
 export const resumeManagedAdAccount = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<ResumeManagedAdAccountData, ThrowOnError>) => {
@@ -21194,7 +21200,9 @@ export const resumeManagedAdAccount = <ThrowOnError extends boolean = false>(opt
  * - 400 `invalid_field_value` on `accountId`: not an ad account by Zernio.
  * - 409 `invalid_resource_state`: the account is closed or was never created at the network.
  *
- * Answers 404 unless ad accounts by Zernio are enabled for the account's workspace. Needs the Ads add-on.
+ * Answers 404 unless ad accounts by Zernio are enabled for the account's workspace.
+ *
+ * Ads access is included on usage-based plans; legacy plans need the Ads add-on.
  *
  */
 export const stopManagedAdAccountSpend = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<StopManagedAdAccountSpendData, ThrowOnError>) => {
@@ -21213,7 +21221,9 @@ export const stopManagedAdAccountSpend = <ThrowOnError extends boolean = false>(
  * - 400 `invalid_field_value` on `accountId`: not an ad account by Zernio.
  * - 409 `invalid_resource_state`: the account was not warned, was kept before, or is closing.
  *
- * Answers 404 unless ad accounts by Zernio are enabled for the account's workspace. Needs the Ads add-on.
+ * Answers 404 unless ad accounts by Zernio are enabled for the account's workspace.
+ *
+ * Ads access is included on usage-based plans; legacy plans need the Ads add-on.
  *
  */
 export const keepManagedAdAccount = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<KeepManagedAdAccountData, ThrowOnError>) => {
@@ -21721,7 +21731,9 @@ export const createStandaloneAd = <ThrowOnError extends boolean = false>(options
  * List submitted leads
  * Lists the leads submitted through your Meta, Google or LinkedIn lead forms, newest first.
  *
- * Returns submitted Lead Gen leads for your team, newest-first, with keyset pagination on `cursor`. Requires the Ads add-on.
+ * Returns submitted Lead Gen leads for your team, newest-first, with keyset pagination on `cursor`.
+ *
+ * Ads access is included on usage-based plans; legacy plans need the Ads add-on.
  *
  * ### Meta (default)
  *
@@ -21756,7 +21768,9 @@ export const listLeads = <ThrowOnError extends boolean = false>(options?: Option
  * Count leads by status
  * Counts your team's stored Meta leads per status, for a status filter or a "new leads" badge.
  *
- * Every status is present, with 0 when no lead has it. Requires the Ads add-on.
+ * Every status is present, with 0 when no lead has it.
+ *
+ * Ads access is included on usage-based plans; legacy plans need the Ads add-on.
  *
  */
 export const countLeads = <ThrowOnError extends boolean = false>(options?: OptionsLegacyParser<CountLeadsData, ThrowOnError>) => {
@@ -21776,7 +21790,9 @@ export const countLeads = <ThrowOnError extends boolean = false>(options?: Optio
  *
  * Meta leads are matched by their lead id. Website and API form leads (`platform: web`) are matched by the email, phone and ad click ids they arrived with, and are sent under the `form_leads` source.
  *
- * `{id}` is the Zernio lead id (`id` on `GET /v1/ads/leads`, `leadId` on `GET /v1/ads/lead-forms/{formId}/leads`) or the Meta `leadgenId` together with `accountId` in the body. Requires the Ads add-on.
+ * `{id}` is the Zernio lead id (`id` on `GET /v1/ads/leads`, `leadId` on `GET /v1/ads/lead-forms/{formId}/leads`) or the Meta `leadgenId` together with `accountId` in the body.
+ *
+ * Ads access is included on usage-based plans; legacy plans need the Ads add-on.
  *
  */
 export const updateLead = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<UpdateLeadData, ThrowOnError>) => {
@@ -21799,7 +21815,9 @@ export const updateLead = <ThrowOnError extends boolean = false>(options: Option
  *
  * Contacts, conversations and conversion events created from the lead are not erased. `lead.received` webhooks already delivered stay with their receiver.
  *
- * `{id}` is the Zernio lead id or the Meta `leadgenId` together with the `accountId` query parameter. Only Meta leads (`platform: facebook`) can be deleted; any other lead is a 400. Requires the Ads add-on.
+ * `{id}` is the Zernio lead id or the Meta `leadgenId` together with the `accountId` query parameter. Only Meta leads (`platform: facebook`) can be deleted; any other lead is a 400.
+ *
+ * Ads access is included on usage-based plans; legacy plans need the Ads add-on.
  *
  */
 export const deleteLead = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<DeleteLeadData, ThrowOnError>) => {
@@ -21818,7 +21836,9 @@ export const deleteLead = <ThrowOnError extends boolean = false>(options: Option
  * - **Earlier visits.** Zernio adds the click ids it saw on that visitor's, email's or phone's earlier website visits. Qualifying or converting the lead later sends those ids with the stage event.
  * - **Idempotent by `leadId`.** Posting the same `leadId` again returns the stored lead with `created: false` and sends nothing twice. Without `leadId`, every call creates a lead.
  *
- * A tracked website can capture form leads without any code: turn on lead capture for the site. Requires the Ads add-on.
+ * A tracked website can capture form leads without any code: turn on lead capture for the site.
+ *
+ * Ads access is included on usage-based plans; legacy plans need the Ads add-on.
  *
  */
 export const createLead = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<CreateLeadData, ThrowOnError>) => {
@@ -21832,7 +21852,9 @@ export const createLead = <ThrowOnError extends boolean = false>(options: Option
  * List lead forms
  * Lists the lead forms on a Facebook Page or LinkedIn Company Page.
  *
- * Meta: forms on the connected Facebook Page. Pass either the `metaads` ads connection (the Page is taken from the Facebook account linked to it) or the Facebook account itself. LinkedIn: forms owned by the ad account's Company Page. Pass `adAccountId` (LinkedIn forms are org-owned). Requires the Ads add-on.
+ * Meta: forms on the connected Facebook Page. Pass either the `metaads` ads connection (the Page is taken from the Facebook account linked to it) or the Facebook account itself. LinkedIn: forms owned by the ad account's Company Page. Pass `adAccountId` (LinkedIn forms are org-owned).
+ *
+ * Ads access is included on usage-based plans; legacy plans need the Ads add-on.
  *
  */
 export const listLeadForms = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<ListLeadFormsData, ThrowOnError>) => {
@@ -21846,7 +21868,9 @@ export const listLeadForms = <ThrowOnError extends boolean = false>(options: Opt
  * Create a lead form
  * Creates a lead form on a Facebook Page or LinkedIn Company Page to collect contact details from ads.
  *
- * The form content goes inside `platformSpecificData` for both platforms (the shape is selected by the accountId's platform). Requires the Ads add-on.
+ * The form content goes inside `platformSpecificData` for both platforms (the shape is selected by the accountId's platform).
+ *
+ * Ads access is included on usage-based plans; legacy plans need the Ads add-on.
  *
  * NOT idempotent: a retry creates a second form.
  *
@@ -21963,7 +21987,7 @@ export const archiveLeadForm = <ThrowOnError extends boolean = false>(options: O
  *
  * `limit` is 1 to 100 (default 25). The plan's per-minute API rate limit applies, and live reads also count against Meta's own limits.
  *
- * The route needs the Ads add-on and has no per-request charge. Zernio does not expire stored leads on a schedule; live reads return what Meta still holds.
+ * The route needs ads access and has no per-request charge. Zernio does not expire stored leads on a schedule; live reads return what Meta still holds.
  *
  */
 export const listFormLeads = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<ListFormLeadsData, ThrowOnError>) => {
@@ -22993,7 +23017,9 @@ export const replaceAdAudienceCompanies = <ThrowOnError extends boolean = false>
  *
  * Reads Meta Event Match Quality (EMQ) and pixel↔CAPI event coverage for a
  * pixel/dataset, live from Meta's Dataset Quality API. Web events only (a
- * Meta limitation). Other platforms return 405, except Pinterest. Requires the Ads add-on.
+ * Meta limitation). Other platforms return 405, except Pinterest.
+ *
+ * Ads access is included on usage-based plans; legacy plans need the Ads add-on.
  *
  * Pinterest (`pinterestads`): `destinationId` is the numeric ad account id. Rows come from
  * Pinterest's Event Quality Score for Conversions API web events over the last 14 days,
@@ -23014,7 +23040,9 @@ export const getConversionsQuality = <ThrowOnError extends boolean = false>(opti
  *
  * Sends conversion events, such as purchases or leads, from your server to one ad platform destination so it can attribute and optimize ads.
  *
- * Relays one or more events to the target ad platform's native Conversions API. The platform is inferred from the provided `accountId`. Requires the Ads add-on.
+ * Relays one or more events to the target ad platform's native Conversions API. The platform is inferred from the provided `accountId`.
+ *
+ * Ads access is included on usage-based plans; legacy plans need the Ads add-on.
  *
  * ### Supported platforms
  *
@@ -23185,7 +23213,9 @@ export const sendConversions = <ThrowOnError extends boolean = false>(options: O
  * Adjust uploaded conversions
  * Retracts, restates the value of, or enhances conversions you already sent to Google Ads, Impact or a Microsoft Ads offline conversion goal, for refunds or late customer data. To change Zernio's stored event too, and every platform at once, use `PATCH` or `DELETE /v1/events/{eventId}`.
  *
- * It adjusts conversions previously uploaded via `POST /v1/ads/conversions`: retract them, restate their value, or enhance them with first-party data. Requires the Ads add-on.
+ * It adjusts conversions previously uploaded via `POST /v1/ads/conversions`: retract them, restate their value, or enhance them with first-party data.
+ *
+ * Ads access is included on usage-based plans; legacy plans need the Ads add-on.
  *
  * ### Google Ads, Impact and Microsoft Ads only
  *
@@ -23243,7 +23273,9 @@ export const adjustConversions = <ThrowOnError extends boolean = false>(options:
  * Lists Google Ads conversion actions on the resolved customer, all types by
  * default. Each action's `tagSnippets` (global site tag + event snippet) is
  * included when Google has them for that action's type, e.g. `WEBPAGE`.
- * Google-only; other platforms return `501`. Requires the Ads add-on.
+ * Google-only; other platforms return `501`.
+ *
+ * Ads access is included on usage-based plans; legacy plans need the Ads add-on.
  *
  * `adAccountId` (alias `customerId`) is optional: when omitted, it is resolved from the connection's
  * accessible Google Ads customers, and the call fails with `400` when more than
@@ -23272,7 +23304,9 @@ export const listConversionActions = <ThrowOnError extends boolean = false>(opti
  * The category defaults to `DEFAULT`. A name already used by another action returns Google's error.
  *
  * Clears the cached list that `GET` on this resource would otherwise keep serving.
- * Google-only; other platforms return `501`. Requires the Ads add-on.
+ * Google-only; other platforms return `501`.
+ *
+ * Ads access is included on usage-based plans; legacy plans need the Ads add-on.
  *
  */
 export const createConversionAction = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<CreateConversionActionData, ThrowOnError>) => {
@@ -23424,7 +23458,9 @@ export const listEvents = <ThrowOnError extends boolean = false>(options?: Optio
 
 /**
  * Send events to every destination
- * The recommended way to send conversions. Sends conversion events once and forwards them to every ad platform destination saved for the profile (see `POST /v1/events/destinations`), or to the `destinations` given in the request. Requires the Ads add-on.
+ * The recommended way to send conversions. Sends conversion events once and forwards them to every ad platform destination saved for the profile (see `POST /v1/events/destinations`), or to the `destinations` given in the request.
+ *
+ * Ads access is included on usage-based plans; legacy plans need the Ads add-on.
  *
  * ### Forwarding
  *
@@ -23473,7 +23509,9 @@ export const sendEvents = <ThrowOnError extends boolean = false>(options: Option
  * List the touch paths that lead to conversions
  * The most frequent sequences of touches people made before a conversion (sale, lead or another counted event) whose time falls in the range: ad clicks, tagged visits, search, referrals and earlier lead forms, oldest first.
  *
- * Only conversions with more than one touch have a path. Without `profileId` it covers every profile you can access. Requires the Ads add-on.
+ * Only conversions with more than one touch have a path. Without `profileId` it covers every profile you can access.
+ *
+ * Ads access is included on usage-based plans; legacy plans need the Ads add-on.
  *
  */
 export const getConversionPaths = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<GetConversionPathsData, ThrowOnError>) => {
@@ -23489,7 +23527,9 @@ export const getConversionPaths = <ThrowOnError extends boolean = false>(options
  *
  * Every answer comes back by default. With `limit`, the most given answers up to `limit` come one by one in `answers` and any past them are added up in `other`.
  *
- * Revenue is what the orders are worth now (refunds taken off), summed across currencies as sent. Without `profileId` it covers every profile you can access. Requires the Ads add-on.
+ * Revenue is what the orders are worth now (refunds taken off), summed across currencies as sent. Without `profileId` it covers every profile you can access.
+ *
+ * Ads access is included on usage-based plans; legacy plans need the Ads add-on.
  *
  */
 export const getSurveyAnswers = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<GetSurveyAnswersData, ThrowOnError>) => {
@@ -23503,7 +23543,9 @@ export const getSurveyAnswers = <ThrowOnError extends boolean = false>(options: 
  * Get buyer cohorts by first purchase month and first channel
  * Buyers grouped by the month of their first purchase and the platform that first brought them, with their purchases added up over the year after (months 0, 1, 3, 6 and 12).
  *
- * A buyer is a hashed email, else external id, else phone. The first channel is the first touch's platform, else the first purchase's own campaign, else `none`. Values stay in each purchase's currency, one row per currency. Requires the Ads add-on.
+ * A buyer is a hashed email, else external id, else phone. The first channel is the first touch's platform, else the first purchase's own campaign, else `none`. Values stay in each purchase's currency, one row per currency.
+ *
+ * Ads access is included on usage-based plans; legacy plans need the Ads add-on.
  *
  */
 export const getLtvCohorts = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<GetLtvCohortsData, ThrowOnError>) => {
@@ -23519,7 +23561,9 @@ export const getLtvCohorts = <ThrowOnError extends boolean = false>(options: Opt
  *
  * `deliveries` counts every event sent to the destination in the period, whatever its source, by the latest outcome of each. `accuracy` compares only sales: Shopify and WooCommerce orders and Stripe payments, as Elevar's Channel Accuracy does. Sales a rule leaves out by choice do not count against it.
  *
- * Without `profileId` it covers every profile you can access. Requires the Ads add-on.
+ * Without `profileId` it covers every profile you can access.
+ *
+ * Ads access is included on usage-based plans; legacy plans need the Ads add-on.
  *
  */
 export const getEventsAccuracy = <ThrowOnError extends boolean = false>(options?: OptionsLegacyParser<GetEventsAccuracyData, ThrowOnError>) => {
@@ -23534,7 +23578,9 @@ export const getEventsAccuracy = <ThrowOnError extends boolean = false>(options?
  * How a profile's conversion tracking is doing today (UTC day): events stored, how many reached the ad platforms,
  * each forwarding rule's destination, each event source and, when the profile has a tracking site, the site's funnel.
  *
- * Without `profileId` it covers every profile you can access, summed across them. Requires the Ads add-on.
+ * Without `profileId` it covers every profile you can access, summed across them.
+ *
+ * Ads access is included on usage-based plans; legacy plans need the Ads add-on.
  *
  */
 export const getEventsOverview = <ThrowOnError extends boolean = false>(options?: OptionsLegacyParser<GetEventsOverviewData, ThrowOnError>) => {
@@ -23548,7 +23594,9 @@ export const getEventsOverview = <ThrowOnError extends boolean = false>(options?
  * Get daily tracking figures
  * The tracking figures of a period, day by day (UTC): events stored per event name, events sent to each ad platform and how many it accepted, the period's totals in the same shape as the overview's `today`, and how many website conversions each platform's browser pixel missed.
  *
- * An event sent to a destination counts once, on the day of its first send, by its latest outcome. Without `profileId` it covers every profile you can access. `eventName`, `sources` and `platform` narrow every figure. Requires the Ads add-on.
+ * An event sent to a destination counts once, on the day of its first send, by its latest outcome. Without `profileId` it covers every profile you can access. `eventName`, `sources` and `platform` narrow every figure.
+ *
+ * Ads access is included on usage-based plans; legacy plans need the Ads add-on.
  *
  */
 export const getEventsOverviewDaily = <ThrowOnError extends boolean = false>(options?: OptionsLegacyParser<GetEventsOverviewDailyData, ThrowOnError>) => {
@@ -23563,7 +23611,9 @@ export const getEventsOverviewDaily = <ThrowOnError extends boolean = false>(opt
  * The event names stored for a profile in the last 30 days, with how many events carry each, most used first.
  * It includes custom names, such as a site's own events, so you can filter `GET /v1/events` by `eventName`.
  *
- * Without `profileId` it covers every profile you can access. Retracted events are left out. Requires the Ads add-on.
+ * Without `profileId` it covers every profile you can access. Retracted events are left out.
+ *
+ * Ads access is included on usage-based plans; legacy plans need the Ads add-on.
  *
  */
 export const listEventNames = <ThrowOnError extends boolean = false>(options?: OptionsLegacyParser<ListEventNamesData, ThrowOnError>) => {
@@ -23575,7 +23625,9 @@ export const listEventNames = <ThrowOnError extends boolean = false>(options?: O
 
 /**
  * Get one stored event and its deliveries
- * Returns one stored event of a profile (the latest copy of it) and, for each destination it was forwarded to, the newest send: `sent`, `retrying` (failed for now and queued again) or `failed` (final). Requires the Ads add-on.
+ * Returns one stored event of a profile (the latest copy of it) and, for each destination it was forwarded to, the newest send: `sent`, `retrying` (failed for now and queued again) or `failed` (final).
+ *
+ * Ads access is included on usage-based plans; legacy plans need the Ads add-on.
  *
  */
 export const getEvent = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<GetEventData, ThrowOnError>) => {
@@ -25239,7 +25291,7 @@ export const startBusinessAgentEvalRun = <ThrowOnError extends boolean = false>(
  * - Omit it to list every pixel reachable by the token. The name is then suffixed with the ad account it was discovered on, for disambiguation.
  * - `adAccountId` is ignored for OpenAI Ads (one API key maps to exactly one ad account).
  *
- * The `accountId` must be the ads SocialAccount created by the Ads add-on connect flow (Meta) or the OpenAI Ads connect flow, not a Facebook/Instagram posting account. Get your Meta `act_...` ids from `GET /v1/ads/accounts`.
+ * The `accountId` must be the ads SocialAccount created by the Meta Ads connect flow or the OpenAI Ads connect flow, not a Facebook/Instagram posting account. Get your Meta `act_...` ids from `GET /v1/ads/accounts`.
  *
  * ### LinkedIn (`linkedinads`)
  *
