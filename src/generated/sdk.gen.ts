@@ -15434,9 +15434,9 @@ export const listCommentAutomationLogs = <ThrowOnError extends boolean = false>(
  *
  * When an ad account connects, Zernio imports its last 90 days of metrics, so the metrics hold no data for days before that.
  *
- * When `accountId` or `adAccountId` resolves to a Meta ad account, a range reaching further back answers `202` with `backfillPending: true` and the covered part. The older days (up to 730 days back) are imported in the background; repeat the request until it returns 200.
+ * When `accountId` or `adAccountId` resolves to an ad account on Meta, Google, Microsoft, Pinterest, Reddit or TikTok, a range reaching further back answers `202` with `backfillPending: true` and the covered part. The older days are imported in the background; repeat the request until it returns 200.
  *
- * A request scoped to no Meta account never returns `202`.
+ * How far back: 730 days on Meta, Google, Microsoft and Pinterest, 400 on Reddit and 365 on TikTok. Other platforms never return `202`.
  *
  * ### Finding the ad behind a comment
  *
@@ -17889,9 +17889,9 @@ export const updateAdSetStatus = <ThrowOnError extends boolean = false>(options:
  *
  * When an ad account connects, Zernio imports its last 90 days of metrics, so the metrics hold no data for days before that.
  *
- * When `accountId` or `adAccountId` resolves to a Meta ad account, a range reaching further back answers `202` with `backfillPending: true` and the covered part.
+ * When `accountId` or `adAccountId` resolves to an ad account on Meta, Google, Microsoft, Pinterest, Reddit or TikTok, a range reaching further back answers `202` with `backfillPending: true` and the covered part.
  *
- * The older days (up to 730 days back) are imported in the background; repeat the request until it returns 200. A request scoped to no Meta account never returns `202`.
+ * The older days are imported in the background; repeat the request until it returns 200. How far back: 730 days on Meta, Google, Microsoft and Pinterest, 400 on Reddit and 365 on TikTok. Other platforms never return `202`.
  *
  * ### Daily breakdown
  *
@@ -17950,9 +17950,9 @@ export const listAdsByPerformance = <ThrowOnError extends boolean = false>(optio
  *
  * When an ad account connects, Zernio imports its last 90 days of metrics, so `rows` hold no data for days before that.
  *
- * When `accountId` or `adAccountId` resolves to a Meta ad account, a range reaching further back answers `202` with `backfillPending: true` and the covered part. The older days (up to 730 days back) are imported in the background; repeat the request until it returns 200.
+ * When `accountId` or `adAccountId` resolves to an ad account on Meta, Google, Microsoft, Pinterest, Reddit or TikTok, a range reaching further back answers `202` with `backfillPending: true` and the covered part. The older days are imported in the background; repeat the request until it returns 200.
  *
- * Other platforms never return `202`.
+ * How far back: 730 days on Meta, Google, Microsoft and Pinterest, 400 on Reddit and 365 on TikTok. Other platforms never return `202`.
  *
  */
 export const getAdsTimeline = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<GetAdsTimelineData, ThrowOnError>) => {
@@ -18372,7 +18372,9 @@ export const removeAdGroupAssets = <ThrowOnError extends boolean = false>(option
  *
  * Breakdowns and Google's impression share are read live from the platform over the requested range, so they are not limited by the import.
  *
- * When the campaign belongs to a Meta ad account, a range reaching further back answers `202` with `backfillPending: true` and the covered part. The older days (up to 730 days back) are imported in the background; repeat the request until it returns 200. Other platforms never return `202`.
+ * When the campaign belongs to an ad account on Meta, Google, Microsoft, Pinterest, Reddit or TikTok, a range reaching further back answers `202` with `backfillPending: true` and the covered part. The older days are imported in the background; repeat the request until it returns 200.
+ *
+ * How far back: 730 days on Meta, Google, Microsoft and Pinterest, 400 on Reddit and 365 on TikTok. Other platforms never return `202`.
  *
  * ### Google impression share
  *
@@ -18732,9 +18734,9 @@ export const getAdInsightsReport = <ThrowOnError extends boolean = false>(option
  * - `summary` and `daily` come from those synced metrics, so they hold no data for days before that.
  * - Breakdowns are read live from the platform over the requested range, so they are not limited by the import.
  *
- * When the ad belongs to a Meta ad account, a range reaching further back answers `202` with `backfillPending: true` and the covered part, while the older days (up to 730 days back) are imported in the background. Repeat the request until it returns 200.
+ * When the ad belongs to an ad account on Meta, Google, Microsoft, Pinterest, Reddit or TikTok, a range reaching further back answers `202` with `backfillPending: true` and the covered part, while the older days are imported in the background. Repeat the request until it returns 200.
  *
- * Other platforms never return `202`.
+ * How far back: 730 days on Meta, Google, Microsoft and Pinterest, 400 on Reddit and 365 on TikTok. Other platforms never return `202`.
  *
  * The newer way to read this is `GET /v1/metrics/ads`, which reads up to 100 ads in one request, or one ad day by day with `granularity=day`.
  *
