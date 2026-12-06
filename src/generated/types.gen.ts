@@ -58676,9 +58676,9 @@ export type SendInboxMessageData = {
          */
         linkPreview?: boolean;
         /**
-         * Type of attachment. Defaults to file if not specified.
+         * Type of attachment. Defaults to file if not specified. `sticker` is WhatsApp only: attachmentUrl must be a WebP image (up to 100 KB static, 500 KB animated) and the sticker is sent alone, without message, buttons, quickReplies, template, interactive, location or contacts.
          */
-        attachmentType?: 'image' | 'video' | 'audio' | 'file';
+        attachmentType?: 'image' | 'video' | 'audio' | 'file' | 'sticker';
         /**
          * WhatsApp only. Display name for a document sent via attachmentUrl with attachmentType: file (e.g. "Report.pdf"). Maps to the recipient's file name; without it WhatsApp derives the name from the URL and shows "Untitled". Ignored for image/video/audio and for binary uploads (which use the uploaded file's name).
          */
