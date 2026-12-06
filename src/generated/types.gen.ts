@@ -78881,6 +78881,10 @@ export type ReserveRfPredictionData = {
 export type ReserveRfPredictionResponse = ({
     adAccountId?: string;
     prediction?: RfPrediction;
+    /**
+     * Present only when the reserve succeeded but its details could not be read back from Meta. `prediction` then holds only `predictionId`: the reservation exists, so use it or release it with DELETE.
+     */
+    warnings?: Array<(string)>;
 });
 
 export type ReserveRfPredictionError = (unknown | ErrorResponse);
