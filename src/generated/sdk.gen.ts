@@ -10740,7 +10740,7 @@ export const getTweet = <ThrowOnError extends boolean = false>(options: OptionsL
 
 /**
  * List mentions
- * Returns mentions of your connected accounts from the last 7 days. Requires Inbox addon.
+ * Returns mentions of your connected accounts from the last 7 days. Requires Inbox access (the Inbox add-on on legacy plans; usage-based plans include it).
  *
  * ### LinkedIn
  *
