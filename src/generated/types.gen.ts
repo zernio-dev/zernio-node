@@ -31312,6 +31312,10 @@ export type WebhookPayloadMessage = {
              */
             mimeType?: string;
             /**
+             * Set when the media has no `url` because the platform refuses Zernio its download (TikTok without Advanced Access for direct message media).
+             */
+            unavailableReason?: 'platform_access';
+            /**
              * Where to fetch the attachment. **The contract differs by platform.**
              *
              * - **WhatsApp**: points at `GET /v1/whatsapp/media/{mediaId}`, an authenticated Zernio endpoint. You MUST send `Authorization: Bearer <your API key>`; without it you get `401`. Download the bytes when this webhook arrives: Meta drops inbound media after a limited retention window, then the endpoint answers `400` permanently.
@@ -58365,6 +58369,10 @@ export type GetInboxConversationMessagesResponse = ({
              * Direct media link. On Instagram and Facebook this is a signed Meta CDN url that EXPIRES: use it now, do not store it. Persist `refreshUrl` instead.
              */
             url?: string;
+            /**
+             * Set when the media has no `url` because the platform refuses Zernio its download: `platform_access` on TikTok when the account lacks TikTok's Advanced Access for direct message media. Show a placeholder.
+             */
+            unavailableReason?: 'platform_access';
             /**
              * Instagram and Facebook only. Endpoint that resolves this attachment to a working url every time, re-minting it from Meta when the stored one has expired. Safe to store and render indefinitely.
              *
@@ -89180,6 +89188,8 @@ export type CreateConversionActionData = {
 
 export type CreateConversionActionResponse = ({
     action?: ConversionAction;
+} | {
+    change: StagedAdChange;
 });
 
 export type CreateConversionActionError = (ErrorResponse);
@@ -89237,6 +89247,8 @@ export type UpdateAdConversionGoalsData = {
 export type UpdateAdConversionGoalsResponse = ({
     customerId?: string;
     goals?: Array<GoogleCustomerConversionGoal>;
+} | {
+    change: StagedAdChange;
 });
 
 export type UpdateAdConversionGoalsError = (ErrorResponse);
@@ -89318,6 +89330,8 @@ export type UpdateConversionActionResponse = ({
         clickThroughLookbackWindowDays?: number;
         viewThroughLookbackWindowDays?: number;
     };
+} | {
+    change: StagedAdChange;
 });
 
 export type UpdateConversionActionError = (ErrorResponse);
@@ -89377,6 +89391,8 @@ export type CreateCustomConversionGoalResponse = ({
     customerId?: string;
     id?: string;
     resourceName?: string;
+} | {
+    change: StagedAdChange;
 });
 
 export type CreateCustomConversionGoalError = (ErrorResponse);
@@ -89417,6 +89433,8 @@ export type UpdateCustomConversionGoalData = {
 export type UpdateCustomConversionGoalResponse = ({
     customerId?: string;
     goal?: GoogleCustomConversionGoal;
+} | {
+    change: StagedAdChange;
 });
 
 export type UpdateCustomConversionGoalError = (ErrorResponse);
@@ -89456,6 +89474,8 @@ export type RemoveCustomConversionGoalResponse = ({
      * Always true on success
      */
     removed?: boolean;
+} | {
+    change: StagedAdChange;
 });
 
 export type RemoveCustomConversionGoalError = (ErrorResponse);
@@ -91218,7 +91238,9 @@ export type UpdateCampaignConversionGoalsData = {
 
 export type UpdateCampaignConversionGoalsResponse = ((GoogleCampaignConversionGoals & {
     customerId?: string;
-}));
+}) | {
+    change: StagedAdChange;
+});
 
 export type UpdateCampaignConversionGoalsError = (ErrorResponse);
 
