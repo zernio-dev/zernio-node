@@ -15117,6 +15117,11 @@ export const triggerWorkflow = <ThrowOnError extends boolean = false>(options: O
  *
  * `variables` are merged over the standard run variables, so each key is available as `{{key}}`.
  *
+ * Instagram and Facebook only let a business message someone who wrote in the last 24 hours.
+ *
+ * Outside that window the run still starts, and the response carries an `outside_messaging_window` warning: its
+ * messages will fail unless the person writes first.
+ *
  */
 export const triggerApiCallWorkflow = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<TriggerApiCallWorkflowData, ThrowOnError>) => {
     return (options?.client ?? client).post<TriggerApiCallWorkflowResponse, TriggerApiCallWorkflowError, ThrowOnError>({

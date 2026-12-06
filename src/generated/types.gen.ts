@@ -70815,6 +70815,17 @@ export type TriggerApiCallWorkflowData = {
 
 export type TriggerApiCallWorkflowResponse = ({
     executionId: string;
+    /**
+     * Present only when the run's messages will likely fail, for example outside Meta's 24-hour messaging window.
+     */
+    warnings?: Array<{
+        code: 'outside_messaging_window';
+        message: string;
+        /**
+         * When the person last wrote, or null when they never did
+         */
+        lastIncomingAt: (string) | null;
+    }>;
 });
 
 export type TriggerApiCallWorkflowError = (ErrorResponse | {
