@@ -71664,6 +71664,10 @@ export type UpdateCommentAutomationResponse = ({
     automation?: {
         id?: string;
         name?: string;
+        platform?: 'instagram' | 'facebook' | 'tiktok' | 'threads' | 'linkedin' | 'youtube';
+        trigger?: 'comment' | 'live_comment' | 'story_reply' | 'story_mention';
+        accountId?: string;
+        platformPostId?: string;
         keywords?: Array<(string)>;
         /**
          * How a keyword is compared with the comment. 'contains' (default) matches anywhere, even inside another word (keyword 'app' fires on 'happy'). 'word' matches the keyword only as a standalone word. 'exact' requires the whole comment to be exactly the keyword.
@@ -71710,15 +71714,19 @@ export type UpdateCommentAutomationResponse = ({
         actions?: CommentAutomationActions;
         quickReplies?: Array<CommentAutomationQuickReply>;
         dmMedia?: CommentAutomationDmMedia;
+        linkTracking?: boolean;
+        createdAt?: string;
         isActive?: boolean;
         stats?: CommentAutomationStats;
         updatedAt?: string;
     };
 });
 
-export type UpdateCommentAutomationError = (ErrorResponse | {
+export type UpdateCommentAutomationError = (ErrorResponse | (ErrorResponse & {
+    trialAvailable?: boolean;
+}) | {
     error?: string;
-} | unknown);
+});
 
 export type DeleteCommentAutomationData = {
     path: {
@@ -71726,7 +71734,9 @@ export type DeleteCommentAutomationData = {
     };
 };
 
-export type DeleteCommentAutomationResponse = (unknown);
+export type DeleteCommentAutomationResponse = ({
+    success?: boolean;
+});
 
 export type DeleteCommentAutomationError = (ErrorResponse | {
     error?: string;
@@ -71756,6 +71766,10 @@ export type ListCommentAutomationLogsResponse = ({
         hasMore?: boolean;
     };
     /**
+     * Present, and true, when the owner keeps no comment content: the logs and miss samples carry no comment text.
+     */
+    contentNotRetained?: boolean;
+    /**
      * Comments that reached this automation but matched none of its keywords. These produce no log entry, so this is the only signal that a keyword is catching nothing. Retained for a short window, then dropped.
      */
     misses?: {
@@ -71782,7 +71796,9 @@ export type ListCommentAutomationLogsResponse = ({
     };
 });
 
-export type ListCommentAutomationLogsError = (ErrorResponse | {
+export type ListCommentAutomationLogsError = (ErrorResponse | (ErrorResponse & {
+    trialAvailable?: boolean;
+}) | {
     error?: string;
 });
 
