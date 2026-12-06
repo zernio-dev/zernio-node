@@ -5174,7 +5174,7 @@ export type AutomationApprovalChange = {
     };
     type: 'ads.pause' | 'ads.activate' | 'ads.set_budget' | 'ads.duplicate' | 'ads.edit_name' | 'ads.set_bid' | 'ads.set_target' | 'ads.reallocate_budget';
     /**
-     * The value before the change, under one of `dailyBudget`, `name`, `bidAmount`, `targetCpa` or `targetRoas`. Null when the change moves no value.
+     * The value before the change, under one of `dailyBudget`, `name`, `bidAmount`, `targetCpa`, `targetRoas` or `status`. Null when the change moves no value.
      */
     previous: {
         dailyBudget?: number;
@@ -5182,6 +5182,10 @@ export type AutomationApprovalChange = {
         bidAmount?: number;
         targetCpa?: number;
         targetRoas?: number;
+        /**
+         * The on or off switch of the object, on a pause or an activation.
+         */
+        status?: 'active' | 'paused';
     } | null;
     /**
      * The value the change sets, keyed like `previous`.
@@ -5192,6 +5196,10 @@ export type AutomationApprovalChange = {
         bidAmount?: number;
         targetCpa?: number;
         targetRoas?: number;
+        /**
+         * The on or off switch of the object, on a pause or an activation.
+         */
+        status?: 'active' | 'paused';
     } | null;
     /**
      * Each condition as it was judged when the request was sent, with its actual value.
@@ -5208,11 +5216,6 @@ export type AutomationApprovalChange = {
      */
     reason: (string) | null;
 };
-
-/**
- * `pending` until the request is decided.
- */
-export type status9 = 'pending' | 'applied' | 'skipped' | 'failed' | 'unknown';
 
 export type AutomationApprovalDecision = {
     /**
@@ -5802,7 +5805,7 @@ export type kind3 = 'ad_rule' | 'event' | 'scheduled' | 'sequence' | 'comment' |
 /**
  * Only a sequence or a flow can be a draft.
  */
-export type status10 = 'draft' | 'active' | 'paused';
+export type status9 = 'draft' | 'active' | 'paused';
 
 /**
  * One subject going through an automation, the same shape for every kind. A flow, sequence or comment to DM run is one conversation, contact or comment; an ad rule, event or scheduled automation run is one check that acted or tried to.
@@ -5855,7 +5858,7 @@ export type AutomationRun = {
 /**
  * `live` while it runs or waits (a comment to DM run waiting for its follow gate is live).
  */
-export type status11 = 'live' | 'paused' | 'completed' | 'exited' | 'failed';
+export type status10 = 'live' | 'paused' | 'completed' | 'exited' | 'failed';
 
 export type AutomationRunDetail = AutomationRun & {
     /**
@@ -5887,6 +5890,11 @@ export type AutomationRunResult = {
 };
 
 export type type7 = 'notify.send' | 'ads.boost_post' | 'messages.send' | 'workflows.start' | 'sequences.enroll' | 'webhook.call' | 'contacts.tag';
+
+/**
+ * `unknown` when the platform never answered, so the outcome is not known.
+ */
+export type status11 = 'pending' | 'applied' | 'skipped' | 'failed' | 'unknown';
 
 /**
  * When an ad rule runs: `every` an interval or at set weekly `times` (send one), optionally only between `startsAt` and `endsAt` and never inside `quietHours`. Times and quiet hours are in the ad account timezone.
