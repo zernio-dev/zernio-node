@@ -24478,7 +24478,7 @@ export type TargetingSpec = {
      */
     userDevice?: Array<(string)>;
     /**
-     * ISO 3166-1 alpha-2 country codes (e.g. ['US']).
+     * ISO 3166-1 alpha-2 country codes (e.g. ['US']). On Google only ISO codes are accepted: a Google geo target id goes in regions, cities, zips or metros as { key }.
      */
     countries?: Array<(string)>;
     /**
@@ -24657,6 +24657,8 @@ export type TargetingSpec = {
      * Language codes restricting the audience by language. Applied on Meta, Google, TikTok, LinkedIn, X, Pinterest and Reddit; rejected with 400 on OpenAI. A code the platform cannot target returns 400 listing the ones it can.
      *
      * On Meta: ISO 639-1 codes (e.g. ['en']). A bare code targets all regional variants ("en" = all English); use a region-qualified code ("en_GB", "pt_BR") for a specific one. Meta numeric locale ids (e.g. "24" for English UK) are also accepted. Unknown values are rejected.
+     *
+     * On LinkedIn: one language per campaign, and the campaign locale follows it. Languages that map to more than one LinkedIn locale return 400 when creating or editing a campaign.
      *
      * POST /v1/ads/create and POST /v1/ads/boost take the same format.
      */
@@ -71542,7 +71544,10 @@ export type ListAdsData = {
          * Meta only: Facebook Page ID. Returns only ads whose creative is backed by this Page (a Meta ad account serves ads for every Page in the Business Manager). Matches each ad's `creative.pageId`; ads with no page signal (rare IG-only creatives) never match. Mirrors the same filter on /v1/ads/campaigns and /v1/ads/tree.
          */
         pageId?: string;
-        platform?: 'facebook' | 'instagram' | 'tiktok' | 'linkedin' | 'pinterest' | 'google' | 'twitter' | 'openai' | 'reddit' | 'microsoft' | 'amazon' | 'tradedesk' | 'snapchat' | 'taboola';
+        /**
+         * A content name filters that platform only. An ads connection name covers all its rows: metaads matches facebook and instagram.
+         */
+        platform?: 'facebook' | 'instagram' | 'tiktok' | 'linkedin' | 'pinterest' | 'google' | 'twitter' | 'openai' | 'reddit' | 'microsoft' | 'amazon' | 'tradedesk' | 'snapchat' | 'taboola' | 'applovin' | 'metaads' | 'tiktokads' | 'linkedinads' | 'pinterestads' | 'googleads' | 'xads' | 'openaiads' | 'redditads' | 'microsoftads' | 'amazonads' | 'tradedeskdsp' | 'snapchatads' | 'taboolaads' | 'applovinads';
         /**
          * Platform ad ID, or up to 100 comma-separated (`?platformAdId=120,121`). Returns the ads with these platform-side ad IDs.
          */
@@ -74065,7 +74070,10 @@ export type ListAdCampaignsData = {
          * Meta only: Facebook Page ID. Campaigns have no Page of their own, so this keeps campaigns having at least one ad backed by this Page, with adCount and metrics computed over those ads only. Mirrors the same filter on /v1/ads and /v1/ads/tree.
          */
         pageId?: string;
-        platform?: 'facebook' | 'instagram' | 'tiktok' | 'linkedin' | 'pinterest' | 'google' | 'twitter' | 'openai' | 'reddit' | 'microsoft' | 'amazon' | 'tradedesk' | 'snapchat' | 'taboola';
+        /**
+         * A content name filters that platform only. An ads connection name covers all its rows: metaads matches facebook and instagram.
+         */
+        platform?: 'facebook' | 'instagram' | 'tiktok' | 'linkedin' | 'pinterest' | 'google' | 'twitter' | 'openai' | 'reddit' | 'microsoft' | 'amazon' | 'tradedesk' | 'snapchat' | 'taboola' | 'applovin' | 'metaads' | 'tiktokads' | 'linkedinads' | 'pinterestads' | 'googleads' | 'xads' | 'openaiads' | 'redditads' | 'microsoftads' | 'amazonads' | 'tradedeskdsp' | 'snapchatads' | 'taboolaads' | 'applovinads';
         /**
          * Profile ID
          */
@@ -75318,7 +75326,10 @@ export type ListAdSetsData = {
          */
         live?: boolean;
         page?: number;
-        platform?: 'facebook' | 'instagram' | 'tiktok' | 'linkedin' | 'pinterest' | 'google' | 'twitter' | 'openai' | 'reddit' | 'microsoft' | 'amazon' | 'tradedesk' | 'snapchat' | 'taboola';
+        /**
+         * A content name filters that platform only. An ads connection name covers all its rows: metaads matches facebook and instagram.
+         */
+        platform?: 'facebook' | 'instagram' | 'tiktok' | 'linkedin' | 'pinterest' | 'google' | 'twitter' | 'openai' | 'reddit' | 'microsoft' | 'amazon' | 'tradedesk' | 'snapchat' | 'taboola' | 'applovin' | 'metaads' | 'tiktokads' | 'linkedinads' | 'pinterestads' | 'googleads' | 'xads' | 'openaiads' | 'redditads' | 'microsoftads' | 'amazonads' | 'tradedeskdsp' | 'snapchatads' | 'taboolaads' | 'applovinads';
         /**
          * Filter by the ad set's stored `status`, the value each row returns. A live read does not change it. Rows whose `status` is null match no filter.
          */
@@ -76458,7 +76469,10 @@ export type GetAdTreeData = {
          * Meta only: Facebook Page ID. Prunes the tree to ads whose creative is backed by this Page: campaigns and ad sets with no ad on the Page drop out, and rolled-up metrics cover only the Page's ads. Mirrors the same filter on /v1/ads and /v1/ads/campaigns.
          */
         pageId?: string;
-        platform?: 'facebook' | 'instagram' | 'tiktok' | 'linkedin' | 'pinterest' | 'google' | 'twitter' | 'openai' | 'reddit' | 'microsoft' | 'amazon' | 'tradedesk' | 'snapchat' | 'taboola';
+        /**
+         * A content name filters that platform only. An ads connection name covers all its rows: metaads matches facebook and instagram.
+         */
+        platform?: 'facebook' | 'instagram' | 'tiktok' | 'linkedin' | 'pinterest' | 'google' | 'twitter' | 'openai' | 'reddit' | 'microsoft' | 'amazon' | 'tradedesk' | 'snapchat' | 'taboola' | 'applovin' | 'metaads' | 'tiktokads' | 'linkedinads' | 'pinterestads' | 'googleads' | 'xads' | 'openaiads' | 'redditads' | 'microsoftads' | 'amazonads' | 'tradedeskdsp' | 'snapchatads' | 'taboolaads' | 'applovinads';
         /**
          * Profile ID
          */
