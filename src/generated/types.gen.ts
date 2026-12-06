@@ -79893,7 +79893,7 @@ export type CreateHighDemandPeriodData = {
         timeEnd: number;
         recurrenceType?: 'ONE_TIME' | 'WEEKLY' | 'MONTHLY';
         /**
-         * Ad account currency, for the ABSOLUTE minor-unit conversion. Ignored for MULTIPLIER.
+         * Optional. The ABSOLUTE amount is always read in the ad account's currency, taken from Meta; a currency that would convert it differently (one zero-decimal, the other not) is a 400. Ignored for MULTIPLIER.
          */
         currency?: string;
     };
