@@ -10707,6 +10707,14 @@ export const unfollowUser = <ThrowOnError extends boolean = false>(options: Opti
  *
  * To reply to a found tweet, pass its `id` as the twitter platform entry's `platformSpecificData.replyToTweetId` when creating a post.
  *
+ * ### Opt-in and billing
+ *
+ * On usage-based billing, search needs the account's `xCapabilities.analytics` opt-in, set with `PUT /v1/accounts/{accountId}` or in the account's X settings in the dashboard. Until it is on, search returns 403 `X_ANALYTICS_NOT_ENABLED`.
+ *
+ * Turning the opt-in on also starts the account's periodic analytics sync, which is billed at X's pass-through rate.
+ *
+ * Search is billed as one X posts read per tweet returned. A tweet read again on the same UTC day is charged once.
+ *
  * ### Rate limit
  *
  * 300 requests per 15-min window per connected account.

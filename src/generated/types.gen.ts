@@ -42123,6 +42123,10 @@ export type UpdateAccountData = {
              * `posts_read` and billed pass-through (~$0.005/call at the
              * time of writing; the actual rate depends on X's pricing tier).
              *
+             * Also required for on-demand `GET /v1/twitter/search` and
+             * `GET /v1/twitter/tweet`, which return 403
+             * `X_ANALYTICS_NOT_ENABLED` while it is off.
+             *
              */
             analytics?: boolean;
             /**
