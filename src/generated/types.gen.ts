@@ -10619,7 +10619,7 @@ export type ConversionEvent = {
      */
     eventName: string;
     /**
-     * When the conversion happened, in unix seconds.
+     * When the conversion happened, in unix seconds. A time in milliseconds (10^11 or more) fails that event alone with `INVALID_EVENT_TIME` and a message giving the divisor, for example "eventTime must be Unix seconds: 1750000000000 looks like milliseconds. Divide it by 1000."; the other events still go out.
      */
     eventTime: number;
     /**
