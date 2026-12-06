@@ -70023,11 +70023,14 @@ export type CreateBroadcastData = {
         template?: {
             name?: string;
             language?: string;
+            /**
+             * Optional. Without it, variableMapping fills the template body. In send shape, a parameter text of "{{1}}" is filled per recipient from variableMapping position "1". An unmapped {{n}} is refused with 400.
+             */
             components?: Array<{
                 [key: string]: unknown;
             }>;
             /**
-             * Maps template variable positions ("1", "2") to contact fields or static values. Resolved per recipient at send time.
+             * Maps template variable positions ("1", "2") to contact fields or static values. Resolved per recipient at send time: {"1": {"field": "name"}} fills {{1}} with each contact name (or "there" when it has none).
              */
             variableMapping?: {
                 [key: string]: {
