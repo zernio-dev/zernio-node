@@ -34266,6 +34266,10 @@ export type WorkflowExecutionEvent = {
      */
     errorMessage?: (string) | null;
     /**
+     * The platform of the account the run talks through, such as instagram or whatsapp.
+     */
+    platform?: string;
+    /**
      * Per-node-type payload. Shape varies; see WorkflowNode `type`. Examples:
      * `send_message` → `{ messageType, text, recipient }`,
      * `webhook` → `{ url, method, statusCode, responseTimeMs, responsePreview }`,
