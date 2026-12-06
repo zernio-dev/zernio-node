@@ -879,6 +879,11 @@ describe('Endpoint Methods', () => {
       expect(client.connect.connectQuoraAdsCredentials).toBeTypeOf('function');
     });
 
+    it('should have connectNextdoorAdsCredentials method', () => {
+      expect(client.connect.connectNextdoorAdsCredentials).toBeDefined();
+      expect(client.connect.connectNextdoorAdsCredentials).toBeTypeOf('function');
+    });
+
     it('should have connectWhopAdsCredentials method', () => {
       expect(client.connect.connectWhopAdsCredentials).toBeDefined();
       expect(client.connect.connectWhopAdsCredentials).toBeTypeOf('function');
