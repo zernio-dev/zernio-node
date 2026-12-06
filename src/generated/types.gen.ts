@@ -71441,7 +71441,7 @@ export type ListCommentAutomationsResponse = ({
     }>;
 });
 
-export type ListCommentAutomationsError = (unknown | ErrorResponse);
+export type ListCommentAutomationsError = (ErrorResponse);
 
 export type CreateCommentAutomationData = {
     body: {
@@ -73365,7 +73365,7 @@ export type TakeOverAutomationResponse = ({
     };
 });
 
-export type TakeOverAutomationError = (ErrorResponse | unknown | {
+export type TakeOverAutomationError = (ErrorResponse | {
     error?: string;
 });
 
@@ -91098,7 +91098,14 @@ export type ListTrackingSitesResponse = ({
     };
 });
 
-export type ListTrackingSitesError = (ErrorResponse);
+export type ListTrackingSitesError = (ErrorResponse | {
+    error?: string;
+    code?: 'insufficient_permissions' | 'unclassified_resource';
+    /**
+     * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
+     */
+    required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
+});
 
 export type CreateTrackingSiteData = {
     body: ({
@@ -91132,6 +91139,13 @@ export type CreateTrackingSiteResponse = ({
 
 export type CreateTrackingSiteError = (ErrorResponse | {
     error?: string;
+    code?: 'insufficient_permissions' | 'unclassified_resource';
+    /**
+     * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
+     */
+    required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
+} | {
+    error?: string;
 });
 
 export type GetTrackingSiteData = {
@@ -91144,7 +91158,14 @@ export type GetTrackingSiteResponse = ({
     site?: TrackingSite;
 });
 
-export type GetTrackingSiteError = (ErrorResponse);
+export type GetTrackingSiteError = (ErrorResponse | {
+    error?: string;
+    code?: 'insufficient_permissions' | 'unclassified_resource';
+    /**
+     * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
+     */
+    required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
+});
 
 export type UpdateTrackingSiteData = {
     body: {
@@ -91219,6 +91240,13 @@ export type UpdateTrackingSiteResponse = ({
 
 export type UpdateTrackingSiteError = (ErrorResponse | {
     error?: string;
+    code?: 'insufficient_permissions' | 'unclassified_resource';
+    /**
+     * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
+     */
+    required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
+} | {
+    error?: string;
 });
 
 export type DeleteTrackingSiteData = {
@@ -91230,6 +91258,13 @@ export type DeleteTrackingSiteData = {
 export type DeleteTrackingSiteResponse = (void);
 
 export type DeleteTrackingSiteError = (ErrorResponse | {
+    error?: string;
+    code?: 'insufficient_permissions' | 'unclassified_resource';
+    /**
+     * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
+     */
+    required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
+} | {
     error?: string;
 });
 
@@ -91251,6 +91286,13 @@ export type RotateTrackingSiteKeyResponse = ({
 
 export type RotateTrackingSiteKeyError = (ErrorResponse | {
     error?: string;
+    code?: 'insufficient_permissions' | 'unclassified_resource';
+    /**
+     * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
+     */
+    required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
+} | {
+    error?: string;
 });
 
 export type CheckTrackingSiteProxyData = {
@@ -91264,6 +91306,13 @@ export type CheckTrackingSiteProxyResponse = ({
 });
 
 export type CheckTrackingSiteProxyError = (ErrorResponse | {
+    error?: string;
+    code?: 'insufficient_permissions' | 'unclassified_resource';
+    /**
+     * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
+     */
+    required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
+} | {
     error?: string;
 });
 
@@ -91329,6 +91378,13 @@ export type CheckTrackingSiteTagResponse = ({
 
 export type CheckTrackingSiteTagError = (ErrorResponse | {
     error?: string;
+    code?: 'insufficient_permissions' | 'unclassified_resource';
+    /**
+     * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
+     */
+    required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
+} | {
+    error?: string;
 });
 
 export type ListTrackingLinksData = {
@@ -91355,6 +91411,13 @@ export type ListTrackingLinksResponse = ({
 
 export type ListTrackingLinksError = (ErrorResponse | {
     error?: string;
+    code?: 'insufficient_permissions' | 'unclassified_resource';
+    /**
+     * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
+     */
+    required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
+} | {
+    error?: string;
 });
 
 export type CreateTrackingLinkData = {
@@ -91379,7 +91442,14 @@ export type CreateTrackingLinkResponse = ({
     link?: TrackingLink;
 });
 
-export type CreateTrackingLinkError = (ErrorResponse);
+export type CreateTrackingLinkError = (ErrorResponse | {
+    error?: string;
+    code?: 'insufficient_permissions' | 'unclassified_resource';
+    /**
+     * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
+     */
+    required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
+});
 
 export type GetTrackingLinkData = {
     path: {
@@ -91391,7 +91461,14 @@ export type GetTrackingLinkResponse = ({
     link?: TrackingLink;
 });
 
-export type GetTrackingLinkError = (ErrorResponse);
+export type GetTrackingLinkError = (ErrorResponse | {
+    error?: string;
+    code?: 'insufficient_permissions' | 'unclassified_resource';
+    /**
+     * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
+     */
+    required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
+});
 
 export type UpdateTrackingLinkData = {
     body: {
@@ -91411,6 +91488,13 @@ export type UpdateTrackingLinkResponse = ({
 
 export type UpdateTrackingLinkError = (ErrorResponse | {
     error?: string;
+    code?: 'insufficient_permissions' | 'unclassified_resource';
+    /**
+     * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
+     */
+    required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
+} | {
+    error?: string;
 });
 
 export type DeleteTrackingLinkData = {
@@ -91422,6 +91506,13 @@ export type DeleteTrackingLinkData = {
 export type DeleteTrackingLinkResponse = (void);
 
 export type DeleteTrackingLinkError = (ErrorResponse | {
+    error?: string;
+    code?: 'insufficient_permissions' | 'unclassified_resource';
+    /**
+     * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
+     */
+    required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
+} | {
     error?: string;
 });
 
@@ -91442,6 +91533,13 @@ export type RotateTrackingLinkPostbackTokenResponse = ({
 });
 
 export type RotateTrackingLinkPostbackTokenError = (ErrorResponse | {
+    error?: string;
+    code?: 'insufficient_permissions' | 'unclassified_resource';
+    /**
+     * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
+     */
+    required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
+} | {
     error?: string;
 });
 
@@ -91464,6 +91562,13 @@ export type GetTrackingLinkStatsData = {
 export type GetTrackingLinkStatsResponse = (TrackingLinkStats);
 
 export type GetTrackingLinkStatsError = (ErrorResponse | {
+    error?: string;
+    code?: 'insufficient_permissions' | 'unclassified_resource';
+    /**
+     * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
+     */
+    required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
+} | {
     error?: string;
 });
 
@@ -92391,7 +92496,14 @@ export type ListWhatsAppConversionsResponse = ({
     }>;
 });
 
-export type ListWhatsAppConversionsError = (ErrorResponse | unknown);
+export type ListWhatsAppConversionsError = (ErrorResponse | {
+    error?: string;
+    code?: 'insufficient_permissions' | 'unclassified_resource';
+    /**
+     * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
+     */
+    required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
+} | unknown);
 
 export type SendWhatsAppConversionData = {
     body: {
@@ -92562,7 +92674,14 @@ export type SendWhatsAppConversionResponse = ({
     testCode?: (string) | null;
 });
 
-export type SendWhatsAppConversionError = (unknown | ErrorResponse);
+export type SendWhatsAppConversionError = (unknown | ErrorResponse | {
+    error?: string;
+    code?: 'insufficient_permissions' | 'unclassified_resource';
+    /**
+     * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
+     */
+    required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
+});
 
 export type CreateMessagingAdData = {
     body: (CtwaAdRequestBody & {
