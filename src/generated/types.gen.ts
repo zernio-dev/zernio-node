@@ -37466,7 +37466,7 @@ export type CreateTopupResponse = ({
 
 export type CreateTopupError = (ErrorResponse | {
     error?: string;
-} | unknown);
+});
 
 export type ListTopupsData = {
     query?: {
@@ -44279,7 +44279,7 @@ export type CreateZernioManagedAdAccountResponse = (OpenedManagedAdAccount);
 
 export type CreateZernioManagedAdAccountError = (ErrorResponse | {
     error?: string;
-} | unknown);
+});
 
 export type GetManagedAdAccountPageData = {
     path: {
@@ -71971,7 +71971,7 @@ export type GetAdsSearchTermsResponse = ({
     stale?: boolean;
 });
 
-export type GetAdsSearchTermsError = (ErrorResponse | unknown);
+export type GetAdsSearchTermsError = (ErrorResponse);
 
 export type ListGoogleRecommendationsData = {
     query: {
@@ -72008,7 +72008,7 @@ export type ListGoogleRecommendationsResponse = ({
 
 export type ListGoogleRecommendationsError = (ErrorResponse | {
     error?: string;
-} | unknown);
+});
 
 export type ApplyGoogleRecommendationsData = {
     body: {
@@ -72046,7 +72046,7 @@ export type ApplyGoogleRecommendationsResponse = ({
 
 export type ApplyGoogleRecommendationsError = (ErrorResponse | {
     error?: string;
-} | unknown);
+});
 
 export type DismissGoogleRecommendationsData = {
     body: {
@@ -72076,7 +72076,7 @@ export type DismissGoogleRecommendationsResponse = ({
 
 export type DismissGoogleRecommendationsError = (ErrorResponse | {
     error?: string;
-} | unknown);
+});
 
 export type ListBidStrategiesData = {
     query: {
@@ -72121,7 +72121,7 @@ export type ListBidStrategiesResponse = ({
     stale?: boolean;
 });
 
-export type ListBidStrategiesError = (ErrorResponse | unknown);
+export type ListBidStrategiesError = (ErrorResponse);
 
 export type CreateBidStrategyData = {
     body: {
@@ -72170,7 +72170,7 @@ export type CreateBidStrategyResponse = ({
     };
 });
 
-export type CreateBidStrategyError = (unknown | ErrorResponse);
+export type CreateBidStrategyError = (ErrorResponse);
 
 export type UpdateBidStrategyData = {
     body: {
@@ -72214,7 +72214,7 @@ export type UpdateBidStrategyResponse = ({
     };
 });
 
-export type UpdateBidStrategyError = (ErrorResponse | unknown);
+export type UpdateBidStrategyError = (ErrorResponse);
 
 export type ListSharedBudgetsData = {
     query: {
@@ -72251,7 +72251,7 @@ export type ListSharedBudgetsResponse = ({
     }>;
 });
 
-export type ListSharedBudgetsError = (ErrorResponse | unknown);
+export type ListSharedBudgetsError = (ErrorResponse);
 
 export type CreateSharedBudgetData = {
     body: {
@@ -72287,7 +72287,7 @@ export type CreateSharedBudgetResponse = ({
     };
 });
 
-export type CreateSharedBudgetError = (ErrorResponse | unknown);
+export type CreateSharedBudgetError = (ErrorResponse);
 
 export type ListLocalServicesLeadsData = {
     query: {
@@ -72370,7 +72370,7 @@ export type ListLocalServicesLeadsResponse = ({
     };
 });
 
-export type ListLocalServicesLeadsError = (ErrorResponse | unknown);
+export type ListLocalServicesLeadsError = (ErrorResponse);
 
 export type ListLocalServicesLeadConversationsData = {
     path: {
@@ -72436,7 +72436,7 @@ export type ListLocalServicesLeadConversationsResponse = ({
     };
 });
 
-export type ListLocalServicesLeadConversationsError = (ErrorResponse | unknown);
+export type ListLocalServicesLeadConversationsError = (ErrorResponse);
 
 export type ListAdKeywordsData = {
     query?: {
@@ -72489,7 +72489,7 @@ export type ListAdKeywordsResponse = ({
     pagination?: Pagination;
 });
 
-export type ListAdKeywordsError = (ErrorResponse | unknown);
+export type ListAdKeywordsError = (ErrorResponse);
 
 export type AddAdKeywordsData = {
     body: {
@@ -72535,7 +72535,7 @@ export type AddAdKeywordsResponse = ({
     keywords?: Array<AdKeyword>;
 });
 
-export type AddAdKeywordsError = (ErrorResponse | unknown);
+export type AddAdKeywordsError = (ErrorResponse);
 
 export type UpdateAdKeywordData = {
     body: {
@@ -72576,7 +72576,7 @@ export type UpdateAdKeywordResponse = ({
     keyword?: AdKeyword;
 });
 
-export type UpdateAdKeywordError = (ErrorResponse | unknown);
+export type UpdateAdKeywordError = (ErrorResponse);
 
 export type RemoveAdKeywordData = {
     headers?: {
@@ -72701,7 +72701,7 @@ export type CreateAutomationResponse = ({
 
 export type CreateAutomationError = ((ErrorResponse & {
     details?: AutomationProblems;
-}) | ErrorResponse | unknown);
+}) | ErrorResponse);
 
 export type GetAutomationCatalogResponse = ({
     /**
@@ -73197,7 +73197,7 @@ export type CreateAutomationTemplateResponse = ({
 
 export type CreateAutomationTemplateError = ((ErrorResponse & {
     details?: AutomationProblems;
-}) | ErrorResponse | unknown);
+}) | ErrorResponse);
 
 export type GetAutomationTemplateData = {
     path: {
@@ -73285,7 +73285,7 @@ export type InstallAutomationTemplateResponse = (AutomationTemplateInstallRespon
 
 export type InstallAutomationTemplateError = ((ErrorResponse & {
     details?: AutomationProblems;
-}) | ErrorResponse | unknown);
+}) | ErrorResponse);
 
 export type GetSharedAutomationTemplateData = {
     path: {
@@ -73333,7 +73333,7 @@ export type InstallSharedAutomationTemplateResponse = (AutomationTemplateInstall
 
 export type InstallSharedAutomationTemplateError = ((ErrorResponse & {
     details?: AutomationProblems;
-}) | ErrorResponse | unknown);
+}) | ErrorResponse);
 
 export type GetZernioAutomationTemplateData = {
     path: {
@@ -73381,7 +73381,7 @@ export type InstallZernioAutomationTemplateResponse = (AutomationTemplateInstall
 
 export type InstallZernioAutomationTemplateError = ((ErrorResponse & {
     details?: AutomationProblems;
-}) | ErrorResponse | unknown);
+}) | ErrorResponse);
 
 export type GetAutomationControlsResponse = ({
     controls: AutomationControls;
@@ -73621,6 +73621,11 @@ export type ListAdRuleTemplatesResponse = ({
         schedule: AdRuleSchedule;
         cooldownMinutes: number;
         platforms: Array<(string)> | null;
+        filters?: AdRuleFilters;
+        /**
+         * Always true when present. Present only on templates that act on every delivering campaign of the ad account: pick the campaigns (`campaignIds`) before saving the rule.
+         */
+        asksForCampaigns?: boolean;
     }>;
 });
 
@@ -74064,7 +74069,7 @@ export type UploadCampaignResultsResponse = ({
     status: 'queued';
 });
 
-export type UploadCampaignResultsError = (ErrorResponse | unknown);
+export type UploadCampaignResultsError = (ErrorResponse);
 
 export type ListCampaignResultsData = {
     query: {
@@ -74553,7 +74558,7 @@ export type CreateAdCampaignResponse = ({
     change: StagedAdChange;
 });
 
-export type CreateAdCampaignError = (unknown | ErrorResponse);
+export type CreateAdCampaignError = (ErrorResponse);
 
 export type UpdateAdCampaignStatusData = {
     body: {
@@ -74622,7 +74627,7 @@ export type UpdateAdCampaignStatusResponse = ({
     change: StagedAdChange;
 });
 
-export type UpdateAdCampaignStatusError = (unknown);
+export type UpdateAdCampaignStatusError = (ErrorResponse);
 
 export type GetCampaignAdScheduleData = {
     path: {
@@ -74704,7 +74709,7 @@ export type GetCampaignAdScheduleResponse = ({
     };
 });
 
-export type GetCampaignAdScheduleError = (ErrorResponse | unknown);
+export type GetCampaignAdScheduleError = (ErrorResponse);
 
 export type UpdateCampaignAdScheduleData = {
     body: {
@@ -74748,9 +74753,11 @@ export type UpdateCampaignAdScheduleResponse = ({
     campaignId?: string;
     schedule?: Array<AdScheduleWindow>;
     servesAroundTheClock?: boolean;
+} | {
+    change: StagedAdChange;
 });
 
-export type UpdateCampaignAdScheduleError = (ErrorResponse | unknown);
+export type UpdateCampaignAdScheduleError = (ErrorResponse);
 
 export type GetCampaignBiddingData = {
     path: {
@@ -74784,7 +74791,7 @@ export type GetCampaignBiddingResponse = (({
     campaignId?: string;
 } & CampaignBidding));
 
-export type GetCampaignBiddingError = (unknown | ErrorResponse);
+export type GetCampaignBiddingError = (ErrorResponse);
 
 export type GetAdCampaignDetailsData = {
     path: {
@@ -74953,7 +74960,7 @@ export type UpdateAdCampaignResponse = ({
     change: StagedAdChange;
 });
 
-export type UpdateAdCampaignError = (unknown | ErrorResponse);
+export type UpdateAdCampaignError = (ErrorResponse);
 
 export type DeleteAdCampaignData = {
     body: {
@@ -74985,9 +74992,11 @@ export type DeleteAdCampaignResponse = ({
      * Number of local Ad docs marked cancelled
      */
     adCount?: number;
+} | {
+    change: StagedAdChange;
 });
 
-export type DeleteAdCampaignError = (ErrorResponse | unknown);
+export type DeleteAdCampaignError = (ErrorResponse);
 
 export type ListCampaignNegativeKeywordsData = {
     path: {
@@ -75020,7 +75029,7 @@ export type ListCampaignNegativeKeywordsResponse = ({
     stale?: boolean;
 });
 
-export type ListCampaignNegativeKeywordsError = (ErrorResponse | unknown);
+export type ListCampaignNegativeKeywordsError = (ErrorResponse);
 
 export type ReplaceCampaignNegativeKeywordsData = {
     body: {
@@ -75076,7 +75085,7 @@ export type ReplaceCampaignNegativeKeywordsResponse = ({
     }>;
 });
 
-export type ReplaceCampaignNegativeKeywordsError = (ErrorResponse | unknown);
+export type ReplaceCampaignNegativeKeywordsError = (ErrorResponse);
 
 export type EditCampaignNegativeKeywordsData = {
     body: {
@@ -75139,7 +75148,7 @@ export type EditCampaignNegativeKeywordsResponse = ({
     }>;
 });
 
-export type EditCampaignNegativeKeywordsError = (ErrorResponse | unknown);
+export type EditCampaignNegativeKeywordsError = (ErrorResponse);
 
 export type BulkUpdateAdCampaignStatusData = {
     body: {
@@ -75194,9 +75203,13 @@ export type BulkUpdateAdCampaignStatusResponse = ({
         platformCampaignStatus?: (string) | null;
         error?: string;
     }>;
+} | {
+    change: StagedAdChange;
 });
 
-export type BulkUpdateAdCampaignStatusError = (unknown | ErrorResponse);
+export type BulkUpdateAdCampaignStatusError = (ErrorResponse | {
+    error?: string;
+});
 
 export type DuplicateAdCampaignData = {
     body: {
@@ -75304,7 +75317,7 @@ export type DuplicateAdCampaignResponse = ({
     };
 });
 
-export type DuplicateAdCampaignError = (unknown | ErrorResponse);
+export type DuplicateAdCampaignError = (ErrorResponse);
 
 export type GetCampaignTargetingData = {
     path: {
@@ -75410,7 +75423,7 @@ export type GetCampaignTargetingResponse = ({
     stale?: boolean;
 });
 
-export type GetCampaignTargetingError = (ErrorResponse | unknown);
+export type GetCampaignTargetingError = (ErrorResponse);
 
 export type UpdateCampaignTargetingData = {
     body: {
@@ -75573,7 +75586,7 @@ export type UpdateCampaignTargetingResponse = ({
     change: StagedAdChange;
 });
 
-export type UpdateCampaignTargetingError = (ErrorResponse | unknown);
+export type UpdateCampaignTargetingError = (ErrorResponse);
 
 export type ListAdSetsData = {
     query?: {
@@ -75773,7 +75786,7 @@ export type ListAdSetsResponse = ({
     pagination?: Pagination;
 });
 
-export type ListAdSetsError = (ErrorResponse | unknown);
+export type ListAdSetsError = (ErrorResponse);
 
 export type CreateAdSetData = {
     body: {
@@ -75879,7 +75892,7 @@ export type CreateAdSetResponse = ({
     change: StagedAdChange;
 });
 
-export type CreateAdSetError = (ErrorResponse | unknown);
+export type CreateAdSetError = (ErrorResponse);
 
 export type DuplicateAdSetData = {
     body: {
@@ -75987,7 +76000,7 @@ export type DuplicateAdSetResponse = ({
     };
 });
 
-export type DuplicateAdSetError = (unknown | ErrorResponse);
+export type DuplicateAdSetError = (ErrorResponse);
 
 export type DuplicateAdData = {
     body?: {
@@ -76062,7 +76075,7 @@ export type DuplicateAdResponse = ({
     };
 });
 
-export type DuplicateAdError = (unknown | ErrorResponse);
+export type DuplicateAdError = (ErrorResponse);
 
 export type GetAdSetDetailsData = {
     path: {
@@ -76494,11 +76507,51 @@ export type UpdateAdSetResponse = ({
      * Reddit: the end_time written, a UTC instant, or null when the end date was removed. Present when `endDate` was sent.
      */
     endDate?: (string) | null;
+    /**
+     * The new ad set name. Present when `name` was sent.
+     */
+    name?: string;
+    /**
+     * Meta only. The value rule set attached. Present when `valueRuleSetId` was sent.
+     */
+    valueRuleSetId?: string;
+    /**
+     * Meta only. Whether value rules apply to the ad set. Present when `valueRulesApplied` was sent.
+     */
+    valueRulesApplied?: boolean;
+    /**
+     * TikTok only. The smart targeting switches written. Present when `smartTargeting` was sent.
+     */
+    smartTargeting?: {
+        [key: string]: unknown;
+    };
+    /**
+     * TikTok only. The placements written. Present when `platformSpecificData.placements` was sent.
+     */
+    placements?: unknown;
+    /**
+     * Meta only. The beneficiary written. Present when `dsaBeneficiary` was sent.
+     */
+    dsaBeneficiary?: string;
+    /**
+     * Meta only. The payor written. Present when `dsaPayor` was sent.
+     */
+    dsaPayor?: string;
+    /**
+     * Meta only. The regional regulated categories written. Present when sent.
+     */
+    regionalRegulatedCategories?: Array<(string)>;
+    /**
+     * Meta only. The regional regulation identities written. Present when sent.
+     */
+    regionalRegulationIdentities?: {
+        [key: string]: (string);
+    };
 } | {
     change: StagedAdChange;
 });
 
-export type UpdateAdSetError = (unknown | ErrorResponse);
+export type UpdateAdSetError = (ErrorResponse);
 
 export type DeleteAdSetData = {
     path: {
@@ -76523,7 +76576,7 @@ export type DeleteAdSetResponse = ({
     adCount?: number;
 });
 
-export type DeleteAdSetError = (ErrorResponse | unknown);
+export type DeleteAdSetError = (ErrorResponse);
 
 export type GetAdSetTargetingData = {
     path: {
@@ -76604,7 +76657,7 @@ export type GetAdSetTargetingResponse = ({
     }>;
 });
 
-export type GetAdSetTargetingError = (ErrorResponse | unknown);
+export type GetAdSetTargetingError = (ErrorResponse);
 
 export type UpdateAdSetStatusData = {
     body: {
@@ -76682,7 +76735,7 @@ export type UpdateAdSetStatusResponse = ({
     change: StagedAdChange;
 });
 
-export type UpdateAdSetStatusError = (unknown | ErrorResponse);
+export type UpdateAdSetStatusError = (ErrorResponse);
 
 export type GetAdTreeData = {
     query?: {
@@ -76867,7 +76920,7 @@ export type ListAdsByPerformanceResponse = (AdsPerformanceResponse | (AdsPerform
     backfillPending: boolean;
 }));
 
-export type ListAdsByPerformanceError = (ErrorResponse | unknown | {
+export type ListAdsByPerformanceError = (ErrorResponse | {
     error?: string;
     details?: {
         currentCount?: number;
@@ -76918,7 +76971,7 @@ export type GetAdsTimelineResponse = (AdsTimelineResponse | (AdsTimelineResponse
     backfillPending: boolean;
 }));
 
-export type GetAdsTimelineError = (ErrorResponse | unknown | {
+export type GetAdsTimelineError = (ErrorResponse | {
     error?: string;
     details?: {
         currentCount?: number;
@@ -77367,7 +77420,7 @@ export type UpdateAdResponse = ({
     change: StagedAdChange;
 });
 
-export type UpdateAdError = (unknown | ErrorResponse);
+export type UpdateAdError = (ErrorResponse);
 
 export type DeleteAdData = {
     path: {
@@ -77447,7 +77500,7 @@ export type UpdateAdStatusResponse = ({
     change: StagedAdChange;
 });
 
-export type UpdateAdStatusError = (unknown | ErrorResponse);
+export type UpdateAdStatusError = (ErrorResponse);
 
 export type ListCampaignAssetsData = {
     path: {
@@ -77538,7 +77591,7 @@ export type ListCampaignAssetsResponse = ({
     stale?: boolean;
 });
 
-export type ListCampaignAssetsError = (ErrorResponse | unknown);
+export type ListCampaignAssetsError = (ErrorResponse);
 
 export type AttachCampaignAssetsData = {
     body: {
@@ -77603,9 +77656,11 @@ export type AttachCampaignAssetsResponse = ({
      * A business name or logo Google refused, while the rest of the request was attached.
      */
     warnings?: Array<(string)>;
+} | {
+    change: StagedAdChange;
 });
 
-export type AttachCampaignAssetsError = (ErrorResponse | unknown);
+export type AttachCampaignAssetsError = (ErrorResponse);
 
 export type UpdateCampaignAssetsData = {
     body: {
@@ -77638,9 +77693,11 @@ export type UpdateCampaignAssetsData = {
 
 export type UpdateCampaignAssetsResponse = ({
     updated?: number;
+} | {
+    change: StagedAdChange;
 });
 
-export type UpdateCampaignAssetsError = (ErrorResponse | unknown);
+export type UpdateCampaignAssetsError = (ErrorResponse);
 
 export type RemoveCampaignAssetsData = {
     path: {
@@ -77680,9 +77737,11 @@ export type RemoveCampaignAssetsData = {
 
 export type RemoveCampaignAssetsResponse = ({
     removed?: boolean;
+} | {
+    change: StagedAdChange;
 });
 
-export type RemoveCampaignAssetsError = (ErrorResponse | unknown);
+export type RemoveCampaignAssetsError = (ErrorResponse);
 
 export type ListAdGroupAssetsData = {
     path: {
@@ -77752,7 +77811,7 @@ export type ListAdGroupAssetsResponse = ({
     stale?: boolean;
 });
 
-export type ListAdGroupAssetsError = (ErrorResponse | unknown);
+export type ListAdGroupAssetsError = (ErrorResponse);
 
 export type AttachAdGroupAssetsData = {
     body: {
@@ -77797,9 +77856,11 @@ export type AttachAdGroupAssetsResponse = ({
     structuredSnippetAssetResourceNames?: Array<(string)>;
     callAssetResourceNames?: Array<(string)>;
     imageAssetResourceNames?: Array<(string)>;
+} | {
+    change: StagedAdChange;
 });
 
-export type AttachAdGroupAssetsError = (ErrorResponse | unknown);
+export type AttachAdGroupAssetsError = (ErrorResponse);
 
 export type UpdateAdGroupAssetsData = {
     body: {
@@ -77832,9 +77893,11 @@ export type UpdateAdGroupAssetsData = {
 
 export type UpdateAdGroupAssetsResponse = ({
     updated?: number;
+} | {
+    change: StagedAdChange;
 });
 
-export type UpdateAdGroupAssetsError = (ErrorResponse | unknown);
+export type UpdateAdGroupAssetsError = (ErrorResponse);
 
 export type RemoveAdGroupAssetsData = {
     path: {
@@ -77874,9 +77937,11 @@ export type RemoveAdGroupAssetsData = {
 
 export type RemoveAdGroupAssetsResponse = ({
     removed?: boolean;
+} | {
+    change: StagedAdChange;
 });
 
-export type RemoveAdGroupAssetsError = (ErrorResponse | unknown);
+export type RemoveAdGroupAssetsError = (ErrorResponse);
 
 export type GetCampaignAnalyticsData = {
     path: {
@@ -77924,7 +77989,7 @@ export type GetCampaignAnalyticsResponse = (CampaignAnalyticsResponse | (Campaig
     backfillPending: boolean;
 }));
 
-export type GetCampaignAnalyticsError = (ErrorResponse | unknown | {
+export type GetCampaignAnalyticsError = (ErrorResponse | {
     error?: string;
 });
 
@@ -77969,7 +78034,7 @@ export type GenerateAdPreviewsResponse = ({
     }>;
 });
 
-export type GenerateAdPreviewsError = (unknown | ErrorResponse);
+export type GenerateAdPreviewsError = (ErrorResponse);
 
 export type GetAdPreviewsData = {
     path: {
@@ -78032,7 +78097,7 @@ export type GetAdPreviewsResponse = ({
     }>;
 });
 
-export type GetAdPreviewsError = (unknown | ErrorResponse);
+export type GetAdPreviewsError = (ErrorResponse);
 
 export type GetAdReviewData = {
     path: {
@@ -78183,7 +78248,7 @@ export type GetAdReviewResponse = ({
     };
 });
 
-export type GetAdReviewError = (ErrorResponse | unknown);
+export type GetAdReviewError = (ErrorResponse);
 
 export type GetTikTokSmartPlusAdReviewData = {
     path: {
@@ -78213,7 +78278,7 @@ export type GetTikTokSmartPlusAdReviewResponse = ({
     readAt?: string;
 });
 
-export type GetTikTokSmartPlusAdReviewError = (ErrorResponse | unknown);
+export type GetTikTokSmartPlusAdReviewError = (ErrorResponse);
 
 export type GetAdMediaData = {
     path: {
@@ -78277,7 +78342,7 @@ export type GetAdMediaResponse = ({
     }>;
 });
 
-export type GetAdMediaError = (unknown | ErrorResponse);
+export type GetAdMediaError = (ErrorResponse);
 
 export type GenerateKeywordIdeasData = {
     body: {
@@ -78339,7 +78404,7 @@ export type GenerateKeywordIdeasResponse = ({
     };
 });
 
-export type GenerateKeywordIdeasError = (unknown | ErrorResponse);
+export type GenerateKeywordIdeasError = (ErrorResponse);
 
 export type GenerateKeywordHistoricalMetricsData = {
     body: {
@@ -78387,7 +78452,7 @@ export type GenerateKeywordHistoricalMetricsResponse = ({
     } | null;
 });
 
-export type GenerateKeywordHistoricalMetricsError = (unknown | ErrorResponse);
+export type GenerateKeywordHistoricalMetricsError = (ErrorResponse);
 
 export type QueryAdInsightsData = {
     query: {
@@ -78607,7 +78672,7 @@ export type CreateAdInsightsReportResponse = ({
     status?: string;
 });
 
-export type CreateAdInsightsReportError = (unknown | ErrorResponse);
+export type CreateAdInsightsReportError = (ErrorResponse);
 
 export type GetAdInsightsReportData = {
     path: {
@@ -78643,7 +78708,7 @@ export type GetAdInsightsReportResponse = ({
     };
 });
 
-export type GetAdInsightsReportError = (unknown | ErrorResponse);
+export type GetAdInsightsReportError = (ErrorResponse);
 
 export type GetAdAnalyticsData = {
     path: {
@@ -78741,7 +78806,7 @@ export type GetAdTrackingTagsResponse = ({
     } | null;
 });
 
-export type GetAdTrackingTagsError = (ErrorResponse | unknown);
+export type GetAdTrackingTagsError = (ErrorResponse);
 
 export type UpdateAdTrackingTagsData = {
     body: {
@@ -78802,7 +78867,7 @@ export type UpdateAdTrackingTagsResponse = ({
     [key: string]: unknown | string;
 });
 
-export type UpdateAdTrackingTagsError = (ErrorResponse | unknown);
+export type UpdateAdTrackingTagsError = (ErrorResponse);
 
 export type GetAdCommentsData = {
     path: {
@@ -78947,7 +79012,7 @@ export type ReplyToAdCommentResponse = ({
     commentId: string;
 });
 
-export type ReplyToAdCommentError = (ErrorResponse | unknown);
+export type ReplyToAdCommentError = (ErrorResponse);
 
 export type HideAdCommentData = {
     body: {
@@ -78990,7 +79055,7 @@ export type HideAdCommentResponse = ({
     hidden?: boolean;
 });
 
-export type HideAdCommentError = (ErrorResponse | unknown);
+export type HideAdCommentError = (ErrorResponse);
 
 export type DeleteAdCommentData = {
     path: {
@@ -79023,7 +79088,7 @@ export type DeleteAdCommentResponse = ({
     commentId: string;
 });
 
-export type DeleteAdCommentError = (ErrorResponse | unknown);
+export type DeleteAdCommentError = (ErrorResponse);
 
 export type ListAdsBusinessCentersData = {
     query: {
@@ -79038,7 +79103,7 @@ export type ListAdsBusinessCentersResponse = ({
     businessCenters?: Array<BusinessCenter>;
 });
 
-export type ListAdsBusinessCentersError = (ErrorResponse | unknown);
+export type ListAdsBusinessCentersError = (ErrorResponse);
 
 export type ListAdsAlertsData = {
     query?: {
@@ -79069,7 +79134,7 @@ export type ListAdsAlertsResponse = ({
     };
 });
 
-export type ListAdsAlertsError = (ErrorResponse | unknown | {
+export type ListAdsAlertsError = (ErrorResponse | {
     error?: string;
     details?: {
         currentCount?: number;
@@ -79095,7 +79160,7 @@ export type DismissAdsAlertResponse = ({
     dismissedUntil?: string;
 });
 
-export type DismissAdsAlertError = (ErrorResponse | unknown);
+export type DismissAdsAlertError = (ErrorResponse);
 
 export type GetAdsActivityLogData = {
     query: {
@@ -79143,7 +79208,7 @@ export type GetAdsActivityLogResponse = ({
     };
 });
 
-export type GetAdsActivityLogError = (unknown | ErrorResponse);
+export type GetAdsActivityLogError = (ErrorResponse);
 
 export type CreateRfPredictionData = {
     body: {
@@ -79193,7 +79258,7 @@ export type CreateRfPredictionResponse = ({
     prediction?: RfPrediction;
 });
 
-export type CreateRfPredictionError = (unknown | ErrorResponse);
+export type CreateRfPredictionError = (ErrorResponse);
 
 export type GetRfPredictionData = {
     path: {
@@ -79211,7 +79276,7 @@ export type GetRfPredictionResponse = ({
     prediction?: RfPrediction;
 });
 
-export type GetRfPredictionError = (unknown | ErrorResponse);
+export type GetRfPredictionError = (ErrorResponse);
 
 export type CancelRfReservationData = {
     path: {
@@ -79225,7 +79290,7 @@ export type CancelRfReservationData = {
 
 export type CancelRfReservationResponse = (unknown);
 
-export type CancelRfReservationError = (unknown | ErrorResponse);
+export type CancelRfReservationError = (ErrorResponse);
 
 export type ReserveRfPredictionData = {
     body: {
@@ -79246,7 +79311,7 @@ export type ReserveRfPredictionResponse = ({
     warnings?: Array<(string)>;
 });
 
-export type ReserveRfPredictionError = (unknown | ErrorResponse);
+export type ReserveRfPredictionError = (ErrorResponse);
 
 export type ListAdStudiesData = {
     query: {
@@ -79286,7 +79351,7 @@ export type ListAdStudiesResponse = ({
     };
 });
 
-export type ListAdStudiesError = (unknown | ErrorResponse);
+export type ListAdStudiesError = (ErrorResponse);
 
 export type ListAdsTikTokIdentitiesData = {
     query: {
@@ -79406,7 +79471,7 @@ export type GetTikTokSmartPlusMaterialReportResponse = ({
     }>;
 });
 
-export type GetTikTokSmartPlusMaterialReportError = (ErrorResponse | unknown);
+export type GetTikTokSmartPlusMaterialReportError = (ErrorResponse);
 
 export type ListTikTokSmartPlusReviewsData = {
     query: {
@@ -79568,7 +79633,7 @@ export type ListTikTokSmartPlusReviewsResponse = ({
     refreshState?: 'ok' | 'paused' | 'refused' | 'error';
 });
 
-export type ListTikTokSmartPlusReviewsError = (ErrorResponse | unknown);
+export type ListTikTokSmartPlusReviewsError = (ErrorResponse);
 
 export type ListAdsInstagramAccountsData = {
     query: {
@@ -79622,7 +79687,7 @@ export type ListAdsInstagramAccountsResponse = ({
     };
 });
 
-export type ListAdsInstagramAccountsError = (ErrorResponse | unknown);
+export type ListAdsInstagramAccountsError = (ErrorResponse);
 
 export type ListAdsInstagramPostsData = {
     query: {
@@ -79696,7 +79761,7 @@ export type ListAdsInstagramPostsResponse = ({
     };
 });
 
-export type ListAdsInstagramPostsError = (ErrorResponse | unknown);
+export type ListAdsInstagramPostsError = (ErrorResponse);
 
 export type ListAdvertisableApplicationsData = {
     query: {
@@ -79734,7 +79799,7 @@ export type ListAdvertisableApplicationsResponse = ({
     }>;
 });
 
-export type ListAdvertisableApplicationsError = (ErrorResponse | unknown);
+export type ListAdvertisableApplicationsError = (ErrorResponse);
 
 export type GetIosFourteenCampaignLimitsData = {
     query: {
@@ -79770,7 +79835,7 @@ export type GetIosFourteenCampaignLimitsResponse = ({
     } | null;
 });
 
-export type GetIosFourteenCampaignLimitsError = (ErrorResponse | unknown);
+export type GetIosFourteenCampaignLimitsError = (ErrorResponse);
 
 export type ListMetaBusinessesData = {
     query: {
@@ -79801,7 +79866,7 @@ export type ListMetaBusinessesResponse = ({
     };
 });
 
-export type ListMetaBusinessesError = (unknown | ErrorResponse);
+export type ListMetaBusinessesError = (ErrorResponse);
 
 export type ListMetaBusinessUsersData = {
     query: {
@@ -79822,7 +79887,7 @@ export type ListMetaBusinessUsersResponse = ({
     systemUsers?: Array<MetaBusinessUser>;
 });
 
-export type ListMetaBusinessUsersError = (unknown | ErrorResponse);
+export type ListMetaBusinessUsersError = (ErrorResponse);
 
 export type ListPageUsersData = {
     query: {
@@ -79847,7 +79912,7 @@ export type ListPageUsersResponse = ({
     users?: Array<MetaAssignedUser>;
 });
 
-export type ListPageUsersError = (unknown | ErrorResponse);
+export type ListPageUsersError = (ErrorResponse);
 
 export type AssignPageUserData = {
     body: {
@@ -79882,9 +79947,11 @@ export type AssignPageUserResponse = ({
         id?: string;
         tasks?: Array<(string)>;
     };
+} | {
+    change: StagedAdChange;
 });
 
-export type AssignPageUserError = (unknown | ErrorResponse);
+export type AssignPageUserError = (ErrorResponse);
 
 export type RemovePageUserData = {
     query: {
@@ -79913,7 +79980,7 @@ export type RemovePageUserResponse = ({
     removed?: boolean;
 });
 
-export type RemovePageUserError = (unknown | ErrorResponse);
+export type RemovePageUserError = (ErrorResponse);
 
 export type ListAdLabelsData = {
     query: {
@@ -79965,7 +80032,7 @@ export type ListAdLabelsResponse = ({
     stale?: boolean;
 });
 
-export type ListAdLabelsError = (ErrorResponse | unknown);
+export type ListAdLabelsError = (ErrorResponse);
 
 export type CreateAdLabelData = {
     body: {
@@ -80010,7 +80077,7 @@ export type CreateAdLabelResponse = ({
     resourceName?: string;
 });
 
-export type CreateAdLabelError = (ErrorResponse | unknown);
+export type CreateAdLabelError = (ErrorResponse);
 
 export type UpdateAdLabelData = {
     body: {
@@ -80051,7 +80118,7 @@ export type UpdateAdLabelResponse = ({
     label?: GoogleAdLabel;
 });
 
-export type UpdateAdLabelError = (ErrorResponse | unknown);
+export type UpdateAdLabelError = (ErrorResponse);
 
 export type RemoveAdLabelData = {
     path: {
@@ -80090,7 +80157,7 @@ export type RemoveAdLabelResponse = ({
     removed?: boolean;
 });
 
-export type RemoveAdLabelError = (ErrorResponse | unknown);
+export type RemoveAdLabelError = (ErrorResponse);
 
 export type AttachAdLabelData = {
     body: GoogleAdLabelAssignments;
@@ -80115,7 +80182,7 @@ export type AttachAdLabelResponse = ({
     unchanged?: number;
 });
 
-export type AttachAdLabelError = (ErrorResponse | unknown);
+export type AttachAdLabelError = (ErrorResponse);
 
 export type DetachAdLabelData = {
     path: {
@@ -80174,7 +80241,7 @@ export type DetachAdLabelResponse = ({
     unchanged?: number;
 });
 
-export type DetachAdLabelError = (ErrorResponse | unknown);
+export type DetachAdLabelError = (ErrorResponse);
 
 export type ListHighDemandPeriodsData = {
     query: {
@@ -80217,7 +80284,7 @@ export type ListHighDemandPeriodsResponse = ({
     };
 });
 
-export type ListHighDemandPeriodsError = (unknown | ErrorResponse);
+export type ListHighDemandPeriodsError = (ErrorResponse);
 
 export type CreateHighDemandPeriodData = {
     body: {
@@ -80269,7 +80336,7 @@ export type CreateHighDemandPeriodResponse = ({
     id?: string;
 });
 
-export type CreateHighDemandPeriodError = (unknown | ErrorResponse);
+export type CreateHighDemandPeriodError = (ErrorResponse);
 
 export type ListAdCreativesData = {
     query: {
@@ -80309,7 +80376,7 @@ export type ListAdCreativesResponse = ({
     };
 });
 
-export type ListAdCreativesError = (unknown | ErrorResponse);
+export type ListAdCreativesError = (ErrorResponse);
 
 export type CreateAdCreativeData = {
     body: {
@@ -80427,7 +80494,7 @@ export type CreateAdCreativeResponse = (AdWriteValidation | {
     creativeId?: string;
 });
 
-export type CreateAdCreativeError = (unknown | ErrorResponse);
+export type CreateAdCreativeError = (ErrorResponse);
 
 export type GetAdCreativeData = {
     path: {
@@ -80465,7 +80532,7 @@ export type GetAdCreativeResponse = ({
     };
 });
 
-export type GetAdCreativeError = (unknown | ErrorResponse);
+export type GetAdCreativeError = (ErrorResponse);
 
 export type UpdateAdCreativeData = {
     body: {
@@ -80493,7 +80560,7 @@ export type UpdateAdCreativeResponse = ({
     message?: string;
 });
 
-export type UpdateAdCreativeError = (unknown | ErrorResponse);
+export type UpdateAdCreativeError = (ErrorResponse);
 
 export type DeleteAdCreativeData = {
     path: {
@@ -80519,7 +80586,7 @@ export type DeleteAdCreativeResponse = ({
     message?: string;
 });
 
-export type DeleteAdCreativeError = (unknown | ErrorResponse);
+export type DeleteAdCreativeError = (ErrorResponse);
 
 export type ListMetaSavedAudiencesData = {
     query: {
@@ -80553,7 +80620,7 @@ export type ListMetaSavedAudiencesResponse = ({
     };
 });
 
-export type ListMetaSavedAudiencesError = (ErrorResponse | unknown);
+export type ListMetaSavedAudiencesError = (ErrorResponse);
 
 export type GetMetaSavedAudienceData = {
     path: {
@@ -80579,7 +80646,7 @@ export type GetMetaSavedAudienceResponse = ({
     savedAudience?: MetaSavedAudience;
 });
 
-export type GetMetaSavedAudienceError = (ErrorResponse | unknown);
+export type GetMetaSavedAudienceError = (ErrorResponse);
 
 export type ListValueRuleSetsData = {
     query: {
@@ -80613,7 +80680,7 @@ export type ListValueRuleSetsResponse = ({
     };
 });
 
-export type ListValueRuleSetsError = (unknown | ErrorResponse);
+export type ListValueRuleSetsError = (ErrorResponse);
 
 export type CreateValueRuleSetData = {
     body: {
@@ -80645,7 +80712,7 @@ export type CreateValueRuleSetResponse = ({
     valueRuleSetId?: (string) | null;
 });
 
-export type CreateValueRuleSetError = (unknown | ErrorResponse);
+export type CreateValueRuleSetError = (ErrorResponse);
 
 export type GetValueRuleSetData = {
     path: {
@@ -80666,7 +80733,7 @@ export type GetValueRuleSetResponse = ({
     valueRuleSet?: ValueRuleSet;
 });
 
-export type GetValueRuleSetError = (unknown | ErrorResponse);
+export type GetValueRuleSetError = (ErrorResponse);
 
 export type UpdateValueRuleSetData = {
     body: {
@@ -80700,9 +80767,11 @@ export type UpdateValueRuleSetResponse = ({
     name?: string;
     rules?: Array<ValueRule>;
     message?: string;
+} | {
+    change: StagedAdChange;
 });
 
-export type UpdateValueRuleSetError = (unknown | ErrorResponse);
+export type UpdateValueRuleSetError = (ErrorResponse);
 
 export type DeleteValueRuleSetData = {
     path: {
@@ -80726,9 +80795,11 @@ export type DeleteValueRuleSetData = {
 export type DeleteValueRuleSetResponse = ({
     valueRuleSetId?: string;
     message?: string;
+} | {
+    change: StagedAdChange;
 });
 
-export type DeleteValueRuleSetError = (unknown | ErrorResponse);
+export type DeleteValueRuleSetError = (ErrorResponse);
 
 export type ListAdNegativeKeywordListsData = {
     query: {
@@ -80758,7 +80829,7 @@ export type ListAdNegativeKeywordListsResponse = ({
     stale?: boolean;
 });
 
-export type ListAdNegativeKeywordListsError = (ErrorResponse | unknown);
+export type ListAdNegativeKeywordListsError = (ErrorResponse);
 
 export type CreateAdNegativeKeywordListData = {
     body: {
@@ -80828,7 +80899,7 @@ export type CreateAdNegativeKeywordListResponse = ({
     customerId?: string;
 });
 
-export type CreateAdNegativeKeywordListError = (ErrorResponse | unknown);
+export type CreateAdNegativeKeywordListError = (ErrorResponse);
 
 export type GetAdNegativeKeywordListData = {
     path: {
@@ -80863,7 +80934,7 @@ export type GetAdNegativeKeywordListResponse = ({
     stale?: boolean;
 });
 
-export type GetAdNegativeKeywordListError = (ErrorResponse | unknown);
+export type GetAdNegativeKeywordListError = (ErrorResponse);
 
 export type UpdateAdNegativeKeywordListData = {
     body: {
@@ -80921,7 +80992,7 @@ export type UpdateAdNegativeKeywordListResponse = ({
     customerId?: string;
 });
 
-export type UpdateAdNegativeKeywordListError = (ErrorResponse | unknown);
+export type UpdateAdNegativeKeywordListError = (ErrorResponse);
 
 export type DeleteAdNegativeKeywordListData = {
     headers?: {
@@ -80965,7 +81036,7 @@ export type DeleteAdNegativeKeywordListResponse = ({
     customerId?: string;
 });
 
-export type DeleteAdNegativeKeywordListError = (ErrorResponse | unknown);
+export type DeleteAdNegativeKeywordListError = (ErrorResponse);
 
 export type ReplaceAdNegativeKeywordListKeywordsData = {
     body: {
@@ -81030,7 +81101,7 @@ export type ReplaceAdNegativeKeywordListKeywordsResponse = ({
     customerId?: string;
 });
 
-export type ReplaceAdNegativeKeywordListKeywordsError = (ErrorResponse | unknown);
+export type ReplaceAdNegativeKeywordListKeywordsError = (ErrorResponse);
 
 export type EditAdNegativeKeywordListKeywordsData = {
     body: {
@@ -81099,7 +81170,7 @@ export type EditAdNegativeKeywordListKeywordsResponse = ({
     customerId?: string;
 });
 
-export type EditAdNegativeKeywordListKeywordsError = (ErrorResponse | unknown);
+export type EditAdNegativeKeywordListKeywordsError = (ErrorResponse);
 
 export type ListCampaignNegativeKeywordListsData = {
     path: {
@@ -81126,7 +81197,7 @@ export type ListCampaignNegativeKeywordListsResponse = ({
     stale?: boolean;
 });
 
-export type ListCampaignNegativeKeywordListsError = (ErrorResponse | unknown);
+export type ListCampaignNegativeKeywordListsError = (ErrorResponse);
 
 export type ReplaceCampaignNegativeKeywordListsData = {
     body: {
@@ -81175,7 +81246,7 @@ export type ReplaceCampaignNegativeKeywordListsResponse = ({
     customerId?: string;
 });
 
-export type ReplaceCampaignNegativeKeywordListsError = (ErrorResponse | unknown);
+export type ReplaceCampaignNegativeKeywordListsError = (ErrorResponse);
 
 export type EditCampaignNegativeKeywordListsData = {
     body: {
@@ -81231,7 +81302,7 @@ export type EditCampaignNegativeKeywordListsResponse = ({
     customerId?: string;
 });
 
-export type EditCampaignNegativeKeywordListsError = (ErrorResponse | unknown);
+export type EditCampaignNegativeKeywordListsError = (ErrorResponse);
 
 export type ListAccountCalloutsData = {
     query: {
@@ -81261,7 +81332,7 @@ export type ListAccountCalloutsResponse = ({
     stale?: boolean;
 });
 
-export type ListAccountCalloutsError = (ErrorResponse | unknown);
+export type ListAccountCalloutsError = (ErrorResponse);
 
 export type AddAccountCalloutsData = {
     body: {
@@ -81294,7 +81365,7 @@ export type AddAccountCalloutsResponse = ({
     }>;
 });
 
-export type AddAccountCalloutsError = (ErrorResponse | unknown);
+export type AddAccountCalloutsError = (ErrorResponse);
 
 export type UpdateAccountCalloutsData = {
     body: {
@@ -81332,7 +81403,7 @@ export type UpdateAccountCalloutsResponse = ({
     customerId?: string;
 });
 
-export type UpdateAccountCalloutsError = (ErrorResponse | unknown);
+export type UpdateAccountCalloutsError = (ErrorResponse);
 
 export type RemoveAccountCalloutData = {
     query: {
@@ -81365,7 +81436,7 @@ export type RemoveAccountCalloutResponse = ({
     customerId?: string;
 });
 
-export type RemoveAccountCalloutError = (ErrorResponse | unknown);
+export type RemoveAccountCalloutError = (ErrorResponse);
 
 export type ListAccountSitelinksData = {
     query: {
@@ -81400,7 +81471,7 @@ export type ListAccountSitelinksResponse = ({
     stale?: boolean;
 });
 
-export type ListAccountSitelinksError = (ErrorResponse | unknown);
+export type ListAccountSitelinksError = (ErrorResponse);
 
 export type AddAccountSitelinksData = {
     body: {
@@ -81436,7 +81507,7 @@ export type AddAccountSitelinksResponse = ({
     }>;
 });
 
-export type AddAccountSitelinksError = (ErrorResponse | unknown);
+export type AddAccountSitelinksError = (ErrorResponse);
 
 export type UpdateAccountSitelinksData = {
     body: {
@@ -81481,7 +81552,7 @@ export type UpdateAccountSitelinksResponse = ({
     customerId?: string;
 });
 
-export type UpdateAccountSitelinksError = (ErrorResponse | unknown);
+export type UpdateAccountSitelinksError = (ErrorResponse);
 
 export type RemoveAccountSitelinkData = {
     query: {
@@ -81514,7 +81585,7 @@ export type RemoveAccountSitelinkResponse = ({
     customerId?: string;
 });
 
-export type RemoveAccountSitelinkError = (ErrorResponse | unknown);
+export type RemoveAccountSitelinkError = (ErrorResponse);
 
 export type ListAccountStructuredSnippetsData = {
     query: {
@@ -81547,7 +81618,7 @@ export type ListAccountStructuredSnippetsResponse = ({
     stale?: boolean;
 });
 
-export type ListAccountStructuredSnippetsError = (ErrorResponse | unknown);
+export type ListAccountStructuredSnippetsError = (ErrorResponse);
 
 export type AddAccountStructuredSnippetsData = {
     body: {
@@ -81581,7 +81652,7 @@ export type AddAccountStructuredSnippetsResponse = ({
     }>;
 });
 
-export type AddAccountStructuredSnippetsError = (ErrorResponse | unknown);
+export type AddAccountStructuredSnippetsError = (ErrorResponse);
 
 export type UpdateAccountStructuredSnippetsData = {
     body: {
@@ -81617,7 +81688,7 @@ export type UpdateAccountStructuredSnippetsResponse = ({
     customerId?: string;
 });
 
-export type UpdateAccountStructuredSnippetsError = (ErrorResponse | unknown);
+export type UpdateAccountStructuredSnippetsError = (ErrorResponse);
 
 export type RemoveAccountStructuredSnippetData = {
     query: {
@@ -81650,7 +81721,7 @@ export type RemoveAccountStructuredSnippetResponse = ({
     customerId?: string;
 });
 
-export type RemoveAccountStructuredSnippetError = (ErrorResponse | unknown);
+export type RemoveAccountStructuredSnippetError = (ErrorResponse);
 
 export type ListAccountCallAssetsData = {
     query: {
@@ -81681,7 +81752,7 @@ export type ListAccountCallAssetsResponse = ({
     stale?: boolean;
 });
 
-export type ListAccountCallAssetsError = (ErrorResponse | unknown);
+export type ListAccountCallAssetsError = (ErrorResponse);
 
 export type AddAccountCallAssetsData = {
     body: {
@@ -81713,7 +81784,7 @@ export type AddAccountCallAssetsResponse = ({
 } & GoogleCallAsset)>;
 });
 
-export type AddAccountCallAssetsError = (ErrorResponse | unknown);
+export type AddAccountCallAssetsError = (ErrorResponse);
 
 export type UpdateAccountCallAssetsData = {
     body: {
@@ -81749,7 +81820,7 @@ export type UpdateAccountCallAssetsResponse = ({
     customerId?: string;
 });
 
-export type UpdateAccountCallAssetsError = (ErrorResponse | unknown);
+export type UpdateAccountCallAssetsError = (ErrorResponse);
 
 export type RemoveAccountCallAssetData = {
     query: {
@@ -81782,7 +81853,7 @@ export type RemoveAccountCallAssetResponse = ({
     customerId?: string;
 });
 
-export type RemoveAccountCallAssetError = (ErrorResponse | unknown);
+export type RemoveAccountCallAssetError = (ErrorResponse);
 
 export type GetAdAccountHierarchyData = {
     query: {
@@ -81869,7 +81940,7 @@ export type GetAdAccountHierarchyResponse = ({
     stale?: boolean;
 });
 
-export type GetAdAccountHierarchyError = (ErrorResponse | unknown);
+export type GetAdAccountHierarchyError = (ErrorResponse);
 
 export type InviteAdAccountToManagerData = {
     body: {
@@ -81895,7 +81966,7 @@ export type InviteAdAccountToManagerData = {
 
 export type InviteAdAccountToManagerResponse = (GoogleAdsManagerLink);
 
-export type InviteAdAccountToManagerError = (ErrorResponse | unknown);
+export type InviteAdAccountToManagerError = (ErrorResponse);
 
 export type UpdateAdAccountManagerLinkData = {
     body: {
@@ -81926,7 +81997,7 @@ export type UpdateAdAccountManagerLinkData = {
 
 export type UpdateAdAccountManagerLinkResponse = (GoogleAdsManagerLink);
 
-export type UpdateAdAccountManagerLinkError = (ErrorResponse | unknown);
+export type UpdateAdAccountManagerLinkError = (ErrorResponse);
 
 export type GetAdAccountBillingData = {
     query: {
@@ -82000,7 +82071,7 @@ export type GetAdAccountBillingResponse = ({
     stale?: boolean;
 });
 
-export type GetAdAccountBillingError = (ErrorResponse | unknown);
+export type GetAdAccountBillingError = (ErrorResponse);
 
 export type SetUpAdAccountBillingData = {
     body: {
@@ -82058,7 +82129,7 @@ export type SetUpAdAccountBillingResponse = ({
     nextSteps?: string;
 });
 
-export type SetUpAdAccountBillingError = (ErrorResponse | unknown);
+export type SetUpAdAccountBillingError = (ErrorResponse);
 
 export type ListAdAccountUserInvitationsData = {
     query: {
@@ -82086,7 +82157,7 @@ export type ListAdAccountUserInvitationsResponse = ({
     stale?: boolean;
 });
 
-export type ListAdAccountUserInvitationsError = (ErrorResponse | unknown);
+export type ListAdAccountUserInvitationsError = (ErrorResponse);
 
 export type InviteAdAccountUserData = {
     body: {
@@ -82110,7 +82181,7 @@ export type InviteAdAccountUserData = {
 
 export type InviteAdAccountUserResponse = (GoogleAdsUserAccessInvitationResult);
 
-export type InviteAdAccountUserError = (ErrorResponse | unknown);
+export type InviteAdAccountUserError = (ErrorResponse);
 
 export type RevokeAdAccountUserInvitationData = {
     query: {
@@ -82142,7 +82213,7 @@ export type RevokeAdAccountUserInvitationResponse = ({
     revoked?: boolean;
 });
 
-export type RevokeAdAccountUserInvitationError = (ErrorResponse | unknown);
+export type RevokeAdAccountUserInvitationError = (ErrorResponse);
 
 export type ListAdAccountUserInvitationApprovalsData = {
     query: {
@@ -82170,7 +82241,7 @@ export type ListAdAccountUserInvitationApprovalsResponse = ({
     stale?: boolean;
 });
 
-export type ListAdAccountUserInvitationApprovalsError = (ErrorResponse | unknown);
+export type ListAdAccountUserInvitationApprovalsError = (ErrorResponse);
 
 export type WithdrawAdAccountUserInvitationApprovalData = {
     query: {
@@ -82199,7 +82270,7 @@ export type WithdrawAdAccountUserInvitationApprovalResponse = ({
     status?: 'REVOKED';
 });
 
-export type WithdrawAdAccountUserInvitationApprovalError = (ErrorResponse | unknown);
+export type WithdrawAdAccountUserInvitationApprovalError = (ErrorResponse);
 
 export type ListAdAccountUsersData = {
     query: {
@@ -82224,7 +82295,7 @@ export type ListAdAccountUsersResponse = ({
     users?: Array<MetaAssignedUser>;
 });
 
-export type ListAdAccountUsersError = (unknown | ErrorResponse);
+export type ListAdAccountUsersError = (ErrorResponse);
 
 export type AssignAdAccountUserData = {
     body: {
@@ -82256,7 +82327,7 @@ export type AssignAdAccountUserResponse = ({
     };
 });
 
-export type AssignAdAccountUserError = (unknown | ErrorResponse);
+export type AssignAdAccountUserError = (ErrorResponse);
 
 export type RemoveAdAccountUserData = {
     query: {
@@ -82285,7 +82356,7 @@ export type RemoveAdAccountUserResponse = ({
     removed?: boolean;
 });
 
-export type RemoveAdAccountUserError = (unknown | ErrorResponse);
+export type RemoveAdAccountUserError = (ErrorResponse);
 
 export type GetAdAccountFinanceData = {
     query: {
@@ -82330,7 +82401,7 @@ export type GetAdAccountFinanceResponse = ({
     } | null;
 });
 
-export type GetAdAccountFinanceError = (unknown | ErrorResponse);
+export type GetAdAccountFinanceError = (ErrorResponse);
 
 export type GetAdAccountHealthData = {
     query: {
@@ -82389,7 +82460,7 @@ export type GetAdAccountHealthResponse = ({
     }>;
 });
 
-export type GetAdAccountHealthError = (ErrorResponse | unknown);
+export type GetAdAccountHealthError = (ErrorResponse);
 
 export type GetAdAccountLiveEntitiesData = {
     query: {
@@ -82592,7 +82663,7 @@ export type GetAdAccountLiveEntitiesResponse = ({
     };
 });
 
-export type GetAdAccountLiveEntitiesError = (ErrorResponse | unknown);
+export type GetAdAccountLiveEntitiesError = (ErrorResponse);
 
 export type CreateAdAccountData = {
     body: (CreateMetaAdAccountRequest | CreateGoogleAdAccountRequest);
@@ -82622,7 +82693,7 @@ export type CreateAdAccountResponse = ({
     validateOnly: boolean;
 } | (CreatedMetaAdAccount | CreatedGoogleAdAccount));
 
-export type CreateAdAccountError = (ErrorResponse | unknown);
+export type CreateAdAccountError = (ErrorResponse);
 
 export type ListAdAccountsData = {
     query: {
@@ -82887,9 +82958,11 @@ export type UpdateAdAccountResponse = ({
             type?: number;
         } | null;
     };
+} | {
+    change: StagedAdChange;
 });
 
-export type UpdateAdAccountError = (unknown | ErrorResponse);
+export type UpdateAdAccountError = (ErrorResponse);
 
 export type GetManagedAdsEnrollmentResponse = ({
     /**
@@ -83687,7 +83760,7 @@ export type GetDsaDefaultsResponse = ({
     };
 });
 
-export type GetDsaDefaultsError = (unknown | ErrorResponse);
+export type GetDsaDefaultsError = (ErrorResponse);
 
 export type GetDsaRecommendationsData = {
     query: {
@@ -83707,7 +83780,7 @@ export type GetDsaRecommendationsResponse = ({
     recommendations?: Array<(string)>;
 });
 
-export type GetDsaRecommendationsError = (unknown | ErrorResponse);
+export type GetDsaRecommendationsError = (ErrorResponse);
 
 export type BoostPostData = {
     body: {
@@ -84446,7 +84519,7 @@ export type ListGoogleAssetGroupsResponse = ({
 
 export type ListGoogleAssetGroupsError = (ErrorResponse | {
     error?: string;
-} | unknown);
+});
 
 export type CreateGoogleAssetGroupData = {
     body: {
@@ -84491,7 +84564,7 @@ export type CreateGoogleAssetGroupResponse = ({
 
 export type CreateGoogleAssetGroupError = (ErrorResponse | {
     error?: string;
-} | unknown);
+});
 
 export type GetGoogleAssetGroupData = {
     path: {
@@ -84514,7 +84587,7 @@ export type GetGoogleAssetGroupResponse = ({
 
 export type GetGoogleAssetGroupError = (ErrorResponse | {
     error?: string;
-} | unknown);
+});
 
 export type UpdateGoogleAssetGroupData = {
     body: {
@@ -84550,7 +84623,7 @@ export type UpdateGoogleAssetGroupResponse = ({
 
 export type UpdateGoogleAssetGroupError = (ErrorResponse | {
     error?: string;
-} | unknown);
+});
 
 export type RemoveGoogleAssetGroupData = {
     path: {
@@ -84574,7 +84647,7 @@ export type RemoveGoogleAssetGroupResponse = ({
 
 export type RemoveGoogleAssetGroupError = (ErrorResponse | {
     error?: string;
-} | unknown);
+});
 
 export type EditGoogleAssetGroupAssetsData = {
     body: {
@@ -84607,7 +84680,7 @@ export type EditGoogleAssetGroupAssetsResponse = ({
 
 export type EditGoogleAssetGroupAssetsError = (ErrorResponse | {
     error?: string;
-} | unknown);
+});
 
 export type ReplaceGoogleListingGroupFiltersData = {
     body: {
@@ -84645,7 +84718,7 @@ export type ReplaceGoogleListingGroupFiltersResponse = ({
 
 export type ReplaceGoogleListingGroupFiltersError = (ErrorResponse | {
     error?: string;
-} | unknown);
+});
 
 export type CreateStandaloneAdData = {
     body: {
@@ -86286,7 +86359,7 @@ export type ListLeadsResponse = ({
     };
 });
 
-export type ListLeadsError = (ErrorResponse | unknown);
+export type ListLeadsError = (ErrorResponse);
 
 export type CountLeadsData = {
     query?: {
@@ -86345,7 +86418,7 @@ export type UpdateLeadResponse = ({
     lead?: AdLead;
 });
 
-export type UpdateLeadError = (ErrorResponse | unknown);
+export type UpdateLeadError = (ErrorResponse);
 
 export type DeleteLeadData = {
     path: {
@@ -86381,7 +86454,7 @@ export type DeleteLeadResponse = ({
     metaError?: string;
 });
 
-export type DeleteLeadError = (ErrorResponse | unknown);
+export type DeleteLeadError = (ErrorResponse);
 
 export type CreateLeadData = {
     body: {
@@ -86488,7 +86561,7 @@ export type ListLeadFormsResponse = ({
     };
 });
 
-export type ListLeadFormsError = (ErrorResponse | unknown);
+export type ListLeadFormsError = (ErrorResponse);
 
 export type CreateLeadFormData = {
     body: {
@@ -86717,7 +86790,7 @@ export type CreateLeadFormResponse = ({
     };
 });
 
-export type CreateLeadFormError = (ErrorResponse | unknown);
+export type CreateLeadFormError = (ErrorResponse);
 
 export type GetLeadFormData = {
     path: {
@@ -86757,7 +86830,7 @@ export type GetLeadFormResponse = ({
 });
 });
 
-export type GetLeadFormError = (ErrorResponse | unknown);
+export type GetLeadFormError = (ErrorResponse);
 
 export type ArchiveLeadFormData = {
     path: {
@@ -86791,7 +86864,7 @@ export type ArchiveLeadFormResponse = ({
     archived?: boolean;
 });
 
-export type ArchiveLeadFormError = (ErrorResponse | unknown);
+export type ArchiveLeadFormError = (ErrorResponse);
 
 export type ListFormLeadsData = {
     path: {
@@ -86890,7 +86963,9 @@ export type CreateTestLeadResponse = ({
     };
 });
 
-export type CreateTestLeadError = (ErrorResponse);
+export type CreateTestLeadError = (ErrorResponse | {
+    error?: string;
+});
 
 export type DeleteTestLeadData = {
     path: {
@@ -86916,7 +86991,7 @@ export type DeleteTestLeadResponse = ({
     deleted?: Array<(string)>;
 });
 
-export type DeleteTestLeadError = (ErrorResponse | unknown);
+export type DeleteTestLeadError = (ErrorResponse);
 
 export type UploadAdImageData = {
     body: {
@@ -86953,7 +87028,7 @@ export type UploadAdImageResponse = ({
     };
 });
 
-export type UploadAdImageError = (unknown | ErrorResponse);
+export type UploadAdImageError = (ErrorResponse);
 
 export type ListAdImagesData = {
     query: {
@@ -86993,7 +87068,7 @@ export type ListAdImagesResponse = ({
     };
 });
 
-export type ListAdImagesError = (unknown | ErrorResponse);
+export type ListAdImagesError = (ErrorResponse);
 
 export type UploadAdVideoData = {
     body: {
@@ -87056,7 +87131,7 @@ export type UploadAdVideoResponse = ({
     };
 });
 
-export type UploadAdVideoError = (unknown | ErrorResponse);
+export type UploadAdVideoError = (ErrorResponse);
 
 export type ListAdVideosData = {
     query: {
@@ -87096,7 +87171,7 @@ export type ListAdVideosResponse = ({
     };
 });
 
-export type ListAdVideosError = (ErrorResponse | unknown);
+export type ListAdVideosError = (ErrorResponse);
 
 export type GetAdVideoStatusData = {
     path: {
@@ -87141,7 +87216,7 @@ export type GetAdVideoStatusResponse = ({
     };
 });
 
-export type GetAdVideoStatusError = (ErrorResponse | unknown);
+export type GetAdVideoStatusError = (ErrorResponse);
 
 export type DeleteAdVideoData = {
     path: {
@@ -87172,7 +87247,7 @@ export type DeleteAdVideoResponse = ({
     success?: boolean;
 });
 
-export type DeleteAdVideoError = (ErrorResponse | unknown);
+export type DeleteAdVideoError = (ErrorResponse);
 
 export type SearchAdInterestsData = {
     query: {
@@ -87195,7 +87270,7 @@ export type SearchAdInterestsResponse = ({
     }>;
 });
 
-export type SearchAdInterestsError = (ErrorResponse | unknown);
+export type SearchAdInterestsError = (ErrorResponse);
 
 export type SearchAdTargetingData = {
     query: {
@@ -87290,7 +87365,7 @@ export type SearchAdTargetingResponse = ({
     }>;
 });
 
-export type SearchAdTargetingError = (unknown | ErrorResponse);
+export type SearchAdTargetingError = (ErrorResponse);
 
 export type BrowseAdTargetingData = {
     query: {
@@ -87360,7 +87435,7 @@ export type BrowseAdTargetingResponse = ({
     }>;
 });
 
-export type BrowseAdTargetingError = (ErrorResponse | unknown);
+export type BrowseAdTargetingError = (ErrorResponse);
 
 export type SearchAdLibraryData = {
     query?: {
@@ -87464,7 +87539,7 @@ export type SearchAdLibraryResponse = ({
     };
 });
 
-export type SearchAdLibraryError = (ErrorResponse | unknown);
+export type SearchAdLibraryError = (ErrorResponse);
 
 export type EstimateAdReachData = {
     body: {
@@ -87538,7 +87613,7 @@ export type EstimateAdReachResponse = ({
     estimateReady?: (boolean) | null;
 });
 
-export type EstimateAdReachError = (unknown | ErrorResponse);
+export type EstimateAdReachError = (ErrorResponse);
 
 export type GetLinkedInBidPricingData = {
     body: {
@@ -87608,7 +87683,7 @@ export type GetLinkedInBidPricingResponse = ({
     } | null;
 });
 
-export type GetLinkedInBidPricingError = (unknown | ErrorResponse);
+export type GetLinkedInBidPricingError = (ErrorResponse);
 
 export type GetLinkedInSupplyForecastData = {
     body: {
@@ -87679,7 +87754,7 @@ export type GetLinkedInSupplyForecastResponse = ({
     }>;
 });
 
-export type GetLinkedInSupplyForecastError = (unknown | ErrorResponse);
+export type GetLinkedInSupplyForecastError = (ErrorResponse);
 
 export type ListAdCatalogsData = {
     query: {
@@ -88291,7 +88366,7 @@ export type ListAdAudiencesResponse = ({
     truncated?: boolean;
 });
 
-export type ListAdAudiencesError = (ErrorResponse | unknown);
+export type ListAdAudiencesError = (ErrorResponse);
 
 export type CreateAdAudienceData = {
     body: ({
@@ -88522,7 +88597,7 @@ export type CreateAdAudienceResponse = ({
     message?: string;
 });
 
-export type CreateAdAudienceError = (unknown | ErrorResponse);
+export type CreateAdAudienceError = (ErrorResponse);
 
 export type GetAdAudienceData = {
     path: {
@@ -88545,7 +88620,7 @@ export type GetAdAudienceResponse = ({
     } | null;
 });
 
-export type GetAdAudienceError = (ErrorResponse | unknown | {
+export type GetAdAudienceError = (ErrorResponse | {
     error?: string;
 });
 
@@ -88572,9 +88647,11 @@ export type UpdateAdAudienceResponse = ({
         [key: string]: unknown;
     };
     message?: string;
+} | {
+    change: StagedAdChange;
 });
 
-export type UpdateAdAudienceError = (unknown | ErrorResponse | {
+export type UpdateAdAudienceError = (ErrorResponse | {
     error?: string;
 });
 
@@ -88594,7 +88671,7 @@ export type DeleteAdAudienceResponse = ({
     message?: string;
 });
 
-export type DeleteAdAudienceError = (ErrorResponse | unknown | {
+export type DeleteAdAudienceError = (ErrorResponse | {
     error?: string;
 });
 
@@ -88619,7 +88696,7 @@ export type AddUsersToAdAudienceResponse = ({
     numInvalid?: number;
 });
 
-export type AddUsersToAdAudienceError = (unknown | ErrorResponse | {
+export type AddUsersToAdAudienceError = (ErrorResponse | {
     error?: string;
 });
 
@@ -88653,7 +88730,7 @@ export type RemoveUsersFromAdAudienceResponse = ({
     };
 });
 
-export type RemoveUsersFromAdAudienceError = (ErrorResponse | unknown | {
+export type RemoveUsersFromAdAudienceError = (ErrorResponse | {
     error?: string;
 });
 
@@ -88689,7 +88766,7 @@ export type ReplaceAdAudienceCompaniesResponse = ({
     numReceived?: number;
 });
 
-export type ReplaceAdAudienceCompaniesError = (unknown | ErrorResponse | {
+export type ReplaceAdAudienceCompaniesError = (ErrorResponse | {
     error?: string;
 });
 
@@ -88725,7 +88802,7 @@ export type GetConversionsQualityResponse = ({
     }>;
 });
 
-export type GetConversionsQualityError = (ErrorResponse | unknown);
+export type GetConversionsQualityError = (ErrorResponse);
 
 export type SendConversionsData = {
     body: {
@@ -88862,7 +88939,7 @@ export type SendConversionsResponse = ({
     testCode?: (string) | null;
 });
 
-export type SendConversionsError = (unknown | ErrorResponse);
+export type SendConversionsError = (ErrorResponse);
 
 export type AdjustConversionsData = {
     body: {
@@ -88940,7 +89017,7 @@ export type AdjustConversionsResponse = ({
     traceId?: string;
 });
 
-export type AdjustConversionsError = (unknown | ErrorResponse);
+export type AdjustConversionsError = (ErrorResponse);
 
 export type ListConversionActionsData = {
     query: {
@@ -88980,7 +89057,7 @@ export type ListConversionActionsResponse = ({
     stale?: boolean;
 });
 
-export type ListConversionActionsError = (ErrorResponse | unknown);
+export type ListConversionActionsError = (ErrorResponse);
 
 export type CreateConversionActionData = {
     body: {
@@ -89045,7 +89122,7 @@ export type CreateConversionActionResponse = ({
     action?: ConversionAction;
 });
 
-export type CreateConversionActionError = (ErrorResponse | unknown);
+export type CreateConversionActionError = (ErrorResponse);
 
 export type ListAdConversionGoalsData = {
     query: {
@@ -89072,7 +89149,7 @@ export type ListAdConversionGoalsResponse = ({
     stale?: boolean;
 });
 
-export type ListAdConversionGoalsError = (ErrorResponse | unknown);
+export type ListAdConversionGoalsError = (ErrorResponse);
 
 export type UpdateAdConversionGoalsData = {
     body: {
@@ -89102,7 +89179,7 @@ export type UpdateAdConversionGoalsResponse = ({
     goals?: Array<GoogleCustomerConversionGoal>;
 });
 
-export type UpdateAdConversionGoalsError = (ErrorResponse | unknown);
+export type UpdateAdConversionGoalsError = (ErrorResponse);
 
 export type UpdateConversionActionData = {
     body: {
@@ -89183,7 +89260,7 @@ export type UpdateConversionActionResponse = ({
     };
 });
 
-export type UpdateConversionActionError = (ErrorResponse | unknown);
+export type UpdateConversionActionError = (ErrorResponse);
 
 export type ListCustomConversionGoalsData = {
     query: {
@@ -89210,7 +89287,7 @@ export type ListCustomConversionGoalsResponse = ({
     stale?: boolean;
 });
 
-export type ListCustomConversionGoalsError = (ErrorResponse | unknown);
+export type ListCustomConversionGoalsError = (ErrorResponse);
 
 export type CreateCustomConversionGoalData = {
     body: {
@@ -89242,7 +89319,7 @@ export type CreateCustomConversionGoalResponse = ({
     resourceName?: string;
 });
 
-export type CreateCustomConversionGoalError = (ErrorResponse | unknown);
+export type CreateCustomConversionGoalError = (ErrorResponse);
 
 export type UpdateCustomConversionGoalData = {
     body: {
@@ -89282,7 +89359,7 @@ export type UpdateCustomConversionGoalResponse = ({
     goal?: GoogleCustomConversionGoal;
 });
 
-export type UpdateCustomConversionGoalError = (ErrorResponse | unknown);
+export type UpdateCustomConversionGoalError = (ErrorResponse);
 
 export type RemoveCustomConversionGoalData = {
     path: {
@@ -89321,7 +89398,7 @@ export type RemoveCustomConversionGoalResponse = ({
     removed?: boolean;
 });
 
-export type RemoveCustomConversionGoalError = (ErrorResponse | unknown);
+export type RemoveCustomConversionGoalError = (ErrorResponse);
 
 export type ListEventsData = {
     query?: {
@@ -89571,7 +89648,7 @@ export type SendEventsResponse = ({
 
 export type SendEventsError = (ErrorResponse | {
     error?: string;
-} | unknown);
+});
 
 export type GetConversionPathsData = {
     query: {
@@ -90993,7 +91070,7 @@ export type GetCampaignConversionGoalsResponse = ((GoogleCampaignConversionGoals
     stale?: boolean;
 }));
 
-export type GetCampaignConversionGoalsError = (ErrorResponse | unknown);
+export type GetCampaignConversionGoalsError = (ErrorResponse);
 
 export type UpdateCampaignConversionGoalsData = {
     body: {
@@ -91020,7 +91097,7 @@ export type UpdateCampaignConversionGoalsResponse = ((GoogleCampaignConversionGo
     customerId?: string;
 }));
 
-export type UpdateCampaignConversionGoalsError = (ErrorResponse | unknown);
+export type UpdateCampaignConversionGoalsError = (ErrorResponse);
 
 export type ListAdConversionDestinationsData = {
     query: {
@@ -91100,7 +91177,7 @@ export type ListAdConversionDestinationsResponse = ({
     }>;
 });
 
-export type ListAdConversionDestinationsError = (unknown | ErrorResponse);
+export type ListAdConversionDestinationsError = (ErrorResponse);
 
 export type CreateAdConversionDestinationData = {
     body: {
@@ -91198,7 +91275,7 @@ export type CreateAdConversionDestinationResponse = ({
     destination?: ConversionDestination;
 });
 
-export type CreateAdConversionDestinationError = (unknown | ErrorResponse);
+export type CreateAdConversionDestinationError = (ErrorResponse);
 
 export type GetAdConversionDestinationData = {
     path: {
@@ -91221,7 +91298,7 @@ export type GetAdConversionDestinationResponse = ({
     destination?: ConversionDestination;
 });
 
-export type GetAdConversionDestinationError = (unknown | ErrorResponse);
+export type GetAdConversionDestinationError = (ErrorResponse);
 
 export type UpdateAdConversionDestinationData = {
     body: {
@@ -91275,7 +91352,7 @@ export type UpdateAdConversionDestinationResponse = ({
     destination?: ConversionDestination;
 });
 
-export type UpdateAdConversionDestinationError = (unknown | ErrorResponse);
+export type UpdateAdConversionDestinationError = (ErrorResponse);
 
 export type DeleteAdConversionDestinationData = {
     path: {
@@ -91295,7 +91372,7 @@ export type DeleteAdConversionDestinationData = {
 
 export type DeleteAdConversionDestinationResponse = (void);
 
-export type DeleteAdConversionDestinationError = (unknown | ErrorResponse);
+export type DeleteAdConversionDestinationError = (ErrorResponse);
 
 export type ListAdConversionAssociationsData = {
     path: {
@@ -91322,7 +91399,7 @@ export type ListAdConversionAssociationsResponse = ({
     }>;
 });
 
-export type ListAdConversionAssociationsError = (unknown | ErrorResponse);
+export type ListAdConversionAssociationsError = (ErrorResponse);
 
 export type AddAdConversionAssociationsData = {
     body: {
@@ -91350,7 +91427,7 @@ export type AddAdConversionAssociationsResponse = ({
     }>;
 });
 
-export type AddAdConversionAssociationsError = (unknown | ErrorResponse);
+export type AddAdConversionAssociationsError = (ErrorResponse);
 
 export type RemoveAdConversionAssociationsData = {
     path: {
@@ -91381,7 +91458,7 @@ export type RemoveAdConversionAssociationsResponse = ({
     }>;
 });
 
-export type RemoveAdConversionAssociationsError = (unknown | ErrorResponse);
+export type RemoveAdConversionAssociationsError = (ErrorResponse);
 
 export type GetAdConversionMetricsData = {
     path: {
@@ -91417,7 +91494,7 @@ export type GetAdConversionMetricsResponse = ({
     }>;
 });
 
-export type GetAdConversionMetricsError = (unknown | ErrorResponse);
+export type GetAdConversionMetricsError = (ErrorResponse);
 
 export type ListAdCustomConversionsData = {
     query: {
@@ -91437,7 +91514,7 @@ export type ListAdCustomConversionsResponse = ({
     data?: Array<CustomConversion>;
 });
 
-export type ListAdCustomConversionsError = (unknown | ErrorResponse);
+export type ListAdCustomConversionsError = (ErrorResponse);
 
 export type CreateAdCustomConversionData = {
     body: {
@@ -91472,7 +91549,7 @@ export type CreateAdCustomConversionData = {
 
 export type CreateAdCustomConversionResponse = (CustomConversionResult);
 
-export type CreateAdCustomConversionError = (unknown | ErrorResponse);
+export type CreateAdCustomConversionError = (ErrorResponse);
 
 export type ListConversionDestinationsData = {
     path: {
@@ -92178,7 +92255,7 @@ export type CreateMessagingAdResponse = ({
     warnings?: Array<(string)>;
 } | (CtwaSingleResponse | CtwaMultiResponse));
 
-export type CreateMessagingAdError = (unknown | ErrorResponse);
+export type CreateMessagingAdError = (ErrorResponse);
 
 export type ListAdPresetsData = {
     query: {
@@ -92223,7 +92300,7 @@ export type ListAdPresetsResponse = ({
     }>;
 });
 
-export type ListAdPresetsError = (ErrorResponse | unknown);
+export type ListAdPresetsError = (ErrorResponse);
 
 export type CreateCallAdData = {
     body: (CtwaAdRequestBody & {
@@ -92255,7 +92332,7 @@ export type CreateCallAdData = {
 
 export type CreateCallAdResponse = ((CtwaSingleResponse | CtwaMultiResponse));
 
-export type CreateCallAdError = (unknown | ErrorResponse);
+export type CreateCallAdError = (ErrorResponse);
 
 export type CreateCtwaAdData = {
     body: CtwaAdRequestBody;
@@ -92278,7 +92355,7 @@ export type CreateCtwaAdData = {
 
 export type CreateCtwaAdResponse = ((CtwaSingleResponse | CtwaMultiResponse));
 
-export type CreateCtwaAdError = (unknown | ErrorResponse);
+export type CreateCtwaAdError = (ErrorResponse);
 
 export type ListCustomConversionsData = {
     path: {
@@ -96483,7 +96560,7 @@ export type ListTikTokAdPixelsResponse = ({
     }>;
 });
 
-export type ListTikTokAdPixelsError = (ErrorResponse | unknown);
+export type ListTikTokAdPixelsError = (ErrorResponse);
 
 export type ListPartnershipAdContentData = {
     query: {
@@ -96526,7 +96603,7 @@ export type ListPartnershipAdContentResponse = ({
     }>;
 });
 
-export type ListPartnershipAdContentError = (ErrorResponse | unknown);
+export type ListPartnershipAdContentError = (ErrorResponse);
 
 export type ListPartnershipAdPermissionsData = {
     query: {
@@ -96549,7 +96626,7 @@ export type ListPartnershipAdPermissionsResponse = ({
     }>;
 });
 
-export type ListPartnershipAdPermissionsError = (ErrorResponse | unknown);
+export type ListPartnershipAdPermissionsError = (ErrorResponse);
 
 export type SetPartnershipAdPermissionData = {
     body: {
@@ -96569,9 +96646,11 @@ export type SetPartnershipAdPermissionResponse = ({
         permissionType?: string;
         status?: string;
     };
+} | {
+    change: StagedAdChange;
 });
 
-export type SetPartnershipAdPermissionError = (ErrorResponse | unknown);
+export type SetPartnershipAdPermissionError = (ErrorResponse);
 
 export type CheckPartnershipApprovedCreatorsData = {
     query: {
@@ -96597,7 +96676,7 @@ export type CheckPartnershipApprovedCreatorsResponse = ({
     }>;
 });
 
-export type CheckPartnershipApprovedCreatorsError = (ErrorResponse | unknown);
+export type CheckPartnershipApprovedCreatorsError = (ErrorResponse);
 
 export type ApprovePartnershipCreatorData = {
     body: {
@@ -96617,7 +96696,7 @@ export type ApprovePartnershipCreatorResponse = ({
     };
 });
 
-export type ApprovePartnershipCreatorError = (ErrorResponse | unknown);
+export type ApprovePartnershipCreatorError = (ErrorResponse);
 
 export type RemovePartnershipApprovedCreatorData = {
     query: {
@@ -96643,7 +96722,7 @@ export type RemovePartnershipApprovedCreatorResponse = ({
     };
 });
 
-export type RemovePartnershipApprovedCreatorError = (ErrorResponse | unknown);
+export type RemovePartnershipApprovedCreatorError = (ErrorResponse);
 
 export type ListPartnershipCreatorPostsData = {
     query: {
@@ -96665,7 +96744,7 @@ export type ListPartnershipCreatorPostsResponse = ({
     }>;
 });
 
-export type ListPartnershipCreatorPostsError = (ErrorResponse | unknown);
+export type ListPartnershipCreatorPostsError = (ErrorResponse);
 
 export type CreatePartnershipAdCodeData = {
     body: {
@@ -96682,7 +96761,7 @@ export type CreatePartnershipAdCodeResponse = ({
     adCode?: string;
 });
 
-export type CreatePartnershipAdCodeError = (ErrorResponse | unknown);
+export type CreatePartnershipAdCodeError = (ErrorResponse);
 
 export type DeletePartnershipAdCodeData = {
     query: {
@@ -96702,7 +96781,7 @@ export type DeletePartnershipAdCodeResponse = ({
     deleted?: boolean;
 });
 
-export type DeletePartnershipAdCodeError = (ErrorResponse | unknown);
+export type DeletePartnershipAdCodeError = (ErrorResponse);
 
 export type ListPartnershipBoostAccessData = {
     query: {
@@ -96722,7 +96801,7 @@ export type ListPartnershipBoostAccessResponse = ({
     sponsorIds?: Array<(string)>;
 });
 
-export type ListPartnershipBoostAccessError = (ErrorResponse | unknown);
+export type ListPartnershipBoostAccessError = (ErrorResponse);
 
 export type SetPartnershipBoostAccessData = {
     body: {
@@ -96748,7 +96827,7 @@ export type SetPartnershipBoostAccessResponse = ({
     allowed?: boolean;
 });
 
-export type SetPartnershipBoostAccessError = (ErrorResponse | unknown);
+export type SetPartnershipBoostAccessError = (ErrorResponse);
 
 export type PrepareMediaData = {
     body: {
@@ -96961,7 +97040,7 @@ export type CreateCreatorCampaignResponse = ({
     campaign: CreatorCampaign;
 });
 
-export type CreateCreatorCampaignError = (ErrorResponse | unknown);
+export type CreateCreatorCampaignError = (ErrorResponse);
 
 export type ListCreatorCampaignsData = {
     query?: {
@@ -97051,7 +97130,7 @@ export type RaiseCreatorCampaignBudgetResponse = ({
     campaign: CreatorCampaign;
 });
 
-export type RaiseCreatorCampaignBudgetError = (ErrorResponse | unknown);
+export type RaiseCreatorCampaignBudgetError = (ErrorResponse);
 
 export type ActivateCreatorCampaignData = {
     path: {
@@ -97134,7 +97213,7 @@ export type CreateCampaignParticipantResponse = ({
     inviteUrl: string;
 });
 
-export type CreateCampaignParticipantError = (ErrorResponse | unknown);
+export type CreateCampaignParticipantError = (ErrorResponse);
 
 export type ListCampaignParticipantsData = {
     path: {
@@ -97416,7 +97495,7 @@ export type SettleCampaignParticipantResponse = ({
     settlement: CampaignSettlement;
 });
 
-export type SettleCampaignParticipantError = (ErrorResponse | unknown);
+export type SettleCampaignParticipantError = (ErrorResponse);
 
 export type CreateCampaignPayoutBatchData = {
     body?: {
@@ -97642,7 +97721,7 @@ export type ApproveCampaignSubmissionResponse = ({
     submission: CampaignSubmission;
 });
 
-export type ApproveCampaignSubmissionError = (ErrorResponse | unknown);
+export type ApproveCampaignSubmissionError = (ErrorResponse);
 
 export type RejectCampaignSubmissionData = {
     body: {
@@ -97679,7 +97758,7 @@ export type RejectCampaignSubmissionResponse = ({
     submission: CampaignSubmission;
 });
 
-export type RejectCampaignSubmissionError = (ErrorResponse | unknown);
+export type RejectCampaignSubmissionError = (ErrorResponse);
 
 export type ReopenCampaignSubmissionData = {
     headers?: {
@@ -97713,7 +97792,7 @@ export type ReopenCampaignSubmissionResponse = ({
     submission: CampaignSubmission;
 });
 
-export type ReopenCampaignSubmissionError = (ErrorResponse | unknown);
+export type ReopenCampaignSubmissionError = (ErrorResponse);
 
 export type ListCampaignDraftsData = {
     path: {
@@ -97798,7 +97877,7 @@ export type ApproveCampaignDraftResponse = ({
     draft: CampaignDraft;
 });
 
-export type ApproveCampaignDraftError = (ErrorResponse | unknown);
+export type ApproveCampaignDraftError = (ErrorResponse);
 
 export type RequestCampaignDraftRevisionData = {
     body: {
@@ -97845,7 +97924,7 @@ export type RequestCampaignDraftRevisionResponse = ({
     draft: CampaignDraft;
 });
 
-export type RequestCampaignDraftRevisionError = (ErrorResponse | unknown);
+export type RequestCampaignDraftRevisionError = (ErrorResponse);
 
 export type RejectCampaignDraftData = {
     body: {
@@ -97882,7 +97961,7 @@ export type RejectCampaignDraftResponse = ({
     draft: CampaignDraft;
 });
 
-export type RejectCampaignDraftError = (ErrorResponse | unknown);
+export type RejectCampaignDraftError = (ErrorResponse);
 
 export type ListCampaignSamplesData = {
     path: {
@@ -97944,7 +98023,7 @@ export type ApproveCampaignSampleResponse = ({
     sample: CampaignSample;
 });
 
-export type ApproveCampaignSampleError = (ErrorResponse | unknown);
+export type ApproveCampaignSampleError = (ErrorResponse);
 
 export type DeclineCampaignSampleData = {
     body: {
@@ -97984,7 +98063,7 @@ export type DeclineCampaignSampleResponse = ({
     sample: CampaignSample;
 });
 
-export type DeclineCampaignSampleError = (ErrorResponse | unknown);
+export type DeclineCampaignSampleError = (ErrorResponse);
 
 export type ShipCampaignSampleData = {
     /**
@@ -98027,7 +98106,7 @@ export type ShipCampaignSampleResponse = ({
     sample: CampaignSample;
 });
 
-export type ShipCampaignSampleError = (ErrorResponse | unknown);
+export type ShipCampaignSampleError = (ErrorResponse);
 
 export type ListCampaignPayablesData = {
     path: {
@@ -98080,7 +98159,7 @@ export type CreateCampaignAdjustmentResponse = ({
     entry: CampaignAdjustment;
 });
 
-export type CreateCampaignAdjustmentError = (ErrorResponse | unknown);
+export type CreateCampaignAdjustmentError = (ErrorResponse);
 
 export type ListCampaignLedgerData = {
     path: {
@@ -98285,7 +98364,7 @@ export type LaunchCampaignAdsResponse = ({
     }>;
 });
 
-export type LaunchCampaignAdsError = (ErrorResponse | unknown);
+export type LaunchCampaignAdsError = (ErrorResponse);
 
 export type GetCampaignAdResultsData = {
     path: {
