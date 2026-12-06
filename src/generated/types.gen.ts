@@ -4734,6 +4734,35 @@ export type scope = 'full' | 'profiles';
 export type permission = 'read-write' | 'read';
 
 /**
+ * The body of a 429 from the per-key request limit.
+ */
+export type ApiKeyRateLimitError = {
+    error: string;
+    details: {
+        /**
+         * Requests counted in the current window.
+         */
+        currentCount: number;
+        /**
+         * Requests allowed in the window.
+         */
+        limit: number;
+        /**
+         * The same value as `Retry-After`.
+         */
+        retryAfterSeconds: number;
+        /**
+         * The route limit that was reached, when it is tighter than the key limit.
+         */
+        scope?: string;
+        /**
+         * That route limit's window, for example `1 m`.
+         */
+        window?: string;
+    };
+};
+
+/**
  * Not available yet: an AppLovin create answers 403 `platform_not_available_yet`. AppLovin options in platformSpecificData. Campaign fields apply to a new campaign; assets, languages and brandInfo to the creative set (the ad).
  */
 export type AppLovinAdsPlatformData = {
@@ -35224,7 +35253,7 @@ export type ValidatePostLengthResponse = ({
     };
 });
 
-export type ValidatePostLengthError = (ErrorResponse);
+export type ValidatePostLengthError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ValidatePostData = {
     body: {
@@ -35277,7 +35306,7 @@ export type ValidatePostResponse = (({
     }>;
 }));
 
-export type ValidatePostError = (ErrorResponse);
+export type ValidatePostError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ValidateMediaData = {
     body: {
@@ -35343,7 +35372,7 @@ export type ValidateMediaResponse = ({
     };
 });
 
-export type ValidateMediaError = (ErrorResponse);
+export type ValidateMediaError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ValidateSubredditData = {
     query: {
@@ -35375,7 +35404,7 @@ export type ValidateSubredditResponse = (({
     error?: string;
 }));
 
-export type ValidateSubredditError = (ErrorResponse | unknown);
+export type ValidateSubredditError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse) | unknown);
 
 export type GetMetricsCatalogData = {
     query?: {
@@ -35491,14 +35520,14 @@ export type GetPostMetricsError = (ErrorResponse | {
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
-} | (ErrorResponse & {
+} | ((ErrorResponse & {
     details?: {
         scope?: 'post-analytics' | 'account-insights' | 'ad-analytics' | 'campaign-analytics' | 'account_route' | 'team_budget' | 'in_flight';
         limit?: number;
         window?: string;
         retryAfterSeconds?: number;
     };
-}));
+}) | ApiKeyRateLimitError));
 
 export type GetAccountMetricsData = {
     query?: {
@@ -35555,14 +35584,14 @@ export type GetAccountMetricsError = (ErrorResponse | {
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
-} | (ErrorResponse & {
+} | ((ErrorResponse & {
     details?: {
         scope?: 'post-analytics' | 'account-insights' | 'ad-analytics' | 'campaign-analytics' | 'account_route' | 'team_budget' | 'in_flight';
         limit?: number;
         window?: string;
         retryAfterSeconds?: number;
     };
-}));
+}) | ApiKeyRateLimitError));
 
 export type GetInsightMetricsData = {
     query: {
@@ -35631,14 +35660,14 @@ export type GetInsightMetricsError = (ErrorResponse | (ErrorResponse & {
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
-} | (ErrorResponse & {
+} | ((ErrorResponse & {
     details?: {
         scope?: 'post-analytics' | 'account-insights' | 'ad-analytics' | 'campaign-analytics' | 'account_route' | 'team_budget' | 'in_flight';
         limit?: number;
         window?: string;
         retryAfterSeconds?: number;
     };
-}));
+}) | ApiKeyRateLimitError));
 
 export type GetInboxMetricsData = {
     query?: {
@@ -35707,14 +35736,14 @@ export type GetInboxMetricsError = (ErrorResponse | {
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
-} | (ErrorResponse & {
+} | ((ErrorResponse & {
     details?: {
         scope?: 'post-analytics' | 'account-insights' | 'ad-analytics' | 'campaign-analytics' | 'account_route' | 'team_budget' | 'in_flight';
         limit?: number;
         window?: string;
         retryAfterSeconds?: number;
     };
-}));
+}) | ApiKeyRateLimitError));
 
 export type GetAdMetricsData = {
     query: {
@@ -35747,14 +35776,14 @@ export type GetAdMetricsData = {
 
 export type GetAdMetricsResponse = (AdMetricsResponse);
 
-export type GetAdMetricsError = (ErrorResponse | (ErrorResponse & {
+export type GetAdMetricsError = (ErrorResponse | ((ErrorResponse & {
     details?: {
         scope?: 'post-analytics' | 'account-insights' | 'ad-analytics' | 'campaign-analytics' | 'account_route' | 'team_budget' | 'in_flight';
         limit?: number;
         window?: string;
         retryAfterSeconds?: number;
     };
-}));
+}) | ApiKeyRateLimitError));
 
 export type GetCampaignMetricsData = {
     query: {
@@ -35791,14 +35820,14 @@ export type GetCampaignMetricsData = {
 
 export type GetCampaignMetricsResponse = (CampaignMetricsResponse);
 
-export type GetCampaignMetricsError = (ErrorResponse | (ErrorResponse & {
+export type GetCampaignMetricsError = (ErrorResponse | ((ErrorResponse & {
     details?: {
         scope?: 'post-analytics' | 'account-insights' | 'ad-analytics' | 'campaign-analytics' | 'account_route' | 'team_budget' | 'in_flight';
         limit?: number;
         window?: string;
         retryAfterSeconds?: number;
     };
-}));
+}) | ApiKeyRateLimitError));
 
 export type GetAdSetMetricsData = {
     query: {
@@ -35839,14 +35868,14 @@ export type GetAdSetMetricsData = {
 
 export type GetAdSetMetricsResponse = (AdSetMetricsResponse);
 
-export type GetAdSetMetricsError = (ErrorResponse | (ErrorResponse & {
+export type GetAdSetMetricsError = (ErrorResponse | ((ErrorResponse & {
     details?: {
         scope?: 'post-analytics' | 'account-insights' | 'ad-analytics' | 'campaign-analytics' | 'account_route' | 'team_budget' | 'in_flight';
         limit?: number;
         window?: string;
         retryAfterSeconds?: number;
     };
-}));
+}) | ApiKeyRateLimitError));
 
 export type GetAdAccountMetricsData = {
     query: {
@@ -35867,14 +35896,14 @@ export type GetAdAccountMetricsData = {
 
 export type GetAdAccountMetricsResponse = (AdAccountMetricsResponse);
 
-export type GetAdAccountMetricsError = (ErrorResponse | (ErrorResponse & {
+export type GetAdAccountMetricsError = (ErrorResponse | ((ErrorResponse & {
     details?: {
         scope?: 'post-analytics' | 'account-insights' | 'ad-analytics' | 'campaign-analytics' | 'account_route' | 'team_budget' | 'in_flight';
         limit?: number;
         window?: string;
         retryAfterSeconds?: number;
     };
-}));
+}) | ApiKeyRateLimitError));
 
 export type QueryMetaAdsData = {
     body: MetaAdsPlatformQueryBody;
@@ -35882,14 +35911,14 @@ export type QueryMetaAdsData = {
 
 export type QueryMetaAdsResponse = (PlatformQueryPage);
 
-export type QueryMetaAdsError = (ErrorResponse | (ErrorResponse & {
+export type QueryMetaAdsError = (ErrorResponse | ((ErrorResponse & {
     details?: {
         scope?: 'post-analytics' | 'account-insights' | 'ad-analytics' | 'campaign-analytics' | 'account_route' | 'team_budget' | 'in_flight';
         limit?: number;
         window?: string;
         retryAfterSeconds?: number;
     };
-}));
+}) | ApiKeyRateLimitError));
 
 export type QueryGoogleAdsData = {
     body: GoogleAdsPlatformQueryBody;
@@ -35897,14 +35926,14 @@ export type QueryGoogleAdsData = {
 
 export type QueryGoogleAdsResponse = (PlatformQueryPage);
 
-export type QueryGoogleAdsError = (ErrorResponse | (ErrorResponse & {
+export type QueryGoogleAdsError = (ErrorResponse | ((ErrorResponse & {
     details?: {
         scope?: 'post-analytics' | 'account-insights' | 'ad-analytics' | 'campaign-analytics' | 'account_route' | 'team_budget' | 'in_flight';
         limit?: number;
         window?: string;
         retryAfterSeconds?: number;
     };
-}));
+}) | ApiKeyRateLimitError));
 
 export type QueryTikTokAdsData = {
     body: TikTokAdsPlatformQueryBody;
@@ -35912,14 +35941,14 @@ export type QueryTikTokAdsData = {
 
 export type QueryTikTokAdsResponse = (PlatformQueryPage);
 
-export type QueryTikTokAdsError = (ErrorResponse | (ErrorResponse & {
+export type QueryTikTokAdsError = (ErrorResponse | ((ErrorResponse & {
     details?: {
         scope?: 'post-analytics' | 'account-insights' | 'ad-analytics' | 'campaign-analytics' | 'account_route' | 'team_budget' | 'in_flight';
         limit?: number;
         window?: string;
         retryAfterSeconds?: number;
     };
-}));
+}) | ApiKeyRateLimitError));
 
 export type QueryGoogleAnalyticsData = {
     body: GoogleAnalyticsPlatformQueryBody;
@@ -35937,14 +35966,14 @@ export type QueryGoogleAnalyticsError = (ErrorResponse | {
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
-} | (ErrorResponse & {
+} | ((ErrorResponse & {
     details?: {
         scope?: 'post-analytics' | 'account-insights' | 'ad-analytics' | 'campaign-analytics' | 'account_route' | 'team_budget' | 'in_flight';
         limit?: number;
         window?: string;
         retryAfterSeconds?: number;
     };
-}));
+}) | ApiKeyRateLimitError));
 
 export type GetAnalyticsData = {
     query?: {
@@ -36129,7 +36158,7 @@ export type GetYouTubeChannelInsightsData = {
 
 export type GetYouTubeChannelInsightsResponse = (InstagramAccountInsightsResponse);
 
-export type GetYouTubeChannelInsightsError = (unknown | ErrorResponse | YouTubeScopeMissingResponse);
+export type GetYouTubeChannelInsightsError = (unknown | ErrorResponse | YouTubeScopeMissingResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetLinkedInOrgAggregateAnalyticsData = {
     query: {
@@ -36191,7 +36220,7 @@ export type GetLinkedInOrgAggregateAnalyticsData = {
 
 export type GetLinkedInOrgAggregateAnalyticsResponse = (InstagramAccountInsightsResponse);
 
-export type GetLinkedInOrgAggregateAnalyticsError = (unknown | ErrorResponse);
+export type GetLinkedInOrgAggregateAnalyticsError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetTikTokAccountInsightsData = {
     query: {
@@ -36251,7 +36280,7 @@ export type GetTikTokAccountInsightsData = {
 
 export type GetTikTokAccountInsightsResponse = (InstagramAccountInsightsResponse);
 
-export type GetTikTokAccountInsightsError = (unknown | ErrorResponse);
+export type GetTikTokAccountInsightsError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetPinterestAccountInsightsData = {
     query: {
@@ -36305,7 +36334,7 @@ export type GetPinterestAccountInsightsData = {
 
 export type GetPinterestAccountInsightsResponse = (InstagramAccountInsightsResponse);
 
-export type GetPinterestAccountInsightsError = (unknown | ErrorResponse);
+export type GetPinterestAccountInsightsError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetTikTokDemographicsData = {
     query: {
@@ -36356,7 +36385,7 @@ export type GetTikTokDemographicsError = (ErrorResponse | {
         requiresReauthorization?: boolean;
         hasInsightsScope?: boolean;
     };
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetYouTubeDailyViewsData = {
     query: {
@@ -36399,7 +36428,7 @@ export type GetYouTubeDailyViewsError = ({
 } | ErrorResponse | {
     error?: string;
     code?: string;
-} | YouTubeScopeMissingResponse | {
+} | YouTubeScopeMissingResponse | (ErrorResponse | ApiKeyRateLimitError) | {
     success?: boolean;
     error?: string;
 });
@@ -36451,7 +36480,7 @@ export type GetYouTubeVideoRetentionError = ({
     type?: string;
     code?: string;
     param?: string;
-} | YouTubeScopeMissingResponse | {
+} | YouTubeScopeMissingResponse | (ErrorResponse | ApiKeyRateLimitError) | {
     success?: boolean;
     error?: string;
 });
@@ -36529,7 +36558,7 @@ export type GetFacebookPageInsightsData = {
 
 export type GetFacebookPageInsightsResponse = (InstagramAccountInsightsResponse);
 
-export type GetFacebookPageInsightsError = (unknown | ErrorResponse);
+export type GetFacebookPageInsightsError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetFacebookPostEarningsData = {
     query: {
@@ -36560,7 +36589,7 @@ export type GetFacebookPostEarningsData = {
 
 export type GetFacebookPostEarningsResponse = (FacebookPostEarningsResponse);
 
-export type GetFacebookPostEarningsError = (unknown | ErrorResponse);
+export type GetFacebookPostEarningsError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetInstagramAccountInsightsData = {
     query: {
@@ -36619,7 +36648,7 @@ export type GetInstagramAccountInsightsError = ({
 } | ErrorResponse | {
     error?: string;
     code?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetInstagramFollowerHistoryData = {
     query: {
@@ -36664,7 +36693,7 @@ export type GetInstagramFollowerHistoryData = {
 
 export type GetInstagramFollowerHistoryResponse = (InstagramAccountInsightsResponse);
 
-export type GetInstagramFollowerHistoryError = (unknown | ErrorResponse);
+export type GetInstagramFollowerHistoryError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetFacebookDemographicsData = {
     query: {
@@ -36717,7 +36746,7 @@ export type GetFacebookDemographicsError = (ErrorResponse | {
     code?: string;
 } | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetLinkedInDemographicsData = {
     query: {
@@ -36766,7 +36795,7 @@ export type GetLinkedInDemographicsError = (ErrorResponse | {
     code?: string;
 } | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetInstagramDemographicsData = {
     query: {
@@ -36800,7 +36829,7 @@ export type GetInstagramDemographicsError = ({
 } | ErrorResponse | {
     error?: string;
     code?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetInstagramOnlineFollowersData = {
     query: {
@@ -36839,7 +36868,7 @@ export type GetInstagramOnlineFollowersError = (ErrorResponse | {
     code?: string;
 } | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetYouTubeDemographicsData = {
     query: {
@@ -36902,7 +36931,7 @@ export type GetYouTubeDemographicsError = ({
         requiresReauthorization?: boolean;
         reauthorizeUrl?: string;
     };
-});
+} | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetDailyMetricsData = {
     query?: {
@@ -37291,7 +37320,7 @@ export type GetLedgerBalancesError = (ErrorResponse | {
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListLedgerEntriesData = {
     query?: {
@@ -37338,7 +37367,7 @@ export type ListLedgerEntriesError = (ErrorResponse | {
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetBalanceResponse = ({
     /**
@@ -37505,7 +37534,7 @@ export type GetBalanceError = ({
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetAutoRechargeResponse = (AutoRecharge);
 
@@ -37516,7 +37545,7 @@ export type GetAutoRechargeError = ({
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
-} | unknown);
+} | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateAutoRechargeData = {
     body: {
@@ -37556,7 +37585,7 @@ export type UpdateAutoRechargeError = (ErrorResponse | {
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
-} | unknown);
+} | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateTopupData = {
     body: {
@@ -37633,7 +37662,7 @@ export type CreateTopupResponse = ({
 
 export type CreateTopupError = (ErrorResponse | {
     error?: string;
-});
+} | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListTopupsData = {
     query?: {
@@ -37712,7 +37741,7 @@ export type ListTopupsError = (ErrorResponse | {
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type PreviewTopupData = {
     body: {
@@ -37816,7 +37845,7 @@ export type PreviewTopupError = (ErrorResponse | {
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateHostedTopupData = {
     body: {
@@ -37844,7 +37873,7 @@ export type CreateHostedTopupResponse = ({
     pageUrl: (string) | null;
 });
 
-export type CreateHostedTopupError = (ErrorResponse);
+export type CreateHostedTopupError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetTopupReceiptData = {
     path: {
@@ -37955,7 +37984,7 @@ export type GetTopupReceiptError = (ErrorResponse | {
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
 } | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetTopupInvoiceData = {
     path: {
@@ -38056,7 +38085,7 @@ export type GetTopupInvoiceError = (ErrorResponse | {
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
 } | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetTopupStatementData = {
     path: {
@@ -38157,7 +38186,7 @@ export type GetTopupStatementError = (ErrorResponse | {
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
 } | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ConfirmTopupData = {
     path: {
@@ -38228,7 +38257,7 @@ export type ConfirmTopupError = (ErrorResponse | {
     };
 } | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CancelTopupData = {
     path: {
@@ -38299,7 +38328,7 @@ export type CancelTopupError = (ErrorResponse | {
     };
 } | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListPayeesResponse = ({
     payees?: Array<TreasuryPayee>;
@@ -38371,7 +38400,7 @@ export type ListPayeesError = ({
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreatePayeeOnboardingLinkData = {
     path: {
@@ -38445,7 +38474,7 @@ export type CreatePayeeOnboardingLinkError = (ErrorResponse | {
     };
 } | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateTransferData = {
     body: {
@@ -38556,7 +38585,7 @@ export type ListTransfersError = (ErrorResponse | {
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetTransferData = {
     path: {
@@ -38634,7 +38663,7 @@ export type GetTransferError = (ErrorResponse | {
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
 } | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RegisterOAuthClientData = {
     body: {
@@ -39092,7 +39121,7 @@ export type GetPayoutBatchResponse = ({
     batch: PayoutBatch;
 });
 
-export type GetPayoutBatchError = (ErrorResponse);
+export type GetPayoutBatchError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ConfirmPayoutBatchData = {
     path: {
@@ -39109,7 +39138,7 @@ export type ConfirmPayoutBatchResponse = ({
 
 export type ConfirmPayoutBatchError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CancelPayoutBatchData = {
     path: {
@@ -39124,7 +39153,7 @@ export type CancelPayoutBatchResponse = ({
     batch: PayoutBatch;
 });
 
-export type CancelPayoutBatchError = (ErrorResponse);
+export type CancelPayoutBatchError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetPostTimelineData = {
     query: {
@@ -39302,7 +39331,7 @@ export type RunGoogleAnalyticsReportResponse = (GoogleAnalyticsReport);
 
 export type RunGoogleAnalyticsReportError = (ErrorResponse | unknown | {
     error?: string;
-});
+} | (ErrorResponse | ApiKeyRateLimitError));
 
 export type RunGoogleAnalyticsRealtimeReportData = {
     body: (GoogleAnalyticsReportFields & {
@@ -39318,7 +39347,7 @@ export type RunGoogleAnalyticsRealtimeReportResponse = (GoogleAnalyticsReport);
 
 export type RunGoogleAnalyticsRealtimeReportError = (ErrorResponse | unknown | {
     error?: string;
-});
+} | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetGoogleAnalyticsMetadataData = {
     query: {
@@ -39351,7 +39380,7 @@ export type GetGoogleAnalyticsMetadataResponse = ({
 
 export type GetGoogleAnalyticsMetadataError = (ErrorResponse | unknown | {
     error?: string;
-});
+} | (ErrorResponse | ApiKeyRateLimitError));
 
 export type QueryGoogleSearchConsoleSearchAnalyticsData = {
     body: {
@@ -39455,7 +39484,7 @@ export type QueryGoogleSearchConsoleSearchAnalyticsResponse = ({
 
 export type QueryGoogleSearchConsoleSearchAnalyticsError = (ErrorResponse | unknown | {
     error?: string;
-});
+} | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListGoogleSearchConsoleSitemapsData = {
     query: {
@@ -39496,7 +39525,7 @@ export type ListGoogleSearchConsoleSitemapsResponse = ({
 
 export type ListGoogleSearchConsoleSitemapsError = (ErrorResponse | unknown | {
     error?: string;
-});
+} | (ErrorResponse | ApiKeyRateLimitError));
 
 export type InspectGoogleSearchConsoleUrlData = {
     body: {
@@ -39530,7 +39559,7 @@ export type InspectGoogleSearchConsoleUrlResponse = ({
 
 export type InspectGoogleSearchConsoleUrlError = (ErrorResponse | unknown | {
     error?: string;
-});
+} | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetCampaignManagerStandardReportData = {
     query: {
@@ -39576,7 +39605,7 @@ export type GetCampaignManagerStandardReportResponse = ({
 
 export type GetCampaignManagerStandardReportError = (ErrorResponse | {
     error?: string;
-} | unknown);
+} | unknown | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetCampaignManagerFloodlightReportData = {
     query: {
@@ -39622,7 +39651,7 @@ export type GetCampaignManagerFloodlightReportResponse = ({
 
 export type GetCampaignManagerFloodlightReportError = (ErrorResponse | {
     error?: string;
-} | unknown);
+} | unknown | (ErrorResponse | ApiKeyRateLimitError));
 
 export type OpenTrackingWindowData = {
     body: {
@@ -39654,7 +39683,7 @@ export type OpenTrackingWindowResponse = (TrackingWindowResponse);
 export type OpenTrackingWindowError = (ErrorResponse | {
     error?: string;
     code?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListTrackingWindowsData = {
     query?: {
@@ -39728,7 +39757,7 @@ export type CancelTrackingWindowResponse = (TrackingWindowResponse);
 export type CancelTrackingWindowError = (ErrorResponse | {
     error?: string;
     code?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetPostSamplesData = {
     query: {
@@ -39787,7 +39816,7 @@ export type GetPostAuthenticityResponse = (PostAuthenticity);
 export type GetPostAuthenticityError = (ErrorResponse | {
     error?: string;
     code?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListPostAuthenticityData = {
     query: {
@@ -39829,7 +39858,7 @@ export type ListPostAuthenticityResponse = ({
 export type ListPostAuthenticityError = (ErrorResponse | {
     error?: string;
     code?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetGoogleBusinessPerformanceData = {
     query: {
@@ -39901,7 +39930,7 @@ export type GetGoogleBusinessPerformanceError = ({
     code?: string;
 } | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetGoogleBusinessSearchKeywordsData = {
     query: {
@@ -39955,7 +39984,7 @@ export type GetGoogleBusinessSearchKeywordsError = ({
 } | ErrorResponse | {
     error?: string;
     code?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetInboxVolumeData = {
     query: {
@@ -40373,7 +40402,7 @@ export type ListAccountGroupsResponse = ({
     }>;
 });
 
-export type ListAccountGroupsError = (ErrorResponse);
+export type ListAccountGroupsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateAccountGroupData = {
     body: {
@@ -40398,7 +40427,7 @@ export type CreateAccountGroupResponse = ({
     };
 });
 
-export type CreateAccountGroupError = (unknown | ErrorResponse);
+export type CreateAccountGroupError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateAccountGroupData = {
     body: {
@@ -40419,7 +40448,7 @@ export type UpdateAccountGroupResponse = ({
 
 export type UpdateAccountGroupError = (unknown | ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteAccountGroupData = {
     path: {
@@ -40433,7 +40462,7 @@ export type DeleteAccountGroupResponse = ({
 
 export type DeleteAccountGroupError = (unknown | ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetMediaPresignedUrlData = {
     body: {
@@ -40468,7 +40497,7 @@ export type GetMediaPresignedUrlResponse = ({
     expiresIn?: number;
 });
 
-export type GetMediaPresignedUrlError = (ErrorResponse);
+export type GetMediaPresignedUrlError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SearchRedditData = {
     query: {
@@ -40488,7 +40517,7 @@ export type SearchRedditResponse = ({
     before?: (string) | null;
 });
 
-export type SearchRedditError = (ErrorResponse | unknown);
+export type SearchRedditError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError) | unknown);
 
 export type GetRedditFeedData = {
     query: {
@@ -40507,7 +40536,7 @@ export type GetRedditFeedResponse = ({
     before?: (string) | null;
 });
 
-export type GetRedditFeedError = (ErrorResponse | unknown);
+export type GetRedditFeedError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError) | unknown);
 
 export type GetRedditPostCommentsData = {
     path: {
@@ -40545,17 +40574,17 @@ export type GetRedditPostCommentsResponse = ({
     more?: Array<(string)>;
 });
 
-export type GetRedditPostCommentsError = (ErrorResponse | unknown);
+export type GetRedditPostCommentsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError) | unknown);
 
 export type GetBillingResponse = (BillingSnapshot);
 
 export type GetBillingError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetXApiPricingResponse = (XApiPricing);
 
-export type GetXApiPricingError = (ErrorResponse);
+export type GetXApiPricingError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetUsageData = {
     query?: {
@@ -40610,7 +40639,7 @@ export type GetUsageData = {
 
 export type GetUsageResponse = ((UsageStats | UsageMetering));
 
-export type GetUsageError = (unknown | ErrorResponse);
+export type GetUsageError = (unknown | ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetUsageStatsData = {
     query?: {
@@ -40636,7 +40665,7 @@ export type GetUsageStatsData = {
 
 export type GetUsageStatsResponse = (UsageStats);
 
-export type GetUsageStatsError = (unknown | ErrorResponse);
+export type GetUsageStatsError = (unknown | ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetCallsUsageData = {
     query?: {
@@ -40720,7 +40749,7 @@ export type GetCallsUsageResponse = ({
     }>;
 });
 
-export type GetCallsUsageError = (unknown | ErrorResponse);
+export type GetCallsUsageError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetSmsUsageData = {
     query?: {
@@ -40783,7 +40812,7 @@ export type GetSmsUsageResponse = ({
     }>;
 });
 
-export type GetSmsUsageError = (unknown | ErrorResponse);
+export type GetSmsUsageError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListPostsData = {
     query?: {
@@ -40906,7 +40935,7 @@ export type ListPostsData = {
 
 export type ListPostsResponse = (PostsListResponse);
 
-export type ListPostsError = (ErrorResponse);
+export type ListPostsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreatePostData = {
     body: {
@@ -41108,7 +41137,7 @@ export type CreatePostError = ({
         since?: string;
         lastFailedAt?: string;
     };
-} | {
+} | ({
     error?: string;
     /**
      * Additional context about the rate limit
@@ -41116,7 +41145,7 @@ export type CreatePostError = ({
     details?: {
         [key: string]: unknown;
     };
-});
+} | ApiKeyRateLimitError));
 
 export type ListExternalPostsData = {
     query: {
@@ -41149,7 +41178,7 @@ export type ListExternalPostsResponse = ({
     pagination?: Pagination;
 });
 
-export type ListExternalPostsError = (ErrorResponse);
+export type ListExternalPostsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SyncExternalPostsData = {
     body: {
@@ -41197,7 +41226,7 @@ export type SyncExternalPostsResponse = ({
     posts?: Array<ExternalPostSummary>;
 });
 
-export type SyncExternalPostsError = (ErrorResponse | unknown);
+export type SyncExternalPostsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetPostData = {
     path: {
@@ -41209,7 +41238,7 @@ export type GetPostResponse = (PostGetResponse);
 
 export type GetPostError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdatePostData = {
     body: {
@@ -41302,7 +41331,7 @@ export type UpdatePostData = {
 
 export type UpdatePostResponse = (PostUpdateResponse | PostPublishIncompleteResponse);
 
-export type UpdatePostError = (ErrorResponse | BalanceRequiredError);
+export type UpdatePostError = (ErrorResponse | BalanceRequiredError | (ErrorResponse | ApiKeyRateLimitError));
 
 export type DeletePostData = {
     path: {
@@ -41314,7 +41343,7 @@ export type DeletePostResponse = (PostDeleteResponse);
 
 export type DeletePostError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type BulkUploadPostsData = {
     body: {
@@ -41329,12 +41358,12 @@ export type BulkUploadPostsResponse = (BulkUploadResult);
 
 export type BulkUploadPostsError = (ErrorResponse | {
     error?: string;
-} | {
+} | ({
     error?: string;
     details?: {
         [key: string]: unknown;
     };
-});
+} | ApiKeyRateLimitError));
 
 export type RetryPostData = {
     body?: PostRetryRequest;
@@ -41349,12 +41378,12 @@ export type RetryPostError = (ErrorResponse | ({
     error?: string;
 } | BalanceRequiredError) | {
     error?: string;
-} | {
+} | ({
     error?: string;
     details?: {
         [key: string]: unknown;
     };
-});
+} | ApiKeyRateLimitError));
 
 export type ReviewPostData = {
     body: {
@@ -41376,7 +41405,7 @@ export type ReviewPostResponse = (PostGetResponse);
 
 export type ReviewPostError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UnpublishPostData = {
     body: {
@@ -41401,7 +41430,7 @@ export type UnpublishPostResponse = ({
 
 export type UnpublishPostError = (ErrorResponse | {
     error?: string;
-} | unknown);
+} | (ApiKeyRateLimitError | ErrorResponse) | unknown);
 
 export type PinPostData = {
     body: PinPostRequest;
@@ -41414,7 +41443,7 @@ export type PinPostResponse2 = (PinPostResponse);
 
 export type PinPostError = (ErrorResponse | {
     error?: string;
-} | unknown);
+} | (ApiKeyRateLimitError | ErrorResponse) | unknown);
 
 export type UnpinPostData = {
     body: PinPostRequest;
@@ -41427,7 +41456,7 @@ export type UnpinPostResponse = (PinPostResponse);
 
 export type UnpinPostError = (ErrorResponse | {
     error?: string;
-} | unknown);
+} | (ApiKeyRateLimitError | ErrorResponse) | unknown);
 
 export type SetPostCommentsEnabledData = {
     body: SetPostCommentsEnabledRequest;
@@ -41440,7 +41469,7 @@ export type SetPostCommentsEnabledResponse2 = (SetPostCommentsEnabledResponse);
 
 export type SetPostCommentsEnabledError = (ErrorResponse | {
     error?: string;
-} | unknown);
+} | (ApiKeyRateLimitError | ErrorResponse) | unknown);
 
 export type EditPostData = {
     body: {
@@ -41479,7 +41508,7 @@ export type EditPostResponse = ({
 
 export type EditPostError = (unknown | ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdatePostMetadataData = {
     body: {
@@ -41572,7 +41601,7 @@ export type UpdatePostMetadataResponse = ({
 
 export type UpdatePostMetadataError = (ErrorResponse | {
     error?: string;
-} | unknown);
+} | (ErrorResponse | ApiKeyRateLimitError) | unknown);
 
 export type ListUsersResponse = ({
     currentUserId?: string;
@@ -41591,7 +41620,7 @@ export type ListUsersResponse = ({
     }>;
 });
 
-export type ListUsersError = (ErrorResponse);
+export type ListUsersError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetCurrentUserResponse = ({
     _id?: string;
@@ -41642,7 +41671,7 @@ export type GetCurrentUserResponse = ({
 
 export type GetCurrentUserError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetUserData = {
     path: {
@@ -41663,7 +41692,7 @@ export type GetUserResponse = ({
 
 export type GetUserError = (ErrorResponse | unknown | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RemoveUserData = {
     path: {
@@ -41685,7 +41714,7 @@ export type RemoveUserError = (ErrorResponse | {
     code?: string;
 } | {
     error?: string;
-} | unknown);
+} | (ApiKeyRateLimitError | ErrorResponse) | unknown);
 
 export type ListProfilesData = {
     query?: {
@@ -41714,7 +41743,7 @@ export type ListProfilesData = {
 
 export type ListProfilesResponse = (ProfilesListResponse);
 
-export type ListProfilesError = (ErrorResponse);
+export type ListProfilesError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateProfileData = {
     body: {
@@ -41824,7 +41853,7 @@ export type CreateProfileError = (unknown | ErrorResponse | {
          */
         effective_account_limit?: number;
     };
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetProfileData = {
     path: {
@@ -41836,7 +41865,7 @@ export type GetProfileResponse = (ProfileGetResponse);
 
 export type GetProfileError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateProfileData = {
     body: {
@@ -41881,7 +41910,7 @@ export type UpdateProfileResponse = (ProfileUpdateResponse);
 
 export type UpdateProfileError = (unknown | ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteProfileData = {
     path: {
@@ -41893,7 +41922,7 @@ export type DeleteProfileResponse = (ProfileDeleteResponse);
 
 export type DeleteProfileError = (unknown | ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetProfileLimitsData = {
     path: {
@@ -41905,7 +41934,7 @@ export type GetProfileLimitsResponse = (ProfileCallLimitsResponse);
 
 export type GetProfileLimitsError = (ErrorResponse | unknown | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListAccountsData = {
     query?: {
@@ -42011,7 +42040,7 @@ export type ListAccountsData = {
 
 export type ListAccountsResponse = (AccountsListResponse);
 
-export type ListAccountsError = (ErrorResponse);
+export type ListAccountsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetFollowerStatsData = {
     query?: {
@@ -42052,7 +42081,7 @@ export type GetFollowerStatsError = (ErrorResponse | {
     error?: string;
     message?: string;
     requiresAddon?: boolean;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetAccountData = {
     path: {
@@ -42066,7 +42095,7 @@ export type GetAccountResponse = ({
 
 export type GetAccountError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateAccountData = {
     body: {
@@ -42147,7 +42176,7 @@ export type UpdateAccountResponse = ({
 
 export type UpdateAccountError = (ErrorResponse | unknown | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type MoveAccountToProfileData = {
     body: {
@@ -42166,7 +42195,7 @@ export type MoveAccountToProfileResponse = ({
     profileId?: string;
 });
 
-export type MoveAccountToProfileError = (unknown | ErrorResponse);
+export type MoveAccountToProfileError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteAccountData = {
     path: {
@@ -42201,7 +42230,7 @@ export type DeleteAccountResponse = ({
 
 export type DeleteAccountError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetAllAccountsHealthData = {
     query?: {
@@ -42350,7 +42379,7 @@ export type GetAllAccountsHealthResponse = ({
     }>;
 });
 
-export type GetAllAccountsHealthError = (ErrorResponse);
+export type GetAllAccountsHealthError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RegisterWhatsAppNumberData = {
     body?: {
@@ -42373,7 +42402,7 @@ export type RegisterWhatsAppNumberResponse = ({
     phoneNumberId?: string;
 });
 
-export type RegisterWhatsAppNumberError = (ErrorResponse | unknown);
+export type RegisterWhatsAppNumberError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RequestWhatsAppVerificationCodeData = {
     body?: {
@@ -42401,7 +42430,7 @@ export type RequestWhatsAppVerificationCodeResponse = ({
 
 export type RequestWhatsAppVerificationCodeError = (ErrorResponse | {
     error?: string;
-} | unknown);
+} | unknown | (ErrorResponse | ApiKeyRateLimitError));
 
 export type VerifyWhatsAppNumberData = {
     body: {
@@ -42426,7 +42455,7 @@ export type VerifyWhatsAppNumberResponse = ({
 
 export type VerifyWhatsAppNumberError = (unknown | ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetAccountHealthData = {
     path: {
@@ -42734,7 +42763,7 @@ export type GetAccountHealthResponse = ({
 
 export type GetAccountHealthError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetAccountPostsData = {
     path: {
@@ -42829,7 +42858,7 @@ export type GetAccountPostsResponse = ({
 
 export type GetAccountPostsError = (unknown | ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetInstagramFollowStatusData = {
     path: {
@@ -42873,7 +42902,7 @@ export type GetInstagramFollowStatusResponse = ({
 
 export type GetInstagramFollowStatusError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListTikTokCommercialMusicData = {
     path: {
@@ -42924,7 +42953,7 @@ export type ListTikTokCommercialMusicResponse = ({
     }>;
 });
 
-export type ListTikTokCommercialMusicError = (ErrorResponse | unknown);
+export type ListTikTokCommercialMusicError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SearchTikTokLocationsData = {
     path: {
@@ -42958,7 +42987,7 @@ export type SearchTikTokLocationsResponse = ({
     }>;
 });
 
-export type SearchTikTokLocationsError = (ErrorResponse | unknown);
+export type SearchTikTokLocationsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetTikTokCreatorInfoData = {
     path: {
@@ -43093,7 +43122,9 @@ export type GetTikTokCreatorInfoResponse = ({
 
 export type GetTikTokCreatorInfoError = ({
     error?: string;
-} | ErrorResponse);
+} | ErrorResponse | ({
+    error?: string;
+} | ApiKeyRateLimitError));
 
 export type VerifyCredentialResponse = ({
     valid?: boolean;
@@ -43121,7 +43152,7 @@ export type VerifyCredentialResponse = ({
     workspaceId?: (string) | null;
 });
 
-export type VerifyCredentialError = (ErrorResponse);
+export type VerifyCredentialError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SubmitFeedbackData = {
     body: {
@@ -43171,7 +43202,7 @@ export type SubmitFeedbackData = {
 
 export type SubmitFeedbackResponse = (FeedbackReceipt);
 
-export type SubmitFeedbackError = (ErrorResponse);
+export type SubmitFeedbackError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListApiKeysResponse = ({
     apiKeys?: Array<ApiKey>;
@@ -43184,7 +43215,7 @@ export type ListApiKeysError = (ErrorResponse | {
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateApiKeyData = {
     body: {
@@ -43235,7 +43266,7 @@ export type CreateApiKeyError = (unknown | ErrorResponse | {
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteApiKeyData = {
     path: {
@@ -43256,7 +43287,7 @@ export type DeleteApiKeyError = (ErrorResponse | {
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
 } | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListWorkspacesData = {
     query?: {
@@ -43288,7 +43319,7 @@ export type ListWorkspacesError = (ErrorResponse | {
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateWorkspaceData = {
     body: {
@@ -43333,7 +43364,7 @@ export type CreateWorkspaceError = (ErrorResponse | {
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
-});
+} | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetWorkspaceData = {
     path: {
@@ -43354,7 +43385,7 @@ export type GetWorkspaceError = (ErrorResponse | {
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
 } | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateWorkspaceData = {
     body: {
@@ -43374,7 +43405,7 @@ export type UpdateWorkspaceResponse = ({
 
 export type UpdateWorkspaceError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteWorkspaceData = {
     path: {
@@ -43398,7 +43429,7 @@ export type DeleteWorkspaceResponse = ({
 
 export type DeleteWorkspaceError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateWorkspaceApiKeyData = {
     body: {
@@ -43427,7 +43458,7 @@ export type CreateWorkspaceApiKeyResponse = ({
 
 export type CreateWorkspaceApiKeyError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetContentRetentionResponse = (ContentRetentionResponse);
 
@@ -43438,7 +43469,7 @@ export type GetContentRetentionError = (ErrorResponse | {
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateContentRetentionData = {
     body: {
@@ -43448,7 +43479,7 @@ export type UpdateContentRetentionData = {
 
 export type UpdateContentRetentionResponse = (ContentRetentionResponse);
 
-export type UpdateContentRetentionError = (ErrorResponse);
+export type UpdateContentRetentionError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListConnectedAppsResponse = ({
     connectedApps?: Array<ConnectedApp>;
@@ -43461,7 +43492,7 @@ export type ListConnectedAppsError = (ErrorResponse | {
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RevokeConnectedAppData = {
     path: {
@@ -43492,7 +43523,7 @@ export type RevokeConnectedAppError = (ErrorResponse | {
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateInviteTokenData = {
     body: {
@@ -43546,7 +43577,7 @@ export type CreateInviteTokenError = (unknown | ErrorResponse | {
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreatePlatformInviteData = {
     body: {
@@ -43590,7 +43621,7 @@ export type CreatePlatformInviteError = (ErrorResponse | {
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
 } | {
     error?: string;
-});
+} | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetConnectUrlData = {
     path: {
@@ -44043,7 +44074,7 @@ export type GetConnectUrlError = (unknown | ErrorResponse | {
          */
         effective_account_limit?: number;
     };
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type HandleOAuthCallbackData = {
     body: {
@@ -44125,7 +44156,7 @@ export type HandleOAuthCallbackError = (unknown | ErrorResponse | {
          */
         effective_account_limit?: number;
     };
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ConnectAdsData = {
     path: {
@@ -44399,7 +44430,7 @@ export type ConnectAdsError = (unknown | ErrorResponse | {
          */
         effective_account_limit?: number;
     };
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateZernioManagedAdAccountData = {
     body: {
@@ -44456,7 +44487,7 @@ export type CreateZernioManagedAdAccountResponse = (OpenedManagedAdAccount);
 
 export type CreateZernioManagedAdAccountError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetManagedAdAccountPageData = {
     path: {
@@ -44483,7 +44514,7 @@ export type GetManagedAdAccountPageResponse = ({
 
 export type GetManagedAdAccountPageError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ConnectManagedAdAccountPageData = {
     body?: {
@@ -44507,7 +44538,7 @@ export type ConnectManagedAdAccountPageResponse = ({
 
 export type ConnectManagedAdAccountPageError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CheckManagedAdAccountPageData = {
     path: {
@@ -44525,7 +44556,7 @@ export type CheckManagedAdAccountPageResponse = ({
 
 export type CheckManagedAdAccountPageError = (ErrorResponse | {
     error?: string;
-});
+} | (ErrorResponse | ApiKeyRateLimitError));
 
 export type CreateManagedAdAccountPagePortfolioData = {
     body: {
@@ -44553,7 +44584,7 @@ export type CreateManagedAdAccountPagePortfolioResponse = ({
 
 export type CreateManagedAdAccountPagePortfolioError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetManagedMerchantCenterData = {
     path: {
@@ -44574,7 +44605,7 @@ export type GetManagedMerchantCenterResponse = ({
 
 export type GetManagedMerchantCenterError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type StartManagedMerchantCenterData = {
     body: {
@@ -44614,7 +44645,7 @@ export type StartManagedMerchantCenterResponse = ({
 
 export type StartManagedMerchantCenterError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CheckManagedMerchantCenterData = {
     path: {
@@ -44632,7 +44663,7 @@ export type CheckManagedMerchantCenterResponse = ({
 
 export type CheckManagedMerchantCenterError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ConnectManagedAdAccountConversionsData = {
     path: {
@@ -44650,7 +44681,7 @@ export type ConnectManagedAdAccountConversionsResponse = ({
 
 export type ConnectManagedAdAccountConversionsError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CompleteMetaAdsBusinessLoginData = {
     query: {
@@ -44756,7 +44787,7 @@ export type GetShopifyConnectUrlError = (unknown | ErrorResponse | {
          */
         effective_account_limit?: number;
     };
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ConnectShopifyWithTokenData = {
     body: {
@@ -44847,7 +44878,7 @@ export type ConnectShopifyWithTokenError = (unknown | ErrorResponse | {
          */
         effective_account_limit?: number;
     };
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetGoogleAnalyticsConnectUrlData = {
     query: {
@@ -44961,7 +44992,7 @@ export type GetGoogleAnalyticsConnectUrlError = (ErrorResponse | {
          */
         effective_account_limit?: number;
     };
-} | unknown);
+} | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListGoogleAnalyticsPropertiesData = {
     query: {
@@ -44987,7 +45018,7 @@ export type ListGoogleAnalyticsPropertiesResponse = ({
     }>;
 });
 
-export type ListGoogleAnalyticsPropertiesError = (ErrorResponse | unknown);
+export type ListGoogleAnalyticsPropertiesError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SelectGoogleAnalyticsPropertyData = {
     body: {
@@ -45018,7 +45049,7 @@ export type SelectGoogleAnalyticsPropertyResponse = ({
     } | null;
 });
 
-export type SelectGoogleAnalyticsPropertyError = (ErrorResponse | unknown);
+export type SelectGoogleAnalyticsPropertyError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetGoogleSearchConsoleConnectUrlData = {
     query: {
@@ -45132,7 +45163,7 @@ export type GetGoogleSearchConsoleConnectUrlError = (ErrorResponse | {
          */
         effective_account_limit?: number;
     };
-} | unknown);
+} | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListGoogleSearchConsoleSitesData = {
     query: {
@@ -45153,7 +45184,7 @@ export type ListGoogleSearchConsoleSitesResponse = ({
     }>;
 });
 
-export type ListGoogleSearchConsoleSitesError = (ErrorResponse | unknown);
+export type ListGoogleSearchConsoleSitesError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SelectGoogleSearchConsoleSiteData = {
     body: {
@@ -45184,7 +45215,7 @@ export type SelectGoogleSearchConsoleSiteResponse = ({
     } | null;
 });
 
-export type SelectGoogleSearchConsoleSiteError = (ErrorResponse | unknown);
+export type SelectGoogleSearchConsoleSiteError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetCampaignManagerConnectUrlData = {
     query: {
@@ -45273,7 +45304,7 @@ export type GetCampaignManagerConnectUrlError = (ErrorResponse | {
          */
         effective_account_limit?: number;
     };
-} | unknown);
+} | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListCampaignManagerProfilesData = {
     query: {
@@ -45296,7 +45327,7 @@ export type ListCampaignManagerProfilesResponse = ({
     }>;
 });
 
-export type ListCampaignManagerProfilesError = (ErrorResponse | unknown);
+export type ListCampaignManagerProfilesError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SelectCampaignManagerProfileData = {
     body: {
@@ -45327,7 +45358,7 @@ export type SelectCampaignManagerProfileResponse = ({
     } | null;
 });
 
-export type SelectCampaignManagerProfileError = (ErrorResponse | unknown);
+export type SelectCampaignManagerProfileError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetAmazonAdsConnectUrlData = {
     query: {
@@ -45420,7 +45451,7 @@ export type GetAmazonAdsConnectUrlError = (ErrorResponse | {
          */
         effective_account_limit?: number;
     };
-} | unknown);
+} | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetHubSpotConnectUrlData = {
     query: {
@@ -45509,7 +45540,7 @@ export type GetHubSpotConnectUrlError = (ErrorResponse | {
          */
         effective_account_limit?: number;
     };
-} | unknown);
+} | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetGohighlevelConnectUrlData = {
     query: {
@@ -45539,7 +45570,7 @@ export type GetGohighlevelConnectUrlResponse = ({
     state: string;
 });
 
-export type GetGohighlevelConnectUrlError = (ErrorResponse | unknown);
+export type GetGohighlevelConnectUrlError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetSalesforceConnectUrlData = {
     query: {
@@ -45632,7 +45663,7 @@ export type GetSalesforceConnectUrlError = (ErrorResponse | {
          */
         effective_account_limit?: number;
     };
-} | unknown);
+} | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetStripeConnectUrlData = {
     query: {
@@ -45721,7 +45752,7 @@ export type GetStripeConnectUrlError = (ErrorResponse | {
          */
         effective_account_limit?: number;
     };
-} | unknown);
+} | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWordPressAuthUrlData = {
     query: {
@@ -45810,7 +45841,7 @@ export type GetWordPressAuthUrlError = (unknown | ErrorResponse | {
          */
         effective_account_limit?: number;
     };
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWixConnectUrlData = {
     query: {
@@ -45899,7 +45930,7 @@ export type GetWixConnectUrlError = (unknown | ErrorResponse | {
          */
         effective_account_limit?: number;
     };
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWebflowConnectUrlData = {
     query: {
@@ -45988,7 +46019,7 @@ export type GetWebflowConnectUrlError = (unknown | ErrorResponse | {
          */
         effective_account_limit?: number;
     };
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ConnectWebflowWithSiteTokenData = {
     body: {
@@ -46082,7 +46113,7 @@ export type ConnectWebflowWithSiteTokenError = (unknown | ErrorResponse | {
          */
         effective_account_limit?: number;
     };
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetEmailConnectUrlData = {
     query: {
@@ -46111,7 +46142,7 @@ export type GetEmailConnectUrlResponse = ({
     expiresAt?: string;
 });
 
-export type GetEmailConnectUrlError = (ErrorResponse);
+export type GetEmailConnectUrlError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ConnectWordPressWithApplicationPasswordData = {
     body: {
@@ -46213,7 +46244,7 @@ export type ConnectWordPressWithApplicationPasswordError = (unknown | {
          */
         effective_account_limit?: number;
     };
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ConfigureTikTokAdsBrandIdentityData = {
     body: {
@@ -46241,7 +46272,7 @@ export type ConfigureTikTokAdsBrandIdentityResponse = ({
     displayName?: string;
 });
 
-export type ConfigureTikTokAdsBrandIdentityError = (unknown | ErrorResponse);
+export type ConfigureTikTokAdsBrandIdentityError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListFacebookPagesData = {
     headers?: {
@@ -46303,7 +46334,7 @@ export type ListFacebookPagesResponse = ({
     truncated?: boolean;
 });
 
-export type ListFacebookPagesError = (unknown | ErrorResponse | string | {
+export type ListFacebookPagesError = (unknown | ErrorResponse | ApiKeyRateLimitError | {
     error?: string;
 });
 
@@ -46404,7 +46435,7 @@ export type SelectFacebookPageResponse = ({
     }>;
 });
 
-export type SelectFacebookPageError = (unknown | ErrorResponse | string);
+export type SelectFacebookPageError = (unknown | ErrorResponse | ApiKeyRateLimitError);
 
 export type ListInstagramPagesData = {
     headers?: {
@@ -46461,7 +46492,7 @@ export type ListInstagramPagesResponse = ({
     }>;
 });
 
-export type ListInstagramPagesError = (unknown | ErrorResponse | string);
+export type ListInstagramPagesError = (unknown | ErrorResponse | ApiKeyRateLimitError);
 
 export type SelectInstagramAccountData = {
     body: {
@@ -46603,7 +46634,7 @@ export type SelectInstagramAccountError = (unknown | ErrorResponse | {
          */
         effective_account_limit?: number;
     };
-} | string);
+} | ApiKeyRateLimitError);
 
 export type ListGoogleBusinessLocationsData = {
     query?: {
@@ -46670,7 +46701,7 @@ export type ListGoogleBusinessLocationsResponse = ({
     hasMore?: boolean;
 });
 
-export type ListGoogleBusinessLocationsError = (ErrorResponse | unknown | {
+export type ListGoogleBusinessLocationsError = (ErrorResponse | unknown | (ErrorResponse | ApiKeyRateLimitError) | {
     error?: string;
 });
 
@@ -46764,7 +46795,7 @@ export type SelectGoogleBusinessLocationResponse = ({
     }>;
 });
 
-export type SelectGoogleBusinessLocationError = (unknown | ErrorResponse);
+export type SelectGoogleBusinessLocationError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetGoogleBusinessReviewsData = {
     path: {
@@ -46810,7 +46841,7 @@ export type GetGoogleBusinessReviewsResponse = ({
 
 export type GetGoogleBusinessReviewsError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetGoogleBusinessVerificationsData = {
     path: {
@@ -46872,7 +46903,7 @@ export type GetGoogleBusinessVerificationsResponse = ({
 
 export type GetGoogleBusinessVerificationsError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type StartGoogleBusinessVerificationData = {
     body: {
@@ -46930,7 +46961,7 @@ export type StartGoogleBusinessVerificationResponse = ({
 
 export type StartGoogleBusinessVerificationError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type FetchGoogleBusinessVerificationOptionsData = {
     body: {
@@ -46971,7 +47002,7 @@ export type FetchGoogleBusinessVerificationOptionsResponse = ({
 
 export type FetchGoogleBusinessVerificationOptionsError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CompleteGoogleBusinessVerificationData = {
     body: {
@@ -47012,7 +47043,7 @@ export type CompleteGoogleBusinessVerificationResponse = ({
 
 export type CompleteGoogleBusinessVerificationError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetGoogleBusinessFoodMenusData = {
     path: {
@@ -47042,7 +47073,7 @@ export type GetGoogleBusinessFoodMenusResponse = ({
 
 export type GetGoogleBusinessFoodMenusError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateGoogleBusinessFoodMenusData = {
     body: {
@@ -47079,7 +47110,7 @@ export type UpdateGoogleBusinessFoodMenusResponse = ({
 
 export type UpdateGoogleBusinessFoodMenusError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetGoogleBusinessLocationDetailsData = {
     path: {
@@ -47226,7 +47257,7 @@ export type GetGoogleBusinessLocationDetailsResponse = ({
 
 export type GetGoogleBusinessLocationDetailsError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateGoogleBusinessLocationDetailsData = {
     body: {
@@ -47455,7 +47486,7 @@ export type UpdateGoogleBusinessLocationDetailsResponse = ({
 
 export type UpdateGoogleBusinessLocationDetailsError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListGoogleBusinessMediaData = {
     path: {
@@ -47503,7 +47534,7 @@ export type ListGoogleBusinessMediaResponse = ({
     totalMediaItemsCount?: number;
 });
 
-export type ListGoogleBusinessMediaError = (ErrorResponse);
+export type ListGoogleBusinessMediaError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateGoogleBusinessMediaData = {
     body: {
@@ -47539,7 +47570,7 @@ export type CreateGoogleBusinessMediaResponse = ({
     googleUrl?: string;
 });
 
-export type CreateGoogleBusinessMediaError = (ErrorResponse);
+export type CreateGoogleBusinessMediaError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteGoogleBusinessMediaData = {
     path: {
@@ -47563,7 +47594,7 @@ export type DeleteGoogleBusinessMediaResponse = ({
     mediaId?: string;
 });
 
-export type DeleteGoogleBusinessMediaError = (ErrorResponse);
+export type DeleteGoogleBusinessMediaError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetGmbAttributeMetadataData = {
     path: {
@@ -47647,7 +47678,7 @@ export type GetGmbAttributeMetadataResponse = ({
     nextPageToken?: string;
 });
 
-export type GetGmbAttributeMetadataError = (ErrorResponse);
+export type GetGmbAttributeMetadataError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListGoogleBusinessCategoriesData = {
     path: {
@@ -47697,7 +47728,7 @@ export type ListGoogleBusinessCategoriesResponse = ({
 
 export type ListGoogleBusinessCategoriesError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetGoogleBusinessAttributesData = {
     path: {
@@ -47732,7 +47763,7 @@ export type GetGoogleBusinessAttributesResponse = ({
     }>;
 });
 
-export type GetGoogleBusinessAttributesError = (ErrorResponse);
+export type GetGoogleBusinessAttributesError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateGoogleBusinessAttributesData = {
     body: {
@@ -47773,7 +47804,7 @@ export type UpdateGoogleBusinessAttributesResponse = ({
     }>;
 });
 
-export type UpdateGoogleBusinessAttributesError = (ErrorResponse);
+export type UpdateGoogleBusinessAttributesError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListGoogleBusinessPlaceActionsData = {
     path: {
@@ -47809,7 +47840,7 @@ export type ListGoogleBusinessPlaceActionsResponse = ({
     nextPageToken?: string;
 });
 
-export type ListGoogleBusinessPlaceActionsError = (ErrorResponse);
+export type ListGoogleBusinessPlaceActionsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateGoogleBusinessPlaceActionData = {
     body: {
@@ -47843,7 +47874,7 @@ export type CreateGoogleBusinessPlaceActionResponse = ({
     placeActionType?: string;
 });
 
-export type CreateGoogleBusinessPlaceActionError = (ErrorResponse);
+export type CreateGoogleBusinessPlaceActionError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteGoogleBusinessPlaceActionData = {
     path: {
@@ -47867,7 +47898,7 @@ export type DeleteGoogleBusinessPlaceActionResponse = ({
     name?: string;
 });
 
-export type DeleteGoogleBusinessPlaceActionError = (ErrorResponse);
+export type DeleteGoogleBusinessPlaceActionError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateGoogleBusinessPlaceActionData = {
     body: {
@@ -47902,7 +47933,7 @@ export type UpdateGoogleBusinessPlaceActionResponse = ({
     placeActionType?: string;
 });
 
-export type UpdateGoogleBusinessPlaceActionError = (ErrorResponse);
+export type UpdateGoogleBusinessPlaceActionError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetGoogleBusinessServicesData = {
     path: {
@@ -47940,7 +47971,7 @@ export type GetGoogleBusinessServicesResponse = ({
     }>;
 });
 
-export type GetGoogleBusinessServicesError = (ErrorResponse);
+export type GetGoogleBusinessServicesError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateGoogleBusinessServicesData = {
     body: {
@@ -47985,7 +48016,7 @@ export type UpdateGoogleBusinessServicesResponse = ({
     }>;
 });
 
-export type UpdateGoogleBusinessServicesError = (ErrorResponse);
+export type UpdateGoogleBusinessServicesError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type BatchGetGoogleBusinessReviewsData = {
     body: {
@@ -48029,7 +48060,7 @@ export type BatchGetGoogleBusinessReviewsResponse = ({
     nextPageToken?: string;
 });
 
-export type BatchGetGoogleBusinessReviewsError = (ErrorResponse);
+export type BatchGetGoogleBusinessReviewsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetGoogleBusinessReviewData = {
     path: {
@@ -48057,7 +48088,7 @@ export type GetGoogleBusinessReviewResponse = ({
     review?: GoogleBusinessReview;
 });
 
-export type GetGoogleBusinessReviewError = (ErrorResponse);
+export type GetGoogleBusinessReviewError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ReplyToGoogleBusinessReviewData = {
     body: {
@@ -48086,7 +48117,7 @@ export type ReplyToGoogleBusinessReviewResponse = ({
 
 export type ReplyToGoogleBusinessReviewError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteGoogleBusinessReviewReplyData = {
     path: {
@@ -48109,7 +48140,7 @@ export type DeleteGoogleBusinessReviewReplyResponse = ({
 
 export type DeleteGoogleBusinessReviewReplyError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetConnectHandoffData = {
     path: {
@@ -48122,11 +48153,11 @@ export type GetConnectHandoffData = {
 
 export type GetConnectHandoffResponse = (ConnectHandoff);
 
-export type GetConnectHandoffError = (ErrorResponse | unknown);
+export type GetConnectHandoffError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetConnectWelcomeScreenResponse = (ConnectWelcomeScreen);
 
-export type GetConnectWelcomeScreenError = (ErrorResponse);
+export type GetConnectWelcomeScreenError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateConnectWelcomeScreenData = {
     body: {
@@ -48150,13 +48181,13 @@ export type UpdateConnectWelcomeScreenData = {
 
 export type UpdateConnectWelcomeScreenResponse = (ConnectWelcomeScreen);
 
-export type UpdateConnectWelcomeScreenError = (ErrorResponse | unknown);
+export type UpdateConnectWelcomeScreenError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListConnectCustomDomainsResponse = ({
     customDomains: Array<ConnectCustomDomain>;
 });
 
-export type ListConnectCustomDomainsError = (ErrorResponse);
+export type ListConnectCustomDomainsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateConnectCustomDomainData = {
     body: {
@@ -48171,7 +48202,7 @@ export type CreateConnectCustomDomainResponse = ({
     customDomain: ConnectCustomDomain;
 });
 
-export type CreateConnectCustomDomainError = (ErrorResponse | unknown);
+export type CreateConnectCustomDomainError = (ErrorResponse | unknown | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetConnectCustomDomainData = {
     path: {
@@ -48188,7 +48219,7 @@ export type GetConnectCustomDomainResponse = ({
 
 export type GetConnectCustomDomainError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateConnectCustomDomainData = {
     body: {
@@ -48208,7 +48239,7 @@ export type UpdateConnectCustomDomainResponse = ({
 
 export type UpdateConnectCustomDomainError = (ErrorResponse | unknown | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteConnectCustomDomainData = {
     path: {
@@ -48223,7 +48254,7 @@ export type DeleteConnectCustomDomainResponse = (void);
 
 export type DeleteConnectCustomDomainError = (ErrorResponse | unknown | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type VerifyConnectCustomDomainData = {
     path: {
@@ -48240,7 +48271,7 @@ export type VerifyConnectCustomDomainResponse = ({
 
 export type VerifyConnectCustomDomainError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListOAuthAppsData = {
     query?: {
@@ -48263,7 +48294,7 @@ export type ListOAuthAppsResponse = ({
     platforms: Array<OAuthAppSetup>;
 });
 
-export type ListOAuthAppsError = (ErrorResponse);
+export type ListOAuthAppsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateOAuthAppData = {
     body: {
@@ -48301,7 +48332,7 @@ export type CreateOAuthAppResponse = ({
     app: OAuthApp;
 });
 
-export type CreateOAuthAppError = (ErrorResponse | unknown);
+export type CreateOAuthAppError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetOAuthAppData = {
     path: {
@@ -48315,7 +48346,7 @@ export type GetOAuthAppResponse = ({
 
 export type GetOAuthAppError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateOAuthAppData = {
     body: {
@@ -48353,7 +48384,7 @@ export type UpdateOAuthAppResponse = ({
 
 export type UpdateOAuthAppError = (ErrorResponse | unknown | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteOAuthAppData = {
     path: {
@@ -48370,7 +48401,7 @@ export type DeleteOAuthAppResponse = ({
 
 export type DeleteOAuthAppError = (ErrorResponse | unknown | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type TestOAuthAppData = {
     path: {
@@ -48384,7 +48415,7 @@ export type TestOAuthAppResponse = ({
 
 export type TestOAuthAppError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetPendingOAuthDataData = {
     query: {
@@ -48563,7 +48594,7 @@ export type SelectLinkedInOrganizationResponse = ({
     };
 });
 
-export type SelectLinkedInOrganizationError = (unknown | ErrorResponse);
+export type SelectLinkedInOrganizationError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListPinterestBoardsForSelectionData = {
     headers: {
@@ -48605,7 +48636,7 @@ export type ListPinterestBoardsForSelectionResponse = ({
     }>;
 });
 
-export type ListPinterestBoardsForSelectionError = (unknown | ErrorResponse);
+export type ListPinterestBoardsForSelectionError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SelectPinterestBoardData = {
     body: {
@@ -48670,7 +48701,7 @@ export type SelectPinterestBoardResponse = ({
     };
 });
 
-export type SelectPinterestBoardError = (unknown | ErrorResponse);
+export type SelectPinterestBoardError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListSnapchatProfilesData = {
     headers: {
@@ -48716,7 +48747,7 @@ export type ListSnapchatProfilesResponse = ({
     }>;
 });
 
-export type ListSnapchatProfilesError = (unknown | ErrorResponse);
+export type ListSnapchatProfilesError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SelectSnapchatProfileData = {
     body: {
@@ -48804,7 +48835,7 @@ export type SelectSnapchatProfileResponse = ({
     };
 });
 
-export type SelectSnapchatProfileError = (unknown | ErrorResponse);
+export type SelectSnapchatProfileError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ConnectBlueskyCredentialsData = {
     body: {
@@ -48837,7 +48868,7 @@ export type ConnectBlueskyCredentialsResponse = ({
     account?: SocialAccount;
 });
 
-export type ConnectBlueskyCredentialsError = (unknown | ErrorResponse);
+export type ConnectBlueskyCredentialsError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ConnectOpenAiAdsCredentialsData = {
     body: {
@@ -48930,7 +48961,7 @@ export type ConnectOpenAiAdsCredentialsError = (ErrorResponse | unknown | {
          */
         effective_account_limit?: number;
     };
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ConnectAppLovinAdsCredentialsData = {
     body: {
@@ -49050,7 +49081,7 @@ export type ConnectAppLovinAdsCredentialsError = (ErrorResponse | unknown | {
          */
         effective_account_limit?: number;
     };
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ConnectSnapchatAdsCredentialsData = {
     body: {
@@ -49147,7 +49178,7 @@ export type ConnectSnapchatAdsCredentialsError = (ErrorResponse | unknown | {
          */
         effective_account_limit?: number;
     };
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ConnectKlaviyoCredentialsData = {
     body: {
@@ -49241,7 +49272,7 @@ export type ConnectKlaviyoCredentialsError = (ErrorResponse | unknown | {
          */
         effective_account_limit?: number;
     };
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ConnectMailchimpCredentialsData = {
     body: {
@@ -49334,7 +49365,7 @@ export type ConnectMailchimpCredentialsError = (ErrorResponse | unknown | {
          */
         effective_account_limit?: number;
     };
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ConnectPaddleCredentialsData = {
     body: {
@@ -49423,7 +49454,7 @@ export type ConnectPaddleCredentialsError = (ErrorResponse | unknown | {
          */
         effective_account_limit?: number;
     };
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ConnectChargebeeCredentialsData = {
     body: {
@@ -49519,7 +49550,7 @@ export type ConnectChargebeeCredentialsError = (ErrorResponse | unknown | {
          */
         effective_account_limit?: number;
     };
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ConnectCustomEndpointCredentialsData = {
     body: {
@@ -49629,7 +49660,7 @@ export type ConnectCustomEndpointCredentialsError = (unknown | {
          */
         effective_account_limit?: number;
     };
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type TestCustomEndpointData = {
     path: {
@@ -49655,7 +49686,7 @@ export type TestCustomEndpointResponse = ({
     error?: string;
 });
 
-export type TestCustomEndpointError = (ErrorResponse | unknown);
+export type TestCustomEndpointError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ConnectAttentiveCredentialsData = {
     body: {
@@ -49748,7 +49779,7 @@ export type ConnectAttentiveCredentialsError = (ErrorResponse | unknown | {
          */
         effective_account_limit?: number;
     };
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ConnectImpactCredentialsData = {
     body: {
@@ -49853,7 +49884,7 @@ export type ConnectImpactCredentialsError = (ErrorResponse | unknown | {
          */
         effective_account_limit?: number;
     };
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ConnectAwinCredentialsData = {
     body: {
@@ -49950,7 +49981,7 @@ export type ConnectAwinCredentialsError = (ErrorResponse | unknown | {
          */
         effective_account_limit?: number;
     };
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ConnectTradeDeskAdsCredentialsData = {
     body: {
@@ -50048,7 +50079,7 @@ export type ConnectTradeDeskAdsCredentialsError = (ErrorResponse | {
          */
         effective_account_limit?: number;
     };
-} | unknown);
+} | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ConnectTradeDeskAdsPartnerData = {
     body: {
@@ -50156,7 +50187,7 @@ export type ConnectTradeDeskAdsPartnerError = (ErrorResponse | unknown | {
          */
         effective_account_limit?: number;
     };
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ConnectTaboolaAdsCredentialsData = {
     body: {
@@ -50261,7 +50292,7 @@ export type ConnectTaboolaAdsCredentialsError = (ErrorResponse | {
          */
         effective_account_limit?: number;
     };
-} | unknown);
+} | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ConnectOutbrainAdsCredentialsData = {
     body: {
@@ -50354,7 +50385,7 @@ export type ConnectOutbrainAdsCredentialsError = (ErrorResponse | {
          */
         effective_account_limit?: number;
     };
-} | unknown);
+} | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ConnectCriteoAdsCredentialsData = {
     body: {
@@ -50447,7 +50478,7 @@ export type ConnectCriteoAdsCredentialsError = (ErrorResponse | {
          */
         effective_account_limit?: number;
     };
-} | unknown);
+} | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ConnectSpotifyAdsCredentialsData = {
     body: {
@@ -50544,7 +50575,7 @@ export type ConnectSpotifyAdsCredentialsError = (ErrorResponse | {
          */
         effective_account_limit?: number;
     };
-} | unknown);
+} | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ConnectQuoraAdsCredentialsData = {
     body: {
@@ -50641,7 +50672,7 @@ export type ConnectQuoraAdsCredentialsError = (ErrorResponse | {
          */
         effective_account_limit?: number;
     };
-} | unknown);
+} | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ConnectNextdoorAdsCredentialsData = {
     body: {
@@ -50738,7 +50769,7 @@ export type ConnectNextdoorAdsCredentialsError = (ErrorResponse | {
          */
         effective_account_limit?: number;
     };
-} | unknown);
+} | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ConnectWhopAdsCredentialsData = {
     body: {
@@ -50837,7 +50868,7 @@ export type ConnectWhopAdsCredentialsError = (ErrorResponse | unknown | {
          */
         effective_account_limit?: number;
     };
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ConnectWhatsAppCredentialsData = {
     body: {
@@ -50905,7 +50936,7 @@ export type ConnectWhatsAppCredentialsResponse = ({
     };
 });
 
-export type ConnectWhatsAppCredentialsError = (unknown);
+export type ConnectWhatsAppCredentialsError = (unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListWhatsAppPhoneNumbersData = {
     headers?: {
@@ -50971,7 +51002,7 @@ export type ListWhatsAppPhoneNumbersResponse = ({
     }>;
 });
 
-export type ListWhatsAppPhoneNumbersError = (ErrorResponse);
+export type ListWhatsAppPhoneNumbersError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CompleteWhatsAppPhoneSelectionData = {
     body: {
@@ -51045,7 +51076,7 @@ export type CompleteWhatsAppPhoneSelectionResponse = ({
     };
 });
 
-export type CompleteWhatsAppPhoneSelectionError = (ErrorResponse | unknown);
+export type CompleteWhatsAppPhoneSelectionError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ConnectWhatsAppEmbeddedSignupData = {
     body: {
@@ -51163,7 +51194,7 @@ export type ConnectWhatsAppEmbeddedSignupError = (ErrorResponse | {
          */
         effective_account_limit?: number;
     };
-} | unknown);
+} | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWhatsAppSdkConfigData = {
     headers?: {
@@ -51196,7 +51227,7 @@ export type GetWhatsAppSdkConfigResponse = ({
     } | null;
 });
 
-export type GetWhatsAppSdkConfigError = (ErrorResponse);
+export type GetWhatsAppSdkConfigError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ConnectDiscordChannelData = {
     body: {
@@ -51284,7 +51315,7 @@ export type ConnectDiscordChannelError = (ErrorResponse | {
          */
         effective_account_limit?: number;
     };
-} | unknown);
+} | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListSlackChannelsData = {
     query: {
@@ -51354,7 +51385,7 @@ export type ListSlackChannelsResponse = (({
     state: string;
 }));
 
-export type ListSlackChannelsError = (unknown | ErrorResponse);
+export type ListSlackChannelsError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ConnectSlackChannelData = {
     body: {
@@ -51443,7 +51474,7 @@ export type ConnectSlackChannelError = (ErrorResponse | {
          */
         effective_account_limit?: number;
     };
-} | unknown);
+} | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ConnectLineCredentialsData = {
     body: {
@@ -51505,7 +51536,7 @@ export type ConnectLineCredentialsResponse = ({
     redirectUrl?: string;
 });
 
-export type ConnectLineCredentialsError = (ErrorResponse);
+export type ConnectLineCredentialsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ConnectWechatCredentialsData = {
     body: {
@@ -51552,7 +51583,7 @@ export type ConnectWechatCredentialsResponse = ({
     redirectUrl?: string;
 });
 
-export type ConnectWechatCredentialsError = (ErrorResponse);
+export type ConnectWechatCredentialsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWechatIpWhitelistResponse = ({
     ips: Array<(string)>;
@@ -51565,7 +51596,7 @@ export type GetWechatIpWhitelistError = (ErrorResponse | {
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetTelegramConnectStatusData = {
     query: {
@@ -51606,7 +51637,7 @@ export type GetTelegramConnectStatusResponse = ({
     instructions?: Array<(string)>;
 });
 
-export type GetTelegramConnectStatusError = (unknown | ErrorResponse);
+export type GetTelegramConnectStatusError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type InitiateTelegramConnectData = {
     body: {
@@ -51639,7 +51670,7 @@ export type InitiateTelegramConnectResponse = ({
     };
 });
 
-export type InitiateTelegramConnectError = (unknown | ErrorResponse);
+export type InitiateTelegramConnectError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CompleteTelegramConnectData = {
     query: {
@@ -51673,7 +51704,7 @@ export type CompleteTelegramConnectResponse = (({
     message?: string;
 }));
 
-export type CompleteTelegramConnectError = (ErrorResponse | unknown);
+export type CompleteTelegramConnectError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetPageWebhookSubscriptionData = {
     path: {
@@ -51712,7 +51743,7 @@ export type GetPageWebhookSubscriptionResponse = ({
 
 export type GetPageWebhookSubscriptionError = (ErrorResponse | {
     error?: string;
-} | unknown);
+} | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ResyncPageWebhookSubscriptionData = {
     path: {
@@ -51751,7 +51782,7 @@ export type ResyncPageWebhookSubscriptionResponse = ({
 
 export type ResyncPageWebhookSubscriptionError = (ErrorResponse | {
     error?: string;
-} | unknown);
+} | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListBusinessPartnersData = {
     path: {
@@ -51767,7 +51798,7 @@ export type ListBusinessPartnersResponse = ({
     partners?: Array<MetaPagePartner>;
 });
 
-export type ListBusinessPartnersError = (ErrorResponse | unknown);
+export type ListBusinessPartnersError = (ErrorResponse | unknown | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GrantBusinessPartnerData = {
     body: {
@@ -51809,7 +51840,7 @@ export type GrantBusinessPartnerResponse = ({
     };
 });
 
-export type GrantBusinessPartnerError = (ErrorResponse | unknown);
+export type GrantBusinessPartnerError = (ErrorResponse | unknown | (ErrorResponse | ApiKeyRateLimitError));
 
 export type RevokeBusinessPartnerData = {
     path: {
@@ -51832,7 +51863,7 @@ export type RevokeBusinessPartnerResponse = ({
     revoked?: boolean;
 });
 
-export type RevokeBusinessPartnerError = (ErrorResponse | unknown);
+export type RevokeBusinessPartnerError = (ErrorResponse | unknown | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetFacebookPagesData = {
     path: {
@@ -51872,7 +51903,7 @@ export type GetFacebookPagesResponse = ({
     cached?: boolean;
 });
 
-export type GetFacebookPagesError = (ErrorResponse | unknown);
+export type GetFacebookPagesError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateFacebookPageData = {
     body: {
@@ -51891,7 +51922,7 @@ export type UpdateFacebookPageResponse = ({
     };
 });
 
-export type UpdateFacebookPageError = (unknown | ErrorResponse);
+export type UpdateFacebookPageError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetFacebookPageInfoData = {
     path: {
@@ -51904,7 +51935,7 @@ export type GetFacebookPageInfoData = {
 
 export type GetFacebookPageInfoResponse = (FacebookPageInfo);
 
-export type GetFacebookPageInfoError = (ErrorResponse);
+export type GetFacebookPageInfoError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateFacebookPageInfoData = {
     body: {
@@ -51942,7 +51973,7 @@ export type UpdateFacebookPageInfoData = {
 
 export type UpdateFacebookPageInfoResponse = (FacebookPageInfo);
 
-export type UpdateFacebookPageInfoError = (ErrorResponse);
+export type UpdateFacebookPageInfoError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetFacebookPageImagesData = {
     path: {
@@ -51955,7 +51986,7 @@ export type GetFacebookPageImagesData = {
 
 export type GetFacebookPageImagesResponse = (FacebookPageImages);
 
-export type GetFacebookPageImagesError = (ErrorResponse);
+export type GetFacebookPageImagesError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateFacebookPageImagesData = {
     body: {
@@ -51978,7 +52009,7 @@ export type UpdateFacebookPageImagesData = {
 
 export type UpdateFacebookPageImagesResponse = (FacebookPageImages);
 
-export type UpdateFacebookPageImagesError = (ErrorResponse);
+export type UpdateFacebookPageImagesError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListFacebookAlbumsData = {
     path: {
@@ -52007,7 +52038,7 @@ export type ListFacebookAlbumsResponse = ({
     nextCursor: (string) | null;
 });
 
-export type ListFacebookAlbumsError = (ErrorResponse);
+export type ListFacebookAlbumsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetLinkedInOrganizationsData = {
     path: {
@@ -52024,7 +52055,7 @@ export type GetLinkedInOrganizationsResponse = ({
     }>;
 });
 
-export type GetLinkedInOrganizationsError = (ErrorResponse | unknown);
+export type GetLinkedInOrganizationsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetLinkedInAggregateAnalyticsData = {
     path: {
@@ -52081,7 +52112,7 @@ export type GetLinkedInAggregateAnalyticsError = ({
     code?: string;
     requiredScope?: string;
     action?: string;
-} | unknown);
+} | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetLinkedInPostAnalyticsData = {
     path: {
@@ -52176,7 +52207,7 @@ export type GetLinkedInPostAnalyticsError = ({
 } | {
     error?: string;
     code?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetLinkedInPostReactionsData = {
     path: {
@@ -52258,7 +52289,7 @@ export type GetLinkedInPostReactionsResponse = ({
     lastUpdated?: string;
 });
 
-export type GetLinkedInPostReactionsError = (ErrorResponse | unknown);
+export type GetLinkedInPostReactionsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateLinkedInOrganizationData = {
     body: {
@@ -52278,7 +52309,7 @@ export type UpdateLinkedInOrganizationResponse = ({
     accountName?: string;
 });
 
-export type UpdateLinkedInOrganizationError = (unknown | ErrorResponse);
+export type UpdateLinkedInOrganizationError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetLinkedInMentionsData = {
     path: {
@@ -52330,7 +52361,7 @@ export type GetLinkedInMentionsResponse = ({
     warning?: string;
 });
 
-export type GetLinkedInMentionsError = (ErrorResponse);
+export type GetLinkedInMentionsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListInstagramStoriesData = {
     path: {
@@ -52404,7 +52435,7 @@ export type ListInstagramStoriesResponse = ({
     }>;
 });
 
-export type ListInstagramStoriesError = (ErrorResponse);
+export type ListInstagramStoriesError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetInstagramPublishingLimitData = {
     path: {
@@ -52430,7 +52461,7 @@ export type GetInstagramPublishingLimitResponse = ({
     quotaDurationSeconds?: number;
 });
 
-export type GetInstagramPublishingLimitError = (unknown | ErrorResponse);
+export type GetInstagramPublishingLimitError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SearchInstagramAudioData = {
     path: {
@@ -52455,7 +52486,7 @@ export type SearchInstagramAudioResponse = ({
     audio?: Array<InstagramAudioAsset>;
 });
 
-export type SearchInstagramAudioError = (ErrorResponse | unknown);
+export type SearchInstagramAudioError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse) | unknown);
 
 export type GetInstagramAudioData = {
     path: {
@@ -52474,7 +52505,7 @@ export type GetInstagramAudioResponse = ({
     audio?: InstagramAudioAsset;
 });
 
-export type GetInstagramAudioError = (ErrorResponse | unknown);
+export type GetInstagramAudioError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse) | unknown);
 
 export type GetInstagramBusinessDiscoveryData = {
     path: {
@@ -52497,7 +52528,7 @@ export type GetInstagramBusinessDiscoveryData = {
 
 export type GetInstagramBusinessDiscoveryResponse = (InstagramBusinessDiscovery);
 
-export type GetInstagramBusinessDiscoveryError = (ErrorResponse);
+export type GetInstagramBusinessDiscoveryError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SearchInstagramHashtagData = {
     path: {
@@ -52520,7 +52551,7 @@ export type SearchInstagramHashtagData = {
 
 export type SearchInstagramHashtagResponse = (InstagramHashtagResearch);
 
-export type SearchInstagramHashtagError = (ErrorResponse);
+export type SearchInstagramHashtagError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListInstagramMediaCollaboratorsData = {
     path: {
@@ -52539,7 +52570,7 @@ export type ListInstagramMediaCollaboratorsResponse = ({
     data: Array<InstagramMediaCollaborator>;
 });
 
-export type ListInstagramMediaCollaboratorsError = (ErrorResponse);
+export type ListInstagramMediaCollaboratorsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListInstagramLiveMediaData = {
     path: {
@@ -52554,7 +52585,7 @@ export type ListInstagramLiveMediaResponse = ({
     data: Array<InstagramLiveMedia>;
 });
 
-export type ListInstagramLiveMediaError = (ErrorResponse);
+export type ListInstagramLiveMediaError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListInstagramTaggedMediaData = {
     path: {
@@ -52583,7 +52614,7 @@ export type ListInstagramTaggedMediaResponse = ({
     nextCursor: (string) | null;
 });
 
-export type ListInstagramTaggedMediaError = (ErrorResponse);
+export type ListInstagramTaggedMediaError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListInstagramCollaborationInvitesData = {
     path: {
@@ -52612,7 +52643,7 @@ export type ListInstagramCollaborationInvitesResponse = ({
     nextCursor: (string) | null;
 });
 
-export type ListInstagramCollaborationInvitesError = (ErrorResponse);
+export type ListInstagramCollaborationInvitesError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RespondToInstagramCollaborationInviteData = {
     body: {
@@ -52645,7 +52676,7 @@ export type RespondToInstagramCollaborationInviteResponse = ({
     action: 'accept' | 'decline';
 });
 
-export type RespondToInstagramCollaborationInviteError = (ErrorResponse);
+export type RespondToInstagramCollaborationInviteError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetInstagramMentionedMediaData = {
     path: {
@@ -52662,7 +52693,7 @@ export type GetInstagramMentionedMediaData = {
 
 export type GetInstagramMentionedMediaResponse = (InstagramMentionedMedia);
 
-export type GetInstagramMentionedMediaError = (ErrorResponse);
+export type GetInstagramMentionedMediaError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetInstagramMentionedCommentData = {
     path: {
@@ -52679,7 +52710,7 @@ export type GetInstagramMentionedCommentData = {
 
 export type GetInstagramMentionedCommentResponse = (InstagramMentionedComment);
 
-export type GetInstagramMentionedCommentError = (ErrorResponse);
+export type GetInstagramMentionedCommentError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetInstagramStoryInsightsData = {
     path: {
@@ -52743,7 +52774,7 @@ export type GetInstagramStoryInsightsResponse = ({
     };
 });
 
-export type GetInstagramStoryInsightsError = (unknown | ErrorResponse);
+export type GetInstagramStoryInsightsError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetPinterestBoardsData = {
     path: {
@@ -52760,7 +52791,7 @@ export type GetPinterestBoardsResponse = ({
     }>;
 });
 
-export type GetPinterestBoardsError = (unknown);
+export type GetPinterestBoardsError = (unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdatePinterestBoardsData = {
     body: {
@@ -52777,7 +52808,7 @@ export type UpdatePinterestBoardsResponse = ({
     account?: SocialAccount;
 });
 
-export type UpdatePinterestBoardsError = (unknown | ErrorResponse);
+export type UpdatePinterestBoardsError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreatePinterestBoardData = {
     body: {
@@ -52809,7 +52840,7 @@ export type CreatePinterestBoardResponse = ({
     };
 });
 
-export type CreatePinterestBoardError = (unknown | ErrorResponse);
+export type CreatePinterestBoardError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetYoutubeCaptionsData = {
     path: {
@@ -52894,7 +52925,7 @@ export type GetYoutubeCaptionsResponse = ({
     }>;
 });
 
-export type GetYoutubeCaptionsError = (ErrorResponse);
+export type GetYoutubeCaptionsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetYoutubePlaylistsData = {
     path: {
@@ -52914,7 +52945,7 @@ export type GetYoutubePlaylistsResponse = ({
     defaultPlaylistId?: (string) | null;
 });
 
-export type GetYoutubePlaylistsError = (unknown);
+export type GetYoutubePlaylistsError = (unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateYoutubePlaylistData = {
     body: {
@@ -52944,7 +52975,7 @@ export type CreateYoutubePlaylistResponse = ({
     };
 });
 
-export type CreateYoutubePlaylistError = (ErrorResponse | unknown);
+export type CreateYoutubePlaylistError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type UpdateYoutubeDefaultPlaylistData = {
     body: {
@@ -52960,7 +52991,7 @@ export type UpdateYoutubeDefaultPlaylistResponse = ({
     success?: boolean;
 });
 
-export type UpdateYoutubeDefaultPlaylistError = (unknown | ErrorResponse);
+export type UpdateYoutubeDefaultPlaylistError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetGmbLocationsData = {
     path: {
@@ -53000,7 +53031,7 @@ export type GetGmbLocationsResponse = ({
     selectedLocationId?: string;
 });
 
-export type GetGmbLocationsError = (ErrorResponse | unknown);
+export type GetGmbLocationsError = (ErrorResponse | unknown | (ErrorResponse | ApiKeyRateLimitError));
 
 export type UpdateGmbLocationData = {
     body: {
@@ -53028,7 +53059,7 @@ export type UpdateGmbLocationResponse = ({
     };
 });
 
-export type UpdateGmbLocationError = (unknown | ErrorResponse);
+export type UpdateGmbLocationError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateGoogleBusinessLocationData = {
     body: {
@@ -53149,7 +53180,7 @@ export type CreateGoogleBusinessLocationError = (ErrorResponse | {
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
-} | unknown);
+} | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SearchGoogleBusinessLocationsData = {
     body: {
@@ -53203,7 +53234,7 @@ export type SearchGoogleBusinessLocationsResponse = ({
 
 export type SearchGoogleBusinessLocationsError = (ErrorResponse | unknown | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type AssignGoogleBusinessLocationData = {
     body: {
@@ -53248,7 +53279,7 @@ export type AssignGoogleBusinessLocationResponse = ({
     };
 });
 
-export type AssignGoogleBusinessLocationError = (unknown | ErrorResponse);
+export type AssignGoogleBusinessLocationError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetFacebookPostReactionsData = {
     path: {
@@ -53289,7 +53320,7 @@ export type GetFacebookPostReactionsResponse = ({
     lastUpdated?: string;
 });
 
-export type GetFacebookPostReactionsError = (unknown | ErrorResponse);
+export type GetFacebookPostReactionsError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListFacebookVisitorPostsData = {
     path: {
@@ -53318,7 +53349,7 @@ export type ListFacebookVisitorPostsResponse = ({
     nextCursor: (string) | null;
 });
 
-export type ListFacebookVisitorPostsError = (ErrorResponse);
+export type ListFacebookVisitorPostsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListFacebookTaggedPostsData = {
     path: {
@@ -53347,7 +53378,7 @@ export type ListFacebookTaggedPostsResponse = ({
     nextCursor: (string) | null;
 });
 
-export type ListFacebookTaggedPostsError = (ErrorResponse);
+export type ListFacebookTaggedPostsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListFacebookBlockedUsersData = {
     path: {
@@ -53376,7 +53407,7 @@ export type ListFacebookBlockedUsersResponse = ({
     nextCursor: (string) | null;
 });
 
-export type ListFacebookBlockedUsersError = (ErrorResponse);
+export type ListFacebookBlockedUsersError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type BlockFacebookUserData = {
     body: FacebookBlockedUserRef;
@@ -53399,7 +53430,7 @@ export type BlockFacebookUserResponse = ({
     blocked: boolean;
 });
 
-export type BlockFacebookUserError = (ErrorResponse);
+export type BlockFacebookUserError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UnblockFacebookUserData = {
     path: {
@@ -53431,7 +53462,7 @@ export type UnblockFacebookUserResponse = ({
     unblocked: boolean;
 });
 
-export type UnblockFacebookUserError = (ErrorResponse);
+export type UnblockFacebookUserError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetRedditSubredditsData = {
     path: {
@@ -53468,7 +53499,7 @@ export type GetRedditSubredditsResponse = ({
     defaultSubreddit?: string;
 });
 
-export type GetRedditSubredditsError = (unknown | ErrorResponse);
+export type GetRedditSubredditsError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateRedditSubredditsData = {
     body: {
@@ -53483,7 +53514,7 @@ export type UpdateRedditSubredditsResponse = ({
     success?: boolean;
 });
 
-export type UpdateRedditSubredditsError = (unknown | ErrorResponse);
+export type UpdateRedditSubredditsError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetSubredditRulesData = {
     path: {
@@ -53531,7 +53562,7 @@ export type GetSubredditRulesResponse = ({
     siteRules?: Array<(string)>;
 });
 
-export type GetSubredditRulesError = (unknown | ErrorResponse);
+export type GetSubredditRulesError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type VoteRedditThingData = {
     body: {
@@ -53557,7 +53588,7 @@ export type VoteRedditThingResponse = ({
     success?: boolean;
 });
 
-export type VoteRedditThingError = (unknown | ErrorResponse);
+export type VoteRedditThingError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetRedditFlairsData = {
     path: {
@@ -53592,7 +53623,7 @@ export type GetRedditFlairsResponse = ({
     }>;
 });
 
-export type GetRedditFlairsError = (unknown | ErrorResponse);
+export type GetRedditFlairsError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SetRedditPostFlairData = {
     body: {
@@ -53625,7 +53656,7 @@ export type SetRedditPostFlairResponse = ({
     success?: boolean;
 });
 
-export type SetRedditPostFlairError = (unknown | ErrorResponse);
+export type SetRedditPostFlairError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetHubSpotSettingsData = {
     path: {
@@ -53637,7 +53668,7 @@ export type GetHubSpotSettingsResponse = ({
     account?: HubSpotSettings;
 });
 
-export type GetHubSpotSettingsError = (ErrorResponse | unknown);
+export type GetHubSpotSettingsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateHubSpotSettingsData = {
     body: {
@@ -53695,7 +53726,7 @@ export type UpdateHubSpotSettingsResponse = ({
     account?: HubSpotSettings;
 });
 
-export type UpdateHubSpotSettingsError = (ErrorResponse | unknown);
+export type UpdateHubSpotSettingsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListHubSpotContactPropertiesData = {
     path: {
@@ -53707,7 +53738,7 @@ export type ListHubSpotContactPropertiesResponse = ({
     properties?: Array<HubSpotContactProperty>;
 });
 
-export type ListHubSpotContactPropertiesError = (ErrorResponse | unknown);
+export type ListHubSpotContactPropertiesError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetGohighlevelSettingsData = {
     path: {
@@ -53719,7 +53750,7 @@ export type GetGohighlevelSettingsResponse = ({
     account?: GohighlevelSettings;
 });
 
-export type GetGohighlevelSettingsError = (ErrorResponse | unknown);
+export type GetGohighlevelSettingsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateGohighlevelSettingsData = {
     body: {
@@ -53766,7 +53797,7 @@ export type UpdateGohighlevelSettingsResponse = ({
     account?: GohighlevelSettings;
 });
 
-export type UpdateGohighlevelSettingsError = (ErrorResponse | unknown);
+export type UpdateGohighlevelSettingsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListGohighlevelAudienceSyncsData = {
     path: {
@@ -53779,7 +53810,7 @@ export type ListGohighlevelAudienceSyncsData = {
 
 export type ListGohighlevelAudienceSyncsResponse = (GohighlevelAudienceSyncOverview);
 
-export type ListGohighlevelAudienceSyncsError = (ErrorResponse | unknown);
+export type ListGohighlevelAudienceSyncsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type StartGohighlevelAudienceSyncData = {
     body: {
@@ -53821,7 +53852,7 @@ export type StartGohighlevelAudienceSyncResponse = ({
     failedTargets?: Array<(string)>;
 });
 
-export type StartGohighlevelAudienceSyncError = (ErrorResponse | unknown);
+export type StartGohighlevelAudienceSyncError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type StopGohighlevelAudienceSyncData = {
     path: {
@@ -53840,7 +53871,7 @@ export type StopGohighlevelAudienceSyncResponse = ({
     message?: string;
 });
 
-export type StopGohighlevelAudienceSyncError = (ErrorResponse | unknown);
+export type StopGohighlevelAudienceSyncError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetGohighlevelFunnelTrackingData = {
     path: {
@@ -53853,7 +53884,7 @@ export type GetGohighlevelFunnelTrackingData = {
 
 export type GetGohighlevelFunnelTrackingResponse = (GohighlevelFunnelTracking);
 
-export type GetGohighlevelFunnelTrackingError = (ErrorResponse | unknown);
+export type GetGohighlevelFunnelTrackingError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type VerifyGohighlevelFunnelTrackingData = {
     body: {
@@ -53872,7 +53903,7 @@ export type VerifyGohighlevelFunnelTrackingData = {
 
 export type VerifyGohighlevelFunnelTrackingResponse = (GohighlevelFunnelTracking);
 
-export type VerifyGohighlevelFunnelTrackingError = (ErrorResponse | unknown);
+export type VerifyGohighlevelFunnelTrackingError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SendGohighlevelPastWonDealsData = {
     path: {
@@ -53899,7 +53930,7 @@ export type SendGohighlevelPastWonDealsResponse = ({
     remaining?: number;
 });
 
-export type SendGohighlevelPastWonDealsError = (ErrorResponse | unknown);
+export type SendGohighlevelPastWonDealsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetSalesforceSettingsData = {
     path: {
@@ -53911,7 +53942,7 @@ export type GetSalesforceSettingsResponse = ({
     account?: SalesforceSettings;
 });
 
-export type GetSalesforceSettingsError = (ErrorResponse | unknown);
+export type GetSalesforceSettingsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateSalesforceSettingsData = {
     body: {
@@ -53950,7 +53981,7 @@ export type UpdateSalesforceSettingsResponse = ({
     account?: SalesforceSettings;
 });
 
-export type UpdateSalesforceSettingsError = (ErrorResponse | unknown);
+export type UpdateSalesforceSettingsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SearchCrmContactsData = {
     path: {
@@ -53993,7 +54024,7 @@ export type SearchCrmContactsResponse = ({
     nextCursor: (string) | null;
 });
 
-export type SearchCrmContactsError = (ErrorResponse);
+export type SearchCrmContactsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type CreateCrmContactData = {
     body: (CrmContactInput & {
@@ -54014,7 +54045,7 @@ export type CreateCrmContactResponse = ({
     contact: CrmContact;
 });
 
-export type CreateCrmContactError = (ErrorResponse);
+export type CreateCrmContactError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetCrmContactData = {
     path: {
@@ -54043,7 +54074,7 @@ export type GetCrmContactResponse = ({
     contact: CrmContact;
 });
 
-export type GetCrmContactError = (ErrorResponse);
+export type GetCrmContactError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type UpdateCrmContactData = {
     body: CrmContactInput;
@@ -54063,7 +54094,7 @@ export type UpdateCrmContactResponse = ({
     contact: CrmContact;
 });
 
-export type UpdateCrmContactError = (ErrorResponse);
+export type UpdateCrmContactError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type CreateCrmActivityData = {
     body: {
@@ -54098,7 +54129,7 @@ export type CreateCrmActivityResponse = ({
     activity: CrmActivity;
 });
 
-export type CreateCrmActivityError = (ErrorResponse);
+export type CreateCrmActivityError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListCrmDealsData = {
     path: {
@@ -54140,7 +54171,7 @@ export type ListCrmDealsResponse = ({
     nextCursor: (string) | null;
 });
 
-export type ListCrmDealsError = (ErrorResponse);
+export type ListCrmDealsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetCrmDealData = {
     path: {
@@ -54169,7 +54200,7 @@ export type GetCrmDealResponse = ({
     deal: CrmDeal;
 });
 
-export type GetCrmDealError = (ErrorResponse);
+export type GetCrmDealError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type UpdateCrmDealData = {
     body: {
@@ -54206,7 +54237,7 @@ export type UpdateCrmDealResponse = ({
     deal: CrmDeal;
 });
 
-export type UpdateCrmDealError = (ErrorResponse);
+export type UpdateCrmDealError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListCrmOwnersData = {
     path: {
@@ -54236,7 +54267,7 @@ export type ListCrmOwnersResponse = ({
     nextCursor: (string) | null;
 });
 
-export type ListCrmOwnersError = (ErrorResponse);
+export type ListCrmOwnersError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetStripeSettingsData = {
     path: {
@@ -54248,7 +54279,7 @@ export type GetStripeSettingsResponse = ({
     account?: StripeSettings;
 });
 
-export type GetStripeSettingsError = (ErrorResponse | unknown);
+export type GetStripeSettingsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateStripeSettingsData = {
     body: {
@@ -54267,7 +54298,7 @@ export type UpdateStripeSettingsResponse = ({
     account?: StripeSettings;
 });
 
-export type UpdateStripeSettingsError = (ErrorResponse | unknown);
+export type UpdateStripeSettingsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetStoreSettingsData = {
     path: {
@@ -54279,7 +54310,7 @@ export type GetStoreSettingsResponse = ({
     account?: StoreSettings;
 });
 
-export type GetStoreSettingsError = (ErrorResponse | unknown);
+export type GetStoreSettingsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateStoreSettingsData = {
     body: {
@@ -54298,7 +54329,7 @@ export type UpdateStoreSettingsResponse = ({
     account?: StoreSettings;
 });
 
-export type UpdateStoreSettingsError = (ErrorResponse | unknown);
+export type UpdateStoreSettingsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetPaddleSettingsData = {
     path: {
@@ -54310,7 +54341,7 @@ export type GetPaddleSettingsResponse = ({
     account?: SalesSettings;
 });
 
-export type GetPaddleSettingsError = (ErrorResponse | unknown);
+export type GetPaddleSettingsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdatePaddleSettingsData = {
     body: {
@@ -54329,7 +54360,7 @@ export type UpdatePaddleSettingsResponse = ({
     account?: SalesSettings;
 });
 
-export type UpdatePaddleSettingsError = (ErrorResponse | unknown);
+export type UpdatePaddleSettingsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWhopSettingsData = {
     path: {
@@ -54341,7 +54372,7 @@ export type GetWhopSettingsResponse = ({
     account?: SalesSettings;
 });
 
-export type GetWhopSettingsError = (ErrorResponse | unknown);
+export type GetWhopSettingsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateWhopSettingsData = {
     body: {
@@ -54360,7 +54391,7 @@ export type UpdateWhopSettingsResponse = ({
     account?: SalesSettings;
 });
 
-export type UpdateWhopSettingsError = (ErrorResponse | unknown);
+export type UpdateWhopSettingsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetChargebeeSettingsData = {
     path: {
@@ -54372,7 +54403,7 @@ export type GetChargebeeSettingsResponse = ({
     account?: SalesSettings;
 });
 
-export type GetChargebeeSettingsError = (ErrorResponse | unknown);
+export type GetChargebeeSettingsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateChargebeeSettingsData = {
     body: {
@@ -54391,7 +54422,7 @@ export type UpdateChargebeeSettingsResponse = ({
     account?: SalesSettings;
 });
 
-export type UpdateChargebeeSettingsError = (ErrorResponse | unknown);
+export type UpdateChargebeeSettingsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetSlackSettingsData = {
     path: {
@@ -54417,7 +54448,7 @@ export type GetSlackSettingsResponse = ({
     };
 });
 
-export type GetSlackSettingsError = (ErrorResponse | unknown);
+export type GetSlackSettingsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateSlackSettingsData = {
     body: {
@@ -54441,7 +54472,7 @@ export type UpdateSlackSettingsData = {
 
 export type UpdateSlackSettingsResponse = (unknown);
 
-export type UpdateSlackSettingsError = (ErrorResponse | unknown);
+export type UpdateSlackSettingsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetBlueskySettingsData = {
     path: {
@@ -54453,7 +54484,7 @@ export type GetBlueskySettingsResponse = ({
     defaultLangs?: Array<(string)> | null;
 });
 
-export type GetBlueskySettingsError = (ErrorResponse | unknown);
+export type GetBlueskySettingsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateBlueskySettingsData = {
     body: {
@@ -54466,7 +54497,7 @@ export type UpdateBlueskySettingsData = {
 
 export type UpdateBlueskySettingsResponse = (unknown);
 
-export type UpdateBlueskySettingsError = (ErrorResponse | unknown);
+export type UpdateBlueskySettingsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetDiscordSettingsData = {
     path: {
@@ -54517,7 +54548,7 @@ export type GetDiscordSettingsResponse = ({
     };
 });
 
-export type GetDiscordSettingsError = (unknown | ErrorResponse);
+export type GetDiscordSettingsError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateDiscordSettingsData = {
     body: {
@@ -54556,7 +54587,7 @@ export type UpdateDiscordSettingsResponse = ({
     };
 });
 
-export type UpdateDiscordSettingsError = (unknown | ErrorResponse);
+export type UpdateDiscordSettingsError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetDiscordChannelsData = {
     path: {
@@ -54581,7 +54612,7 @@ export type GetDiscordChannelsResponse = ({
     }>;
 });
 
-export type GetDiscordChannelsError = (unknown | ErrorResponse);
+export type GetDiscordChannelsError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListSlackMembersData = {
     path: {
@@ -54617,7 +54648,7 @@ export type ListSlackMembersResponse = ({
     }>;
 });
 
-export type ListSlackMembersError = (ErrorResponse | unknown);
+export type ListSlackMembersError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SendDiscordDirectMessageData = {
     body: {
@@ -54681,7 +54712,7 @@ export type SendDiscordDirectMessageResponse = ({
     };
 });
 
-export type SendDiscordDirectMessageError = (unknown | ErrorResponse);
+export type SendDiscordDirectMessageError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListDiscordGuildRolesData = {
     path: {
@@ -54729,7 +54760,7 @@ export type ListDiscordGuildRolesResponse = ({
     }>;
 });
 
-export type ListDiscordGuildRolesError = (unknown | ErrorResponse);
+export type ListDiscordGuildRolesError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateDiscordGuildRoleData = {
     body: {
@@ -54769,7 +54800,7 @@ export type CreateDiscordGuildRoleResponse = ({
     data?: DiscordRole;
 });
 
-export type CreateDiscordGuildRoleError = (unknown | ErrorResponse);
+export type CreateDiscordGuildRoleError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type EditDiscordGuildRoleData = {
     body: {
@@ -54804,7 +54835,7 @@ export type EditDiscordGuildRoleResponse = ({
     data?: DiscordRole;
 });
 
-export type EditDiscordGuildRoleError = (unknown | ErrorResponse);
+export type EditDiscordGuildRoleError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteDiscordGuildRoleData = {
     path: {
@@ -54829,7 +54860,7 @@ export type DeleteDiscordGuildRoleResponse = ({
     success?: boolean;
 });
 
-export type DeleteDiscordGuildRoleError = (unknown | ErrorResponse);
+export type DeleteDiscordGuildRoleError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListDiscordGuildMembersData = {
     path: {
@@ -54859,7 +54890,7 @@ export type ListDiscordGuildMembersResponse = ({
     };
 });
 
-export type ListDiscordGuildMembersError = (unknown | ErrorResponse);
+export type ListDiscordGuildMembersError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SearchDiscordGuildMembersData = {
     path: {
@@ -54879,7 +54910,7 @@ export type SearchDiscordGuildMembersResponse = ({
     data?: Array<DiscordGuildMember>;
 });
 
-export type SearchDiscordGuildMembersError = (unknown | ErrorResponse);
+export type SearchDiscordGuildMembersError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetDiscordGuildMemberData = {
     path: {
@@ -54898,7 +54929,7 @@ export type GetDiscordGuildMemberResponse = ({
     data?: DiscordGuildMember;
 });
 
-export type GetDiscordGuildMemberError = (ErrorResponse | unknown);
+export type GetDiscordGuildMemberError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type AddDiscordMemberRoleData = {
     path: {
@@ -54922,7 +54953,7 @@ export type AddDiscordMemberRoleResponse = ({
     roleId?: string;
 });
 
-export type AddDiscordMemberRoleError = (unknown | ErrorResponse);
+export type AddDiscordMemberRoleError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RemoveDiscordMemberRoleData = {
     path: {
@@ -54943,7 +54974,7 @@ export type RemoveDiscordMemberRoleResponse = ({
     roleId?: string;
 });
 
-export type RemoveDiscordMemberRoleError = (unknown | ErrorResponse);
+export type RemoveDiscordMemberRoleError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteDiscordMessageData = {
     path: {
@@ -54968,7 +54999,7 @@ export type DeleteDiscordMessageResponse = ({
     success?: boolean;
 });
 
-export type DeleteDiscordMessageError = (unknown | ErrorResponse);
+export type DeleteDiscordMessageError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CrosspostDiscordMessageData = {
     path: {
@@ -54998,7 +55029,7 @@ export type CrosspostDiscordMessageResponse = ({
     };
 });
 
-export type CrosspostDiscordMessageError = (unknown | ErrorResponse);
+export type CrosspostDiscordMessageError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateDiscordThreadData = {
     body: {
@@ -55039,7 +55070,7 @@ export type CreateDiscordThreadResponse = ({
     };
 });
 
-export type CreateDiscordThreadError = (unknown | ErrorResponse);
+export type CreateDiscordThreadError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListDiscordPinnedMessagesData = {
     path: {
@@ -55074,7 +55105,7 @@ export type ListDiscordPinnedMessagesResponse = ({
     }>;
 });
 
-export type ListDiscordPinnedMessagesError = (unknown | ErrorResponse);
+export type ListDiscordPinnedMessagesError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type PinDiscordMessageData = {
     path: {
@@ -55093,7 +55124,7 @@ export type PinDiscordMessageResponse = ({
     messageId?: string;
 });
 
-export type PinDiscordMessageError = (unknown | ErrorResponse);
+export type PinDiscordMessageError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UnpinDiscordMessageData = {
     path: {
@@ -55112,7 +55143,7 @@ export type UnpinDiscordMessageResponse = ({
     messageId?: string;
 });
 
-export type UnpinDiscordMessageError = (unknown | ErrorResponse);
+export type UnpinDiscordMessageError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListDiscordScheduledEventsData = {
     path: {
@@ -55131,7 +55162,7 @@ export type ListDiscordScheduledEventsResponse = ({
     data?: Array<DiscordScheduledEvent>;
 });
 
-export type ListDiscordScheduledEventsError = (unknown | ErrorResponse);
+export type ListDiscordScheduledEventsError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateDiscordScheduledEventData = {
     body: {
@@ -55178,7 +55209,7 @@ export type CreateDiscordScheduledEventResponse = ({
     data?: DiscordScheduledEvent;
 });
 
-export type CreateDiscordScheduledEventError = (unknown | ErrorResponse);
+export type CreateDiscordScheduledEventError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetDiscordScheduledEventData = {
     path: {
@@ -55194,7 +55225,7 @@ export type GetDiscordScheduledEventResponse = ({
     data?: DiscordScheduledEvent;
 });
 
-export type GetDiscordScheduledEventError = (ErrorResponse | unknown);
+export type GetDiscordScheduledEventError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateDiscordScheduledEventData = {
     body: {
@@ -55223,7 +55254,7 @@ export type UpdateDiscordScheduledEventResponse = ({
     data?: DiscordScheduledEvent;
 });
 
-export type UpdateDiscordScheduledEventError = (unknown | ErrorResponse);
+export type UpdateDiscordScheduledEventError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteDiscordScheduledEventData = {
     path: {
@@ -55243,7 +55274,7 @@ export type DeleteDiscordScheduledEventResponse = ({
     deleted?: string;
 });
 
-export type DeleteDiscordScheduledEventError = (ErrorResponse | unknown);
+export type DeleteDiscordScheduledEventError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListQueueSlotsData = {
     query: {
@@ -55267,7 +55298,7 @@ export type ListQueueSlotsResponse = ((QueueSlotsResponse | {
     count?: number;
 }));
 
-export type ListQueueSlotsError = (unknown | ErrorResponse);
+export type ListQueueSlotsError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateQueueSlotData = {
     body: {
@@ -55294,7 +55325,7 @@ export type CreateQueueSlotResponse = ({
     nextSlots?: Array<(string)>;
 });
 
-export type CreateQueueSlotError = (unknown | ErrorResponse);
+export type CreateQueueSlotError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateQueueSlotData = {
     body: {
@@ -55323,7 +55354,7 @@ export type UpdateQueueSlotData = {
 
 export type UpdateQueueSlotResponse = (QueueUpdateResponse);
 
-export type UpdateQueueSlotError = (unknown | ErrorResponse);
+export type UpdateQueueSlotError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteQueueSlotData = {
     query: {
@@ -55337,7 +55368,7 @@ export type DeleteQueueSlotData = {
 
 export type DeleteQueueSlotResponse = (QueueDeleteResponse);
 
-export type DeleteQueueSlotError = (unknown | ErrorResponse);
+export type DeleteQueueSlotError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type PreviewQueueData = {
     query: {
@@ -55352,7 +55383,7 @@ export type PreviewQueueData = {
 
 export type PreviewQueueResponse = (QueuePreviewResponse);
 
-export type PreviewQueueError = (unknown | ErrorResponse);
+export type PreviewQueueError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetNextQueueSlotData = {
     query: {
@@ -55366,7 +55397,7 @@ export type GetNextQueueSlotData = {
 
 export type GetNextQueueSlotResponse = (QueueNextSlotResponse);
 
-export type GetNextQueueSlotError = (unknown | ErrorResponse);
+export type GetNextQueueSlotError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWebhookSettingsResponse = ({
     webhooks?: Array<Webhook>;
@@ -55379,7 +55410,7 @@ export type GetWebhookSettingsError = (ErrorResponse | {
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateWebhookSettingsData = {
     body: {
@@ -55442,7 +55473,7 @@ export type CreateWebhookSettingsError = (unknown | ErrorResponse | {
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateWebhookSettingsData = {
     body: {
@@ -55527,7 +55558,7 @@ export type UpdateWebhookSettingsError = (unknown | ErrorResponse | {
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteWebhookSettingsData = {
     query?: {
@@ -55554,7 +55585,7 @@ export type DeleteWebhookSettingsError = (unknown | ErrorResponse | {
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWebhookLogsData = {
     query?: {
@@ -55618,7 +55649,7 @@ export type GetWebhookLogsError = (unknown | ErrorResponse | {
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RedeliverWebhookEventData = {
     body: {
@@ -55645,7 +55676,7 @@ export type RedeliverWebhookEventError = (unknown | ErrorResponse | {
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
-} | {
+} | (ApiKeyRateLimitError | ErrorResponse) | {
     success?: boolean;
     message?: string;
 });
@@ -55675,7 +55706,7 @@ export type TestWebhookError = (unknown | ErrorResponse | {
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
-} | {
+} | (ApiKeyRateLimitError | ErrorResponse) | {
     success?: boolean;
     message?: string;
 });
@@ -55832,7 +55863,7 @@ export type ListLogsResponse = ({
     };
 });
 
-export type ListLogsError = (unknown | ErrorResponse);
+export type ListLogsError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListEmailThreadsData = {
     query: {
@@ -55886,7 +55917,7 @@ export type ListEmailThreadsResponse = ({
     meta?: EmailListMeta;
 });
 
-export type ListEmailThreadsError = (ErrorResponse);
+export type ListEmailThreadsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetEmailThreadData = {
     path: {
@@ -55912,7 +55943,7 @@ export type GetEmailThreadResponse = ({
 
 export type GetEmailThreadError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateEmailThreadData = {
     body: EmailMessagePatch;
@@ -55927,7 +55958,7 @@ export type UpdateEmailThreadResponse = ({
 
 export type UpdateEmailThreadError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListEmailMessagesData = {
     query: {
@@ -55960,7 +55991,7 @@ export type ListEmailMessagesResponse = ({
     meta?: EmailListMeta;
 });
 
-export type ListEmailMessagesError = (ErrorResponse);
+export type ListEmailMessagesError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type SendEmailMessageData = {
     body: SendEmailRequest;
@@ -56046,7 +56077,7 @@ export type SendEmailMessageError = (ErrorResponse | {
          */
         effective_account_limit?: number;
     };
-});
+} | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListScheduledEmailsData = {
     query: {
@@ -56068,7 +56099,7 @@ export type ListScheduledEmailsResponse = ({
     pagination?: CursorPagination;
 });
 
-export type ListScheduledEmailsError = (ErrorResponse);
+export type ListScheduledEmailsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetScheduledEmailData = {
     path: {
@@ -56088,7 +56119,7 @@ export type GetScheduledEmailResponse = ({
 
 export type GetScheduledEmailError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CancelScheduledEmailData = {
     path: {
@@ -56108,7 +56139,7 @@ export type CancelScheduledEmailResponse = ({
 
 export type CancelScheduledEmailError = (ErrorResponse | {
     error?: string;
-} | unknown);
+} | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetEmailMessageData = {
     path: {
@@ -56140,7 +56171,7 @@ export type GetEmailMessageResponse = ({
 
 export type GetEmailMessageError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateEmailMessageData = {
     body: EmailMessagePatch;
@@ -56155,7 +56186,7 @@ export type UpdateEmailMessageResponse = ({
 
 export type UpdateEmailMessageError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type TrashEmailMessageData = {
     path: {
@@ -56178,7 +56209,7 @@ export type TrashEmailMessageResponse = ({
 
 export type TrashEmailMessageError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ReplyEmailMessageData = {
     body: (SendEmailRequest & {
@@ -56275,7 +56306,7 @@ export type ReplyEmailMessageError = (ErrorResponse | {
     };
 } | {
     error?: string;
-});
+} | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ForwardEmailMessageData = {
     body: ForwardEmailRequest;
@@ -56364,7 +56395,7 @@ export type ForwardEmailMessageError = (ErrorResponse | {
     };
 } | {
     error?: string;
-});
+} | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListEmailDraftsData = {
     query: {
@@ -56385,7 +56416,7 @@ export type ListEmailDraftsResponse = ({
 
 export type ListEmailDraftsError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateEmailDraftData = {
     body: CreateEmailDraftRequest;
@@ -56412,7 +56443,7 @@ export type CreateEmailDraftResponse = ({
 
 export type CreateEmailDraftError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetEmailDraftData = {
     path: {
@@ -56432,7 +56463,7 @@ export type GetEmailDraftResponse = ({
 
 export type GetEmailDraftError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateEmailDraftData = {
     body: UpdateEmailDraftRequest;
@@ -56453,7 +56484,7 @@ export type UpdateEmailDraftResponse = ({
 
 export type UpdateEmailDraftError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteEmailDraftData = {
     path: {
@@ -56476,7 +56507,7 @@ export type DeleteEmailDraftResponse = ({
 
 export type DeleteEmailDraftError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SendEmailDraftData = {
     body: {
@@ -56577,7 +56608,7 @@ export type SendEmailDraftError = (ErrorResponse | {
     };
 } | {
     error?: string;
-});
+} | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListEmailFoldersData = {
     query: {
@@ -56600,7 +56631,7 @@ export type ListEmailFoldersResponse = ({
     asOf?: string;
 });
 
-export type ListEmailFoldersError = (ErrorResponse);
+export type ListEmailFoldersError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DiscoverImapSettingsData = {
     body: {
@@ -56612,7 +56643,7 @@ export type DiscoverImapSettingsResponse = ({
     data?: ImapDiscovery;
 });
 
-export type DiscoverImapSettingsError = (ErrorResponse);
+export type DiscoverImapSettingsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateImapAccountData = {
     body: {
@@ -56670,7 +56701,7 @@ export type CreateImapAccountData = {
 
 export type CreateImapAccountResponse = (ImapConnectResult);
 
-export type CreateImapAccountError = (ErrorResponse);
+export type CreateImapAccountError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListEmailLabelsData = {
     query: {
@@ -56685,7 +56716,7 @@ export type ListEmailLabelsResponse = ({
     data?: Array<EmailLabel>;
 });
 
-export type ListEmailLabelsError = (ErrorResponse);
+export type ListEmailLabelsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateEmailLabelData = {
     body: {
@@ -56705,7 +56736,7 @@ export type CreateEmailLabelResponse = ({
     data?: EmailLabel;
 });
 
-export type CreateEmailLabelError = (ErrorResponse);
+export type CreateEmailLabelError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListEmailSendAsData = {
     query: {
@@ -56730,7 +56761,7 @@ export type ListEmailSendAsResponse = ({
     };
 });
 
-export type ListEmailSendAsError = (ErrorResponse);
+export type ListEmailSendAsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeclareEmailSendAsData = {
     body: {
@@ -56744,7 +56775,7 @@ export type DeclareEmailSendAsResponse = ({
     data?: EmailSendAs;
 });
 
-export type DeclareEmailSendAsError = (ErrorResponse);
+export type DeclareEmailSendAsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteEmailSendAsData = {
     path: {
@@ -56767,7 +56798,7 @@ export type DeleteEmailSendAsResponse = ({
 
 export type DeleteEmailSendAsError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListEmailSharedMailboxesData = {
     query: {
@@ -56782,7 +56813,7 @@ export type ListEmailSharedMailboxesResponse = ({
     data?: Array<EmailSharedMailbox>;
 });
 
-export type ListEmailSharedMailboxesError = (ErrorResponse);
+export type ListEmailSharedMailboxesError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type AddEmailSharedMailboxData = {
     body: {
@@ -56799,7 +56830,7 @@ export type AddEmailSharedMailboxResponse = ({
     data?: EmailSharedMailbox;
 });
 
-export type AddEmailSharedMailboxError = (ErrorResponse);
+export type AddEmailSharedMailboxError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListEmailSignaturesData = {
     query?: {
@@ -56811,7 +56842,7 @@ export type ListEmailSignaturesResponse = ({
     data?: Array<EmailSignature>;
 });
 
-export type ListEmailSignaturesError = (ErrorResponse);
+export type ListEmailSignaturesError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateEmailSignatureData = {
     body: {
@@ -56827,7 +56858,7 @@ export type CreateEmailSignatureResponse = ({
     data?: EmailSignature;
 });
 
-export type CreateEmailSignatureError = (ErrorResponse);
+export type CreateEmailSignatureError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ImportEmailSignaturesData = {
     query: {
@@ -56842,7 +56873,7 @@ export type ImportEmailSignaturesResponse = ({
     data?: Array<EmailSignature>;
 });
 
-export type ImportEmailSignaturesError = (ErrorResponse);
+export type ImportEmailSignaturesError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetEmailSignatureData = {
     path: {
@@ -56856,7 +56887,7 @@ export type GetEmailSignatureResponse = ({
 
 export type GetEmailSignatureError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateEmailSignatureData = {
     body: {
@@ -56876,7 +56907,7 @@ export type UpdateEmailSignatureResponse = ({
 
 export type UpdateEmailSignatureError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteEmailSignatureData = {
     path: {
@@ -56893,7 +56924,7 @@ export type DeleteEmailSignatureResponse = ({
 
 export type DeleteEmailSignatureError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteEmailLabelData = {
     path: {
@@ -56916,7 +56947,7 @@ export type DeleteEmailLabelResponse = ({
 
 export type DeleteEmailLabelError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DownloadEmailAttachmentData = {
     path: {
@@ -56935,7 +56966,7 @@ export type DownloadEmailAttachmentResponse = ((Blob | File));
 
 export type DownloadEmailAttachmentError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListCalendarsData = {
     query: {
@@ -56950,7 +56981,7 @@ export type ListCalendarsResponse = ({
     data?: Array<Calendar>;
 });
 
-export type ListCalendarsError = (ErrorResponse);
+export type ListCalendarsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListCalendarEventsData = {
     query: {
@@ -57007,7 +57038,7 @@ export type ListCalendarEventsResponse = ({
     coveredTo?: string;
 });
 
-export type ListCalendarEventsError = (ErrorResponse);
+export type ListCalendarEventsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type CreateCalendarEventData = {
     body: CreateCalendarEventRequest;
@@ -57017,7 +57048,7 @@ export type CreateCalendarEventResponse = ({
     data?: CalendarEvent;
 });
 
-export type CreateCalendarEventError = (ErrorResponse);
+export type CreateCalendarEventError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetCalendarEventData = {
     path: {
@@ -57042,7 +57073,7 @@ export type GetCalendarEventResponse = ({
 
 export type GetCalendarEventError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateCalendarEventData = {
     body: ({
@@ -57063,7 +57094,7 @@ export type UpdateCalendarEventResponse = ({
 
 export type UpdateCalendarEventError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteCalendarEventData = {
     path: {
@@ -57094,7 +57125,7 @@ export type DeleteCalendarEventResponse = ({
 
 export type DeleteCalendarEventError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListCalendarEventInstancesData = {
     path: {
@@ -57130,7 +57161,7 @@ export type ListCalendarEventInstancesResponse = ({
 
 export type ListCalendarEventInstancesError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RsvpCalendarEventData = {
     body: {
@@ -57157,7 +57188,7 @@ export type RsvpCalendarEventResponse = ({
 
 export type RsvpCalendarEventError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CalendarFreeBusyData = {
     body: {
@@ -57207,7 +57238,7 @@ export type CalendarFreeBusyResponse = ({
     }>;
 });
 
-export type CalendarFreeBusyError = (ErrorResponse);
+export type CalendarFreeBusyError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CalendarAvailabilityData = {
     body: {
@@ -57245,7 +57276,7 @@ export type CalendarAvailabilityResponse = ({
     };
 });
 
-export type CalendarAvailabilityError = (ErrorResponse);
+export type CalendarAvailabilityError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListFilesData = {
     query: {
@@ -57274,7 +57305,7 @@ export type ListFilesResponse = ({
     };
 });
 
-export type ListFilesError = (ErrorResponse);
+export type ListFilesError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UploadFileData = {
     body: {
@@ -57297,7 +57328,7 @@ export type UploadFileResponse = ({
     data?: FileItem;
 });
 
-export type UploadFileError = (ErrorResponse);
+export type UploadFileError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateFolderData = {
     body: {
@@ -57311,7 +57342,7 @@ export type CreateFolderResponse = ({
     data?: FileItem;
 });
 
-export type CreateFolderError = (ErrorResponse);
+export type CreateFolderError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateFilePickerSessionData = {
     body: {
@@ -57344,7 +57375,7 @@ export type CreateFilePickerSessionResponse = ({
 
 export type CreateFilePickerSessionError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetFileData = {
     path: {
@@ -57364,7 +57395,7 @@ export type GetFileResponse = ({
 
 export type GetFileError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateFileData = {
     body: {
@@ -57383,7 +57414,7 @@ export type UpdateFileResponse = ({
 
 export type UpdateFileError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type TrashFileData = {
     path: {
@@ -57409,7 +57440,7 @@ export type TrashFileResponse = ({
 
 export type TrashFileError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DownloadFileData = {
     path: {
@@ -57427,7 +57458,7 @@ export type DownloadFileResponse = ((Blob | File));
 
 export type DownloadFileError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetFileShareLinkData = {
     path: {
@@ -57447,7 +57478,7 @@ export type GetFileShareLinkResponse = ({
 
 export type GetFileShareLinkError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type StartMicrosoftAdminConsentData = {
     query: {
@@ -57467,7 +57498,7 @@ export type StartMicrosoftAdminConsentResponse = ({
 
 export type StartMicrosoftAdminConsentError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateGoogleOrgConnectionData = {
     body: {
@@ -57495,7 +57526,7 @@ export type CreateGoogleOrgConnectionResponse = ({
     data?: OrgConnection;
 });
 
-export type CreateGoogleOrgConnectionError = (ErrorResponse);
+export type CreateGoogleOrgConnectionError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateMicrosoftOrgConnectionData = {
     body: {
@@ -57516,7 +57547,7 @@ export type CreateMicrosoftOrgConnectionResponse = ({
     data?: OrgConnection;
 });
 
-export type CreateMicrosoftOrgConnectionError = (ErrorResponse);
+export type CreateMicrosoftOrgConnectionError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListOrgConnectionsData = {
     query?: {
@@ -57531,7 +57562,7 @@ export type ListOrgConnectionsResponse = ({
     data?: Array<OrgConnection>;
 });
 
-export type ListOrgConnectionsError = (ErrorResponse);
+export type ListOrgConnectionsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetOrgConnectionData = {
     path: {
@@ -57545,7 +57576,7 @@ export type GetOrgConnectionResponse = ({
 
 export type GetOrgConnectionError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateOrgConnectionData = {
     body: {
@@ -57563,7 +57594,7 @@ export type UpdateOrgConnectionResponse = ({
 
 export type UpdateOrgConnectionError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteOrgConnectionData = {
     path: {
@@ -57580,7 +57611,7 @@ export type DeleteOrgConnectionResponse = ({
 
 export type DeleteOrgConnectionError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type VerifyOrgConnectionData = {
     body?: {
@@ -57600,7 +57631,7 @@ export type VerifyOrgConnectionResponse = ({
 
 export type VerifyOrgConnectionError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListOrgConnectionUsersData = {
     path: {
@@ -57624,7 +57655,7 @@ export type ListOrgConnectionUsersResponse = ({
 
 export type ListOrgConnectionUsersError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type AddOrgConnectionMailboxData = {
     body: {
@@ -57655,7 +57686,7 @@ export type AddOrgConnectionMailboxResponse = ({
 
 export type AddOrgConnectionMailboxError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListInboxConversationsData = {
     query?: {
@@ -57858,7 +57889,7 @@ export type ListInboxConversationsResponse = ({
     };
 });
 
-export type ListInboxConversationsError = (ErrorResponse | unknown);
+export type ListInboxConversationsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateInboxConversationData = {
     body: {
@@ -58098,10 +58129,10 @@ export type CreateInboxConversationError = (({
 } | ({
     error?: string;
     code?: 'DM_NOT_ALLOWED';
-} | WhatsAppTemplateLookupError) | ({
+} | WhatsAppTemplateLookupError) | (({
     error?: string;
     code?: 'rate_limited' | 'new_contact_limit';
-} | WhatsAppTemplateLookupError) | (ErrorResponse | WhatsAppTemplateLookupError) | WhatsAppTemplateLookupError);
+} | WhatsAppTemplateLookupError) | ApiKeyRateLimitError) | (ErrorResponse | WhatsAppTemplateLookupError) | WhatsAppTemplateLookupError);
 
 export type GetInboxUnreadCountData = {
     query?: {
@@ -58150,7 +58181,7 @@ export type GetInboxUnreadCountResponse = ({
     };
 });
 
-export type GetInboxUnreadCountError = (ErrorResponse | unknown);
+export type GetInboxUnreadCountError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SearchInboxConversationsData = {
     query: {
@@ -58259,7 +58290,7 @@ export type SearchInboxConversationsResponse = ({
     };
 });
 
-export type SearchInboxConversationsError = (unknown | ErrorResponse);
+export type SearchInboxConversationsError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetInboxConversationData = {
     path: {
@@ -58342,7 +58373,7 @@ export type GetInboxConversationResponse = ({
     };
 });
 
-export type GetInboxConversationError = (ErrorResponse | unknown);
+export type GetInboxConversationError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateInboxConversationData = {
     body: {
@@ -58371,7 +58402,7 @@ export type UpdateInboxConversationResponse = ({
     };
 });
 
-export type UpdateInboxConversationError = (ErrorResponse | unknown);
+export type UpdateInboxConversationError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteInboxConversationData = {
     path: {
@@ -58398,7 +58429,7 @@ export type DeleteInboxConversationResponse = ({
     };
 });
 
-export type DeleteInboxConversationError = (ErrorResponse | unknown);
+export type DeleteInboxConversationError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetInboxConversationMessagesData = {
     path: {
@@ -58646,7 +58677,7 @@ export type GetInboxConversationMessagesResponse = ({
     lastUpdated?: string;
 });
 
-export type GetInboxConversationMessagesError = (ErrorResponse | unknown);
+export type GetInboxConversationMessagesError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SendInboxMessageData = {
     body: {
@@ -59354,7 +59385,7 @@ export type SendInboxMessageError = ({
          */
         request_id?: string;
     };
-} | ErrorResponse | BalanceRequiredError | (ErrorResponse | WhatsAppTemplateLookupError) | unknown | WhatsAppTemplateLookupError);
+} | ErrorResponse | BalanceRequiredError | ((ErrorResponse | WhatsAppTemplateLookupError) | ApiKeyRateLimitError) | unknown | (ErrorResponse | WhatsAppTemplateLookupError) | WhatsAppTemplateLookupError);
 
 export type GetWhatsAppMediaData = {
     path: {
@@ -59373,7 +59404,7 @@ export type GetWhatsAppMediaData = {
 
 export type GetWhatsAppMediaResponse = ((Blob | File));
 
-export type GetWhatsAppMediaError = (unknown | ErrorResponse);
+export type GetWhatsAppMediaError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type EditInboxMessageData = {
     body: {
@@ -59416,7 +59447,7 @@ export type EditInboxMessageResponse = ({
     };
 });
 
-export type EditInboxMessageError = (unknown | ErrorResponse);
+export type EditInboxMessageError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteInboxMessageData = {
     path: {
@@ -59441,7 +59472,7 @@ export type DeleteInboxMessageResponse = ({
     success?: boolean;
 });
 
-export type DeleteInboxMessageError = (unknown | ErrorResponse);
+export type DeleteInboxMessageError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SendTypingIndicatorData = {
     body: {
@@ -59462,7 +59493,7 @@ export type SendTypingIndicatorResponse = ({
     success?: boolean;
 });
 
-export type SendTypingIndicatorError = (ErrorResponse | unknown);
+export type SendTypingIndicatorError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SetConversationThreadControlData = {
     body: {
@@ -59506,7 +59537,7 @@ export type SetConversationThreadControlResponse = ({
     };
 });
 
-export type SetConversationThreadControlError = (ErrorResponse | unknown);
+export type SetConversationThreadControlError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetMessengerContactData = {
     path: {
@@ -59540,7 +59571,7 @@ export type GetMessengerContactResponse = ({
     };
 });
 
-export type GetMessengerContactError = (ErrorResponse | unknown);
+export type GetMessengerContactError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type AcceptConversationRequestData = {
     body: {
@@ -59568,7 +59599,7 @@ export type AcceptConversationRequestResponse = ({
     };
 });
 
-export type AcceptConversationRequestError = (ErrorResponse | unknown);
+export type AcceptConversationRequestError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListInboxLabelsData = {
     query: {
@@ -59589,7 +59620,7 @@ export type ListInboxLabelsResponse = ({
     }>;
 });
 
-export type ListInboxLabelsError = (ErrorResponse | unknown);
+export type ListInboxLabelsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateInboxLabelData = {
     body: {
@@ -59614,7 +59645,7 @@ export type CreateInboxLabelResponse = ({
     };
 });
 
-export type CreateInboxLabelError = (ErrorResponse | unknown);
+export type CreateInboxLabelError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteInboxLabelData = {
     path: {
@@ -59635,7 +59666,7 @@ export type DeleteInboxLabelResponse = ({
     success?: boolean;
 });
 
-export type DeleteInboxLabelError = (ErrorResponse | unknown);
+export type DeleteInboxLabelError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListConversationLabelsData = {
     path: {
@@ -59662,7 +59693,7 @@ export type ListConversationLabelsResponse = ({
     }>;
 });
 
-export type ListConversationLabelsError = (ErrorResponse | unknown);
+export type ListConversationLabelsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type AddConversationLabelData = {
     body: {
@@ -59687,7 +59718,7 @@ export type AddConversationLabelResponse = ({
     success?: boolean;
 });
 
-export type AddConversationLabelError = (ErrorResponse | unknown);
+export type AddConversationLabelError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RemoveConversationLabelData = {
     path: {
@@ -59712,7 +59743,7 @@ export type RemoveConversationLabelResponse = ({
     success?: boolean;
 });
 
-export type RemoveConversationLabelError = (ErrorResponse | unknown);
+export type RemoveConversationLabelError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type MarkConversationReadData = {
     body: {
@@ -59737,7 +59768,7 @@ export type MarkConversationReadResponse = ({
     markedCount?: number;
 });
 
-export type MarkConversationReadError = (ErrorResponse | unknown);
+export type MarkConversationReadError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type AddMessageReactionData = {
     body: {
@@ -59774,7 +59805,7 @@ export type AddMessageReactionResponse = ({
     platformMessageId?: string;
 });
 
-export type AddMessageReactionError = (unknown | ErrorResponse);
+export type AddMessageReactionError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RemoveMessageReactionData = {
     path: {
@@ -59807,7 +59838,7 @@ export type RemoveMessageReactionResponse = ({
     platformMessageId?: string;
 });
 
-export type RemoveMessageReactionError = (unknown | ErrorResponse);
+export type RemoveMessageReactionError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UploadMediaDirectData = {
     body: {
@@ -59841,7 +59872,7 @@ export type UploadMediaDirectResponse = ({
     size?: number;
 });
 
-export type UploadMediaDirectError = (unknown | ErrorResponse);
+export type UploadMediaDirectError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetMessengerMenuData = {
     path: {
@@ -59855,7 +59886,7 @@ export type GetMessengerMenuResponse = ({
     }>;
 });
 
-export type GetMessengerMenuError = (unknown | ErrorResponse);
+export type GetMessengerMenuError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SetMessengerMenuData = {
     body: {
@@ -59873,7 +59904,7 @@ export type SetMessengerMenuData = {
 
 export type SetMessengerMenuResponse = (unknown);
 
-export type SetMessengerMenuError = (unknown | ErrorResponse);
+export type SetMessengerMenuError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteMessengerMenuData = {
     path: {
@@ -59883,7 +59914,7 @@ export type DeleteMessengerMenuData = {
 
 export type DeleteMessengerMenuResponse = (unknown);
 
-export type DeleteMessengerMenuError = (ErrorResponse);
+export type DeleteMessengerMenuError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetMessengerGetStartedData = {
     path: {
@@ -59902,7 +59933,7 @@ export type GetMessengerGetStartedResponse = ({
 
 export type GetMessengerGetStartedError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SetMessengerGetStartedData = {
     body: {
@@ -59922,7 +59953,7 @@ export type SetMessengerGetStartedResponse = ({
 
 export type SetMessengerGetStartedError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteMessengerGetStartedData = {
     path: {
@@ -59936,7 +59967,7 @@ export type DeleteMessengerGetStartedResponse = ({
 
 export type DeleteMessengerGetStartedError = (ErrorResponse | {
     error?: string;
-} | unknown);
+} | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetMessengerGreetingData = {
     path: {
@@ -59950,7 +59981,7 @@ export type GetMessengerGreetingResponse = ({
 
 export type GetMessengerGreetingError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SetMessengerGreetingData = {
     body: {
@@ -59970,7 +60001,7 @@ export type SetMessengerGreetingResponse = ({
 
 export type SetMessengerGreetingError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteMessengerGreetingData = {
     path: {
@@ -59984,7 +60015,7 @@ export type DeleteMessengerGreetingResponse = ({
 
 export type DeleteMessengerGreetingError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetMessengerIceBreakersData = {
     path: {
@@ -59998,7 +60029,7 @@ export type GetMessengerIceBreakersResponse = ({
 
 export type GetMessengerIceBreakersError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SetMessengerIceBreakersData = {
     body: {
@@ -60018,7 +60049,7 @@ export type SetMessengerIceBreakersResponse = ({
 
 export type SetMessengerIceBreakersError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteMessengerIceBreakersData = {
     path: {
@@ -60032,7 +60063,7 @@ export type DeleteMessengerIceBreakersResponse = ({
 
 export type DeleteMessengerIceBreakersError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetInstagramIceBreakersData = {
     path: {
@@ -60046,7 +60077,7 @@ export type GetInstagramIceBreakersResponse = ({
     }>;
 });
 
-export type GetInstagramIceBreakersError = (unknown | ErrorResponse);
+export type GetInstagramIceBreakersError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SetInstagramIceBreakersData = {
     body: {
@@ -60062,7 +60093,7 @@ export type SetInstagramIceBreakersData = {
 
 export type SetInstagramIceBreakersResponse = (unknown);
 
-export type SetInstagramIceBreakersError = (unknown | ErrorResponse);
+export type SetInstagramIceBreakersError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteInstagramIceBreakersData = {
     path: {
@@ -60072,7 +60103,7 @@ export type DeleteInstagramIceBreakersData = {
 
 export type DeleteInstagramIceBreakersResponse = (unknown);
 
-export type DeleteInstagramIceBreakersError = (ErrorResponse);
+export type DeleteInstagramIceBreakersError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetTelegramCommandsData = {
     path: {
@@ -60087,7 +60118,7 @@ export type GetTelegramCommandsResponse = ({
     }>;
 });
 
-export type GetTelegramCommandsError = (unknown | ErrorResponse);
+export type GetTelegramCommandsError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SetTelegramCommandsData = {
     body: {
@@ -60109,7 +60140,7 @@ export type SetTelegramCommandsData = {
 
 export type SetTelegramCommandsResponse = (unknown);
 
-export type SetTelegramCommandsError = (unknown | ErrorResponse);
+export type SetTelegramCommandsError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteTelegramCommandsData = {
     path: {
@@ -60119,7 +60150,7 @@ export type DeleteTelegramCommandsData = {
 
 export type DeleteTelegramCommandsResponse = (unknown);
 
-export type DeleteTelegramCommandsError = (ErrorResponse);
+export type DeleteTelegramCommandsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWechatServerConfigData = {
     path: {
@@ -60138,7 +60169,7 @@ export type GetWechatServerConfigResponse = ({
 
 export type GetWechatServerConfigError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetMessageAttachmentData = {
     path: {
@@ -60179,7 +60210,7 @@ export type GetMessageAttachmentResponse = ({
     refreshed?: boolean;
 });
 
-export type GetMessageAttachmentError = (unknown | ErrorResponse);
+export type GetMessageAttachmentError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListInboxCommentsData = {
     query?: {
@@ -60309,7 +60340,7 @@ export type ListInboxCommentsResponse = ({
     };
 });
 
-export type ListInboxCommentsError = (ErrorResponse | unknown);
+export type ListInboxCommentsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetInboxPostCommentsData = {
     path: {
@@ -60596,7 +60627,7 @@ export type GetInboxPostCommentsResponse = ({
     };
 });
 
-export type GetInboxPostCommentsError = (unknown | ErrorResponse);
+export type GetInboxPostCommentsError = (unknown | ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ReplyToInboxPostData = {
     body: {
@@ -60694,7 +60725,7 @@ export type ReplyToInboxPostError = ({
         authorUrn?: string;
         mentions?: Array<LinkedInMentionIssue>;
     };
-} | ErrorResponse | unknown);
+} | ErrorResponse | unknown | (ErrorResponse | ApiKeyRateLimitError));
 
 export type DeleteInboxCommentData = {
     path: {
@@ -60721,7 +60752,7 @@ export type DeleteInboxCommentResponse = ({
 
 export type DeleteInboxCommentError = ({
     error?: string;
-} | ErrorResponse | unknown);
+} | ErrorResponse | unknown | (ErrorResponse | ApiKeyRateLimitError));
 
 export type EditInboxCommentData = {
     body: {
@@ -60750,7 +60781,7 @@ export type EditInboxCommentResponse = ({
     platform?: string;
 });
 
-export type EditInboxCommentError = (unknown | ErrorResponse);
+export type EditInboxCommentError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SetCommentModerationData = {
     body: {
@@ -60782,7 +60813,7 @@ export type SetCommentModerationResponse = ({
     success?: boolean;
 });
 
-export type SetCommentModerationError = (unknown | ErrorResponse);
+export type SetCommentModerationError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type HideInboxCommentData = {
     body: {
@@ -60804,7 +60835,7 @@ export type HideInboxCommentResponse = ({
     platform?: string;
 });
 
-export type HideInboxCommentError = (unknown | ErrorResponse);
+export type HideInboxCommentError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UnhideInboxCommentData = {
     path: {
@@ -60823,7 +60854,7 @@ export type UnhideInboxCommentResponse = ({
     platform?: string;
 });
 
-export type UnhideInboxCommentError = (unknown | ErrorResponse);
+export type UnhideInboxCommentError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type PinInboxCommentData = {
     body: {
@@ -60845,7 +60876,7 @@ export type PinInboxCommentResponse = ({
     platform?: string;
 });
 
-export type PinInboxCommentError = (ErrorResponse | unknown);
+export type PinInboxCommentError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UnpinInboxCommentData = {
     path: {
@@ -60864,7 +60895,7 @@ export type UnpinInboxCommentResponse = ({
     platform?: string;
 });
 
-export type UnpinInboxCommentError = (ErrorResponse | unknown);
+export type UnpinInboxCommentError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type LikeInboxCommentData = {
     body: {
@@ -60906,7 +60937,7 @@ export type LikeInboxCommentResponse = ({
     platform?: string;
 });
 
-export type LikeInboxCommentError = (unknown | ErrorResponse);
+export type LikeInboxCommentError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UnlikeInboxCommentData = {
     path: {
@@ -60929,7 +60960,7 @@ export type UnlikeInboxCommentResponse = ({
     platform?: string;
 });
 
-export type UnlikeInboxCommentError = (unknown | ErrorResponse);
+export type UnlikeInboxCommentError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type LikePostData = {
     body: {
@@ -60976,7 +61007,7 @@ export type LikePostResponse = ({
     reactionType?: string;
 });
 
-export type LikePostError = (ErrorResponse | unknown);
+export type LikePostError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UnlikePostData = {
     path: {
@@ -61004,7 +61035,7 @@ export type UnlikePostResponse = ({
     liked?: boolean;
 });
 
-export type UnlikePostError = (ErrorResponse | unknown);
+export type UnlikePostError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SendPrivateReplyToCommentData = {
     body: {
@@ -61101,7 +61132,7 @@ export type SendPrivateReplyToCommentResponse = ({
     platform?: 'instagram' | 'facebook';
 });
 
-export type SendPrivateReplyToCommentError = (ErrorResponse | unknown);
+export type SendPrivateReplyToCommentError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RetweetPostData = {
     body: {
@@ -61123,7 +61154,7 @@ export type RetweetPostResponse = ({
     platform?: string;
 });
 
-export type RetweetPostError = (unknown | ErrorResponse | BalanceRequiredError);
+export type RetweetPostError = (unknown | ErrorResponse | BalanceRequiredError | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UndoRetweetData = {
     query: {
@@ -61142,7 +61173,7 @@ export type UndoRetweetResponse = ({
     platform?: string;
 });
 
-export type UndoRetweetError = (unknown | ErrorResponse);
+export type UndoRetweetError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type BookmarkPostData = {
     body: {
@@ -61164,7 +61195,7 @@ export type BookmarkPostResponse = ({
     platform?: string;
 });
 
-export type BookmarkPostError = (unknown | ErrorResponse | BalanceRequiredError);
+export type BookmarkPostError = (unknown | ErrorResponse | BalanceRequiredError | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RemoveBookmarkData = {
     query: {
@@ -61183,7 +61214,7 @@ export type RemoveBookmarkResponse = ({
     platform?: string;
 });
 
-export type RemoveBookmarkError = (unknown | ErrorResponse);
+export type RemoveBookmarkError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type FollowUserData = {
     body: {
@@ -61209,7 +61240,7 @@ export type FollowUserResponse = ({
     platform?: string;
 });
 
-export type FollowUserError = (unknown | ErrorResponse | BalanceRequiredError);
+export type FollowUserError = (unknown | ErrorResponse | BalanceRequiredError | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UnfollowUserData = {
     query: {
@@ -61228,7 +61259,7 @@ export type UnfollowUserResponse = ({
     platform?: string;
 });
 
-export type UnfollowUserError = (unknown | ErrorResponse);
+export type UnfollowUserError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SearchTweetsData = {
     query: {
@@ -61305,7 +61336,7 @@ export type SearchTweetsResponse = ({
     };
 });
 
-export type SearchTweetsError = (unknown | ErrorResponse);
+export type SearchTweetsError = (unknown | ErrorResponse | ApiKeyRateLimitError);
 
 export type GetTweetData = {
     query: {
@@ -61352,7 +61383,7 @@ export type GetTweetResponse = ({
     };
 });
 
-export type GetTweetError = (unknown | ErrorResponse);
+export type GetTweetError = (unknown | ErrorResponse | ApiKeyRateLimitError);
 
 export type ListInboxMentionsData = {
     query?: {
@@ -61446,7 +61477,7 @@ export type ListInboxMentionsResponse = ({
     };
 });
 
-export type ListInboxMentionsError = (ErrorResponse | unknown);
+export type ListInboxMentionsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ReplyToMentionData = {
     body: {
@@ -61477,7 +61508,7 @@ export type ReplyToMentionResponse = ({
     id?: string;
 });
 
-export type ReplyToMentionError = (unknown | ErrorResponse);
+export type ReplyToMentionError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListInboxReviewsData = {
     query?: {
@@ -61659,7 +61690,7 @@ export type ListInboxReviewsResponse = ({
     };
 });
 
-export type ListInboxReviewsError = (ErrorResponse | unknown);
+export type ListInboxReviewsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ReplyToInboxReviewData = {
     body: {
@@ -61706,7 +61737,7 @@ export type ReplyToInboxReviewResponse = ({
     platform?: string;
 });
 
-export type ReplyToInboxReviewError = (ErrorResponse | unknown);
+export type ReplyToInboxReviewError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteInboxReviewReplyData = {
     body: {
@@ -61723,7 +61754,7 @@ export type DeleteInboxReviewReplyResponse = ({
     platform?: string;
 });
 
-export type DeleteInboxReviewReplyError = (ErrorResponse | unknown);
+export type DeleteInboxReviewReplyError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWhatsAppTemplatesData = {
     query: {
@@ -61764,7 +61795,7 @@ export type GetWhatsAppTemplatesResponse = ({
     }>;
 });
 
-export type GetWhatsAppTemplatesError = (unknown | ErrorResponse);
+export type GetWhatsAppTemplatesError = (unknown | ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type CreateWhatsAppTemplateData = {
     body: {
@@ -61852,7 +61883,7 @@ export type CreateWhatsAppTemplateResponse = ({
     };
 });
 
-export type CreateWhatsAppTemplateError = (unknown | ErrorResponse);
+export type CreateWhatsAppTemplateError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWhatsAppTemplateData = {
     path: {
@@ -61915,7 +61946,7 @@ export type GetWhatsAppTemplateError = (ErrorResponse | unknown | {
     details?: {
         languages?: Array<(string)>;
     };
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateWhatsAppTemplateData = {
     body: {
@@ -61980,7 +62011,7 @@ export type UpdateWhatsAppTemplateError = (ErrorResponse | unknown | {
     details?: {
         languages?: Array<(string)>;
     };
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteWhatsAppTemplateData = {
     path: {
@@ -62022,7 +62053,7 @@ export type DeleteWhatsAppTemplateError = (ErrorResponse | unknown | {
     details?: {
         languages?: Array<(string)>;
     };
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWhatsAppTemplateByIdData = {
     path: {
@@ -62073,7 +62104,7 @@ export type GetWhatsAppTemplateByIdResponse = ({
     };
 });
 
-export type GetWhatsAppTemplateByIdError = (ErrorResponse | unknown);
+export type GetWhatsAppTemplateByIdError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateWhatsAppTemplateByIdData = {
     body: {
@@ -62122,7 +62153,7 @@ export type UpdateWhatsAppTemplateByIdResponse = ({
     };
 });
 
-export type UpdateWhatsAppTemplateByIdError = (ErrorResponse | unknown);
+export type UpdateWhatsAppTemplateByIdError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteWhatsAppTemplateByIdData = {
     path: {
@@ -62146,7 +62177,7 @@ export type DeleteWhatsAppTemplateByIdResponse = ({
     message?: string;
 });
 
-export type DeleteWhatsAppTemplateByIdError = (ErrorResponse | unknown);
+export type DeleteWhatsAppTemplateByIdError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWhatsAppCallingConfigData = {
     query: {
@@ -62194,7 +62225,7 @@ export type GetWhatsAppCallingConfigResponse = ({
     forwardCallerId?: 'business' | 'caller';
 });
 
-export type GetWhatsAppCallingConfigError = (ErrorResponse | unknown);
+export type GetWhatsAppCallingConfigError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type EnableWhatsAppCallingLegacyData = {
     body: {
@@ -62238,7 +62269,7 @@ export type EnableWhatsAppCallingLegacyResponse = ({
     callerIdMode?: 'business' | 'platform';
 });
 
-export type EnableWhatsAppCallingLegacyError = (unknown | ErrorResponse);
+export type EnableWhatsAppCallingLegacyError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateWhatsAppCallingLegacyData = {
     body: {
@@ -62264,7 +62295,7 @@ export type UpdateWhatsAppCallingLegacyData = {
 
 export type UpdateWhatsAppCallingLegacyResponse = (unknown);
 
-export type UpdateWhatsAppCallingLegacyError = (unknown | ErrorResponse);
+export type UpdateWhatsAppCallingLegacyError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DisableWhatsAppCallingLegacyData = {
     path: {
@@ -62277,7 +62308,7 @@ export type DisableWhatsAppCallingLegacyData = {
 
 export type DisableWhatsAppCallingLegacyResponse = (unknown);
 
-export type DisableWhatsAppCallingLegacyError = (unknown | ErrorResponse);
+export type DisableWhatsAppCallingLegacyError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWhatsAppCallPermissionsData = {
     query: {
@@ -62303,7 +62334,7 @@ export type GetWhatsAppCallPermissionsResponse = ({
     }>;
 });
 
-export type GetWhatsAppCallPermissionsError = (ErrorResponse | unknown);
+export type GetWhatsAppCallPermissionsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type InitiateWhatsAppCallData = {
     body: {
@@ -62369,7 +62400,7 @@ export type InitiateWhatsAppCallResponse = ({
     recordingEnabled?: boolean;
 });
 
-export type InitiateWhatsAppCallError = (ErrorResponse | BalanceRequiredError | unknown);
+export type InitiateWhatsAppCallError = (ErrorResponse | BalanceRequiredError | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListWhatsAppCallsData = {
     query: {
@@ -62422,7 +62453,7 @@ export type ListWhatsAppCallsResponse = ({
     nextCursor?: (string) | null;
 });
 
-export type ListWhatsAppCallsError = (ErrorResponse);
+export type ListWhatsAppCallsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWhatsAppCallData = {
     path: {
@@ -62439,7 +62470,7 @@ export type GetWhatsAppCallResponse = ({
     };
 });
 
-export type GetWhatsAppCallError = (ErrorResponse | unknown);
+export type GetWhatsAppCallError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWhatsAppCallRecordingData = {
     path: {
@@ -62462,7 +62493,7 @@ export type GetWhatsAppCallRecordingResponse = ({
     contentNotRetained?: boolean;
 });
 
-export type GetWhatsAppCallRecordingError = (unknown | ErrorResponse);
+export type GetWhatsAppCallRecordingError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWhatsAppCallEstimateData = {
     query: {
@@ -62495,7 +62526,7 @@ export type GetWhatsAppCallEstimateResponse = ({
     };
 });
 
-export type GetWhatsAppCallEstimateError = (ErrorResponse);
+export type GetWhatsAppCallEstimateError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListCallsData = {
     query?: {
@@ -62531,7 +62562,7 @@ export type ListCallsResponse = ({
     nextCursor?: (string) | null;
 });
 
-export type ListCallsError = (ErrorResponse);
+export type ListCallsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetCallData = {
     path: {
@@ -62548,7 +62579,7 @@ export type GetCallResponse = ({
 });
 });
 
-export type GetCallError = (ErrorResponse | unknown);
+export type GetCallError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetCallRecordingData = {
     path: {
@@ -62570,7 +62601,7 @@ export type GetCallRecordingResponse = ({
     contentNotRetained?: boolean;
 });
 
-export type GetCallRecordingError = (unknown | ErrorResponse);
+export type GetCallRecordingError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateVoiceCallData = {
     body: {
@@ -62650,7 +62681,7 @@ export type CreateVoiceCallResponse = ({
     transcriptionLanguage?: 'auto' | 'en' | 'es';
 });
 
-export type CreateVoiceCallError = (ErrorResponse | BalanceRequiredError | unknown);
+export type CreateVoiceCallError = (ErrorResponse | BalanceRequiredError | unknown | ApiKeyRateLimitError);
 
 export type ListVoiceCallsData = {
     query?: {
@@ -62678,7 +62709,7 @@ export type ListVoiceCallsResponse = ({
     nextCursor?: (string) | null;
 });
 
-export type ListVoiceCallsError = (unknown | ErrorResponse);
+export type ListVoiceCallsError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetVoiceCallData = {
     path: {
@@ -62690,7 +62721,7 @@ export type GetVoiceCallResponse = ({
     call?: CallRecord;
 });
 
-export type GetVoiceCallError = (ErrorResponse | unknown);
+export type GetVoiceCallError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type EndVoiceCallData = {
     path: {
@@ -62707,7 +62738,7 @@ export type EndVoiceCallResponse = ({
     status?: string;
 });
 
-export type EndVoiceCallError = (ErrorResponse | unknown);
+export type EndVoiceCallError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetVoiceCallRecordingData = {
     path: {
@@ -62729,7 +62760,7 @@ export type GetVoiceCallRecordingResponse = ({
     contentNotRetained?: boolean;
 });
 
-export type GetVoiceCallRecordingError = (unknown | ErrorResponse);
+export type GetVoiceCallRecordingError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type TransferVoiceCallData = {
     body: {
@@ -62753,7 +62784,7 @@ export type TransferVoiceCallResponse = ({
     transferredTo?: string;
 });
 
-export type TransferVoiceCallError = (ErrorResponse | unknown);
+export type TransferVoiceCallError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetVoiceCallEstimateData = {
     query: {
@@ -62887,7 +62918,7 @@ export type GetVoiceCallEstimateResponse = ({
 
 export type GetVoiceCallEstimateError = (ErrorResponse | {
     error?: string;
-} | unknown);
+} | (ApiKeyRateLimitError | ErrorResponse) | unknown);
 
 export type CreateVoiceWebSessionResponse = ({
     success?: boolean;
@@ -62903,7 +62934,7 @@ export type CreateVoiceWebSessionResponse = ({
     sdk?: string;
 });
 
-export type CreateVoiceWebSessionError = (ErrorResponse | unknown);
+export type CreateVoiceWebSessionError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse) | unknown);
 
 export type CreateVoiceWebInboundSessionData = {
     body?: {
@@ -62925,7 +62956,7 @@ export type CreateVoiceWebInboundSessionResponse = ({
 
 export type CreateVoiceWebInboundSessionError = (ErrorResponse | unknown | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DialVoiceWebCallData = {
     body: {
@@ -62960,13 +62991,13 @@ export type DialVoiceWebCallResponse = ({
     recordingEnabled?: boolean;
 });
 
-export type DialVoiceWebCallError = (ErrorResponse | BalanceRequiredError | unknown);
+export type DialVoiceWebCallError = (ErrorResponse | BalanceRequiredError | unknown | ApiKeyRateLimitError);
 
 export type ListImessageSendersResponse = ({
     senders?: Array<ImessageSender>;
 });
 
-export type ListImessageSendersError = (ErrorResponse);
+export type ListImessageSendersError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RegisterImessageSenderData = {
     body: {
@@ -62991,7 +63022,7 @@ export type RegisterImessageSenderResponse = ({
     account?: ImessageSender;
 });
 
-export type RegisterImessageSenderError = (ErrorResponse | unknown);
+export type RegisterImessageSenderError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListImessageSenderOrdersData = {
     query?: {
@@ -63003,7 +63034,7 @@ export type ListImessageSenderOrdersResponse = ({
     senders?: Array<ImessageSenderLifecycle>;
 });
 
-export type ListImessageSenderOrdersError = (ErrorResponse);
+export type ListImessageSenderOrdersError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type OrderImessageSenderData = {
     body: {
@@ -63050,7 +63081,7 @@ export type OrderImessageSenderResponse = ({
     sender?: ImessageSenderLifecycle;
 });
 
-export type OrderImessageSenderError = (ErrorResponse | unknown);
+export type OrderImessageSenderError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetImessageSenderData = {
     path: {
@@ -63074,7 +63105,7 @@ export type GetImessageSenderResponse = ({
     imessageLink?: (string) | null;
 });
 
-export type GetImessageSenderError = (ErrorResponse | unknown);
+export type GetImessageSenderError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateImessageSenderData = {
     body: {
@@ -63102,7 +63133,7 @@ export type UpdateImessageSenderResponse = ({
     sender?: ImessageSenderLifecycle;
 });
 
-export type UpdateImessageSenderError = (ErrorResponse | unknown);
+export type UpdateImessageSenderError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CancelImessageSenderData = {
     path: {
@@ -63115,7 +63146,7 @@ export type CancelImessageSenderResponse = ({
     sender?: ImessageSenderLifecycle;
 });
 
-export type CancelImessageSenderError = (ErrorResponse | unknown);
+export type CancelImessageSenderError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListImessageAudienceData = {
     query?: {
@@ -63140,7 +63171,7 @@ export type ListImessageAudienceResponse = ({
     skip?: number;
 });
 
-export type ListImessageAudienceError = (ErrorResponse);
+export type ListImessageAudienceError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListImessageSandboxContactsResponse = ({
     sandbox?: {
@@ -63157,7 +63188,7 @@ export type ListImessageSandboxContactsResponse = ({
     contacts?: Array<ImessageSandboxContact>;
 });
 
-export type ListImessageSandboxContactsError = (ErrorResponse | unknown);
+export type ListImessageSandboxContactsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type AddImessageSandboxContactData = {
     body: {
@@ -63172,7 +63203,7 @@ export type AddImessageSandboxContactResponse = ({
     contact?: ImessageSandboxContact;
 });
 
-export type AddImessageSandboxContactError = (ErrorResponse | unknown);
+export type AddImessageSandboxContactError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RemoveImessageSandboxContactData = {
     path: {
@@ -63184,7 +63215,7 @@ export type RemoveImessageSandboxContactResponse = ({
     success?: boolean;
 });
 
-export type RemoveImessageSandboxContactError = (ErrorResponse | unknown);
+export type RemoveImessageSandboxContactError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SetImessageSubscriptionData = {
     body: {
@@ -63200,7 +63231,7 @@ export type SetImessageSubscriptionResponse = ({
     subscribed?: boolean;
 });
 
-export type SetImessageSubscriptionError = (ErrorResponse | unknown);
+export type SetImessageSubscriptionError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateImessageOptInLinkData = {
     body: {
@@ -63244,7 +63275,7 @@ export type CreateImessageOptInLinkResponse = ({
     };
 });
 
-export type CreateImessageOptInLinkError = (ErrorResponse | unknown);
+export type CreateImessageOptInLinkError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListImessageAvailableNumbersData = {
     query?: {
@@ -63271,7 +63302,7 @@ export type ListImessageAvailableNumbersResponse = ({
     region?: (string) | null;
 });
 
-export type ListImessageAvailableNumbersError = (ErrorResponse | unknown);
+export type ListImessageAvailableNumbersError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse) | unknown);
 
 export type ReserveImessageAvailableNumberData = {
     path: {
@@ -63285,7 +63316,7 @@ export type ReserveImessageAvailableNumberResponse = ({
     expiresInSeconds?: number;
 });
 
-export type ReserveImessageAvailableNumberError = (ErrorResponse | unknown);
+export type ReserveImessageAvailableNumberError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateImessageGroupData = {
     body: {
@@ -63317,7 +63348,7 @@ export type CreateImessageGroupResponse = ({
     requestId?: string;
 });
 
-export type CreateImessageGroupError = (ErrorResponse | unknown);
+export type CreateImessageGroupError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetImessageGroupData = {
     path: {
@@ -63346,7 +63377,7 @@ export type GetImessageGroupResponse = ({
     };
 });
 
-export type GetImessageGroupError = (unknown | ErrorResponse);
+export type GetImessageGroupError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateImessageGroupData = {
     body: {
@@ -63367,7 +63398,7 @@ export type UpdateImessageGroupResponse = ({
     conversationId?: string;
 });
 
-export type UpdateImessageGroupError = (unknown | ErrorResponse);
+export type UpdateImessageGroupError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type AddImessageGroupParticipantData = {
     body: {
@@ -63388,7 +63419,7 @@ export type AddImessageGroupParticipantResponse = ({
     contact?: string;
 });
 
-export type AddImessageGroupParticipantError = (unknown | ErrorResponse);
+export type AddImessageGroupParticipantError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RemoveImessageGroupParticipantData = {
     path: {
@@ -63409,7 +63440,7 @@ export type RemoveImessageGroupParticipantResponse = ({
     contact?: string;
 });
 
-export type RemoveImessageGroupParticipantError = (unknown | ErrorResponse);
+export type RemoveImessageGroupParticipantError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SendSmsData = {
     body: {
@@ -63463,13 +63494,13 @@ export type SendSmsResponse = ({
     status?: 'sent';
 });
 
-export type SendSmsError = (ErrorResponse | unknown);
+export type SendSmsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListRcsBrandsResponse = ({
     brands?: Array<RcsBrand>;
 });
 
-export type ListRcsBrandsError = (ErrorResponse | unknown);
+export type ListRcsBrandsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListRcsAgentsData = {
     query?: {
@@ -63484,7 +63515,7 @@ export type ListRcsAgentsResponse = ({
     agents?: Array<RcsAgent>;
 });
 
-export type ListRcsAgentsError = (ErrorResponse | unknown);
+export type ListRcsAgentsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateRcsAgentData = {
     body: {
@@ -63523,7 +63554,7 @@ export type CreateRcsAgentResponse = ({
     agent?: RcsAgent;
 });
 
-export type CreateRcsAgentError = (ErrorResponse | unknown);
+export type CreateRcsAgentError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetRcsAgentData = {
     path: {
@@ -63535,7 +63566,7 @@ export type GetRcsAgentResponse = ({
     agent?: RcsAgent;
 });
 
-export type GetRcsAgentError = (ErrorResponse | unknown);
+export type GetRcsAgentError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateRcsAgentData = {
     body: {
@@ -63554,7 +63585,7 @@ export type UpdateRcsAgentResponse = ({
     agent?: RcsAgent;
 });
 
-export type UpdateRcsAgentError = (ErrorResponse | unknown);
+export type UpdateRcsAgentError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeactivateRcsAgentData = {
     path: {
@@ -63566,7 +63597,7 @@ export type DeactivateRcsAgentResponse = ({
     agent?: RcsAgent;
 });
 
-export type DeactivateRcsAgentError = (ErrorResponse | unknown);
+export type DeactivateRcsAgentError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RequestRcsAgentLaunchData = {
     body: RcsLaunchRequest;
@@ -63579,7 +63610,7 @@ export type RequestRcsAgentLaunchResponse = ({
     agent?: RcsAgent;
 });
 
-export type RequestRcsAgentLaunchError = (ErrorResponse | unknown);
+export type RequestRcsAgentLaunchError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListRcsTestDevicesData = {
     path: {
@@ -63591,7 +63622,7 @@ export type ListRcsTestDevicesResponse = ({
     testDevices?: Array<RcsTestDevice>;
 });
 
-export type ListRcsTestDevicesError = (ErrorResponse | unknown);
+export type ListRcsTestDevicesError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type AddRcsTestDeviceData = {
     body: {
@@ -63609,7 +63640,7 @@ export type AddRcsTestDeviceResponse = ({
     testDevice?: RcsTestDevice;
 });
 
-export type AddRcsTestDeviceError = (unknown | ErrorResponse);
+export type AddRcsTestDeviceError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RemoveRcsTestDeviceData = {
     path: {
@@ -63622,7 +63653,7 @@ export type RemoveRcsTestDeviceResponse = ({
     success?: boolean;
 });
 
-export type RemoveRcsTestDeviceError = (ErrorResponse | unknown);
+export type RemoveRcsTestDeviceError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UploadRcsAssetData = {
     body: {
@@ -63638,7 +63669,7 @@ export type UploadRcsAssetResponse = ({
     url?: string;
 });
 
-export type UploadRcsAssetError = (ErrorResponse | unknown);
+export type UploadRcsAssetError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SendRcsMessageData = {
     body: {
@@ -63681,7 +63712,7 @@ export type SendRcsMessageResponse = ({
     status?: 'sent';
 });
 
-export type SendRcsMessageError = (ErrorResponse | unknown);
+export type SendRcsMessageError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetRcsCapabilitiesData = {
     query: {
@@ -63697,7 +63728,7 @@ export type GetRcsCapabilitiesResponse = ({
     capabilities?: Array<RcsCapability>;
 });
 
-export type GetRcsCapabilitiesError = (ErrorResponse | unknown);
+export type GetRcsCapabilitiesError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type LookupSmsNumberData = {
     query: {
@@ -63718,7 +63749,7 @@ export type LookupSmsNumberResponse = ({
     smsReachable?: boolean;
 });
 
-export type LookupSmsNumberError = (ErrorResponse | unknown);
+export type LookupSmsNumberError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse) | unknown);
 
 export type ListSmsOptOutsData = {
     query?: {
@@ -63747,7 +63778,7 @@ export type ListSmsOptOutsResponse = ({
     count?: number;
 });
 
-export type ListSmsOptOutsError = (ErrorResponse);
+export type ListSmsOptOutsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateSmsOptOutData = {
     body: SmsOptOutRequest;
@@ -63768,7 +63799,7 @@ export type CreateSmsOptOutResponse = ({
 
 export type CreateSmsOptOutError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteSmsOptOutData = {
     body: SmsOptOutRequest;
@@ -63785,7 +63816,7 @@ export type DeleteSmsOptOutResponse = ({
 
 export type DeleteSmsOptOutError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateSmsSenderIdData = {
     body: {
@@ -63805,7 +63836,7 @@ export type CreateSmsSenderIdResponse = ({
     isActive?: boolean;
 });
 
-export type CreateSmsSenderIdError = (ErrorResponse | unknown);
+export type CreateSmsSenderIdError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListSmsSenderIdsResponse = ({
     senderIds?: Array<{
@@ -63841,7 +63872,7 @@ export type ListSmsSenderIdsResponse = ({
     };
 });
 
-export type ListSmsSenderIdsError = (ErrorResponse);
+export type ListSmsSenderIdsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RequestSmsSenderIdLimitIncreaseData = {
     body: {
@@ -63861,7 +63892,7 @@ export type RequestSmsSenderIdLimitIncreaseResponse = ({
     requestedCap?: number;
 });
 
-export type RequestSmsSenderIdLimitIncreaseError = (ErrorResponse | unknown);
+export type RequestSmsSenderIdLimitIncreaseError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteSmsSenderIdData = {
     path: {
@@ -63876,7 +63907,7 @@ export type DeleteSmsSenderIdResponse = ({
     deleted?: boolean;
 });
 
-export type DeleteSmsSenderIdError = (ErrorResponse | unknown);
+export type DeleteSmsSenderIdError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateBrandedCallingEnterpriseData = {
     body: {
@@ -63929,13 +63960,13 @@ export type CreateBrandedCallingEnterpriseData = {
 
 export type CreateBrandedCallingEnterpriseResponse = (BrandedCallingEnterprise);
 
-export type CreateBrandedCallingEnterpriseError = (ErrorResponse | unknown);
+export type CreateBrandedCallingEnterpriseError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListBrandedCallingEnterprisesResponse = ({
     enterprises?: Array<BrandedCallingEnterprise>;
 });
 
-export type ListBrandedCallingEnterprisesError = (ErrorResponse);
+export type ListBrandedCallingEnterprisesError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetBrandedCallingEnterpriseData = {
     path: {
@@ -63945,7 +63976,7 @@ export type GetBrandedCallingEnterpriseData = {
 
 export type GetBrandedCallingEnterpriseResponse = (BrandedCallingEnterprise);
 
-export type GetBrandedCallingEnterpriseError = (ErrorResponse | unknown);
+export type GetBrandedCallingEnterpriseError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteBrandedCallingEnterpriseData = {
     path: {
@@ -63957,7 +63988,7 @@ export type DeleteBrandedCallingEnterpriseResponse = ({
     status?: 'deleted';
 });
 
-export type DeleteBrandedCallingEnterpriseError = (ErrorResponse | unknown);
+export type DeleteBrandedCallingEnterpriseError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ShareBrandedCallingIdentityFormData = {
     body?: {
@@ -63977,13 +64008,13 @@ export type ShareBrandedCallingIdentityFormResponse = ({
     expiresAt?: string;
 });
 
-export type ShareBrandedCallingIdentityFormError = (ErrorResponse | BalanceRequiredError | unknown);
+export type ShareBrandedCallingIdentityFormError = (ErrorResponse | BalanceRequiredError | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListBrandedCallingCallReasonsResponse = ({
     callReasons?: Array<(string)>;
 });
 
-export type ListBrandedCallingCallReasonsError = (ErrorResponse);
+export type ListBrandedCallingCallReasonsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateBrandedCallingIdentityData = {
     body: {
@@ -64034,13 +64065,13 @@ export type CreateBrandedCallingIdentityData = {
 
 export type CreateBrandedCallingIdentityResponse = (BrandedCallingIdentity);
 
-export type CreateBrandedCallingIdentityError = (ErrorResponse | BalanceRequiredError | unknown);
+export type CreateBrandedCallingIdentityError = (ErrorResponse | BalanceRequiredError | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListBrandedCallingIdentitiesResponse = ({
     identities?: Array<BrandedCallingIdentity>;
 });
 
-export type ListBrandedCallingIdentitiesError = (ErrorResponse);
+export type ListBrandedCallingIdentitiesError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type PreflightBrandedCallingIdentityData = {
     body: {
@@ -64072,7 +64103,7 @@ export type PreflightBrandedCallingIdentityResponse = ({
     }>;
 });
 
-export type PreflightBrandedCallingIdentityError = (ErrorResponse | unknown);
+export type PreflightBrandedCallingIdentityError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetBrandedCallingIdentityData = {
     path: {
@@ -64082,7 +64113,7 @@ export type GetBrandedCallingIdentityData = {
 
 export type GetBrandedCallingIdentityResponse = (BrandedCallingIdentity);
 
-export type GetBrandedCallingIdentityError = (ErrorResponse | unknown);
+export type GetBrandedCallingIdentityError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateBrandedCallingIdentityData = {
     body: {
@@ -64130,7 +64161,7 @@ export type UpdateBrandedCallingIdentityData = {
 
 export type UpdateBrandedCallingIdentityResponse = (BrandedCallingIdentity);
 
-export type UpdateBrandedCallingIdentityError = (ErrorResponse | unknown);
+export type UpdateBrandedCallingIdentityError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteBrandedCallingIdentityData = {
     path: {
@@ -64142,7 +64173,7 @@ export type DeleteBrandedCallingIdentityResponse = ({
     status?: 'deleted';
 });
 
-export type DeleteBrandedCallingIdentityError = (ErrorResponse | unknown);
+export type DeleteBrandedCallingIdentityError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ResendBrandedCallingAuthorizerCodeData = {
     path: {
@@ -64154,7 +64185,7 @@ export type ResendBrandedCallingAuthorizerCodeResponse = ({
     status?: 'sent';
 });
 
-export type ResendBrandedCallingAuthorizerCodeError = (ErrorResponse | unknown);
+export type ResendBrandedCallingAuthorizerCodeError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ConfirmBrandedCallingAuthorizerEmailData = {
     body: {
@@ -64167,7 +64198,7 @@ export type ConfirmBrandedCallingAuthorizerEmailData = {
 
 export type ConfirmBrandedCallingAuthorizerEmailResponse = (BrandedCallingIdentity);
 
-export type ConfirmBrandedCallingAuthorizerEmailError = (unknown | ErrorResponse);
+export type ConfirmBrandedCallingAuthorizerEmailError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListBrandedCallingIdentityNumbersData = {
     path: {
@@ -64179,7 +64210,7 @@ export type ListBrandedCallingIdentityNumbersResponse = ({
     numbers?: Array<BrandedCallingIdentityNumber>;
 });
 
-export type ListBrandedCallingIdentityNumbersError = (ErrorResponse | unknown);
+export type ListBrandedCallingIdentityNumbersError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type AttachBrandedCallingNumbersData = {
     body: {
@@ -64207,7 +64238,7 @@ export type AttachBrandedCallingNumbersResponse = ({
     numbers?: Array<BrandedCallingIdentityNumber>;
 });
 
-export type AttachBrandedCallingNumbersError = (ErrorResponse | unknown);
+export type AttachBrandedCallingNumbersError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DetachBrandedCallingNumbersData = {
     body: {
@@ -64225,7 +64256,7 @@ export type DetachBrandedCallingNumbersResponse = ({
     removed?: Array<(string)>;
 });
 
-export type DetachBrandedCallingNumbersError = (ErrorResponse | unknown);
+export type DetachBrandedCallingNumbersError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type StartSmsRegistrationData = {
     body: {
@@ -64396,7 +64427,7 @@ export type StartSmsRegistrationResponse = ({
     awaitingOtp?: boolean;
 });
 
-export type StartSmsRegistrationError = (ErrorResponse | BalanceRequiredError | unknown);
+export type StartSmsRegistrationError = (ErrorResponse | BalanceRequiredError | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListSmsRegistrationsData = {
     query?: {
@@ -64482,7 +64513,7 @@ export type ListSmsRegistrationsResponse = ({
     }>;
 });
 
-export type ListSmsRegistrationsError = (ErrorResponse | unknown);
+export type ListSmsRegistrationsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type PreflightSmsRegistrationData = {
     body: {
@@ -64535,7 +64566,7 @@ export type PreflightSmsRegistrationResponse = ({
     aiUnavailable?: boolean;
 });
 
-export type PreflightSmsRegistrationError = (ErrorResponse);
+export type PreflightSmsRegistrationError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeactivateSmsRegistrationData = {
     path: {
@@ -64547,7 +64578,7 @@ export type DeactivateSmsRegistrationResponse = ({
     status?: 'deactivated';
 });
 
-export type DeactivateSmsRegistrationError = (ErrorResponse | unknown);
+export type DeactivateSmsRegistrationError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetSmsRegistrationData = {
     path: {
@@ -64588,7 +64619,7 @@ export type GetSmsRegistrationResponse = ({
     };
 });
 
-export type GetSmsRegistrationError = (ErrorResponse | unknown);
+export type GetSmsRegistrationError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type VerifySmsRegistrationOtpData = {
     body: {
@@ -64603,7 +64634,7 @@ export type VerifySmsRegistrationOtpResponse = ({
     verified?: boolean;
 });
 
-export type VerifySmsRegistrationOtpError = (ErrorResponse | unknown);
+export type VerifySmsRegistrationOtpError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ResendSmsRegistrationOtpData = {
     path: {
@@ -64615,7 +64646,7 @@ export type ResendSmsRegistrationOtpResponse = ({
     sent?: boolean;
 });
 
-export type ResendSmsRegistrationOtpError = (unknown | ErrorResponse);
+export type ResendSmsRegistrationOtpError = (unknown | ErrorResponse | ApiKeyRateLimitError);
 
 export type AppealSmsRegistrationData = {
     body: {
@@ -64639,7 +64670,7 @@ export type AppealSmsRegistrationResponse = ({
     status?: 'pending';
 });
 
-export type AppealSmsRegistrationError = (unknown | ErrorResponse);
+export type AppealSmsRegistrationError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RespondToSmsRegistrationReviewData = {
     body: {
@@ -64686,7 +64717,7 @@ export type RespondToSmsRegistrationReviewResponse = ({
     status?: 'requested' | 'rejected';
 });
 
-export type RespondToSmsRegistrationReviewError = (ErrorResponse | unknown);
+export type RespondToSmsRegistrationReviewError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UploadSmsOptInProofFileData = {
     body: {
@@ -64704,7 +64735,7 @@ export type UploadSmsOptInProofFileResponse = ({
     url?: string;
 });
 
-export type UploadSmsOptInProofFileError = (ErrorResponse | unknown);
+export type UploadSmsOptInProofFileError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UploadSmsOptInProofData = {
     body: {
@@ -64725,7 +64756,7 @@ export type UploadSmsOptInProofResponse = ({
     url?: string;
 });
 
-export type UploadSmsOptInProofError = (ErrorResponse | unknown);
+export type UploadSmsOptInProofError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ShareSmsRegistrationData = {
     body: {
@@ -64741,7 +64772,7 @@ export type ShareSmsRegistrationResponse = ({
     expiresAt?: string;
 });
 
-export type ShareSmsRegistrationError = (ErrorResponse | unknown);
+export type ShareSmsRegistrationError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWhatsAppLibraryTemplateData = {
     query: {
@@ -64778,7 +64809,7 @@ export type GetWhatsAppLibraryTemplateResponse = ({
     } | null;
 });
 
-export type GetWhatsAppLibraryTemplateError = (unknown | ErrorResponse);
+export type GetWhatsAppLibraryTemplateError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListWhatsAppCatalogsData = {
     query: {
@@ -64801,7 +64832,7 @@ export type ListWhatsAppCatalogsResponse = ({
     }>;
 });
 
-export type ListWhatsAppCatalogsError = (ErrorResponse);
+export type ListWhatsAppCatalogsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type LinkWhatsAppCatalogData = {
     body: {
@@ -64828,7 +64859,7 @@ export type LinkWhatsAppCatalogResponse = ({
     }>;
 });
 
-export type LinkWhatsAppCatalogError = (ErrorResponse);
+export type LinkWhatsAppCatalogError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UnlinkWhatsAppCatalogData = {
     query: {
@@ -64853,7 +64884,7 @@ export type UnlinkWhatsAppCatalogResponse = ({
     catalogId?: string;
 });
 
-export type UnlinkWhatsAppCatalogError = (ErrorResponse);
+export type UnlinkWhatsAppCatalogError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWhatsAppCommerceSettingsData = {
     query: {
@@ -64872,7 +64903,7 @@ export type GetWhatsAppCommerceSettingsResponse = ({
     settings?: WhatsAppCommerceSettings;
 });
 
-export type GetWhatsAppCommerceSettingsError = (ErrorResponse);
+export type GetWhatsAppCommerceSettingsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateWhatsAppCommerceSettingsData = {
     body: {
@@ -64890,7 +64921,7 @@ export type UpdateWhatsAppCommerceSettingsResponse = ({
     settings?: WhatsAppCommerceSettings;
 });
 
-export type UpdateWhatsAppCommerceSettingsError = (ErrorResponse);
+export type UpdateWhatsAppCommerceSettingsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWhatsAppConversationalAutomationData = {
     query: {
@@ -64907,7 +64938,7 @@ export type GetWhatsAppConversationalAutomationResponse = ({
 
 export type GetWhatsAppConversationalAutomationError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SetWhatsAppConversationalAutomationData = {
     body: ({
@@ -64924,7 +64955,7 @@ export type SetWhatsAppConversationalAutomationResponse = ({
 
 export type SetWhatsAppConversationalAutomationError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteWhatsAppConversationalAutomationData = {
     query: {
@@ -64941,7 +64972,7 @@ export type DeleteWhatsAppConversationalAutomationResponse = ({
 
 export type DeleteWhatsAppConversationalAutomationError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWhatsAppBusinessProfileData = {
     query: {
@@ -64974,7 +65005,7 @@ export type GetWhatsAppBusinessProfileResponse = ({
     };
 });
 
-export type GetWhatsAppBusinessProfileError = (unknown | ErrorResponse);
+export type GetWhatsAppBusinessProfileError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateWhatsAppBusinessProfileData = {
     body: {
@@ -65018,7 +65049,7 @@ export type UpdateWhatsAppBusinessProfileResponse = ({
     message?: string;
 });
 
-export type UpdateWhatsAppBusinessProfileError = (unknown | ErrorResponse);
+export type UpdateWhatsAppBusinessProfileError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UploadWhatsAppProfilePhotoData = {
     body: {
@@ -65038,7 +65069,7 @@ export type UploadWhatsAppProfilePhotoResponse = ({
     message?: string;
 });
 
-export type UploadWhatsAppProfilePhotoError = (unknown | ErrorResponse);
+export type UploadWhatsAppProfilePhotoError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWhatsAppDisplayNameData = {
     query: {
@@ -65067,7 +65098,7 @@ export type GetWhatsAppDisplayNameResponse = ({
     };
 });
 
-export type GetWhatsAppDisplayNameError = (unknown | ErrorResponse);
+export type GetWhatsAppDisplayNameError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateWhatsAppDisplayNameData = {
     body: {
@@ -65091,7 +65122,7 @@ export type UpdateWhatsAppDisplayNameResponse = ({
     };
 });
 
-export type UpdateWhatsAppDisplayNameError = (unknown | ErrorResponse);
+export type UpdateWhatsAppDisplayNameError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWhatsappBusinessUsernameData = {
     query: {
@@ -65114,7 +65145,7 @@ export type GetWhatsappBusinessUsernameResponse = ({
     status?: 'approved' | 'reserved' | 'none';
 });
 
-export type GetWhatsappBusinessUsernameError = (ErrorResponse | unknown);
+export type GetWhatsappBusinessUsernameError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SetWhatsappBusinessUsernameData = {
     body: {
@@ -65140,7 +65171,7 @@ export type SetWhatsappBusinessUsernameResponse = ({
     status?: 'approved' | 'reserved' | 'none';
 });
 
-export type SetWhatsappBusinessUsernameError = (unknown | ErrorResponse);
+export type SetWhatsappBusinessUsernameError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteWhatsappBusinessUsernameData = {
     body: {
@@ -65155,7 +65186,7 @@ export type DeleteWhatsappBusinessUsernameResponse = ({
     success?: boolean;
 });
 
-export type DeleteWhatsappBusinessUsernameError = (ErrorResponse | unknown);
+export type DeleteWhatsappBusinessUsernameError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWhatsappBusinessUsernameSuggestionsData = {
     query: {
@@ -65174,7 +65205,7 @@ export type GetWhatsappBusinessUsernameSuggestionsResponse = ({
     suggestions?: Array<(string)>;
 });
 
-export type GetWhatsappBusinessUsernameSuggestionsError = (ErrorResponse | unknown);
+export type GetWhatsappBusinessUsernameSuggestionsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWhatsAppNumberInfoData = {
     query: {
@@ -65243,7 +65274,7 @@ export type GetWhatsAppNumberInfoResponse = ({
     } | null;
 });
 
-export type GetWhatsAppNumberInfoError = (unknown | ErrorResponse);
+export type GetWhatsAppNumberInfoError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWhatsAppPricingAnalyticsData = {
     query: {
@@ -65338,7 +65369,7 @@ export type GetWhatsAppPricingAnalyticsResponse = ({
 
 export type GetWhatsAppPricingAnalyticsError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWhatsAppBlockStatusData = {
     query: {
@@ -65354,7 +65385,7 @@ export type GetWhatsAppBlockStatusResponse = ({
     blocked?: boolean;
 });
 
-export type GetWhatsAppBlockStatusError = (ErrorResponse | unknown);
+export type GetWhatsAppBlockStatusError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWhatsAppBlockedUsersData = {
     query: {
@@ -65386,7 +65417,7 @@ export type GetWhatsAppBlockedUsersResponse = ({
     nextCursor?: (string) | null;
 });
 
-export type GetWhatsAppBlockedUsersError = (ErrorResponse | unknown);
+export type GetWhatsAppBlockedUsersError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type BlockWhatsAppUsersData = {
     body: {
@@ -65424,7 +65455,7 @@ export type BlockWhatsAppUsersResponse = ({
     }>;
 });
 
-export type BlockWhatsAppUsersError = (ErrorResponse | unknown);
+export type BlockWhatsAppUsersError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UnblockWhatsAppUsersData = {
     body: {
@@ -65462,7 +65493,7 @@ export type UnblockWhatsAppUsersResponse = ({
     }>;
 });
 
-export type UnblockWhatsAppUsersError = (ErrorResponse | unknown);
+export type UnblockWhatsAppUsersError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListWhatsAppAccountEventsData = {
     query: {
@@ -65495,7 +65526,7 @@ export type ListWhatsAppAccountEventsResponse = ({
     }>;
 });
 
-export type ListWhatsAppAccountEventsError = (ErrorResponse | unknown);
+export type ListWhatsAppAccountEventsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWhatsAppDatasetData = {
     query: {
@@ -65513,7 +65544,7 @@ export type GetWhatsAppDatasetResponse = ({
     datasetId?: (string) | null;
 });
 
-export type GetWhatsAppDatasetError = (ErrorResponse | unknown);
+export type GetWhatsAppDatasetError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateWhatsAppDatasetData = {
     body: {
@@ -65535,7 +65566,7 @@ export type CreateWhatsAppDatasetResponse = ({
     created?: boolean;
 });
 
-export type CreateWhatsAppDatasetError = (ErrorResponse | unknown);
+export type CreateWhatsAppDatasetError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateFacebookDatasetData = {
     body: {
@@ -65553,7 +65584,7 @@ export type CreateFacebookDatasetResponse = ({
     datasetId?: string;
 });
 
-export type CreateFacebookDatasetError = (ErrorResponse | unknown);
+export type CreateFacebookDatasetError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListPhoneNumbersData = {
     query?: {
@@ -65621,7 +65652,7 @@ export type ListPhoneNumbersResponse = ({
     } | null;
 });
 
-export type ListPhoneNumbersError = (ErrorResponse);
+export type ListPhoneNumbersError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetPhoneNumberData = {
     path: {
@@ -65660,7 +65691,7 @@ export type GetPhoneNumberResponse = ({
 
 export type GetPhoneNumberError = (ErrorResponse | unknown | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ReleasePhoneNumberData = {
     path: {
@@ -65686,7 +65717,7 @@ export type ReleasePhoneNumberResponse = ({
 
 export type ReleasePhoneNumberError = (unknown | ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type PurchasePhoneNumberData = {
     body: {
@@ -65815,7 +65846,7 @@ export type PurchasePhoneNumberError = (unknown | {
 } | {
     error?: string;
     code?: 'PURCHASE_VELOCITY' | 'AREA_CODE_UNAVAILABLE' | 'PHONE_NUMBER_UNAVAILABLE' | 'COUNTRY_OUT_OF_STOCK' | 'NO_WHATSAPP_ELIGIBLE_NUMBER';
-} | {
+} | (ApiKeyRateLimitError | ErrorResponse) | {
     error?: string;
     code?: 'CARRIER_UNAVAILABLE';
 });
@@ -65852,7 +65883,7 @@ export type GetPhoneNumberClaimResponse = ({
     phoneNumber?: (string) | null;
 });
 
-export type GetPhoneNumberClaimError = (ErrorResponse | unknown);
+export type GetPhoneNumberClaimError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListPhoneNumberCountriesResponse = ({
     countries?: Array<{
@@ -66029,7 +66060,7 @@ export type SearchAvailablePhoneNumbersResponse = ({
     claimUrl?: string;
 });
 
-export type SearchAvailablePhoneNumbersError = (unknown | ErrorResponse);
+export type SearchAvailablePhoneNumbersError = (unknown | ErrorResponse | ApiKeyRateLimitError);
 
 export type CheckPhoneNumberAvailabilityData = {
     query: {
@@ -66167,7 +66198,7 @@ export type CheckPhoneNumberAvailabilityResponse = ({
     };
 });
 
-export type CheckPhoneNumberAvailabilityError = (unknown | ErrorResponse);
+export type CheckPhoneNumberAvailabilityError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWhatsAppPhoneNumbersData = {
     query?: {
@@ -66235,7 +66266,7 @@ export type GetWhatsAppPhoneNumbersResponse = ({
     } | null;
 });
 
-export type GetWhatsAppPhoneNumbersError = (ErrorResponse);
+export type GetWhatsAppPhoneNumbersError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type PurchaseWhatsAppPhoneNumberData = {
     body: {
@@ -66301,7 +66332,7 @@ export type PurchaseWhatsAppPhoneNumberResponse = (({
 export type PurchaseWhatsAppPhoneNumberError = (unknown | ErrorResponse | {
     error?: string;
     code?: 'PURCHASE_VELOCITY' | 'AREA_CODE_UNAVAILABLE' | 'PHONE_NUMBER_UNAVAILABLE' | 'COUNTRY_OUT_OF_STOCK' | 'NO_WHATSAPP_ELIGIBLE_NUMBER';
-} | {
+} | (ApiKeyRateLimitError | ErrorResponse) | {
     error?: string;
     code?: 'CARRIER_UNAVAILABLE';
 });
@@ -66367,7 +66398,7 @@ export type SearchAvailableWhatsAppNumbersResponse = ({
     }>;
 });
 
-export type SearchAvailableWhatsAppNumbersError = (unknown | ErrorResponse);
+export type SearchAvailableWhatsAppNumbersError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CheckWhatsAppNumberAvailabilityData = {
     query: {
@@ -66503,7 +66534,7 @@ export type CheckWhatsAppNumberAvailabilityResponse = ({
     };
 });
 
-export type CheckWhatsAppNumberAvailabilityError = (unknown | ErrorResponse);
+export type CheckWhatsAppNumberAvailabilityError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetPhoneNumberKycFormData = {
     query: {
@@ -66598,7 +66629,7 @@ export type GetPhoneNumberKycFormResponse = ({
     pendingReview?: boolean;
 });
 
-export type GetPhoneNumberKycFormError = (ErrorResponse | unknown);
+export type GetPhoneNumberKycFormError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SubmitPhoneNumberKycData = {
     body: {
@@ -66735,7 +66766,7 @@ export type SubmitPhoneNumberKycResponse = ({
     }>;
 });
 
-export type SubmitPhoneNumberKycError = (unknown | ErrorResponse | BalanceRequiredError);
+export type SubmitPhoneNumberKycError = (unknown | ErrorResponse | BalanceRequiredError | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ViewPhoneNumberKycDocumentData = {
     path: {
@@ -66748,7 +66779,7 @@ export type ViewPhoneNumberKycDocumentData = {
 
 export type ViewPhoneNumberKycDocumentResponse = ((Blob | File));
 
-export type ViewPhoneNumberKycDocumentError = (ErrorResponse | unknown);
+export type ViewPhoneNumberKycDocumentError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UploadPhoneNumberKycDocumentData = {
     body: (Blob | File);
@@ -66767,7 +66798,7 @@ export type UploadPhoneNumberKycDocumentResponse = ({
     documentId?: string;
 });
 
-export type UploadPhoneNumberKycDocumentError = (unknown | ErrorResponse);
+export type UploadPhoneNumberKycDocumentError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ValidatePhoneNumberKycAddressData = {
     body: {
@@ -66819,7 +66850,7 @@ export type ValidatePhoneNumberKycAddressError = ({
             source?: 'regional_street';
         }>;
     };
-} | ErrorResponse);
+} | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreatePhoneNumberKycLinkData = {
     body: {
@@ -66880,7 +66911,7 @@ export type CreatePhoneNumberKycLinkResponse = ({
     expiresAt?: string;
 });
 
-export type CreatePhoneNumberKycLinkError = (unknown | ErrorResponse | BalanceRequiredError);
+export type CreatePhoneNumberKycLinkError = (unknown | ErrorResponse | BalanceRequiredError | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreatePhoneNumberPortInData = {
     body: {
@@ -66997,7 +67028,7 @@ export type CreatePhoneNumberPortInResponse = ({
     }>;
 });
 
-export type CreatePhoneNumberPortInError = (ErrorResponse | unknown);
+export type CreatePhoneNumberPortInError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListPhoneNumberPortInsResponse = ({
     orders?: Array<{
@@ -67018,7 +67049,7 @@ export type ListPhoneNumberPortInsResponse = ({
     }>;
 });
 
-export type ListPhoneNumberPortInsError = (ErrorResponse);
+export type ListPhoneNumberPortInsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CheckPhoneNumberPortabilityData = {
     body: {
@@ -67076,7 +67107,7 @@ export type CheckPhoneNumberPortabilityResponse = ({
     }>;
 });
 
-export type CheckPhoneNumberPortabilityError = (ErrorResponse | unknown);
+export type CheckPhoneNumberPortabilityError = (ErrorResponse | ApiKeyRateLimitError);
 
 export type GetPhoneNumberPortClaimData = {
     path: {
@@ -67095,7 +67126,7 @@ export type GetPhoneNumberPortClaimResponse = ({
     countryCode?: (string) | null;
 });
 
-export type GetPhoneNumberPortClaimError = (ErrorResponse | unknown);
+export type GetPhoneNumberPortClaimError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UploadPhoneNumberPortInDocumentData = {
     body: {
@@ -67114,7 +67145,7 @@ export type UploadPhoneNumberPortInDocumentResponse = ({
     documentId?: string;
 });
 
-export type UploadPhoneNumberPortInDocumentError = (unknown | ErrorResponse);
+export type UploadPhoneNumberPortInDocumentError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetPhoneNumberPortInRequirementsData = {
     query: {
@@ -67155,7 +67186,7 @@ export type GetPhoneNumberPortInRequirementsResponse = ({
     }>;
 });
 
-export type GetPhoneNumberPortInRequirementsError = (ErrorResponse | unknown);
+export type GetPhoneNumberPortInRequirementsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetPhoneNumberPortInOrderRequirementsData = {
     path: {
@@ -67183,7 +67214,7 @@ export type GetPhoneNumberPortInOrderRequirementsResponse = ({
     }>;
 });
 
-export type GetPhoneNumberPortInOrderRequirementsError = (ErrorResponse | unknown);
+export type GetPhoneNumberPortInOrderRequirementsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CancelPhoneNumberPortInData = {
     path: {
@@ -67199,7 +67230,7 @@ export type CancelPhoneNumberPortInResponse = ({
     status?: 'draft' | 'pending' | 'foc_confirmed' | 'ported' | 'exception' | 'cancelled';
 });
 
-export type CancelPhoneNumberPortInError = (ErrorResponse | unknown);
+export type CancelPhoneNumberPortInError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ReviewPhoneNumberKycPacketData = {
     body: {
@@ -67241,7 +67272,7 @@ export type ReviewPhoneNumberKycPacketResponse = ({
     }>;
 });
 
-export type ReviewPhoneNumberKycPacketError = (ErrorResponse);
+export type ReviewPhoneNumberKycPacketError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetPhoneNumberRemediationData = {
     path: {
@@ -67264,7 +67295,7 @@ export type GetPhoneNumberRemediationResponse = ({
     }>;
 });
 
-export type GetPhoneNumberRemediationError = (unknown | ErrorResponse);
+export type GetPhoneNumberRemediationError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RemediatePhoneNumberData = {
     body: {
@@ -67299,7 +67330,7 @@ export type RemediatePhoneNumberResponse = ({
     };
 });
 
-export type RemediatePhoneNumberError = (unknown | ErrorResponse);
+export type RemediatePhoneNumberError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ReplyToPhoneNumberReviewerData = {
     body: {
@@ -67331,7 +67362,7 @@ export type ReplyToPhoneNumberReviewerResponse = ({
     attachments?: number;
 });
 
-export type ReplyToPhoneNumberReviewerError = (ErrorResponse | unknown);
+export type ReplyToPhoneNumberReviewerError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RespondToPhoneNumberReviewerData = {
     body: {
@@ -67400,7 +67431,7 @@ export type RespondToPhoneNumberReviewerResponse = ({
     siblingsResubmitted?: number;
 });
 
-export type RespondToPhoneNumberReviewerError = (ErrorResponse | unknown);
+export type RespondToPhoneNumberReviewerError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWhatsAppNumberKycFormData = {
     query: {
@@ -67498,7 +67529,7 @@ export type GetWhatsAppNumberKycFormResponse = ({
     pendingReview?: boolean;
 });
 
-export type GetWhatsAppNumberKycFormError = (ErrorResponse | unknown);
+export type GetWhatsAppNumberKycFormError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SubmitWhatsAppNumberKycData = {
     body: {
@@ -67631,7 +67662,7 @@ export type SubmitWhatsAppNumberKycResponse = ({
     }>;
 });
 
-export type SubmitWhatsAppNumberKycError = (unknown | ErrorResponse | BalanceRequiredError);
+export type SubmitWhatsAppNumberKycError = (unknown | ErrorResponse | BalanceRequiredError | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UploadWhatsAppNumberKycDocumentData = {
     body: (Blob | File);
@@ -67650,7 +67681,7 @@ export type UploadWhatsAppNumberKycDocumentResponse = ({
     documentId?: string;
 });
 
-export type UploadWhatsAppNumberKycDocumentError = (unknown | ErrorResponse);
+export type UploadWhatsAppNumberKycDocumentError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ValidateWhatsAppNumberKycAddressData = {
     body: {
@@ -67702,7 +67733,7 @@ export type ValidateWhatsAppNumberKycAddressError = ({
             source?: 'regional_street';
         }>;
     };
-} | ErrorResponse);
+} | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateWhatsAppNumberKycLinkData = {
     body: {
@@ -67763,7 +67794,7 @@ export type CreateWhatsAppNumberKycLinkResponse = ({
     expiresAt?: string;
 });
 
-export type CreateWhatsAppNumberKycLinkError = (unknown | ErrorResponse | BalanceRequiredError);
+export type CreateWhatsAppNumberKycLinkError = (unknown | ErrorResponse | BalanceRequiredError | (ApiKeyRateLimitError | ErrorResponse));
 
 export type MoveWhatsAppNumberToProfileData = {
     body: {
@@ -67792,7 +67823,7 @@ export type MoveWhatsAppNumberToProfileResponse = ({
     movedPlatforms?: Array<(string)>;
 });
 
-export type MoveWhatsAppNumberToProfileError = (ErrorResponse | unknown);
+export type MoveWhatsAppNumberToProfileError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWhatsAppNumberRemediationData = {
     path: {
@@ -67815,7 +67846,7 @@ export type GetWhatsAppNumberRemediationResponse = ({
     }>;
 });
 
-export type GetWhatsAppNumberRemediationError = (unknown | ErrorResponse);
+export type GetWhatsAppNumberRemediationError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RemediateWhatsAppNumberData = {
     body: {
@@ -67850,7 +67881,7 @@ export type RemediateWhatsAppNumberResponse = ({
     };
 });
 
-export type RemediateWhatsAppNumberError = (unknown | ErrorResponse);
+export type RemediateWhatsAppNumberError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type EnableVoiceOnNumberData = {
     body?: {
@@ -67947,7 +67978,7 @@ export type EnableVoiceOnNumberResponse = ({
     }>;
 });
 
-export type EnableVoiceOnNumberError = (ErrorResponse | unknown);
+export type EnableVoiceOnNumberError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DisableVoiceOnNumberData = {
     path: {
@@ -67963,7 +67994,7 @@ export type DisableVoiceOnNumberResponse = ({
     phoneNumber?: string;
 });
 
-export type DisableVoiceOnNumberError = (ErrorResponse | unknown);
+export type DisableVoiceOnNumberError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreatePhoneNumberStockWatchData = {
     body: {
@@ -67994,13 +68025,13 @@ export type CreatePhoneNumberStockWatchResponse = ((PhoneNumberStockWatch & {
     preOrderable?: boolean;
 }));
 
-export type CreatePhoneNumberStockWatchError = (ErrorResponse | unknown);
+export type CreatePhoneNumberStockWatchError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListPhoneNumberStockWatchesResponse = ({
     watches?: Array<PhoneNumberStockWatch>;
 });
 
-export type ListPhoneNumberStockWatchesError = (ErrorResponse);
+export type ListPhoneNumberStockWatchesError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeletePhoneNumberStockWatchData = {
     path: {
@@ -68012,7 +68043,7 @@ export type DeletePhoneNumberStockWatchResponse = ({
     deleted?: boolean;
 });
 
-export type DeletePhoneNumberStockWatchError = (ErrorResponse | unknown);
+export type DeletePhoneNumberStockWatchError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateSipTrunkData = {
     body: {
@@ -68059,7 +68090,7 @@ export type CreateSipTrunkResponse = ({
     digestPassword?: string;
 });
 
-export type CreateSipTrunkError = (ErrorResponse | BalanceRequiredError | unknown);
+export type CreateSipTrunkError = (ErrorResponse | BalanceRequiredError | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListSipTrunksResponse = ({
     trunks?: Array<{
@@ -68081,7 +68112,7 @@ export type ListSipTrunksResponse = ({
     enabled?: boolean;
 });
 
-export type ListSipTrunksError = (ErrorResponse);
+export type ListSipTrunksError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetSipTrunkData = {
     path: {
@@ -68110,7 +68141,7 @@ export type GetSipTrunkResponse = ({
     }>;
 });
 
-export type GetSipTrunkError = (ErrorResponse | unknown);
+export type GetSipTrunkError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteSipTrunkData = {
     path: {
@@ -68126,7 +68157,7 @@ export type DeleteSipTrunkResponse = ({
     detachedNumbers?: Array<(string)>;
 });
 
-export type DeleteSipTrunkError = (ErrorResponse | unknown);
+export type DeleteSipTrunkError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RotateSipTrunkCredentialsData = {
     path: {
@@ -68148,7 +68179,7 @@ export type RotateSipTrunkCredentialsResponse = ({
     digestPassword?: string;
 });
 
-export type RotateSipTrunkCredentialsError = (ErrorResponse | unknown);
+export type RotateSipTrunkCredentialsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type AttachNumberToSipTrunkData = {
     body: {
@@ -68171,7 +68202,7 @@ export type AttachNumberToSipTrunkResponse = ({
     trunkId?: string;
 });
 
-export type AttachNumberToSipTrunkError = (ErrorResponse | BalanceRequiredError | unknown);
+export type AttachNumberToSipTrunkError = (ErrorResponse | BalanceRequiredError | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DetachNumberFromSipTrunkData = {
     path: {
@@ -68187,7 +68218,7 @@ export type DetachNumberFromSipTrunkResponse = ({
     phoneNumber?: string;
 });
 
-export type DetachNumberFromSipTrunkError = (ErrorResponse | unknown);
+export type DetachNumberFromSipTrunkError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type EnableSmsOnNumberData = {
     path: {
@@ -68246,7 +68277,7 @@ export type EnableSmsOnNumberResponse = ({
     message?: string;
 });
 
-export type EnableSmsOnNumberError = (ErrorResponse | unknown);
+export type EnableSmsOnNumberError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DisableSmsOnNumberData = {
     path: {
@@ -68266,7 +68297,7 @@ export type DisableSmsOnNumberResponse = ({
     disabled?: boolean;
 });
 
-export type DisableSmsOnNumberError = (ErrorResponse | unknown);
+export type DisableSmsOnNumberError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ReuseSmsRegistrationForNumberData = {
     path: {
@@ -68282,7 +68313,7 @@ export type ReuseSmsRegistrationForNumberResponse = ({
     status?: 'pending' | 'approved' | 'rejected' | 'requested' | 'changes_requested' | 'deactivated';
 });
 
-export type ReuseSmsRegistrationForNumberError = (ErrorResponse | unknown);
+export type ReuseSmsRegistrationForNumberError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RequestPhoneNumberWhatsAppCodeData = {
     body?: {
@@ -68318,7 +68349,7 @@ export type RequestPhoneNumberWhatsAppCodeResponse = ({
 
 export type RequestPhoneNumberWhatsAppCodeError = (ErrorResponse | unknown | {
     error?: string;
-});
+} | ApiKeyRateLimitError);
 
 export type GetWhatsAppCallingData = {
     path: {
@@ -68366,7 +68397,7 @@ export type GetWhatsAppCallingResponse = ({
     forwardCallerId?: 'business' | 'caller';
 });
 
-export type GetWhatsAppCallingError = (unknown | ErrorResponse);
+export type GetWhatsAppCallingError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type EnableWhatsAppCallingData = {
     body: {
@@ -68410,7 +68441,7 @@ export type EnableWhatsAppCallingResponse = ({
     callerIdMode?: 'business' | 'platform';
 });
 
-export type EnableWhatsAppCallingError = (unknown | ErrorResponse);
+export type EnableWhatsAppCallingError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateWhatsAppCallingData = {
     body: {
@@ -68436,7 +68467,7 @@ export type UpdateWhatsAppCallingData = {
 
 export type UpdateWhatsAppCallingResponse = (unknown);
 
-export type UpdateWhatsAppCallingError = (unknown | ErrorResponse);
+export type UpdateWhatsAppCallingError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DisableWhatsAppCallingData = {
     path: {
@@ -68449,7 +68480,7 @@ export type DisableWhatsAppCallingData = {
 
 export type DisableWhatsAppCallingResponse = (unknown);
 
-export type DisableWhatsAppCallingError = (unknown | ErrorResponse);
+export type DisableWhatsAppCallingError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type StartWhatsAppCallerIdVerificationData = {
     body?: {
@@ -68469,7 +68500,7 @@ export type StartWhatsAppCallerIdVerificationResponse = ({
     method?: 'sms' | 'call';
 });
 
-export type StartWhatsAppCallerIdVerificationError = (ErrorResponse | unknown);
+export type StartWhatsAppCallerIdVerificationError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type VerifyWhatsAppCallerIdData = {
     body: {
@@ -68487,7 +68518,7 @@ export type VerifyWhatsAppCallerIdResponse = ({
     verified?: boolean;
 });
 
-export type VerifyWhatsAppCallerIdError = (unknown | ErrorResponse);
+export type VerifyWhatsAppCallerIdError = (unknown | ErrorResponse | ApiKeyRateLimitError);
 
 export type GetWhatsAppPhoneNumberData = {
     path: {
@@ -68526,7 +68557,7 @@ export type GetWhatsAppPhoneNumberResponse = ({
 
 export type GetWhatsAppPhoneNumberError = (ErrorResponse | unknown | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ReleaseWhatsAppPhoneNumberData = {
     path: {
@@ -68552,7 +68583,7 @@ export type ReleaseWhatsAppPhoneNumberResponse = ({
 
 export type ReleaseWhatsAppPhoneNumberError = (unknown | ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListWhatsAppSandboxSessionsResponse = ({
     sessions?: Array<WhatsAppSandboxSession>;
@@ -68562,7 +68593,7 @@ export type ListWhatsAppSandboxSessionsResponse = ({
     sandboxNumber?: (string) | null;
 });
 
-export type ListWhatsAppSandboxSessionsError = (ErrorResponse | unknown);
+export type ListWhatsAppSandboxSessionsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateWhatsAppSandboxSessionData = {
     body: {
@@ -68578,7 +68609,7 @@ export type CreateWhatsAppSandboxSessionResponse = ({
     sandboxNumber?: string;
 });
 
-export type CreateWhatsAppSandboxSessionError = (unknown | ErrorResponse);
+export type CreateWhatsAppSandboxSessionError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteWhatsAppSandboxSessionData = {
     path: {
@@ -68593,7 +68624,7 @@ export type DeleteWhatsAppSandboxSessionResponse = ({
     success?: boolean;
 });
 
-export type DeleteWhatsAppSandboxSessionError = (unknown | ErrorResponse);
+export type DeleteWhatsAppSandboxSessionError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListWhatsAppGroupChatsData = {
     query: {
@@ -68635,7 +68666,7 @@ export type ListWhatsAppGroupChatsResponse = ({
     };
 });
 
-export type ListWhatsAppGroupChatsError = (ErrorResponse);
+export type ListWhatsAppGroupChatsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateWhatsAppGroupChatData = {
     body: {
@@ -68666,7 +68697,7 @@ export type CreateWhatsAppGroupChatResponse = ({
     };
 });
 
-export type CreateWhatsAppGroupChatError = (ErrorResponse);
+export type CreateWhatsAppGroupChatError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWhatsAppGroupChatData = {
     path: {
@@ -68708,7 +68739,7 @@ export type GetWhatsAppGroupChatResponse = ({
 
 export type GetWhatsAppGroupChatError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateWhatsAppGroupChatData = {
     body: {
@@ -68737,7 +68768,7 @@ export type UpdateWhatsAppGroupChatResponse = ({
 
 export type UpdateWhatsAppGroupChatError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteWhatsAppGroupChatData = {
     path: {
@@ -68761,7 +68792,7 @@ export type DeleteWhatsAppGroupChatResponse = ({
 
 export type DeleteWhatsAppGroupChatError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type AddWhatsAppGroupParticipantsData = {
     body: {
@@ -68789,7 +68820,7 @@ export type AddWhatsAppGroupParticipantsResponse = ({
     message?: string;
 });
 
-export type AddWhatsAppGroupParticipantsError = (ErrorResponse);
+export type AddWhatsAppGroupParticipantsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RemoveWhatsAppGroupParticipantsData = {
     body: {
@@ -68817,7 +68848,7 @@ export type RemoveWhatsAppGroupParticipantsResponse = ({
     message?: string;
 });
 
-export type RemoveWhatsAppGroupParticipantsError = (ErrorResponse);
+export type RemoveWhatsAppGroupParticipantsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateWhatsAppGroupInviteLinkData = {
     path: {
@@ -68839,7 +68870,7 @@ export type CreateWhatsAppGroupInviteLinkResponse = ({
     inviteLink?: string;
 });
 
-export type CreateWhatsAppGroupInviteLinkError = (ErrorResponse);
+export type CreateWhatsAppGroupInviteLinkError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListWhatsAppGroupJoinRequestsData = {
     path: {
@@ -68870,7 +68901,7 @@ export type ListWhatsAppGroupJoinRequestsResponse = ({
     }>;
 });
 
-export type ListWhatsAppGroupJoinRequestsError = (ErrorResponse);
+export type ListWhatsAppGroupJoinRequestsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ApproveWhatsAppGroupJoinRequestsData = {
     body: {
@@ -68898,7 +68929,7 @@ export type ApproveWhatsAppGroupJoinRequestsResponse = ({
     message?: string;
 });
 
-export type ApproveWhatsAppGroupJoinRequestsError = (ErrorResponse);
+export type ApproveWhatsAppGroupJoinRequestsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RejectWhatsAppGroupJoinRequestsData = {
     body: {
@@ -68926,7 +68957,7 @@ export type RejectWhatsAppGroupJoinRequestsResponse = ({
     message?: string;
 });
 
-export type RejectWhatsAppGroupJoinRequestsError = (ErrorResponse);
+export type RejectWhatsAppGroupJoinRequestsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListWhatsAppFlowsData = {
     query: {
@@ -68958,7 +68989,7 @@ export type ListWhatsAppFlowsResponse = ({
     }>;
 });
 
-export type ListWhatsAppFlowsError = (unknown | ErrorResponse);
+export type ListWhatsAppFlowsError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateWhatsAppFlowData = {
     body: {
@@ -69007,7 +69038,7 @@ export type CreateWhatsAppFlowResponse = ({
     };
 });
 
-export type CreateWhatsAppFlowError = (unknown | ErrorResponse);
+export type CreateWhatsAppFlowError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWhatsAppFlowData = {
     path: {
@@ -69046,7 +69077,7 @@ export type GetWhatsAppFlowResponse = ({
     };
 });
 
-export type GetWhatsAppFlowError = (ErrorResponse | unknown);
+export type GetWhatsAppFlowError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateWhatsAppFlowData = {
     body: {
@@ -69076,7 +69107,7 @@ export type UpdateWhatsAppFlowResponse = ({
     success?: boolean;
 });
 
-export type UpdateWhatsAppFlowError = (unknown | ErrorResponse);
+export type UpdateWhatsAppFlowError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteWhatsAppFlowData = {
     path: {
@@ -69097,7 +69128,7 @@ export type DeleteWhatsAppFlowResponse = ({
     success?: boolean;
 });
 
-export type DeleteWhatsAppFlowError = (unknown | ErrorResponse);
+export type DeleteWhatsAppFlowError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWhatsAppFlowJsonData = {
     path: {
@@ -69126,7 +69157,7 @@ export type GetWhatsAppFlowJsonResponse = ({
     }>;
 });
 
-export type GetWhatsAppFlowJsonError = (ErrorResponse | unknown);
+export type GetWhatsAppFlowJsonError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UploadWhatsAppFlowJsonData = {
     body: {
@@ -69165,7 +69196,7 @@ export type UploadWhatsAppFlowJsonResponse = ({
     }>;
 });
 
-export type UploadWhatsAppFlowJsonError = (unknown | ErrorResponse);
+export type UploadWhatsAppFlowJsonError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWhatsAppFlowPreviewData = {
     path: {
@@ -69191,7 +69222,7 @@ export type GetWhatsAppFlowPreviewResponse = ({
     expires_at?: (string) | null;
 });
 
-export type GetWhatsAppFlowPreviewError = (ErrorResponse | unknown);
+export type GetWhatsAppFlowPreviewError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListWhatsAppFlowVersionsData = {
     path: {
@@ -69222,7 +69253,7 @@ export type ListWhatsAppFlowVersionsResponse = ({
     }>;
 });
 
-export type ListWhatsAppFlowVersionsError = (ErrorResponse | unknown);
+export type ListWhatsAppFlowVersionsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type PublishWhatsAppFlowData = {
     body: {
@@ -69243,7 +69274,7 @@ export type PublishWhatsAppFlowResponse = ({
     success?: boolean;
 });
 
-export type PublishWhatsAppFlowError = (unknown | ErrorResponse);
+export type PublishWhatsAppFlowError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeprecateWhatsAppFlowData = {
     body: {
@@ -69264,7 +69295,7 @@ export type DeprecateWhatsAppFlowResponse = ({
     success?: boolean;
 });
 
-export type DeprecateWhatsAppFlowError = (unknown | ErrorResponse);
+export type DeprecateWhatsAppFlowError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWhatsAppFlowsEncryptionKeyData = {
     query: {
@@ -69297,7 +69328,7 @@ export type GetWhatsAppFlowsEncryptionKeyError = (ErrorResponse | {
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
-} | unknown);
+} | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SetWhatsAppFlowsEncryptionKeyData = {
     body: {
@@ -69323,7 +69354,7 @@ export type SetWhatsAppFlowsEncryptionKeyError = (ErrorResponse | {
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
-} | unknown);
+} | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SendWhatsAppFlowMessageData = {
     body: {
@@ -69390,7 +69421,7 @@ export type SendWhatsAppFlowMessageResponse = ({
     messageId?: string;
 });
 
-export type SendWhatsAppFlowMessageError = (unknown | ErrorResponse);
+export type SendWhatsAppFlowMessageError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListWhatsAppFlowResponsesData = {
     query: {
@@ -69440,7 +69471,7 @@ export type ListWhatsAppFlowResponsesResponse = ({
     }>;
 });
 
-export type ListWhatsAppFlowResponsesError = (ErrorResponse | unknown);
+export type ListWhatsAppFlowResponsesError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListContactsData = {
     query?: {
@@ -69507,7 +69538,7 @@ export type ListContactsResponse = ({
     };
 });
 
-export type ListContactsError = (unknown | ErrorResponse);
+export type ListContactsError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateContactData = {
     body: {
@@ -69559,7 +69590,7 @@ export type CreateContactResponse = ({
     warning?: string;
 });
 
-export type CreateContactError = (unknown | ErrorResponse);
+export type CreateContactError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListContactGroupsData = {
     query: {
@@ -69594,7 +69625,7 @@ export type ListContactGroupsResponse = ({
 
 export type ListContactGroupsError = (unknown | ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type AutocompleteContactsData = {
     query: {
@@ -69642,7 +69673,7 @@ export type AutocompleteContactsResponse = ({
 
 export type AutocompleteContactsError = (unknown | ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetContactData = {
     path: {
@@ -69703,7 +69734,7 @@ export type GetContactResponse = ({
 
 export type GetContactError = (unknown | ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateContactData = {
     body?: {
@@ -69739,7 +69770,7 @@ export type UpdateContactResponse = ({
 
 export type UpdateContactError = (unknown | ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteContactData = {
     path: {
@@ -69751,7 +69782,7 @@ export type DeleteContactResponse = (unknown);
 
 export type DeleteContactError = (unknown | ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetContactChannelsData = {
     path: {
@@ -69778,7 +69809,7 @@ export type GetContactChannelsResponse = ({
 
 export type GetContactChannelsError = (unknown | ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type BulkCreateContactsData = {
     body: {
@@ -69816,7 +69847,7 @@ export type BulkCreateContactsResponse = ({
     total?: number;
 });
 
-export type BulkCreateContactsError = (unknown | ErrorResponse);
+export type BulkCreateContactsError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SetContactFieldValueData = {
     body: {
@@ -69835,7 +69866,7 @@ export type SetContactFieldValueResponse = (unknown);
 
 export type SetContactFieldValueError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ClearContactFieldValueData = {
     path: {
@@ -69848,7 +69879,7 @@ export type ClearContactFieldValueResponse = (unknown);
 
 export type ClearContactFieldValueError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListCustomFieldsData = {
     query?: {
@@ -69871,7 +69902,7 @@ export type ListCustomFieldsResponse = ({
     }>;
 });
 
-export type ListCustomFieldsError = (unknown | ErrorResponse);
+export type ListCustomFieldsError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateCustomFieldData = {
     body: {
@@ -69901,7 +69932,7 @@ export type CreateCustomFieldResponse = ({
     };
 });
 
-export type CreateCustomFieldError = (unknown | ErrorResponse);
+export type CreateCustomFieldError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateCustomFieldData = {
     body: {
@@ -69926,7 +69957,7 @@ export type UpdateCustomFieldResponse = ({
 
 export type UpdateCustomFieldError = (unknown | ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteCustomFieldData = {
     path: {
@@ -69938,7 +69969,7 @@ export type DeleteCustomFieldResponse = (unknown);
 
 export type DeleteCustomFieldError = (unknown | ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListBroadcastsData = {
     query?: {
@@ -70000,7 +70031,7 @@ export type ListBroadcastsResponse = ({
     };
 });
 
-export type ListBroadcastsError = (unknown | ErrorResponse);
+export type ListBroadcastsError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateBroadcastData = {
     body: {
@@ -70078,7 +70109,7 @@ export type CreateBroadcastResponse = ({
     };
 });
 
-export type CreateBroadcastError = (unknown | ErrorResponse);
+export type CreateBroadcastError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetBroadcastData = {
     path: {
@@ -70136,7 +70167,7 @@ export type GetBroadcastResponse = ({
 
 export type GetBroadcastError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateBroadcastData = {
     body?: {
@@ -70201,7 +70232,7 @@ export type UpdateBroadcastResponse = ({
 
 export type UpdateBroadcastError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteBroadcastData = {
     path: {
@@ -70213,7 +70244,7 @@ export type DeleteBroadcastResponse = (unknown);
 
 export type DeleteBroadcastError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SendBroadcastData = {
     path: {
@@ -70243,7 +70274,7 @@ export type SendBroadcastResponse = ({
 
 export type SendBroadcastError = (unknown | ErrorResponse | BalanceRequiredError | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ScheduleBroadcastData = {
     body: {
@@ -70265,7 +70296,7 @@ export type ScheduleBroadcastResponse = ({
 
 export type ScheduleBroadcastError = (unknown | ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CancelBroadcastData = {
     path: {
@@ -70283,7 +70314,7 @@ export type CancelBroadcastResponse = ({
 
 export type CancelBroadcastError = (unknown | ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListBroadcastRecipientsData = {
     path: {
@@ -70344,7 +70375,7 @@ export type ListBroadcastRecipientsResponse = ({
 
 export type ListBroadcastRecipientsError = (unknown | ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type AddBroadcastRecipientsData = {
     body: {
@@ -70380,7 +70411,7 @@ export type AddBroadcastRecipientsResponse = ({
 
 export type AddBroadcastRecipientsError = (unknown | ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListSupportAnswersData = {
     query: {
@@ -70407,7 +70438,7 @@ export type ListSupportAnswersResponse = ({
     nextCursor: (string) | null;
 });
 
-export type ListSupportAnswersError = (ErrorResponse);
+export type ListSupportAnswersError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type AskSupportQuestionData = {
     body: {
@@ -70463,7 +70494,7 @@ export type AskSupportQuestionResponse = ({
     pollAfterSeconds: number;
 });
 
-export type AskSupportQuestionError = (ErrorResponse);
+export type AskSupportQuestionError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetSupportAnswerData = {
     path: {
@@ -70473,7 +70504,7 @@ export type GetSupportAnswerData = {
 
 export type GetSupportAnswerResponse = (SupportRun);
 
-export type GetSupportAnswerError = (ErrorResponse);
+export type GetSupportAnswerError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListWorkflowsData = {
     query?: {
@@ -70513,7 +70544,7 @@ export type ListWorkflowsResponse = ({
 
 export type ListWorkflowsError = (ErrorResponse | (ErrorResponse & {
     trialAvailable?: boolean;
-}));
+}) | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateWorkflowData = {
     body: {
@@ -70547,7 +70578,7 @@ export type CreateWorkflowResponse = ({
 
 export type CreateWorkflowError = (ErrorResponse | (ErrorResponse & {
     trialAvailable?: boolean;
-}));
+}) | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWorkflowData = {
     path: {
@@ -70580,7 +70611,7 @@ export type GetWorkflowError = (ErrorResponse | (ErrorResponse & {
     trialAvailable?: boolean;
 }) | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateWorkflowData = {
     body?: {
@@ -70619,7 +70650,7 @@ export type UpdateWorkflowError = (ErrorResponse | (ErrorResponse & {
     trialAvailable?: boolean;
 }) | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteWorkflowData = {
     path: {
@@ -70635,7 +70666,7 @@ export type DeleteWorkflowError = (ErrorResponse | (ErrorResponse & {
     trialAvailable?: boolean;
 }) | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ActivateWorkflowData = {
     path: {
@@ -70656,7 +70687,7 @@ export type ActivateWorkflowError = (ErrorResponse | (ErrorResponse & {
     trialAvailable?: boolean;
 }) | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type PauseWorkflowData = {
     path: {
@@ -70676,7 +70707,7 @@ export type PauseWorkflowError = (ErrorResponse | (ErrorResponse & {
     trialAvailable?: boolean;
 }) | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type TakeOverWorkflowData = {
     path: {
@@ -70697,7 +70728,7 @@ export type TakeOverWorkflowResponse = ({
 
 export type TakeOverWorkflowError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListWorkflowExecutionsData = {
     path: {
@@ -70758,7 +70789,7 @@ export type ListWorkflowExecutionsError = (ErrorResponse | (ErrorResponse & {
     trialAvailable?: boolean;
 }) | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type TriggerWorkflowData = {
     body: {
@@ -70798,7 +70829,7 @@ export type TriggerWorkflowResponse = ({
 
 export type TriggerWorkflowError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type TriggerApiCallWorkflowData = {
     body: {
@@ -70843,7 +70874,7 @@ export type TriggerApiCallWorkflowResponse = ({
 
 export type TriggerApiCallWorkflowError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListWorkflowExecutionEventsData = {
     path: {
@@ -70870,7 +70901,7 @@ export type ListWorkflowExecutionEventsError = (ErrorResponse | (ErrorResponse &
     trialAvailable?: boolean;
 }) | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DuplicateWorkflowData = {
     path: {
@@ -70898,7 +70929,7 @@ export type DuplicateWorkflowError = (ErrorResponse | (ErrorResponse & {
     trialAvailable?: boolean;
 }) | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListWorkflowVersionsData = {
     path: {
@@ -70938,7 +70969,7 @@ export type ListWorkflowVersionsError = (ErrorResponse | (ErrorResponse & {
     trialAvailable?: boolean;
 }) | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWorkflowVersionData = {
     path: {
@@ -70970,7 +71001,7 @@ export type GetWorkflowVersionError = (ErrorResponse | (ErrorResponse & {
     trialAvailable?: boolean;
 }) | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RestoreWorkflowVersionData = {
     path: {
@@ -70997,7 +71028,7 @@ export type RestoreWorkflowVersionError = (ErrorResponse | (ErrorResponse & {
     trialAvailable?: boolean;
 }) | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListSequencesData = {
     query?: {
@@ -71046,7 +71077,7 @@ export type ListSequencesResponse = ({
 
 export type ListSequencesError = (ErrorResponse | (ErrorResponse & {
     trialAvailable?: boolean;
-}));
+}) | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateSequenceData = {
     body: {
@@ -71098,7 +71129,7 @@ export type CreateSequenceResponse = ({
 
 export type CreateSequenceError = (ErrorResponse | (ErrorResponse & {
     trialAvailable?: boolean;
-}));
+}) | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetSequenceData = {
     path: {
@@ -71143,7 +71174,7 @@ export type GetSequenceError = (ErrorResponse | (ErrorResponse & {
     trialAvailable?: boolean;
 }) | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateSequenceData = {
     body?: {
@@ -71197,7 +71228,7 @@ export type UpdateSequenceError = (ErrorResponse | (ErrorResponse & {
     trialAvailable?: boolean;
 }) | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteSequenceData = {
     path: {
@@ -71213,7 +71244,7 @@ export type DeleteSequenceError = (ErrorResponse | (ErrorResponse & {
     trialAvailable?: boolean;
 }) | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ActivateSequenceData = {
     path: {
@@ -71233,7 +71264,7 @@ export type ActivateSequenceError = (ErrorResponse | (ErrorResponse & {
     trialAvailable?: boolean;
 }) | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type PauseSequenceData = {
     path: {
@@ -71253,7 +71284,7 @@ export type PauseSequenceError = (ErrorResponse | (ErrorResponse & {
     trialAvailable?: boolean;
 }) | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type EnrollContactsData = {
     body: {
@@ -71293,7 +71324,7 @@ export type EnrollContactsResponse = ({
 
 export type EnrollContactsError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UnenrollContactData = {
     path: {
@@ -71310,7 +71341,7 @@ export type UnenrollContactError = (ErrorResponse | (ErrorResponse & {
     trialAvailable?: boolean;
 }) | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListSequenceEnrollmentsData = {
     path: {
@@ -71351,7 +71382,7 @@ export type ListSequenceEnrollmentsError = (ErrorResponse | (ErrorResponse & {
     trialAvailable?: boolean;
 }) | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListCommentAutomationsData = {
     query?: {
@@ -71441,7 +71472,7 @@ export type ListCommentAutomationsResponse = ({
     }>;
 });
 
-export type ListCommentAutomationsError = (ErrorResponse);
+export type ListCommentAutomationsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateCommentAutomationData = {
     body: {
@@ -71652,7 +71683,7 @@ export type CreateCommentAutomationError = (ErrorResponse | (ErrorResponse & {
          */
         existingAutomationId?: string;
     };
-}));
+}) | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetCommentAutomationData = {
     path: {
@@ -71740,7 +71771,7 @@ export type GetCommentAutomationResponse = ({
 
 export type GetCommentAutomationError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateCommentAutomationData = {
     body?: {
@@ -71921,7 +71952,7 @@ export type UpdateCommentAutomationError = (ErrorResponse | (ErrorResponse & {
     trialAvailable?: boolean;
 }) | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteCommentAutomationData = {
     path: {
@@ -71935,7 +71966,7 @@ export type DeleteCommentAutomationResponse = ({
 
 export type DeleteCommentAutomationError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListCommentAutomationLogsData = {
     path: {
@@ -71995,7 +72026,7 @@ export type ListCommentAutomationLogsError = (ErrorResponse | (ErrorResponse & {
     trialAvailable?: boolean;
 }) | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListAdsData = {
     query?: {
@@ -72182,7 +72213,7 @@ export type GetAdsSearchTermsResponse = ({
     stale?: boolean;
 });
 
-export type GetAdsSearchTermsError = (ErrorResponse);
+export type GetAdsSearchTermsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListGoogleRecommendationsData = {
     query: {
@@ -72219,7 +72250,7 @@ export type ListGoogleRecommendationsResponse = ({
 
 export type ListGoogleRecommendationsError = (ErrorResponse | {
     error?: string;
-});
+} | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ApplyGoogleRecommendationsData = {
     body: {
@@ -72259,7 +72290,7 @@ export type ApplyGoogleRecommendationsResponse = ({
 
 export type ApplyGoogleRecommendationsError = (ErrorResponse | {
     error?: string;
-});
+} | (ErrorResponse | ApiKeyRateLimitError));
 
 export type DismissGoogleRecommendationsData = {
     body: {
@@ -72291,7 +72322,7 @@ export type DismissGoogleRecommendationsResponse = ({
 
 export type DismissGoogleRecommendationsError = (ErrorResponse | {
     error?: string;
-});
+} | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListBidStrategiesData = {
     query: {
@@ -72336,7 +72367,7 @@ export type ListBidStrategiesResponse = ({
     stale?: boolean;
 });
 
-export type ListBidStrategiesError = (ErrorResponse);
+export type ListBidStrategiesError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type CreateBidStrategyData = {
     body: {
@@ -72387,7 +72418,7 @@ export type CreateBidStrategyResponse = ({
     change: StagedAdChange;
 });
 
-export type CreateBidStrategyError = (ErrorResponse);
+export type CreateBidStrategyError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type UpdateBidStrategyData = {
     body: {
@@ -72433,7 +72464,7 @@ export type UpdateBidStrategyResponse = ({
     change: StagedAdChange;
 });
 
-export type UpdateBidStrategyError = (ErrorResponse);
+export type UpdateBidStrategyError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListSharedBudgetsData = {
     query: {
@@ -72470,7 +72501,7 @@ export type ListSharedBudgetsResponse = ({
     }>;
 });
 
-export type ListSharedBudgetsError = (ErrorResponse);
+export type ListSharedBudgetsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateSharedBudgetData = {
     body: {
@@ -72508,7 +72539,7 @@ export type CreateSharedBudgetResponse = ({
     change: StagedAdChange;
 });
 
-export type CreateSharedBudgetError = (ErrorResponse);
+export type CreateSharedBudgetError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListLocalServicesLeadsData = {
     query: {
@@ -72591,7 +72622,7 @@ export type ListLocalServicesLeadsResponse = ({
     };
 });
 
-export type ListLocalServicesLeadsError = (ErrorResponse);
+export type ListLocalServicesLeadsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListLocalServicesLeadConversationsData = {
     path: {
@@ -72657,7 +72688,7 @@ export type ListLocalServicesLeadConversationsResponse = ({
     };
 });
 
-export type ListLocalServicesLeadConversationsError = (ErrorResponse);
+export type ListLocalServicesLeadConversationsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListAdKeywordsData = {
     query?: {
@@ -72710,7 +72741,7 @@ export type ListAdKeywordsResponse = ({
     pagination?: Pagination;
 });
 
-export type ListAdKeywordsError = (ErrorResponse);
+export type ListAdKeywordsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type AddAdKeywordsData = {
     body: {
@@ -72758,7 +72789,7 @@ export type AddAdKeywordsResponse = ({
     change: StagedAdChange;
 });
 
-export type AddAdKeywordsError = (ErrorResponse);
+export type AddAdKeywordsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateAdKeywordData = {
     body: {
@@ -72801,7 +72832,7 @@ export type UpdateAdKeywordResponse = ({
     change: StagedAdChange;
 });
 
-export type UpdateAdKeywordError = (ErrorResponse);
+export type UpdateAdKeywordError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RemoveAdKeywordData = {
     headers?: {
@@ -72862,7 +72893,7 @@ export type RemoveAdKeywordResponse = ({
     change: StagedAdChange;
 });
 
-export type RemoveAdKeywordError = (ErrorResponse);
+export type RemoveAdKeywordError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListAutomationsData = {
     query?: {
@@ -72901,7 +72932,7 @@ export type ListAutomationsResponse = ({
     nextCursor: (string) | null;
 });
 
-export type ListAutomationsError = (ErrorResponse);
+export type ListAutomationsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateAutomationData = {
     body: (AutomationDefinition | GraphAutomationDefinition);
@@ -72928,7 +72959,7 @@ export type CreateAutomationResponse = ({
 
 export type CreateAutomationError = ((ErrorResponse & {
     details?: AutomationProblems;
-}) | ErrorResponse);
+}) | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetAutomationCatalogResponse = ({
     /**
@@ -73063,7 +73094,7 @@ export type GetAutomationCatalogResponse = ({
     };
 });
 
-export type GetAutomationCatalogError = (ErrorResponse);
+export type GetAutomationCatalogError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListAutomationActionsData = {
     query?: {
@@ -73091,7 +73122,7 @@ export type ListAutomationActionsResponse = ({
     nextCursor: (string) | null;
 });
 
-export type ListAutomationActionsError = (ErrorResponse);
+export type ListAutomationActionsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListAutomationChecksData = {
     path: {
@@ -73116,7 +73147,7 @@ export type ListAutomationChecksResponse = ({
 
 export type ListAutomationChecksError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListAutomationRunsData = {
     path: {
@@ -73146,7 +73177,7 @@ export type ListAutomationRunsResponse = ({
 
 export type ListAutomationRunsError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetAutomationRunData = {
     path: {
@@ -73161,7 +73192,7 @@ export type GetAutomationRunResponse = ({
 
 export type GetAutomationRunError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type TestAutomationData = {
     body?: {
@@ -73189,7 +73220,7 @@ export type TestAutomationError = ((ErrorResponse & {
     details?: AutomationProblems;
 }) | ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetAutomationTestSampleData = {
     path: {
@@ -73210,7 +73241,7 @@ export type GetAutomationTestSampleResponse = ({
 
 export type GetAutomationTestSampleError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type PreviewAutomationDraftData = {
     body: (AutomationDefinition | GraphAutomationDefinition);
@@ -73226,7 +73257,7 @@ export type PreviewAutomationDraftResponse = (AutomationPreview);
 
 export type PreviewAutomationDraftError = ((ErrorResponse & {
     details?: AutomationProblems;
-}) | ErrorResponse);
+}) | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetAutomationData = {
     path: {
@@ -73240,7 +73271,7 @@ export type GetAutomationResponse = ({
 
 export type GetAutomationError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateAutomationData = {
     body: {
@@ -73305,7 +73336,7 @@ export type UpdateAutomationError = ((ErrorResponse & {
     details?: AutomationProblems;
 }) | ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteAutomationData = {
     path: {
@@ -73319,7 +73350,7 @@ export type DeleteAutomationResponse = ({
 
 export type DeleteAutomationError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ActivateAutomationData = {
     path: {
@@ -73333,7 +73364,7 @@ export type ActivateAutomationResponse = ({
 
 export type ActivateAutomationError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type PauseAutomationData = {
     path: {
@@ -73347,7 +73378,7 @@ export type PauseAutomationResponse = ({
 
 export type PauseAutomationError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type TakeOverAutomationData = {
     path: {
@@ -73367,7 +73398,7 @@ export type TakeOverAutomationResponse = ({
 
 export type TakeOverAutomationError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type PreviewAutomationData = {
     path: {
@@ -73387,7 +73418,7 @@ export type PreviewAutomationError = ((ErrorResponse & {
     details?: AutomationProblems;
 }) | ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListAutomationTemplatesData = {
     query?: {
@@ -73402,7 +73433,7 @@ export type ListAutomationTemplatesResponse = ({
     templates: Array<AutomationTemplate>;
 });
 
-export type ListAutomationTemplatesError = (ErrorResponse);
+export type ListAutomationTemplatesError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateAutomationTemplateData = {
     body: ({
@@ -73432,7 +73463,7 @@ export type CreateAutomationTemplateResponse = ({
 
 export type CreateAutomationTemplateError = ((ErrorResponse & {
     details?: AutomationProblems;
-}) | ErrorResponse);
+}) | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetAutomationTemplateData = {
     path: {
@@ -73447,7 +73478,7 @@ export type GetAutomationTemplateResponse = ({
     template: AutomationTemplate;
 });
 
-export type GetAutomationTemplateError = (ErrorResponse);
+export type GetAutomationTemplateError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateAutomationTemplateData = {
     body: ({
@@ -73469,7 +73500,7 @@ export type UpdateAutomationTemplateResponse = ({
 
 export type UpdateAutomationTemplateError = ((ErrorResponse & {
     details?: AutomationProblems;
-}) | ErrorResponse);
+}) | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteAutomationTemplateData = {
     path: {
@@ -73487,7 +73518,7 @@ export type DeleteAutomationTemplateResponse = ({
     deleted: boolean;
 });
 
-export type DeleteAutomationTemplateError = (ErrorResponse);
+export type DeleteAutomationTemplateError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type InstallAutomationTemplateData = {
     body: AutomationTemplateInstallRequest;
@@ -73520,7 +73551,7 @@ export type InstallAutomationTemplateResponse = (AutomationTemplateInstallRespon
 
 export type InstallAutomationTemplateError = ((ErrorResponse & {
     details?: AutomationProblems;
-}) | ErrorResponse);
+}) | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetSharedAutomationTemplateData = {
     path: {
@@ -73535,7 +73566,7 @@ export type GetSharedAutomationTemplateResponse = ({
     template: AutomationTemplate;
 });
 
-export type GetSharedAutomationTemplateError = (ErrorResponse);
+export type GetSharedAutomationTemplateError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type InstallSharedAutomationTemplateData = {
     body: AutomationTemplateInstallRequest;
@@ -73568,7 +73599,7 @@ export type InstallSharedAutomationTemplateResponse = (AutomationTemplateInstall
 
 export type InstallSharedAutomationTemplateError = ((ErrorResponse & {
     details?: AutomationProblems;
-}) | ErrorResponse);
+}) | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetZernioAutomationTemplateData = {
     path: {
@@ -73583,7 +73614,7 @@ export type GetZernioAutomationTemplateResponse = ({
     template: AutomationTemplate;
 });
 
-export type GetZernioAutomationTemplateError = (ErrorResponse);
+export type GetZernioAutomationTemplateError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type InstallZernioAutomationTemplateData = {
     body: AutomationTemplateInstallRequest;
@@ -73616,13 +73647,13 @@ export type InstallZernioAutomationTemplateResponse = (AutomationTemplateInstall
 
 export type InstallZernioAutomationTemplateError = ((ErrorResponse & {
     details?: AutomationProblems;
-}) | ErrorResponse);
+}) | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetAutomationControlsResponse = ({
     controls: AutomationControls;
 });
 
-export type GetAutomationControlsError = (ErrorResponse);
+export type GetAutomationControlsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateAutomationControlsData = {
     body: {
@@ -73637,7 +73668,7 @@ export type UpdateAutomationControlsResponse = ({
     controls: AutomationControls;
 });
 
-export type UpdateAutomationControlsError = (ErrorResponse);
+export type UpdateAutomationControlsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateAutomationAdAccountControlsData = {
     body: {
@@ -73669,7 +73700,7 @@ export type UpdateAutomationAdAccountControlsResponse = ({
 
 export type UpdateAutomationAdAccountControlsError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListAutomationApprovalsData = {
     path: {
@@ -73693,7 +73724,7 @@ export type ListAutomationApprovalsResponse = ({
 
 export type ListAutomationApprovalsError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetAutomationApprovalData = {
     path: {
@@ -73708,7 +73739,7 @@ export type GetAutomationApprovalResponse = ({
 
 export type GetAutomationApprovalError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ApproveAutomationApprovalData = {
     body?: AutomationApprovalDecision;
@@ -73724,7 +73755,7 @@ export type ApproveAutomationApprovalResponse = ({
 
 export type ApproveAutomationApprovalError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RejectAutomationApprovalData = {
     body?: AutomationApprovalDecision;
@@ -73740,7 +73771,7 @@ export type RejectAutomationApprovalResponse = ({
 
 export type RejectAutomationApprovalError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type BacktestAutomationDraftData = {
     body: (AutomationDefinition | GraphAutomationDefinition);
@@ -73756,7 +73787,7 @@ export type BacktestAutomationDraftResponse = (AutomationBacktest);
 
 export type BacktestAutomationDraftError = ((ErrorResponse & {
     details?: AutomationProblems;
-}) | ErrorResponse);
+}) | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type BacktestAutomationData = {
     path: {
@@ -73776,7 +73807,7 @@ export type BacktestAutomationError = ((ErrorResponse & {
     details?: AutomationProblems;
 }) | ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListAdRulesData = {
     query?: {
@@ -73797,7 +73828,7 @@ export type ListAdRulesResponse = ({
     rules: Array<AdRule>;
 });
 
-export type ListAdRulesError = (ErrorResponse);
+export type ListAdRulesError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateAdRuleData = {
     body: {
@@ -73839,7 +73870,7 @@ export type CreateAdRuleResponse = ({
     rule: AdRule;
 });
 
-export type CreateAdRuleError = (ErrorResponse);
+export type CreateAdRuleError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListAdRuleTemplatesResponse = ({
     templates: Array<{
@@ -73864,7 +73895,7 @@ export type ListAdRuleTemplatesResponse = ({
     }>;
 });
 
-export type ListAdRuleTemplatesError = (ErrorResponse);
+export type ListAdRuleTemplatesError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetAdRuleHourlyWindowsData = {
     query: {
@@ -73885,7 +73916,7 @@ export type GetAdRuleHourlyWindowsResponse = ({
 
 export type GetAdRuleHourlyWindowsError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListAdRuleActivityData = {
     query?: {
@@ -73916,7 +73947,7 @@ export type ListAdRuleActivityResponse = ({
     nextCursor: (string) | null;
 });
 
-export type ListAdRuleActivityError = (ErrorResponse);
+export type ListAdRuleActivityError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UndoAdRuleActivityData = {
     path: {
@@ -73941,7 +73972,7 @@ export type UndoAdRuleActivityResponse = ({
     };
 } | unknown);
 
-export type UndoAdRuleActivityError = (ErrorResponse);
+export type UndoAdRuleActivityError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListAdChangesData = {
     query?: {
@@ -73984,7 +74015,7 @@ export type ListAdChangesResponse = ({
     nextCursor: (string) | null;
 });
 
-export type ListAdChangesError = (ErrorResponse);
+export type ListAdChangesError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetAdChangeData = {
     path: {
@@ -74001,7 +74032,7 @@ export type GetAdChangeResponse = ({
 
 export type GetAdChangeError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateAdChangeData = {
     body?: {
@@ -74021,7 +74052,7 @@ export type UpdateAdChangeResponse = ({
 
 export type UpdateAdChangeError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DiscardAdChangeData = {
     path: {
@@ -74036,7 +74067,7 @@ export type DiscardAdChangeResponse = (void);
 
 export type DiscardAdChangeError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RestageAdChangeData = {
     body?: {
@@ -74059,7 +74090,7 @@ export type RestageAdChangeResponse = ({
 
 export type RestageAdChangeError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ConfirmAdChangeData = {
     path: {
@@ -74076,7 +74107,7 @@ export type ConfirmAdChangeResponse = ({
 
 export type ConfirmAdChangeError = (ErrorResponse | {
     error?: string;
-});
+} | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetAdRuleData = {
     path: {
@@ -74090,7 +74121,7 @@ export type GetAdRuleResponse = ({
 
 export type GetAdRuleError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateAdRuleData = {
     body: {
@@ -74123,7 +74154,7 @@ export type UpdateAdRuleResponse = ({
 
 export type UpdateAdRuleError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteAdRuleData = {
     path: {
@@ -74137,7 +74168,7 @@ export type DeleteAdRuleResponse = ({
 
 export type DeleteAdRuleError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type PreviewAdRuleData = {
     path: {
@@ -74149,7 +74180,7 @@ export type PreviewAdRuleResponse = (AdRuleEvaluation);
 
 export type PreviewAdRuleError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListAdAccountRuleAlertsData = {
     query: {
@@ -74201,7 +74232,7 @@ export type ListAdAccountRuleAlertsResponse = ({
     nextCursor: (string) | null;
 });
 
-export type ListAdAccountRuleAlertsError = (ErrorResponse);
+export type ListAdAccountRuleAlertsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListAdRuleAlertsData = {
     path: {
@@ -74239,7 +74270,7 @@ export type ListAdRuleAlertsResponse = ({
     nextCursor: (string) | null;
 });
 
-export type ListAdRuleAlertsError = (ErrorResponse);
+export type ListAdRuleAlertsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListAdRuleRunsData = {
     path: {
@@ -74257,7 +74288,7 @@ export type ListAdRuleRunsResponse = ({
 
 export type ListAdRuleRunsError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UploadCampaignResultsData = {
     body: {
@@ -74304,7 +74335,7 @@ export type UploadCampaignResultsResponse = ({
     status: 'queued';
 });
 
-export type UploadCampaignResultsError = (ErrorResponse);
+export type UploadCampaignResultsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListCampaignResultsData = {
     query: {
@@ -74350,7 +74381,7 @@ export type ListCampaignResultsResponse = ({
     nextCursor: (string) | null;
 });
 
-export type ListCampaignResultsError = (ErrorResponse);
+export type ListCampaignResultsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetCampaignResultsUploadData = {
     path: {
@@ -74386,7 +74417,7 @@ export type GetCampaignResultsUploadResponse = ({
 
 export type GetCampaignResultsUploadError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetCampaignResultsTotalsData = {
     query: {
@@ -74418,13 +74449,13 @@ export type GetCampaignResultsTotalsResponse = ({
     };
 });
 
-export type GetCampaignResultsTotalsError = (ErrorResponse);
+export type GetCampaignResultsTotalsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetCampaignResultEventsResponse = ({
     eventNames: Array<(string)>;
 });
 
-export type GetCampaignResultEventsError = (ErrorResponse);
+export type GetCampaignResultEventsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SetCampaignResultEventsData = {
     body: {
@@ -74436,13 +74467,13 @@ export type SetCampaignResultEventsResponse = ({
     eventNames: Array<(string)>;
 });
 
-export type SetCampaignResultEventsError = (ErrorResponse);
+export type SetCampaignResultEventsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetTagNewAdsResponse = ({
     enabled: boolean;
 });
 
-export type GetTagNewAdsError = (ErrorResponse);
+export type GetTagNewAdsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SetTagNewAdsData = {
     body: {
@@ -74454,11 +74485,11 @@ export type SetTagNewAdsResponse = ({
     enabled: boolean;
 });
 
-export type SetTagNewAdsError = (ErrorResponse);
+export type SetTagNewAdsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetCampaignResultProfitResponse = (CampaignResultProfit);
 
-export type GetCampaignResultProfitError = (ErrorResponse);
+export type GetCampaignResultProfitError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SetCampaignResultProfitData = {
     body: {
@@ -74472,13 +74503,13 @@ export type SetCampaignResultProfitData = {
 
 export type SetCampaignResultProfitResponse = (CampaignResultProfit);
 
-export type SetCampaignResultProfitError = (ErrorResponse);
+export type SetCampaignResultProfitError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListCampaignResultMetricsResponse = ({
     metrics: Array<CampaignResultMetric>;
 });
 
-export type ListCampaignResultMetricsError = (ErrorResponse);
+export type ListCampaignResultMetricsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListCampaignResultConversionActionsResponse = ({
     conversionActions: Array<{
@@ -74487,7 +74518,7 @@ export type ListCampaignResultConversionActionsResponse = ({
     }>;
 });
 
-export type ListCampaignResultConversionActionsError = (ErrorResponse);
+export type ListCampaignResultConversionActionsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SetCampaignResultMetricData = {
     body: {
@@ -74511,7 +74542,7 @@ export type SetCampaignResultMetricResponse = ({
     metric: CampaignResultMetric;
 });
 
-export type SetCampaignResultMetricError = (ErrorResponse);
+export type SetCampaignResultMetricError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteCampaignResultMetricData = {
     path: {
@@ -74523,7 +74554,7 @@ export type DeleteCampaignResultMetricResponse = (void);
 
 export type DeleteCampaignResultMetricError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListAdCampaignsData = {
     query?: {
@@ -74793,7 +74824,7 @@ export type CreateAdCampaignResponse = ({
     change: StagedAdChange;
 });
 
-export type CreateAdCampaignError = (ErrorResponse);
+export type CreateAdCampaignError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type UpdateAdCampaignStatusData = {
     body: {
@@ -74862,7 +74893,7 @@ export type UpdateAdCampaignStatusResponse = ({
     change: StagedAdChange;
 });
 
-export type UpdateAdCampaignStatusError = (ErrorResponse);
+export type UpdateAdCampaignStatusError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetCampaignAdScheduleData = {
     path: {
@@ -74944,7 +74975,7 @@ export type GetCampaignAdScheduleResponse = ({
     };
 });
 
-export type GetCampaignAdScheduleError = (ErrorResponse);
+export type GetCampaignAdScheduleError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateCampaignAdScheduleData = {
     body: {
@@ -74992,7 +75023,7 @@ export type UpdateCampaignAdScheduleResponse = ({
     change: StagedAdChange;
 });
 
-export type UpdateCampaignAdScheduleError = (ErrorResponse);
+export type UpdateCampaignAdScheduleError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetCampaignBiddingData = {
     path: {
@@ -75026,7 +75057,7 @@ export type GetCampaignBiddingResponse = (({
     campaignId?: string;
 } & CampaignBidding));
 
-export type GetCampaignBiddingError = (ErrorResponse);
+export type GetCampaignBiddingError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetAdCampaignDetailsData = {
     path: {
@@ -75056,7 +75087,7 @@ export type GetAdCampaignDetailsResponse = ({
     };
 });
 
-export type GetAdCampaignDetailsError = (ErrorResponse);
+export type GetAdCampaignDetailsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateAdCampaignData = {
     body: {
@@ -75199,7 +75230,7 @@ export type UpdateAdCampaignResponse = ({
     change: StagedAdChange;
 });
 
-export type UpdateAdCampaignError = (ErrorResponse);
+export type UpdateAdCampaignError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteAdCampaignData = {
     body: {
@@ -75235,7 +75266,7 @@ export type DeleteAdCampaignResponse = ({
     change: StagedAdChange;
 });
 
-export type DeleteAdCampaignError = (ErrorResponse);
+export type DeleteAdCampaignError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListCampaignNegativeKeywordsData = {
     path: {
@@ -75268,7 +75299,7 @@ export type ListCampaignNegativeKeywordsResponse = ({
     stale?: boolean;
 });
 
-export type ListCampaignNegativeKeywordsError = (ErrorResponse);
+export type ListCampaignNegativeKeywordsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ReplaceCampaignNegativeKeywordsData = {
     body: {
@@ -75326,7 +75357,7 @@ export type ReplaceCampaignNegativeKeywordsResponse = ({
     change: StagedAdChange;
 });
 
-export type ReplaceCampaignNegativeKeywordsError = (ErrorResponse);
+export type ReplaceCampaignNegativeKeywordsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type EditCampaignNegativeKeywordsData = {
     body: {
@@ -75391,7 +75422,7 @@ export type EditCampaignNegativeKeywordsResponse = ({
     change: StagedAdChange;
 });
 
-export type EditCampaignNegativeKeywordsError = (ErrorResponse);
+export type EditCampaignNegativeKeywordsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type BulkUpdateAdCampaignStatusData = {
     body: {
@@ -75460,7 +75491,7 @@ export type BulkUpdateAdCampaignStatusResponse = ({
 
 export type BulkUpdateAdCampaignStatusError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DuplicateAdCampaignData = {
     body: {
@@ -75570,7 +75601,7 @@ export type DuplicateAdCampaignResponse = ({
     change: StagedAdChange;
 });
 
-export type DuplicateAdCampaignError = (ErrorResponse);
+export type DuplicateAdCampaignError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetCampaignTargetingData = {
     path: {
@@ -75676,7 +75707,7 @@ export type GetCampaignTargetingResponse = ({
     stale?: boolean;
 });
 
-export type GetCampaignTargetingError = (ErrorResponse);
+export type GetCampaignTargetingError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateCampaignTargetingData = {
     body: {
@@ -75839,7 +75870,7 @@ export type UpdateCampaignTargetingResponse = ({
     change: StagedAdChange;
 });
 
-export type UpdateCampaignTargetingError = (ErrorResponse);
+export type UpdateCampaignTargetingError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListAdSetsData = {
     query?: {
@@ -76039,7 +76070,7 @@ export type ListAdSetsResponse = ({
     pagination?: Pagination;
 });
 
-export type ListAdSetsError = (ErrorResponse);
+export type ListAdSetsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateAdSetData = {
     body: {
@@ -76145,7 +76176,7 @@ export type CreateAdSetResponse = ({
     change: StagedAdChange;
 });
 
-export type CreateAdSetError = (ErrorResponse);
+export type CreateAdSetError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DuplicateAdSetData = {
     body: {
@@ -76255,7 +76286,7 @@ export type DuplicateAdSetResponse = ({
     change: StagedAdChange;
 });
 
-export type DuplicateAdSetError = (ErrorResponse);
+export type DuplicateAdSetError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type DuplicateAdData = {
     body?: {
@@ -76332,7 +76363,7 @@ export type DuplicateAdResponse = ({
     change: StagedAdChange;
 });
 
-export type DuplicateAdError = (ErrorResponse);
+export type DuplicateAdError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetAdSetDetailsData = {
     path: {
@@ -76362,7 +76393,7 @@ export type GetAdSetDetailsResponse = ({
     };
 });
 
-export type GetAdSetDetailsError = (ErrorResponse);
+export type GetAdSetDetailsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateAdSetData = {
     body: {
@@ -76808,7 +76839,7 @@ export type UpdateAdSetResponse = ({
     change: StagedAdChange;
 });
 
-export type UpdateAdSetError = (ErrorResponse);
+export type UpdateAdSetError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteAdSetData = {
     path: {
@@ -76835,7 +76866,7 @@ export type DeleteAdSetResponse = ({
     change: StagedAdChange;
 });
 
-export type DeleteAdSetError = (ErrorResponse);
+export type DeleteAdSetError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetAdSetTargetingData = {
     path: {
@@ -76916,7 +76947,7 @@ export type GetAdSetTargetingResponse = ({
     }>;
 });
 
-export type GetAdSetTargetingError = (ErrorResponse);
+export type GetAdSetTargetingError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateAdSetStatusData = {
     body: {
@@ -76994,7 +77025,7 @@ export type UpdateAdSetStatusResponse = ({
     change: StagedAdChange;
 });
 
-export type UpdateAdSetStatusError = (ErrorResponse);
+export type UpdateAdSetStatusError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetAdTreeData = {
     query?: {
@@ -77339,7 +77370,7 @@ export type GetAdResponse = ({
 
 export type GetAdError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateAdData = {
     body: {
@@ -77679,7 +77710,7 @@ export type UpdateAdResponse = ({
     change: StagedAdChange;
 });
 
-export type UpdateAdError = (ErrorResponse);
+export type UpdateAdError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type DeleteAdData = {
     path: {
@@ -77699,7 +77730,7 @@ export type DeleteAdResponse = ({
     change: StagedAdChange;
 });
 
-export type DeleteAdError = (ErrorResponse);
+export type DeleteAdError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateAdStatusData = {
     body: {
@@ -77761,7 +77792,7 @@ export type UpdateAdStatusResponse = ({
     change: StagedAdChange;
 });
 
-export type UpdateAdStatusError = (ErrorResponse);
+export type UpdateAdStatusError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListCampaignAssetsData = {
     path: {
@@ -77852,7 +77883,7 @@ export type ListCampaignAssetsResponse = ({
     stale?: boolean;
 });
 
-export type ListCampaignAssetsError = (ErrorResponse);
+export type ListCampaignAssetsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type AttachCampaignAssetsData = {
     body: {
@@ -77921,7 +77952,7 @@ export type AttachCampaignAssetsResponse = ({
     change: StagedAdChange;
 });
 
-export type AttachCampaignAssetsError = (ErrorResponse);
+export type AttachCampaignAssetsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type UpdateCampaignAssetsData = {
     body: {
@@ -77958,7 +77989,7 @@ export type UpdateCampaignAssetsResponse = ({
     change: StagedAdChange;
 });
 
-export type UpdateCampaignAssetsError = (ErrorResponse);
+export type UpdateCampaignAssetsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type RemoveCampaignAssetsData = {
     path: {
@@ -78002,7 +78033,7 @@ export type RemoveCampaignAssetsResponse = ({
     change: StagedAdChange;
 });
 
-export type RemoveCampaignAssetsError = (ErrorResponse);
+export type RemoveCampaignAssetsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListAdGroupAssetsData = {
     path: {
@@ -78072,7 +78103,7 @@ export type ListAdGroupAssetsResponse = ({
     stale?: boolean;
 });
 
-export type ListAdGroupAssetsError = (ErrorResponse);
+export type ListAdGroupAssetsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type AttachAdGroupAssetsData = {
     body: {
@@ -78121,7 +78152,7 @@ export type AttachAdGroupAssetsResponse = ({
     change: StagedAdChange;
 });
 
-export type AttachAdGroupAssetsError = (ErrorResponse);
+export type AttachAdGroupAssetsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type UpdateAdGroupAssetsData = {
     body: {
@@ -78158,7 +78189,7 @@ export type UpdateAdGroupAssetsResponse = ({
     change: StagedAdChange;
 });
 
-export type UpdateAdGroupAssetsError = (ErrorResponse);
+export type UpdateAdGroupAssetsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type RemoveAdGroupAssetsData = {
     path: {
@@ -78202,7 +78233,7 @@ export type RemoveAdGroupAssetsResponse = ({
     change: StagedAdChange;
 });
 
-export type RemoveAdGroupAssetsError = (ErrorResponse);
+export type RemoveAdGroupAssetsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetCampaignAnalyticsData = {
     path: {
@@ -78252,7 +78283,7 @@ export type GetCampaignAnalyticsResponse = (CampaignAnalyticsResponse | (Campaig
 
 export type GetCampaignAnalyticsError = (ErrorResponse | {
     error?: string;
-});
+} | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GenerateAdPreviewsData = {
     body: {
@@ -78295,7 +78326,7 @@ export type GenerateAdPreviewsResponse = ({
     }>;
 });
 
-export type GenerateAdPreviewsError = (ErrorResponse);
+export type GenerateAdPreviewsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetAdPreviewsData = {
     path: {
@@ -78358,7 +78389,7 @@ export type GetAdPreviewsResponse = ({
     }>;
 });
 
-export type GetAdPreviewsError = (ErrorResponse);
+export type GetAdPreviewsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetAdReviewData = {
     path: {
@@ -78509,7 +78540,7 @@ export type GetAdReviewResponse = ({
     };
 });
 
-export type GetAdReviewError = (ErrorResponse);
+export type GetAdReviewError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetTikTokSmartPlusAdReviewData = {
     path: {
@@ -78539,7 +78570,7 @@ export type GetTikTokSmartPlusAdReviewResponse = ({
     readAt?: string;
 });
 
-export type GetTikTokSmartPlusAdReviewError = (ErrorResponse);
+export type GetTikTokSmartPlusAdReviewError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetAdMediaData = {
     path: {
@@ -78603,7 +78634,7 @@ export type GetAdMediaResponse = ({
     }>;
 });
 
-export type GetAdMediaError = (ErrorResponse);
+export type GetAdMediaError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GenerateKeywordIdeasData = {
     body: {
@@ -78665,7 +78696,7 @@ export type GenerateKeywordIdeasResponse = ({
     };
 });
 
-export type GenerateKeywordIdeasError = (ErrorResponse);
+export type GenerateKeywordIdeasError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GenerateKeywordHistoricalMetricsData = {
     body: {
@@ -78713,7 +78744,7 @@ export type GenerateKeywordHistoricalMetricsResponse = ({
     } | null;
 });
 
-export type GenerateKeywordHistoricalMetricsError = (ErrorResponse);
+export type GenerateKeywordHistoricalMetricsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type QueryAdInsightsData = {
     query: {
@@ -78873,7 +78904,7 @@ export type QueryAdInsightsResponse = ({
     };
 });
 
-export type QueryAdInsightsError = (ErrorResponse);
+export type QueryAdInsightsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type CreateAdInsightsReportData = {
     body: {
@@ -78933,7 +78964,7 @@ export type CreateAdInsightsReportResponse = ({
     status?: string;
 });
 
-export type CreateAdInsightsReportError = (ErrorResponse);
+export type CreateAdInsightsReportError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetAdInsightsReportData = {
     path: {
@@ -78969,7 +79000,7 @@ export type GetAdInsightsReportResponse = ({
     };
 });
 
-export type GetAdInsightsReportError = (ErrorResponse);
+export type GetAdInsightsReportError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetAdAnalyticsData = {
     path: {
@@ -79067,7 +79098,7 @@ export type GetAdTrackingTagsResponse = ({
     } | null;
 });
 
-export type GetAdTrackingTagsError = (ErrorResponse);
+export type GetAdTrackingTagsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateAdTrackingTagsData = {
     body: {
@@ -79130,7 +79161,7 @@ export type UpdateAdTrackingTagsResponse = ({
     change: StagedAdChange;
 });
 
-export type UpdateAdTrackingTagsError = (ErrorResponse);
+export type UpdateAdTrackingTagsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetAdCommentsData = {
     path: {
@@ -79236,7 +79267,7 @@ export type GetAdCommentsResponse = ({
 
 export type GetAdCommentsError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ReplyToAdCommentData = {
     body: {
@@ -79275,7 +79306,7 @@ export type ReplyToAdCommentResponse = ({
     commentId: string;
 });
 
-export type ReplyToAdCommentError = (ErrorResponse);
+export type ReplyToAdCommentError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type HideAdCommentData = {
     body: {
@@ -79318,7 +79349,7 @@ export type HideAdCommentResponse = ({
     hidden?: boolean;
 });
 
-export type HideAdCommentError = (ErrorResponse);
+export type HideAdCommentError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteAdCommentData = {
     path: {
@@ -79351,7 +79382,7 @@ export type DeleteAdCommentResponse = ({
     commentId: string;
 });
 
-export type DeleteAdCommentError = (ErrorResponse);
+export type DeleteAdCommentError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListAdsBusinessCentersData = {
     query: {
@@ -79366,7 +79397,7 @@ export type ListAdsBusinessCentersResponse = ({
     businessCenters?: Array<BusinessCenter>;
 });
 
-export type ListAdsBusinessCentersError = (ErrorResponse);
+export type ListAdsBusinessCentersError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListAdsAlertsData = {
     query?: {
@@ -79423,7 +79454,7 @@ export type DismissAdsAlertResponse = ({
     dismissedUntil?: string;
 });
 
-export type DismissAdsAlertError = (ErrorResponse);
+export type DismissAdsAlertError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetAdsActivityLogData = {
     query: {
@@ -79471,7 +79502,7 @@ export type GetAdsActivityLogResponse = ({
     };
 });
 
-export type GetAdsActivityLogError = (ErrorResponse);
+export type GetAdsActivityLogError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateRfPredictionData = {
     body: {
@@ -79521,7 +79552,7 @@ export type CreateRfPredictionResponse = ({
     prediction?: RfPrediction;
 });
 
-export type CreateRfPredictionError = (ErrorResponse);
+export type CreateRfPredictionError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetRfPredictionData = {
     path: {
@@ -79539,7 +79570,7 @@ export type GetRfPredictionResponse = ({
     prediction?: RfPrediction;
 });
 
-export type GetRfPredictionError = (ErrorResponse);
+export type GetRfPredictionError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CancelRfReservationData = {
     path: {
@@ -79553,7 +79584,7 @@ export type CancelRfReservationData = {
 
 export type CancelRfReservationResponse = (unknown);
 
-export type CancelRfReservationError = (ErrorResponse);
+export type CancelRfReservationError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ReserveRfPredictionData = {
     body: {
@@ -79574,7 +79605,7 @@ export type ReserveRfPredictionResponse = ({
     warnings?: Array<(string)>;
 });
 
-export type ReserveRfPredictionError = (ErrorResponse);
+export type ReserveRfPredictionError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListAdStudiesData = {
     query: {
@@ -79614,7 +79645,7 @@ export type ListAdStudiesResponse = ({
     };
 });
 
-export type ListAdStudiesError = (ErrorResponse);
+export type ListAdStudiesError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListAdsTikTokIdentitiesData = {
     query: {
@@ -79644,7 +79675,7 @@ export type ListAdsTikTokIdentitiesResponse = ({
     }>;
 });
 
-export type ListAdsTikTokIdentitiesError = (ErrorResponse);
+export type ListAdsTikTokIdentitiesError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetTikTokSmartPlusMaterialReportData = {
     query: {
@@ -79734,7 +79765,7 @@ export type GetTikTokSmartPlusMaterialReportResponse = ({
     }>;
 });
 
-export type GetTikTokSmartPlusMaterialReportError = (ErrorResponse);
+export type GetTikTokSmartPlusMaterialReportError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListTikTokSmartPlusReviewsData = {
     query: {
@@ -79896,7 +79927,7 @@ export type ListTikTokSmartPlusReviewsResponse = ({
     refreshState?: 'ok' | 'paused' | 'refused' | 'error';
 });
 
-export type ListTikTokSmartPlusReviewsError = (ErrorResponse);
+export type ListTikTokSmartPlusReviewsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListAdsInstagramAccountsData = {
     query: {
@@ -79950,7 +79981,7 @@ export type ListAdsInstagramAccountsResponse = ({
     };
 });
 
-export type ListAdsInstagramAccountsError = (ErrorResponse);
+export type ListAdsInstagramAccountsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListAdsInstagramPostsData = {
     query: {
@@ -80024,7 +80055,7 @@ export type ListAdsInstagramPostsResponse = ({
     };
 });
 
-export type ListAdsInstagramPostsError = (ErrorResponse);
+export type ListAdsInstagramPostsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListAdvertisableApplicationsData = {
     query: {
@@ -80062,7 +80093,7 @@ export type ListAdvertisableApplicationsResponse = ({
     }>;
 });
 
-export type ListAdvertisableApplicationsError = (ErrorResponse);
+export type ListAdvertisableApplicationsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetIosFourteenCampaignLimitsData = {
     query: {
@@ -80098,7 +80129,7 @@ export type GetIosFourteenCampaignLimitsResponse = ({
     } | null;
 });
 
-export type GetIosFourteenCampaignLimitsError = (ErrorResponse);
+export type GetIosFourteenCampaignLimitsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListMetaBusinessesData = {
     query: {
@@ -80129,7 +80160,7 @@ export type ListMetaBusinessesResponse = ({
     };
 });
 
-export type ListMetaBusinessesError = (ErrorResponse);
+export type ListMetaBusinessesError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListMetaBusinessUsersData = {
     query: {
@@ -80150,7 +80181,7 @@ export type ListMetaBusinessUsersResponse = ({
     systemUsers?: Array<MetaBusinessUser>;
 });
 
-export type ListMetaBusinessUsersError = (ErrorResponse);
+export type ListMetaBusinessUsersError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListPageUsersData = {
     query: {
@@ -80175,7 +80206,7 @@ export type ListPageUsersResponse = ({
     users?: Array<MetaAssignedUser>;
 });
 
-export type ListPageUsersError = (ErrorResponse);
+export type ListPageUsersError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type AssignPageUserData = {
     body: {
@@ -80214,7 +80245,7 @@ export type AssignPageUserResponse = ({
     change: StagedAdChange;
 });
 
-export type AssignPageUserError = (ErrorResponse);
+export type AssignPageUserError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type RemovePageUserData = {
     query: {
@@ -80245,7 +80276,7 @@ export type RemovePageUserResponse = ({
     change: StagedAdChange;
 });
 
-export type RemovePageUserError = (ErrorResponse);
+export type RemovePageUserError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListAdLabelsData = {
     query: {
@@ -80300,7 +80331,7 @@ export type ListAdLabelsResponse = ({
     stale?: boolean;
 });
 
-export type ListAdLabelsError = (ErrorResponse);
+export type ListAdLabelsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateAdLabelData = {
     body: {
@@ -80347,7 +80378,7 @@ export type CreateAdLabelResponse = ({
     change: StagedAdChange;
 });
 
-export type CreateAdLabelError = (ErrorResponse);
+export type CreateAdLabelError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateAdLabelData = {
     body: {
@@ -80390,7 +80421,7 @@ export type UpdateAdLabelResponse = ({
     change: StagedAdChange;
 });
 
-export type UpdateAdLabelError = (ErrorResponse);
+export type UpdateAdLabelError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RemoveAdLabelData = {
     path: {
@@ -80431,7 +80462,7 @@ export type RemoveAdLabelResponse = ({
     change: StagedAdChange;
 });
 
-export type RemoveAdLabelError = (ErrorResponse);
+export type RemoveAdLabelError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type AttachAdLabelData = {
     body: GoogleAdLabelAssignments;
@@ -80458,7 +80489,7 @@ export type AttachAdLabelResponse = ({
     change: StagedAdChange;
 });
 
-export type AttachAdLabelError = (ErrorResponse);
+export type AttachAdLabelError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DetachAdLabelData = {
     path: {
@@ -80519,7 +80550,7 @@ export type DetachAdLabelResponse = ({
     change: StagedAdChange;
 });
 
-export type DetachAdLabelError = (ErrorResponse);
+export type DetachAdLabelError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListHighDemandPeriodsData = {
     query: {
@@ -80562,7 +80593,7 @@ export type ListHighDemandPeriodsResponse = ({
     };
 });
 
-export type ListHighDemandPeriodsError = (ErrorResponse);
+export type ListHighDemandPeriodsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateHighDemandPeriodData = {
     body: {
@@ -80616,7 +80647,7 @@ export type CreateHighDemandPeriodResponse = ({
     change: StagedAdChange;
 });
 
-export type CreateHighDemandPeriodError = (ErrorResponse);
+export type CreateHighDemandPeriodError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListAdCreativesData = {
     query: {
@@ -80656,7 +80687,7 @@ export type ListAdCreativesResponse = ({
     };
 });
 
-export type ListAdCreativesError = (ErrorResponse);
+export type ListAdCreativesError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateAdCreativeData = {
     body: {
@@ -80776,7 +80807,7 @@ export type CreateAdCreativeResponse = (AdWriteValidation | {
     change: StagedAdChange;
 });
 
-export type CreateAdCreativeError = (ErrorResponse);
+export type CreateAdCreativeError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetAdCreativeData = {
     path: {
@@ -80814,7 +80845,7 @@ export type GetAdCreativeResponse = ({
     };
 });
 
-export type GetAdCreativeError = (ErrorResponse);
+export type GetAdCreativeError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateAdCreativeData = {
     body: {
@@ -80844,7 +80875,7 @@ export type UpdateAdCreativeResponse = ({
     change: StagedAdChange;
 });
 
-export type UpdateAdCreativeError = (ErrorResponse);
+export type UpdateAdCreativeError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteAdCreativeData = {
     path: {
@@ -80872,7 +80903,7 @@ export type DeleteAdCreativeResponse = ({
     change: StagedAdChange;
 });
 
-export type DeleteAdCreativeError = (ErrorResponse);
+export type DeleteAdCreativeError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListMetaSavedAudiencesData = {
     query: {
@@ -80906,7 +80937,7 @@ export type ListMetaSavedAudiencesResponse = ({
     };
 });
 
-export type ListMetaSavedAudiencesError = (ErrorResponse);
+export type ListMetaSavedAudiencesError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetMetaSavedAudienceData = {
     path: {
@@ -80932,7 +80963,7 @@ export type GetMetaSavedAudienceResponse = ({
     savedAudience?: MetaSavedAudience;
 });
 
-export type GetMetaSavedAudienceError = (ErrorResponse);
+export type GetMetaSavedAudienceError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListValueRuleSetsData = {
     query: {
@@ -80966,7 +80997,7 @@ export type ListValueRuleSetsResponse = ({
     };
 });
 
-export type ListValueRuleSetsError = (ErrorResponse);
+export type ListValueRuleSetsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateValueRuleSetData = {
     body: {
@@ -81000,7 +81031,7 @@ export type CreateValueRuleSetResponse = ({
     change: StagedAdChange;
 });
 
-export type CreateValueRuleSetError = (ErrorResponse);
+export type CreateValueRuleSetError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetValueRuleSetData = {
     path: {
@@ -81021,7 +81052,7 @@ export type GetValueRuleSetResponse = ({
     valueRuleSet?: ValueRuleSet;
 });
 
-export type GetValueRuleSetError = (ErrorResponse);
+export type GetValueRuleSetError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateValueRuleSetData = {
     body: {
@@ -81059,7 +81090,7 @@ export type UpdateValueRuleSetResponse = ({
     change: StagedAdChange;
 });
 
-export type UpdateValueRuleSetError = (ErrorResponse);
+export type UpdateValueRuleSetError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteValueRuleSetData = {
     path: {
@@ -81087,7 +81118,7 @@ export type DeleteValueRuleSetResponse = ({
     change: StagedAdChange;
 });
 
-export type DeleteValueRuleSetError = (ErrorResponse);
+export type DeleteValueRuleSetError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListAdNegativeKeywordListsData = {
     query: {
@@ -81117,7 +81148,7 @@ export type ListAdNegativeKeywordListsResponse = ({
     stale?: boolean;
 });
 
-export type ListAdNegativeKeywordListsError = (ErrorResponse);
+export type ListAdNegativeKeywordListsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type CreateAdNegativeKeywordListData = {
     body: {
@@ -81189,7 +81220,7 @@ export type CreateAdNegativeKeywordListResponse = ({
     change: StagedAdChange;
 });
 
-export type CreateAdNegativeKeywordListError = (ErrorResponse);
+export type CreateAdNegativeKeywordListError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetAdNegativeKeywordListData = {
     path: {
@@ -81224,7 +81255,7 @@ export type GetAdNegativeKeywordListResponse = ({
     stale?: boolean;
 });
 
-export type GetAdNegativeKeywordListError = (ErrorResponse);
+export type GetAdNegativeKeywordListError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type UpdateAdNegativeKeywordListData = {
     body: {
@@ -81284,7 +81315,7 @@ export type UpdateAdNegativeKeywordListResponse = ({
     change: StagedAdChange;
 });
 
-export type UpdateAdNegativeKeywordListError = (ErrorResponse);
+export type UpdateAdNegativeKeywordListError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type DeleteAdNegativeKeywordListData = {
     headers?: {
@@ -81330,7 +81361,7 @@ export type DeleteAdNegativeKeywordListResponse = ({
     change: StagedAdChange;
 });
 
-export type DeleteAdNegativeKeywordListError = (ErrorResponse);
+export type DeleteAdNegativeKeywordListError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ReplaceAdNegativeKeywordListKeywordsData = {
     body: {
@@ -81397,7 +81428,7 @@ export type ReplaceAdNegativeKeywordListKeywordsResponse = ({
     change: StagedAdChange;
 });
 
-export type ReplaceAdNegativeKeywordListKeywordsError = (ErrorResponse);
+export type ReplaceAdNegativeKeywordListKeywordsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type EditAdNegativeKeywordListKeywordsData = {
     body: {
@@ -81468,7 +81499,7 @@ export type EditAdNegativeKeywordListKeywordsResponse = ({
     change: StagedAdChange;
 });
 
-export type EditAdNegativeKeywordListKeywordsError = (ErrorResponse);
+export type EditAdNegativeKeywordListKeywordsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListCampaignNegativeKeywordListsData = {
     path: {
@@ -81495,7 +81526,7 @@ export type ListCampaignNegativeKeywordListsResponse = ({
     stale?: boolean;
 });
 
-export type ListCampaignNegativeKeywordListsError = (ErrorResponse);
+export type ListCampaignNegativeKeywordListsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ReplaceCampaignNegativeKeywordListsData = {
     body: {
@@ -81546,7 +81577,7 @@ export type ReplaceCampaignNegativeKeywordListsResponse = ({
     change: StagedAdChange;
 });
 
-export type ReplaceCampaignNegativeKeywordListsError = (ErrorResponse);
+export type ReplaceCampaignNegativeKeywordListsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type EditCampaignNegativeKeywordListsData = {
     body: {
@@ -81604,7 +81635,7 @@ export type EditCampaignNegativeKeywordListsResponse = ({
     change: StagedAdChange;
 });
 
-export type EditCampaignNegativeKeywordListsError = (ErrorResponse);
+export type EditCampaignNegativeKeywordListsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListAccountCalloutsData = {
     query: {
@@ -81634,7 +81665,7 @@ export type ListAccountCalloutsResponse = ({
     stale?: boolean;
 });
 
-export type ListAccountCalloutsError = (ErrorResponse);
+export type ListAccountCalloutsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type AddAccountCalloutsData = {
     body: {
@@ -81669,7 +81700,7 @@ export type AddAccountCalloutsResponse = ({
     change: StagedAdChange;
 });
 
-export type AddAccountCalloutsError = (ErrorResponse);
+export type AddAccountCalloutsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type UpdateAccountCalloutsData = {
     body: {
@@ -81709,7 +81740,7 @@ export type UpdateAccountCalloutsResponse = ({
     change: StagedAdChange;
 });
 
-export type UpdateAccountCalloutsError = (ErrorResponse);
+export type UpdateAccountCalloutsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type RemoveAccountCalloutData = {
     query: {
@@ -81744,7 +81775,7 @@ export type RemoveAccountCalloutResponse = ({
     change: StagedAdChange;
 });
 
-export type RemoveAccountCalloutError = (ErrorResponse);
+export type RemoveAccountCalloutError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListAccountSitelinksData = {
     query: {
@@ -81779,7 +81810,7 @@ export type ListAccountSitelinksResponse = ({
     stale?: boolean;
 });
 
-export type ListAccountSitelinksError = (ErrorResponse);
+export type ListAccountSitelinksError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type AddAccountSitelinksData = {
     body: {
@@ -81817,7 +81848,7 @@ export type AddAccountSitelinksResponse = ({
     change: StagedAdChange;
 });
 
-export type AddAccountSitelinksError = (ErrorResponse);
+export type AddAccountSitelinksError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type UpdateAccountSitelinksData = {
     body: {
@@ -81864,7 +81895,7 @@ export type UpdateAccountSitelinksResponse = ({
     change: StagedAdChange;
 });
 
-export type UpdateAccountSitelinksError = (ErrorResponse);
+export type UpdateAccountSitelinksError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type RemoveAccountSitelinkData = {
     query: {
@@ -81899,7 +81930,7 @@ export type RemoveAccountSitelinkResponse = ({
     change: StagedAdChange;
 });
 
-export type RemoveAccountSitelinkError = (ErrorResponse);
+export type RemoveAccountSitelinkError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListAccountStructuredSnippetsData = {
     query: {
@@ -81932,7 +81963,7 @@ export type ListAccountStructuredSnippetsResponse = ({
     stale?: boolean;
 });
 
-export type ListAccountStructuredSnippetsError = (ErrorResponse);
+export type ListAccountStructuredSnippetsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type AddAccountStructuredSnippetsData = {
     body: {
@@ -81968,7 +81999,7 @@ export type AddAccountStructuredSnippetsResponse = ({
     change: StagedAdChange;
 });
 
-export type AddAccountStructuredSnippetsError = (ErrorResponse);
+export type AddAccountStructuredSnippetsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type UpdateAccountStructuredSnippetsData = {
     body: {
@@ -82006,7 +82037,7 @@ export type UpdateAccountStructuredSnippetsResponse = ({
     change: StagedAdChange;
 });
 
-export type UpdateAccountStructuredSnippetsError = (ErrorResponse);
+export type UpdateAccountStructuredSnippetsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type RemoveAccountStructuredSnippetData = {
     query: {
@@ -82041,7 +82072,7 @@ export type RemoveAccountStructuredSnippetResponse = ({
     change: StagedAdChange;
 });
 
-export type RemoveAccountStructuredSnippetError = (ErrorResponse);
+export type RemoveAccountStructuredSnippetError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListAccountCallAssetsData = {
     query: {
@@ -82072,7 +82103,7 @@ export type ListAccountCallAssetsResponse = ({
     stale?: boolean;
 });
 
-export type ListAccountCallAssetsError = (ErrorResponse);
+export type ListAccountCallAssetsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type AddAccountCallAssetsData = {
     body: {
@@ -82106,7 +82137,7 @@ export type AddAccountCallAssetsResponse = ({
     change: StagedAdChange;
 });
 
-export type AddAccountCallAssetsError = (ErrorResponse);
+export type AddAccountCallAssetsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type UpdateAccountCallAssetsData = {
     body: {
@@ -82144,7 +82175,7 @@ export type UpdateAccountCallAssetsResponse = ({
     change: StagedAdChange;
 });
 
-export type UpdateAccountCallAssetsError = (ErrorResponse);
+export type UpdateAccountCallAssetsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type RemoveAccountCallAssetData = {
     query: {
@@ -82179,7 +82210,7 @@ export type RemoveAccountCallAssetResponse = ({
     change: StagedAdChange;
 });
 
-export type RemoveAccountCallAssetError = (ErrorResponse);
+export type RemoveAccountCallAssetError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetAdAccountHierarchyData = {
     query: {
@@ -82266,7 +82297,7 @@ export type GetAdAccountHierarchyResponse = ({
     stale?: boolean;
 });
 
-export type GetAdAccountHierarchyError = (ErrorResponse);
+export type GetAdAccountHierarchyError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type InviteAdAccountToManagerData = {
     body: {
@@ -82294,7 +82325,7 @@ export type InviteAdAccountToManagerResponse = (GoogleAdsManagerLink | {
     change: StagedAdChange;
 });
 
-export type InviteAdAccountToManagerError = (ErrorResponse);
+export type InviteAdAccountToManagerError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type UpdateAdAccountManagerLinkData = {
     body: {
@@ -82327,7 +82358,7 @@ export type UpdateAdAccountManagerLinkResponse = (GoogleAdsManagerLink | {
     change: StagedAdChange;
 });
 
-export type UpdateAdAccountManagerLinkError = (ErrorResponse);
+export type UpdateAdAccountManagerLinkError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetAdAccountBillingData = {
     query: {
@@ -82401,7 +82432,7 @@ export type GetAdAccountBillingResponse = ({
     stale?: boolean;
 });
 
-export type GetAdAccountBillingError = (ErrorResponse);
+export type GetAdAccountBillingError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type SetUpAdAccountBillingData = {
     body: {
@@ -82461,7 +82492,7 @@ export type SetUpAdAccountBillingResponse = ({
     change: StagedAdChange;
 });
 
-export type SetUpAdAccountBillingError = (ErrorResponse);
+export type SetUpAdAccountBillingError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListAdAccountUserInvitationsData = {
     query: {
@@ -82489,7 +82520,7 @@ export type ListAdAccountUserInvitationsResponse = ({
     stale?: boolean;
 });
 
-export type ListAdAccountUserInvitationsError = (ErrorResponse);
+export type ListAdAccountUserInvitationsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type InviteAdAccountUserData = {
     body: {
@@ -82515,7 +82546,7 @@ export type InviteAdAccountUserResponse = (GoogleAdsUserAccessInvitationResult |
     change: StagedAdChange;
 });
 
-export type InviteAdAccountUserError = (ErrorResponse);
+export type InviteAdAccountUserError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type RevokeAdAccountUserInvitationData = {
     query: {
@@ -82549,7 +82580,7 @@ export type RevokeAdAccountUserInvitationResponse = ({
     change: StagedAdChange;
 });
 
-export type RevokeAdAccountUserInvitationError = (ErrorResponse);
+export type RevokeAdAccountUserInvitationError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListAdAccountUserInvitationApprovalsData = {
     query: {
@@ -82577,7 +82608,7 @@ export type ListAdAccountUserInvitationApprovalsResponse = ({
     stale?: boolean;
 });
 
-export type ListAdAccountUserInvitationApprovalsError = (ErrorResponse);
+export type ListAdAccountUserInvitationApprovalsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type WithdrawAdAccountUserInvitationApprovalData = {
     query: {
@@ -82608,7 +82639,7 @@ export type WithdrawAdAccountUserInvitationApprovalResponse = ({
     change: StagedAdChange;
 });
 
-export type WithdrawAdAccountUserInvitationApprovalError = (ErrorResponse);
+export type WithdrawAdAccountUserInvitationApprovalError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListAdAccountUsersData = {
     query: {
@@ -82633,7 +82664,7 @@ export type ListAdAccountUsersResponse = ({
     users?: Array<MetaAssignedUser>;
 });
 
-export type ListAdAccountUsersError = (ErrorResponse);
+export type ListAdAccountUsersError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type AssignAdAccountUserData = {
     body: {
@@ -82667,7 +82698,7 @@ export type AssignAdAccountUserResponse = ({
     change: StagedAdChange;
 });
 
-export type AssignAdAccountUserError = (ErrorResponse);
+export type AssignAdAccountUserError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type RemoveAdAccountUserData = {
     query: {
@@ -82698,7 +82729,7 @@ export type RemoveAdAccountUserResponse = ({
     change: StagedAdChange;
 });
 
-export type RemoveAdAccountUserError = (ErrorResponse);
+export type RemoveAdAccountUserError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetAdAccountFinanceData = {
     query: {
@@ -82743,7 +82774,7 @@ export type GetAdAccountFinanceResponse = ({
     } | null;
 });
 
-export type GetAdAccountFinanceError = (ErrorResponse);
+export type GetAdAccountFinanceError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetAdAccountHealthData = {
     query: {
@@ -82802,7 +82833,7 @@ export type GetAdAccountHealthResponse = ({
     }>;
 });
 
-export type GetAdAccountHealthError = (ErrorResponse);
+export type GetAdAccountHealthError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetAdAccountLiveEntitiesData = {
     query: {
@@ -83005,7 +83036,7 @@ export type GetAdAccountLiveEntitiesResponse = ({
     };
 });
 
-export type GetAdAccountLiveEntitiesError = (ErrorResponse);
+export type GetAdAccountLiveEntitiesError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type CreateAdAccountData = {
     body: (CreateMetaAdAccountRequest | CreateGoogleAdAccountRequest);
@@ -83035,7 +83066,7 @@ export type CreateAdAccountResponse = ({
     validateOnly: boolean;
 } | (CreatedMetaAdAccount | CreatedGoogleAdAccount));
 
-export type CreateAdAccountError = (ErrorResponse);
+export type CreateAdAccountError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListAdAccountsData = {
     query: {
@@ -83223,7 +83254,7 @@ export type ListAdAccountsResponse = ({
     stale?: boolean;
 });
 
-export type ListAdAccountsError = (ErrorResponse);
+export type ListAdAccountsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type UpdateAdAccountData = {
     body: {
@@ -83304,7 +83335,7 @@ export type UpdateAdAccountResponse = ({
     change: StagedAdChange;
 });
 
-export type UpdateAdAccountError = (ErrorResponse);
+export type UpdateAdAccountError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetManagedAdsEnrollmentResponse = ({
     /**
@@ -83353,7 +83384,7 @@ export type GetManagedAdsEnrollmentResponse = ({
 
 export type GetManagedAdsEnrollmentError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateManagedAdsEnrollmentData = {
     body: {
@@ -83450,7 +83481,7 @@ export type CreateManagedAdsEnrollmentResponse = ({
 
 export type CreateManagedAdsEnrollmentError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateManagedAdsEnrollmentData = {
     body: {
@@ -83472,7 +83503,7 @@ export type UpdateManagedAdsEnrollmentResponse = ({
 
 export type UpdateManagedAdsEnrollmentError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type VerifyManagedAdsContactEmailData = {
     body: {
@@ -83489,7 +83520,7 @@ export type VerifyManagedAdsContactEmailResponse = ({
 
 export type VerifyManagedAdsContactEmailError = (ErrorResponse | {
     error?: string;
-});
+} | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ResendManagedAdsVerificationResponse = ({
     enrollment: ManagedAdsEnrollment;
@@ -83497,7 +83528,7 @@ export type ResendManagedAdsVerificationResponse = ({
 
 export type ResendManagedAdsVerificationError = (ErrorResponse | {
     error?: string;
-});
+} | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ChangeManagedAdsContactEmailData = {
     body: {
@@ -83511,7 +83542,7 @@ export type ChangeManagedAdsContactEmailResponse = ({
 
 export type ChangeManagedAdsContactEmailError = (ErrorResponse | {
     error?: string;
-});
+} | (ErrorResponse | ApiKeyRateLimitError));
 
 export type PrefillManagedAdsEnrollmentData = {
     body: {
@@ -83540,7 +83571,7 @@ export type PrefillManagedAdsEnrollmentResponse = ({
 
 export type PrefillManagedAdsEnrollmentError = (ErrorResponse | {
     error?: string;
-});
+} | (ErrorResponse | ApiKeyRateLimitError));
 
 export type CreateManagedAdsDocumentUploadData = {
     body: {
@@ -83570,7 +83601,7 @@ export type CreateManagedAdsDocumentUploadResponse = ({
 
 export type CreateManagedAdsDocumentUploadError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type AskManagedAdsOwnerResponse = ({
     /**
@@ -83581,7 +83612,7 @@ export type AskManagedAdsOwnerResponse = ({
 
 export type AskManagedAdsOwnerError = (ErrorResponse | {
     error?: string;
-});
+} | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetManagedAdsCapabilitiesResponse = ({
     capabilities: {
@@ -83618,7 +83649,7 @@ export type GetManagedAdsCapabilitiesResponse = ({
 
 export type GetManagedAdsCapabilitiesError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetManagedAppAuthorizationData = {
     query: {
@@ -83649,7 +83680,7 @@ export type GetManagedAppAuthorizationResponse = ({
     };
 });
 
-export type GetManagedAppAuthorizationError = (ErrorResponse);
+export type GetManagedAppAuthorizationError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListManagedAdReviewsData = {
     query?: {
@@ -83680,7 +83711,7 @@ export type ListManagedAdReviewsResponse = ({
 
 export type ListManagedAdReviewsError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DisputeManagedAdReviewData = {
     body?: {
@@ -83705,7 +83736,7 @@ export type DisputeManagedAdReviewResponse = ({
 
 export type DisputeManagedAdReviewError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RecheckManagedAdReviewData = {
     path: {
@@ -83726,7 +83757,7 @@ export type RecheckManagedAdReviewResponse = ({
 
 export type RecheckManagedAdReviewError = (ErrorResponse | {
     error?: string;
-});
+} | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetAdBudgetResponse = ({
     adBudget: {
@@ -83847,7 +83878,7 @@ export type GetAdBudgetResponse = ({
 
 export type GetAdBudgetError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetAdSpendStatementData = {
     query: {
@@ -83971,7 +84002,7 @@ export type GetAdSpendStatementError = (ErrorResponse | {
     };
 } | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SetManagedAdAccountMonthlyCapData = {
     body: {
@@ -83994,7 +84025,7 @@ export type SetManagedAdAccountMonthlyCapResponse = ({
 
 export type SetManagedAdAccountMonthlyCapError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type PauseManagedAdAccountData = {
     path: {
@@ -84011,7 +84042,7 @@ export type PauseManagedAdAccountResponse = ({
 
 export type PauseManagedAdAccountError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ResumeManagedAdAccountData = {
     path: {
@@ -84028,7 +84059,7 @@ export type ResumeManagedAdAccountResponse = ({
 
 export type ResumeManagedAdAccountError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type StopManagedAdAccountSpendData = {
     path: {
@@ -84045,7 +84076,7 @@ export type StopManagedAdAccountSpendResponse = ({
 
 export type StopManagedAdAccountSpendError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type KeepManagedAdAccountData = {
     path: {
@@ -84062,7 +84093,7 @@ export type KeepManagedAdAccountResponse = ({
 
 export type KeepManagedAdAccountError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CloseManagedAdAccountData = {
     path: {
@@ -84079,7 +84110,7 @@ export type CloseManagedAdAccountResponse = ({
 
 export type CloseManagedAdAccountError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetDsaDefaultsData = {
     query: {
@@ -84102,7 +84133,7 @@ export type GetDsaDefaultsResponse = ({
     };
 });
 
-export type GetDsaDefaultsError = (ErrorResponse);
+export type GetDsaDefaultsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetDsaRecommendationsData = {
     query: {
@@ -84122,7 +84153,7 @@ export type GetDsaRecommendationsResponse = ({
     recommendations?: Array<(string)>;
 });
 
-export type GetDsaRecommendationsError = (ErrorResponse);
+export type GetDsaRecommendationsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type BoostPostData = {
     body: {
@@ -84844,7 +84875,7 @@ export type BoostPostResponse = ({
     change: StagedAdChange;
 });
 
-export type BoostPostError = (ErrorResponse);
+export type BoostPostError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListGoogleAssetGroupsData = {
     path: {
@@ -84863,7 +84894,7 @@ export type ListGoogleAssetGroupsResponse = ({
 
 export type ListGoogleAssetGroupsError = (ErrorResponse | {
     error?: string;
-});
+} | (ErrorResponse | ApiKeyRateLimitError));
 
 export type CreateGoogleAssetGroupData = {
     body: {
@@ -84910,7 +84941,7 @@ export type CreateGoogleAssetGroupResponse = ({
 
 export type CreateGoogleAssetGroupError = (ErrorResponse | {
     error?: string;
-});
+} | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetGoogleAssetGroupData = {
     path: {
@@ -84933,7 +84964,7 @@ export type GetGoogleAssetGroupResponse = ({
 
 export type GetGoogleAssetGroupError = (ErrorResponse | {
     error?: string;
-});
+} | (ErrorResponse | ApiKeyRateLimitError));
 
 export type UpdateGoogleAssetGroupData = {
     body: {
@@ -84971,7 +85002,7 @@ export type UpdateGoogleAssetGroupResponse = ({
 
 export type UpdateGoogleAssetGroupError = (ErrorResponse | {
     error?: string;
-});
+} | (ErrorResponse | ApiKeyRateLimitError));
 
 export type RemoveGoogleAssetGroupData = {
     path: {
@@ -84997,7 +85028,7 @@ export type RemoveGoogleAssetGroupResponse = ({
 
 export type RemoveGoogleAssetGroupError = (ErrorResponse | {
     error?: string;
-});
+} | (ErrorResponse | ApiKeyRateLimitError));
 
 export type EditGoogleAssetGroupAssetsData = {
     body: {
@@ -85032,7 +85063,7 @@ export type EditGoogleAssetGroupAssetsResponse = ({
 
 export type EditGoogleAssetGroupAssetsError = (ErrorResponse | {
     error?: string;
-});
+} | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ReplaceGoogleListingGroupFiltersData = {
     body: {
@@ -85072,7 +85103,7 @@ export type ReplaceGoogleListingGroupFiltersResponse = ({
 
 export type ReplaceGoogleListingGroupFiltersError = (ErrorResponse | {
     error?: string;
-});
+} | (ErrorResponse | ApiKeyRateLimitError));
 
 export type CreateStandaloneAdData = {
     body: {
@@ -86639,7 +86670,7 @@ export type CreateStandaloneAdResponse = ({
     change: StagedAdChange;
 });
 
-export type CreateStandaloneAdError = (ErrorResponse);
+export type CreateStandaloneAdError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListLeadsData = {
     query?: {
@@ -86713,7 +86744,7 @@ export type ListLeadsResponse = ({
     };
 });
 
-export type ListLeadsError = (ErrorResponse);
+export type ListLeadsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CountLeadsData = {
     query?: {
@@ -86741,7 +86772,7 @@ export type CountLeadsResponse = ({
     total?: number;
 });
 
-export type CountLeadsError = (ErrorResponse);
+export type CountLeadsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateLeadData = {
     body: {
@@ -86772,7 +86803,7 @@ export type UpdateLeadResponse = ({
     lead?: AdLead;
 });
 
-export type UpdateLeadError = (ErrorResponse);
+export type UpdateLeadError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteLeadData = {
     path: {
@@ -86808,7 +86839,7 @@ export type DeleteLeadResponse = ({
     metaError?: string;
 });
 
-export type DeleteLeadError = (ErrorResponse);
+export type DeleteLeadError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateLeadData = {
     body: {
@@ -86880,7 +86911,7 @@ export type CreateLeadResponse = ({
     created?: boolean;
 });
 
-export type CreateLeadError = (ErrorResponse | unknown);
+export type CreateLeadError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListLeadFormsData = {
     query: {
@@ -86916,7 +86947,7 @@ export type ListLeadFormsResponse = ({
     meta?: LeadFormMeta;
 });
 
-export type ListLeadFormsError = (ErrorResponse);
+export type ListLeadFormsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateLeadFormData = {
     body: {
@@ -87148,7 +87179,7 @@ export type CreateLeadFormResponse = ({
     change: StagedAdChange;
 });
 
-export type CreateLeadFormError = (ErrorResponse);
+export type CreateLeadFormError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetLeadFormData = {
     path: {
@@ -87186,7 +87217,7 @@ export type GetLeadFormResponse = ({
     form?: (MetaLeadForm | LinkedInLeadForm);
 });
 
-export type GetLeadFormError = (ErrorResponse);
+export type GetLeadFormError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ArchiveLeadFormData = {
     path: {
@@ -87222,7 +87253,7 @@ export type ArchiveLeadFormResponse = ({
     change: StagedAdChange;
 });
 
-export type ArchiveLeadFormError = (ErrorResponse);
+export type ArchiveLeadFormError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListFormLeadsData = {
     path: {
@@ -87299,7 +87330,7 @@ export type ListFormLeadsResponse = ({
     };
 });
 
-export type ListFormLeadsError = (ErrorResponse);
+export type ListFormLeadsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateTestLeadData = {
     body: {
@@ -87324,7 +87355,7 @@ export type CreateTestLeadResponse = ({
 
 export type CreateTestLeadError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteTestLeadData = {
     path: {
@@ -87350,7 +87381,7 @@ export type DeleteTestLeadResponse = ({
     deleted?: Array<(string)>;
 });
 
-export type DeleteTestLeadError = (ErrorResponse);
+export type DeleteTestLeadError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UploadAdImageData = {
     body: {
@@ -87387,7 +87418,7 @@ export type UploadAdImageResponse = ({
     };
 });
 
-export type UploadAdImageError = (ErrorResponse);
+export type UploadAdImageError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListAdImagesData = {
     query: {
@@ -87427,7 +87458,7 @@ export type ListAdImagesResponse = ({
     };
 });
 
-export type ListAdImagesError = (ErrorResponse);
+export type ListAdImagesError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UploadAdVideoData = {
     body: {
@@ -87490,7 +87521,7 @@ export type UploadAdVideoResponse = ({
     };
 });
 
-export type UploadAdVideoError = (ErrorResponse);
+export type UploadAdVideoError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListAdVideosData = {
     query: {
@@ -87530,7 +87561,7 @@ export type ListAdVideosResponse = ({
     };
 });
 
-export type ListAdVideosError = (ErrorResponse);
+export type ListAdVideosError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetAdVideoStatusData = {
     path: {
@@ -87575,7 +87606,7 @@ export type GetAdVideoStatusResponse = ({
     };
 });
 
-export type GetAdVideoStatusError = (ErrorResponse);
+export type GetAdVideoStatusError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteAdVideoData = {
     path: {
@@ -87608,7 +87639,7 @@ export type DeleteAdVideoResponse = ({
     change: StagedAdChange;
 });
 
-export type DeleteAdVideoError = (ErrorResponse);
+export type DeleteAdVideoError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SearchAdInterestsData = {
     query: {
@@ -87629,7 +87660,7 @@ export type SearchAdInterestsResponse = ({
 })>;
 });
 
-export type SearchAdInterestsError = (ErrorResponse);
+export type SearchAdInterestsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SearchAdTargetingData = {
     query: {
@@ -87685,7 +87716,7 @@ export type SearchAdTargetingResponse = ({
     results?: Array<TargetingSearchResult>;
 });
 
-export type SearchAdTargetingError = (ErrorResponse);
+export type SearchAdTargetingError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type BrowseAdTargetingData = {
     query: {
@@ -87755,7 +87786,7 @@ export type BrowseAdTargetingResponse = ({
     }>;
 });
 
-export type BrowseAdTargetingError = (ErrorResponse);
+export type BrowseAdTargetingError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SearchAdLibraryData = {
     query?: {
@@ -87859,7 +87890,7 @@ export type SearchAdLibraryResponse = ({
     };
 });
 
-export type SearchAdLibraryError = (ErrorResponse);
+export type SearchAdLibraryError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type EstimateAdReachData = {
     body: {
@@ -87937,7 +87968,7 @@ export type EstimateAdReachResponse = ({
     estimable?: boolean;
 });
 
-export type EstimateAdReachError = (ErrorResponse);
+export type EstimateAdReachError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetLinkedInBidPricingData = {
     body: {
@@ -88007,7 +88038,7 @@ export type GetLinkedInBidPricingResponse = ({
     } | null;
 });
 
-export type GetLinkedInBidPricingError = (ErrorResponse);
+export type GetLinkedInBidPricingError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetLinkedInSupplyForecastData = {
     body: {
@@ -88078,7 +88109,7 @@ export type GetLinkedInSupplyForecastResponse = ({
     }>;
 });
 
-export type GetLinkedInSupplyForecastError = (ErrorResponse);
+export type GetLinkedInSupplyForecastError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListAdCatalogsData = {
     query: {
@@ -88106,7 +88137,7 @@ export type ListAdCatalogsResponse = ({
     catalogs?: Array<MetaProductCatalog>;
 });
 
-export type ListAdCatalogsError = (ErrorResponse);
+export type ListAdCatalogsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateAdCatalogData = {
     body: {
@@ -88138,7 +88169,7 @@ export type CreateAdCatalogResponse = ({
     catalog?: MetaProductCatalog;
 });
 
-export type CreateAdCatalogError = (ErrorResponse);
+export type CreateAdCatalogError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetAdCatalogData = {
     path: {
@@ -88165,7 +88196,7 @@ export type GetAdCatalogResponse = ({
 
 export type GetAdCatalogError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteAdCatalogData = {
     path: {
@@ -88193,7 +88224,7 @@ export type DeleteAdCatalogResponse = ({
 
 export type DeleteAdCatalogError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListAdCatalogProductsData = {
     path: {
@@ -88230,7 +88261,7 @@ export type ListAdCatalogProductsResponse = ({
 
 export type ListAdCatalogProductsError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateAdCatalogProductData = {
     body: {
@@ -88254,7 +88285,7 @@ export type CreateAdCatalogProductResponse = ({
 
 export type CreateAdCatalogProductError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type BatchAdCatalogProductsData = {
     body: {
@@ -88282,7 +88313,7 @@ export type BatchAdCatalogProductsResponse = ({
 
 export type BatchAdCatalogProductsError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetAdCatalogBatchData = {
     path: {
@@ -88324,7 +88355,7 @@ export type GetAdCatalogBatchResponse = ({
 
 export type GetAdCatalogBatchError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetAdCatalogProductData = {
     path: {
@@ -88355,7 +88386,7 @@ export type GetAdCatalogProductResponse = ({
 
 export type GetAdCatalogProductError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateAdCatalogProductData = {
     body: {
@@ -88381,7 +88412,7 @@ export type UpdateAdCatalogProductResponse = ({
 
 export type UpdateAdCatalogProductError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteAdCatalogProductData = {
     path: {
@@ -88413,7 +88444,7 @@ export type DeleteAdCatalogProductResponse = ({
 
 export type DeleteAdCatalogProductError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListAdCatalogFeedsData = {
     path: {
@@ -88440,7 +88471,7 @@ export type ListAdCatalogFeedsResponse = ({
 
 export type ListAdCatalogFeedsError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateAdCatalogFeedData = {
     body: {
@@ -88468,7 +88499,7 @@ export type CreateAdCatalogFeedResponse = ({
 
 export type CreateAdCatalogFeedError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListAdCatalogFeedUploadsData = {
     path: {
@@ -88496,7 +88527,7 @@ export type ListAdCatalogFeedUploadsResponse = ({
 
 export type ListAdCatalogFeedUploadsError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateAdCatalogFeedUploadData = {
     body: {
@@ -88521,7 +88552,7 @@ export type CreateAdCatalogFeedUploadResponse = ({
 
 export type CreateAdCatalogFeedUploadError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListAdCatalogProductSetsData = {
     path: {
@@ -88552,7 +88583,7 @@ export type ListAdCatalogProductSetsResponse = ({
 
 export type ListAdCatalogProductSetsError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateAdCatalogProductSetData = {
     body: {
@@ -88580,7 +88611,7 @@ export type CreateAdCatalogProductSetResponse = ({
 
 export type CreateAdCatalogProductSetError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateAdCatalogProductSetData = {
     body: {
@@ -88606,7 +88637,7 @@ export type UpdateAdCatalogProductSetResponse = ({
 
 export type UpdateAdCatalogProductSetError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteAdCatalogProductSetData = {
     path: {
@@ -88635,7 +88666,7 @@ export type DeleteAdCatalogProductSetResponse = ({
 
 export type DeleteAdCatalogProductSetError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListAdAudiencesData = {
     query: {
@@ -88690,7 +88721,7 @@ export type ListAdAudiencesResponse = ({
     truncated?: boolean;
 });
 
-export type ListAdAudiencesError = (ErrorResponse);
+export type ListAdAudiencesError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateAdAudienceData = {
     body: ({
@@ -88923,7 +88954,7 @@ export type CreateAdAudienceResponse = ({
     change: StagedAdChange;
 });
 
-export type CreateAdAudienceError = (ErrorResponse);
+export type CreateAdAudienceError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetAdAudienceData = {
     path: {
@@ -88948,7 +88979,7 @@ export type GetAdAudienceResponse = ({
 
 export type GetAdAudienceError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateAdAudienceData = {
     body: {
@@ -88979,7 +89010,7 @@ export type UpdateAdAudienceResponse = ({
 
 export type UpdateAdAudienceError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteAdAudienceData = {
     path: {
@@ -89001,7 +89032,7 @@ export type DeleteAdAudienceResponse = ({
 
 export type DeleteAdAudienceError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type AddUsersToAdAudienceData = {
     body: {
@@ -89026,7 +89057,7 @@ export type AddUsersToAdAudienceResponse = ({
 
 export type AddUsersToAdAudienceError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RemoveUsersFromAdAudienceData = {
     body: {
@@ -89060,7 +89091,7 @@ export type RemoveUsersFromAdAudienceResponse = ({
 
 export type RemoveUsersFromAdAudienceError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ReplaceAdAudienceCompaniesData = {
     body: {
@@ -89098,7 +89129,7 @@ export type ReplaceAdAudienceCompaniesResponse = ({
 
 export type ReplaceAdAudienceCompaniesError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetConversionsQualityData = {
     query: {
@@ -89132,7 +89163,7 @@ export type GetConversionsQualityResponse = ({
     }>;
 });
 
-export type GetConversionsQualityError = (ErrorResponse);
+export type GetConversionsQualityError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SendConversionsData = {
     body: {
@@ -89269,7 +89300,7 @@ export type SendConversionsResponse = ({
     testCode?: (string) | null;
 });
 
-export type SendConversionsError = (ErrorResponse);
+export type SendConversionsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type AdjustConversionsData = {
     body: {
@@ -89347,7 +89378,7 @@ export type AdjustConversionsResponse = ({
     traceId?: string;
 });
 
-export type AdjustConversionsError = (ErrorResponse);
+export type AdjustConversionsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListConversionActionsData = {
     query: {
@@ -89387,7 +89418,7 @@ export type ListConversionActionsResponse = ({
     stale?: boolean;
 });
 
-export type ListConversionActionsError = (ErrorResponse);
+export type ListConversionActionsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateConversionActionData = {
     body: {
@@ -89454,7 +89485,7 @@ export type CreateConversionActionResponse = ({
     change: StagedAdChange;
 });
 
-export type CreateConversionActionError = (ErrorResponse);
+export type CreateConversionActionError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListAdConversionGoalsData = {
     query: {
@@ -89481,7 +89512,7 @@ export type ListAdConversionGoalsResponse = ({
     stale?: boolean;
 });
 
-export type ListAdConversionGoalsError = (ErrorResponse);
+export type ListAdConversionGoalsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateAdConversionGoalsData = {
     body: {
@@ -89513,7 +89544,7 @@ export type UpdateAdConversionGoalsResponse = ({
     change: StagedAdChange;
 });
 
-export type UpdateAdConversionGoalsError = (ErrorResponse);
+export type UpdateAdConversionGoalsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateConversionActionData = {
     body: {
@@ -89596,7 +89627,7 @@ export type UpdateConversionActionResponse = ({
     change: StagedAdChange;
 });
 
-export type UpdateConversionActionError = (ErrorResponse);
+export type UpdateConversionActionError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListCustomConversionGoalsData = {
     query: {
@@ -89623,7 +89654,7 @@ export type ListCustomConversionGoalsResponse = ({
     stale?: boolean;
 });
 
-export type ListCustomConversionGoalsError = (ErrorResponse);
+export type ListCustomConversionGoalsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateCustomConversionGoalData = {
     body: {
@@ -89657,7 +89688,7 @@ export type CreateCustomConversionGoalResponse = ({
     change: StagedAdChange;
 });
 
-export type CreateCustomConversionGoalError = (ErrorResponse);
+export type CreateCustomConversionGoalError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateCustomConversionGoalData = {
     body: {
@@ -89699,7 +89730,7 @@ export type UpdateCustomConversionGoalResponse = ({
     change: StagedAdChange;
 });
 
-export type UpdateCustomConversionGoalError = (ErrorResponse);
+export type UpdateCustomConversionGoalError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RemoveCustomConversionGoalData = {
     path: {
@@ -89740,7 +89771,7 @@ export type RemoveCustomConversionGoalResponse = ({
     change: StagedAdChange;
 });
 
-export type RemoveCustomConversionGoalError = (ErrorResponse);
+export type RemoveCustomConversionGoalError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListEventsData = {
     query?: {
@@ -89812,7 +89843,7 @@ export type ListEventsResponse = ({
 
 export type ListEventsError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SendEventsData = {
     body: {
@@ -90012,7 +90043,7 @@ export type SendEventsResponse = ({
 
 export type SendEventsError = (ErrorResponse | {
     error?: string;
-});
+} | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetConversionPathsData = {
     query: {
@@ -90055,7 +90086,7 @@ export type GetConversionPathsResponse = ({
 
 export type GetConversionPathsError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetSurveyAnswersData = {
     query: {
@@ -90116,7 +90147,7 @@ export type GetSurveyAnswersResponse = ({
 
 export type GetSurveyAnswersError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetLtvCohortsData = {
     query: {
@@ -90152,7 +90183,7 @@ export type GetLtvCohortsResponse = ({
 
 export type GetLtvCohortsError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetEventsAccuracyData = {
     query?: {
@@ -90253,7 +90284,7 @@ export type GetEventsAccuracyResponse = ({
 
 export type GetEventsAccuracyError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetEventsOverviewData = {
     query?: {
@@ -90511,7 +90542,7 @@ export type GetEventsOverviewResponse = ({
 
 export type GetEventsOverviewError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetEventsOverviewDailyData = {
     query?: {
@@ -90742,7 +90773,7 @@ export type GetEventsOverviewDailyResponse = ({
 
 export type GetEventsOverviewDailyError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListEventNamesData = {
     query?: {
@@ -90768,7 +90799,7 @@ export type ListEventNamesResponse = ({
 
 export type ListEventNamesError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetEventData = {
     path: {
@@ -90879,7 +90910,7 @@ export type GetEventResponse = ({
 
 export type GetEventError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RestateEventData = {
     body: {
@@ -90912,7 +90943,7 @@ export type RestateEventResponse = ({
 
 export type RestateEventError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RetractEventData = {
     path: {
@@ -90937,7 +90968,7 @@ export type RetractEventResponse = ({
 
 export type RetractEventError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListEventDestinationsData = {
     query?: {
@@ -90951,7 +90982,7 @@ export type ListEventDestinationsResponse = ({
 
 export type ListEventDestinationsError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateEventDestinationData = {
     body: {
@@ -90971,7 +91002,7 @@ export type CreateEventDestinationResponse = ({
 
 export type CreateEventDestinationError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteEventDestinationData = {
     path: {
@@ -90985,7 +91016,7 @@ export type DeleteEventDestinationResponse = ({
 
 export type DeleteEventDestinationError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListForwardingRulesData = {
     query?: {
@@ -90999,7 +91030,7 @@ export type ListForwardingRulesResponse = ({
 
 export type ListForwardingRulesError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateForwardingRuleData = {
     body: {
@@ -91034,7 +91065,7 @@ export type CreateForwardingRuleResponse = ({
 
 export type CreateForwardingRuleError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateForwardingRuleData = {
     body: {
@@ -91058,7 +91089,7 @@ export type UpdateForwardingRuleResponse = ({
 
 export type UpdateForwardingRuleError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteForwardingRuleData = {
     path: {
@@ -91075,7 +91106,7 @@ export type DeleteForwardingRuleResponse = ({
 
 export type DeleteForwardingRuleError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListTrackingSitesData = {
     query?: {
@@ -91105,7 +91136,7 @@ export type ListTrackingSitesError = (ErrorResponse | {
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateTrackingSiteData = {
     body: ({
@@ -91146,7 +91177,7 @@ export type CreateTrackingSiteError = (ErrorResponse | {
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
 } | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetTrackingSiteData = {
     path: {
@@ -91165,7 +91196,7 @@ export type GetTrackingSiteError = (ErrorResponse | {
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateTrackingSiteData = {
     body: {
@@ -91247,7 +91278,7 @@ export type UpdateTrackingSiteError = (ErrorResponse | {
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
 } | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteTrackingSiteData = {
     path: {
@@ -91266,7 +91297,7 @@ export type DeleteTrackingSiteError = (ErrorResponse | {
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
 } | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RotateTrackingSiteKeyData = {
     headers: {
@@ -91293,7 +91324,7 @@ export type RotateTrackingSiteKeyError = (ErrorResponse | {
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
 } | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CheckTrackingSiteProxyData = {
     path: {
@@ -91314,7 +91345,7 @@ export type CheckTrackingSiteProxyError = (ErrorResponse | {
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
 } | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CheckTrackingSiteTagData = {
     path: {
@@ -91385,7 +91416,7 @@ export type CheckTrackingSiteTagError = (ErrorResponse | {
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
 } | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListTrackingLinksData = {
     query?: {
@@ -91418,7 +91449,7 @@ export type ListTrackingLinksError = (ErrorResponse | {
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
 } | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateTrackingLinkData = {
     body: {
@@ -91449,7 +91480,7 @@ export type CreateTrackingLinkError = (ErrorResponse | {
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetTrackingLinkData = {
     path: {
@@ -91468,7 +91499,7 @@ export type GetTrackingLinkError = (ErrorResponse | {
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateTrackingLinkData = {
     body: {
@@ -91495,7 +91526,7 @@ export type UpdateTrackingLinkError = (ErrorResponse | {
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
 } | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteTrackingLinkData = {
     path: {
@@ -91514,7 +91545,7 @@ export type DeleteTrackingLinkError = (ErrorResponse | {
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
 } | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RotateTrackingLinkPostbackTokenData = {
     headers: {
@@ -91541,7 +91572,7 @@ export type RotateTrackingLinkPostbackTokenError = (ErrorResponse | {
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
 } | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetTrackingLinkStatsData = {
     path: {
@@ -91570,7 +91601,7 @@ export type GetTrackingLinkStatsError = (ErrorResponse | {
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
 } | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetCampaignConversionGoalsData = {
     path: {
@@ -91587,7 +91618,7 @@ export type GetCampaignConversionGoalsResponse = ((GoogleCampaignConversionGoals
     stale?: boolean;
 }));
 
-export type GetCampaignConversionGoalsError = (ErrorResponse);
+export type GetCampaignConversionGoalsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateCampaignConversionGoalsData = {
     body: {
@@ -91616,7 +91647,7 @@ export type UpdateCampaignConversionGoalsResponse = ((GoogleCampaignConversionGo
     change: StagedAdChange;
 });
 
-export type UpdateCampaignConversionGoalsError = (ErrorResponse);
+export type UpdateCampaignConversionGoalsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListAdConversionDestinationsData = {
     query: {
@@ -91696,7 +91727,7 @@ export type ListAdConversionDestinationsResponse = ({
     }>;
 });
 
-export type ListAdConversionDestinationsError = (ErrorResponse);
+export type ListAdConversionDestinationsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type CreateAdConversionDestinationData = {
     body: {
@@ -91794,7 +91825,7 @@ export type CreateAdConversionDestinationResponse = ({
     destination?: ConversionDestination;
 });
 
-export type CreateAdConversionDestinationError = (ErrorResponse);
+export type CreateAdConversionDestinationError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetAdConversionDestinationData = {
     path: {
@@ -91817,7 +91848,7 @@ export type GetAdConversionDestinationResponse = ({
     destination?: ConversionDestination;
 });
 
-export type GetAdConversionDestinationError = (ErrorResponse);
+export type GetAdConversionDestinationError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type UpdateAdConversionDestinationData = {
     body: {
@@ -91871,7 +91902,7 @@ export type UpdateAdConversionDestinationResponse = ({
     destination?: ConversionDestination;
 });
 
-export type UpdateAdConversionDestinationError = (ErrorResponse);
+export type UpdateAdConversionDestinationError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type DeleteAdConversionDestinationData = {
     path: {
@@ -91891,7 +91922,7 @@ export type DeleteAdConversionDestinationData = {
 
 export type DeleteAdConversionDestinationResponse = (void);
 
-export type DeleteAdConversionDestinationError = (ErrorResponse);
+export type DeleteAdConversionDestinationError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListAdConversionAssociationsData = {
     path: {
@@ -91918,7 +91949,7 @@ export type ListAdConversionAssociationsResponse = ({
     }>;
 });
 
-export type ListAdConversionAssociationsError = (ErrorResponse);
+export type ListAdConversionAssociationsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type AddAdConversionAssociationsData = {
     body: {
@@ -91946,7 +91977,7 @@ export type AddAdConversionAssociationsResponse = ({
     }>;
 });
 
-export type AddAdConversionAssociationsError = (ErrorResponse);
+export type AddAdConversionAssociationsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type RemoveAdConversionAssociationsData = {
     path: {
@@ -91977,7 +92008,7 @@ export type RemoveAdConversionAssociationsResponse = ({
     }>;
 });
 
-export type RemoveAdConversionAssociationsError = (ErrorResponse);
+export type RemoveAdConversionAssociationsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetAdConversionMetricsData = {
     path: {
@@ -92013,7 +92044,7 @@ export type GetAdConversionMetricsResponse = ({
     }>;
 });
 
-export type GetAdConversionMetricsError = (ErrorResponse);
+export type GetAdConversionMetricsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListAdCustomConversionsData = {
     query: {
@@ -92033,7 +92064,7 @@ export type ListAdCustomConversionsResponse = ({
     data?: Array<CustomConversion>;
 });
 
-export type ListAdCustomConversionsError = (ErrorResponse);
+export type ListAdCustomConversionsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateAdCustomConversionData = {
     body: {
@@ -92068,7 +92099,7 @@ export type CreateAdCustomConversionData = {
 
 export type CreateAdCustomConversionResponse = (CustomConversionResult);
 
-export type CreateAdCustomConversionError = (ErrorResponse);
+export type CreateAdCustomConversionError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListConversionDestinationsData = {
     path: {
@@ -92148,7 +92179,7 @@ export type ListConversionDestinationsResponse = ({
     }>;
 });
 
-export type ListConversionDestinationsError = (unknown | ErrorResponse);
+export type ListConversionDestinationsError = (unknown | ErrorResponse | ApiKeyRateLimitError);
 
 export type CreateConversionDestinationData = {
     body: {
@@ -92248,7 +92279,7 @@ export type CreateConversionDestinationResponse = ({
     destination?: ConversionDestination;
 });
 
-export type CreateConversionDestinationError = (unknown | ErrorResponse);
+export type CreateConversionDestinationError = (unknown | ErrorResponse | ApiKeyRateLimitError);
 
 export type GetConversionDestinationData = {
     path: {
@@ -92268,7 +92299,7 @@ export type GetConversionDestinationResponse = ({
     destination?: ConversionDestination;
 });
 
-export type GetConversionDestinationError = (unknown | ErrorResponse);
+export type GetConversionDestinationError = (unknown | ErrorResponse | ApiKeyRateLimitError);
 
 export type UpdateConversionDestinationData = {
     body: {
@@ -92319,7 +92350,7 @@ export type UpdateConversionDestinationResponse = ({
     destination?: ConversionDestination;
 });
 
-export type UpdateConversionDestinationError = (unknown | ErrorResponse);
+export type UpdateConversionDestinationError = (unknown | ErrorResponse | ApiKeyRateLimitError);
 
 export type DeleteConversionDestinationData = {
     path: {
@@ -92336,7 +92367,7 @@ export type DeleteConversionDestinationData = {
 
 export type DeleteConversionDestinationResponse = (void);
 
-export type DeleteConversionDestinationError = (unknown | ErrorResponse);
+export type DeleteConversionDestinationError = (unknown | ErrorResponse | ApiKeyRateLimitError);
 
 export type ListConversionAssociationsData = {
     path: {
@@ -92360,7 +92391,7 @@ export type ListConversionAssociationsResponse = ({
     }>;
 });
 
-export type ListConversionAssociationsError = (unknown | ErrorResponse);
+export type ListConversionAssociationsError = (unknown | ErrorResponse | ApiKeyRateLimitError);
 
 export type AddConversionAssociationsData = {
     body: {
@@ -92385,7 +92416,7 @@ export type AddConversionAssociationsResponse = ({
     }>;
 });
 
-export type AddConversionAssociationsError = (unknown | ErrorResponse);
+export type AddConversionAssociationsError = (unknown | ErrorResponse | ApiKeyRateLimitError);
 
 export type RemoveConversionAssociationsData = {
     path: {
@@ -92413,7 +92444,7 @@ export type RemoveConversionAssociationsResponse = ({
     }>;
 });
 
-export type RemoveConversionAssociationsError = (unknown | ErrorResponse);
+export type RemoveConversionAssociationsError = (unknown | ErrorResponse | ApiKeyRateLimitError);
 
 export type GetConversionMetricsData = {
     path: {
@@ -92446,7 +92477,7 @@ export type GetConversionMetricsResponse = ({
     }>;
 });
 
-export type GetConversionMetricsError = (unknown | ErrorResponse);
+export type GetConversionMetricsError = (unknown | ErrorResponse | ApiKeyRateLimitError);
 
 export type ListWhatsAppConversionsData = {
     query: {
@@ -92503,7 +92534,7 @@ export type ListWhatsAppConversionsError = (ErrorResponse | {
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
-} | unknown);
+} | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SendWhatsAppConversionData = {
     body: {
@@ -92681,7 +92712,7 @@ export type SendWhatsAppConversionError = (unknown | ErrorResponse | {
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateMessagingAdData = {
     body: (CtwaAdRequestBody & {
@@ -92777,7 +92808,7 @@ export type CreateMessagingAdResponse = ((AdValidationResult & {
     change: StagedAdChange;
 });
 
-export type CreateMessagingAdError = (ErrorResponse);
+export type CreateMessagingAdError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListAdPresetsData = {
     query: {
@@ -92822,7 +92853,7 @@ export type ListAdPresetsResponse = ({
     }>;
 });
 
-export type ListAdPresetsError = (ErrorResponse);
+export type ListAdPresetsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateCallAdData = {
     body: (CtwaAdRequestBody & {
@@ -92856,7 +92887,7 @@ export type CreateCallAdResponse = (AdValidationResult | (CtwaSingleResponse | C
     change: StagedAdChange;
 });
 
-export type CreateCallAdError = (ErrorResponse);
+export type CreateCallAdError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type CreateCtwaAdData = {
     body: CtwaAdRequestBody;
@@ -92881,7 +92912,7 @@ export type CreateCtwaAdResponse = (AdValidationResult | (CtwaSingleResponse | C
     change: StagedAdChange;
 });
 
-export type CreateCtwaAdError = (ErrorResponse);
+export type CreateCtwaAdError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListCustomConversionsData = {
     path: {
@@ -92903,7 +92934,7 @@ export type ListCustomConversionsResponse = ({
     data?: Array<CustomConversion>;
 });
 
-export type ListCustomConversionsError = (unknown | ErrorResponse);
+export type ListCustomConversionsError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateCustomConversionData = {
     body: {
@@ -92940,7 +92971,7 @@ export type CreateCustomConversionData = {
 
 export type CreateCustomConversionResponse = (CustomConversionResult);
 
-export type CreateCustomConversionError = (unknown | ErrorResponse);
+export type CreateCustomConversionError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetBusinessAgentStatusData = {
     path: {
@@ -92953,7 +92984,7 @@ export type GetBusinessAgentStatusData = {
 
 export type GetBusinessAgentStatusResponse = (BusinessAgentStatus);
 
-export type GetBusinessAgentStatusError = (ErrorResponse);
+export type GetBusinessAgentStatusError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type OnboardBusinessAgentData = {
     path: {
@@ -92968,7 +92999,7 @@ export type OnboardBusinessAgentResponse = ({
     agentId: string;
 });
 
-export type OnboardBusinessAgentError = (ErrorResponse | unknown);
+export type OnboardBusinessAgentError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListBusinessAgentSettingsData = {
     path: {
@@ -92986,7 +93017,7 @@ export type ListBusinessAgentSettingsResponse = ({
     settings: Array<BusinessAgentSettings>;
 });
 
-export type ListBusinessAgentSettingsError = (ErrorResponse);
+export type ListBusinessAgentSettingsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateBusinessAgentSettingsData = {
     body: {
@@ -93022,7 +93053,7 @@ export type UpdateBusinessAgentSettingsData = {
 
 export type UpdateBusinessAgentSettingsResponse = (BusinessAgentSettings);
 
-export type UpdateBusinessAgentSettingsError = (ErrorResponse);
+export type UpdateBusinessAgentSettingsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListBusinessAgentAllowlistData = {
     path: {
@@ -93037,7 +93068,7 @@ export type ListBusinessAgentAllowlistResponse = ({
     entries: Array<BusinessAgentAllowlistEntry>;
 });
 
-export type ListBusinessAgentAllowlistError = (ErrorResponse);
+export type ListBusinessAgentAllowlistError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type AddBusinessAgentAllowlistEntryData = {
     body: {
@@ -93053,7 +93084,7 @@ export type AddBusinessAgentAllowlistEntryData = {
 
 export type AddBusinessAgentAllowlistEntryResponse = (BusinessAgentAllowlistEntry);
 
-export type AddBusinessAgentAllowlistEntryError = (ErrorResponse);
+export type AddBusinessAgentAllowlistEntryError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RemoveBusinessAgentAllowlistEntryData = {
     path: {
@@ -93069,7 +93100,7 @@ export type RemoveBusinessAgentAllowlistEntryResponse = ({
     success: boolean;
 });
 
-export type RemoveBusinessAgentAllowlistEntryError = (ErrorResponse);
+export type RemoveBusinessAgentAllowlistEntryError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetBusinessAgentBusinessInformationData = {
     path: {
@@ -93082,7 +93113,7 @@ export type GetBusinessAgentBusinessInformationData = {
 
 export type GetBusinessAgentBusinessInformationResponse = (BusinessAgentBusinessInformation);
 
-export type GetBusinessAgentBusinessInformationError = (ErrorResponse);
+export type GetBusinessAgentBusinessInformationError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ReplaceBusinessAgentBusinessInformationData = {
     body: BusinessAgentBusinessInformation;
@@ -93096,7 +93127,7 @@ export type ReplaceBusinessAgentBusinessInformationData = {
 
 export type ReplaceBusinessAgentBusinessInformationResponse = (BusinessAgentBusinessInformation);
 
-export type ReplaceBusinessAgentBusinessInformationError = (ErrorResponse);
+export type ReplaceBusinessAgentBusinessInformationError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ResetBusinessAgentBusinessInformationData = {
     path: {
@@ -93111,7 +93142,7 @@ export type ResetBusinessAgentBusinessInformationResponse = ({
     success: boolean;
 });
 
-export type ResetBusinessAgentBusinessInformationError = (ErrorResponse);
+export type ResetBusinessAgentBusinessInformationError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListBusinessAgentFaqsData = {
     path: {
@@ -93126,7 +93157,7 @@ export type ListBusinessAgentFaqsResponse = ({
     faqs: Array<BusinessAgentFaq>;
 });
 
-export type ListBusinessAgentFaqsError = (ErrorResponse);
+export type ListBusinessAgentFaqsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateBusinessAgentFaqData = {
     body: BusinessAgentFaqInput;
@@ -93140,7 +93171,7 @@ export type CreateBusinessAgentFaqData = {
 
 export type CreateBusinessAgentFaqResponse = (BusinessAgentFaq);
 
-export type CreateBusinessAgentFaqError = (ErrorResponse | unknown);
+export type CreateBusinessAgentFaqError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetBusinessAgentFaqData = {
     path: {
@@ -93154,7 +93185,7 @@ export type GetBusinessAgentFaqData = {
 
 export type GetBusinessAgentFaqResponse = (BusinessAgentFaq);
 
-export type GetBusinessAgentFaqError = (ErrorResponse);
+export type GetBusinessAgentFaqError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateBusinessAgentFaqData = {
     body: BusinessAgentFaqInput;
@@ -93169,7 +93200,7 @@ export type UpdateBusinessAgentFaqData = {
 
 export type UpdateBusinessAgentFaqResponse = (BusinessAgentFaq);
 
-export type UpdateBusinessAgentFaqError = (ErrorResponse);
+export type UpdateBusinessAgentFaqError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteBusinessAgentFaqData = {
     path: {
@@ -93185,7 +93216,7 @@ export type DeleteBusinessAgentFaqResponse = ({
     success: boolean;
 });
 
-export type DeleteBusinessAgentFaqError = (ErrorResponse);
+export type DeleteBusinessAgentFaqError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListBusinessAgentWebsitesData = {
     path: {
@@ -93200,7 +93231,7 @@ export type ListBusinessAgentWebsitesResponse = ({
     websites: Array<BusinessAgentWebsite>;
 });
 
-export type ListBusinessAgentWebsitesError = (ErrorResponse);
+export type ListBusinessAgentWebsitesError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type AddBusinessAgentWebsiteData = {
     body: BusinessAgentWebsiteInput;
@@ -93214,7 +93245,7 @@ export type AddBusinessAgentWebsiteData = {
 
 export type AddBusinessAgentWebsiteResponse = (BusinessAgentWebsite);
 
-export type AddBusinessAgentWebsiteError = (ErrorResponse);
+export type AddBusinessAgentWebsiteError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetBusinessAgentWebsiteData = {
     path: {
@@ -93228,7 +93259,7 @@ export type GetBusinessAgentWebsiteData = {
 
 export type GetBusinessAgentWebsiteResponse = (BusinessAgentWebsite);
 
-export type GetBusinessAgentWebsiteError = (ErrorResponse);
+export type GetBusinessAgentWebsiteError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateBusinessAgentWebsiteData = {
     body: BusinessAgentWebsiteInput;
@@ -93243,7 +93274,7 @@ export type UpdateBusinessAgentWebsiteData = {
 
 export type UpdateBusinessAgentWebsiteResponse = (BusinessAgentWebsite);
 
-export type UpdateBusinessAgentWebsiteError = (ErrorResponse);
+export type UpdateBusinessAgentWebsiteError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteBusinessAgentWebsiteData = {
     path: {
@@ -93259,7 +93290,7 @@ export type DeleteBusinessAgentWebsiteResponse = ({
     success: boolean;
 });
 
-export type DeleteBusinessAgentWebsiteError = (ErrorResponse);
+export type DeleteBusinessAgentWebsiteError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListBusinessAgentFilesData = {
     path: {
@@ -93274,7 +93305,7 @@ export type ListBusinessAgentFilesResponse = ({
     files: Array<BusinessAgentKnowledgeFile>;
 });
 
-export type ListBusinessAgentFilesError = (ErrorResponse);
+export type ListBusinessAgentFilesError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UploadBusinessAgentFileData = {
     body: {
@@ -93297,7 +93328,7 @@ export type UploadBusinessAgentFileData = {
 
 export type UploadBusinessAgentFileResponse = (BusinessAgentKnowledgeFile);
 
-export type UploadBusinessAgentFileError = (ErrorResponse | unknown);
+export type UploadBusinessAgentFileError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetBusinessAgentFileData = {
     path: {
@@ -93311,7 +93342,7 @@ export type GetBusinessAgentFileData = {
 
 export type GetBusinessAgentFileResponse = (BusinessAgentKnowledgeFile);
 
-export type GetBusinessAgentFileError = (ErrorResponse);
+export type GetBusinessAgentFileError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteBusinessAgentFileData = {
     path: {
@@ -93327,7 +93358,7 @@ export type DeleteBusinessAgentFileResponse = ({
     success: boolean;
 });
 
-export type DeleteBusinessAgentFileError = (ErrorResponse);
+export type DeleteBusinessAgentFileError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListBusinessAgentSkillsData = {
     path: {
@@ -93342,7 +93373,7 @@ export type ListBusinessAgentSkillsResponse = ({
     skills: Array<BusinessAgentSkill>;
 });
 
-export type ListBusinessAgentSkillsError = (ErrorResponse);
+export type ListBusinessAgentSkillsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateBusinessAgentSkillData = {
     body: BusinessAgentSkillInput;
@@ -93356,7 +93387,7 @@ export type CreateBusinessAgentSkillData = {
 
 export type CreateBusinessAgentSkillResponse = (BusinessAgentSkill);
 
-export type CreateBusinessAgentSkillError = (ErrorResponse);
+export type CreateBusinessAgentSkillError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetBusinessAgentSkillData = {
     path: {
@@ -93370,7 +93401,7 @@ export type GetBusinessAgentSkillData = {
 
 export type GetBusinessAgentSkillResponse = (BusinessAgentSkill);
 
-export type GetBusinessAgentSkillError = (ErrorResponse);
+export type GetBusinessAgentSkillError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateBusinessAgentSkillData = {
     body: BusinessAgentSkillInput;
@@ -93385,7 +93416,7 @@ export type UpdateBusinessAgentSkillData = {
 
 export type UpdateBusinessAgentSkillResponse = (BusinessAgentSkill);
 
-export type UpdateBusinessAgentSkillError = (ErrorResponse);
+export type UpdateBusinessAgentSkillError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteBusinessAgentSkillData = {
     path: {
@@ -93401,7 +93432,7 @@ export type DeleteBusinessAgentSkillResponse = ({
     success: boolean;
 });
 
-export type DeleteBusinessAgentSkillError = (ErrorResponse);
+export type DeleteBusinessAgentSkillError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListBusinessAgentUiSkillsData = {
     path: {
@@ -93424,7 +93455,7 @@ export type ListBusinessAgentUiSkillsResponse = ({
     };
 });
 
-export type ListBusinessAgentUiSkillsError = (ErrorResponse);
+export type ListBusinessAgentUiSkillsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateBusinessAgentUiSkillData = {
     body: BusinessAgentUiSkillInput;
@@ -93438,7 +93469,7 @@ export type CreateBusinessAgentUiSkillData = {
 
 export type CreateBusinessAgentUiSkillResponse = (BusinessAgentUiSkill);
 
-export type CreateBusinessAgentUiSkillError = (ErrorResponse);
+export type CreateBusinessAgentUiSkillError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetBusinessAgentUiSkillData = {
     path: {
@@ -93452,7 +93483,7 @@ export type GetBusinessAgentUiSkillData = {
 
 export type GetBusinessAgentUiSkillResponse = (BusinessAgentUiSkill);
 
-export type GetBusinessAgentUiSkillError = (ErrorResponse);
+export type GetBusinessAgentUiSkillError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateBusinessAgentUiSkillData = {
     body: BusinessAgentUiSkillInput;
@@ -93467,7 +93498,7 @@ export type UpdateBusinessAgentUiSkillData = {
 
 export type UpdateBusinessAgentUiSkillResponse = (BusinessAgentUiSkill);
 
-export type UpdateBusinessAgentUiSkillError = (ErrorResponse);
+export type UpdateBusinessAgentUiSkillError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteBusinessAgentUiSkillData = {
     path: {
@@ -93483,7 +93514,7 @@ export type DeleteBusinessAgentUiSkillResponse = ({
     success: boolean;
 });
 
-export type DeleteBusinessAgentUiSkillError = (ErrorResponse);
+export type DeleteBusinessAgentUiSkillError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListBusinessAgentConnectorsData = {
     path: {
@@ -93498,7 +93529,7 @@ export type ListBusinessAgentConnectorsResponse = ({
     connectors: Array<BusinessAgentConnector>;
 });
 
-export type ListBusinessAgentConnectorsError = (ErrorResponse);
+export type ListBusinessAgentConnectorsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateBusinessAgentConnectorData = {
     body: BusinessAgentConnectorInput;
@@ -93512,7 +93543,7 @@ export type CreateBusinessAgentConnectorData = {
 
 export type CreateBusinessAgentConnectorResponse = (BusinessAgentConnector);
 
-export type CreateBusinessAgentConnectorError = (ErrorResponse | unknown);
+export type CreateBusinessAgentConnectorError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetBusinessAgentConnectorData = {
     path: {
@@ -93526,7 +93557,7 @@ export type GetBusinessAgentConnectorData = {
 
 export type GetBusinessAgentConnectorResponse = (BusinessAgentConnector);
 
-export type GetBusinessAgentConnectorError = (ErrorResponse);
+export type GetBusinessAgentConnectorError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateBusinessAgentConnectorData = {
     body: BusinessAgentConnectorInput;
@@ -93541,7 +93572,7 @@ export type UpdateBusinessAgentConnectorData = {
 
 export type UpdateBusinessAgentConnectorResponse = (BusinessAgentConnector);
 
-export type UpdateBusinessAgentConnectorError = (ErrorResponse);
+export type UpdateBusinessAgentConnectorError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteBusinessAgentConnectorData = {
     path: {
@@ -93557,7 +93588,7 @@ export type DeleteBusinessAgentConnectorResponse = ({
     success: boolean;
 });
 
-export type DeleteBusinessAgentConnectorError = (ErrorResponse);
+export type DeleteBusinessAgentConnectorError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SetBusinessAgentConnectorCredentialsData = {
     body: ({
@@ -93592,7 +93623,7 @@ export type SetBusinessAgentConnectorCredentialsData = {
 
 export type SetBusinessAgentConnectorCredentialsResponse = (BusinessAgentConnector);
 
-export type SetBusinessAgentConnectorCredentialsError = (ErrorResponse);
+export type SetBusinessAgentConnectorCredentialsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RefreshBusinessAgentConnectorToolsData = {
     path: {
@@ -93606,7 +93637,7 @@ export type RefreshBusinessAgentConnectorToolsData = {
 
 export type RefreshBusinessAgentConnectorToolsResponse = (BusinessAgentConnector);
 
-export type RefreshBusinessAgentConnectorToolsError = (ErrorResponse);
+export type RefreshBusinessAgentConnectorToolsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetBusinessAgentConnectorLogsData = {
     path: {
@@ -93648,7 +93679,7 @@ export type GetBusinessAgentConnectorLogsResponse = ({
     };
 });
 
-export type GetBusinessAgentConnectorLogsError = (ErrorResponse);
+export type GetBusinessAgentConnectorLogsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListBusinessAgentConnectorToolsData = {
     path: {
@@ -93664,7 +93695,7 @@ export type ListBusinessAgentConnectorToolsResponse = ({
     tools: Array<BusinessAgentConnectorTool>;
 });
 
-export type ListBusinessAgentConnectorToolsError = (ErrorResponse);
+export type ListBusinessAgentConnectorToolsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateBusinessAgentConnectorToolData = {
     body: BusinessAgentConnectorToolInput;
@@ -93679,7 +93710,7 @@ export type CreateBusinessAgentConnectorToolData = {
 
 export type CreateBusinessAgentConnectorToolResponse = (BusinessAgentConnectorTool);
 
-export type CreateBusinessAgentConnectorToolError = (ErrorResponse);
+export type CreateBusinessAgentConnectorToolError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetBusinessAgentConnectorToolData = {
     path: {
@@ -93694,7 +93725,7 @@ export type GetBusinessAgentConnectorToolData = {
 
 export type GetBusinessAgentConnectorToolResponse = (BusinessAgentConnectorTool);
 
-export type GetBusinessAgentConnectorToolError = (ErrorResponse);
+export type GetBusinessAgentConnectorToolError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateBusinessAgentConnectorToolData = {
     body: BusinessAgentConnectorToolInput;
@@ -93710,7 +93741,7 @@ export type UpdateBusinessAgentConnectorToolData = {
 
 export type UpdateBusinessAgentConnectorToolResponse = (BusinessAgentConnectorTool);
 
-export type UpdateBusinessAgentConnectorToolError = (ErrorResponse);
+export type UpdateBusinessAgentConnectorToolError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteBusinessAgentConnectorToolData = {
     path: {
@@ -93727,7 +93758,7 @@ export type DeleteBusinessAgentConnectorToolResponse = ({
     success: boolean;
 });
 
-export type DeleteBusinessAgentConnectorToolError = (ErrorResponse);
+export type DeleteBusinessAgentConnectorToolError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RunBusinessAgentConnectorToolData = {
     body: {
@@ -93751,7 +93782,7 @@ export type RunBusinessAgentConnectorToolResponse = ({
     status?: string;
 });
 
-export type RunBusinessAgentConnectorToolError = (ErrorResponse);
+export type RunBusinessAgentConnectorToolError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetBusinessAgentBudgetData = {
     path: {
@@ -93766,7 +93797,7 @@ export type GetBusinessAgentBudgetResponse = ({
     budgets: Array<BusinessAgentBudget>;
 });
 
-export type GetBusinessAgentBudgetError = (ErrorResponse);
+export type GetBusinessAgentBudgetError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ReplaceBusinessAgentBudgetData = {
     body: {
@@ -93784,7 +93815,7 @@ export type ReplaceBusinessAgentBudgetResponse = ({
     budgets: Array<BusinessAgentBudget>;
 });
 
-export type ReplaceBusinessAgentBudgetError = (ErrorResponse);
+export type ReplaceBusinessAgentBudgetError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SendBusinessAgentTestMessageData = {
     body: {
@@ -93801,7 +93832,7 @@ export type SendBusinessAgentTestMessageData = {
 
 export type SendBusinessAgentTestMessageResponse = (BusinessAgentTestMessageResponse);
 
-export type SendBusinessAgentTestMessageError = (ErrorResponse | unknown);
+export type SendBusinessAgentTestMessageError = (ErrorResponse | ApiKeyRateLimitError);
 
 export type SendBusinessAgentEventData = {
     body: {
@@ -93829,7 +93860,7 @@ export type SendBusinessAgentEventResponse = ({
     agent_event_id?: string;
 });
 
-export type SendBusinessAgentEventError = (ErrorResponse);
+export type SendBusinessAgentEventError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetBusinessAgentEventData = {
     path: {
@@ -93843,7 +93874,7 @@ export type GetBusinessAgentEventData = {
 
 export type GetBusinessAgentEventResponse = (BusinessAgentEventStatus);
 
-export type GetBusinessAgentEventError = (ErrorResponse);
+export type GetBusinessAgentEventError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ReadBusinessAgentEvalsData = {
     path: {
@@ -93869,7 +93900,7 @@ export type ReadBusinessAgentEvalsResponse = ({
     [key: string]: unknown;
 });
 
-export type ReadBusinessAgentEvalsError = (ErrorResponse);
+export type ReadBusinessAgentEvalsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type StartBusinessAgentEvalRunData = {
     body: {
@@ -93888,7 +93919,7 @@ export type StartBusinessAgentEvalRunResponse = ({
     status: string;
 });
 
-export type StartBusinessAgentEvalRunError = (ErrorResponse);
+export type StartBusinessAgentEvalRunError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListTrackingTagsData = {
     path: {
@@ -93910,7 +93941,7 @@ export type ListTrackingTagsResponse = ({
     tags?: Array<TrackingTag>;
 });
 
-export type ListTrackingTagsError = (unknown | ErrorResponse);
+export type ListTrackingTagsError = (unknown | ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type CreateTrackingTagData = {
     body: {
@@ -93944,7 +93975,7 @@ export type CreateTrackingTagResponse = ({
     tag?: TrackingTag;
 });
 
-export type CreateTrackingTagError = (unknown | ErrorResponse);
+export type CreateTrackingTagError = (unknown | ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetTrackingTagData = {
     path: {
@@ -93967,7 +93998,7 @@ export type GetTrackingTagResponse = ({
     tag?: TrackingTag;
 });
 
-export type GetTrackingTagError = (ErrorResponse | unknown);
+export type GetTrackingTagError = (ErrorResponse | unknown | (ErrorResponse | ApiKeyRateLimitError));
 
 export type UpdateTrackingTagData = {
     body: {
@@ -94013,7 +94044,7 @@ export type UpdateTrackingTagResponse = ({
     tag?: TrackingTag;
 });
 
-export type UpdateTrackingTagError = (unknown | ErrorResponse);
+export type UpdateTrackingTagError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListTrackingTagSharedAccountsData = {
     path: {
@@ -94030,7 +94061,7 @@ export type ListTrackingTagSharedAccountsResponse = ({
     sharedAccounts?: Array<SharedAdAccount>;
 });
 
-export type ListTrackingTagSharedAccountsError = (ErrorResponse | unknown);
+export type ListTrackingTagSharedAccountsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type AddTrackingTagSharedAccountData = {
     body: {
@@ -94053,7 +94084,7 @@ export type AddTrackingTagSharedAccountResponse = ({
     ok?: boolean;
 });
 
-export type AddTrackingTagSharedAccountError = (unknown | ErrorResponse);
+export type AddTrackingTagSharedAccountError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RemoveTrackingTagSharedAccountData = {
     path: {
@@ -94073,7 +94104,7 @@ export type RemoveTrackingTagSharedAccountData = {
 
 export type RemoveTrackingTagSharedAccountResponse = (void);
 
-export type RemoveTrackingTagSharedAccountError = (unknown | ErrorResponse);
+export type RemoveTrackingTagSharedAccountError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type InstallTrackingTagOnStoreData = {
     body: {
@@ -94134,7 +94165,7 @@ export type InstallTrackingTagOnStoreError = (ErrorResponse | unknown | {
     details?: {
         reason?: TrackingTagInstallBlockedReason;
     };
-});
+} | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetTrackingTagStoreInstallData = {
     path: {
@@ -94182,7 +94213,7 @@ export type GetTrackingTagStoreInstallResponse = ({
 });
 });
 
-export type GetTrackingTagStoreInstallError = (ErrorResponse | unknown);
+export type GetTrackingTagStoreInstallError = (ErrorResponse | unknown | (ErrorResponse | ApiKeyRateLimitError));
 
 export type RemoveTrackingTagFromStoreData = {
     path: {
@@ -94214,7 +94245,7 @@ export type RemoveTrackingTagFromStoreResponse = ({
 });
 });
 
-export type RemoveTrackingTagFromStoreError = (ErrorResponse | unknown);
+export type RemoveTrackingTagFromStoreError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListTrackingTagEventsData = {
     path: {
@@ -94237,7 +94268,7 @@ export type ListTrackingTagEventsResponse = ({
     events?: Array<TrackingTagEvent>;
 });
 
-export type ListTrackingTagEventsError = (ErrorResponse | unknown);
+export type ListTrackingTagEventsError = (ErrorResponse | unknown | (ErrorResponse | ApiKeyRateLimitError));
 
 export type CreateTrackingTagEventData = {
     body: (TrackingTagEventInput & {
@@ -94257,7 +94288,7 @@ export type CreateTrackingTagEventResponse = ({
     event?: TrackingTagEvent;
 });
 
-export type CreateTrackingTagEventError = (ErrorResponse | unknown);
+export type CreateTrackingTagEventError = (ErrorResponse | unknown | (ErrorResponse | ApiKeyRateLimitError));
 
 export type UpdateTrackingTagEventData = {
     body: TrackingTagEventInput;
@@ -94276,7 +94307,7 @@ export type UpdateTrackingTagEventResponse = ({
     event?: TrackingTagEvent;
 });
 
-export type UpdateTrackingTagEventError = (ErrorResponse | unknown);
+export type UpdateTrackingTagEventError = (ErrorResponse | unknown | (ErrorResponse | ApiKeyRateLimitError));
 
 export type DeleteTrackingTagEventData = {
     path: {
@@ -94301,7 +94332,7 @@ export type DeleteTrackingTagEventResponse = ({
     state?: 'deleted' | 'archived' | 'disabled';
 });
 
-export type DeleteTrackingTagEventError = (ErrorResponse | unknown);
+export type DeleteTrackingTagEventError = (ErrorResponse | unknown | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListTrackingTagUsersData = {
     path: {
@@ -94318,7 +94349,7 @@ export type ListTrackingTagUsersResponse = ({
     users?: Array<TrackingTagUser>;
 });
 
-export type ListTrackingTagUsersError = (ErrorResponse | unknown);
+export type ListTrackingTagUsersError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type AssignTrackingTagUserData = {
     body: {
@@ -94340,7 +94371,7 @@ export type AssignTrackingTagUserResponse = ({
     tasks?: Array<(string)>;
 });
 
-export type AssignTrackingTagUserError = (ErrorResponse | unknown);
+export type AssignTrackingTagUserError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RemoveTrackingTagUserData = {
     path: {
@@ -94359,7 +94390,7 @@ export type RemoveTrackingTagUserResponse = ({
     removed?: boolean;
 });
 
-export type RemoveTrackingTagUserError = (ErrorResponse | unknown);
+export type RemoveTrackingTagUserError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListTrackingTagPartnersData = {
     path: {
@@ -94376,7 +94407,7 @@ export type ListTrackingTagPartnersResponse = ({
     partners?: Array<TrackingTagPartner>;
 });
 
-export type ListTrackingTagPartnersError = (ErrorResponse | unknown);
+export type ListTrackingTagPartnersError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetTrackingTagDiagnosticsData = {
     path: {
@@ -94393,7 +94424,7 @@ export type GetTrackingTagDiagnosticsResponse = ({
     checks?: Array<TrackingTagDiagnostic>;
 });
 
-export type GetTrackingTagDiagnosticsError = (ErrorResponse | unknown);
+export type GetTrackingTagDiagnosticsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetTrackingTagStatsData = {
     path: {
@@ -94435,7 +94466,7 @@ export type GetTrackingTagStatsResponse = ({
     };
 });
 
-export type GetTrackingTagStatsError = (unknown | ErrorResponse);
+export type GetTrackingTagStatsError = (unknown | ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListBlogsData = {
     path: {
@@ -94465,7 +94496,7 @@ export type ListBlogsResponse = ({
     nextCursor?: (string) | null;
 });
 
-export type ListBlogsError = (ErrorResponse | unknown);
+export type ListBlogsError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type CreateBlogData = {
     body: {
@@ -94488,7 +94519,7 @@ export type CreateBlogResponse = ({
     blog?: Blog;
 });
 
-export type CreateBlogError = (ErrorResponse | unknown);
+export type CreateBlogError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type GetBlogData = {
     path: {
@@ -94508,7 +94539,7 @@ export type GetBlogResponse = ({
     blog?: Blog;
 });
 
-export type GetBlogError = (ErrorResponse | unknown);
+export type GetBlogError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type UpdateBlogData = {
     body: {
@@ -94535,7 +94566,7 @@ export type UpdateBlogResponse = ({
     blog?: Blog;
 });
 
-export type UpdateBlogError = (ErrorResponse | unknown);
+export type UpdateBlogError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type DeleteBlogData = {
     path: {
@@ -94552,7 +94583,7 @@ export type DeleteBlogData = {
 
 export type DeleteBlogResponse = (void);
 
-export type DeleteBlogError = (ErrorResponse | unknown);
+export type DeleteBlogError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type ListBlogArticlesData = {
     path: {
@@ -94590,7 +94621,7 @@ export type ListBlogArticlesResponse = ({
     nextCursor?: (string) | null;
 });
 
-export type ListBlogArticlesError = (ErrorResponse | unknown);
+export type ListBlogArticlesError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type CreateBlogArticleData = {
     body: {
@@ -94678,7 +94709,7 @@ export type CreateBlogArticleResponse = ({
     article?: BlogArticle;
 });
 
-export type CreateBlogArticleError = (ErrorResponse | unknown);
+export type CreateBlogArticleError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type GetBlogArticleData = {
     path: {
@@ -94702,7 +94733,7 @@ export type GetBlogArticleResponse = ({
     article?: BlogArticle;
 });
 
-export type GetBlogArticleError = (ErrorResponse | unknown);
+export type GetBlogArticleError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type UpdateBlogArticleData = {
     body: {
@@ -94780,7 +94811,7 @@ export type UpdateBlogArticleResponse = ({
     article?: BlogArticle;
 });
 
-export type UpdateBlogArticleError = (ErrorResponse | unknown);
+export type UpdateBlogArticleError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type DeleteBlogArticleData = {
     path: {
@@ -94801,7 +94832,7 @@ export type DeleteBlogArticleData = {
 
 export type DeleteBlogArticleResponse = (void);
 
-export type DeleteBlogArticleError = (ErrorResponse | unknown);
+export type DeleteBlogArticleError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type ListProductsData = {
     path: {
@@ -94839,7 +94870,7 @@ export type ListProductsResponse = ({
     nextCursor?: (string) | null;
 });
 
-export type ListProductsError = (ErrorResponse | unknown);
+export type ListProductsError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type GetProductData = {
     path: {
@@ -94859,7 +94890,7 @@ export type GetProductResponse = ({
     product?: Product;
 });
 
-export type GetProductError = (ErrorResponse | unknown);
+export type GetProductError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type UpdateProductData = {
     body: {
@@ -94924,7 +94955,7 @@ export type UpdateProductResponse = ({
     product?: Product;
 });
 
-export type UpdateProductError = (ErrorResponse | unknown);
+export type UpdateProductError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type GetCommerceStoreData = {
     query: {
@@ -94939,7 +94970,7 @@ export type GetCommerceStoreResponse = ({
     store?: CommerceStore;
 });
 
-export type GetCommerceStoreError = (ErrorResponse | unknown);
+export type GetCommerceStoreError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type ListCommerceOrdersData = {
     query: {
@@ -94975,7 +95006,7 @@ export type ListCommerceOrdersResponse = ({
     nextCursor?: (string) | null;
 });
 
-export type ListCommerceOrdersError = (ErrorResponse | unknown);
+export type ListCommerceOrdersError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type GetCommerceOrderData = {
     path: {
@@ -94996,7 +95027,7 @@ export type GetCommerceOrderResponse = ({
     order?: CommerceOrder;
 });
 
-export type GetCommerceOrderError = (ErrorResponse | unknown);
+export type GetCommerceOrderError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type UpdateCommerceOrderData = {
     body: {
@@ -95035,7 +95066,7 @@ export type UpdateCommerceOrderResponse = ({
     order?: CommerceOrder;
 });
 
-export type UpdateCommerceOrderError = (ErrorResponse | unknown);
+export type UpdateCommerceOrderError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type CreateCommerceRefundData = {
     body: (CommerceRefundRequest & {
@@ -95074,7 +95105,7 @@ export type CreateCommerceRefundResponse = ({
     order?: CommerceOrder;
 });
 
-export type CreateCommerceRefundError = (ErrorResponse | unknown);
+export type CreateCommerceRefundError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type CreateCommerceOrderEditData = {
     body: {
@@ -95127,7 +95158,7 @@ export type CreateCommerceOrderEditResponse = ({
     edit?: CommerceOrderEditPreview;
 });
 
-export type CreateCommerceOrderEditError = (ErrorResponse | unknown);
+export type CreateCommerceOrderEditError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type CancelCommerceOrderData = {
     body: {
@@ -95169,7 +95200,7 @@ export type CancelCommerceOrderResponse = ({
     cancelled?: boolean;
 });
 
-export type CancelCommerceOrderError = (ErrorResponse | unknown);
+export type CancelCommerceOrderError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type CreateCommerceDraftOrderData = {
     body: {
@@ -95256,7 +95287,7 @@ export type CreateCommerceDraftOrderResponse = ({
     draftOrder?: CommerceDraftOrder;
 });
 
-export type CreateCommerceDraftOrderError = (ErrorResponse | unknown);
+export type CreateCommerceDraftOrderError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type GetCommerceDraftOrderData = {
     path: {
@@ -95277,7 +95308,7 @@ export type GetCommerceDraftOrderResponse = ({
     draftOrder?: CommerceDraftOrder;
 });
 
-export type GetCommerceDraftOrderError = (ErrorResponse | unknown);
+export type GetCommerceDraftOrderError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type SendCommerceDraftOrderInvoiceData = {
     body: {
@@ -95304,7 +95335,7 @@ export type SendCommerceDraftOrderInvoiceResponse = ({
     draftOrder?: CommerceDraftOrder;
 });
 
-export type SendCommerceDraftOrderInvoiceError = (ErrorResponse | unknown);
+export type SendCommerceDraftOrderInvoiceError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type ListCommerceCustomersData = {
     query: {
@@ -95328,7 +95359,7 @@ export type ListCommerceCustomersResponse = ({
     nextCursor?: (string) | null;
 });
 
-export type ListCommerceCustomersError = (ErrorResponse | unknown);
+export type ListCommerceCustomersError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type GetCommerceCustomerData = {
     path: {
@@ -95349,7 +95380,7 @@ export type GetCommerceCustomerResponse = ({
     customer?: CommerceCustomer;
 });
 
-export type GetCommerceCustomerError = (ErrorResponse | unknown);
+export type GetCommerceCustomerError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type ListCommerceProductsData = {
     query: {
@@ -95379,7 +95410,7 @@ export type ListCommerceProductsResponse = ({
     nextCursor?: (string) | null;
 });
 
-export type ListCommerceProductsError = (ErrorResponse | unknown);
+export type ListCommerceProductsError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type CreateCommerceProductData = {
     body: {
@@ -95425,7 +95456,7 @@ export type CreateCommerceProductResponse = ({
     product?: CommerceProduct;
 });
 
-export type CreateCommerceProductError = (ErrorResponse | unknown);
+export type CreateCommerceProductError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type ChangeCommerceProductStateData = {
     body: {
@@ -95444,7 +95475,7 @@ export type ChangeCommerceProductStateResponse = ({
     }>;
 });
 
-export type ChangeCommerceProductStateError = (ErrorResponse | unknown);
+export type ChangeCommerceProductStateError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type GetCommerceProductData = {
     path: {
@@ -95465,7 +95496,7 @@ export type GetCommerceProductResponse = ({
     product?: CommerceProduct;
 });
 
-export type GetCommerceProductError = (ErrorResponse | unknown);
+export type GetCommerceProductError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type UpdateCommerceProductData = {
     body: {
@@ -95493,7 +95524,7 @@ export type UpdateCommerceProductResponse = ({
     product?: CommerceProduct;
 });
 
-export type UpdateCommerceProductError = (ErrorResponse | unknown);
+export type UpdateCommerceProductError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type UpdateCommerceProductPricesData = {
     body: {
@@ -95519,7 +95550,7 @@ export type UpdateCommerceProductPricesResponse = ({
     product?: CommerceProduct;
 });
 
-export type UpdateCommerceProductPricesError = (ErrorResponse | unknown);
+export type UpdateCommerceProductPricesError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type ListCommerceCollectionsData = {
     query: {
@@ -95541,7 +95572,7 @@ export type ListCommerceCollectionsResponse = ({
     nextCursor?: (string) | null;
 });
 
-export type ListCommerceCollectionsError = (ErrorResponse | unknown);
+export type ListCommerceCollectionsError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type CreateCommerceCollectionData = {
     body: {
@@ -95566,7 +95597,7 @@ export type CreateCommerceCollectionResponse = ({
     collection?: CommerceCollection;
 });
 
-export type CreateCommerceCollectionError = (ErrorResponse | unknown);
+export type CreateCommerceCollectionError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type GetCommerceCollectionData = {
     path: {
@@ -95587,7 +95618,7 @@ export type GetCommerceCollectionResponse = ({
     collection?: CommerceCollection;
 });
 
-export type GetCommerceCollectionError = (ErrorResponse | unknown);
+export type GetCommerceCollectionError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type UpdateCommerceCollectionData = {
     body: {
@@ -95617,7 +95648,7 @@ export type UpdateCommerceCollectionResponse = ({
     collection?: CommerceCollection;
 });
 
-export type UpdateCommerceCollectionError = (ErrorResponse | unknown);
+export type UpdateCommerceCollectionError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type DeleteCommerceCollectionData = {
     path: {
@@ -95639,7 +95670,7 @@ export type DeleteCommerceCollectionResponse = ({
     collectionId?: string;
 });
 
-export type DeleteCommerceCollectionError = (ErrorResponse | unknown);
+export type DeleteCommerceCollectionError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type ChangeCommerceCollectionProductsData = {
     body: {
@@ -95660,7 +95691,7 @@ export type ChangeCommerceCollectionProductsResponse = ({
     pending?: boolean;
 });
 
-export type ChangeCommerceCollectionProductsError = (ErrorResponse | unknown);
+export type ChangeCommerceCollectionProductsError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type CreateCommerceProductVariantsData = {
     body: {
@@ -95687,7 +95718,7 @@ export type CreateCommerceProductVariantsResponse = ({
     product?: CommerceProduct;
 });
 
-export type CreateCommerceProductVariantsError = (ErrorResponse | unknown);
+export type CreateCommerceProductVariantsError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type DeleteCommerceProductVariantsData = {
     path: {
@@ -95712,7 +95743,7 @@ export type DeleteCommerceProductVariantsResponse = ({
     product?: CommerceProduct;
 });
 
-export type DeleteCommerceProductVariantsError = (ErrorResponse | unknown);
+export type DeleteCommerceProductVariantsError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type CreateCommerceProductOptionsData = {
     body: {
@@ -95735,7 +95766,7 @@ export type CreateCommerceProductOptionsResponse = ({
     product?: CommerceProduct;
 });
 
-export type CreateCommerceProductOptionsError = (ErrorResponse | unknown);
+export type CreateCommerceProductOptionsError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type DeleteCommerceProductOptionsData = {
     path: {
@@ -95760,7 +95791,7 @@ export type DeleteCommerceProductOptionsResponse = ({
     product?: CommerceProduct;
 });
 
-export type DeleteCommerceProductOptionsError = (ErrorResponse | unknown);
+export type DeleteCommerceProductOptionsError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type AddCommerceProductImagesData = {
     body: {
@@ -95782,7 +95813,7 @@ export type AddCommerceProductImagesResponse = ({
     product?: CommerceProduct;
 });
 
-export type AddCommerceProductImagesError = (ErrorResponse | unknown);
+export type AddCommerceProductImagesError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type RemoveCommerceProductImagesData = {
     path: {
@@ -95807,7 +95838,7 @@ export type RemoveCommerceProductImagesResponse = ({
     product?: CommerceProduct;
 });
 
-export type RemoveCommerceProductImagesError = (ErrorResponse | unknown);
+export type RemoveCommerceProductImagesError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type ReorderCommerceProductImagesData = {
     body: {
@@ -95826,7 +95857,7 @@ export type ReorderCommerceProductImagesResponse = ({
     pending?: boolean;
 });
 
-export type ReorderCommerceProductImagesError = (ErrorResponse | unknown);
+export type ReorderCommerceProductImagesError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type DuplicateCommerceProductData = {
     body: {
@@ -95847,7 +95878,7 @@ export type DuplicateCommerceProductResponse = ({
     product?: CommerceProduct;
 });
 
-export type DuplicateCommerceProductError = (ErrorResponse | unknown);
+export type DuplicateCommerceProductError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type ListCommerceProductMetafieldsData = {
     path: {
@@ -95868,7 +95899,7 @@ export type ListCommerceProductMetafieldsResponse = ({
     metafields?: Array<CommerceMetafield>;
 });
 
-export type ListCommerceProductMetafieldsError = (ErrorResponse | unknown);
+export type ListCommerceProductMetafieldsError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type SetCommerceProductMetafieldsData = {
     body: {
@@ -95887,7 +95918,7 @@ export type SetCommerceProductMetafieldsResponse = ({
     metafields?: Array<CommerceMetafield>;
 });
 
-export type SetCommerceProductMetafieldsError = (ErrorResponse | unknown);
+export type SetCommerceProductMetafieldsError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type DeleteCommerceProductMetafieldsData = {
     path: {
@@ -95912,7 +95943,7 @@ export type DeleteCommerceProductMetafieldsResponse = ({
     deleted?: number;
 });
 
-export type DeleteCommerceProductMetafieldsError = (ErrorResponse | unknown);
+export type DeleteCommerceProductMetafieldsError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type ChangeCommerceProductChannelsData = {
     body: {
@@ -95937,7 +95968,7 @@ export type ChangeCommerceProductChannelsResponse = ({
     unpublished?: Array<(string)>;
 });
 
-export type ChangeCommerceProductChannelsError = (ErrorResponse | unknown);
+export type ChangeCommerceProductChannelsError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type ListCommerceCollectionMetafieldsData = {
     path: {
@@ -95958,7 +95989,7 @@ export type ListCommerceCollectionMetafieldsResponse = ({
     metafields?: Array<CommerceMetafield>;
 });
 
-export type ListCommerceCollectionMetafieldsError = (ErrorResponse | unknown);
+export type ListCommerceCollectionMetafieldsError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type SetCommerceCollectionMetafieldsData = {
     body: {
@@ -95977,7 +96008,7 @@ export type SetCommerceCollectionMetafieldsResponse = ({
     metafields?: Array<CommerceMetafield>;
 });
 
-export type SetCommerceCollectionMetafieldsError = (ErrorResponse | unknown);
+export type SetCommerceCollectionMetafieldsError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type DeleteCommerceCollectionMetafieldsData = {
     path: {
@@ -96002,7 +96033,7 @@ export type DeleteCommerceCollectionMetafieldsResponse = ({
     deleted?: number;
 });
 
-export type DeleteCommerceCollectionMetafieldsError = (ErrorResponse | unknown);
+export type DeleteCommerceCollectionMetafieldsError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type ChangeCommerceCollectionChannelsData = {
     body: {
@@ -96027,7 +96058,7 @@ export type ChangeCommerceCollectionChannelsResponse = ({
     unpublished?: Array<(string)>;
 });
 
-export type ChangeCommerceCollectionChannelsError = (ErrorResponse | unknown);
+export type ChangeCommerceCollectionChannelsError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type ChangeCommerceProductTagsData = {
     body: {
@@ -96046,7 +96077,7 @@ export type ChangeCommerceProductTagsResponse = ({
     }>;
 });
 
-export type ChangeCommerceProductTagsError = (ErrorResponse | unknown);
+export type ChangeCommerceProductTagsError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type ReorderCommerceCollectionProductsData = {
     body: {
@@ -96068,7 +96099,7 @@ export type ReorderCommerceCollectionProductsResponse = ({
     pending?: boolean;
 });
 
-export type ReorderCommerceCollectionProductsError = (ErrorResponse | unknown);
+export type ReorderCommerceCollectionProductsError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type ListCommercePagesData = {
     query: {
@@ -96090,7 +96121,7 @@ export type ListCommercePagesResponse = ({
     nextCursor?: (string) | null;
 });
 
-export type ListCommercePagesError = (ErrorResponse | unknown);
+export type ListCommercePagesError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type CreateCommercePageData = {
     body: {
@@ -96106,7 +96137,7 @@ export type CreateCommercePageResponse = ({
     page?: CommercePage;
 });
 
-export type CreateCommercePageError = (ErrorResponse | unknown);
+export type CreateCommercePageError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type GetCommercePageData = {
     path: {
@@ -96127,7 +96158,7 @@ export type GetCommercePageResponse = ({
     page?: CommercePage;
 });
 
-export type GetCommercePageError = (ErrorResponse | unknown);
+export type GetCommercePageError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type UpdateCommercePageData = {
     body: {
@@ -96149,7 +96180,7 @@ export type UpdateCommercePageResponse = ({
     page?: CommercePage;
 });
 
-export type UpdateCommercePageError = (ErrorResponse | unknown);
+export type UpdateCommercePageError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type DeleteCommercePageData = {
     path: {
@@ -96171,7 +96202,7 @@ export type DeleteCommercePageResponse = ({
     pageId?: string;
 });
 
-export type DeleteCommercePageError = (ErrorResponse | unknown);
+export type DeleteCommercePageError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type ListCommerceLocationsData = {
     query: {
@@ -96186,7 +96217,7 @@ export type ListCommerceLocationsResponse = ({
     locations?: Array<CommerceLocation>;
 });
 
-export type ListCommerceLocationsError = (ErrorResponse | unknown);
+export type ListCommerceLocationsError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type ListCommerceInventoryData = {
     query: {
@@ -96202,7 +96233,7 @@ export type ListCommerceInventoryResponse = ({
     inventory?: Array<CommerceInventoryItem>;
 });
 
-export type ListCommerceInventoryError = (ErrorResponse | unknown);
+export type ListCommerceInventoryError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type ChangeCommerceInventoryData = {
     body: {
@@ -96226,7 +96257,7 @@ export type ChangeCommerceInventoryResponse = ({
     inventory?: Array<CommerceInventoryItem>;
 });
 
-export type ChangeCommerceInventoryError = (ErrorResponse | unknown);
+export type ChangeCommerceInventoryError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type ListCommerceChannelsData = {
     query: {
@@ -96241,7 +96272,7 @@ export type ListCommerceChannelsResponse = ({
     channels?: Array<CommerceChannel>;
 });
 
-export type ListCommerceChannelsError = (ErrorResponse | unknown);
+export type ListCommerceChannelsError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type ListCommerceDiscountsData = {
     query: {
@@ -96263,7 +96294,7 @@ export type ListCommerceDiscountsResponse = ({
     nextCursor?: (string) | null;
 });
 
-export type ListCommerceDiscountsError = (ErrorResponse | unknown);
+export type ListCommerceDiscountsError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type CreateCommerceDiscountData = {
     body: {
@@ -96318,7 +96349,7 @@ export type CreateCommerceDiscountResponse = ({
     discount?: CommerceDiscount;
 });
 
-export type CreateCommerceDiscountError = (ErrorResponse | unknown);
+export type CreateCommerceDiscountError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type GetCommerceDiscountData = {
     path: {
@@ -96339,7 +96370,7 @@ export type GetCommerceDiscountResponse = ({
     discount?: CommerceDiscount;
 });
 
-export type GetCommerceDiscountError = (ErrorResponse | unknown);
+export type GetCommerceDiscountError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type UpdateCommerceDiscountData = {
     body: {
@@ -96392,7 +96423,7 @@ export type UpdateCommerceDiscountResponse = ({
     discount?: CommerceDiscount;
 });
 
-export type UpdateCommerceDiscountError = (ErrorResponse | unknown);
+export type UpdateCommerceDiscountError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type DeleteCommerceDiscountData = {
     path: {
@@ -96414,7 +96445,7 @@ export type DeleteCommerceDiscountResponse = ({
     discountId?: string;
 });
 
-export type DeleteCommerceDiscountError = (ErrorResponse | unknown);
+export type DeleteCommerceDiscountError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type SetCommerceDiscountActiveData = {
     body: {
@@ -96433,7 +96464,7 @@ export type SetCommerceDiscountActiveResponse = ({
     discount?: CommerceDiscount;
 });
 
-export type SetCommerceDiscountActiveError = (ErrorResponse | unknown);
+export type SetCommerceDiscountActiveError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type AddCommerceDiscountCodesData = {
     body: {
@@ -96452,7 +96483,7 @@ export type AddCommerceDiscountCodesResponse = ({
     pending?: boolean;
 });
 
-export type AddCommerceDiscountCodesError = (ErrorResponse | unknown);
+export type AddCommerceDiscountCodesError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type ListCommerceRedirectsData = {
     query: {
@@ -96474,7 +96505,7 @@ export type ListCommerceRedirectsResponse = ({
     nextCursor?: (string) | null;
 });
 
-export type ListCommerceRedirectsError = (ErrorResponse | unknown);
+export type ListCommerceRedirectsError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type CreateCommerceRedirectData = {
     body: {
@@ -96494,7 +96525,7 @@ export type CreateCommerceRedirectResponse = ({
     redirect?: CommerceRedirect;
 });
 
-export type CreateCommerceRedirectError = (ErrorResponse | unknown);
+export type CreateCommerceRedirectError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type UpdateCommerceRedirectData = {
     body: {
@@ -96514,7 +96545,7 @@ export type UpdateCommerceRedirectResponse = ({
     redirect?: CommerceRedirect;
 });
 
-export type UpdateCommerceRedirectError = (ErrorResponse | unknown);
+export type UpdateCommerceRedirectError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type DeleteCommerceRedirectData = {
     path: {
@@ -96536,7 +96567,7 @@ export type DeleteCommerceRedirectResponse = ({
     redirectId?: string;
 });
 
-export type DeleteCommerceRedirectError = (ErrorResponse | unknown);
+export type DeleteCommerceRedirectError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type ListCommerceMenusData = {
     query: {
@@ -96551,7 +96582,7 @@ export type ListCommerceMenusResponse = ({
     menus?: Array<CommerceMenu>;
 });
 
-export type ListCommerceMenusError = (ErrorResponse | unknown);
+export type ListCommerceMenusError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type CreateCommerceMenuData = {
     body: {
@@ -96566,7 +96597,7 @@ export type CreateCommerceMenuResponse = ({
     menu?: CommerceMenu;
 });
 
-export type CreateCommerceMenuError = (ErrorResponse | unknown);
+export type CreateCommerceMenuError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type GetCommerceMenuData = {
     path: {
@@ -96587,7 +96618,7 @@ export type GetCommerceMenuResponse = ({
     menu?: CommerceMenu;
 });
 
-export type GetCommerceMenuError = (ErrorResponse | unknown);
+export type GetCommerceMenuError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type UpdateCommerceMenuData = {
     body: {
@@ -96608,7 +96639,7 @@ export type UpdateCommerceMenuResponse = ({
     menu?: CommerceMenu;
 });
 
-export type UpdateCommerceMenuError = (ErrorResponse | unknown);
+export type UpdateCommerceMenuError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type DeleteCommerceMenuData = {
     path: {
@@ -96630,7 +96661,7 @@ export type DeleteCommerceMenuResponse = ({
     menuId?: string;
 });
 
-export type DeleteCommerceMenuError = (ErrorResponse | unknown);
+export type DeleteCommerceMenuError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type ListCommerceMetaobjectDefinitionsData = {
     query: {
@@ -96645,7 +96676,7 @@ export type ListCommerceMetaobjectDefinitionsResponse = ({
     definitions?: Array<CommerceMetaobjectDefinition>;
 });
 
-export type ListCommerceMetaobjectDefinitionsError = (ErrorResponse | unknown);
+export type ListCommerceMetaobjectDefinitionsError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type ListCommerceMetaobjectsData = {
     query: {
@@ -96667,7 +96698,7 @@ export type ListCommerceMetaobjectsResponse = ({
     nextCursor?: (string) | null;
 });
 
-export type ListCommerceMetaobjectsError = (ErrorResponse | unknown);
+export type ListCommerceMetaobjectsError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type CreateCommerceMetaobjectData = {
     body: {
@@ -96685,7 +96716,7 @@ export type CreateCommerceMetaobjectResponse = ({
     metaobject?: CommerceMetaobject;
 });
 
-export type CreateCommerceMetaobjectError = (ErrorResponse | unknown);
+export type CreateCommerceMetaobjectError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type GetCommerceMetaobjectData = {
     path: {
@@ -96706,7 +96737,7 @@ export type GetCommerceMetaobjectResponse = ({
     metaobject?: CommerceMetaobject;
 });
 
-export type GetCommerceMetaobjectError = (ErrorResponse | unknown);
+export type GetCommerceMetaobjectError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type UpdateCommerceMetaobjectData = {
     body: {
@@ -96729,7 +96760,7 @@ export type UpdateCommerceMetaobjectResponse = ({
     metaobject?: CommerceMetaobject;
 });
 
-export type UpdateCommerceMetaobjectError = (ErrorResponse | unknown);
+export type UpdateCommerceMetaobjectError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type DeleteCommerceMetaobjectData = {
     path: {
@@ -96751,7 +96782,7 @@ export type DeleteCommerceMetaobjectResponse = ({
     metaobjectId?: string;
 });
 
-export type DeleteCommerceMetaobjectError = (ErrorResponse | unknown);
+export type DeleteCommerceMetaobjectError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type ListCommerceMarketsData = {
     query: {
@@ -96766,7 +96797,7 @@ export type ListCommerceMarketsResponse = ({
     markets?: Array<CommerceMarket>;
 });
 
-export type ListCommerceMarketsError = (ErrorResponse | unknown);
+export type ListCommerceMarketsError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type ListCommercePriceListsData = {
     query: {
@@ -96781,7 +96812,7 @@ export type ListCommercePriceListsResponse = ({
     priceLists?: Array<CommercePriceList>;
 });
 
-export type ListCommercePriceListsError = (ErrorResponse | unknown);
+export type ListCommercePriceListsError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type SetCommercePriceListPricesData = {
     body: {
@@ -96808,7 +96839,7 @@ export type SetCommercePriceListPricesResponse = ({
     updated?: number;
 });
 
-export type SetCommercePriceListPricesError = (ErrorResponse | unknown);
+export type SetCommercePriceListPricesError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type DeleteCommercePriceListPricesData = {
     path: {
@@ -96834,7 +96865,7 @@ export type DeleteCommercePriceListPricesResponse = ({
     deleted?: number;
 });
 
-export type DeleteCommercePriceListPricesError = (ErrorResponse | unknown);
+export type DeleteCommercePriceListPricesError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type UpsertCommerceMarketingActivityData = {
     body: {
@@ -96874,7 +96905,7 @@ export type UpsertCommerceMarketingActivityResponse = ({
     };
 });
 
-export type UpsertCommerceMarketingActivityError = (ErrorResponse | unknown);
+export type UpsertCommerceMarketingActivityError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type DeleteCommerceMarketingActivityData = {
     path: {
@@ -96896,7 +96927,7 @@ export type DeleteCommerceMarketingActivityResponse = ({
     remoteId?: string;
 });
 
-export type DeleteCommerceMarketingActivityError = (ErrorResponse | unknown);
+export type DeleteCommerceMarketingActivityError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type AddCommerceMarketingEngagementData = {
     body: {
@@ -96926,7 +96957,7 @@ export type AddCommerceMarketingEngagementResponse = ({
     recorded?: boolean;
 });
 
-export type AddCommerceMarketingEngagementError = (ErrorResponse | unknown);
+export type AddCommerceMarketingEngagementError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type ListCommerceCatalogSyncsData = {
     query: {
@@ -96941,7 +96972,7 @@ export type ListCommerceCatalogSyncsResponse = ({
     catalogSyncs?: Array<CommerceCatalogSync>;
 });
 
-export type ListCommerceCatalogSyncsError = (ErrorResponse | unknown);
+export type ListCommerceCatalogSyncsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateCommerceCatalogSyncData = {
     body: {
@@ -96961,7 +96992,7 @@ export type CreateCommerceCatalogSyncResponse = ({
     catalogSync?: CommerceCatalogSync;
 });
 
-export type CreateCommerceCatalogSyncError = (ErrorResponse | unknown);
+export type CreateCommerceCatalogSyncError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetCommerceCatalogSyncData = {
     path: {
@@ -96973,7 +97004,7 @@ export type GetCommerceCatalogSyncResponse = ({
     catalogSync?: CommerceCatalogSync;
 });
 
-export type GetCommerceCatalogSyncError = (ErrorResponse | unknown);
+export type GetCommerceCatalogSyncError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteCommerceCatalogSyncData = {
     path: {
@@ -96986,7 +97017,7 @@ export type DeleteCommerceCatalogSyncResponse = ({
     syncId?: string;
 });
 
-export type DeleteCommerceCatalogSyncError = (ErrorResponse | unknown);
+export type DeleteCommerceCatalogSyncError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RunCommerceCatalogSyncData = {
     path: {
@@ -96998,7 +97029,7 @@ export type RunCommerceCatalogSyncResponse = ({
     catalogSync?: CommerceCatalogSync;
 });
 
-export type RunCommerceCatalogSyncError = (ErrorResponse | unknown);
+export type RunCommerceCatalogSyncError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateVerificationData = {
     body: {
@@ -97022,7 +97053,7 @@ export type CreateVerificationData = {
 
 export type CreateVerificationResponse = (Verification);
 
-export type CreateVerificationError = (ErrorResponse | BalanceRequiredError | unknown);
+export type CreateVerificationError = (ErrorResponse | BalanceRequiredError | unknown | ApiKeyRateLimitError);
 
 export type GetVerificationData = {
     path: {
@@ -97032,7 +97063,7 @@ export type GetVerificationData = {
 
 export type GetVerificationResponse = (Verification);
 
-export type GetVerificationError = (ErrorResponse | unknown);
+export type GetVerificationError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CheckVerificationData = {
     body: {
@@ -97047,7 +97078,7 @@ export type CheckVerificationResponse = ((Verification & {
     valid?: boolean;
 }));
 
-export type CheckVerificationError = (ErrorResponse | unknown);
+export type CheckVerificationError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListTikTokAdPixelsData = {
     query: {
@@ -97086,7 +97117,7 @@ export type ListTikTokAdPixelsResponse = ({
     }>;
 });
 
-export type ListTikTokAdPixelsError = (ErrorResponse);
+export type ListTikTokAdPixelsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListPartnershipAdContentData = {
     query: {
@@ -97129,7 +97160,7 @@ export type ListPartnershipAdContentResponse = ({
     }>;
 });
 
-export type ListPartnershipAdContentError = (ErrorResponse);
+export type ListPartnershipAdContentError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListPartnershipAdPermissionsData = {
     query: {
@@ -97152,7 +97183,7 @@ export type ListPartnershipAdPermissionsResponse = ({
     }>;
 });
 
-export type ListPartnershipAdPermissionsError = (ErrorResponse);
+export type ListPartnershipAdPermissionsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SetPartnershipAdPermissionData = {
     body: {
@@ -97176,7 +97207,7 @@ export type SetPartnershipAdPermissionResponse = ({
     change: StagedAdChange;
 });
 
-export type SetPartnershipAdPermissionError = (ErrorResponse);
+export type SetPartnershipAdPermissionError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CheckPartnershipApprovedCreatorsData = {
     query: {
@@ -97202,7 +97233,7 @@ export type CheckPartnershipApprovedCreatorsResponse = ({
     }>;
 });
 
-export type CheckPartnershipApprovedCreatorsError = (ErrorResponse);
+export type CheckPartnershipApprovedCreatorsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ApprovePartnershipCreatorData = {
     body: {
@@ -97222,7 +97253,7 @@ export type ApprovePartnershipCreatorResponse = ({
     };
 });
 
-export type ApprovePartnershipCreatorError = (ErrorResponse);
+export type ApprovePartnershipCreatorError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RemovePartnershipApprovedCreatorData = {
     query: {
@@ -97248,7 +97279,7 @@ export type RemovePartnershipApprovedCreatorResponse = ({
     };
 });
 
-export type RemovePartnershipApprovedCreatorError = (ErrorResponse);
+export type RemovePartnershipApprovedCreatorError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListPartnershipCreatorPostsData = {
     query: {
@@ -97270,7 +97301,7 @@ export type ListPartnershipCreatorPostsResponse = ({
     }>;
 });
 
-export type ListPartnershipCreatorPostsError = (ErrorResponse);
+export type ListPartnershipCreatorPostsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreatePartnershipAdCodeData = {
     body: {
@@ -97287,7 +97318,7 @@ export type CreatePartnershipAdCodeResponse = ({
     adCode?: string;
 });
 
-export type CreatePartnershipAdCodeError = (ErrorResponse);
+export type CreatePartnershipAdCodeError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeletePartnershipAdCodeData = {
     query: {
@@ -97307,7 +97338,7 @@ export type DeletePartnershipAdCodeResponse = ({
     deleted?: boolean;
 });
 
-export type DeletePartnershipAdCodeError = (ErrorResponse);
+export type DeletePartnershipAdCodeError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListPartnershipBoostAccessData = {
     query: {
@@ -97327,7 +97358,7 @@ export type ListPartnershipBoostAccessResponse = ({
     sponsorIds?: Array<(string)>;
 });
 
-export type ListPartnershipBoostAccessError = (ErrorResponse);
+export type ListPartnershipBoostAccessError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SetPartnershipBoostAccessData = {
     body: {
@@ -97353,7 +97384,7 @@ export type SetPartnershipBoostAccessResponse = ({
     allowed?: boolean;
 });
 
-export type SetPartnershipBoostAccessError = (ErrorResponse);
+export type SetPartnershipBoostAccessError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type PrepareMediaData = {
     body: {
@@ -97396,7 +97427,7 @@ export type PrepareMediaError = (ErrorResponse | {
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
-} | unknown);
+} | unknown | (ErrorResponse | ApiKeyRateLimitError));
 
 export type AuditConversionTrackingData = {
     query: {
@@ -97409,7 +97440,7 @@ export type AuditConversionTrackingData = {
 
 export type AuditConversionTrackingResponse = (ConversionAuditAnswer);
 
-export type AuditConversionTrackingError = (ErrorResponse);
+export type AuditConversionTrackingError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetLatestConversionAuditData = {
     query: {
@@ -97429,7 +97460,7 @@ export type GetLatestConversionAuditResponse = ((ConversionAuditAnswer & {
 
 export type GetLatestConversionAuditError = (ErrorResponse | {
     error?: string;
-});
+} | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetMetaConversionAuditData = {
     query: {
@@ -97452,7 +97483,7 @@ export type GetMetaConversionAuditResponse = (MetaDatasetAudit);
 
 export type GetMetaConversionAuditError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListConversionAuditMonitorsResponse = ({
     monitors: Array<ConversionAuditMonitor>;
@@ -97465,7 +97496,7 @@ export type ListConversionAuditMonitorsError = (ErrorResponse | {
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateConversionAuditMonitorData = {
     body: {
@@ -97478,7 +97509,7 @@ export type CreateConversionAuditMonitorData = {
 
 export type CreateConversionAuditMonitorResponse = (ConversionAuditMonitorAnswer);
 
-export type CreateConversionAuditMonitorError = (ErrorResponse);
+export type CreateConversionAuditMonitorError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteConversionAuditMonitorData = {
     path: {
@@ -97505,7 +97536,7 @@ export type DeleteConversionAuditMonitorError = (ErrorResponse | {
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
 } | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListChangelogData = {
     query?: {
@@ -97541,7 +97572,7 @@ export type ListChangelogResponse = ({
     nextCursor: (string) | null;
 });
 
-export type ListChangelogError = (ErrorResponse);
+export type ListChangelogError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type CreateCreatorCampaignData = {
     body: CreateCreatorCampaignRequest;
@@ -97566,7 +97597,7 @@ export type CreateCreatorCampaignResponse = ({
     campaign: CreatorCampaign;
 });
 
-export type CreateCreatorCampaignError = (ErrorResponse);
+export type CreateCreatorCampaignError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListCreatorCampaignsData = {
     query?: {
@@ -97589,7 +97620,7 @@ export type ListCreatorCampaignsResponse = ({
     total: number;
 });
 
-export type ListCreatorCampaignsError = (ErrorResponse);
+export type ListCreatorCampaignsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetCreatorCampaignData = {
     path: {
@@ -97604,7 +97635,7 @@ export type GetCreatorCampaignResponse = ({
     campaign: CreatorCampaign;
 });
 
-export type GetCreatorCampaignError = (ErrorResponse);
+export type GetCreatorCampaignError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateCreatorCampaignData = {
     body: UpdateCreatorCampaignRequest;
@@ -97620,7 +97651,7 @@ export type UpdateCreatorCampaignResponse = ({
     campaign: CreatorCampaign;
 });
 
-export type UpdateCreatorCampaignError = (ErrorResponse);
+export type UpdateCreatorCampaignError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RaiseCreatorCampaignBudgetData = {
     body: {
@@ -97656,7 +97687,7 @@ export type RaiseCreatorCampaignBudgetResponse = ({
     campaign: CreatorCampaign;
 });
 
-export type RaiseCreatorCampaignBudgetError = (ErrorResponse);
+export type RaiseCreatorCampaignBudgetError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ActivateCreatorCampaignData = {
     path: {
@@ -97671,7 +97702,7 @@ export type ActivateCreatorCampaignResponse = ({
     campaign: CreatorCampaign;
 });
 
-export type ActivateCreatorCampaignError = (ErrorResponse);
+export type ActivateCreatorCampaignError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type PauseCreatorCampaignData = {
     path: {
@@ -97686,7 +97717,7 @@ export type PauseCreatorCampaignResponse = ({
     campaign: CreatorCampaign;
 });
 
-export type PauseCreatorCampaignError = (ErrorResponse);
+export type PauseCreatorCampaignError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CloseCreatorCampaignData = {
     path: {
@@ -97701,7 +97732,7 @@ export type CloseCreatorCampaignResponse = ({
     campaign: CreatorCampaign;
 });
 
-export type CloseCreatorCampaignError = (ErrorResponse);
+export type CloseCreatorCampaignError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateCampaignParticipantData = {
     body: {
@@ -97739,7 +97770,7 @@ export type CreateCampaignParticipantResponse = ({
     inviteUrl: string;
 });
 
-export type CreateCampaignParticipantError = (ErrorResponse);
+export type CreateCampaignParticipantError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListCampaignParticipantsData = {
     path: {
@@ -97760,7 +97791,7 @@ export type ListCampaignParticipantsResponse = ({
     total: number;
 });
 
-export type ListCampaignParticipantsError = (ErrorResponse);
+export type ListCampaignParticipantsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetCampaignParticipantData = {
     path: {
@@ -97779,7 +97810,7 @@ export type GetCampaignParticipantResponse = ({
     participant: CampaignParticipant;
 });
 
-export type GetCampaignParticipantError = (ErrorResponse);
+export type GetCampaignParticipantError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ApproveCampaignParticipantData = {
     headers?: {
@@ -97813,7 +97844,7 @@ export type ApproveCampaignParticipantResponse = ({
     participant: CampaignParticipant;
 });
 
-export type ApproveCampaignParticipantError = (ErrorResponse);
+export type ApproveCampaignParticipantError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DenyCampaignParticipantData = {
     headers?: {
@@ -97847,7 +97878,7 @@ export type DenyCampaignParticipantResponse = ({
     participant: CampaignParticipant;
 });
 
-export type DenyCampaignParticipantError = (ErrorResponse);
+export type DenyCampaignParticipantError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SuspendCampaignParticipantData = {
     path: {
@@ -97866,7 +97897,7 @@ export type SuspendCampaignParticipantResponse = ({
     participant: CampaignParticipant;
 });
 
-export type SuspendCampaignParticipantError = (ErrorResponse);
+export type SuspendCampaignParticipantError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ReinstateCampaignParticipantData = {
     path: {
@@ -97885,7 +97916,7 @@ export type ReinstateCampaignParticipantResponse = ({
     participant: CampaignParticipant;
 });
 
-export type ReinstateCampaignParticipantError = (ErrorResponse);
+export type ReinstateCampaignParticipantError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RemoveCampaignParticipantData = {
     path: {
@@ -97904,7 +97935,7 @@ export type RemoveCampaignParticipantResponse = ({
     participant: CampaignParticipant;
 });
 
-export type RemoveCampaignParticipantError = (ErrorResponse);
+export type RemoveCampaignParticipantError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type MoveCampaignParticipantData = {
     body: {
@@ -97939,7 +97970,7 @@ export type MoveCampaignParticipantResponse = ({
     };
 });
 
-export type MoveCampaignParticipantError = (ErrorResponse);
+export type MoveCampaignParticipantError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ResendCampaignParticipantInviteData = {
     headers?: {
@@ -97973,7 +98004,7 @@ export type ResendCampaignParticipantInviteResponse = ({
     participant: CampaignParticipant;
 });
 
-export type ResendCampaignParticipantInviteError = (ErrorResponse);
+export type ResendCampaignParticipantInviteError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SettleCampaignParticipantData = {
     body: {
@@ -98021,7 +98052,7 @@ export type SettleCampaignParticipantResponse = ({
     settlement: CampaignSettlement;
 });
 
-export type SettleCampaignParticipantError = (ErrorResponse);
+export type SettleCampaignParticipantError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateCampaignPayoutBatchData = {
     body?: {
@@ -98072,7 +98103,7 @@ export type CreateCampaignPayoutBatchResponse = ({
     };
 });
 
-export type CreateCampaignPayoutBatchError = (ErrorResponse);
+export type CreateCampaignPayoutBatchError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListCampaignPayoutBatchesData = {
     path: {
@@ -98092,7 +98123,7 @@ export type ListCampaignPayoutBatchesResponse = ({
     total: number;
 });
 
-export type ListCampaignPayoutBatchesError = (ErrorResponse);
+export type ListCampaignPayoutBatchesError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type PreviewCampaignPayoutBatchData = {
     body: {
@@ -98144,7 +98175,7 @@ export type PreviewCampaignPayoutBatchResponse = ({
     reverseCharge: boolean;
 });
 
-export type PreviewCampaignPayoutBatchError = (ErrorResponse);
+export type PreviewCampaignPayoutBatchError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateCampaignInviteLinkData = {
     path: {
@@ -98159,7 +98190,7 @@ export type CreateCampaignInviteLinkResponse = ({
     inviteUrl: string;
 });
 
-export type CreateCampaignInviteLinkError = (ErrorResponse);
+export type CreateCampaignInviteLinkError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListCampaignSubmissionsData = {
     path: {
@@ -98194,7 +98225,7 @@ export type ListCampaignSubmissionsResponse = ({
     total: number;
 });
 
-export type ListCampaignSubmissionsError = (ErrorResponse);
+export type ListCampaignSubmissionsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetCampaignSubmissionData = {
     path: {
@@ -98213,7 +98244,7 @@ export type GetCampaignSubmissionResponse = ({
     submission: CampaignSubmissionDetail;
 });
 
-export type GetCampaignSubmissionError = (ErrorResponse);
+export type GetCampaignSubmissionError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ApproveCampaignSubmissionData = {
     headers?: {
@@ -98247,7 +98278,7 @@ export type ApproveCampaignSubmissionResponse = ({
     submission: CampaignSubmission;
 });
 
-export type ApproveCampaignSubmissionError = (ErrorResponse);
+export type ApproveCampaignSubmissionError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RejectCampaignSubmissionData = {
     body: {
@@ -98284,7 +98315,7 @@ export type RejectCampaignSubmissionResponse = ({
     submission: CampaignSubmission;
 });
 
-export type RejectCampaignSubmissionError = (ErrorResponse);
+export type RejectCampaignSubmissionError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ReopenCampaignSubmissionData = {
     headers?: {
@@ -98318,7 +98349,7 @@ export type ReopenCampaignSubmissionResponse = ({
     submission: CampaignSubmission;
 });
 
-export type ReopenCampaignSubmissionError = (ErrorResponse);
+export type ReopenCampaignSubmissionError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListCampaignDraftsData = {
     path: {
@@ -98346,7 +98377,7 @@ export type ListCampaignDraftsResponse = ({
     total: number;
 });
 
-export type ListCampaignDraftsError = (ErrorResponse);
+export type ListCampaignDraftsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetCampaignDraftData = {
     path: {
@@ -98369,7 +98400,7 @@ export type GetCampaignDraftResponse = ({
     versions: Array<CampaignDraft>;
 });
 
-export type GetCampaignDraftError = (ErrorResponse);
+export type GetCampaignDraftError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ApproveCampaignDraftData = {
     headers?: {
@@ -98403,7 +98434,7 @@ export type ApproveCampaignDraftResponse = ({
     draft: CampaignDraft;
 });
 
-export type ApproveCampaignDraftError = (ErrorResponse);
+export type ApproveCampaignDraftError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RequestCampaignDraftRevisionData = {
     body: {
@@ -98450,7 +98481,7 @@ export type RequestCampaignDraftRevisionResponse = ({
     draft: CampaignDraft;
 });
 
-export type RequestCampaignDraftRevisionError = (ErrorResponse);
+export type RequestCampaignDraftRevisionError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RejectCampaignDraftData = {
     body: {
@@ -98487,7 +98518,7 @@ export type RejectCampaignDraftResponse = ({
     draft: CampaignDraft;
 });
 
-export type RejectCampaignDraftError = (ErrorResponse);
+export type RejectCampaignDraftError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListCampaignSamplesData = {
     path: {
@@ -98515,7 +98546,7 @@ export type ListCampaignSamplesResponse = ({
     total: number;
 });
 
-export type ListCampaignSamplesError = (ErrorResponse);
+export type ListCampaignSamplesError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ApproveCampaignSampleData = {
     headers?: {
@@ -98549,7 +98580,7 @@ export type ApproveCampaignSampleResponse = ({
     sample: CampaignSample;
 });
 
-export type ApproveCampaignSampleError = (ErrorResponse);
+export type ApproveCampaignSampleError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeclineCampaignSampleData = {
     body: {
@@ -98589,7 +98620,7 @@ export type DeclineCampaignSampleResponse = ({
     sample: CampaignSample;
 });
 
-export type DeclineCampaignSampleError = (ErrorResponse);
+export type DeclineCampaignSampleError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ShipCampaignSampleData = {
     /**
@@ -98632,7 +98663,7 @@ export type ShipCampaignSampleResponse = ({
     sample: CampaignSample;
 });
 
-export type ShipCampaignSampleError = (ErrorResponse);
+export type ShipCampaignSampleError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListCampaignPayablesData = {
     path: {
@@ -98647,7 +98678,7 @@ export type ListCampaignPayablesResponse = ({
     payables: Array<CampaignPayable>;
 });
 
-export type ListCampaignPayablesError = (ErrorResponse);
+export type ListCampaignPayablesError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateCampaignAdjustmentData = {
     body: {
@@ -98685,7 +98716,7 @@ export type CreateCampaignAdjustmentResponse = ({
     entry: CampaignAdjustment;
 });
 
-export type CreateCampaignAdjustmentError = (ErrorResponse);
+export type CreateCampaignAdjustmentError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListCampaignLedgerData = {
     path: {
@@ -98714,7 +98745,7 @@ export type ListCampaignLedgerResponse = ({
     };
 });
 
-export type ListCampaignLedgerError = (ErrorResponse);
+export type ListCampaignLedgerError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListCampaignOrdersData = {
     path: {
@@ -98779,7 +98810,7 @@ export type ListCampaignOrdersResponse = ({
     }>;
 });
 
-export type ListCampaignOrdersError = (ErrorResponse);
+export type ListCampaignOrdersError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetCampaignReportData = {
     path: {
@@ -98794,7 +98825,7 @@ export type GetCampaignReportResponse = ({
     report: CampaignReport;
 });
 
-export type GetCampaignReportError = (ErrorResponse);
+export type GetCampaignReportError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type LaunchCampaignAdsData = {
     body: {
@@ -98890,7 +98921,7 @@ export type LaunchCampaignAdsResponse = ({
     }>;
 });
 
-export type LaunchCampaignAdsError = (ErrorResponse);
+export type LaunchCampaignAdsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetCampaignAdResultsData = {
     path: {
@@ -98919,4 +98950,4 @@ export type GetCampaignAdResultsResponse = ({
     adResults: CreatorCampaignAdResults;
 });
 
-export type GetCampaignAdResultsError = (ErrorResponse);
+export type GetCampaignAdResultsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
