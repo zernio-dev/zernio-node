@@ -42172,19 +42172,29 @@ export type DeleteAccountData = {
     path: {
         accountId: string;
     };
+    query?: {
+        /**
+         * Delete the account and all its data now, including the chat history of a WhatsApp Business app number, instead of keeping it through the grace window. Only true or false is accepted.
+         */
+        purge?: boolean;
+    };
 };
 
 export type DeleteAccountResponse = ({
     message?: string;
     /**
-     * When the account is deleted for good unless reconnected
+     * Present with purge=true: whether the account and its data were deleted. False only when the account was reconnected before the delete.
+     */
+    purged?: boolean;
+    /**
+     * When the account is deleted for good unless reconnected. Absent with purge=true.
      */
     gracePeriodEndsAt?: string;
     /**
-     * Present only when the disconnect loses data that a reconnect cannot bring back.
+     * Present for a WhatsApp Business app number, whose synced chat history is kept 30 days and comes back only on a reconnect in the same workspace.
      */
     warning?: {
-        code: 'whatsapp_history_not_recoverable';
+        code: 'whatsapp_history_retained';
         message: string;
     };
 });

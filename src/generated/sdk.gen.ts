@@ -3207,11 +3207,13 @@ export const moveAccountToProfile = <ThrowOnError extends boolean = false>(optio
  *
  * Reconnecting the same account within the grace window restores it with the same accountId and its scheduled posts. Posts that came due in the meantime then publish late, if their scheduled time is less than 7 days past.
  *
- * Repeating the call for an account already disconnected returns 404, the account stays in its grace window and the disconnect is not re-run.
+ * Repeating the call for an account already disconnected returns 404, the account stays in its grace window and the disconnect is not re-run. With `purge=true` the repeat deletes that account at once instead.
  *
- * A WhatsApp Business app (coexistence) number loses its synced chat history for good: it is deleted when the grace window ends, and Meta shares a number's history only once, so connecting the number again does not bring it back.
+ * A WhatsApp Business app (coexistence) number is kept for 30 days with its synced chat history, because Meta shares a number's history only once. Connecting the same number again in the same workspace within that time, on any profile, brings the account back with its history.
  *
- * The response then carries `warning` with code `whatsapp_history_not_recoverable`. To keep the history, reconnect within the grace window, move the account to another profile with `PATCH /v1/accounts/{accountId}` instead of disconnecting it, or pause the number by disconnecting it in the WhatsApp Business app (Settings > Account > Business Platform).
+ * The response then carries `warning` with code `whatsapp_history_retained`. Another workspace that connects the number gets a new account and never sees this history, which is deleted when the 30 days end.
+ *
+ * Pass `purge=true` to skip the grace window and the 30 days: the account, its chat history and the rest of its data are deleted at once, and `gracePeriodEndsAt` is absent. Deleting the Zernio user also deletes everything at once.
  */
 export const deleteAccount = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<DeleteAccountData, ThrowOnError>) => {
     return (options?.client ?? client).delete<DeleteAccountResponse, DeleteAccountError, ThrowOnError>({
