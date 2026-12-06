@@ -478,9 +478,9 @@ export type Ad = {
          */
         thumbnailUrl?: (string) | null;
         /**
-         * Alternative image URL
+         * Alternative image URL. Null on a Meta creative that has no direct image.
          */
-        imageUrl?: string;
+        imageUrl?: (string) | null;
         /**
          * Google Display only. Resource name of the landscape marketing image asset (`creative.imageUrl`), for example customers/1234567890/assets/123. Set at creation and updated when PUT /v1/ads/{adId} replaces `creative.imageUrl`; replacing only `creative.squareImageUrl` leaves it unchanged.
          */
@@ -674,9 +674,9 @@ export type Ad = {
          */
         servingHoldReasons?: Array<(string)>;
         /**
-         * Ad copy/text
+         * Ad copy/text. Null on a Meta creative with no copy.
          */
-        body?: string;
+        body?: (string) | null;
         /**
          * Google Ads headline
          */
@@ -685,6 +685,27 @@ export type Ad = {
          * Google Ads description
          */
         googleDescription?: string;
+        /**
+         * Google responsive search ads only. Every headline text, in order. Null when the ad has one headline or fewer.
+         */
+        googleHeadlines?: Array<(string)> | null;
+        /**
+         * Google responsive search ads only. Every description text, in order. Null when the ad has one description or fewer.
+         */
+        googleDescriptions?: Array<(string)> | null;
+        /**
+         * Meta only. The ad creative id as Meta returned it; same value as `creativeId`.
+         */
+        id?: string;
+        /**
+         * Meta only. The ad creative name as Meta returned it.
+         */
+        name?: string;
+        /**
+         * Meta only, sent only by GET /v1/ads and GET /v1/ads/{adId}. Internal fingerprints of the ad copy, used to match comments to the ad. Do not rely on it: it may be removed.
+         * @deprecated
+         */
+        bodyFingerprints?: Array<(string)>;
         /**
          * Google only. YouTube video ids behind a Video campaign ad (video and responsive video ads) or a Demand Gen video ad, same id as `youtubeVideoId` on Performance Max asset groups. When the ad has no image, `thumbnailUrl` is the first video's YouTube thumbnail. Absent on ads without a video.
          */
@@ -824,6 +845,31 @@ export type Ad = {
      * When the ad was last synced from the platform.
      */
     lastSyncedAt?: string;
+    /**
+     * Internal sync bookkeeping, sent only by GET /v1/ads and GET /v1/ads/{adId}. Do not rely on it: it may be removed.
+     * @deprecated
+     */
+    initialBackfillCounted?: boolean;
+    /**
+     * Internal sync bookkeeping, sent only by GET /v1/ads and GET /v1/ads/{adId}. Do not rely on it: it may be removed.
+     * @deprecated
+     */
+    nextSyncDueAt?: string;
+    /**
+     * Internal sync bookkeeping, sent only by GET /v1/ads and GET /v1/ads/{adId}. Do not rely on it: it may be removed.
+     * @deprecated
+     */
+    adsSyncFailureCount?: number;
+    /**
+     * Internal sync bookkeeping, sent only by GET /v1/ads and GET /v1/ads/{adId}. Do not rely on it: it may be removed.
+     * @deprecated
+     */
+    deletionCheckCount?: number;
+    /**
+     * Internal sync bookkeeping, sent only by GET /v1/ads and GET /v1/ads/{adId}, present only after a failed sync. Do not rely on it: it may be removed.
+     * @deprecated
+     */
+    lastAdsSyncError?: string;
 };
 
 export type platform = 'facebook' | 'instagram' | 'tiktok' | 'linkedin' | 'pinterest' | 'google' | 'twitter' | 'openai' | 'reddit' | 'microsoft' | 'amazon';
@@ -1941,9 +1987,25 @@ export type AdMetrics = {
     funnel?: AdFunnelCounts;
     engagementBreakdown?: AdEngagementCounts;
     /**
-     * Present on individual ads only, not on campaign aggregations
+     * GET /v1/ads/{adId}/analytics `summary` only. Total seconds watched over the range (each day's `videoAvgTimeWatchedActions` times its `videoPlayActions`).
      */
-    lastSyncedAt?: string;
+    videoTotalWatchTime?: number;
+    /**
+     * Meta only, GET /v1/ads/{adId}/analytics only. Meta's `quality_ranking` (e.g. `ABOVE_AVERAGE`), verbatim. On `summary` it is the last day's value. Absent when Meta reports none.
+     */
+    qualityRanking?: string;
+    /**
+     * Meta only, GET /v1/ads/{adId}/analytics only. Meta's `engagement_rate_ranking`, verbatim. On `summary` it is the last day's value. Absent when Meta reports none.
+     */
+    engagementRateRanking?: string;
+    /**
+     * Meta only, GET /v1/ads/{adId}/analytics only. Meta's `conversion_rate_ranking`, verbatim. On `summary` it is the last day's value. Absent when Meta reports none.
+     */
+    conversionRateRanking?: string;
+    /**
+     * Present on individual ads only, not on campaign aggregations. Null when the ad has never been synced or has no stored metrics in the range.
+     */
+    lastSyncedAt?: (string) | null;
 };
 
 export type AdMetricsResponse = {
@@ -71699,7 +71761,7 @@ export type ListAdsResponse = (AdsListResponse | (AdsListResponse & {
     backfillPending: boolean;
 }));
 
-export type ListAdsError = (ErrorResponse | unknown | {
+export type ListAdsError = (ErrorResponse | {
     error?: string;
     details?: {
         currentCount?: number;
@@ -74210,7 +74272,7 @@ export type ListAdCampaignsResponse = ({
     pagination?: Pagination;
 });
 
-export type ListAdCampaignsError = (ErrorResponse | unknown | {
+export type ListAdCampaignsError = (ErrorResponse | {
     error?: string;
     details?: {
         currentCount?: number;
@@ -74641,7 +74703,7 @@ export type GetAdCampaignDetailsResponse = ({
     };
 });
 
-export type GetAdCampaignDetailsError = (ErrorResponse | unknown);
+export type GetAdCampaignDetailsError = (ErrorResponse);
 
 export type UpdateAdCampaignData = {
     body: {
@@ -75919,7 +75981,7 @@ export type GetAdSetDetailsResponse = ({
     };
 });
 
-export type GetAdSetDetailsError = (unknown | ErrorResponse);
+export type GetAdSetDetailsError = (ErrorResponse);
 
 export type UpdateAdSetData = {
     body: {
@@ -76643,7 +76705,7 @@ export type GetAdTreeResponse = (AdTreeResponse | (AdTreeResponse & {
     backfillPending: boolean;
 }));
 
-export type GetAdTreeError = (ErrorResponse | unknown | {
+export type GetAdTreeError = (ErrorResponse | {
     error?: string;
     details?: {
         currentCount?: number;
@@ -76801,7 +76863,10 @@ export type GetAdData = {
 };
 
 export type GetAdResponse = ({
-    ad?: AdWithIssues;
+    /**
+     * Null only when `{adId}` is a Facebook ad dark post with no resolvable ad; `darkPost` then describes it.
+     */
+    ad?: (AdWithIssues | null);
     /**
      * Google RSA details cache timestamp.
      */
@@ -76851,7 +76916,7 @@ export type GetAdResponse = ({
 
 export type GetAdError = (ErrorResponse | {
     error?: string;
-} | unknown);
+});
 
 export type UpdateAdData = {
     body: {
@@ -78371,7 +78436,7 @@ export type QueryAdInsightsResponse = ({
     };
 });
 
-export type QueryAdInsightsError = (unknown | ErrorResponse);
+export type QueryAdInsightsError = (ErrorResponse);
 
 export type CreateAdInsightsReportData = {
     body: {
@@ -78508,7 +78573,7 @@ export type GetAdAnalyticsResponse = (AdAnalyticsResponse | (AdAnalyticsResponse
     backfillPending: boolean;
 }));
 
-export type GetAdAnalyticsError = (ErrorResponse | unknown | {
+export type GetAdAnalyticsError = (ErrorResponse | {
     error?: string;
 } | {
     error?: string;
@@ -78683,9 +78748,9 @@ export type GetAdCommentsResponse = ({
          */
         placement?: 'facebook' | 'instagram';
         /**
-         * Internal Zernio ad ID.
+         * Internal Zernio ad ID. Null when the id you passed is a Meta post that Zernio found as an ad's dark post but holds no ad for.
          */
-        adId: string;
+        adId: (string) | null;
         /**
          * Platform ad ID.
          */
@@ -78723,14 +78788,14 @@ export type GetAdCommentsResponse = ({
          */
         instagramAccountId?: string;
         /**
-         * Account ID (ads SocialAccount).
+         * Account ID (ads SocialAccount). Null when no ads connection is linked, for example a dark post whose Page has no Meta Ads connection.
          */
-        accountId: string;
+        accountId: (string) | null;
         lastUpdated: string;
     };
 });
 
-export type GetAdCommentsError = (unknown | ErrorResponse | {
+export type GetAdCommentsError = (ErrorResponse | {
     error?: string;
 });
 
@@ -82498,6 +82563,10 @@ export type ListAdAccountsResponse = ({
          */
         businessName?: string;
         /**
+         * Google only. The manager (MCC) account this customer is reached through, when it is not reached directly.
+         */
+        managerCustomerId?: string;
+        /**
          * LinkedIn only. LinkedIn's own ad account status. In practice always `ACTIVE`, because the LinkedIn query filters to active accounts. Meta, Google, TikTok and Pinterest report `accountStatus` instead; X reports `approvalStatus`.
          */
         status?: string;
@@ -82630,7 +82699,7 @@ export type ListAdAccountsResponse = ({
     stale?: boolean;
 });
 
-export type ListAdAccountsError = (ErrorResponse | unknown);
+export type ListAdAccountsError = (ErrorResponse);
 
 export type UpdateAdAccountData = {
     body: {
@@ -84247,7 +84316,7 @@ export type BoostPostResponse = ({
     warnings?: Array<(string)>;
 });
 
-export type BoostPostError = (unknown | ErrorResponse);
+export type BoostPostError = (ErrorResponse);
 
 export type ListGoogleAssetGroupsData = {
     path: {
@@ -86032,7 +86101,7 @@ export type CreateStandaloneAdResponse = ({
     change: StagedAdChange;
 });
 
-export type CreateStandaloneAdError = (unknown | ErrorResponse);
+export type CreateStandaloneAdError = (ErrorResponse);
 
 export type ListLeadsData = {
     query?: {
@@ -86134,7 +86203,7 @@ export type CountLeadsResponse = ({
     total?: number;
 });
 
-export type CountLeadsError = (ErrorResponse | unknown);
+export type CountLeadsError = (ErrorResponse);
 
 export type UpdateLeadData = {
     body: {
