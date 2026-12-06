@@ -87123,7 +87123,7 @@ export type SearchAdLibraryData = {
          */
         q?: string;
         /**
-         * Meta only. Whether q matches words in any order or as an exact phrase (comma-separate phrases to match all of them).
+         * Meta only. Whether q matches words in any order or as an exact phrase (comma-separate phrases to match all of them). It applies only with q: a search by pageIds alone ignores it.
          */
         searchType?: 'KEYWORD_UNORDERED' | 'KEYWORD_EXACT_PHRASE';
         /**
