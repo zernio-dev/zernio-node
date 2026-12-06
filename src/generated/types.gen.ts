@@ -72799,6 +72799,10 @@ export type GetAutomationCatalogResponse = ({
          */
         platforms?: Array<(string)>;
         /**
+         * The trigger types that can be added as `orTriggers` beside this one, so a DM with the keywords also starts it.
+         */
+        orTriggers?: Array<(string)>;
+        /**
          * The facts a `filter` can compare, for an event trigger.
          */
         facts?: Array<{
@@ -72838,6 +72842,10 @@ export type GetAutomationCatalogResponse = ({
     subjects: Array<{
         each?: 'campaign' | 'adset' | 'ad' | 'keyword' | 'search_term';
         platforms?: Array<(string)>;
+        /**
+         * The only baselines a condition on this subject may compare with, when it is restricted (keyword and search-term rules compare with their campaign).
+         */
+        compareTo?: Array<(string)>;
         metrics?: Array<{
             metric?: string;
             platforms?: Array<(string)>;
