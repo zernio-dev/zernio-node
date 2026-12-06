@@ -16847,7 +16847,7 @@ export const deleteCampaignResultMetric = <ThrowOnError extends boolean = false>
  * - Live reads cover TikTok, Meta, Google, OpenAI and Reddit.
  * - The rolled-up `status` is not re-derived by a live read.
  *
- * **Budgets here are SYNCED**, never read live, including with `live=true`. To read the current budgets (and status) of every campaign and ad set of a Meta ad account live in one call, for example as a pre-write spend gate, use GET /v1/ads/accounts/live.
+ * **Budgets here are SYNCED**, never read live, including with `live=true`. To read the current budgets (and status) of every campaign and ad set of a Meta, Pinterest or TikTok ad account live in one call, for example as a pre-write spend gate, use GET /v1/ads/accounts/live.
  *
  */
 export const listAdCampaigns = <ThrowOnError extends boolean = false>(options?: OptionsLegacyParser<ListAdCampaignsData, ThrowOnError>) => {
@@ -17497,7 +17497,7 @@ export const updateCampaignTargeting = <ThrowOnError extends boolean = false>(op
  *
  * So `?accountId=...&adAccountId=act_...` returns the config of every ad set of an ad account in one call, without a `campaignId`.
  *
- * To read budgets, status, targeting, promoted object and bid strategy of every campaign and ad set of a Meta ad account LIVE in one call (for example as a pre-write spend gate), use GET /v1/ads/accounts/live instead.
+ * To read the budgets and status of every campaign and ad set of a Meta, Pinterest or TikTok ad account LIVE in one call (on Meta also targeting, promoted object and bid strategy), for example as a pre-write spend gate, use GET /v1/ads/accounts/live instead.
  *
  * ### Status freshness
  *
