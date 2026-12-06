@@ -27025,15 +27025,15 @@ export type WebhookPayloadAccountAdsInitialSyncCompleted = {
         profileId: string;
         platform: string;
         username: string;
-        displayName?: string;
+        displayName?: (string) | null;
         /**
          * The platform-side account/ad-account ID (e.g. Meta ad account ID).
          */
         platformUserId?: string;
         /**
-         * URL of the account's profile picture, when available.
+         * URL of the account's profile picture, or null when the account has none.
          */
-        profilePicture?: string;
+        profilePicture?: (string) | null;
         /**
          * When the consumer scoped the connect call to a single ad account, this echoes
          * that ID back so the webhook can be correlated to the originating connect
@@ -28212,9 +28212,9 @@ export type WebhookPayloadAdStatusChanged = {
          */
         username: string;
         /**
-         * Human-readable display name of the account, when available.
+         * Human-readable display name of the account, or null when it has none.
          */
-        displayName?: string;
+        displayName?: (string) | null;
     };
     /**
      * The ad-platform object the status change applies to.
@@ -30436,6 +30436,14 @@ export type WebhookPayloadConversion = {
          * `matched`, or why there is no campaign: `no_hint`, `no_campaign`, `ambiguous`, `not_counted` or `match_failed`.
          */
         campaignMatch: string;
+        /**
+         * The profile the event belongs to, the same as the top-level `profileId`.
+         */
+        profileId?: string;
+        /**
+         * Always `true` on this event. Whether the event counts in campaign results is `campaignMatch`: `not_counted` when it does not.
+         */
+        counted?: boolean;
     };
     /**
      * The profile the event belongs to.
@@ -66359,6 +66367,7 @@ export type GetPhoneNumberKycFormResponse = ({
      * - `fromPhoneNumber`/`details` mirror the first option.
      * - `options` lists the reusable verifications held by numbers on `profileId` (all of the account's when omitted), approved-first. Pass the chosen option's `id` as `reuseOptionId` on POST.
      * - Each option's `instant` says whether it activates in minutes (group-approved) or still queues for carrier review (1-3 days).
+     * - Always null for a country and type that needs no KYC (Israeli mobile numbers, for example): buy those with POST /v1/phone-numbers/purchase. POST here answers 400 for them.
      *
      */
     reusable?: {
@@ -66384,7 +66393,7 @@ export type GetPhoneNumberKycFormResponse = ({
              */
             fromPhoneNumber?: string;
             /**
-             * true = group-approved, a new order activates in minutes; false = documents are reused but the order still queues for carrier review (1-3 days).
+             * true = group-approved, a new order activates in minutes; false = documents are reused but the order still queues for carrier review (1-3 days). Always false in IL and CL, where the carrier reviews every order even on an approved verification.
              */
             instant?: boolean;
             details?: Array<{
@@ -67259,6 +67268,7 @@ export type GetWhatsAppNumberKycFormResponse = ({
      * - `fromPhoneNumber`/`details` mirror the first option.
      * - `options` lists the reusable verifications held by numbers on `profileId` (all of the account's when omitted), approved-first. Pass the chosen option's `id` as `reuseOptionId` on POST.
      * - Each option's `instant` says whether it activates in minutes (group-approved) or still queues for carrier review (1-3 days).
+     * - Always null for a country and type that needs no KYC (Israeli mobile numbers, for example): buy those with POST /v1/phone-numbers/purchase. POST here answers 400 for them.
      *
      */
     reusable?: {
@@ -67284,7 +67294,7 @@ export type GetWhatsAppNumberKycFormResponse = ({
              */
             fromPhoneNumber?: string;
             /**
-             * true = group-approved, a new order activates in minutes; false = documents are reused but the order still queues for carrier review (1-3 days).
+             * true = group-approved, a new order activates in minutes; false = documents are reused but the order still queues for carrier review (1-3 days). Always false in IL and CL, where the carrier reviews every order even on an approved verification.
              */
             instant?: boolean;
             details?: Array<{
