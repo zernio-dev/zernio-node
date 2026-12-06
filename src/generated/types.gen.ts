@@ -3798,6 +3798,22 @@ export type AdTreeResponse = {
  */
 export type depth = 'campaign' | 'adset' | 'ad';
 
+export type AdValidationResult = {
+    /**
+     * Always true.
+     */
+    validateOnly: boolean;
+    results: Array<{
+        node: 'campaign' | 'adSet' | 'creative' | 'ad';
+        status: 'validated' | 'skipped' | 'unverified';
+        /**
+         * On unverified: why Meta could not dry-run this node although the other nodes passed.
+         */
+        reason?: string;
+    }>;
+    message: string;
+};
+
 /**
  * An `Ad` with `issuesInfo`.
  */
@@ -18485,6 +18501,32 @@ export type KeywordEntry = string | {
     matchType?: 'exact' | 'phrase' | 'broad';
 };
 
+/**
+ * The connection and the Page or ad account the lead form answer comes from.
+ */
+export type LeadFormMeta = {
+    platform?: 'facebook' | 'linkedin';
+    /**
+     * The Zernio account id the request named.
+     */
+    accountId?: string;
+    /**
+     * Meta only: the Facebook Page of the forms.
+     */
+    pageId?: string;
+    /**
+     * LinkedIn only: the ad account of the forms.
+     */
+    adAccountId?: string;
+    /**
+     * Test leads only: the form the test lead was sent to.
+     */
+    formId?: string;
+    lastUpdated?: string;
+};
+
+export type platform16 = 'facebook' | 'linkedin';
+
 export type LedgerAccountSide = {
     scopeType?: string;
     scopeId?: string;
@@ -18934,6 +18976,42 @@ export type LinkedInAggregateAnalyticsTotalResponse = {
 export type aggregation2 = 'TOTAL';
 
 /**
+ * A LinkedIn lead form as LinkedIn's leadForms API returns it, in LinkedIn's own shape. Read through GET /v1/ads/lead-forms/{formId}.
+ */
+export type LinkedInLeadForm = {
+    /**
+     * Lead form id. Ids beyond the JavaScript safe integer range are strings.
+     */
+    id: string | number;
+    /**
+     * The owner: `sponsoredAccount` or `organization` URN.
+     */
+    owner: {
+        sponsoredAccount?: string;
+        organization?: string;
+    };
+    name: string;
+    /**
+     * One of DRAFT, PUBLISHED or ARCHIVED.
+     */
+    state: string;
+    versionTag?: string;
+    creationLocale?: {
+        country?: string;
+        language?: string;
+    };
+    /**
+     * The form's questions, legal disclaimer and post-submission page, in LinkedIn's shape.
+     */
+    content?: {
+        [key: string]: unknown;
+    };
+    hiddenFields?: Array<{
+        [key: string]: unknown;
+    }>;
+};
+
+/**
  * One LinkedIn mention that could not be resolved, listed under `details.mentions[]` of the error.
  */
 export type LinkedInMentionIssue = {
@@ -19106,7 +19184,7 @@ export type ManagedAdAccount = {
     monthlyCapCents: (number) | null;
 } & ManagedAdAccountState;
 
-export type platform16 = 'metaads' | 'googleads';
+export type platform17 = 'metaads' | 'googleads';
 
 /**
  * Where an ad account by Zernio stands, with the sentence to show.
@@ -20070,7 +20148,7 @@ export type MetaInstagramIdentityRef = {
  *
  */
 export type MetaLeadForm = {
-    id?: string;
+    id: string;
     name?: string;
     /**
      * One of ACTIVE, ARCHIVED, DELETED or DRAFT.
@@ -23307,7 +23385,7 @@ export type ReviewWebhookReview = {
 /**
  * Platform the review originated on (Google Business Profile or Facebook Pages).
  */
-export type platform17 = 'googlebusiness' | 'facebook';
+export type platform18 = 'googlebusiness' | 'facebook';
 
 /**
  * Facebook only. Whether the reviewer recommended the Page.
@@ -23414,7 +23492,7 @@ export type SalesforceSettings = {
     reportOpportunitiesToAds: boolean;
 };
 
-export type platform18 = 'salesforce';
+export type platform19 = 'salesforce';
 
 /**
  * Whether the org was connected through login.salesforce.com or test.salesforce.com.
@@ -23442,7 +23520,7 @@ export type SalesSettings = {
     forwardSalesSince: (string) | null;
 };
 
-export type platform19 = 'paddle' | 'whopads' | 'chargebee';
+export type platform20 = 'paddle' | 'whopads' | 'chargebee';
 
 /**
  * One check of a scheduled automation.
@@ -23936,7 +24014,7 @@ export type SocialAccount = {
     };
 };
 
-export type platform20 = 'tiktok' | 'instagram' | 'facebook' | 'youtube' | 'linkedin' | 'twitter' | 'threads' | 'pinterest' | 'reddit' | 'bluesky' | 'googlebusiness' | 'telegram' | 'snapchat' | 'discord' | 'slack' | 'whatsapp' | 'shopify' | 'wordpress' | 'wix' | 'linkedinads' | 'metaads' | 'pinterestads' | 'tiktokads' | 'xads' | 'googleads' | 'openaiads' | 'redditads' | 'sms' | 'phone' | 'rcs' | 'whopads' | 'applovinads' | 'snapchatads' | 'taboolaads' | 'outbrainads' | 'criteoads' | 'spotifyads' | 'quoraads' | 'nextdoorads' | 'klaviyo' | 'attentive' | 'mailchimp' | 'customendpoint' | 'impact' | 'awin' | 'google' | 'microsoft' | 'imap' | 'hubspot' | 'salesforce' | 'webflow' | 'googleanalytics' | 'imessage' | 'tiktokshop' | 'microsoftads' | 'line' | 'wechat' | 'googletagmanager' | 'stripe' | 'paddle' | 'chargebee' | 'googlesearchconsole' | 'campaignmanager360' | 'tradedeskads' | 'tradedeskdsp' | 'amazonads' | 'gohighlevel';
+export type platform21 = 'tiktok' | 'instagram' | 'facebook' | 'youtube' | 'linkedin' | 'twitter' | 'threads' | 'pinterest' | 'reddit' | 'bluesky' | 'googlebusiness' | 'telegram' | 'snapchat' | 'discord' | 'slack' | 'whatsapp' | 'shopify' | 'wordpress' | 'wix' | 'linkedinads' | 'metaads' | 'pinterestads' | 'tiktokads' | 'xads' | 'googleads' | 'openaiads' | 'redditads' | 'sms' | 'phone' | 'rcs' | 'whopads' | 'applovinads' | 'snapchatads' | 'taboolaads' | 'outbrainads' | 'criteoads' | 'spotifyads' | 'quoraads' | 'nextdoorads' | 'klaviyo' | 'attentive' | 'mailchimp' | 'customendpoint' | 'impact' | 'awin' | 'google' | 'microsoft' | 'imap' | 'hubspot' | 'salesforce' | 'webflow' | 'googleanalytics' | 'imessage' | 'tiktokshop' | 'microsoftads' | 'line' | 'wechat' | 'googletagmanager' | 'stripe' | 'paddle' | 'chargebee' | 'googlesearchconsole' | 'campaignmanager360' | 'tradedeskads' | 'tradedeskdsp' | 'amazonads' | 'gohighlevel';
 
 /**
  * TikTok accounts only. The account type TikTok reported when the account was connected.
@@ -24401,7 +24479,7 @@ export type StoreSettings = {
     forwardOrders: boolean;
 };
 
-export type platform21 = 'shopify' | 'wordpress';
+export type platform22 = 'shopify' | 'wordpress';
 
 export type StripeSettings = {
     /**
@@ -24423,7 +24501,7 @@ export type StripeSettings = {
     forwardSales: boolean;
 };
 
-export type platform22 = 'stripe';
+export type platform23 = 'stripe';
 
 export type SupportRun = {
     /**
@@ -24526,6 +24604,47 @@ export type SupportRunUsage = {
     outputTokens: number;
     cacheReadTokens: number;
     cacheWriteTokens: number;
+};
+
+export type TargetingSearchResult = {
+    /**
+     * The platform's opaque id. Use as a geo `key` (regions/cities/zips/metros) or an entity `id` (interests/behaviors) in TargetingSpec. A `country` result is the exception on every platform: its id is the ISO 3166-1 alpha-2 code, which is what `targeting.countries` takes.
+     */
+    id: string;
+    /**
+     * Human-readable label.
+     */
+    name: string;
+    /**
+     * What the result is. Equals the requested dimension (interest, interestSuggestion, interestKeyword, behavior, hashtag, income, language, workPosition, workEmployer, workIndustry, industry, jobFunction, jobTitle, seniority, companySize, skill, community, conversationKeyword), or the location level for geo (country, region, city, zip, metro, ...).
+     */
+    type: string;
+    /**
+     * Optional breadcrumb of parent labels (e.g. ['United States', 'California', 'Los Angeles']). Disambiguates same-named results.
+     */
+    path?: Array<(string)>;
+    /**
+     * Optional estimated reachable users for this option, when the platform returns it.
+     */
+    audienceSize?: (number) | null;
+    /**
+     * TikTok `interestKeyword` and `hashtag` results only: TikTok's availability status. `EFFECTIVE` / `INEFFECTIVE` for additional interests, `ONLINE` / `OFFLINE` for hashtags. Only `EFFECTIVE` and `ONLINE` ids can be targeted.
+     */
+    status?: string;
+    /**
+     * ISO-3166 alpha-2 of the country a sub-country geo result (city, region, zip, metro) belongs to, when the platform reports it (Meta does). Useful to know whether a location falls under the EU DSA disclosure rules before creating the ad.
+     */
+    countryCode?: string;
+    /**
+     * The platform's own id for the result.
+     *
+     * - Reddit `community` results: Reddit's own subreddit id (the `id` is the name).
+     * - `country` results: the platform's own id for the country, which `id` replaced with the ISO code. TikTok's native location_id (a GeoNames id such as 2635167 for GB), Meta's country key, Google's geo target constant id, X's targeting value, LinkedIn's geo URN.
+     * - Other results: absent.
+     *
+     * Use it to match a country against what the platform reports back, e.g. `location_ids` in a TikTok `nativeSettings` read.
+     */
+    platformId?: string;
 };
 
 /**
@@ -25588,7 +25707,7 @@ export type TrackingSitePixel = {
     id: string;
 };
 
-export type platform23 = 'meta' | 'google' | 'tiktok' | 'linkedin' | 'pinterest' | 'snapchat' | 'reddit' | 'x' | 'microsoft';
+export type platform24 = 'meta' | 'google' | 'tiktok' | 'linkedin' | 'pinterest' | 'snapchat' | 'reddit' | 'x' | 'microsoft';
 
 /**
  * A platform measurement tag: the thing you create, install on a website, send events to, and target ads against. On Meta this is a Pixel (`kind: pixel`).
@@ -25667,7 +25786,7 @@ export type TrackingTag = {
     autoTagging?: boolean;
 };
 
-export type platform24 = 'metaads' | 'openaiads' | 'tiktokads' | 'googleads' | 'xads' | 'linkedinads' | 'pinterestads' | 'whopads' | 'applovinads';
+export type platform25 = 'metaads' | 'openaiads' | 'tiktokads' | 'googleads' | 'xads' | 'linkedinads' | 'pinterestads' | 'whopads' | 'applovinads';
 
 /**
  * Platform-native flavor of the tag (Meta: `pixel`).
@@ -30101,7 +30220,7 @@ export type WebhookPayloadComment = {
 
 export type event47 = 'comment.received';
 
-export type platform25 = 'instagram' | 'facebook' | 'threads' | 'youtube' | 'linkedin' | 'bluesky' | 'reddit' | 'tiktok';
+export type platform26 = 'instagram' | 'facebook' | 'threads' | 'youtube' | 'linkedin' | 'bluesky' | 'reddit' | 'tiktok';
 
 export type WebhookPayloadCommerceOrder = {
     /**
@@ -31238,7 +31357,7 @@ export type WebhookPayloadMention = {
 
 export type event69 = 'mention.received';
 
-export type platform26 = 'instagram' | 'facebook' | 'linkedin';
+export type platform27 = 'instagram' | 'facebook' | 'linkedin';
 
 /**
  * Null on LinkedIn.
@@ -32398,7 +32517,7 @@ export type event74 = 'message.sent';
 /**
  * Every platform whose outgoing messages Zernio observes. sms is absent on purpose: its carrier receipts update delivery status and never raise message.sent.
  */
-export type platform27 = 'instagram' | 'facebook' | 'telegram' | 'whatsapp' | 'twitter' | 'reddit' | 'bluesky' | 'slack' | 'tiktok' | 'imessage' | 'line' | 'wechat';
+export type platform28 = 'instagram' | 'facebook' | 'telegram' | 'whatsapp' | 'twitter' | 'reddit' | 'bluesky' | 'slack' | 'tiktok' | 'imessage' | 'line' | 'wechat';
 
 /**
  * WhatsApp send origin. Absent on non-WhatsApp platforms.
@@ -33418,7 +33537,7 @@ export type WebhookPayloadWhatsAppAccountAlertReceived = {
 
 export type event91 = 'whatsapp.account.alert_received';
 
-export type platform28 = 'whatsapp';
+export type platform29 = 'whatsapp';
 
 /**
  * Webhook payload for the `whatsapp.account.name_status_updated` event, fired when Meta finishes reviewing a WhatsApp display-name change on a connected number. Maps Meta's `phone_number_name_update` WABA webhook field onto our event envelope.
@@ -72110,6 +72229,8 @@ export type ApplyGoogleRecommendationsData = {
 export type ApplyGoogleRecommendationsResponse = ({
     adAccountId: string;
     results: Array<GoogleRecommendationResult>;
+} | {
+    change: StagedAdChange;
 });
 
 export type ApplyGoogleRecommendationsError = (ErrorResponse | {
@@ -72140,6 +72261,8 @@ export type DismissGoogleRecommendationsData = {
 export type DismissGoogleRecommendationsResponse = ({
     adAccountId: string;
     results: Array<GoogleRecommendationResult>;
+} | {
+    change: StagedAdChange;
 });
 
 export type DismissGoogleRecommendationsError = (ErrorResponse | {
@@ -72236,6 +72359,8 @@ export type CreateBidStrategyResponse = ({
         id?: string;
         resourceName?: string;
     };
+} | {
+    change: StagedAdChange;
 });
 
 export type CreateBidStrategyError = (ErrorResponse);
@@ -72280,6 +72405,8 @@ export type UpdateBidStrategyResponse = ({
     strategy?: {
         customerId?: string;
     };
+} | {
+    change: StagedAdChange;
 });
 
 export type UpdateBidStrategyError = (ErrorResponse);
@@ -72353,6 +72480,8 @@ export type CreateSharedBudgetResponse = ({
         id?: string;
         resourceName?: string;
     };
+} | {
+    change: StagedAdChange;
 });
 
 export type CreateSharedBudgetError = (ErrorResponse);
@@ -72601,6 +72730,8 @@ export type AddAdKeywordsData = {
 
 export type AddAdKeywordsResponse = ({
     keywords?: Array<AdKeyword>;
+} | {
+    change: StagedAdChange;
 });
 
 export type AddAdKeywordsError = (ErrorResponse);
@@ -72642,6 +72773,8 @@ export type UpdateAdKeywordData = {
 
 export type UpdateAdKeywordResponse = ({
     keyword?: AdKeyword;
+} | {
+    change: StagedAdChange;
 });
 
 export type UpdateAdKeywordError = (ErrorResponse);
@@ -72701,6 +72834,8 @@ export type RemoveAdKeywordResponse = ({
      * Google ad group ID
      */
     adSetId?: string;
+} | {
+    change: StagedAdChange;
 });
 
 export type RemoveAdKeywordError = (ErrorResponse);
@@ -75011,6 +75146,10 @@ export type UpdateAdCampaignResponse = ({
      * Local Ad documents mirrored. 0 on the empty-campaign path.
      */
     updated?: number;
+    /**
+     * The new campaign name, when the request renamed it.
+     */
+    name?: string;
     budget?: AdCampaignBudget;
     budgetLevel?: 'campaign';
     bidStrategy?: BidStrategy;
@@ -75159,6 +75298,8 @@ export type ReplaceCampaignNegativeKeywordsResponse = ({
         text?: string;
         matchType?: 'exact' | 'phrase' | 'broad';
     }>;
+} | {
+    change: StagedAdChange;
 });
 
 export type ReplaceCampaignNegativeKeywordsError = (ErrorResponse);
@@ -75222,6 +75363,8 @@ export type EditCampaignNegativeKeywordsResponse = ({
         text?: string;
         matchType?: 'exact' | 'phrase' | 'broad';
     }>;
+} | {
+    change: StagedAdChange;
 });
 
 export type EditCampaignNegativeKeywordsError = (ErrorResponse);
@@ -75391,6 +75534,8 @@ export type DuplicateAdCampaignResponse = ({
     raw?: {
         [key: string]: unknown;
     };
+} | {
+    change: StagedAdChange;
 });
 
 export type DuplicateAdCampaignError = (ErrorResponse);
@@ -76074,6 +76219,8 @@ export type DuplicateAdSetResponse = ({
     raw?: {
         [key: string]: unknown;
     };
+} | {
+    change: StagedAdChange;
 });
 
 export type DuplicateAdSetError = (ErrorResponse);
@@ -76149,6 +76296,8 @@ export type DuplicateAdResponse = ({
     raw?: {
         [key: string]: unknown;
     };
+} | {
+    change: StagedAdChange;
 });
 
 export type DuplicateAdError = (ErrorResponse);
@@ -76650,6 +76799,8 @@ export type DeleteAdSetResponse = ({
      * Local Ad documents marked cancelled (0 for an ad set with no ads)
      */
     adCount?: number;
+} | {
+    change: StagedAdChange;
 });
 
 export type DeleteAdSetError = (ErrorResponse);
@@ -77512,6 +77663,8 @@ export type DeleteAdData = {
 
 export type DeleteAdResponse = ({
     message?: string;
+} | {
+    change: StagedAdChange;
 });
 
 export type DeleteAdError = (ErrorResponse);
@@ -78941,6 +79094,8 @@ export type UpdateAdTrackingTagsData = {
 export type UpdateAdTrackingTagsResponse = ({
     platform?: string;
     [key: string]: unknown | string;
+} | {
+    change: StagedAdChange;
 });
 
 export type UpdateAdTrackingTagsError = (ErrorResponse);
@@ -80054,6 +80209,8 @@ export type RemovePageUserResponse = ({
     pageId?: string;
     userId?: string;
     removed?: boolean;
+} | {
+    change: StagedAdChange;
 });
 
 export type RemovePageUserError = (ErrorResponse);
@@ -80090,7 +80247,10 @@ export type ListAdLabelsResponse = ({
      */
     adAccountId?: string;
     data?: Array<(GoogleAdLabel | {
-    [key: string]: unknown;
+    id: string;
+    name: string;
+    created_time?: string;
+    updated_time?: string;
 })>;
     paging?: {
         /**
@@ -80151,6 +80311,8 @@ export type CreateAdLabelResponse = ({
      * customers/{customerId}/labels/{id}
      */
     resourceName?: string;
+} | {
+    change: StagedAdChange;
 });
 
 export type CreateAdLabelError = (ErrorResponse);
@@ -80192,6 +80354,8 @@ export type UpdateAdLabelData = {
 export type UpdateAdLabelResponse = ({
     customerId?: string;
     label?: GoogleAdLabel;
+} | {
+    change: StagedAdChange;
 });
 
 export type UpdateAdLabelError = (ErrorResponse);
@@ -80231,6 +80395,8 @@ export type RemoveAdLabelResponse = ({
      * Always true on success
      */
     removed?: boolean;
+} | {
+    change: StagedAdChange;
 });
 
 export type RemoveAdLabelError = (ErrorResponse);
@@ -80256,6 +80422,8 @@ export type AttachAdLabelResponse = ({
      * Targets that already carried the label
      */
     unchanged?: number;
+} | {
+    change: StagedAdChange;
 });
 
 export type AttachAdLabelError = (ErrorResponse);
@@ -80315,6 +80483,8 @@ export type DetachAdLabelResponse = ({
      * Targets that did not carry the label
      */
     unchanged?: number;
+} | {
+    change: StagedAdChange;
 });
 
 export type DetachAdLabelError = (ErrorResponse);
@@ -80410,6 +80580,8 @@ export type CreateHighDemandPeriodResponse = ({
      * Meta budget schedule id.
      */
     id?: string;
+} | {
+    change: StagedAdChange;
 });
 
 export type CreateHighDemandPeriodError = (ErrorResponse);
@@ -80568,6 +80740,8 @@ export type CreateAdCreativeResponse = (AdWriteValidation | {
      * Platform creative id, reusable via existingCreativeId.
      */
     creativeId?: string;
+} | {
+    change: StagedAdChange;
 });
 
 export type CreateAdCreativeError = (ErrorResponse);
@@ -80634,6 +80808,8 @@ export type UpdateAdCreativeResponse = ({
     creativeId?: string;
     name?: string;
     message?: string;
+} | {
+    change: StagedAdChange;
 });
 
 export type UpdateAdCreativeError = (ErrorResponse);
@@ -80660,6 +80836,8 @@ export type DeleteAdCreativeData = {
 export type DeleteAdCreativeResponse = ({
     creativeId?: string;
     message?: string;
+} | {
+    change: StagedAdChange;
 });
 
 export type DeleteAdCreativeError = (ErrorResponse);
@@ -80786,6 +80964,8 @@ export type CreateValueRuleSetResponse = ({
      * The new rule set id. Meta does not document the create response body, so this is null on the (unobserved) case where it omits the id.
      */
     valueRuleSetId?: (string) | null;
+} | {
+    change: StagedAdChange;
 });
 
 export type CreateValueRuleSetError = (ErrorResponse);
@@ -80973,6 +81153,8 @@ export type CreateAdNegativeKeywordListResponse = ({
      * Resolved Google Ads customer id.
      */
     customerId?: string;
+} | {
+    change: StagedAdChange;
 });
 
 export type CreateAdNegativeKeywordListError = (ErrorResponse);
@@ -81066,6 +81248,8 @@ export type UpdateAdNegativeKeywordListResponse = ({
      * Resolved Google Ads customer id.
      */
     customerId?: string;
+} | {
+    change: StagedAdChange;
 });
 
 export type UpdateAdNegativeKeywordListError = (ErrorResponse);
@@ -81110,6 +81294,8 @@ export type DeleteAdNegativeKeywordListResponse = ({
      * Resolved Google Ads customer id.
      */
     customerId?: string;
+} | {
+    change: StagedAdChange;
 });
 
 export type DeleteAdNegativeKeywordListError = (ErrorResponse);
@@ -81175,6 +81361,8 @@ export type ReplaceAdNegativeKeywordListKeywordsResponse = ({
      * Resolved Google Ads customer id.
      */
     customerId?: string;
+} | {
+    change: StagedAdChange;
 });
 
 export type ReplaceAdNegativeKeywordListKeywordsError = (ErrorResponse);
@@ -81244,6 +81432,8 @@ export type EditAdNegativeKeywordListKeywordsResponse = ({
      * Resolved Google Ads customer id.
      */
     customerId?: string;
+} | {
+    change: StagedAdChange;
 });
 
 export type EditAdNegativeKeywordListKeywordsError = (ErrorResponse);
@@ -81320,6 +81510,8 @@ export type ReplaceCampaignNegativeKeywordListsResponse = ({
      * Resolved Google Ads customer id.
      */
     customerId?: string;
+} | {
+    change: StagedAdChange;
 });
 
 export type ReplaceCampaignNegativeKeywordListsError = (ErrorResponse);
@@ -81376,6 +81568,8 @@ export type EditCampaignNegativeKeywordListsResponse = ({
      * Resolved Google Ads customer id.
      */
     customerId?: string;
+} | {
+    change: StagedAdChange;
 });
 
 export type EditCampaignNegativeKeywordListsError = (ErrorResponse);
@@ -81439,6 +81633,8 @@ export type AddAccountCalloutsResponse = ({
         assetId?: string;
         text?: string;
     }>;
+} | {
+    change: StagedAdChange;
 });
 
 export type AddAccountCalloutsError = (ErrorResponse);
@@ -81477,6 +81673,8 @@ export type UpdateAccountCalloutsData = {
 export type UpdateAccountCalloutsResponse = ({
     updated?: number;
     customerId?: string;
+} | {
+    change: StagedAdChange;
 });
 
 export type UpdateAccountCalloutsError = (ErrorResponse);
@@ -81510,6 +81708,8 @@ export type RemoveAccountCalloutData = {
 export type RemoveAccountCalloutResponse = ({
     removed?: boolean;
     customerId?: string;
+} | {
+    change: StagedAdChange;
 });
 
 export type RemoveAccountCalloutError = (ErrorResponse);
@@ -81581,6 +81781,8 @@ export type AddAccountSitelinksResponse = ({
         description1?: string;
         description2?: string;
     }>;
+} | {
+    change: StagedAdChange;
 });
 
 export type AddAccountSitelinksError = (ErrorResponse);
@@ -81626,6 +81828,8 @@ export type UpdateAccountSitelinksData = {
 export type UpdateAccountSitelinksResponse = ({
     updated?: number;
     customerId?: string;
+} | {
+    change: StagedAdChange;
 });
 
 export type UpdateAccountSitelinksError = (ErrorResponse);
@@ -81659,6 +81863,8 @@ export type RemoveAccountSitelinkData = {
 export type RemoveAccountSitelinkResponse = ({
     removed?: boolean;
     customerId?: string;
+} | {
+    change: StagedAdChange;
 });
 
 export type RemoveAccountSitelinkError = (ErrorResponse);
@@ -81726,6 +81932,8 @@ export type AddAccountStructuredSnippetsResponse = ({
         header?: 'Amenities' | 'Brands' | 'Courses' | 'Degree programs' | 'Destinations' | 'Featured hotels' | 'Insurance coverage' | 'Models' | 'Neighborhoods' | 'Service catalog' | 'Shows' | 'Styles' | 'Types';
         values?: Array<(string)>;
     }>;
+} | {
+    change: StagedAdChange;
 });
 
 export type AddAccountStructuredSnippetsError = (ErrorResponse);
@@ -81762,6 +81970,8 @@ export type UpdateAccountStructuredSnippetsData = {
 export type UpdateAccountStructuredSnippetsResponse = ({
     updated?: number;
     customerId?: string;
+} | {
+    change: StagedAdChange;
 });
 
 export type UpdateAccountStructuredSnippetsError = (ErrorResponse);
@@ -81795,6 +82005,8 @@ export type RemoveAccountStructuredSnippetData = {
 export type RemoveAccountStructuredSnippetResponse = ({
     removed?: boolean;
     customerId?: string;
+} | {
+    change: StagedAdChange;
 });
 
 export type RemoveAccountStructuredSnippetError = (ErrorResponse);
@@ -81858,6 +82070,8 @@ export type AddAccountCallAssetsResponse = ({
     callAssets?: Array<({
     assetId?: string;
 } & GoogleCallAsset)>;
+} | {
+    change: StagedAdChange;
 });
 
 export type AddAccountCallAssetsError = (ErrorResponse);
@@ -81894,6 +82108,8 @@ export type UpdateAccountCallAssetsData = {
 export type UpdateAccountCallAssetsResponse = ({
     updated?: number;
     customerId?: string;
+} | {
+    change: StagedAdChange;
 });
 
 export type UpdateAccountCallAssetsError = (ErrorResponse);
@@ -81927,6 +82143,8 @@ export type RemoveAccountCallAssetData = {
 export type RemoveAccountCallAssetResponse = ({
     removed?: boolean;
     customerId?: string;
+} | {
+    change: StagedAdChange;
 });
 
 export type RemoveAccountCallAssetError = (ErrorResponse);
@@ -82040,7 +82258,9 @@ export type InviteAdAccountToManagerData = {
     };
 };
 
-export type InviteAdAccountToManagerResponse = (GoogleAdsManagerLink);
+export type InviteAdAccountToManagerResponse = (GoogleAdsManagerLink | {
+    change: StagedAdChange;
+});
 
 export type InviteAdAccountToManagerError = (ErrorResponse);
 
@@ -82071,7 +82291,9 @@ export type UpdateAdAccountManagerLinkData = {
     };
 };
 
-export type UpdateAdAccountManagerLinkResponse = (GoogleAdsManagerLink);
+export type UpdateAdAccountManagerLinkResponse = (GoogleAdsManagerLink | {
+    change: StagedAdChange;
+});
 
 export type UpdateAdAccountManagerLinkError = (ErrorResponse);
 
@@ -82203,6 +82425,8 @@ export type SetUpAdAccountBillingResponse = ({
     accountBudgetProposalId?: (string) | null;
     validateOnly?: boolean;
     nextSteps?: string;
+} | {
+    change: StagedAdChange;
 });
 
 export type SetUpAdAccountBillingError = (ErrorResponse);
@@ -82255,7 +82479,9 @@ export type InviteAdAccountUserData = {
     };
 };
 
-export type InviteAdAccountUserResponse = (GoogleAdsUserAccessInvitationResult);
+export type InviteAdAccountUserResponse = (GoogleAdsUserAccessInvitationResult | {
+    change: StagedAdChange;
+});
 
 export type InviteAdAccountUserError = (ErrorResponse);
 
@@ -82287,6 +82513,8 @@ export type RevokeAdAccountUserInvitationResponse = ({
      * Always true.
      */
     revoked?: boolean;
+} | {
+    change: StagedAdChange;
 });
 
 export type RevokeAdAccountUserInvitationError = (ErrorResponse);
@@ -82344,6 +82572,8 @@ export type WithdrawAdAccountUserInvitationApprovalResponse = ({
     customerId?: string;
     multiPartyAuthReviewId?: string;
     status?: 'REVOKED';
+} | {
+    change: StagedAdChange;
 });
 
 export type WithdrawAdAccountUserInvitationApprovalError = (ErrorResponse);
@@ -82401,6 +82631,8 @@ export type AssignAdAccountUserResponse = ({
         id?: string;
         tasks?: Array<(string)>;
     };
+} | {
+    change: StagedAdChange;
 });
 
 export type AssignAdAccountUserError = (ErrorResponse);
@@ -82430,6 +82662,8 @@ export type RemoveAdAccountUserResponse = ({
     adAccountId?: string;
     userId?: string;
     removed?: boolean;
+} | {
+    change: StagedAdChange;
 });
 
 export type RemoveAdAccountUserError = (ErrorResponse);
@@ -84574,6 +84808,8 @@ export type BoostPostResponse = ({
      *
      */
     warnings?: Array<(string)>;
+} | {
+    change: StagedAdChange;
 });
 
 export type BoostPostError = (ErrorResponse);
@@ -84636,6 +84872,8 @@ export type CreateGoogleAssetGroupResponse = ({
         resourceName: string;
         campaignId: string;
     };
+} | {
+    change: StagedAdChange;
 });
 
 export type CreateGoogleAssetGroupError = (ErrorResponse | {
@@ -84695,6 +84933,8 @@ export type UpdateGoogleAssetGroupResponse = ({
     assetGroupId?: string;
     updated?: Array<(string)>;
     validateOnly?: boolean;
+} | {
+    change: StagedAdChange;
 });
 
 export type UpdateGoogleAssetGroupError = (ErrorResponse | {
@@ -84719,6 +84959,8 @@ export type RemoveGoogleAssetGroupResponse = ({
     assetGroupId?: string;
     removed?: boolean;
     validateOnly?: boolean;
+} | {
+    change: StagedAdChange;
 });
 
 export type RemoveGoogleAssetGroupError = (ErrorResponse | {
@@ -84752,6 +84994,8 @@ export type EditGoogleAssetGroupAssetsResponse = ({
     linked?: number;
     unlinked?: number;
     validateOnly?: boolean;
+} | {
+    change: StagedAdChange;
 });
 
 export type EditGoogleAssetGroupAssetsError = (ErrorResponse | {
@@ -84790,6 +85034,8 @@ export type ReplaceGoogleListingGroupFiltersResponse = ({
      */
     created?: number;
     validateOnly?: boolean;
+} | {
+    change: StagedAdChange;
 });
 
 export type ReplaceGoogleListingGroupFiltersError = (ErrorResponse | {
@@ -86635,6 +86881,7 @@ export type ListLeadFormsResponse = ({
         hasMore?: boolean;
         cursor?: (string) | null;
     };
+    meta?: LeadFormMeta;
 });
 
 export type ListLeadFormsError = (ErrorResponse);
@@ -86864,6 +87111,9 @@ export type CreateLeadFormResponse = ({
         id?: string;
         name?: string;
     };
+    meta?: LeadFormMeta;
+} | {
+    change: StagedAdChange;
 });
 
 export type CreateLeadFormError = (ErrorResponse);
@@ -86901,9 +87151,7 @@ export type GetLeadFormData = {
 
 export type GetLeadFormResponse = ({
     status?: string;
-    form?: (MetaLeadForm | {
-    [key: string]: unknown;
-});
+    form?: (MetaLeadForm | LinkedInLeadForm);
 });
 
 export type GetLeadFormError = (ErrorResponse);
@@ -86938,6 +87186,8 @@ export type ArchiveLeadFormResponse = ({
     status?: string;
     formId?: string;
     archived?: boolean;
+} | {
+    change: StagedAdChange;
 });
 
 export type ArchiveLeadFormError = (ErrorResponse);
@@ -87037,6 +87287,7 @@ export type CreateTestLeadResponse = ({
     testLead?: {
         id?: string;
     };
+    meta?: LeadFormMeta;
 });
 
 export type CreateTestLeadError = (ErrorResponse | {
@@ -87321,6 +87572,8 @@ export type DeleteAdVideoResponse = ({
     adAccountId?: string;
     videoId?: string;
     success?: boolean;
+} | {
+    change: StagedAdChange;
 });
 
 export type DeleteAdVideoError = (ErrorResponse);
@@ -87339,11 +87592,9 @@ export type SearchAdInterestsData = {
 };
 
 export type SearchAdInterestsResponse = ({
-    interests?: Array<{
-        id?: string;
-        name?: string;
-        category?: string;
-    }>;
+    interests?: Array<(TargetingSearchResult & {
+    category?: string;
+})>;
 });
 
 export type SearchAdInterestsError = (ErrorResponse);
@@ -87399,46 +87650,7 @@ export type SearchAdTargetingData = {
 };
 
 export type SearchAdTargetingResponse = ({
-    results?: Array<{
-        /**
-         * The platform's opaque id. Use as a geo `key` (regions/cities/zips/metros) or an entity `id` (interests/behaviors) in TargetingSpec. A `country` result is the exception on every platform: its id is the ISO 3166-1 alpha-2 code, which is what `targeting.countries` takes.
-         */
-        id: string;
-        /**
-         * Human-readable label.
-         */
-        name: string;
-        /**
-         * What the result is. Equals the requested dimension (interest, interestSuggestion, interestKeyword, behavior, hashtag, income, language, workPosition, workEmployer, workIndustry, industry, jobFunction, jobTitle, seniority, companySize, skill, community, conversationKeyword), or the location level for geo (country, region, city, zip, metro, ...).
-         */
-        type: string;
-        /**
-         * Optional breadcrumb of parent labels (e.g. ['United States', 'California', 'Los Angeles']). Disambiguates same-named results.
-         */
-        path?: Array<(string)>;
-        /**
-         * Optional estimated reachable users for this option, when the platform returns it.
-         */
-        audienceSize?: (number) | null;
-        /**
-         * TikTok `interestKeyword` and `hashtag` results only: TikTok's availability status. `EFFECTIVE` / `INEFFECTIVE` for additional interests, `ONLINE` / `OFFLINE` for hashtags. Only `EFFECTIVE` and `ONLINE` ids can be targeted.
-         */
-        status?: string;
-        /**
-         * ISO-3166 alpha-2 of the country a sub-country geo result (city, region, zip, metro) belongs to, when the platform reports it (Meta does). Useful to know whether a location falls under the EU DSA disclosure rules before creating the ad.
-         */
-        countryCode?: string;
-        /**
-         * The platform's own id for the result.
-         *
-         * - Reddit `community` results: Reddit's own subreddit id (the `id` is the name).
-         * - `country` results: the platform's own id for the country, which `id` replaced with the ISO code. TikTok's native location_id (a GeoNames id such as 2635167 for GB), Meta's country key, Google's geo target constant id, X's targeting value, LinkedIn's geo URN.
-         * - Other results: absent.
-         *
-         * Use it to match a country against what the platform reports back, e.g. `location_ids` in a TikTok `nativeSettings` read.
-         */
-        platformId?: string;
-    }>;
+    results?: Array<TargetingSearchResult>;
 });
 
 export type SearchAdTargetingError = (ErrorResponse);
@@ -87687,6 +87899,10 @@ export type EstimateAdReachResponse = ({
      * Meta only. False when Meta is still computing the estimate (the audience is too new); retry shortly.
      */
     estimateReady?: (boolean) | null;
+    /**
+     * Meta only. False when Meta returned a row but will never estimate this targeting, for example a geo_locations that lists a country together with a city or region inside it: stop polling and fix the targeting. Absent or true when the targeting can be estimated.
+     */
+    estimable?: boolean;
 });
 
 export type EstimateAdReachError = (ErrorResponse);
@@ -88671,6 +88887,8 @@ export type CreateAdAudienceResponse = ({
         [key: string]: unknown;
     };
     message?: string;
+} | {
+    change: StagedAdChange;
 });
 
 export type CreateAdAudienceError = (ErrorResponse);
@@ -88745,6 +88963,8 @@ export type DeleteAdAudienceData = {
 
 export type DeleteAdAudienceResponse = ({
     message?: string;
+} | {
+    change: StagedAdChange;
 });
 
 export type DeleteAdAudienceError = (ErrorResponse | {
@@ -88840,6 +89060,8 @@ export type ReplaceAdAudienceCompaniesResponse = ({
      * Rows sent to LinkedIn. Matching happens asynchronously, so this is not the matched company count.
      */
     numReceived?: number;
+} | {
+    change: StagedAdChange;
 });
 
 export type ReplaceAdAudienceCompaniesError = (ErrorResponse | {
@@ -92384,20 +92606,7 @@ export type CreateMessagingAdData = {
     };
 };
 
-export type CreateMessagingAdResponse = ({
-    /**
-     * Always true.
-     */
-    validateOnly: boolean;
-    results: Array<{
-        node: 'campaign' | 'adSet' | 'creative' | 'ad';
-        status: 'validated' | 'skipped' | 'unverified';
-        /**
-         * On unverified: why Meta could not dry-run this node although the other nodes passed.
-         */
-        reason?: string;
-    }>;
-    message: string;
+export type CreateMessagingAdResponse = ((AdValidationResult & {
     /**
      * Request fields this endpoint does not accept, top level or per creative (as `creatives[1].bodies`). Nothing is applied from them.
      */
@@ -92406,7 +92615,9 @@ export type CreateMessagingAdResponse = ({
      * Present with `ignoredFields` and names the ignored fields.
      */
     warnings?: Array<(string)>;
-} | (CtwaSingleResponse | CtwaMultiResponse));
+}) | (CtwaSingleResponse | CtwaMultiResponse) | {
+    change: StagedAdChange;
+});
 
 export type CreateMessagingAdError = (ErrorResponse);
 
@@ -92483,7 +92694,9 @@ export type CreateCallAdData = {
     };
 };
 
-export type CreateCallAdResponse = ((CtwaSingleResponse | CtwaMultiResponse));
+export type CreateCallAdResponse = (AdValidationResult | (CtwaSingleResponse | CtwaMultiResponse) | {
+    change: StagedAdChange;
+});
 
 export type CreateCallAdError = (ErrorResponse);
 
@@ -92506,7 +92719,9 @@ export type CreateCtwaAdData = {
     };
 };
 
-export type CreateCtwaAdResponse = ((CtwaSingleResponse | CtwaMultiResponse));
+export type CreateCtwaAdResponse = (AdValidationResult | (CtwaSingleResponse | CtwaMultiResponse) | {
+    change: StagedAdChange;
+});
 
 export type CreateCtwaAdError = (ErrorResponse);
 
