@@ -91302,6 +91302,13 @@ export type CheckTrackingSiteTagResponse = ({
      */
     tagManagerIds: Array<(string)>;
     /**
+     * Only when `result` is `tag-manager`: up to three of those containers, with whether their published version holds this site's tag. `holdsTag` is null when the container could not be read. Unpublished changes are not visible.
+     */
+    publishedContainers?: Array<{
+        id: string;
+        holdsTag: (boolean) | null;
+    }>;
+    /**
      * What the site is built with (shopify, webflow, wix, squarespace, framer, highlevel, wordpress, nextjs, lovable, vite), when recognized.
      */
     platform: (string) | null;
