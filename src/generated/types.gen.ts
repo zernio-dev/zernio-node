@@ -43155,6 +43155,10 @@ export type VerifyCredentialResponse = ({
      */
     audience?: (string) | null;
     /**
+     * OAuth client the token was issued to (its client_id). Null for API keys.
+     */
+    clientId?: (string) | null;
+    /**
      * The workspace the credential acts in: for an OAuth token, the one the user picked on the consent screen. Key your stored connection on userId and workspaceId. Null for a credential of an account with no workspace yet.
      */
     workspaceId?: (string) | null;
