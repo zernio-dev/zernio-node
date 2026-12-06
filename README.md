@@ -483,6 +483,7 @@ try {
 | `connect.completeTelegramConnect()` | Check Telegram status |
 | `connect.completeWhatsAppPhoneSelection()` | Complete number selection |
 | `connect.configureTikTokAdsBrandIdentity()` | Set TikTok brand identity |
+| `connect.connectAdRollAdsCredentials()` | Connect AdRoll conversions |
 | `connect.connectAds()` | Connect ads for a platform |
 | `connect.connectAppLovinAdsCredentials()` | Connect an AppLovin account (not available yet) |
 | `connect.connectAttentiveCredentials()` | Connect an Attentive company |
