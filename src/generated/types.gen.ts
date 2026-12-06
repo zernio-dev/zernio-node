@@ -41935,6 +41935,17 @@ export type DeleteAccountData = {
 
 export type DeleteAccountResponse = ({
     message?: string;
+    /**
+     * When the account is deleted for good unless reconnected
+     */
+    gracePeriodEndsAt?: string;
+    /**
+     * Present only when the disconnect loses data that a reconnect cannot bring back.
+     */
+    warning?: {
+        code: 'whatsapp_history_not_recoverable';
+        message: string;
+    };
 });
 
 export type DeleteAccountError = (ErrorResponse | {
