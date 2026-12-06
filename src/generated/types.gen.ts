@@ -5328,7 +5328,7 @@ export type AutomationChangedValue = {
 /**
  * One check, shaped by the automation's kind.
  */
-export type AutomationCheck = AdRuleAutomationCheck | EventAutomationCheck | ScheduledAutomationCheck;
+export type AutomationCheck = AdRuleAutomationCheck | EventAutomationCheck | ScheduledAutomationCheck | CommentAutomationCheck;
 
 export type AutomationConditionResult = {
     path?: string;
@@ -8512,6 +8512,13 @@ export type followerStatus = 'any' | 'follower' | 'non_follower';
  *
  */
 export type whenUnknown = 'send' | 'skip' | 'verify';
+
+/**
+ * One check of a comment automation: a comment that matched it, the same entry `GET /v1/comment-automations/{automationId}/logs` lists.
+ */
+export type CommentAutomationCheck = CommentAutomationLog & {
+    [key: string]: unknown;
+};
 
 /**
  * Comment to DM: a comment matching keywords (or a live comment, a story reply or a story mention on Instagram) runs a graph of steps with fixed ids. The same automation `/v1/comment-automations` serves.
@@ -70033,7 +70040,9 @@ export type ListWorkflowsResponse = ({
     };
 });
 
-export type ListWorkflowsError = (ErrorResponse);
+export type ListWorkflowsError = (ErrorResponse | (ErrorResponse & {
+    trialAvailable?: boolean;
+}));
 
 export type CreateWorkflowData = {
     body: {
@@ -70065,7 +70074,9 @@ export type CreateWorkflowResponse = ({
     };
 });
 
-export type CreateWorkflowError = (unknown | ErrorResponse);
+export type CreateWorkflowError = (ErrorResponse | (ErrorResponse & {
+    trialAvailable?: boolean;
+}));
 
 export type GetWorkflowData = {
     path: {
@@ -70078,12 +70089,12 @@ export type GetWorkflowResponse = ({
     workflow?: {
         id?: string;
         name?: string;
-        description?: string;
+        description?: (string) | null;
         platform?: string;
         accountId?: string;
         profileId?: string;
         status?: 'draft' | 'active' | 'paused';
-        entryNodeId?: string;
+        entryNodeId?: (string) | null;
         nodes?: Array<WorkflowNode>;
         edges?: Array<WorkflowEdge>;
         totalStarted?: number;
@@ -70094,7 +70105,9 @@ export type GetWorkflowResponse = ({
     };
 });
 
-export type GetWorkflowError = (ErrorResponse | {
+export type GetWorkflowError = (ErrorResponse | (ErrorResponse & {
+    trialAvailable?: boolean;
+}) | {
     error?: string;
 });
 
@@ -70123,15 +70136,17 @@ export type UpdateWorkflowResponse = ({
     workflow?: {
         id?: string;
         name?: string;
-        description?: string;
+        description?: (string) | null;
         status?: string;
-        entryNodeId?: string;
+        entryNodeId?: (string) | null;
         nodeCount?: number;
         updatedAt?: string;
     };
 });
 
-export type UpdateWorkflowError = (unknown | ErrorResponse | {
+export type UpdateWorkflowError = (ErrorResponse | (ErrorResponse & {
+    trialAvailable?: boolean;
+}) | {
     error?: string;
 });
 
@@ -70141,9 +70156,13 @@ export type DeleteWorkflowData = {
     };
 };
 
-export type DeleteWorkflowResponse = (unknown);
+export type DeleteWorkflowResponse = ({
+    success?: boolean;
+});
 
-export type DeleteWorkflowError = (ErrorResponse | {
+export type DeleteWorkflowError = (ErrorResponse | (ErrorResponse & {
+    trialAvailable?: boolean;
+}) | {
     error?: string;
 });
 
@@ -70162,7 +70181,9 @@ export type ActivateWorkflowResponse = ({
     };
 });
 
-export type ActivateWorkflowError = (unknown | ErrorResponse | {
+export type ActivateWorkflowError = (ErrorResponse | (ErrorResponse & {
+    trialAvailable?: boolean;
+}) | {
     error?: string;
 });
 
@@ -70180,7 +70201,9 @@ export type PauseWorkflowResponse = ({
     };
 });
 
-export type PauseWorkflowError = (ErrorResponse | {
+export type PauseWorkflowError = (ErrorResponse | (ErrorResponse & {
+    trialAvailable?: boolean;
+}) | {
     error?: string;
 });
 
@@ -70201,7 +70224,7 @@ export type TakeOverWorkflowResponse = ({
     };
 });
 
-export type TakeOverWorkflowError = (ErrorResponse | unknown | {
+export type TakeOverWorkflowError = (ErrorResponse | {
     error?: string;
 });
 
@@ -70225,7 +70248,7 @@ export type ListWorkflowExecutionsResponse = ({
     executions?: Array<{
         id?: string;
         status?: 'running' | 'waiting' | 'completed' | 'exited' | 'failed';
-        currentNodeId?: string;
+        currentNodeId?: (string) | null;
         waitingFor?: {
             kind?: 'timer' | 'reply';
             nodeId?: string;
@@ -70260,7 +70283,9 @@ export type ListWorkflowExecutionsResponse = ({
     };
 });
 
-export type ListWorkflowExecutionsError = (unknown | ErrorResponse | {
+export type ListWorkflowExecutionsError = (ErrorResponse | (ErrorResponse & {
+    trialAvailable?: boolean;
+}) | {
     error?: string;
 });
 
@@ -70289,7 +70314,7 @@ export type TriggerWorkflowResponse = ({
     execution?: {
         id?: string;
         status?: string;
-        currentNodeId?: string;
+        currentNodeId?: (string) | null;
         waitingFor?: {
             [key: string]: unknown;
         } | null;
@@ -70300,7 +70325,7 @@ export type TriggerWorkflowResponse = ({
     } | null;
 });
 
-export type TriggerWorkflowError = (unknown | ErrorResponse | {
+export type TriggerWorkflowError = (ErrorResponse | {
     error?: string;
 });
 
@@ -70334,7 +70359,7 @@ export type TriggerApiCallWorkflowResponse = ({
     executionId: string;
 });
 
-export type TriggerApiCallWorkflowError = (ErrorResponse | unknown | {
+export type TriggerApiCallWorkflowError = (ErrorResponse | {
     error?: string;
 });
 
@@ -70359,7 +70384,9 @@ export type ListWorkflowExecutionEventsResponse = ({
     events?: Array<WorkflowExecutionEvent>;
 });
 
-export type ListWorkflowExecutionEventsError = (ErrorResponse | {
+export type ListWorkflowExecutionEventsError = (ErrorResponse | (ErrorResponse & {
+    trialAvailable?: boolean;
+}) | {
     error?: string;
 });
 
@@ -70385,7 +70412,9 @@ export type DuplicateWorkflowResponse = ({
     };
 });
 
-export type DuplicateWorkflowError = (ErrorResponse | {
+export type DuplicateWorkflowError = (ErrorResponse | (ErrorResponse & {
+    trialAvailable?: boolean;
+}) | {
     error?: string;
 });
 
@@ -70423,7 +70452,9 @@ export type ListWorkflowVersionsResponse = ({
     }>;
 });
 
-export type ListWorkflowVersionsError = (ErrorResponse | {
+export type ListWorkflowVersionsError = (ErrorResponse | (ErrorResponse & {
+    trialAvailable?: boolean;
+}) | {
     error?: string;
 });
 
@@ -70453,7 +70484,9 @@ export type GetWorkflowVersionResponse = ({
     };
 });
 
-export type GetWorkflowVersionError = (ErrorResponse | {
+export type GetWorkflowVersionError = (ErrorResponse | (ErrorResponse & {
+    trialAvailable?: boolean;
+}) | {
     error?: string;
 });
 
@@ -70478,7 +70511,9 @@ export type RestoreWorkflowVersionResponse = ({
     restoredFromVersion?: number;
 });
 
-export type RestoreWorkflowVersionError = (unknown | ErrorResponse | {
+export type RestoreWorkflowVersionError = (ErrorResponse | (ErrorResponse & {
+    trialAvailable?: boolean;
+}) | {
     error?: string;
 });
 
@@ -70499,7 +70534,7 @@ export type ListSequencesResponse = ({
     sequences?: Array<{
         id?: string;
         name?: string;
-        description?: string;
+        description?: (string) | null;
         platform?: string;
         accountId?: string;
         /**
@@ -70527,7 +70562,9 @@ export type ListSequencesResponse = ({
     };
 });
 
-export type ListSequencesError = (unknown | ErrorResponse);
+export type ListSequencesError = (ErrorResponse | (ErrorResponse & {
+    trialAvailable?: boolean;
+}));
 
 export type CreateSequenceData = {
     body: {
@@ -70569,7 +70606,7 @@ export type CreateSequenceResponse = ({
     sequence?: {
         id?: string;
         name?: string;
-        description?: string;
+        description?: (string) | null;
         platform?: string;
         status?: string;
         stepsCount?: number;
@@ -70577,7 +70614,9 @@ export type CreateSequenceResponse = ({
     };
 });
 
-export type CreateSequenceError = (unknown | ErrorResponse);
+export type CreateSequenceError = (ErrorResponse | (ErrorResponse & {
+    trialAvailable?: boolean;
+}));
 
 export type GetSequenceData = {
     path: {
@@ -70590,7 +70629,7 @@ export type GetSequenceResponse = ({
     sequence?: {
         id?: string;
         name?: string;
-        description?: string;
+        description?: (string) | null;
         platform?: string;
         accountId?: string;
         status?: 'draft' | 'active' | 'paused';
@@ -70618,7 +70657,9 @@ export type GetSequenceResponse = ({
     };
 });
 
-export type GetSequenceError = (unknown | ErrorResponse | {
+export type GetSequenceError = (ErrorResponse | (ErrorResponse & {
+    trialAvailable?: boolean;
+}) | {
     error?: string;
 });
 
@@ -70659,7 +70700,7 @@ export type UpdateSequenceResponse = ({
     sequence?: {
         id?: string;
         name?: string;
-        description?: string;
+        description?: (string) | null;
         status?: string;
         steps?: Array<{
             [key: string]: unknown;
@@ -70670,7 +70711,9 @@ export type UpdateSequenceResponse = ({
     };
 });
 
-export type UpdateSequenceError = (unknown | ErrorResponse | {
+export type UpdateSequenceError = (ErrorResponse | (ErrorResponse & {
+    trialAvailable?: boolean;
+}) | {
     error?: string;
 });
 
@@ -70680,9 +70723,13 @@ export type DeleteSequenceData = {
     };
 };
 
-export type DeleteSequenceResponse = (unknown);
+export type DeleteSequenceResponse = ({
+    success?: boolean;
+});
 
-export type DeleteSequenceError = (unknown | ErrorResponse | {
+export type DeleteSequenceError = (ErrorResponse | (ErrorResponse & {
+    trialAvailable?: boolean;
+}) | {
     error?: string;
 });
 
@@ -70700,7 +70747,9 @@ export type ActivateSequenceResponse = ({
     };
 });
 
-export type ActivateSequenceError = (unknown | ErrorResponse | {
+export type ActivateSequenceError = (ErrorResponse | (ErrorResponse & {
+    trialAvailable?: boolean;
+}) | {
     error?: string;
 });
 
@@ -70718,7 +70767,9 @@ export type PauseSequenceResponse = ({
     };
 });
 
-export type PauseSequenceError = (unknown | ErrorResponse | {
+export type PauseSequenceError = (ErrorResponse | (ErrorResponse & {
+    trialAvailable?: boolean;
+}) | {
     error?: string;
 });
 
@@ -70758,7 +70809,7 @@ export type EnrollContactsResponse = ({
     }>;
 });
 
-export type EnrollContactsError = (unknown | ErrorResponse | {
+export type EnrollContactsError = (ErrorResponse | {
     error?: string;
 });
 
@@ -70769,9 +70820,13 @@ export type UnenrollContactData = {
     };
 };
 
-export type UnenrollContactResponse = (unknown);
+export type UnenrollContactResponse = ({
+    success?: boolean;
+});
 
-export type UnenrollContactError = (unknown | ErrorResponse | {
+export type UnenrollContactError = (ErrorResponse | (ErrorResponse & {
+    trialAvailable?: boolean;
+}) | {
     error?: string;
 });
 
@@ -70810,7 +70865,9 @@ export type ListSequenceEnrollmentsResponse = ({
     };
 });
 
-export type ListSequenceEnrollmentsError = (unknown | ErrorResponse | {
+export type ListSequenceEnrollmentsError = (ErrorResponse | (ErrorResponse & {
+    trialAvailable?: boolean;
+}) | {
     error?: string;
 });
 
