@@ -14275,23 +14275,17 @@ export type EventCorrection = {
  */
 export type status39 = 'corrected' | 'not_supported' | 'failed';
 
-export type EventDestination = {
-    /**
-     * Event destination ID, used to delete it.
-     */
-    id?: string;
-    profileId?: string;
-    accountId?: string;
-    /**
-     * Platform destination (pixel, conversion action, rule, ...).
-     */
-    destinationId?: string;
-    /**
-     * Event names forwarded to this destination; null forwards every event.
-     */
-    eventNames?: Array<(string)> | null;
-    createdAt?: string;
+/**
+ * A forwarding rule: `/v1/events/destinations` and `/v1/events/forwarding-rules` answer the same rows.
+ */
+export type EventDestination = ForwardingRule;
+
+export type EventSendWarning = {
+    code?: 'no_destination' | 'consent_missing';
+    message?: string;
 };
+
+export type code3 = 'no_destination' | 'consent_missing';
 
 /**
  * A media item on a native (external/synced) post, as carried by post.external.* webhook payloads. Distinct from the richer MediaItem used for Zernio-authored posts: external items are always already-published and limited to image or video. Kept as a separate schema so the generated SDK model does not collide with MediaItem.
@@ -16895,7 +16889,7 @@ export type HubSpotSettings = {
 
 export type platform11 = 'hubspot';
 
-export type code3 = 'REQUIRED_CONTACT_PROPERTIES';
+export type code4 = 'REQUIRED_CONTACT_PROPERTIES';
 
 export type ImapConnectResult = {
     dryRun?: boolean;
@@ -18952,7 +18946,7 @@ export type LinkedInMentionIssue = {
 /**
  * Why it failed.
  */
-export type code4 = 'linkedin_mention_unresolvable' | 'linkedin_mention_requires_page_admin' | 'linkedin_mention_name_unavailable' | 'linkedin_mentions_limit_exceeded' | 'rate_limited' | 'reconnect_required' | 'temporarily_unavailable';
+export type code5 = 'linkedin_mention_unresolvable' | 'linkedin_mention_requires_page_admin' | 'linkedin_mention_name_unavailable' | 'linkedin_mentions_limit_exceeded' | 'rate_limited' | 'reconnect_required' | 'temporarily_unavailable';
 
 /**
  * LinkedIn post options.
@@ -25389,10 +25383,14 @@ export type TrackingSite = {
     status?: 'active' | 'paused' | 'removing';
     install?: {
         /**
-         * How the tag is installed. `snippet` means you paste it.
+         * How the tag is installed. `snippet` means you paste it; `googletagmanager` means it is published in a Google Tag Manager container.
          */
-        method?: 'shopify' | 'wordpress' | 'wix' | 'webflow' | 'snippet';
+        method?: 'shopify' | 'wordpress' | 'wix' | 'webflow' | 'googletagmanager' | 'snippet';
         storeAccountId?: (string) | null;
+        /**
+         * The Google Tag Manager container the tag is published in (`accounts/{id}/containers/{id}`), when installed through Tag Manager.
+         */
+        tagManagerContainer?: (string) | null;
         /**
          * The script tag to paste, already pointing at the custom subdomain once it is active.
          */
@@ -25456,6 +25454,30 @@ export type TrackingSite = {
     googleTagIds?: Array<(string)>;
     consentMode?: TrackingSiteConsentMode;
     /**
+     * `auto`: the profile's ad accounts get a forwarding rule for the site's conversions when it is set up. `manual`: only the forwarding rules you create.
+     */
+    destinationsMode?: 'auto' | 'manual';
+    /**
+     * Which amount a purchase carries as its conversion value.
+     */
+    conversionValue?: 'revenue' | 'profit';
+    /**
+     * The site's own event names, each recorded as `as` and, when `conversion` is true, stored and forwarded as a conversion.
+     */
+    customEvents?: Array<{
+        name: string;
+        as: string;
+        conversion: boolean;
+    }>;
+    /**
+     * A submitted form with an email or phone becomes a lead, besides its Lead conversion.
+     */
+    captureLeads?: boolean;
+    /**
+     * The tag turns a booking or form submission in an embedded widget (Calendly, Cal.com, HubSpot, Typeform, Jotform) into a `Schedule` or `Lead`.
+     */
+    captureWidgets?: boolean;
+    /**
      * The ad pixels the tag loads itself. In the EEA, UK and Switzerland none loads before the visitor accepts on the site's consent banner; elsewhere `consentMode` decides.
      */
     pixels?: Array<TrackingSitePixel>;
@@ -25491,11 +25513,21 @@ export type TrackingSite = {
 export type status70 = 'active' | 'paused' | 'removing';
 
 /**
- * How the tag is installed. `snippet` means you paste it.
+ * How the tag is installed. `snippet` means you paste it; `googletagmanager` means it is published in a Google Tag Manager container.
  */
-export type method7 = 'shopify' | 'wordpress' | 'wix' | 'webflow' | 'snippet';
+export type method7 = 'shopify' | 'wordpress' | 'wix' | 'webflow' | 'googletagmanager' | 'snippet';
 
 export type type34 = 'CNAME';
+
+/**
+ * `auto`: the profile's ad accounts get a forwarding rule for the site's conversions when it is set up. `manual`: only the forwarding rules you create.
+ */
+export type destinationsMode = 'auto' | 'manual';
+
+/**
+ * Which amount a purchase carries as its conversion value.
+ */
+export type conversionValue = 'revenue' | 'profit';
 
 /**
  * How a visitor with no consent signal is treated. `eu_opt_in` (default): no consent in the EU, UK and other countries that require it, consent elsewhere. `opt_in`: no consent anywhere. `opt_out`: consent everywhere.
@@ -28812,7 +28844,7 @@ export type event27 = 'balance.empty';
 /**
  * The 402 code pay-per-use calls get until the balance is funded. `usage_limit_reached` when the auto top-up monthly limit is what keeps it at $0.
  */
-export type code5 = 'insufficient_balance' | 'usage_limit_reached';
+export type code6 = 'insufficient_balance' | 'usage_limit_reached';
 
 export type WebhookPayloadBalanceLow = {
     /**
@@ -33960,7 +33992,7 @@ export type WhatsAppConnectWarning = {
     message: string;
 };
 
-export type code6 = 'WHATSAPP_NUMBER_LIVE_ON_ANOTHER_APP';
+export type code7 = 'WHATSAPP_NUMBER_LIVE_ON_ANOTHER_APP';
 
 export type WhatsAppContactIdentity = {
     /**
@@ -34201,7 +34233,7 @@ export type WhatsAppTemplateLookupError = {
 
 export type type43 = 'platform_error';
 
-export type code7 = 'platform_api_error';
+export type code8 = 'platform_api_error';
 
 export type phase = 'template_lookup';
 
@@ -89568,10 +89600,7 @@ export type SendEventsResponse = ({
      * - `no_destination`: no forwarding rule took the events, so they were stored but sent to no platform.
      * - `consent_missing`: events whose visitor is in the EEA, UK or Switzerland were not sent to some platforms because the request does not grant consent. Send `consent.adUserData` "GRANTED" (`consent.analyticsStorage` for Google Analytics), on the request or on each event, when the visitor agreed.
      */
-    warnings?: Array<{
-        code?: 'no_destination' | 'consent_missing';
-        message?: string;
-    }>;
+    warnings?: Array<EventSendWarning>;
     destinations?: Array<{
         accountId?: string;
         destinationId?: string;
@@ -89628,6 +89657,27 @@ export type SendEventsResponse = ({
              * - `batch_rejected`: Google did not name this event, but its resend without the named events failed too. `message` is that resend's error.
              */
             scope?: 'event' | 'batch' | 'batch_rejected';
+            /**
+             * True when the platform refused the event only for now (busy, down, rate-limited); such an event is queued again when `retryingEventIds` names it.
+             */
+            transient?: boolean;
+            /**
+             * The platform's own error object, as it sent it (Meta).
+             */
+            platformError?: {
+                [key: string]: unknown;
+            };
+        }>;
+        /**
+         * Events refused only for now that were queued again on their own; their outcome shows on GET /v1/events/{eventId}.
+         */
+        retryingEventIds?: Array<(string)>;
+        /**
+         * Google Ads only: requests Google accepted to process later, with the events of each. Their final outcome shows on GET /v1/events/{eventId}.
+         */
+        processingRequests?: Array<{
+            requestId?: string;
+            eventIds?: Array<(string)>;
         }>;
         /**
          * Set when the destination could not be reached at all (account disconnected, unsupported platform, platform error).
@@ -89664,6 +89714,10 @@ export type SendEventsResponse = ({
      * Always `null`: requests with a test code send now and answer 200.
      */
     testCode?: (string) | null;
+    /**
+     * Left out when there is nothing to warn about; see the 200 answer.
+     */
+    warnings?: Array<EventSendWarning>;
 });
 
 export type SendEventsError = (ErrorResponse | {
@@ -89709,7 +89763,9 @@ export type GetConversionPathsResponse = ({
     }>;
 });
 
-export type GetConversionPathsError = (ErrorResponse);
+export type GetConversionPathsError = (ErrorResponse | {
+    error?: string;
+});
 
 export type GetSurveyAnswersData = {
     query: {
@@ -89768,7 +89824,9 @@ export type GetSurveyAnswersResponse = ({
     } | null;
 });
 
-export type GetSurveyAnswersError = (ErrorResponse);
+export type GetSurveyAnswersError = (ErrorResponse | {
+    error?: string;
+});
 
 export type GetLtvCohortsData = {
     query: {
@@ -89802,7 +89860,9 @@ export type GetLtvCohortsResponse = ({
     }>;
 });
 
-export type GetLtvCohortsError = (ErrorResponse);
+export type GetLtvCohortsError = (ErrorResponse | {
+    error?: string;
+});
 
 export type GetEventsAccuracyData = {
     query?: {
@@ -89901,7 +89961,9 @@ export type GetEventsAccuracyResponse = ({
     }>;
 });
 
-export type GetEventsAccuracyError = (ErrorResponse | unknown);
+export type GetEventsAccuracyError = (ErrorResponse | {
+    error?: string;
+});
 
 export type GetEventsOverviewData = {
     query?: {
@@ -90810,6 +90872,39 @@ export type UpdateTrackingSiteData = {
          */
         domains?: Array<(string)>;
         consentMode?: TrackingSiteConsentMode;
+        /**
+         * `auto`: the profile's ad accounts get a forwarding rule for the site's conversions when it is set up. `manual`: only the forwarding rules you create.
+         */
+        destinationsMode?: 'auto' | 'manual';
+        /**
+         * Which amount a purchase carries as its conversion value.
+         */
+        conversionValue?: 'revenue' | 'profit';
+        /**
+         * Up to 50, names unique ignoring case. `null` or `[]` removes them.
+         */
+        customEvents?: Array<{
+            /**
+             * The event name the site sends.
+             */
+            name: string;
+            /**
+             * The name it is recorded as, such as `Schedule`.
+             */
+            as: string;
+            /**
+             * Store and forward it as a conversion.
+             */
+            conversion: boolean;
+        }> | null;
+        /**
+         * Turn a submitted form with an email or phone into a lead, besides its Lead conversion.
+         */
+        captureLeads?: boolean;
+        /**
+         * Turn a booking or form submission in an embedded widget (Calendly, Cal.com, HubSpot, Typeform, Jotform) into a `Schedule` or `Lead`.
+         */
+        captureWidgets?: boolean;
         /**
          * A subdomain of one of the site's domains, never the domain itself. `null` removes it.
          */
