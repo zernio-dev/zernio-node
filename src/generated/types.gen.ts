@@ -75432,6 +75432,14 @@ export type BulkUpdateAdCampaignStatusResponse = ({
          */
         platformCampaignStatus?: (string) | null;
         error?: string;
+        /**
+         * Stable machine-readable reason for `error`, present on failed rows: `rate_limited` when the platform throttled the change, `not_found`, `reconnect_required`, `platform_api_error`, or `update_failed` when no finer code applies. New values may be added.
+         */
+        errorCode?: string;
+        /**
+         * Seconds to wait before resending this row. Present on throttled rows (`errorCode: rate_limited`) and other retryable failures.
+         */
+        retryAfterSeconds?: number;
     }>;
 } | {
     change: StagedAdChange;

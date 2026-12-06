@@ -17341,7 +17341,9 @@ export const editCampaignNegativeKeywords = <ThrowOnError extends boolean = fals
  * Pause or resume many campaigns
  * Pauses or resumes up to 50 campaigns in one call, with a separate result per campaign so one failure does not block the rest.
  *
- * Each campaign is updated concurrently, and the response contains a per-campaign result so a single bad row does not fail the whole batch.
+ * Campaigns are updated concurrently, at most 3 at a time per ad account within one request, and the response contains a per-campaign result so a single bad row does not fail the whole batch.
+ *
+ * A row the platform throttled has `errorCode: rate_limited` and `retryAfterSeconds`: resend only the failed rows after that wait.
  *
  * Each campaign is read, written and re-read exactly as PUT /v1/ads/campaigns/{campaignId}/status describes: only the campaign's own switch is written, never its ad sets' or ads' (The Trade Desk excepted: pausing switches off its ad groups and resuming answers 422).
  *
