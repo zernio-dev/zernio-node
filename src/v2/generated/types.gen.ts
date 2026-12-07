@@ -123714,7 +123714,7 @@ export type ListConversionsData = {
          */
         cursor?: string;
         /**
-         * An ads account (Meta, Google Ads and every other conversion destination) or a WhatsApp account.
+         * An ads account (Meta, Google Ads and every other conversion destination), a WhatsApp account, or a Facebook Page or Instagram account (Facebook Login) sending Messenger or Instagram Direct events to its own dataset.
          */
         accountId: string;
     };
@@ -123831,7 +123831,7 @@ export type ListConversionsResponse = ListConversionsResponses[keyof ListConvers
 export type CreateConversionsData = {
     body: {
         /**
-         * An ads account (Meta, Google Ads and every other conversion destination) or a WhatsApp account.
+         * An ads account (Meta, Google Ads and every other conversion destination), a WhatsApp account, or a Facebook Page or Instagram account (Facebook Login) sending Messenger or Instagram Direct events to its own dataset.
          */
         accountId: string;
         /**
@@ -124321,7 +124321,7 @@ export type ListTrackingDestinationsErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `ads_connection_required`, `invalid_field_value`, `platform_api_error`.
+     * Error codes: `ads_connection_required`, `invalid_field_value`, `platform_api_error`, `platform_not_supported`.
      */
     422: _Error;
     /**
@@ -124403,7 +124403,7 @@ export type CreateTrackingDestinationData = {
          */
         connectionId?: string;
         /**
-         * Gets or creates the Meta dataset of this WhatsApp account or Facebook Page. Takes no other field.
+         * Gets or creates the Meta dataset of this WhatsApp account, Facebook Page, or Instagram account (connected through Facebook Login, with instagram_manage_events granted; its dataset takes its Instagram Direct conversion events). Takes no other field.
          */
         accountId?: string;
         name?: string;
@@ -124461,7 +124461,7 @@ export type CreateTrackingDestinationErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -124497,7 +124497,7 @@ export type CreateTrackingDestinationErrors = {
     /**
      * Bad gateway: the platform behind this request answered with an error.
      *
-     * Error codes: `internal_error`.
+     * Error codes: `internal_error`, `platform_api_error`.
      */
     502: _Error;
     /**
@@ -124543,7 +124543,7 @@ export type CreateTrackingDestinationResponses = {
         adAccountId: string | null;
         platformAdAccountId: string | null;
         /**
-         * False when the WhatsApp account already had a dataset, which is answered as it is. Always true for an ad account. Always false for a Facebook Page: Meta answers the Page dataset, made on the first call, without saying whether it existed.
+         * False when the WhatsApp account already had a dataset, which is answered as it is. Always true for an ad account. Always false for a Facebook Page or an Instagram account: Meta answers their dataset, made on the first call, without saying whether it existed.
          */
         created: boolean;
     };
@@ -124571,7 +124571,7 @@ export type CreateTrackingDestinationResponses = {
         adAccountId: string | null;
         platformAdAccountId: string | null;
         /**
-         * False when the WhatsApp account already had a dataset, which is answered as it is. Always true for an ad account. Always false for a Facebook Page: Meta answers the Page dataset, made on the first call, without saying whether it existed.
+         * False when the WhatsApp account already had a dataset, which is answered as it is. Always true for an ad account. Always false for a Facebook Page or an Instagram account: Meta answers their dataset, made on the first call, without saying whether it existed.
          */
         created: boolean;
     };
