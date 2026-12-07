@@ -19520,7 +19520,7 @@ export type status51 = 'pending' | 'approved' | 'rejected' | 'paused';
 export type stage2 = 'checking' | 'staff_review' | 'passed' | 'not_passed' | 'paused';
 
 /**
- * The workspace's application for ad accounts by Zernio (Zernio-managed ad accounts), as the applicant sees it.
+ * One business's application for ad accounts by Zernio (Zernio-managed ad accounts), as the applicant sees it. A workspace (an agency, or a platform for its customers) holds one per business.
  */
 export type ManagedAdsEnrollment = {
     id: string;
@@ -19624,6 +19624,10 @@ export type ManagedAdsEnrollment = {
     decisionReason: (string) | null;
     decidedAt: (string) | null;
     createdAt: string;
+    /**
+     * The profile the business is linked to, if any. Set when the business applies (`profileId`).
+     */
+    profileId?: (string) | null;
 };
 
 /**
@@ -21066,6 +21070,10 @@ export type OpenedManagedAdAccount = {
          */
         id: string;
         /**
+         * The business (application) the account was opened for.
+         */
+        enrollmentId?: (string) | null;
+        /**
          * The ads account id to use with the other ads endpoints. Null until the account is open.
          */
         accountId: (string) | null;
@@ -21124,6 +21132,10 @@ export type OpenedManagedAdAccount = {
      */
     message?: string;
     enrollment?: {
+        /**
+         * The business's application the account waits for. Null before applying.
+         */
+        id?: (string) | null;
         /**
          * The application's status, null before applying.
          */
@@ -45703,9 +45715,13 @@ export type CreateZernioManagedAdAccountData = {
          */
         timeZone: string;
         /**
-         * The legal name of the business the ads are for.
+         * The business the account is for: the `id` of one of the workspace's applications (`GET /v1/ads/managed/enrollment`, `enrollments`). Optional when the workspace has one business.
          */
-        customerLegalName: string;
+        enrollmentId?: string;
+        /**
+         * The legal name of the business the ads are for. Without `enrollmentId`, it picks the business whose legal name matches exactly (case, punctuation and legal suffix aside). Required before the workspace has applied.
+         */
+        customerLegalName?: string;
         /**
          * The account's name.
          */
@@ -85068,8 +85084,13 @@ export type GetManagedAdsEnrollmentResponse = ({
      * Null until the workspace applies.
      */
     enrollment: (ManagedAdsEnrollment | null);
+    enrollments: Array<ManagedAdsEnrollment>;
     googleVerifications: Array<{
         managedAdAccountId: string;
+        /**
+         * The business the account was opened for: Google verifies that business.
+         */
+        enrollmentId?: (string) | null;
         name: string;
         /**
          * The Google Ads customer id.
@@ -85118,6 +85139,10 @@ export type CreateManagedAdsEnrollmentData = {
          * Who applies: a `business`, or an `individual` (a sole trader, for example).
          */
         entityType?: 'business' | 'individual';
+        /**
+         * A profile of the workspace to link the business to (404 when it is not one).
+         */
+        profileId?: string;
         /**
          * The business's registered name, or the person's full legal name with `entityType: individual`.
          */
@@ -85223,6 +85248,10 @@ export type CreateManagedAdsEnrollmentError = (ErrorResponse | {
 
 export type UpdateManagedAdsEnrollmentData = {
     body: {
+        /**
+         * Which business, when several wait (the `id` from `GET /v1/ads/managed/enrollment`, `enrollments`). Optional with one.
+         */
+        enrollmentId?: string;
         registeredAddress?: string;
         /**
          * The `documentKey` of an uploaded company registration document.
@@ -85249,6 +85278,10 @@ export type VerifyManagedAdsContactEmailData = {
          * The 6 digits from the confirmation email.
          */
         code: string;
+        /**
+         * Which business, when several wait (the `id` from `GET /v1/ads/managed/enrollment`, `enrollments`). Optional with one.
+         */
+        enrollmentId?: string;
     };
 };
 
@@ -85259,6 +85292,15 @@ export type VerifyManagedAdsContactEmailResponse = ({
 export type VerifyManagedAdsContactEmailError = (ErrorResponse | {
     error?: string;
 } | (ErrorResponse | ApiKeyRateLimitError));
+
+export type ResendManagedAdsVerificationData = {
+    body?: {
+        /**
+         * Which business, when several wait (the `id` from `GET /v1/ads/managed/enrollment`, `enrollments`). Optional with one.
+         */
+        enrollmentId?: string;
+    };
+};
 
 export type ResendManagedAdsVerificationResponse = ({
     enrollment: ManagedAdsEnrollment;
@@ -85271,6 +85313,10 @@ export type ResendManagedAdsVerificationError = (ErrorResponse | {
 export type ChangeManagedAdsContactEmailData = {
     body: {
         contactEmail: string;
+        /**
+         * Which business, when several wait (the `id` from `GET /v1/ads/managed/enrollment`, `enrollments`). Optional with one.
+         */
+        enrollmentId?: string;
     };
 };
 
@@ -85648,6 +85694,10 @@ export type GetAdBudgetResponse = ({
      */
     id: string;
     /**
+     * The business (application) the account was opened for.
+     */
+    enrollmentId?: (string) | null;
+    /**
      * The ads account id to use with the other ads endpoints. Null until the account is open, and once it is closed.
      */
     accountId: (string) | null;
@@ -85740,6 +85790,10 @@ export type GetAdSpendStatementResponse = ({
     feeCents: number;
     accounts: Array<{
         managedAdAccountId: string;
+        /**
+         * The business the account was opened for.
+         */
+        enrollmentId: (string) | null;
         spendCents: number;
         feeCents: number;
         days: Array<{
@@ -85758,6 +85812,19 @@ export type GetAdSpendStatementResponse = ({
              */
             heldSpendCents?: number;
         }>;
+    }>;
+    /**
+     * The same charges added up per business (application): one balance pays for every business of the workspace.
+     */
+    businesses: Array<{
+        /**
+         * Null for accounts that name no business.
+         */
+        enrollmentId: (string) | null;
+        legalName: (string) | null;
+        spendCents: number;
+        feeCents: number;
+        managedAdAccountIds: Array<(string)>;
     }>;
     /**
      * Only with `currency: usd`.

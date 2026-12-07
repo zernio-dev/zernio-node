@@ -4462,6 +4462,423 @@ export type AdChangeFailedWebhook = {
     dataTruncated?: true;
 };
 
+export type ManagedBusiness = {
+    /**
+     * The business's id: enrollmentId when opening an ad account by Zernio for it.
+     */
+    id: string;
+    /**
+     * awaiting_email_verification until the code emailed to contactEmail is confirmed; then approved when the checks passed, or pending while Zernio reviews it. rejected gives decisionReason.
+     */
+    status: 'awaiting_email_verification' | 'pending' | 'approved' | 'rejected';
+    /**
+     * While pending: automatic (minutes) or person (about a business day). Null once decided.
+     */
+    review: ('automatic' | 'person') | null;
+    /**
+     * The profile the business is linked to, if any.
+     */
+    profileId: string | null;
+    entityType: 'business' | 'individual';
+    /**
+     * True when the applicant verifies their own identity at Google through a client link Zernio shares.
+     */
+    verifiesWithGoogle: boolean;
+    legalName: string;
+    website: string;
+    industry: string;
+    vatId: string;
+    country: string;
+    currency: string;
+    contactName: string;
+    contactEmail: string;
+    contactEmailVerified: boolean;
+    contactEmailVerificationSentAt: string | null;
+    contactEmailVerificationExpiresAt: string | null;
+    contactPhone: string | null;
+    registeredAddress: string | null;
+    registrationDocumentUploaded: boolean;
+    representativeIdUploaded: boolean;
+    /**
+     * The Zernio fee on media spend, in basis points (500 = 5%).
+     */
+    feeBps: number;
+    feeAcceptedAt: string;
+    decisionReason: string | null;
+    decidedAt: string | null;
+    createdAt: string;
+};
+
+export type OpenedManagedAdAccount = {
+    state: 'open';
+    account: {
+        /**
+         * The account by Zernio's id.
+         */
+        id: string;
+        /**
+         * The business the account advertises for.
+         */
+        enrollmentId: string | null;
+        /**
+         * The ads connection's account id once the account is open; null until then.
+         */
+        accountId: string | null;
+        platform: 'metaads' | 'googleads';
+        /**
+         * The network's ad account id (act_<n> on Meta); null until the network confirms the account.
+         */
+        adAccountId: string | null;
+        name: string;
+        status: 'requested' | 'provisioning' | 'active' | 'paused_budget' | 'paused_policy' | 'paused_customer' | 'suspended' | 'settling' | 'closed' | 'failed';
+        currency: string;
+        timeZone: string;
+        /**
+         * The Zernio fee on media spend, in basis points (500 = 5%).
+         */
+        feeBps: number;
+        createdAt: string;
+        /**
+         * The account's Page step on Meta; status none until a Meta account is open.
+         */
+        pageConnection: {
+            status: 'none' | 'pending' | 'approved' | 'failed';
+            pageId: string | null;
+            instagramAccountId: string | null;
+            waitingFor: ('facebook_permission' | 'business_settings_approval' | 'page_portfolio') | null;
+            nextAction: ({
+                type: 'reconnect_facebook';
+                accountId: string;
+                connect: string;
+            } | {
+                type: 'approve_in_business_settings';
+                url: string;
+            } | {
+                type: 'add_page_to_business_portfolio';
+                url: string;
+            } | {
+                type: 'create_business_portfolio';
+                request: string;
+                consent: string;
+                fallbackUrl: string;
+            }) | null;
+            failureReason: string | null;
+            approvedAt: string | null;
+            checkedAt: string | null;
+            pickedAutomatically: boolean;
+        };
+    };
+    managedByZernio: boolean;
+    /**
+     * The conversions the profile already forwards, connected to the new account.
+     */
+    conversions?: {
+        state: 'connected';
+        automatic: boolean;
+        destinations: Array<{
+            destinationId: string;
+            eventNames: Array<string> | null;
+        }>;
+        missedEvents?: Array<{
+            eventName: string;
+            reason: string;
+        }>;
+    } | {
+        state: 'needs_tag';
+    } | {
+        state: 'not_connected';
+        reason: string;
+    };
+} | {
+    state: 'requested';
+    account: {
+        /**
+         * The account by Zernio's id.
+         */
+        id: string;
+        /**
+         * The business the account advertises for.
+         */
+        enrollmentId: string | null;
+        /**
+         * The ads connection's account id once the account is open; null until then.
+         */
+        accountId: string | null;
+        platform: 'metaads' | 'googleads';
+        /**
+         * The network's ad account id (act_<n> on Meta); null until the network confirms the account.
+         */
+        adAccountId: string | null;
+        name: string;
+        status: 'requested' | 'provisioning' | 'active' | 'paused_budget' | 'paused_policy' | 'paused_customer' | 'suspended' | 'settling' | 'closed' | 'failed';
+        currency: string;
+        timeZone: string;
+        /**
+         * The Zernio fee on media spend, in basis points (500 = 5%).
+         */
+        feeBps: number;
+        createdAt: string;
+        /**
+         * The account's Page step on Meta; status none until a Meta account is open.
+         */
+        pageConnection: {
+            status: 'none' | 'pending' | 'approved' | 'failed';
+            pageId: string | null;
+            instagramAccountId: string | null;
+            waitingFor: ('facebook_permission' | 'business_settings_approval' | 'page_portfolio') | null;
+            nextAction: ({
+                type: 'reconnect_facebook';
+                accountId: string;
+                connect: string;
+            } | {
+                type: 'approve_in_business_settings';
+                url: string;
+            } | {
+                type: 'add_page_to_business_portfolio';
+                url: string;
+            } | {
+                type: 'create_business_portfolio';
+                request: string;
+                consent: string;
+                fallbackUrl: string;
+            }) | null;
+            failureReason: string | null;
+            approvedAt: string | null;
+            checkedAt: string | null;
+            pickedAutomatically: boolean;
+        };
+    };
+    /**
+     * enrollment: the business's application; capacity: room at the network; provisioning: the account's creation.
+     */
+    waitingFor: 'enrollment' | 'capacity' | 'provisioning';
+    takingLonger: boolean;
+    /**
+     * The sentence to show the customer.
+     */
+    message: string;
+    enrollment: {
+        /**
+         * The business the account waits for.
+         */
+        id: string | null;
+        status: string | null;
+        apply: string;
+    };
+    managedByZernio: boolean;
+};
+
+export type ManagedAdBudget = {
+    state: 'not_enrolled' | 'in_review' | 'rejected' | 'active' | 'low' | 'empty' | 'paused';
+    currency: string;
+    /**
+     * The balance available, in cents. Negative while something is owed.
+     */
+    balanceCents: number;
+    /**
+     * What the balance is below zero (usually ad spend reported late); the next top-up pays it first. 0 when nothing is owed.
+     */
+    owedCents: number;
+    owedExplanation: string | null;
+    /**
+     * The whole balance, as Billing shows it. Absent before billing is set up.
+     */
+    totalBalanceCents?: number;
+    /**
+     * Promo and bonus credit in totalBalanceCents. Ad spend never uses it.
+     */
+    creditCents?: number;
+    internalBilling?: boolean;
+    adsEverSpent?: boolean;
+    /**
+     * Only while owedCents is above 0: how much of what is owed is ad spend and how much other usage.
+     */
+    negativeBreakdown?: {
+        adSpendCents: number;
+        otherUsageCents: number;
+    };
+    /**
+     * The Zernio fee on media spend, in basis points (500 = 5%).
+     */
+    feeBps: number;
+    spendTodayCents: number;
+    feeTodayCents: number;
+    spendMonthCents: number;
+    feeMonthCents: number;
+    /**
+     * Whole days of spend the balance covers at the last 7 days' rate. Null without spend.
+     */
+    runwayDays: number | null;
+    paceCentsPerDay?: number;
+    lowBalance: ('low' | 'critical') | null;
+    runsAboveCents: number | null;
+    resumesAboveCents: number | null;
+    fullSpeedAboveCents: number | null;
+    firstAdRunsAboveCents?: number | null;
+    liveDailyBudgetCents: number;
+    enrollment: {
+        status: 'awaiting_email_verification' | 'pending' | 'approved' | 'rejected';
+        reason: string | null;
+        legalName: string;
+        feeAcceptedAt: string;
+        review: ('automatic' | 'person') | null;
+    } | null;
+    /**
+     * Only accounts in profiles the caller sees; the totals are the workspace's.
+     */
+    accounts: Array<{
+        /**
+         * The ad account by Zernio's id (managedAdAccountId).
+         */
+        id: string;
+        /**
+         * The business (application) the account was opened for.
+         */
+        enrollmentId: string | null;
+        /**
+         * The ads account id to use with the other ads operations. Null until the account is open, and once it is closed.
+         */
+        accountId: string | null;
+        profileId: string | null;
+        platform: 'metaads' | 'googleads';
+        name: string;
+        platformAdAccountId: string | null;
+        /**
+         * The account's stored status, such as requested, provisioning, active, paused_budget, paused_customer, suspended, settling, closed or failed.
+         */
+        status: string;
+        /**
+         * Why the account is not delivering, with the sentence to show. Null while it may deliver.
+         */
+        pause: {
+            reason: 'budget' | 'monthly_limit' | 'charge_failed' | 'policy' | 'paused_by_you' | 'paused_by_api' | 'suspended' | 'verification_deadline' | 'verification_failed';
+            message: string;
+        } | null;
+        /**
+         * Your own monthly cap on the account, in cents. Null when none.
+         */
+        monthlyCapCents: number | null;
+        /**
+         * The account's media spend charged this calendar month (UTC), in cents.
+         */
+        spendMonthCents: number;
+        /**
+         * When Zernio last switched the account's campaigns back on after a pause.
+         */
+        resumedAt: string | null;
+        /**
+         * When the account was asked for.
+         */
+        createdAt: string;
+        /**
+         * Where the account's conversion tracking stands. Null unless state is open or paused, or when it could not be read.
+         */
+        conversions: ({
+            state: 'connected';
+            automatic: boolean;
+            destinations: Array<{
+                destinationId: string;
+                eventNames: Array<string> | null;
+            }>;
+        } | {
+            state: 'needs_tag';
+        } | {
+            state: 'not_connected';
+            reason: string;
+        }) | null;
+        /**
+         * Google: while Zernio runs the account's campaign budgets below your own for the balance, the daily totals in cents. Null while they run at your amounts.
+         */
+        dailyBudgetLimit: {
+            appliedCents: number;
+            requestedCents: number;
+        } | null;
+        /**
+         * Zernio is switching the account back on (switching_on) or off (switching_off). Set until the network confirms, a minute at most; read the budget again until it is null.
+         */
+        transition: ('switching_on' | 'switching_off') | null;
+        state: 'requested' | 'open' | 'failed' | 'paused' | 'suspended' | 'settling' | 'closed';
+        waitingFor: ('enrollment' | 'capacity' | 'provisioning') | null;
+        reason: string | null;
+        message: string | null;
+        takingLonger: boolean;
+        platformStatus: string | null;
+        settlesAt: string | null;
+        closesUnusedAt: string | null;
+        canKeep: boolean;
+        canPause: boolean;
+        canResume: boolean;
+    }>;
+};
+
+export type ManagedAdSpendStatement = {
+    currency: 'usd' | 'eur';
+    from: string;
+    to: string;
+    /**
+     * The Zernio fee on media spend, in basis points.
+     */
+    feeBps: number;
+    /**
+     * Media spend charged in the period.
+     */
+    spendCents: number;
+    /**
+     * Zernio fee charged in the period.
+     */
+    feeCents: number;
+    accounts: Array<{
+        managedAdAccountId: string;
+        /**
+         * The business the account was opened for.
+         */
+        enrollmentId: string | null;
+        spendCents: number;
+        feeCents: number;
+        days: Array<{
+            /**
+             * The account's local day the charge is for (YYYY-MM-DD).
+             */
+            day: string;
+            spendCents: number;
+            feeCents: number;
+            /**
+             * True once the charge will not move; false while a true-up may still adjust it.
+             */
+            final: boolean;
+            /**
+             * Google: cost Google served that day above what it bills. Google covers it, so it is never charged to the balance.
+             */
+            heldSpendCents?: number;
+        }>;
+    }>;
+    /**
+     * The same charges added up per business: one balance pays for every business of the workspace.
+     */
+    businesses: Array<{
+        /**
+         * Null for accounts that name no business.
+         */
+        enrollmentId: string | null;
+        legalName: string | null;
+        spendCents: number;
+        feeCents: number;
+        managedAdAccountIds: Array<string>;
+    }>;
+    /**
+     * Only with currency usd.
+     */
+    owedCurrency?: 'usd';
+    /**
+     * Only with currency usd: what the balance is below zero now.
+     */
+    owedCents?: number;
+    /**
+     * Only with currency usd: the sentence to show while something is owed.
+     */
+    owedExplanation?: string | null;
+};
+
 export type AdChange = {
     id: string;
     object: 'ad_change';
@@ -24605,6 +25022,435 @@ export type ListGoogleBusinessCategoryAttributeMetadataResponses = {
 };
 
 export type ListGoogleBusinessCategoryAttributeMetadataResponse = ListGoogleBusinessCategoryAttributeMetadataResponses[keyof ListGoogleBusinessCategoryAttributeMetadataResponses];
+
+export type ListManagedBusinessesData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Rows per page, 1 to 100. Defaults to 50.
+         */
+        limit?: number;
+        /**
+         * pagination.nextCursor of the previous page, sent with the same query.
+         */
+        cursor?: string;
+        /**
+         * Only the businesses linked to this profile.
+         */
+        profileId?: string;
+    };
+    url: '/ads/managed-businesses';
+};
+
+export type ListManagedBusinessesErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type ListManagedBusinessesError = ListManagedBusinessesErrors[keyof ListManagedBusinessesErrors];
+
+export type ListManagedBusinessesResponses = {
+    /**
+     * Success
+     */
+    200: {
+        data: Array<ManagedBusiness>;
+        pagination: {
+            /**
+             * Send it as cursor, with the same query, to read the next page; null on the last page. To go back, send again a cursor received earlier: it reads from that point. Cursors do not expire, except where the list says so (changedSince) and where a list relays a platform cursor the platform expires.
+             */
+            nextCursor: string | null;
+            hasMore: boolean;
+        };
+    };
+};
+
+export type ListManagedBusinessesResponse = ListManagedBusinessesResponses[keyof ListManagedBusinessesResponses];
+
+export type CreateManagedBusinessData = {
+    body: {
+        entityType?: 'business' | 'individual';
+        legalName: string;
+        website: string;
+        industry: 'ecommerce' | 'software' | 'agency' | 'professional_services' | 'education' | 'hospitality' | 'local_services' | 'media' | 'real_estate' | 'nonprofit' | 'other' | 'crypto' | 'gambling' | 'finance' | 'health' | 'weight_loss' | 'political' | 'dating' | 'adult' | 'weapons' | 'tobacco';
+        vatId?: string;
+        country: string;
+        currency?: 'USD';
+        contactName: string;
+        contactEmail: string;
+        contactPhone?: string;
+        registeredAddress?: string;
+        registrationDocumentKey?: string;
+        brandName?: string;
+        applyingFor?: 'own' | 'client';
+        clientNote?: string;
+        acceptFee: true;
+        profileId?: string;
+    };
+    headers: {
+        'idempotency-key': string;
+    };
+    path?: never;
+    query?: never;
+    url: '/ads/managed-businesses';
+};
+
+export type CreateManagedBusinessErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type CreateManagedBusinessError = CreateManagedBusinessErrors[keyof CreateManagedBusinessErrors];
+
+export type CreateManagedBusinessResponses = {
+    /**
+     * Success
+     */
+    201: ManagedBusiness;
+};
+
+export type CreateManagedBusinessResponse = CreateManagedBusinessResponses[keyof CreateManagedBusinessResponses];
+
+export type GetManagedBusinessData = {
+    body?: never;
+    path: {
+        /**
+         * The business's id, as the businesses list returns it.
+         */
+        enrollmentId: string;
+    };
+    query?: never;
+    url: '/ads/managed-businesses/{enrollmentId}';
+};
+
+export type GetManagedBusinessErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type GetManagedBusinessError = GetManagedBusinessErrors[keyof GetManagedBusinessErrors];
+
+export type GetManagedBusinessResponses = {
+    /**
+     * Success
+     */
+    200: ManagedBusiness;
+};
+
+export type GetManagedBusinessResponse = GetManagedBusinessResponses[keyof GetManagedBusinessResponses];
+
+export type UpdateManagedBusinessData = {
+    body: {
+        profileId?: string | null;
+        registeredAddress?: string;
+        registrationDocumentKey?: string;
+        representativeIdDocumentKey?: string;
+    };
+    path: {
+        /**
+         * The business's id, as the businesses list returns it.
+         */
+        enrollmentId: string;
+    };
+    query?: never;
+    url: '/ads/managed-businesses/{enrollmentId}';
+};
+
+export type UpdateManagedBusinessErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type UpdateManagedBusinessError = UpdateManagedBusinessErrors[keyof UpdateManagedBusinessErrors];
+
+export type UpdateManagedBusinessResponses = {
+    /**
+     * Success
+     */
+    200: ManagedBusiness;
+};
+
+export type UpdateManagedBusinessResponse = UpdateManagedBusinessResponses[keyof UpdateManagedBusinessResponses];
+
+export type ConfirmManagedBusinessEmailData = {
+    body: {
+        /**
+         * The 6-digit code emailed to the business's contact email.
+         */
+        code: string;
+    };
+    path: {
+        /**
+         * The business's id, as the businesses list returns it.
+         */
+        enrollmentId: string;
+    };
+    query?: never;
+    url: '/ads/managed-businesses/{enrollmentId}/verify-email';
+};
+
+export type ConfirmManagedBusinessEmailErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type ConfirmManagedBusinessEmailError = ConfirmManagedBusinessEmailErrors[keyof ConfirmManagedBusinessEmailErrors];
+
+export type ConfirmManagedBusinessEmailResponses = {
+    /**
+     * Success
+     */
+    200: ManagedBusiness;
+};
+
+export type ConfirmManagedBusinessEmailResponse = ConfirmManagedBusinessEmailResponses[keyof ConfirmManagedBusinessEmailResponses];
+
+export type ResendManagedBusinessEmailCodeData = {
+    body?: never;
+    path: {
+        /**
+         * The business's id, as the businesses list returns it.
+         */
+        enrollmentId: string;
+    };
+    query?: never;
+    url: '/ads/managed-businesses/{enrollmentId}/resend-verification';
+};
+
+export type ResendManagedBusinessEmailCodeErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type ResendManagedBusinessEmailCodeError = ResendManagedBusinessEmailCodeErrors[keyof ResendManagedBusinessEmailCodeErrors];
+
+export type ResendManagedBusinessEmailCodeResponses = {
+    /**
+     * Success
+     */
+    200: ManagedBusiness;
+};
+
+export type ResendManagedBusinessEmailCodeResponse = ResendManagedBusinessEmailCodeResponses[keyof ResendManagedBusinessEmailCodeResponses];
+
+export type ChangeManagedBusinessContactEmailData = {
+    body: {
+        /**
+         * The new contact email, on the business's website domain to approve automatically.
+         */
+        contactEmail: string;
+    };
+    path: {
+        /**
+         * The business's id, as the businesses list returns it.
+         */
+        enrollmentId: string;
+    };
+    query?: never;
+    url: '/ads/managed-businesses/{enrollmentId}/contact-email';
+};
+
+export type ChangeManagedBusinessContactEmailErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type ChangeManagedBusinessContactEmailError = ChangeManagedBusinessContactEmailErrors[keyof ChangeManagedBusinessContactEmailErrors];
+
+export type ChangeManagedBusinessContactEmailResponses = {
+    /**
+     * Success
+     */
+    200: ManagedBusiness;
+};
+
+export type ChangeManagedBusinessContactEmailResponse = ChangeManagedBusinessContactEmailResponses[keyof ChangeManagedBusinessContactEmailResponses];
+
+export type AnswerManagedBusinessInfoRequestData = {
+    body: {
+        /**
+         * The answer to the review's question.
+         */
+        answer: string;
+        /**
+         * The question answered (`infoRequest.id`); an answer to a question since replaced answers 409.
+         */
+        requestId?: string;
+    };
+    path: {
+        /**
+         * The business's id, as the businesses list returns it.
+         */
+        enrollmentId: string;
+    };
+    query?: never;
+    url: '/ads/managed-businesses/{enrollmentId}/info-answer';
+};
+
+export type AnswerManagedBusinessInfoRequestErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type AnswerManagedBusinessInfoRequestError = AnswerManagedBusinessInfoRequestErrors[keyof AnswerManagedBusinessInfoRequestErrors];
+
+export type AnswerManagedBusinessInfoRequestResponses = {
+    /**
+     * Success
+     */
+    200: ManagedBusiness;
+};
+
+export type AnswerManagedBusinessInfoRequestResponse = AnswerManagedBusinessInfoRequestResponses[keyof AnswerManagedBusinessInfoRequestResponses];
+
+export type OpenManagedAdAccountData = {
+    body: {
+        /**
+         * The network the account opens on.
+         */
+        platform: 'metaads' | 'googleads';
+        /**
+         * The profile the account opens in.
+         */
+        profileId: string;
+        /**
+         * IANA time zone of the account, e.g. Europe/Madrid.
+         */
+        timeZone: string;
+        /**
+         * The business the account is for, as the managed businesses list returns it; optional while the workspace has one business.
+         */
+        enrollmentId?: string;
+        /**
+         * Without enrollmentId in a workspace with several businesses: the exact legal name of the one the account is for. The account always carries its business's approved legal name, never this text.
+         */
+        customerLegalName?: string;
+        /**
+         * The account's name.
+         */
+        name?: string;
+        /**
+         * Meta only: the numeric id of the Facebook Page the account advertises for.
+         */
+        endAdvertiserId?: string;
+        /**
+         * EU DSA: who pays for the ads, when not the business itself.
+         */
+        dsaPayor?: string;
+        /**
+         * Where the low-budget and paused emails go.
+         */
+        alertEmail?: string;
+    };
+    headers: {
+        'idempotency-key': string;
+    };
+    path?: never;
+    query?: never;
+    url: '/ads/managed-ad-accounts';
+};
+
+export type OpenManagedAdAccountErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type OpenManagedAdAccountError = OpenManagedAdAccountErrors[keyof OpenManagedAdAccountErrors];
+
+export type OpenManagedAdAccountResponses = {
+    /**
+     * Success
+     */
+    201: OpenedManagedAdAccount;
+    /**
+     * Accepted: follow the job in the Location header
+     */
+    202: OpenedManagedAdAccount;
+};
+
+export type OpenManagedAdAccountResponse = OpenManagedAdAccountResponses[keyof OpenManagedAdAccountResponses];
+
+export type GetManagedAdBudgetData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/ads/managed-budget';
+};
+
+export type GetManagedAdBudgetErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type GetManagedAdBudgetError = GetManagedAdBudgetErrors[keyof GetManagedAdBudgetErrors];
+
+export type GetManagedAdBudgetResponses = {
+    /**
+     * Success
+     */
+    200: ManagedAdBudget;
+};
+
+export type GetManagedAdBudgetResponse = GetManagedAdBudgetResponses[keyof GetManagedAdBudgetResponses];
+
+export type GetManagedAdSpendStatementData = {
+    body?: never;
+    path?: never;
+    query: {
+        /**
+         * Start, included (ISO 8601).
+         */
+        from: string;
+        /**
+         * End, excluded (ISO 8601). After from.
+         */
+        to: string;
+        /**
+         * The statement's currency; usd when absent.
+         */
+        currency?: 'usd' | 'eur';
+    };
+    url: '/ads/managed-spend-statement';
+};
+
+export type GetManagedAdSpendStatementErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type GetManagedAdSpendStatementError = GetManagedAdSpendStatementErrors[keyof GetManagedAdSpendStatementErrors];
+
+export type GetManagedAdSpendStatementResponses = {
+    /**
+     * Success
+     */
+    200: ManagedAdSpendStatement;
+};
+
+export type GetManagedAdSpendStatementResponse = GetManagedAdSpendStatementResponses[keyof GetManagedAdSpendStatementResponses];
 
 export type GetAdUrlTagsData = {
     body?: never;
