@@ -15467,8 +15467,23 @@ export type ForwardingRule = {
      * The value each listed event is sent with; null sends every event with the value `valueOverride` gives it.
      */
     eventValues?: (ForwardingRuleEventValues | null);
+    agentPolicy?: ForwardingRuleAgentPolicy;
+    /**
+     * The name a `rename` policy sends agent conversions under, `{event}` standing for the event name; null means `{event}_agent`.
+     */
+    agentEventName?: (string) | null;
     createdAt?: string;
 };
+
+/**
+ * What the rule does with conversions an AI agent made itself (`agent.involvement` executed, such as an agentic checkout). Conversions an assistant only referred always go as normal.
+ *
+ * - `send` (the default): as any other conversion.
+ * - `rename`: under `agentEventName`. Refused for Google Ads, Campaign Manager 360, Microsoft Ads, LinkedIn and X, whose conversion action is the event: add a second rule with `only` that points at a secondary conversion action instead.
+ * - `only`: only agent conversions, for a destination that counts them apart.
+ * - `exclude`: never, so they stay out of the platform's bidding. Left out events are not failures.
+ */
+export type ForwardingRuleAgentPolicy = 'send' | 'rename' | 'only' | 'exclude';
 
 /**
  * Your event name to the name this destination gets, such as `{ "Lead": "Purchase" }`. Names not in the map are sent unchanged.
@@ -93061,6 +93076,11 @@ export type CreateForwardingRuleData = {
         valueOverride?: ForwardingRuleValueOverride;
         valueCondition?: ForwardingRuleValueCondition;
         eventValues?: ForwardingRuleEventValues;
+        agentPolicy?: ForwardingRuleAgentPolicy;
+        /**
+         * The name a `rename` policy sends agent conversions under, `{event}` standing for the event name. Defaults to `{event}_agent`.
+         */
+        agentEventName?: string;
         /**
          * Google Analytics streams only: the stream's Measurement Protocol API secret (GA4 Admin › Data streams). Optional when the connection has edit access, since Zernio then creates it. Checked against Google's validation server, stored encrypted, never returned. Change it with `PATCH /v1/events/forwarding-rules/{ruleId}`.
          */
@@ -93083,6 +93103,11 @@ export type UpdateForwardingRuleData = {
         valueOverride?: ForwardingRuleValueOverride;
         valueCondition?: (ForwardingRuleValueCondition | null);
         eventValues?: (ForwardingRuleEventValues | null);
+        /**
+         * null sets it back to `send`.
+         */
+        agentPolicy?: (ForwardingRuleAgentPolicy | null);
+        agentEventName?: (string) | null;
     };
     path: {
         /**

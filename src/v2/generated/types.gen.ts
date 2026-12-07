@@ -15532,6 +15532,11 @@ export type ForwardingRule = {
             currency?: string;
         };
     } | null;
+    /**
+     * What the rule does with conversions an AI agent made itself (agent.involvement executed): send them as any other (send, the default), send them under agentEventName (rename; refused for Google Ads, Campaign Manager 360, Microsoft Ads, LinkedIn and X, whose conversion action is the event), send only them (only), or leave them out (exclude). Conversions an assistant only referred always go as normal.
+     */
+    agentPolicy: 'send' | 'rename' | 'only' | 'exclude';
+    agentEventName: string | null;
     createdAt: string;
     /**
      * Set when an apiSecret was saved: false when the platform cannot confirm a secret is right (Google Analytics never does).
@@ -123222,6 +123227,14 @@ export type CreateForwardingRuleData = {
                 amount: number;
             };
         };
+        /**
+         * What the rule does with conversions an AI agent made itself (agent.involvement executed): send them as any other (send, the default), send them under agentEventName (rename; refused for Google Ads, Campaign Manager 360, Microsoft Ads, LinkedIn and X, whose conversion action is the event), send only them (only), or leave them out (exclude). Conversions an assistant only referred always go as normal.
+         */
+        agentPolicy?: 'send' | 'rename' | 'only' | 'exclude';
+        /**
+         * The name a rename policy sends agent conversions under, {event} standing for the event name. Defaults to {event}_agent.
+         */
+        agentEventName?: string;
         apiSecret?: string;
     };
     path?: never;
@@ -123548,6 +123561,8 @@ export type UpdateForwardingRuleData = {
                 amount: number;
             };
         } | null;
+        agentPolicy?: ('send' | 'rename' | 'only' | 'exclude') | null;
+        agentEventName?: string | null;
     };
     path: {
         /**

@@ -24405,6 +24405,7 @@ export const listForwardingRules = <ThrowOnError extends boolean = false>(option
  * - `valueOverride` changes the value it gets (a fixed amount or a percent of the event's value).
  * - `valueCondition` forwards only events above, below or equal to a value.
  * - `eventValues` sets the value of each event name (a `Lead` worth 20 EUR, a `QualifiedLead` worth 150 EUR) and wins over `valueOverride` for the names it lists.
+ * - `agentPolicy` decides what happens to conversions an AI agent made itself: sent as usual, renamed, sent alone, or left out.
  *
  * Each applies to this rule only: the event is stored, and sent to other rules, as received.
  *
