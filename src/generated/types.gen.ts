@@ -7626,7 +7626,10 @@ export type CallRecord = {
      */
     transferredAt?: (string) | null;
     durationSeconds?: number;
-    endReason?: 'hangup' | 'no_answer' | 'rejected' | 'error';
+    /**
+     * Why the call ended. `rejected`: the other party declined or was busy. `meta_rejected`: WhatsApp refused to place an outbound WhatsApp call before the person was rung, usually because they have not allowed calls from your business or the number cannot take business calls.
+     */
+    endReason?: 'hangup' | 'no_answer' | 'rejected' | 'meta_rejected' | 'error';
     /**
      * Raw carrier hangup cause behind endReason (e.g. normal_clearing, not_found, time_limit). The actual motive when endReason is a coarse bucket.
      */
@@ -7700,7 +7703,10 @@ export type forwardCallerId = 'business' | 'caller';
 
 export type transcriptionLanguage = 'auto' | 'en' | 'es';
 
-export type endReason = 'hangup' | 'no_answer' | 'rejected' | 'error';
+/**
+ * Why the call ended. `rejected`: the other party declined or was busy. `meta_rejected`: WhatsApp refused to place an outbound WhatsApp call before the person was rung, usually because they have not allowed calls from your business or the number cannot take business calls.
+ */
+export type endReason = 'hangup' | 'no_answer' | 'rejected' | 'meta_rejected' | 'error';
 
 export type CampaignAdjustment = {
     id: string;
@@ -29170,13 +29176,16 @@ export type WebhookPayloadCallEnded = {
         startedAt?: string;
         endedAt?: string;
         durationSeconds?: number;
-        endReason?: 'hangup' | 'no_answer' | 'rejected' | 'error';
+        /**
+         * Why the call ended. `rejected`: the other party declined or was busy. `meta_rejected`: WhatsApp refused to place an outbound WhatsApp call before the person was rung, usually because they have not allowed calls from your business or the number cannot take business calls.
+         */
+        endReason?: 'hangup' | 'no_answer' | 'rejected' | 'meta_rejected' | 'error';
         /**
          * Raw carrier hangup cause behind endReason (e.g. normal_clearing, call_rejected, not_found). Null when the carrier reported none.
          */
         hangupCause?: (string) | null;
         /**
-         * SIP response code that ended the call when SIP-signalled (e.g. '403', '486', '603'). endReason collapses all three to 'rejected', so this is what separates a refused destination from a busy line. Null on non-SIP legs.
+         * SIP response code that ended the call when SIP-signalled (e.g. '403', '486', '603'). endReason collapses all three to 'rejected' (except a Meta refusal, which is `meta_rejected`), so this is what separates a refused destination from a busy line. Null on non-SIP legs.
          */
         sipHangupCause?: (string) | null;
         /**
@@ -62545,7 +62554,10 @@ export type ListWhatsAppCallsResponse = ({
         startedAt?: string;
         endedAt?: string;
         durationSeconds?: number;
-        endReason?: 'hangup' | 'no_answer' | 'rejected' | 'error';
+        /**
+         * Why the call ended. `rejected`: the other party declined or was busy. `meta_rejected`: WhatsApp refused to place an outbound WhatsApp call before the person was rung, usually because they have not allowed calls from your business or the number cannot take business calls.
+         */
+        endReason?: 'hangup' | 'no_answer' | 'rejected' | 'meta_rejected' | 'error';
         recordingUrl?: string;
         billing?: {
             /**
