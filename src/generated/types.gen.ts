@@ -21339,7 +21339,7 @@ export type OwnedPhoneNumber = {
      */
     smsBrandName?: (string) | null;
     /**
-     * Present when texts reached this number while SMS was off. Those texts are not stored and cannot be recovered; turn on SMS to receive them. Holds no message content.
+     * Present when texts reached this number while SMS was off. They are kept for 30 days and delivered to the Inbox (and the message.received webhook) once SMS is turned on, with their original time; the record clears then. Holds no message content.
      */
     smsInboundWhileOff?: {
         /**

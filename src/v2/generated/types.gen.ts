@@ -77750,7 +77750,7 @@ export type ListPhoneNumbersResponses = {
                 checkedAt: string;
             } | null;
             /**
-             * Set when texts reached this number while SMS was off: when the last one arrived and how many since SMS was last turned off. Those texts are not stored and cannot be recovered; turn on SMS to receive them. Holds no message content.
+             * Set when texts reached this number while SMS was off: when the last one arrived and how many since SMS was last turned off. They are kept for 30 days and delivered to the Inbox (and the message.received webhook) once SMS is turned on, with their original time; the record clears then. Holds no message content.
              */
             smsInboundWhileOff: {
                 lastAt: string;
@@ -83311,7 +83311,7 @@ export type GetPhoneNumberResponses = {
             checkedAt: string;
         } | null;
         /**
-         * Set when texts reached this number while SMS was off: when the last one arrived and how many since SMS was last turned off. Those texts are not stored and cannot be recovered; turn on SMS to receive them. Holds no message content.
+         * Set when texts reached this number while SMS was off: when the last one arrived and how many since SMS was last turned off. They are kept for 30 days and delivered to the Inbox (and the message.received webhook) once SMS is turned on, with their original time; the record clears then. Holds no message content.
          */
         smsInboundWhileOff: {
             lastAt: string;
@@ -83451,7 +83451,7 @@ export type UpdatePhoneNumberResponses = {
             checkedAt: string;
         } | null;
         /**
-         * Set when texts reached this number while SMS was off: when the last one arrived and how many since SMS was last turned off. Those texts are not stored and cannot be recovered; turn on SMS to receive them. Holds no message content.
+         * Set when texts reached this number while SMS was off: when the last one arrived and how many since SMS was last turned off. They are kept for 30 days and delivered to the Inbox (and the message.received webhook) once SMS is turned on, with their original time; the record clears then. Holds no message content.
          */
         smsInboundWhileOff: {
             lastAt: string;
