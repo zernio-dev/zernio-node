@@ -8882,9 +8882,14 @@ export const listEmailMessages = <ThrowOnError extends boolean = false>(options:
  *
  * Tracking costs nothing extra. Opens are approximate: image proxies prefetch and image blocking hides them.
  *
+ * ### Billing
+ *
+ * Each sent email counts as one outbound message toward the team's monthly message allowance, however many recipients it has. Replies, forwards and scheduled or draft sends count when they go out; a failed send does not. Reading, calendar, files and contacts are not metered.
+ *
  * ### Other errors
  *
- * - 402: Gmail sends need a payment method on the workspace. Reading, calendar and files do not.
+ * - 402: Gmail and IMAP sends need a payment method on the workspace. Reading, calendar and files do not.
+ * - 403 `message_allowance_exceeded`: the team sent its 10,000 free messages this month and has no payment method on file.
  * - 400: `holdAsDraft` without `scheduledFor`; `trackOpens` or `trackLinks` without `html`; `scheduledFor` outside 1 minute to 30 days.
  *
  */

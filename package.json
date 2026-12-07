@@ -1,6 +1,6 @@
 {
   "name": "@zernio/node",
-  "version": "0.3.18",
+  "version": "0.3.19",
   "description": "The official Node.js library for the Zernio API",
   "main": "dist/index.js",
   "module": "dist/index.mjs",
