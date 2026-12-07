@@ -6517,6 +6517,38 @@ export type BalanceRequiredError = ErrorResponse & {
  */
 export type BidStrategy = 'LOWEST_COST_WITHOUT_CAP' | 'LOWEST_COST_WITH_BID_CAP' | 'COST_CAP' | 'LOWEST_COST_WITH_MIN_ROAS';
 
+export type BillingDetails = {
+    /**
+     * The person or company invoices are issued to.
+     */
+    name: (string) | null;
+    /**
+     * Null when no address is on file.
+     */
+    address: {
+        line1?: (string) | null;
+        line2?: (string) | null;
+        city?: (string) | null;
+        state?: (string) | null;
+        postal_code?: (string) | null;
+        /**
+         * ISO 3166-1 alpha-2 country code.
+         */
+        country?: (string) | null;
+    } | null;
+    taxIds: Array<{
+        /**
+         * Stripe tax id type, for example eu_vat.
+         */
+        type: string;
+        value: string;
+        /**
+         * Stripe's check of the number (VIES for an EU VAT number). Null when Stripe does not check this type.
+         */
+        verification: ('pending' | 'verified' | 'unverified' | 'unavailable') | null;
+    }>;
+};
+
 /**
  * Account billing state: plan, cycle, balance, spend caps, and payment /
  * access status. Returned by `GET /v1/billing`.
@@ -40699,6 +40731,67 @@ export type GetBillingResponse = (BillingSnapshot);
 export type GetBillingError = (ErrorResponse | {
     error?: string;
 } | (ApiKeyRateLimitError | ErrorResponse));
+
+export type GetBillingDetailsResponse = (BillingDetails);
+
+export type GetBillingDetailsError = (ErrorResponse | {
+    error?: string;
+    code?: 'insufficient_permissions' | 'unclassified_resource';
+    /**
+     * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
+     */
+    required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
+} | unknown | (ApiKeyRateLimitError | ErrorResponse));
+
+export type UpdateBillingDetailsData = {
+    body: {
+        /**
+         * The person or company invoices are issued to.
+         */
+        name?: string;
+        address?: {
+            /**
+             * Street address. Omit to send only the country (and postal code).
+             */
+            line1?: string;
+            line2?: (string) | null;
+            city?: (string) | null;
+            state?: (string) | null;
+            /**
+             * Required by Stripe Tax in the US and Canada.
+             */
+            postal_code?: (string) | null;
+            /**
+             * ISO 3166-1 alpha-2 country code, for example ES.
+             */
+            country: string;
+        };
+        /**
+         * The tax id to keep on file, replacing any other. Null removes it.
+         */
+        taxId?: {
+            /**
+             * A Stripe tax id type, for example eu_vat, gb_vat, us_ein, au_abn.
+             */
+            type: string;
+            /**
+             * The number, for example ESB12345678.
+             */
+            value: string;
+        } | null;
+    };
+};
+
+export type UpdateBillingDetailsResponse = (BillingDetails);
+
+export type UpdateBillingDetailsError = (ErrorResponse | {
+    error?: string;
+    code?: 'insufficient_permissions' | 'unclassified_resource';
+    /**
+     * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
+     */
+    required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
+} | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetXApiPricingResponse = (XApiPricing);
 

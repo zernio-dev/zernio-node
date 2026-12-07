@@ -488,6 +488,7 @@ import {
   getBalance,
   getBestTimeToPost,
   getBilling,
+  getBillingDetails,
   getBlog,
   getBlogArticle,
   getBlueskySettings,
@@ -1362,6 +1363,7 @@ import {
   updateAutomationControls,
   updateAutomationTemplate,
   updateBidStrategy,
+  updateBillingDetails,
   updateBlog,
   updateBlogArticle,
   updateBlueskySettings,
@@ -1861,6 +1863,8 @@ export class Zernio {
    */
   usage = {
     getBilling: this._bind(getBilling),
+    getBillingDetails: this._bind(getBillingDetails),
+    updateBillingDetails: this._bind(updateBillingDetails),
     getXApiPricing: this._bind(getXApiPricing),
     getUsage: this._bind(getUsage),
     getUsageStats: this._bind(getUsageStats),

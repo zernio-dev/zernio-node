@@ -1404,6 +1404,16 @@ describe('Endpoint Methods', () => {
       expect(client.usage.getBilling).toBeTypeOf('function');
     });
 
+    it('should have getBillingDetails method', () => {
+      expect(client.usage.getBillingDetails).toBeDefined();
+      expect(client.usage.getBillingDetails).toBeTypeOf('function');
+    });
+
+    it('should have updateBillingDetails method', () => {
+      expect(client.usage.updateBillingDetails).toBeDefined();
+      expect(client.usage.updateBillingDetails).toBeTypeOf('function');
+    });
+
     it('should have getXApiPricing method', () => {
       expect(client.usage.getXApiPricing).toBeDefined();
       expect(client.usage.getXApiPricing).toBeTypeOf('function');
