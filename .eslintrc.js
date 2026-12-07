@@ -24,5 +24,5 @@ module.exports = {
     'no-var': 'error',
     eqeqeq: ['error', 'always'],
   },
-  ignorePatterns: ['dist/**', 'node_modules/**', 'src/generated/**'],
+  ignorePatterns: ['dist/**', 'node_modules/**', 'src/generated/**', 'src/v2/generated/**'],
 };
