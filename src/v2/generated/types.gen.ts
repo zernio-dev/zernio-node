@@ -4713,6 +4713,44 @@ export type OpenedManagedAdAccount = {
     managedByZernio: boolean;
 };
 
+export type ManagedAdAccountResource = {
+    /**
+     * The ad account by Zernio's id (managedAdAccountId).
+     */
+    id: string;
+    /**
+     * The business (application) the account was opened for.
+     */
+    enrollmentId: string | null;
+    /**
+     * The ads account id to use with the other ads operations. Null until the account is open, and once it is closed.
+     */
+    accountId: string | null;
+    profileId: string | null;
+    platform: 'metaads' | 'googleads';
+    name: string;
+    platformAdAccountId: string | null;
+    /**
+     * The account's stored status, such as requested, provisioning, active, paused_budget, paused_customer, suspended, settling, closed or failed.
+     */
+    status: string;
+    /**
+     * When the account was asked for.
+     */
+    createdAt: string;
+    state: 'requested' | 'open' | 'failed' | 'paused' | 'suspended' | 'settling' | 'closed';
+    waitingFor: ('enrollment' | 'capacity' | 'provisioning') | null;
+    reason: string | null;
+    message: string | null;
+    takingLonger: boolean;
+    platformStatus: string | null;
+    settlesAt: string | null;
+    closesUnusedAt: string | null;
+    canKeep: boolean;
+    canPause: boolean;
+    canResume: boolean;
+};
+
 export type ManagedAdBudget = {
     state: 'not_enrolled' | 'in_review' | 'rejected' | 'active' | 'low' | 'empty' | 'paused';
     currency: string;
@@ -38033,6 +38071,101 @@ export type AskManagedAdsOwnersResponses = {
 
 export type AskManagedAdsOwnersResponse = AskManagedAdsOwnersResponses[keyof AskManagedAdsOwnersResponses];
 
+export type ListManagedAdAccountsData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Rows per page, 1 to 100. Defaults to 50.
+         */
+        limit?: number;
+        /**
+         * pagination.nextCursor of the previous page, sent with the same query.
+         */
+        cursor?: string;
+        /**
+         * Only the accounts in this profile.
+         */
+        profileId?: string;
+        /**
+         * Only the accounts on this network: metaads or googleads. Any other value lists nothing.
+         */
+        platform?: string;
+    };
+    url: '/ads/managed-ad-accounts';
+};
+
+export type ListManagedAdAccountsErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `unknown_field`, `unsupported_filter_combination`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired. The WWW-Authenticate header says which.
+     *
+     * Error codes: `invalid_credentials`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs.
+     *
+     * Error codes: `insufficient_permissions`.
+     */
+    403: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `invalid_resource_state`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or concurrency cap was reached. details.scope names it; retry after the Retry-After header.
+     *
+     * Error codes: `invalid_resource_state`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+};
+
+export type ListManagedAdAccountsError = ListManagedAdAccountsErrors[keyof ListManagedAdAccountsErrors];
+
+export type ListManagedAdAccountsResponses = {
+    /**
+     * Success
+     */
+    200: {
+        data: Array<ManagedAdAccountResource>;
+        pagination: {
+            /**
+             * Send it as cursor, with the same query, to read the next page; null on the last page. To go back, send again a cursor received earlier: it reads from that point. Cursors do not expire, except where the list says so (changedSince) and where a list relays a platform cursor the platform expires.
+             */
+            nextCursor: string | null;
+            hasMore: boolean;
+        };
+    };
+};
+
+export type ListManagedAdAccountsResponse = ListManagedAdAccountsResponses[keyof ListManagedAdAccountsResponses];
+
 export type OpenManagedAdAccountData = {
     body: {
         /**
@@ -38157,6 +38290,84 @@ export type OpenManagedAdAccountResponses = {
 };
 
 export type OpenManagedAdAccountResponse = OpenManagedAdAccountResponses[keyof OpenManagedAdAccountResponses];
+
+export type GetManagedAdAccountData = {
+    body?: never;
+    path: {
+        /**
+         * The ad account by Zernio's id, as the list returns it.
+         */
+        managedAdAccountId: string;
+    };
+    query?: never;
+    url: '/ads/managed-ad-accounts/{managedAdAccountId}';
+};
+
+export type GetManagedAdAccountErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired. The WWW-Authenticate header says which.
+     *
+     * Error codes: `invalid_credentials`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs.
+     *
+     * Error codes: `insufficient_permissions`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `invalid_resource_state`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or concurrency cap was reached. details.scope names it; retry after the Retry-After header.
+     *
+     * Error codes: `invalid_resource_state`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+};
+
+export type GetManagedAdAccountError = GetManagedAdAccountErrors[keyof GetManagedAdAccountErrors];
+
+export type GetManagedAdAccountResponses = {
+    /**
+     * Success
+     */
+    200: ManagedAdAccountResource;
+};
+
+export type GetManagedAdAccountResponse = GetManagedAdAccountResponses[keyof GetManagedAdAccountResponses];
 
 export type GetManagedAdBudgetData = {
     body?: never;
