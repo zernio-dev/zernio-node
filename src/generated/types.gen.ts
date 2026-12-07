@@ -460,7 +460,7 @@ export type AdCampaign = {
         page_id?: string;
     } | null;
     /**
-     * Special ad categories declared when Zernio created the campaign, read from the ad that created it (its earliest ad), e.g. ["HOUSING"]. Absent when none was declared or the campaign was created outside Zernio.
+     * Meta only: the special ad categories the campaign declares, e.g. ["HOUSING"], as the sync last read them from Meta (for campaigns created anywhere), or from the ad that created it before the first sync. Absent when none is declared.
      */
     specialAdCategories?: Array<(string)>;
     /**
@@ -3783,7 +3783,7 @@ export type AdTreeCampaign = {
         page_id?: string;
     } | null;
     /**
-     * Special ad categories declared when Zernio created the campaign, read from the ad that created it (its earliest ad), e.g. ["HOUSING"]. Absent when none was declared or the campaign was created outside Zernio.
+     * Meta only: the special ad categories the campaign declares, e.g. ["HOUSING"], as the sync last read them from Meta (for campaigns created anywhere), or from the ad that created it before the first sync. Absent when none is declared.
      */
     specialAdCategories?: Array<(string)>;
     adSets?: Array<AdTreeAdSet>;
@@ -14232,7 +14232,7 @@ export type ErrorResponse = {
      * - `ad_account_policy_not_accepted`: a business admin has to accept Meta's non-discrimination policy (subcode 2859002, 2859024).
      * - `lead_ads_terms_not_accepted`: the Facebook Page has not accepted the Lead Ads terms (subcode 1815089).
      * - `custom_audience_terms_not_accepted`: the ad account has not accepted Meta's Custom Audience terms, needed for customer list audiences; `details.fix` links its terms page (subcode 1870090).
-     * - `verified_advertiser_required`: the market requires a verified beneficiary and payer; send `regionalRegulationIdentities` (subcode 3858634, 3858636, 3858442, 3858548, 3858495).
+     * - `verified_advertiser_required`: the targeting includes a market that requires a Meta Verified identity; send `regionalRegulationIdentities` or remove that market. The EU DSA fields (`dsaBeneficiary`, `dsaPayor`) do not satisfy it (subcode 3858634, 3858636, 3858442, 3858548, 3858495).
      * - `ad_account_unusable`: the ad account is not active, or the business is restricted from advertising (subcode 1885316, 2446325, and 2490592, 4841021 below).
      * - `meta_security_check_required`: the login behind the connection is held at a security check (code 31). When the connection records that login, `details.heldLogin` names it (`{ kind: "facebook_user", facebookUserId }` or `{ kind: "system_user", businessId }`) and `details.hint` says who clears it.
      * - `meta_action_blocked`: Meta temporarily blocked the Facebook user from this action (subcode 2859015).
@@ -21338,6 +21338,19 @@ export type OwnedPhoneNumber = {
      * Brand of the 10DLC registration covering the number.
      */
     smsBrandName?: (string) | null;
+    /**
+     * Present when texts reached this number while SMS was off. Those texts are not stored and cannot be recovered; turn on SMS to receive them. Holds no message content.
+     */
+    smsInboundWhileOff?: {
+        /**
+         * When the last such text arrived.
+         */
+        lastAt?: string;
+        /**
+         * How many arrived since SMS was last turned off.
+         */
+        count?: number;
+    };
     features?: {
         calls?: boolean;
         whatsapp?: boolean;

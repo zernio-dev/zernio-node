@@ -51516,6 +51516,10 @@ export type ListAdAccountCampaignsResponses = {
             adSetCount: number;
             currency?: string | null;
             /**
+             * Meta only: the special ad categories the campaign declares (for example ["HOUSING"]), as the sync last read them from Meta, or from the ad that created it before the first sync. Absent when none is declared.
+             */
+            specialAdCategories?: Array<string>;
+            /**
              * Spend and delivery over fromDate to toDate, money in the ad account currency. Absent with includeMetrics=false.
              */
             metrics?: {
@@ -52704,7 +52708,7 @@ export type ListAdAccountCampaignsResponses = {
                     }> | undefined;
                 }> | undefined;
             }>;
-            [key: string]: unknown | string | number | (string | null) | {
+            [key: string]: unknown | string | number | (string | null) | Array<string> | {
                 spend: number;
                 impressions: number;
                 /**
@@ -76934,6 +76938,13 @@ export type ListPhoneNumbersResponses = {
                 domesticOnly: boolean;
                 checkedAt: string;
             } | null;
+            /**
+             * Set when texts reached this number while SMS was off: when the last one arrived and how many since SMS was last turned off. Those texts are not stored and cannot be recovered; turn on SMS to receive them. Holds no message content.
+             */
+            smsInboundWhileOff: {
+                lastAt: string;
+                count: number;
+            } | null;
             voice: {
                 /**
                  * Regular phone calls on this number.
@@ -82488,6 +82499,13 @@ export type GetPhoneNumberResponses = {
             domesticOnly: boolean;
             checkedAt: string;
         } | null;
+        /**
+         * Set when texts reached this number while SMS was off: when the last one arrived and how many since SMS was last turned off. Those texts are not stored and cannot be recovered; turn on SMS to receive them. Holds no message content.
+         */
+        smsInboundWhileOff: {
+            lastAt: string;
+            count: number;
+        } | null;
         voice: {
             /**
              * Regular phone calls on this number.
@@ -82620,6 +82638,13 @@ export type UpdatePhoneNumberResponses = {
             mmsCapable: boolean;
             domesticOnly: boolean;
             checkedAt: string;
+        } | null;
+        /**
+         * Set when texts reached this number while SMS was off: when the last one arrived and how many since SMS was last turned off. Those texts are not stored and cannot be recovered; turn on SMS to receive them. Holds no message content.
+         */
+        smsInboundWhileOff: {
+            lastAt: string;
+            count: number;
         } | null;
         voice: {
             /**
