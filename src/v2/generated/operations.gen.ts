@@ -986,6 +986,7 @@ export const operations = {
   getTrackingEvent: { method: 'GET', path: '/tracking/events/{eventId}' },
   updateTrackingEvent: { method: 'PATCH', path: '/tracking/events/{eventId}' },
   deleteTrackingEvent: { method: 'DELETE', path: '/tracking/events/{eventId}' },
+  createTrackingAgenticOrder: { method: 'POST', path: '/tracking/agentic-orders', idempotencyRequired: true },
   listForwardingRules: { method: 'GET', path: '/tracking/forwarding-rules', cursor: 'query' },
   createForwardingRule: { method: 'POST', path: '/tracking/forwarding-rules' },
   getForwardingRule: { method: 'GET', path: '/tracking/forwarding-rules/{ruleId}' },

@@ -12,6 +12,7 @@ export function createNamespaces(transport: Transport<OperationId>) {
       getTrackingEvent: (options: OperationInput<T.GetTrackingEventData>) => transport.send<T.GetTrackingEventResponse>('getTrackingEvent', options),
       updateTrackingEvent: (options: OperationInput<T.UpdateTrackingEventData>) => transport.send<T.UpdateTrackingEventResponse>('updateTrackingEvent', options),
       deleteTrackingEvent: (options: OperationInput<T.DeleteTrackingEventData>) => transport.send<T.DeleteTrackingEventResponse>('deleteTrackingEvent', options),
+      createTrackingAgenticOrder: (options: OperationInput<T.CreateTrackingAgenticOrderData>) => transport.send<T.CreateTrackingAgenticOrderResponse>('createTrackingAgenticOrder', options),
       listForwardingRules: (options: OperationInput<T.ListForwardingRulesData>) => transport.send<T.ListForwardingRulesResponse>('listForwardingRules', options),
       listForwardingRulesAll: (options: OperationInput<T.ListForwardingRulesData>) => transport.paginate<T.ListForwardingRulesResponse>('listForwardingRules', options),
       createForwardingRule: (options: OperationInput<T.CreateForwardingRuleData>) => transport.send<T.CreateForwardingRuleResponse>('createForwardingRule', options),
