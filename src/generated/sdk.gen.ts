@@ -21218,6 +21218,13 @@ export const changeManagedAdsContactEmail = <ThrowOnError extends boolean = fals
  * Look up the business in a public registry
  * The legal name and registered address a public registry holds, to fill in the application: VIES for an EU VAT number, Companies House for a UK company number. Send `vatId` or `companyNumber`. Every field is null when no registry answered (Spain and Germany never disclose them through VIES).
  *
+ * Send `website` to check the site your ads will link to, as an ad reviewer meets it. Google and Meta disapprove ads to a site that fails it; it never blocks applying.
+ *
+ * - `website.verdict`: `platform_admin` for a site builder's admin (admin.shopify.com), `password_protected`, `coming_soon`, `unreachable`, else `ok`.
+ * - `website.suggestedWebsite`: the public address an admin URL names (admin.shopify.com/store/acme gives acme.myshopify.com).
+ * - `website.industry`: `ecommerce` when the site is an online store for sure, else null.
+ * - `website` is null when the site could not be checked, and absent when none was sent.
+ *
  * - 429 `rate_limited`: 10 lookups a minute per workspace.
  *
  * Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session.

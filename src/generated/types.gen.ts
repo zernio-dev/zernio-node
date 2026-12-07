@@ -83882,6 +83882,10 @@ export type PrefillManagedAdsEnrollmentData = {
          * UK only: the Companies House company number.
          */
         companyNumber?: string;
+        /**
+         * The website your ads link to, to check it.
+         */
+        website?: string;
     };
 };
 
@@ -83890,6 +83894,21 @@ export type PrefillManagedAdsEnrollmentResponse = ({
         legalName: (string) | null;
         registeredAddress: (string) | null;
         source: ('vies' | 'companies_house') | null;
+        /**
+         * Only when `website` was sent; null when it could not be checked.
+         */
+        website?: {
+            verdict: 'ok' | 'platform_admin' | 'password_protected' | 'coming_soon' | 'unreachable';
+            /**
+             * The site builder, e.g. Shopify.
+             */
+            platform: (string) | null;
+            /**
+             * The public address an admin URL names.
+             */
+            suggestedWebsite: (string) | null;
+            industry: ('ecommerce') | null;
+        } | null;
     };
 });
 
@@ -84196,6 +84215,10 @@ export type GetAdBudgetResponse = ({
      * Where the account's conversion tracking stands. Null unless `state` is `open` or `paused`, or when it could not be read.
      */
     conversions: (ManagedConversions | null);
+    /**
+     * Zernio is switching the account back on (`switching_on`: paused for the balance, now above `resumesAboveCents`) or off (`switching_off`: the balance is at or under `runsAboveCents`). Set until the network confirms, a minute at most; read the budget again until it is null.
+     */
+    transition: ('switching_on' | 'switching_off') | null;
 } & ManagedAdAccountState)>;
     };
 });
