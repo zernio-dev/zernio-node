@@ -1809,15 +1809,13 @@ export const inspectGoogleSearchConsoleUrl = <ThrowOnError extends boolean = fal
  * Get a Campaign Manager 360 standard report
  * Impressions, clicks, media cost and total conversions of one CM360 advertiser, by day and campaign, from a CM360 standard report.
  *
- * Coming soon: until Zernio enables Campaign Manager 360 reports, every call answers 403 `campaignmanager360_reconnect_for_reports`. Once enabled, accounts connected before must reconnect to grant reports access.
- *
  * CM360 builds reports asynchronously. Zernio starts the run and waits up to about 20 seconds: a finished report answers 200 with its rows, a longer one answers 202 with `Retry-After`.
  *
  * Send the same request again after that many seconds to collect it; the run is not started twice. Finished rows are cached for 10 minutes.
  *
  * Zernio reruns one saved report per CM360 user profile, named `Zernio API standard report`, instead of creating a new report on every call.
  *
- * The connection needs the reports scope: without it the call answers 403 `campaignmanager360_reconnect_for_reports` until it reconnects. `metadata.campaignmanager360.reportsEnabled` on the account says whether it has it.
+ * The connection needs the reports scope. New connections get it; accounts connected before reports launched answer 403 `campaignmanager360_reconnect_for_reports` until they reconnect once. `metadata.campaignmanager360.reportsEnabled` on the account says whether it has it.
  *
  */
 export const getCampaignManagerStandardReport = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<GetCampaignManagerStandardReportData, ThrowOnError>) => {
@@ -1831,11 +1829,9 @@ export const getCampaignManagerStandardReport = <ThrowOnError extends boolean = 
  * Get a Campaign Manager 360 Floodlight report
  * Conversions and revenue of each Floodlight activity of one Floodlight configuration, by day, from a CM360 Floodlight report. Click-through and view-through conversions are split out.
  *
- * Coming soon: until Zernio enables Campaign Manager 360 reports, every call answers 403 `campaignmanager360_reconnect_for_reports`. Once enabled, accounts connected before must reconnect to grant reports access.
- *
  * Runs like the standard report: 200 with the rows when CM360 finishes within about 20 seconds, otherwise 202 with `Retry-After`, and the same request later collects the run. Zernio reruns one saved report per CM360 user profile, named `Zernio API floodlight report`.
  *
- * Needs the reports scope: 403 `campaignmanager360_reconnect_for_reports` on a connection without it.
+ * Needs the reports scope: 403 `campaignmanager360_reconnect_for_reports` on a connection made before reports launched, until it reconnects once.
  *
  */
 export const getCampaignManagerFloodlightReport = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<GetCampaignManagerFloodlightReportData, ThrowOnError>) => {
@@ -4675,8 +4671,7 @@ export const selectGoogleSearchConsoleSite = <ThrowOnError extends boolean = fal
  *
  * - `https://www.googleapis.com/auth/datamanager`: conversions go through Google's Data Manager API.
  * - `https://www.googleapis.com/auth/dfatrafficking`: only to list advertisers and Floodlight activities; Campaign Manager has no read-only trafficking scope.
- *
- * Campaign Manager 360 reports are coming: once Zernio enables them, the connect also asks for `https://www.googleapis.com/auth/dfareporting`, and accounts connected before that must reconnect to read reports. `metadata.campaignmanager360.reportsEnabled` says whether an account has it.
+ * - `https://www.googleapis.com/auth/dfareporting`: to read the standard and Floodlight reports. Accounts connected before Campaign Manager 360 reports launched lack it and must reconnect once to read reports. `metadata.campaignmanager360.reportsEnabled` says whether an account has it.
  *
  * ### Flow
  *

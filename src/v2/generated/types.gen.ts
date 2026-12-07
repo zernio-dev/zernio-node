@@ -8641,6 +8641,30 @@ export type CallEstimate = {
     };
 };
 
+export type BrowserCallSession = {
+    token: string;
+    credentialId: string;
+    expiresAt: string;
+    sdk: '@telnyx/webrtc';
+};
+
+export type BrowserDialedCall = {
+    id: string;
+    status: 'dialing';
+    direction: 'outbound';
+    from: string;
+    to: string;
+    recordingEnabled: boolean;
+};
+
+export type InboundBrowserSession = {
+    enabled: false;
+} | {
+    enabled: true;
+    token: string;
+    sdk: '@telnyx/webrtc';
+};
+
 export type CallPermissions = {
     permission: {
         status: 'temporary' | 'no_permission' | 'permanent';
@@ -9015,6 +9039,21 @@ export type DeletedConversation = {
      * The stored messages deleted with it. Nothing is deleted on the platform.
      */
     deletedMessages: number;
+};
+
+export type MessengerContact = {
+    /**
+     * The person's Facebook locale, such as `es_ES`. Null when Meta omits it.
+     */
+    locale: string | null;
+    /**
+     * Hours from UTC, fractional for half-hour zones. Null when Meta omits it.
+     */
+    timezone: number | null;
+    /**
+     * Null when Meta omits it.
+     */
+    gender: string | null;
 };
 
 export type TypingIndicator = {
@@ -37147,6 +37186,71 @@ export type ListBlogsResponses = {
 
 export type ListBlogsResponse = ListBlogsResponses[keyof ListBlogsResponses];
 
+export type CreateBlogData = {
+    body: {
+        /**
+         * The connected Shopify account to create the blog on.
+         */
+        accountId: string;
+        title: string;
+        handle?: string;
+    };
+    headers: {
+        'idempotency-key': string;
+    };
+    path?: never;
+    query?: never;
+    url: '/blogs';
+};
+
+export type CreateBlogErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type CreateBlogError = CreateBlogErrors[keyof CreateBlogErrors];
+
+export type CreateBlogResponses = {
+    /**
+     * Success
+     */
+    201: Blog;
+};
+
+export type CreateBlogResponse = CreateBlogResponses[keyof CreateBlogResponses];
+
+export type DeleteBlogData = {
+    body?: never;
+    path: {
+        /**
+         * The blog id from GET /v2/blogs.
+         */
+        blogId: string;
+    };
+    query?: never;
+    url: '/blogs/{blogId}';
+};
+
+export type DeleteBlogErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type DeleteBlogError = DeleteBlogErrors[keyof DeleteBlogErrors];
+
+export type DeleteBlogResponses = {
+    /**
+     * Success
+     */
+    200: DeletedResource;
+};
+
+export type DeleteBlogResponse = DeleteBlogResponses[keyof DeleteBlogResponses];
+
 export type GetBlogData = {
     body?: never;
     path: {
@@ -37176,6 +37280,39 @@ export type GetBlogResponses = {
 };
 
 export type GetBlogResponse = GetBlogResponses[keyof GetBlogResponses];
+
+export type UpdateBlogData = {
+    body: {
+        title?: string;
+        handle?: string;
+    };
+    path: {
+        /**
+         * The blog id from GET /v2/blogs.
+         */
+        blogId: string;
+    };
+    query?: never;
+    url: '/blogs/{blogId}';
+};
+
+export type UpdateBlogErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type UpdateBlogError = UpdateBlogErrors[keyof UpdateBlogErrors];
+
+export type UpdateBlogResponses = {
+    /**
+     * Success
+     */
+    200: Blog;
+};
+
+export type UpdateBlogResponse = UpdateBlogResponses[keyof UpdateBlogResponses];
 
 export type ListBlogArticlesData = {
     body?: never;
@@ -51503,6 +51640,105 @@ export type EstimateCallResponses = {
 
 export type EstimateCallResponse = EstimateCallResponses[keyof EstimateCallResponses];
 
+export type CreateBrowserCallSessionData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/calls/browser-sessions';
+};
+
+export type CreateBrowserCallSessionErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type CreateBrowserCallSessionError = CreateBrowserCallSessionErrors[keyof CreateBrowserCallSessionErrors];
+
+export type CreateBrowserCallSessionResponses = {
+    /**
+     * Success
+     */
+    200: BrowserCallSession;
+};
+
+export type CreateBrowserCallSessionResponse = CreateBrowserCallSessionResponses[keyof CreateBrowserCallSessionResponses];
+
+export type DialFromBrowserSessionData = {
+    body: {
+        to: string;
+        fromNumber?: string;
+        /**
+         * Record this call or not, instead of the number's setting.
+         */
+        recordOverride?: boolean;
+        /**
+         * 5 to 120 seconds of ringing at the dialed number.
+         */
+        ringTimeoutSeconds?: number;
+    };
+    headers: {
+        'idempotency-key': string;
+    };
+    path: {
+        /**
+         * The credentialId of a session this caller created.
+         */
+        credentialId: string;
+    };
+    query?: never;
+    url: '/calls/browser-sessions/{credentialId}/dials';
+};
+
+export type DialFromBrowserSessionErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type DialFromBrowserSessionError = DialFromBrowserSessionErrors[keyof DialFromBrowserSessionErrors];
+
+export type DialFromBrowserSessionResponses = {
+    /**
+     * Success
+     */
+    201: BrowserDialedCall;
+};
+
+export type DialFromBrowserSessionResponse = DialFromBrowserSessionResponses[keyof DialFromBrowserSessionResponses];
+
+export type CreateInboundBrowserSessionData = {
+    body: {
+        /**
+         * The number whose calls ring in this browser.
+         */
+        phoneNumberId: string;
+    };
+    path?: never;
+    query?: never;
+    url: '/calls/inbound-browser-sessions';
+};
+
+export type CreateInboundBrowserSessionErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type CreateInboundBrowserSessionError = CreateInboundBrowserSessionErrors[keyof CreateInboundBrowserSessionErrors];
+
+export type CreateInboundBrowserSessionResponses = {
+    /**
+     * Success
+     */
+    200: InboundBrowserSession;
+};
+
+export type CreateInboundBrowserSessionResponse = CreateInboundBrowserSessionResponses[keyof CreateInboundBrowserSessionResponses];
+
 export type GetCallPermissionsData = {
     body?: never;
     path?: never;
@@ -52405,6 +52641,33 @@ export type UpdateConversationResponses = {
 };
 
 export type UpdateConversationResponse = UpdateConversationResponses[keyof UpdateConversationResponses];
+
+export type GetMessengerContactData = {
+    body?: never;
+    path: {
+        conversationId: string;
+    };
+    query?: never;
+    url: '/conversations/{conversationId}/messenger-contact';
+};
+
+export type GetMessengerContactErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type GetMessengerContactError = GetMessengerContactErrors[keyof GetMessengerContactErrors];
+
+export type GetMessengerContactResponses = {
+    /**
+     * Success
+     */
+    200: MessengerContact;
+};
+
+export type GetMessengerContactResponse = GetMessengerContactResponses[keyof GetMessengerContactResponses];
 
 export type ListConversationMessagesData = {
     body?: never;
