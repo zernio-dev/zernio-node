@@ -28642,13 +28642,15 @@ export const prepareMedia = <ThrowOnError extends boolean = false>(options: Opti
 
 /**
  * Audit a site's ad conversion tracking
- * Scan any public URL for ad-platform conversion tracking, score how much conversion signal it leaks before the ad platforms see it, and get a fix prompt to hand to a coding agent.
+ * Scan any public URL for ad-platform conversion tracking, score its conversion tracking setup, and get a fix prompt to hand to a coding agent.
  *
  * The API key is optional. Without one, a caller's IP address gets 20 scans a minute. The Zernio MCP server always needs a key, because its sign-in covers the whole connection.
  *
- * The scan fetches the page (SSRF-guarded) and its Google Tag Manager containers, and can render it in a headless browser. It finds every ad platform's browser pixel, checks for visible server-side (Conversions API) tracking, and estimates the signal lost to ad blockers, browser limits and short cookie windows.
+ * The scan fetches the page (SSRF-guarded) and its Google Tag Manager containers, and can render it in a headless browser. It finds every ad platform's browser pixel and checks for visible server-side (Conversions API) tracking.
  *
- * Visitors who decline consent are never counted as lost.
+ * It names the networks that depend on the browser alone, where ad blockers and browser privacy limits can stop conversions. It estimates no share of lost conversions.
+ *
+ * Visitors who decline consent are never treated as a leak.
  *
  * The scan reads the page only and changes nothing on the site. Like the free page, it publishes the result as the host's public report.
  *
@@ -28657,7 +28659,7 @@ export const prepareMedia = <ThrowOnError extends boolean = false>(options: Opti
  * - `report.visibility: "limited"` means some pixels load through a tag manager or a store platform, so only part of the setup is visible from outside. It does not mean the tracking failed or is missing.
  * - `status: "warn"` (browser-only) is the leak: the platform is tracked in the browser but not server-side.
  * - `status: "good"` (server-side) means conversions reach the platform server-side, which recovers most of that signal.
- * - `networks` and `topFixes` are the per-network setup, leak and ordered fixes exactly as the public report page
+ * - `networks` and `topFixes` are the per-network setup and ordered fixes exactly as the public report page
  * computes them; read them instead of deriving your own from `report`.
  *
  * - `fixPrompt` is the same fix prompt the Conversion Leak Report page shows: this scan's findings, then the steps to send conversions server-side with `POST /v1/events` and to verify them.

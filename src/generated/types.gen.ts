@@ -10367,7 +10367,7 @@ export type ConversionAction = {
 export type ConversionAuditAnswer = {
     report: ConversionAuditReport;
     /**
-     * Each ad network with its final setup and leak, computed exactly as the public report page shows them, best setup first. Empty when `report.scannerBlocked` is set: the scan could not see any network.
+     * Each ad network with its final setup, computed exactly as the public report page shows them, best setup first. Empty when `report.scannerBlocked` is set: the scan could not see any network.
      */
     networks: Array<{
         /**
@@ -10383,7 +10383,8 @@ export type ConversionAuditAnswer = {
          */
         setup: 'verified' | 'likely' | 'possible' | 'not-visible' | 'not-firing' | 'configured' | 'missing';
         /**
-         * Share of this network's conversions at risk, 0-100 (0 once a server path is verified). Null when the network has no working browser pixel to measure.
+         * Deprecated: shown on no report, kept so existing integrations keep working. This network's share, 0-100, null without a working browser pixel, from fixed per-network constants with no cited source, the same for every site. Use `networks[].setup` instead.
+         * @deprecated
          */
         leakPct: (number) | null;
         /**
@@ -10492,7 +10493,7 @@ export type ConversionAuditReport = {
      */
     domain: string;
     /**
-     * Conversion tracking score, 0-100. Higher means a more complete setup and less signal at risk.
+     * Conversion tracking score, 0-100. Higher means a more complete setup: server paths, consent handling, firing tags and matching.
      */
     score: number;
     /**
@@ -10510,11 +10511,12 @@ export type ConversionAuditReport = {
         high: number;
     };
     /**
-     * Share of the conversions across every network that fires which is at risk if the networks without a verified server path run browser-only, 0-100. A verified network counts as 0. Consent checks and tags that never fire are not counted here; `gradeReason` says how they affect the grade.
+     * Deprecated: shown on no report, kept so existing integrations keep working. The per-network shares averaged over the networks that fire, 0-100, from fixed per-network constants with no cited source, the same for every site. Use `networks[].setup` instead.
+     * @deprecated
      */
     estimatedSignalLossPct: number;
     /**
-     * One plain line tying the grade to `estimatedSignalLossPct`: whether the grade comes mostly from the conversions at risk or from what that share leaves out (consent, tags not firing, matching), named. Absent when the score lost no points.
+     * One plain line naming what cost the grade points (networks with no verified server path, consent, tags not firing, matching). Absent when the score lost no points.
      */
     gradeReason?: string;
     /**
@@ -10558,7 +10560,8 @@ export type ConversionAuditReport = {
          */
         status: 'good' | 'warn' | 'missing' | 'not-firing' | 'configured';
         /**
-         * Share of conversions typically lost when this platform runs browser-only, 0-1.
+         * Deprecated: shown on no report, kept so existing integrations keep working. A per-network share, 0-1, from fixed per-network constants with no cited source, the same for every site. Use `networks[].setup` instead.
+         * @deprecated
          */
         estimatedLossBrowserOnly: number;
         /**

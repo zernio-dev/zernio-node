@@ -14423,6 +14423,10 @@ export type FinishedJob = {
             domain: string;
             score: number;
             grade: 'A' | 'B' | 'C' | 'D' | 'F';
+            /**
+             * Deprecated: shown on no report, kept so existing integrations keep working. The per-network shares averaged over the networks that fire, 0-100, from fixed per-network constants with no cited source, the same for every site. Use `networks[].setup` instead.
+             * @deprecated
+             */
             estimatedSignalLossPct: number;
             platforms: Array<{
                 key: string;
@@ -14430,6 +14434,10 @@ export type FinishedJob = {
                 browserPixel: boolean;
                 serverSide: boolean;
                 status: 'good' | 'warn' | 'missing' | 'not-firing' | 'configured';
+                /**
+                 * Deprecated: shown on no report, kept so existing integrations keep working. A per-network share, 0-1, from fixed per-network constants with no cited source, the same for every site. Use `networks[].setup` instead.
+                 * @deprecated
+                 */
                 estimatedLossBrowserOnly: number;
                 note: string;
                 [key: string]: unknown | string | boolean | ('good' | 'warn' | 'missing' | 'not-firing' | 'configured') | number;
@@ -14446,6 +14454,10 @@ export type FinishedJob = {
                 browserPixel: boolean;
                 serverSide: boolean;
                 status: 'good' | 'warn' | 'missing' | 'not-firing' | 'configured';
+                /**
+                 * Deprecated: shown on no report, kept so existing integrations keep working. A per-network share, 0-1, from fixed per-network constants with no cited source, the same for every site. Use `networks[].setup` instead.
+                 * @deprecated
+                 */
                 estimatedLossBrowserOnly: number;
                 note: string;
                 [key: string]: unknown | string | boolean | ('good' | 'warn' | 'missing' | 'not-firing' | 'configured') | number;
@@ -14455,6 +14467,10 @@ export type FinishedJob = {
             key: string;
             name: string;
             setup: 'verified' | 'likely' | 'possible' | 'not-visible' | 'not-firing' | 'configured' | 'missing';
+            /**
+             * Deprecated: shown on no report, kept so existing integrations keep working. This network's share, 0-100, null without a working browser pixel, from fixed per-network constants with no cited source, the same for every site. Use `networks[].setup` instead.
+             * @deprecated
+             */
             leakPct: number | null;
             loadedBy: 'zernio-tag' | null;
         }>;
@@ -15322,6 +15338,10 @@ export type ConversionAuditScanJob = {
             domain: string;
             score: number;
             grade: 'A' | 'B' | 'C' | 'D' | 'F';
+            /**
+             * Deprecated: shown on no report, kept so existing integrations keep working. The per-network shares averaged over the networks that fire, 0-100, from fixed per-network constants with no cited source, the same for every site. Use `networks[].setup` instead.
+             * @deprecated
+             */
             estimatedSignalLossPct: number;
             platforms: Array<{
                 key: string;
@@ -15329,6 +15349,10 @@ export type ConversionAuditScanJob = {
                 browserPixel: boolean;
                 serverSide: boolean;
                 status: 'good' | 'warn' | 'missing' | 'not-firing' | 'configured';
+                /**
+                 * Deprecated: shown on no report, kept so existing integrations keep working. A per-network share, 0-1, from fixed per-network constants with no cited source, the same for every site. Use `networks[].setup` instead.
+                 * @deprecated
+                 */
                 estimatedLossBrowserOnly: number;
                 note: string;
                 [key: string]: unknown | string | boolean | ('good' | 'warn' | 'missing' | 'not-firing' | 'configured') | number;
@@ -15345,6 +15369,10 @@ export type ConversionAuditScanJob = {
                 browserPixel: boolean;
                 serverSide: boolean;
                 status: 'good' | 'warn' | 'missing' | 'not-firing' | 'configured';
+                /**
+                 * Deprecated: shown on no report, kept so existing integrations keep working. A per-network share, 0-1, from fixed per-network constants with no cited source, the same for every site. Use `networks[].setup` instead.
+                 * @deprecated
+                 */
                 estimatedLossBrowserOnly: number;
                 note: string;
                 [key: string]: unknown | string | boolean | ('good' | 'warn' | 'missing' | 'not-firing' | 'configured') | number;
@@ -15354,6 +15382,10 @@ export type ConversionAuditScanJob = {
             key: string;
             name: string;
             setup: 'verified' | 'likely' | 'possible' | 'not-visible' | 'not-firing' | 'configured' | 'missing';
+            /**
+             * Deprecated: shown on no report, kept so existing integrations keep working. This network's share, 0-100, null without a working browser pixel, from fixed per-network constants with no cited source, the same for every site. Use `networks[].setup` instead.
+             * @deprecated
+             */
             leakPct: number | null;
             loadedBy: 'zernio-tag' | null;
         }>;
@@ -16017,6 +16049,10 @@ export type ConversionAudit = {
         domain: string;
         score: number;
         grade: 'A' | 'B' | 'C' | 'D' | 'F';
+        /**
+         * Deprecated: shown on no report, kept so existing integrations keep working. The per-network shares averaged over the networks that fire, 0-100, from fixed per-network constants with no cited source, the same for every site. Use `networks[].setup` instead.
+         * @deprecated
+         */
         estimatedSignalLossPct: number;
         platforms: Array<{
             key: string;
@@ -16024,6 +16060,10 @@ export type ConversionAudit = {
             browserPixel: boolean;
             serverSide: boolean;
             status: 'good' | 'warn' | 'missing' | 'not-firing' | 'configured';
+            /**
+             * Deprecated: shown on no report, kept so existing integrations keep working. A per-network share, 0-1, from fixed per-network constants with no cited source, the same for every site. Use `networks[].setup` instead.
+             * @deprecated
+             */
             estimatedLossBrowserOnly: number;
             note: string;
             [key: string]: unknown | string | boolean | ('good' | 'warn' | 'missing' | 'not-firing' | 'configured') | number;
@@ -16040,6 +16080,10 @@ export type ConversionAudit = {
             browserPixel: boolean;
             serverSide: boolean;
             status: 'good' | 'warn' | 'missing' | 'not-firing' | 'configured';
+            /**
+             * Deprecated: shown on no report, kept so existing integrations keep working. A per-network share, 0-1, from fixed per-network constants with no cited source, the same for every site. Use `networks[].setup` instead.
+             * @deprecated
+             */
             estimatedLossBrowserOnly: number;
             note: string;
             [key: string]: unknown | string | boolean | ('good' | 'warn' | 'missing' | 'not-firing' | 'configured') | number;
@@ -16049,6 +16093,10 @@ export type ConversionAudit = {
         key: string;
         name: string;
         setup: 'verified' | 'likely' | 'possible' | 'not-visible' | 'not-firing' | 'configured' | 'missing';
+        /**
+         * Deprecated: shown on no report, kept so existing integrations keep working. This network's share, 0-100, null without a working browser pixel, from fixed per-network constants with no cited source, the same for every site. Use `networks[].setup` instead.
+         * @deprecated
+         */
         leakPct: number | null;
         loadedBy: 'zernio-tag' | null;
     }>;
