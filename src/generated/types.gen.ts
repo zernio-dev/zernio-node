@@ -32624,6 +32624,10 @@ export type event72 = 'message.deleted';
  * - message.failed: WhatsApp, SMS, RCS and iMessage (other platforms don't expose per-message failure via webhook). On SMS, `error.code` is the carrier's numeric code and `error.message` its reason.
  * - On iMessage, message.failed can follow message.delivered for the same message: the provider delivered it on iMessage, then reported its SMS or RCS fallback failed. The failure is final.
  *
+ * **WhatsApp recipient BSUID:** `conversation.businessScopedUserId` is the recipient's business-scoped user ID, from Meta's `recipient_user_id` on the status or else the conversation's stored BSUID. It matches `message.sender.businessScopedUserId` on `message.received`.
+ *
+ * `conversation.parentBusinessScopedUserId` is set when parent BSUIDs are enabled. Both are absent on group messages and when no BSUID is known. `message.sent` carries them the same way.
+ *
  */
 export type WebhookPayloadMessageDeliveryStatus = {
     /**
@@ -32731,6 +32735,9 @@ export type event74 = 'message.edited';
 
 /**
  * Webhook payload for message sent events (fired when a message is sent via the API, or from the WhatsApp Business app on Coexistence numbers)
+ *
+ * On a WhatsApp send confirmed by Meta's status, `conversation.businessScopedUserId` (and `conversation.parentBusinessScopedUserId`) carry the recipient's BSUID, as on `message.delivered`.
+ *
  */
 export type WebhookPayloadMessageSent = {
     /**
