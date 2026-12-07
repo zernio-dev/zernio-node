@@ -76,9 +76,6 @@ export type _Error = {
             message: string;
         }>;
         accepted?: Array<string>;
-        /**
-         * On 429 rate_limited: the limit that refused the call. Retry-After carries the same wait.
-         */
         details?: {
             /**
              * Which limit refused the call: minute, second, team_group, account_route, in_flight, team_budget or concurrent_analytics_queries.
@@ -87,6 +84,31 @@ export type _Error = {
             limit: number;
             window?: string;
             retryAfterSeconds: number;
+        } | {
+            /**
+             * The post that already holds this content, when the caller can read it.
+             */
+            existingPostId?: string;
+            accountId?: string;
+            platform?: string;
+        } | {
+            /**
+             * The profile that already holds this name or externalId, when the caller can read it.
+             */
+            existingProfileId?: string;
+        } | {
+            /**
+             * not_sent: Meta refused it (429). unknown: Meta did not confirm it (502); it was most likely delivered and the comment's private reply spent, so check the conversation before sending again.
+             */
+            privateReplyOutcome?: 'not_sent' | 'unknown';
+            /**
+             * true: the comment's one private reply is spent, by an earlier reply or by this refused attempt; do not send again.
+             */
+            privateReplyConsumed?: boolean;
+            /**
+             * Meta's error (message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id), credentials redacted.
+             */
+            platformError?: {};
         };
         requestId: string | null;
         retryable: boolean;
@@ -522,7 +544,7 @@ export type OAuthApp = {
     clientId: string;
     metaAppId: string | null;
     hasSlackSigningSecret: boolean;
-    scopeAreas: Array<'posting' | 'analytics' | 'comments' | 'messaging' | 'ads' | 'ads_read' | 'email' | 'shared_mailboxes' | 'calendar' | 'files' | 'contacts' | 'directory'>;
+    scopeAreas: Array<'posting' | 'analytics' | 'comments' | 'messaging' | 'comments_read' | 'messaging_read' | 'ads' | 'ads_read' | 'email' | 'shared_mailboxes' | 'calendar' | 'files' | 'contacts' | 'directory'>;
     status: 'unchecked' | 'ok' | 'invalid';
     lastCheckedAt: string | null;
     lastError: string | null;
@@ -677,6 +699,9 @@ export type Connection = {
         kind: 'location' | 'member' | 'organization' | 'page' | 'profile' | 'board' | 'channel' | 'phone_number' | 'property' | 'site';
         detail: string | null;
     }> | null;
+    /**
+     * Why a failed connection failed. A connected one can carry an error too: after a selection, `some_options_failed` names the options that were refused. After an ads login through a sign-in page (`authUrl`), `some_options_failed` names the ad accounts that could not get their own account, or the error names a step that failed after the account was saved.
+     */
     error: {
         code: string;
         message: string;
@@ -839,6 +864,10 @@ export type AccountDisconnectJob = {
         scheduledPostsPreserved: number;
         deletedExternalPosts: number;
         deletedAccountStats: number;
+        /**
+         * Present with purge=true: whether the account and all its data were deleted. False only when the account was reconnected before the delete.
+         */
+        purged?: boolean;
     } | null;
     errors: Array<{
         code: string;
@@ -964,11 +993,11 @@ export type AccountHealthCheck = {
     } | null;
     sentItemsSync: ('push' | 'poll') | null;
     /**
-     * Microsoft only: present while the login has no Exchange Online mailbox.
+     * Mailbox accounts only: present while the email area cannot work. `no_mailbox` (Microsoft): the login has no Exchange Online mailbox. `gmail_not_enabled` (Google): Gmail answered that it is not enabled for the account; kept until the account reconnects.
      */
     mailbox: {
         status: 'unavailable';
-        reason: 'no_mailbox';
+        reason: 'no_mailbox' | 'gmail_not_enabled';
         message: string;
         detectedAt: string;
     } | null;
@@ -2609,6 +2638,7 @@ export type AdAccountAdRequest = {
     images?: {
         landscape?: '' | string;
         square?: '' | string;
+        logo?: '' | string;
     };
     video?: {
         url?: '' | string;
@@ -2654,6 +2684,7 @@ export type AdAccountAdRequest = {
     ];
     aiDisclosure?: 'OPT_IN' | 'OPT_OUT';
     websiteOnly?: boolean;
+    allowComments?: boolean;
     retryOnServerError?: boolean;
     buyingType?: 'AUCTION' | 'RESERVED';
     rfPredictionId?: string;
@@ -2911,6 +2942,261 @@ export type AdAccountAdRequest = {
     }>;
 };
 
+/**
+ * platform must match the network of the connection: meta for a Facebook Page, Instagram or Meta ads connection, linkedin for a LinkedIn one.
+ */
+export type LeadFormRequest = {
+    platform: 'meta';
+    /**
+     * The form name. Meta refuses a name already used on the Page.
+     */
+    name: string;
+    /**
+     * The privacy policy the form links to.
+     */
+    privacyPolicyUrl: string;
+    pageId?: string;
+    questions: Array<{
+        key?: string;
+        label?: string;
+        type: string;
+        options?: Array<{
+            key?: string;
+            value: string;
+        }>;
+        inline_context?: string;
+    }>;
+    privacyPolicyLinkText?: string;
+    followUpActionUrl?: string;
+    locale?: string;
+    thankYouTitle?: string;
+    thankYouBody?: string;
+    thankYouButtonText?: string;
+    thankYouButtonType?: string;
+    thankYouWebsiteUrl?: string;
+    thankYouEnableMessenger?: boolean;
+    businessPhoneNumber?: string;
+    countryCode?: string;
+    isOptimizedForQuality?: boolean;
+    isPhoneSmsVerifyEnabled?: boolean;
+    shouldEnforceWorkEmail?: boolean;
+    blockDisplayForNonTargetedViewer?: boolean;
+    questionPageCustomHeadline?: string;
+    contextCard?: {
+        title?: string;
+        content?: Array<string>;
+        style?: 'LIST_STYLE' | 'PARAGRAPH_STYLE';
+        buttonText?: string;
+        coverPhoto?: string;
+    };
+    customDisclaimer?: {
+        title: string;
+        body: string;
+        checkboxes: Array<{
+            key: string;
+            text: string;
+            isRequired?: boolean;
+            isCheckedByDefault?: boolean;
+        }>;
+    };
+} | {
+    platform: 'linkedin';
+    /**
+     * The form name.
+     */
+    name: string;
+    /**
+     * The privacy policy the form links to.
+     */
+    privacyPolicyUrl: string;
+    /**
+     * The LinkedIn ad account (sponsored account id) that owns the form.
+     */
+    adAccountId: string;
+    headline: string;
+    description: string;
+    questions: Array<{
+        kind: 'text';
+        name: string;
+        question: string;
+        required?: boolean;
+        responseEditable?: boolean;
+        maxResponseLength?: number;
+    } | {
+        kind: 'multipleChoice';
+        name: string;
+        question: string;
+        required?: boolean;
+        responseEditable?: boolean;
+        choices: Array<{
+            id: number;
+            text: string;
+        }>;
+    }>;
+    consents?: Array<{
+        description: string;
+        required?: boolean;
+    }>;
+    locale?: {
+        country: string;
+        language: string;
+    };
+    state?: 'DRAFT' | 'PUBLISHED';
+};
+
+/**
+ * A link creative with exactly one of imageUrl, imageHash (a hash of the ad account image library, listed by GET /v2/ad-accounts/{adAccountId}/images) or carouselCards. The Page of the connection is the story actor.
+ */
+export type CreativeRequest = {
+    headline: string;
+    body: string;
+    description?: string;
+    callToAction?: string;
+    linkUrl: string;
+    callToActionLink?: string;
+    imageUrl?: string;
+    imageHash?: string;
+    carouselCards?: Array<{
+        imageUrl: string;
+        linkUrl: string;
+        headline?: string;
+        description?: string;
+        callToAction?: string;
+    }>;
+    optimizeCardOrder?: boolean;
+    urlTags?: string;
+    creativeFeatures?: {
+        [key: string]: 'OPT_IN' | 'OPT_OUT';
+    };
+    promotion?: unknown | null;
+    multiAdvertiser?: 'OPT_IN' | 'OPT_OUT';
+    aiDisclosure?: 'OPT_IN' | 'OPT_OUT';
+    instagramAccountId?: string;
+};
+
+export type TargetingSpec = {
+    countries?: Array<string>;
+    countryGroups?: Array<'africa' | 'asia' | 'europe' | 'north_america' | 'south_america' | 'oceania' | 'central_america' | 'caribbean' | 'eea' | 'euro_area' | 'nafta' | 'mercosur' | 'afta' | 'apec' | 'gcc' | 'cisfta' | 'emerging_markets' | 'itunes_app_store' | 'android_free_store' | 'android_paid_store'>;
+    regions?: Array<{
+        key: string;
+        name?: string;
+    }>;
+    cities?: Array<{
+        key: string;
+        name?: string;
+        radius?: number;
+        distanceUnit?: 'mile' | 'kilometer';
+    }>;
+    zips?: Array<{
+        key: string;
+        name?: string;
+    }>;
+    metros?: Array<{
+        key: string;
+        name?: string;
+    }>;
+    customLocations?: Array<{
+        latitude: number;
+        longitude: number;
+        radius: number;
+        distanceUnit: 'mile' | 'kilometer';
+        name?: string;
+        address?: string;
+    }>;
+    places?: Array<{
+        key: string;
+        name?: string;
+    }>;
+    neighborhoods?: Array<{
+        key: string;
+        name?: string;
+    }>;
+    excludedLocations?: {
+        countries?: Array<string>;
+        countryGroups?: Array<'africa' | 'asia' | 'europe' | 'north_america' | 'south_america' | 'oceania' | 'central_america' | 'caribbean' | 'eea' | 'euro_area' | 'nafta' | 'mercosur' | 'afta' | 'apec' | 'gcc' | 'cisfta' | 'emerging_markets' | 'itunes_app_store' | 'android_free_store' | 'android_paid_store'>;
+        regions?: Array<{
+            key: string;
+            name?: string;
+        }>;
+        cities?: Array<{
+            key: string;
+            name?: string;
+            radius?: number;
+            distanceUnit?: 'mile' | 'kilometer';
+        }>;
+        zips?: Array<{
+            key: string;
+            name?: string;
+        }>;
+        places?: Array<{
+            key: string;
+            name?: string;
+        }>;
+        neighborhoods?: Array<{
+            key: string;
+            name?: string;
+        }>;
+        customLocations?: Array<{
+            latitude: number;
+            longitude: number;
+            radius: number;
+            distanceUnit: 'mile' | 'kilometer';
+            name?: string;
+            address?: string;
+        }>;
+    };
+    ageMin?: number;
+    ageMax?: number;
+    gender?: 'all' | 'male' | 'female';
+    incomeTier?: 'top_5' | 'top_10' | 'top_10_25' | 'top_25_50';
+    languages?: Array<string>;
+    userOs?: Array<string>;
+    userDevice?: Array<string>;
+    interests?: Array<{
+        id: string;
+        name?: string;
+    }>;
+    behaviors?: Array<{
+        id: string;
+        name?: string;
+    }>;
+    workPositions?: Array<{
+        id: string;
+        name?: string;
+    }>;
+    workEmployers?: Array<{
+        id: string;
+        name?: string;
+    }>;
+    workIndustries?: Array<{
+        id: string;
+        name?: string;
+    }>;
+    industries?: Array<string>;
+    companySizes?: Array<string>;
+    seniorities?: Array<string>;
+    jobFunctions?: Array<string>;
+    jobTitles?: Array<string>;
+    skills?: Array<string>;
+    audienceInclude?: Array<string>;
+    audienceExclude?: Array<string>;
+    devices?: Array<'MOBILE' | 'DESKTOP' | 'TABLET' | 'CONNECTED_TV'>;
+    placements?: {
+        publisherPlatforms?: Array<'facebook' | 'instagram' | 'threads' | 'messenger' | 'audience_network' | 'whatsapp'>;
+        facebookPositions?: Array<'feed' | 'right_hand_column' | 'marketplace' | 'story' | 'search' | 'instream_video' | 'facebook_reels' | 'facebook_reels_overlay' | 'profile_feed' | 'notification'>;
+        instagramPositions?: Array<'stream' | 'story' | 'explore' | 'explore_home' | 'reels' | 'profile_feed' | 'ig_search' | 'profile_reels'>;
+        messengerPositions?: Array<'messenger_home' | 'sponsored_messages' | 'story'>;
+        audienceNetworkPositions?: Array<'classic' | 'rewarded_video'>;
+        threadsPositions?: Array<'threads_stream'>;
+        whatsappPositions?: Array<'status'>;
+        devicePlatforms?: Array<'mobile' | 'desktop'>;
+    };
+    communities?: Array<string>;
+    excludedCommunities?: Array<string>;
+    conversationKeywords?: Array<string>;
+    excludedConversationKeywords?: Array<string>;
+};
+
 export type AdAccountBoostRequest = {
     postId?: string;
     platformPostId?: string;
@@ -3101,6 +3387,7 @@ export type AdAccountMessagingAdRequest = {
         callToAction?: string;
     }>;
     optimizeCardOrder?: boolean;
+    aiDisclosure?: 'OPT_IN' | 'OPT_OUT';
     whatsappPhoneNumber?: string;
     pageId?: string;
     creatives?: Array<{
@@ -3421,6 +3708,61 @@ export type AdAccountMessagingAdRequest = {
     };
 };
 
+export type AdAccountCampaignRequest = {
+    name: string;
+    goal: 'engagement' | 'traffic' | 'awareness' | 'video_views' | 'lead_generation' | 'lead_conversion' | 'job_applicants' | 'conversions' | 'app_promotion' | 'catalog_sales' | 'page_likes' | 'page_visits';
+    promotedObject?: {
+        pixelId?: string;
+        customEventType?: string;
+        customEventStr?: string;
+        pageId?: string;
+        applicationId?: string;
+        objectStoreUrl?: string;
+        customConversionId?: string;
+        productCatalogId?: string;
+        productSetId?: string;
+        offlineConversionDataSetId?: string;
+        whatsappPhoneNumber?: string;
+    };
+    isSkadnetworkAttribution?: boolean;
+    buyingType?: 'AUCTION' | 'RESERVED';
+    specialAdCategories?: Array<'HOUSING' | 'EMPLOYMENT' | 'CREDIT' | 'ISSUES_ELECTIONS_POLITICS' | 'FINANCIAL_PRODUCTS_SERVICES' | 'ONLINE_GAMBLING_AND_GAMING'>;
+    budgetAmount?: number;
+    budgetType?: 'daily' | 'lifetime';
+    startDate?: string;
+    endDate?: string;
+    locationTargetingType?: 'presence' | 'presence_or_interest';
+    countries?: Array<string>;
+    regions?: Array<{
+        key: string;
+    }>;
+    metros?: Array<{
+        key: string;
+        name?: string;
+    }>;
+    platformSpecificData?: {};
+    bidStrategy?: 'LOWEST_COST_WITHOUT_CAP' | 'LOWEST_COST_WITH_BID_CAP' | 'COST_CAP' | 'LOWEST_COST_WITH_MIN_ROAS';
+    bidAmount?: number;
+    roasAverageFloor?: number;
+    portfolioBidStrategyId?: string;
+    targetImpressionShare?: {
+        location: 'ANYWHERE_ON_PAGE' | 'TOP_OF_PAGE' | 'ABSOLUTE_TOP_OF_PAGE';
+        percent: number;
+        maxCpc: number;
+    };
+    manualCpc?: {
+        maxCpc: number;
+    };
+    networkSettings?: {
+        searchPartners?: boolean;
+        displayNetwork?: boolean;
+    };
+    /**
+     * PAUSED (the default) or ACTIVE. Google, X and The Trade Desk always create the campaign paused, and LinkedIn as a draft, whatever this says.
+     */
+    status?: 'ACTIVE' | 'PAUSED';
+};
+
 export type AdAudienceRequest = {
     name: string;
     description?: string;
@@ -3501,129 +3843,6 @@ export type AdAudienceRequest = {
     pinIds?: Array<string>;
 };
 
-export type TargetingPresetSpec = {
-    countries?: Array<string>;
-    countryGroups?: Array<'africa' | 'asia' | 'europe' | 'north_america' | 'south_america' | 'oceania' | 'central_america' | 'caribbean' | 'eea' | 'euro_area' | 'nafta' | 'mercosur' | 'afta' | 'apec' | 'gcc' | 'cisfta' | 'emerging_markets' | 'itunes_app_store' | 'android_free_store' | 'android_paid_store'>;
-    regions?: Array<{
-        key: string;
-        name?: string;
-    }>;
-    cities?: Array<{
-        key: string;
-        name?: string;
-        radius?: number;
-        distanceUnit?: 'mile' | 'kilometer';
-    }>;
-    zips?: Array<{
-        key: string;
-        name?: string;
-    }>;
-    metros?: Array<{
-        key: string;
-        name?: string;
-    }>;
-    customLocations?: Array<{
-        latitude: number;
-        longitude: number;
-        radius: number;
-        distanceUnit: 'mile' | 'kilometer';
-        name?: string;
-        address?: string;
-    }>;
-    places?: Array<{
-        key: string;
-        name?: string;
-    }>;
-    neighborhoods?: Array<{
-        key: string;
-        name?: string;
-    }>;
-    excludedLocations?: {
-        countries?: Array<string>;
-        countryGroups?: Array<'africa' | 'asia' | 'europe' | 'north_america' | 'south_america' | 'oceania' | 'central_america' | 'caribbean' | 'eea' | 'euro_area' | 'nafta' | 'mercosur' | 'afta' | 'apec' | 'gcc' | 'cisfta' | 'emerging_markets' | 'itunes_app_store' | 'android_free_store' | 'android_paid_store'>;
-        regions?: Array<{
-            key: string;
-            name?: string;
-        }>;
-        cities?: Array<{
-            key: string;
-            name?: string;
-            radius?: number;
-            distanceUnit?: 'mile' | 'kilometer';
-        }>;
-        zips?: Array<{
-            key: string;
-            name?: string;
-        }>;
-        places?: Array<{
-            key: string;
-            name?: string;
-        }>;
-        neighborhoods?: Array<{
-            key: string;
-            name?: string;
-        }>;
-        customLocations?: Array<{
-            latitude: number;
-            longitude: number;
-            radius: number;
-            distanceUnit: 'mile' | 'kilometer';
-            name?: string;
-            address?: string;
-        }>;
-    };
-    ageMin?: number;
-    ageMax?: number;
-    gender?: 'all' | 'male' | 'female';
-    incomeTier?: 'top_5' | 'top_10' | 'top_10_25' | 'top_25_50';
-    languages?: Array<string>;
-    userOs?: Array<string>;
-    userDevice?: Array<string>;
-    interests?: Array<{
-        id: string;
-        name?: string;
-    }>;
-    behaviors?: Array<{
-        id: string;
-        name?: string;
-    }>;
-    workPositions?: Array<{
-        id: string;
-        name?: string;
-    }>;
-    workEmployers?: Array<{
-        id: string;
-        name?: string;
-    }>;
-    workIndustries?: Array<{
-        id: string;
-        name?: string;
-    }>;
-    industries?: Array<string>;
-    companySizes?: Array<string>;
-    seniorities?: Array<string>;
-    jobFunctions?: Array<string>;
-    jobTitles?: Array<string>;
-    skills?: Array<string>;
-    audienceInclude?: Array<string>;
-    audienceExclude?: Array<string>;
-    devices?: Array<'MOBILE' | 'DESKTOP' | 'TABLET' | 'CONNECTED_TV'>;
-    placements?: {
-        publisherPlatforms?: Array<'facebook' | 'instagram' | 'threads' | 'messenger' | 'audience_network' | 'whatsapp'>;
-        facebookPositions?: Array<'feed' | 'right_hand_column' | 'marketplace' | 'story' | 'search' | 'instream_video' | 'facebook_reels' | 'facebook_reels_overlay' | 'profile_feed' | 'notification'>;
-        instagramPositions?: Array<'stream' | 'story' | 'explore' | 'explore_home' | 'reels' | 'profile_feed' | 'ig_search' | 'profile_reels'>;
-        messengerPositions?: Array<'messenger_home' | 'sponsored_messages' | 'story'>;
-        audienceNetworkPositions?: Array<'classic' | 'rewarded_video'>;
-        threadsPositions?: Array<'threads_stream'>;
-        whatsappPositions?: Array<'status'>;
-        devicePlatforms?: Array<'mobile' | 'desktop'>;
-    };
-    communities?: Array<string>;
-    excludedCommunities?: Array<string>;
-    conversationKeywords?: Array<string>;
-    excludedConversationKeywords?: Array<string>;
-};
-
 export type AdChangeStagedWebhook = {
     /**
      * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
@@ -3676,9 +3895,9 @@ export type AdChangeSummary = {
      * The object the write changes, creates or copies.
      */
     target: {
-        type: 'campaign' | 'ad_set' | 'ad' | 'ad_video' | 'audience' | 'destination' | 'conversion_action' | 'conversion_goals' | 'custom_goal' | 'keyword';
+        type: 'campaign' | 'ad_set' | 'ad' | 'ad_video' | 'audience' | 'destination' | 'conversion_action' | 'conversion_goals' | 'custom_goal' | 'keyword' | 'creative' | 'high_demand_period' | 'lead_form';
         /**
-         * The object as the write names it: its Zernio id, or its platform id where the write takes one (copies of ad sets and campaigns, campaign status changes, tracking destinations, conversion actions and goals). Null for an object the write creates, and for a write that spans several objects.
+         * The object as the write names it: its Zernio id, or its platform id where the write takes one (copies of ad sets and campaigns, campaign status changes, tracking destinations, conversion actions and goals, lead forms). Null for an object the write creates, and for a write that spans several objects.
          */
         id: string | null;
         /**
@@ -3794,9 +4013,9 @@ export type AdChange = {
      * The object the write changes, creates or copies.
      */
     target: {
-        type: 'campaign' | 'ad_set' | 'ad' | 'ad_video' | 'audience' | 'destination' | 'conversion_action' | 'conversion_goals' | 'custom_goal' | 'keyword';
+        type: 'campaign' | 'ad_set' | 'ad' | 'ad_video' | 'audience' | 'destination' | 'conversion_action' | 'conversion_goals' | 'custom_goal' | 'keyword' | 'creative' | 'high_demand_period' | 'lead_form';
         /**
-         * The object as the write names it: its Zernio id, or its platform id where the write takes one (copies of ad sets and campaigns, campaign status changes, tracking destinations, conversion actions and goals). Null for an object the write creates, and for a write that spans several objects.
+         * The object as the write names it: its Zernio id, or its platform id where the write takes one (copies of ad sets and campaigns, campaign status changes, tracking destinations, conversion actions and goals, lead forms). Null for an object the write creates, and for a write that spans several objects.
          */
         id: string | null;
         /**
@@ -3844,7 +4063,10 @@ export type AdChange = {
         query: {
             [key: string]: string | Array<string>;
         };
-        body: unknown;
+        /**
+         * Absent for a write that takes no body, such as a DELETE.
+         */
+        body?: unknown;
     };
     /**
      * The values the write replaces, read when staged, last edited or last refused because they changed, and the values it leaves. Null for a write with nothing to read first, such as a create.
@@ -3891,8 +4113,20 @@ export type AdCreateJob = {
             adId: string;
             platformAdId: string | null;
         }>;
+        /**
+         * The campaign's Zernio id, which /v2/campaigns/{campaignId} takes (campaign copies take platformCampaignId). Null when Zernio has no stored campaign for it, or could not read it back after the create.
+         */
+        campaignId: string | null;
         platformCampaignId: string | null;
+        /**
+         * The ad set's Zernio id, which /v2/ad-sets/{adSetId} takes (ad set copies take platformAdSetId). Null when Zernio has no stored ad set for it, or could not read it back after the create.
+         */
+        adSetId: string | null;
         platformAdSetId: string | null;
+        managedReview?: {
+            status: 'pending' | 'approved' | 'rejected' | 'paused';
+            reason: string | null;
+        };
     } | null;
     errors: Array<{
         code: string;
@@ -4092,8 +4326,20 @@ export type AdBoostJob = {
             adId: string;
             platformAdId: string | null;
         }>;
+        /**
+         * The campaign's Zernio id, which /v2/campaigns/{campaignId} takes (campaign copies take platformCampaignId). Null when Zernio has no stored campaign for it, or could not read it back after the create.
+         */
+        campaignId: string | null;
         platformCampaignId: string | null;
+        /**
+         * The ad set's Zernio id, which /v2/ad-sets/{adSetId} takes (ad set copies take platformAdSetId). Null when Zernio has no stored ad set for it, or could not read it back after the create.
+         */
+        adSetId: string | null;
         platformAdSetId: string | null;
+        managedReview?: {
+            status: 'pending' | 'approved' | 'rejected' | 'paused';
+            reason: string | null;
+        };
     } | null;
     errors: Array<{
         code: string;
@@ -4131,8 +4377,20 @@ export type AdMessagingJob = {
             adId: string;
             platformAdId: string | null;
         }>;
+        /**
+         * The campaign's Zernio id, which /v2/campaigns/{campaignId} takes (campaign copies take platformCampaignId). Null when Zernio has no stored campaign for it, or could not read it back after the create.
+         */
+        campaignId: string | null;
         platformCampaignId: string | null;
+        /**
+         * The ad set's Zernio id, which /v2/ad-sets/{adSetId} takes (ad set copies take platformAdSetId). Null when Zernio has no stored ad set for it, or could not read it back after the create.
+         */
+        adSetId: string | null;
         platformAdSetId: string | null;
+        managedReview?: {
+            status: 'pending' | 'approved' | 'rejected' | 'paused';
+            reason: string | null;
+        };
     } | null;
     errors: Array<{
         code: string;
@@ -4155,6 +4413,29 @@ export type AdMessagingJob = {
             }>;
         };
     }>;
+};
+
+export type CreatedAdAccountCampaign = {
+    /**
+     * The campaign's Zernio id, which /v2/campaigns/{campaignId} takes (campaign copies take platformCampaignId). Null when Zernio has no stored campaign for it.
+     */
+    campaignId: string | null;
+    /**
+     * The ad account's id on its network.
+     */
+    platformAdAccountId: string;
+    /**
+     * The new campaign's id on its network; send it as existingCampaignId to create ad sets and ads in it.
+     */
+    platformCampaignId: string;
+    /**
+     * The objective the network stored for the goal, where it answers one.
+     */
+    objective?: string;
+    /**
+     * The new campaign's status as its network names it. Google and X answer none, so this repeats the requested status, although both create the campaign paused.
+     */
+    status: string;
 };
 
 export type PlatformQueryPage = {
@@ -4260,6 +4541,10 @@ export type CampaignStatusChangeJob = {
             skipped: number;
             platformCampaignStatus?: string | null;
             errorCode?: string;
+            /**
+             * Seconds to wait before resending this campaign. Present when the platform throttled it (`errorCode: rate_limited`) and on other retryable failures.
+             */
+            retryAfterSeconds?: number;
         }>;
     } | null;
     errors: Array<{
@@ -4498,6 +4783,16 @@ export type Ad = {
     servingStatuses: Array<string>;
     configuredStatus: string | null;
     reviewStatus: string | null;
+    /**
+     * Meta only: the issues of the ad in the last read Zernio stored, at most 10. Null when that read found none, when no read has stored them, and on every other network. The hourly sync reads only the ads Meta lists as changed and those of changed campaigns and ad sets, so a resolved issue can stay here. It can include ad set and account level issues (see `level`), which are not necessarily why an ad was rejected.
+     */
+    issuesInfo: Array<{
+        level?: string;
+        error_code?: number;
+        error_type?: string;
+        error_message?: string;
+        error_summary?: string;
+    }> | null;
     rejectionReason: string | null;
     goal: string | null;
     adType: string | null;
@@ -4520,7 +4815,7 @@ export type Ad = {
     createdAt: string;
     updatedAt: string;
     /**
-     * When Zernio last read the ad from the platform.
+     * When Zernio last read the ad from the platform. For an active or in-review ad, a later metrics refresh of its whole ad account counts too.
      */
     syncedAt: string | null;
     /**
@@ -4664,9 +4959,9 @@ export type AdChangeSummaryOutput = {
      * The object the write changes, creates or copies.
      */
     target: {
-        type: 'campaign' | 'ad_set' | 'ad' | 'ad_video' | 'audience' | 'destination' | 'conversion_action' | 'conversion_goals' | 'custom_goal' | 'keyword';
+        type: 'campaign' | 'ad_set' | 'ad' | 'ad_video' | 'audience' | 'destination' | 'conversion_action' | 'conversion_goals' | 'custom_goal' | 'keyword' | 'creative' | 'high_demand_period' | 'lead_form';
         /**
-         * The object as the write names it: its Zernio id, or its platform id where the write takes one (copies of ad sets and campaigns, campaign status changes, tracking destinations, conversion actions and goals). Null for an object the write creates, and for a write that spans several objects.
+         * The object as the write names it: its Zernio id, or its platform id where the write takes one (copies of ad sets and campaigns, campaign status changes, tracking destinations, conversion actions and goals, lead forms). Null for an object the write creates, and for a write that spans several objects.
          */
         id: string | null;
         /**
@@ -5486,6 +5781,10 @@ export type Automation = {
             at?: string;
         }>;
     };
+    /**
+     * On create and update only: settings that were saved but will not take effect, such as liking Instagram comments.
+     */
+    warnings?: Array<string>;
     [key: string]: unknown | string | ('ad_rule' | 'event' | 'scheduled' | 'sequence' | 'comment' | 'workflow') | {
         total: number;
         retentionDays: number;
@@ -5495,7 +5794,7 @@ export type Automation = {
             excludedBy?: string;
             at?: string;
         }>;
-    } | undefined;
+    } | Array<string> | undefined;
 };
 
 /**
@@ -6793,6 +7092,10 @@ export type Store = {
     url: string | null;
     currency: string;
     country: string | null;
+    /**
+     * IANA time zone of the store, e.g. America/New_York. Null on WooCommerce when WordPress does not give a city time zone.
+     */
+    timezone: string | null;
     capabilities: Array<'products.read' | 'products.create' | 'products.update' | 'products.status' | 'products.price' | 'products.variants' | 'products.images' | 'products.images_remove' | 'collections.read' | 'collections.write' | 'collections.metafields' | 'metafields.read' | 'metafields.write' | 'pages.read' | 'pages.write' | 'inventory.read' | 'inventory.write' | 'channels.read' | 'channels.write' | 'discounts.read' | 'discounts.write' | 'discounts.codes' | 'navigation.read' | 'navigation.write' | 'metaobjects.read' | 'metaobjects.write' | 'markets.read' | 'markets.write' | 'marketing.write' | 'orders.read' | 'orders.update' | 'orders.refund' | 'orders.cancel' | 'customers.read' | 'orders.edit' | 'draft_orders.read' | 'draft_orders.write'>;
     missingCapabilities: Array<'products.read' | 'products.create' | 'products.update' | 'products.status' | 'products.price' | 'products.variants' | 'products.images' | 'products.images_remove' | 'collections.read' | 'collections.write' | 'collections.metafields' | 'metafields.read' | 'metafields.write' | 'pages.read' | 'pages.write' | 'inventory.read' | 'inventory.write' | 'channels.read' | 'channels.write' | 'discounts.read' | 'discounts.write' | 'discounts.codes' | 'navigation.read' | 'navigation.write' | 'metaobjects.read' | 'metaobjects.write' | 'markets.read' | 'markets.write' | 'marketing.write' | 'orders.read' | 'orders.update' | 'orders.refund' | 'orders.cancel' | 'customers.read' | 'orders.edit' | 'draft_orders.read' | 'draft_orders.write'>;
     /**
@@ -8407,12 +8710,24 @@ export type CreatorCampaign = {
      * Only with include=payable: what every participant can be paid now, in cents.
      */
     payableCents?: number;
+    /**
+     * On a single campaign: which economics changes an update takes now. open: any; increase_only: a creator joined, only raises; locked: none.
+     */
+    payTerms?: {
+        state: 'open' | 'increase_only' | 'locked';
+        reason: ('closed' | 'started' | 'earned' | 'joined') | null;
+        [key: string]: unknown | ('open' | 'increase_only' | 'locked') | (('closed' | 'started' | 'earned' | 'joined') | null);
+    };
     [key: string]: unknown | string | ('draft' | 'active' | 'paused' | 'closed') | Array<string> | {} | boolean | number | {
         [key: string]: number;
     } | {
         [key: string]: number;
     } | {
         [key: string]: number;
+    } | {
+        state: 'open' | 'increase_only' | 'locked';
+        reason: ('closed' | 'started' | 'earned' | 'joined') | null;
+        [key: string]: unknown | ('open' | 'increase_only' | 'locked') | (('closed' | 'started' | 'earned' | 'joined') | null);
     } | undefined;
 };
 
@@ -8956,7 +9271,7 @@ export type CreatorCampaignMetricsParticipant = {
         ads: number;
         posts: number;
         /**
-         * Rank by ad spend among the creators whose posts ran as ads; null when none did.
+         * Rank by rankBy (ad spend by default) among the creators whose posts ran as ads; null when none did.
          */
         rank: number | null;
         [key: string]: unknown | number | (number | null) | (number | null) | (number | null) | (number | null);
@@ -8992,7 +9307,7 @@ export type CreatorCampaignMetricsParticipant = {
         ads: number;
         posts: number;
         /**
-         * Rank by ad spend among the creators whose posts ran as ads; null when none did.
+         * Rank by rankBy (ad spend by default) among the creators whose posts ran as ads; null when none did.
          */
         rank: number | null;
         [key: string]: unknown | number | (number | null) | (number | null) | (number | null) | (number | null);
@@ -9612,6 +9927,13 @@ export type VerifiedKey = {
         ownerId: string;
         plan: string | null;
     };
+    /**
+     * The workspace the key acts in, as GET /v1/users/me names it. null while the account has no workspace yet, or when it cannot be read.
+     */
+    workspace: {
+        id: string;
+        name: string;
+    } | null;
     limits: {
         requestsPerMinute: number;
         remaining: number | null;
@@ -9955,6 +10277,9 @@ export type TiktokDestination = {
     platformOptions?: TikTokPlatformOptions;
 };
 
+/**
+ * ISO 8601 with Z or an offset, or a local date and time without one (YYYY-MM-DDTHH:mm or YYYY-MM-DDTHH:mm:ss), read in timezone: the one sent; else, on create, the profile's timezone (the queue's profile, or the one the accounts' profiles share), and on an update, the post's stored one; else UTC.
+ */
 export type DestinationScheduledFor = string;
 
 /**
@@ -11654,6 +11979,10 @@ export type FinishedJob = {
         scheduledPostsPreserved: number;
         deletedExternalPosts: number;
         deletedAccountStats: number;
+        /**
+         * Present with purge=true: whether the account and all its data were deleted. False only when the account was reconnected before the delete.
+         */
+        purged?: boolean;
     } | null;
     errors: Array<{
         code: string;
@@ -11799,6 +12128,30 @@ export type FinishedJob = {
         done: number;
         total: number;
     };
+    type: 'queue_delete_all';
+    result: {
+        profileId: string;
+        queuesDeleted: number;
+        postsUnqueued: number;
+    } | null;
+    errors: Array<{
+        code: string;
+        message: string;
+    }>;
+    /**
+     * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
+     */
+    resultTruncated: boolean;
+    resultSummary: {
+        [key: string]: boolean;
+    } | null;
+} | {
+    id: string;
+    status: 'succeeded' | 'failed';
+    progress: {
+        done: number;
+        total: number;
+    };
     type: 'ad_duplicate';
     result: {
         copiedAdId: string;
@@ -11892,6 +12245,10 @@ export type FinishedJob = {
             skipped: number;
             platformCampaignStatus?: string | null;
             errorCode?: string;
+            /**
+             * Seconds to wait before resending this campaign. Present when the platform throttled it (`errorCode: rate_limited`) and on other retryable failures.
+             */
+            retryAfterSeconds?: number;
         }>;
     } | null;
     errors: Array<{
@@ -12226,8 +12583,20 @@ export type FinishedJob = {
             adId: string;
             platformAdId: string | null;
         }>;
+        /**
+         * The campaign's Zernio id, which /v2/campaigns/{campaignId} takes (campaign copies take platformCampaignId). Null when Zernio has no stored campaign for it, or could not read it back after the create.
+         */
+        campaignId: string | null;
         platformCampaignId: string | null;
+        /**
+         * The ad set's Zernio id, which /v2/ad-sets/{adSetId} takes (ad set copies take platformAdSetId). Null when Zernio has no stored ad set for it, or could not read it back after the create.
+         */
+        adSetId: string | null;
         platformAdSetId: string | null;
+        managedReview?: {
+            status: 'pending' | 'approved' | 'rejected' | 'paused';
+            reason: string | null;
+        };
     } | null;
     errors: Array<{
         code: string;
@@ -12270,8 +12639,20 @@ export type FinishedJob = {
             adId: string;
             platformAdId: string | null;
         }>;
+        /**
+         * The campaign's Zernio id, which /v2/campaigns/{campaignId} takes (campaign copies take platformCampaignId). Null when Zernio has no stored campaign for it, or could not read it back after the create.
+         */
+        campaignId: string | null;
         platformCampaignId: string | null;
+        /**
+         * The ad set's Zernio id, which /v2/ad-sets/{adSetId} takes (ad set copies take platformAdSetId). Null when Zernio has no stored ad set for it, or could not read it back after the create.
+         */
+        adSetId: string | null;
         platformAdSetId: string | null;
+        managedReview?: {
+            status: 'pending' | 'approved' | 'rejected' | 'paused';
+            reason: string | null;
+        };
     } | null;
     errors: Array<{
         code: string;
@@ -12314,8 +12695,20 @@ export type FinishedJob = {
             adId: string;
             platformAdId: string | null;
         }>;
+        /**
+         * The campaign's Zernio id, which /v2/campaigns/{campaignId} takes (campaign copies take platformCampaignId). Null when Zernio has no stored campaign for it, or could not read it back after the create.
+         */
+        campaignId: string | null;
         platformCampaignId: string | null;
+        /**
+         * The ad set's Zernio id, which /v2/ad-sets/{adSetId} takes (ad set copies take platformAdSetId). Null when Zernio has no stored ad set for it, or could not read it back after the create.
+         */
+        adSetId: string | null;
         platformAdSetId: string | null;
+        managedReview?: {
+            status: 'pending' | 'approved' | 'rejected' | 'paused';
+            reason: string | null;
+        };
     } | null;
     errors: Array<{
         code: string;
@@ -12582,6 +12975,7 @@ export type Post = {
     title: string | null;
     content: string | null;
     profileId: string | null;
+    externalId: string | null;
     scheduledFor: string;
     timezone: string | null;
     visibility: ('public' | 'private' | 'unlisted') | null;
@@ -13129,6 +13523,8 @@ export type Job = ({
 } & PostUnpublishJob) | ({
     type?: 'queue_delete';
 } & QueueDeleteJob) | ({
+    type?: 'queue_delete_all';
+} & QueueDeleteAllJob) | ({
     type?: 'ad_duplicate';
 } & AdCopyJob) | ({
     type?: 'ad_set_duplicate';
@@ -13229,6 +13625,25 @@ export type QueueDeleteJob = {
     result: {
         queueId: string;
         deleted: boolean;
+        postsUnqueued: number;
+    } | null;
+    errors: Array<{
+        code: string;
+        message: string;
+    }>;
+};
+
+export type QueueDeleteAllJob = {
+    id: string;
+    status: 'queued' | 'running' | 'succeeded' | 'failed';
+    progress: {
+        done: number;
+        total: number;
+    };
+    type: 'queue_delete_all';
+    result: {
+        profileId: string;
+        queuesDeleted: number;
         postsUnqueued: number;
     } | null;
     errors: Array<{
@@ -13430,6 +13845,26 @@ export type CompletedMediaUpload = {
     id: string;
     url: string;
     status: 'completed';
+};
+
+export type ListedProfile = {
+    id: string;
+    name: string;
+    description: string | null;
+    color: string | null;
+    timezone: string | null;
+    externalId: string | null;
+    isDefault: boolean;
+    contentRetention: 'standard' | 'none';
+    maxOutboundCallsPerHour: number | null;
+    maxDailyCallSpendUsd: number | null;
+    maxForwardedMinutesPerDay: number | null;
+    createdAt: string;
+    updatedAt: string;
+    /**
+     * With includeOverLimit=true: true for a profile past the plan limit, which can be managed or deleted but not used.
+     */
+    isOverLimit?: boolean;
 };
 
 export type Profile = {
@@ -13674,12 +14109,20 @@ export type EventsOverview = {
         droppedToday: {
             consentDenied: number;
             consentMissing: number;
+            clickExpired: number;
+            braidOnePerClick: number;
             invalid: number;
         };
         lastSentAt: string | null;
         lastEventName: string | null;
         lastError: string | null;
         fixUrl: string | null;
+        warnings: Array<{
+            code: 'consent_missing' | 'ad_account_not_selected' | 'invalid' | 'refused';
+            events: number;
+            message: string;
+            fixUrl: string | null;
+        }>;
     }>;
     sources: Array<{
         source: string;
@@ -16065,7 +16508,7 @@ export type CreateOAuthAppData = {
         metaAppId?: string;
         metaAppSecret?: string;
         slackSigningSecret?: string;
-        scopeAreas?: Array<'posting' | 'analytics' | 'comments' | 'messaging' | 'ads' | 'ads_read' | 'email' | 'shared_mailboxes' | 'calendar' | 'files' | 'contacts' | 'directory'>;
+        scopeAreas?: Array<'posting' | 'analytics' | 'comments' | 'messaging' | 'comments_read' | 'messaging_read' | 'ads' | 'ads_read' | 'email' | 'shared_mailboxes' | 'calendar' | 'files' | 'contacts' | 'directory'>;
         /**
          * Put the OAuth callback on your active connect domain, so the provider can verify your brand. Defaults to false. Allow the new redirectUri in the provider console first, since the keys are checked against it.
          */
@@ -16164,7 +16607,7 @@ export type UpdateOAuthAppData = {
         metaAppId?: string;
         metaAppSecret?: string;
         slackSigningSecret?: string;
-        scopeAreas?: Array<'posting' | 'analytics' | 'comments' | 'messaging' | 'ads' | 'ads_read' | 'email' | 'shared_mailboxes' | 'calendar' | 'files' | 'contacts' | 'directory'>;
+        scopeAreas?: Array<'posting' | 'analytics' | 'comments' | 'messaging' | 'comments_read' | 'messaging_read' | 'ads' | 'ads_read' | 'email' | 'shared_mailboxes' | 'calendar' | 'files' | 'contacts' | 'directory'>;
         /**
          * Put the OAuth callback on your active connect domain, so the provider can verify your brand. Defaults to false. Allow the new redirectUri in the provider console first, since the keys are checked against it.
          */
@@ -16833,7 +17276,7 @@ export type ListConnectionOrganizationUsersResponse = ListConnectionOrganization
 
 export type CreateConnectionData = {
     /**
-     * The platform and what it needs: a site URL, username and Application Password for WordPress, a site token for Webflow, a store domain and Admin API access token for Shopify (or its store domain and a redirectUrl to open the Shopify login), an API key for OpenAI Ads and Whop Ads (which need the Ads add-on), a handle and app password for Bluesky, a token, WABA id and phone number id for WhatsApp, and the keys each conversion destination asks for (Awin, Klaviyo, Impact, Attentive, Snapchat Ads, The Trade Desk, Taboola, AppLovin; Ads add-on required), an API key for Paddle, a site and API key for Chargebee, a Channel ID and secret for LINE, an App ID and secret for WeChat, the chat id of a Telegram channel or group where the Zernio bot is an admin. Each of those connects at once. Instagram, TikTok, YouTube, X, Threads, Google, Microsoft, Google Business, LinkedIn, Facebook, Snapchat, Pinterest, Slack, Discord, WhatsApp, Google Analytics, Search Console, Campaign Manager 360, Tag Manager, Amazon Ads (with region and access), HubSpot, Stripe, Wix, WordPress.com, Webflow (by login: WordPress and Webflow also take their pasted credentials), Salesforce (with environment) and GoHighLevel take a redirectUrl and answer awaiting_authorization with the authUrl to send the user to; GET /v2/connections/{connectionId} reads how it ended. A GoHighLevel agency install ends connected with no accountIds: its locations connect after the response, each sending an account.connected webhook. A Google Business, LinkedIn, Facebook, Snapchat, Pinterest, WhatsApp, Google Analytics, Search Console or Campaign Manager 360 login that can reach several accounts, numbers, properties, sites or profiles, and every Slack or Discord install, ends awaiting_selection, with its options, and POST /v2/connections/{connectionId}/complete connects the ones picked. An Instagram connection with loginMethod facebook_login opens the Facebook login instead and ends awaiting_selection with the Instagram professional accounts linked to its Pages. An email connection answers awaiting_authorization with the authUrl of a Zernio page where the user enters any mailbox: Gmail and Microsoft addresses go on to their sign-in, every other address to IMAP with the provider's app password steps. A Google or Microsoft connection with fromOrgConnectionId and email adds a mailbox of an active organization connection (see /v2/connections/organizations) at once, with no login. A Slack connection with fromAccountId reuses the workspace install of that Slack account, with no redirect, and answers awaiting_selection with the channels the bot can post in. WhatsApp also connects at once from the code the Meta JavaScript SDK hands back after Embedded Signup on your own page (see GET /v2/connections/whatsapp/sdk-config). A Google Business location that a Google login of the team already manages connects at once, with no redirect, from fromAccountId and locationId. Meta Ads (metaads), LinkedIn Ads (linkedinads) and Pinterest Ads (pinterestads) connect at once from the login of the profile's Facebook or Instagram, LinkedIn or Pinterest account (Ads add-on required), reusing the profile's ads account when it has one; when that login cannot reach ads the answer is 409 reconnect_required, naming the account to reconnect through this same operation.
+     * The platform and what it needs: a site URL, username and Application Password for WordPress, a site token for Webflow, a store domain and Admin API access token for Shopify (or its store domain and a redirectUrl to open the Shopify login), an API key for OpenAI Ads and Whop Ads (which need ads access), a handle and app password for Bluesky, a token, WABA id and phone number id for WhatsApp, and the keys each conversion destination asks for (Awin, Klaviyo, Impact, Attentive, Snapchat Ads, The Trade Desk, Outbrain, Criteo, Taboola, AppLovin; ads access required), a Conversions API token and connection ID for Spotify Ads (spotifyads, ads access required), an account ID and Conversion API token for Quora Ads (quoraads, ads access required), a pixel ID and Conversions API access token for Nextdoor Ads (nextdoorads, ads access required), an Advertisable EID, Pixel EID and Server Access Token for AdRoll (adrollads, ads access required), a partner ID and API token for a Trade Desk partner (tradedeskdsp, ads access required), an API key for Paddle, a site and API key for Chargebee, a Channel ID and secret for LINE, an App ID and secret for WeChat, the chat id of a Telegram channel or group where the Zernio bot is an admin. Each of those connects at once. Instagram, TikTok, YouTube, X, Threads, Google, Microsoft, Google Business, LinkedIn, Facebook, Snapchat, Pinterest, Slack, Discord, WhatsApp, Google Analytics, Search Console, Campaign Manager 360, Tag Manager, Amazon Ads (with region and access), HubSpot, Stripe, Wix, WordPress.com, Webflow (by login: WordPress and Webflow also take their pasted credentials), Salesforce (with environment) and LeadConnector (gohighlevel) take a redirectUrl and answer awaiting_authorization with the authUrl to send the user to; GET /v2/connections/{connectionId} reads how it ended. A LeadConnector agency install ends connected with no accountIds: its locations connect after the response, each sending an account.connected webhook. A Google Business, LinkedIn, Facebook, Snapchat, Pinterest, WhatsApp, Google Analytics, Search Console or Campaign Manager 360 login that can reach several accounts, numbers, properties, sites or profiles, and every Slack or Discord install, ends awaiting_selection, with its options, and POST /v2/connections/{connectionId}/complete connects the ones picked. An Instagram connection with loginMethod facebook_login opens the Facebook login instead and ends awaiting_selection with the Instagram professional accounts linked to its Pages. An email connection answers awaiting_authorization with the authUrl of a Zernio page where the user enters any mailbox: Gmail and Microsoft addresses go on to their sign-in, every other address to IMAP with the provider's app password steps. A Google or Microsoft connection with fromOrgConnectionId and email adds a mailbox of an active organization connection (see /v2/connections/organizations) at once, with no login. A Slack connection with fromAccountId reuses the workspace install of that Slack account, with no redirect, and answers awaiting_selection with the channels the bot can post in. WhatsApp also connects at once from the code the Meta JavaScript SDK hands back after Embedded Signup on your own page (see GET /v2/connections/whatsapp/sdk-config). A Google Business location that a Google login of the team already manages connects at once, with no redirect, from fromAccountId and locationId. Meta Ads (metaads), LinkedIn Ads (linkedinads) and Pinterest Ads (pinterestads) connect at once from the login of the profile's Facebook or Instagram, LinkedIn or Pinterest account (ads access required), reusing the profile's ads account when it has one; when that login cannot reach ads the answer is 409 reconnect_required, naming the account to reconnect through this same operation. TikTok Ads (tiktokads), X Ads (xads, with the accountId of the X account), Meta Ads with loginMode business, Google Ads (googleads), Reddit Ads (redditads), Microsoft Ads (microsoftads, with identityProvider) and Snapchat Ads (snapchatads, which also connects at once with its accessToken and pixelId) take a redirectUrl and answer awaiting_authorization with the authUrl (ads access required). A successful login makes the connection connected, with no selection step.
      */
     body: {
         platform: 'openaiads';
@@ -16865,6 +17308,24 @@ export type CreateConnectionData = {
         apiKey: string;
         name?: string;
     } | {
+        platform: 'customendpoint';
+        profileId: string;
+        /**
+         * The https URL Zernio POSTs the conversions to. It must resolve to a public address and answer 2xx without redirecting.
+         */
+        url: string;
+        /**
+         * Headers sent with every request, such as `Authorization: Bearer <token>` or `X-Api-Key`. Stored encrypted. Up to 10.
+         */
+        headers?: {
+            [key: string]: string;
+        };
+        /**
+         * The secret every request is signed with (Standard Webhooks): `whsec_` and 24 to 64 base64 bytes. Required here, since this response does not return a secret.
+         */
+        signingSecret: string;
+        name?: string;
+    } | {
         platform: 'impact';
         profileId: string;
         accountSid: string;
@@ -16878,21 +17339,59 @@ export type CreateConnectionData = {
         apiKey: string;
         name?: string;
     } | {
-        platform: 'snapchatads';
-        profileId: string;
-        accessToken: string;
-        pixelId: string;
-        name?: string;
-    } | {
         platform: 'tradedeskads';
         profileId: string;
         advertiserId: string;
         trackerId: string;
         name?: string;
     } | {
+        platform: 'tradedeskdsp';
+        profileId: string;
+        partnerId: string;
+        apiToken: string;
+        adAccountIds?: Array<string>;
+        name?: string;
+    } | {
+        platform: 'outbrainads';
+        profileId: string;
+        outbrainMarketerId: string;
+        name?: string;
+    } | {
+        platform: 'criteoads';
+        profileId: string;
+        criteoPartnerId: string;
+        name?: string;
+    } | {
+        platform: 'spotifyads';
+        profileId: string;
+        accessToken: string;
+        spotifyConnectionId: string;
+        name?: string;
+    } | {
+        platform: 'quoraads';
+        profileId: string;
+        accessToken: string;
+        quoraAccountId: string;
+        name?: string;
+    } | {
+        platform: 'nextdoorads';
+        profileId: string;
+        accessToken: string;
+        nextdoorPixelId: string;
+        name?: string;
+    } | {
+        platform: 'adrollads';
+        profileId: string;
+        accessToken: string;
+        advertisableEid: string;
+        pixelEid: string;
+        name?: string;
+    } | {
         platform: 'taboolaads';
         profileId: string;
         taboolaAccountId: string;
+        clientId?: string;
+        clientSecret?: string;
         name?: string;
     } | {
         platform: 'line';
@@ -16944,7 +17443,7 @@ export type CreateConnectionData = {
         /**
          * The areas to ask for. Required for google and microsoft; leave it out elsewhere to ask for every permission.
          */
-        scopes?: Array<'posting' | 'analytics' | 'comments' | 'messaging' | 'ads' | 'ads_read' | 'email' | 'shared_mailboxes' | 'calendar' | 'files' | 'contacts' | 'directory'>;
+        scopes?: Array<'posting' | 'analytics' | 'comments' | 'messaging' | 'comments_read' | 'messaging_read' | 'ads' | 'ads_read' | 'email' | 'shared_mailboxes' | 'calendar' | 'files' | 'contacts' | 'directory'>;
         /**
          * One of your own OAuth apps for this platform. The login runs on it, under your brand, with the scope areas the app enables, and the account keeps using it. Not for ads, Instagram through Facebook Login or WhatsApp by login.
          */
@@ -16960,7 +17459,7 @@ export type CreateConnectionData = {
         /**
          * The areas to ask for. Required for google and microsoft; leave it out elsewhere to ask for every permission.
          */
-        scopes?: Array<'posting' | 'analytics' | 'comments' | 'messaging' | 'ads' | 'ads_read' | 'email' | 'shared_mailboxes' | 'calendar' | 'files' | 'contacts' | 'directory'>;
+        scopes?: Array<'posting' | 'analytics' | 'comments' | 'messaging' | 'comments_read' | 'messaging_read' | 'ads' | 'ads_read' | 'email' | 'shared_mailboxes' | 'calendar' | 'files' | 'contacts' | 'directory'>;
         /**
          * One of your own OAuth apps for this platform. The login runs on it, under your brand, with the scope areas the app enables, and the account keeps using it. Not for ads, Instagram through Facebook Login or WhatsApp by login.
          */
@@ -16988,7 +17487,7 @@ export type CreateConnectionData = {
         /**
          * The areas to ask for. Required for google and microsoft; leave it out elsewhere to ask for every permission.
          */
-        scopes?: Array<'posting' | 'analytics' | 'comments' | 'messaging' | 'ads' | 'ads_read' | 'email' | 'shared_mailboxes' | 'calendar' | 'files' | 'contacts' | 'directory'>;
+        scopes?: Array<'posting' | 'analytics' | 'comments' | 'messaging' | 'comments_read' | 'messaging_read' | 'ads' | 'ads_read' | 'email' | 'shared_mailboxes' | 'calendar' | 'files' | 'contacts' | 'directory'>;
         /**
          * One of your own OAuth apps for this platform. The login runs on it, under your brand, with the scope areas the app enables, and the account keeps using it. Not for ads, Instagram through Facebook Login or WhatsApp by login.
          */
@@ -17041,7 +17540,7 @@ export type CreateConnectionData = {
         /**
          * The areas to ask for. Required for google and microsoft; leave it out elsewhere to ask for every permission.
          */
-        scopes?: Array<'posting' | 'analytics' | 'comments' | 'messaging' | 'ads' | 'ads_read' | 'email' | 'shared_mailboxes' | 'calendar' | 'files' | 'contacts' | 'directory'>;
+        scopes?: Array<'posting' | 'analytics' | 'comments' | 'messaging' | 'comments_read' | 'messaging_read' | 'ads' | 'ads_read' | 'email' | 'shared_mailboxes' | 'calendar' | 'files' | 'contacts' | 'directory'>;
         /**
          * One of your own OAuth apps for this platform. The login runs on it, under your brand, with the scope areas the app enables, and the account keeps using it. Not for ads, Instagram through Facebook Login or WhatsApp by login.
          */
@@ -17061,7 +17560,7 @@ export type CreateConnectionData = {
         /**
          * The areas to ask for. Required for google and microsoft; leave it out elsewhere to ask for every permission.
          */
-        scopes?: Array<'posting' | 'analytics' | 'comments' | 'messaging' | 'ads' | 'ads_read' | 'email' | 'shared_mailboxes' | 'calendar' | 'files' | 'contacts' | 'directory'>;
+        scopes?: Array<'posting' | 'analytics' | 'comments' | 'messaging' | 'comments_read' | 'messaging_read' | 'ads' | 'ads_read' | 'email' | 'shared_mailboxes' | 'calendar' | 'files' | 'contacts' | 'directory'>;
         /**
          * One of your own OAuth apps for this platform. The login runs on it, under your brand, with the scope areas the app enables, and the account keeps using it. Not for ads, Instagram through Facebook Login or WhatsApp by login.
          */
@@ -17145,7 +17644,7 @@ export type CreateConnectionData = {
          */
         name?: string;
     } | {
-        platform: 'linkedinads' | 'metaads' | 'pinterestads';
+        platform: 'linkedinads' | 'pinterestads';
         profileId: string;
         /**
          * The posting account whose login the ads connection uses: Facebook or Instagram for metaads, LinkedIn for linkedinads, Pinterest for pinterestads. Required when the profile has several and none of them already carries its ads connection.
@@ -17159,6 +17658,134 @@ export type CreateConnectionData = {
          * An ads account of this platform on the profile to write again from its posting account, even while it is connected.
          */
         reconnectAccountId?: string;
+    } | {
+        platform: 'metaads';
+        profileId: string;
+        /**
+         * The posting account whose login the ads connection uses: Facebook or Instagram for metaads, LinkedIn for linkedinads, Pinterest for pinterestads. Required when the profile has several and none of them already carries its ads connection.
+         */
+        accountId?: string;
+        /**
+         * The ad accounts to connect, up to 25: act_<digits> for metaads, digits for linkedinads. Leave it out to connect every ad account the login reaches. Not accepted for pinterestads.
+         */
+        adAccountIds?: Array<string>;
+        /**
+         * An ads account of this platform on the profile to write again from its posting account, even while it is connected.
+         */
+        reconnectAccountId?: string;
+        /**
+         * Required with loginMode business: where the user lands after the login, with `connected`, `accountId` and `profileId`, or `error` and, when there is one, `error_message`, added to it.
+         */
+        redirectUrl?: string;
+        /**
+         * Meta Ads only: opens Facebook Login for Business, with its own business token. Left out, Meta Ads connects at once from the Facebook or Instagram account of the profile.
+         */
+        loginMode?: 'business';
+        /**
+         * With loginMode business: the Facebook Page the connection uses.
+         */
+        pageId?: string;
+        /**
+         * With loginMode business: advertise asks to manage campaigns only, without full control of the ad accounts. Defaults to full.
+         */
+        permissionLevel?: 'full' | 'advertise';
+    } | {
+        platform: 'tiktokads';
+        profileId: string;
+        /**
+         * Where the user lands after the TikTok login. A successful login adds nothing to a URL on your own site: GET /connections/{connectionId} names the account. A failed one adds `error`, and `error_message` when there is one.
+         */
+        redirectUrl: string;
+        /**
+         * TikTok Ads only: the TikTok account on the profile to link the ads connection to. Without it, the connection stands on its own.
+         */
+        accountId?: string;
+        /**
+         * TikTok Ads only: the advertisers to use. Those the login does not reach are dropped. If it reaches none of them, every advertiser it reaches is used.
+         */
+        adAccountIds?: Array<string>;
+        /**
+         * ads_read makes a new connection read-only: Zernio refuses its ad writes. It never narrows a connection that already has full access. Left out, a reconnect keeps the access it has.
+         */
+        access?: 'ads' | 'ads_read';
+    } | {
+        platform: 'xads';
+        profileId: string;
+        /**
+         * Where the user lands after the X login, with `connected`, `accountId`, `profileId` and `username`, or `error` and, when there is one, `error_message`, added to it.
+         */
+        redirectUrl: string;
+        /**
+         * X Ads only: the X account on the profile to link the ads connection to. It holds one pending login: starting another replaces it, and the earlier connection expires.
+         */
+        accountId: string;
+        /**
+         * ads_read makes a new connection read-only: Zernio refuses its ad writes. It never narrows a connection that already has full access. Left out, a reconnect keeps the access it has.
+         */
+        access?: 'ads' | 'ads_read';
+    } | {
+        platform: 'googleads';
+        profileId: string;
+        /**
+         * Where the user lands after the login, with `connected`, `accountId`, `profileId` and, when there is one, `username` added to it. A failed login adds `error` and, when there is one, `error_message`.
+         */
+        redirectUrl: string;
+        /**
+         * The ad accounts to use. googleads takes customer ids as digits only, redditads a2_<id> or t2_<id>, microsoftads the numeric account id (not the account number) and snapchatads the ad account UUID. Left out, the connection is not limited to any.
+         */
+        adAccountIds?: Array<string>;
+        /**
+         * ads_read makes a new connection read-only: Zernio refuses its ad writes. It never narrows a connection that already has full access. Left out, a reconnect keeps the access it has.
+         */
+        access?: 'ads' | 'ads_read';
+    } | {
+        platform: 'redditads';
+        profileId: string;
+        /**
+         * Where the user lands after the login, with `connected`, `accountId`, `profileId` and, when there is one, `username` added to it. A failed login adds `error` and, when there is one, `error_message`.
+         */
+        redirectUrl: string;
+        /**
+         * The ad accounts to use. googleads takes customer ids as digits only, redditads a2_<id> or t2_<id>, microsoftads the numeric account id (not the account number) and snapchatads the ad account UUID. Left out, the connection is not limited to any.
+         */
+        adAccountIds?: Array<string>;
+    } | {
+        platform: 'microsoftads';
+        profileId: string;
+        /**
+         * Where the user lands after the login, with `connected`, `accountId`, `profileId` and, when there is one, `username` added to it. A failed login adds `error` and, when there is one, `error_message`.
+         */
+        redirectUrl: string;
+        /**
+         * The ad accounts to use. googleads takes customer ids as digits only, redditads a2_<id> or t2_<id>, microsoftads the numeric account id (not the account number) and snapchatads the ad account UUID. Left out, the connection is not limited to any.
+         */
+        adAccountIds?: Array<string>;
+        /**
+         * Microsoft Ads only: google opens the login for users who sign in to Microsoft Advertising with Google. Defaults to microsoft.
+         */
+        identityProvider?: 'microsoft' | 'google';
+        /**
+         * ads_read makes a new connection read-only: Zernio refuses its ad writes. It never narrows a connection that already has full access. Left out, a reconnect keeps the access it has.
+         */
+        access?: 'ads' | 'ads_read';
+    } | {
+        platform: 'snapchatads';
+        profileId: string;
+        /**
+         * Required unless accessToken and pixelId are sent: where the user lands after the login, with `connected`, `accountId`, `profileId` and, when there is one, `username` added to it. A failed login adds `error` and, when there is one, `error_message`.
+         */
+        redirectUrl?: string;
+        /**
+         * The ad accounts to use. googleads takes customer ids as digits only, redditads a2_<id> or t2_<id>, microsoftads the numeric account id (not the account number) and snapchatads the ad account UUID. Left out, the connection is not limited to any.
+         */
+        adAccountIds?: Array<string>;
+        /**
+         * ads_read makes a new connection read-only: Zernio refuses its ad writes. It never narrows a connection that already has full access. Left out, a reconnect keeps the access it has.
+         */
+        access?: 'ads' | 'ads_read';
+        accessToken?: string;
+        pixelId?: string;
+        name?: string;
     };
     path?: never;
     query?: never;
@@ -17602,7 +18229,12 @@ export type DeleteAccountData = {
     path: {
         accountId: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * Delete the account and all its data now, including the chat history of a WhatsApp Business app number, instead of keeping it through the grace window. Also reaches an account already disconnected. Only true or false is accepted.
+         */
+        purge?: boolean;
+    };
     url: '/accounts/{accountId}';
 };
 
@@ -20961,6 +21593,45 @@ export type ListBusinessAgentEvaluationsResponses = {
 
 export type ListBusinessAgentEvaluationsResponse = ListBusinessAgentEvaluationsResponses[keyof ListBusinessAgentEvaluationsResponses];
 
+export type UpdateAdIdentityData = {
+    body: {
+        displayName: string;
+        /**
+         * A public URL of the image, which TikTok downloads.
+         */
+        imageUrl: string;
+    };
+    path: {
+        /**
+         * A TikTok Ads connection (platform tiktokads).
+         */
+        accountId: string;
+    };
+    query?: never;
+    url: '/accounts/{accountId}/ad-identity';
+};
+
+export type UpdateAdIdentityErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type UpdateAdIdentityError = UpdateAdIdentityErrors[keyof UpdateAdIdentityErrors];
+
+export type UpdateAdIdentityResponses = {
+    /**
+     * Success
+     */
+    200: {
+        identityId: string;
+        displayName: string;
+    };
+};
+
+export type UpdateAdIdentityResponse = UpdateAdIdentityResponses[keyof UpdateAdIdentityResponses];
+
 export type GetPageInfoData = {
     body?: never;
     path: {
@@ -21026,6 +21697,163 @@ export type UpdatePageInfoResponses = {
 };
 
 export type UpdatePageInfoResponse = UpdatePageInfoResponses[keyof UpdatePageInfoResponses];
+
+export type ListBusinessPartnersData = {
+    body?: never;
+    path: {
+        /**
+         * A Facebook account, or an Instagram account connected through Facebook Login. Its Page is the one shared.
+         */
+        accountId: string;
+    };
+    query?: never;
+    url: '/accounts/{accountId}/business-partners';
+};
+
+export type ListBusinessPartnersErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type ListBusinessPartnersError = ListBusinessPartnersErrors[keyof ListBusinessPartnersErrors];
+
+export type ListBusinessPartnersResponses = {
+    /**
+     * Success
+     */
+    200: {
+        page: {
+            id: string;
+            name: string | null;
+            /**
+             * The portfolio that owns the Page. Null when none does: Meta then refuses to share it.
+             */
+            business: {
+                id: string;
+                name: string | null;
+            } | null;
+            /**
+             * The Instagram account linked to the Page, which the share carries.
+             */
+            instagramAccount: {
+                id: string;
+                username: string | null;
+            } | null;
+        };
+        data: Array<{
+            businessId: string;
+            name: string | null;
+            tasks: Array<string>;
+        }>;
+    };
+};
+
+export type ListBusinessPartnersResponse = ListBusinessPartnersResponses[keyof ListBusinessPartnersResponses];
+
+export type CreateBusinessPartnerData = {
+    body: {
+        /**
+         * The partner's Meta business portfolio id.
+         */
+        businessId: string;
+        /**
+         * What the partner may do with the Page. ADVERTISE lets it run ads for the Page from its own ad accounts.
+         */
+        tasks?: Array<'MANAGE' | 'CREATE_CONTENT' | 'MODERATE' | 'MESSAGING' | 'ADVERTISE' | 'ANALYZE' | 'MODERATE_COMMUNITY' | 'MANAGE_JOBS' | 'PAGES_MESSAGING' | 'PAGES_MESSAGING_SUBSCRIPTIONS' | 'READ_PAGE_MAILBOXES' | 'VIEW_MONETIZATION_INSIGHTS' | 'MANAGE_LEADS' | 'CASHIER_ROLE' | 'GLOBAL_STRUCTURE_MANAGEMENT' | 'PROFILE_PLUS_FULL_CONTROL' | 'PROFILE_PLUS_MANAGE' | 'PROFILE_PLUS_FACEBOOK_ACCESS' | 'PROFILE_PLUS_CREATE_CONTENT' | 'PROFILE_PLUS_MODERATE' | 'PROFILE_PLUS_MODERATE_DELEGATE_COMMUNITY' | 'PROFILE_PLUS_MESSAGING' | 'PROFILE_PLUS_ADVERTISE' | 'PROFILE_PLUS_ANALYZE' | 'PROFILE_PLUS_REVENUE' | 'PROFILE_PLUS_MANAGE_LEADS' | 'PROFILE_PLUS_CREATIVE_MANAGEMENT' | 'PROFILE_PLUS_CREATOR_MANAGEMENT' | 'PROFILE_PLUS_GLOBAL_STRUCTURE_MANAGEMENT'>;
+    };
+    path: {
+        /**
+         * A Facebook account, or an Instagram account connected through Facebook Login. Its Page is the one shared.
+         */
+        accountId: string;
+    };
+    query?: never;
+    url: '/accounts/{accountId}/business-partners';
+};
+
+export type CreateBusinessPartnerErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type CreateBusinessPartnerError = CreateBusinessPartnerErrors[keyof CreateBusinessPartnerErrors];
+
+export type CreateBusinessPartnerResponses = {
+    /**
+     * Success
+     */
+    200: {
+        page: {
+            id: string;
+            name: string | null;
+            /**
+             * The portfolio that owns the Page. Null when none does: Meta then refuses to share it.
+             */
+            business: {
+                id: string;
+                name: string | null;
+            } | null;
+            /**
+             * The Instagram account linked to the Page, which the share carries.
+             */
+            instagramAccount: {
+                id: string;
+                username: string | null;
+            } | null;
+        };
+        partner: {
+            businessId: string;
+            /**
+             * The tasks the partner has. With alreadyShared, the ones Meta reports for it.
+             */
+            tasks: Array<string>;
+        };
+        /**
+         * True when the Page was already shared with the partner. Nothing changed.
+         */
+        alreadyShared: boolean;
+    };
+};
+
+export type CreateBusinessPartnerResponse = CreateBusinessPartnerResponses[keyof CreateBusinessPartnerResponses];
+
+export type DeleteBusinessPartnerData = {
+    body?: never;
+    path: {
+        /**
+         * A Facebook account, or an Instagram account connected through Facebook Login. Its Page is the one shared.
+         */
+        accountId: string;
+        /**
+         * The partner's Meta business portfolio id.
+         */
+        businessId: string;
+    };
+    query?: never;
+    url: '/accounts/{accountId}/business-partners/{businessId}';
+};
+
+export type DeleteBusinessPartnerErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type DeleteBusinessPartnerError = DeleteBusinessPartnerErrors[keyof DeleteBusinessPartnerErrors];
+
+export type DeleteBusinessPartnerResponses = {
+    /**
+     * No content
+     */
+    204: void;
+};
+
+export type DeleteBusinessPartnerResponse = DeleteBusinessPartnerResponses[keyof DeleteBusinessPartnerResponses];
 
 export type ListPostCollaboratorsData = {
     body?: never;
@@ -23142,7 +23970,7 @@ export type ListAdAccountsData = {
         /**
          * facebook and instagram both list Meta ad accounts.
          */
-        platform?: 'facebook' | 'instagram' | 'google' | 'tiktok' | 'linkedin' | 'pinterest' | 'twitter' | 'openai' | 'reddit' | 'microsoft' | 'amazon' | 'tradedesk' | 'applovin' | 'snapchat';
+        platform?: 'facebook' | 'instagram' | 'google' | 'tiktok' | 'linkedin' | 'pinterest' | 'twitter' | 'openai' | 'reddit' | 'microsoft' | 'amazon' | 'tradedesk' | 'applovin' | 'snapchat' | 'taboola';
         /**
          * Comma-separated platform ad account ids, such as act_123, up to 100.
          */
@@ -23247,7 +24075,7 @@ export type ListAdAccountAdsData = {
         /**
          * On Meta ad accounts: facebook or instagram.
          */
-        platform?: 'facebook' | 'instagram' | 'google' | 'tiktok' | 'linkedin' | 'pinterest' | 'twitter' | 'openai' | 'reddit' | 'microsoft' | 'amazon' | 'tradedesk' | 'applovin' | 'snapchat';
+        platform?: 'facebook' | 'instagram' | 'google' | 'tiktok' | 'linkedin' | 'pinterest' | 'twitter' | 'openai' | 'reddit' | 'microsoft' | 'amazon' | 'tradedesk' | 'applovin' | 'snapchat' | 'taboola';
         /**
          * The platform campaign id.
          */
@@ -23313,6 +24141,16 @@ export type ListAdAccountAdsResponses = {
             servingStatuses: Array<string>;
             configuredStatus: string | null;
             reviewStatus: string | null;
+            /**
+             * Meta only: the issues of the ad in the last read Zernio stored, at most 10. Null when that read found none, when no read has stored them, and on every other network. The hourly sync reads only the ads Meta lists as changed and those of changed campaigns and ad sets, so a resolved issue can stay here. It can include ad set and account level issues (see `level`), which are not necessarily why an ad was rejected.
+             */
+            issuesInfo: Array<{
+                level?: string;
+                error_code?: number;
+                error_type?: string;
+                error_message?: string;
+                error_summary?: string;
+            }> | null;
             rejectionReason: string | null;
             goal: string | null;
             adType: string | null;
@@ -23335,7 +24173,7 @@ export type ListAdAccountAdsResponses = {
             createdAt: string;
             updatedAt: string;
             /**
-             * When Zernio last read the ad from the platform.
+             * When Zernio last read the ad from the platform. For an active or in-review ad, a later metrics refresh of its whole ad account counts too.
              */
             syncedAt: string | null;
             /**
@@ -23718,6 +24556,188 @@ export type PutResultMetricResponses = {
 
 export type PutResultMetricResponse = PutResultMetricResponses[keyof PutResultMetricResponses];
 
+export type BrowseAdAccountTargetingData = {
+    body?: never;
+    path: {
+        /**
+         * The Zernio ad account id.
+         */
+        adAccountId: string;
+    };
+    query?: {
+        /**
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted).
+         */
+        connectionId?: string;
+        /**
+         * Only nodes of this type, such as interests or behaviors.
+         */
+        type?: string;
+        /**
+         * Only the children of this node.
+         */
+        parentNodeId?: string;
+        /**
+         * true keeps only nodes that can go in a targeting spec.
+         */
+        selectable?: boolean;
+    };
+    url: '/ad-accounts/{adAccountId}/targeting/browse';
+};
+
+export type BrowseAdAccountTargetingErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type BrowseAdAccountTargetingError = BrowseAdAccountTargetingErrors[keyof BrowseAdAccountTargetingErrors];
+
+export type BrowseAdAccountTargetingResponses = {
+    /**
+     * Success
+     */
+    200: {
+        nodes: Array<{
+            nodeId: string;
+            parentNodeId: string | null;
+            /**
+             * The targeting id to send in a targeting spec; null for a grouping node.
+             */
+            id: string | null;
+            name: string;
+            type: string | null;
+            path: Array<string>;
+            selectable: boolean;
+            description?: string;
+            audienceSizeLowerBound?: number;
+            audienceSizeUpperBound?: number;
+        }>;
+    };
+};
+
+export type BrowseAdAccountTargetingResponse = BrowseAdAccountTargetingResponses[keyof BrowseAdAccountTargetingResponses];
+
+export type GetAdPreviewsData = {
+    body?: never;
+    path: {
+        /**
+         * The Zernio ad id or the Meta ad id.
+         */
+        adId: string;
+    };
+    query?: {
+        /**
+         * The Meta ads connection that reaches the ad. Required for a Meta ad id that Zernio has not synced.
+         */
+        accountId?: string;
+        /**
+         * Comma-separated Meta ad_format values, up to 10. Defaults to DESKTOP_FEED_STANDARD. Other platforms answer their own placements.
+         */
+        formats?: string;
+        /**
+         * Comma-separated catalog product ids a catalog ad renders with, up to 50.
+         */
+        productItemIds?: string;
+    };
+    url: '/ads/{adId}/previews';
+};
+
+export type GetAdPreviewsErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type GetAdPreviewsError = GetAdPreviewsErrors[keyof GetAdPreviewsErrors];
+
+export type GetAdPreviewsResponses = {
+    /**
+     * Success
+     */
+    200: {
+        adId: string;
+        platform: string;
+        platformAdId: string;
+        /**
+         * False when the ad was read from Meta by its platform id, without a Zernio copy.
+         */
+        synced: boolean;
+        previews: Array<{
+            format: string;
+            /**
+             * An iframe snippet to embed.
+             */
+            html: string | null;
+            url?: string;
+        }>;
+    };
+};
+
+export type GetAdPreviewsResponse = GetAdPreviewsResponses[keyof GetAdPreviewsResponses];
+
+export type SearchAdLibraryData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Rows per page, 1 to 100. Defaults to 50.
+         */
+        limit?: number;
+        /**
+         * pagination.nextCursor of the previous page, sent with the same query.
+         */
+        cursor?: string;
+        accountId?: string;
+        platform?: 'meta' | 'linkedin';
+        q?: string;
+        pageIds?: string;
+        advertiser?: string;
+        countries?: string;
+        adType?: 'ALL' | 'POLITICAL_AND_ISSUE_ADS' | 'HOUSING_ADS' | 'EMPLOYMENT_ADS' | 'FINANCIAL_PRODUCTS_AND_SERVICES_ADS';
+        status?: 'ACTIVE' | 'INACTIVE' | 'ALL';
+        platforms?: string;
+        mediaType?: 'ALL' | 'IMAGE' | 'MEME' | 'VIDEO' | 'NONE';
+        languages?: string;
+        since?: string;
+        until?: string;
+        searchType?: 'KEYWORD_UNORDERED' | 'KEYWORD_EXACT_PHRASE';
+        fields?: string;
+        includeMedia?: boolean;
+    };
+    url: '/ad-library';
+};
+
+export type SearchAdLibraryErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type SearchAdLibraryError = SearchAdLibraryErrors[keyof SearchAdLibraryErrors];
+
+export type SearchAdLibraryResponses = {
+    /**
+     * Success
+     */
+    200: {
+        data: Array<unknown>;
+        pagination: {
+            /**
+             * Send it as cursor, with the same query, to read the next page; null on the last page. To go back, send again a cursor received earlier: it reads from that point. Cursors do not expire, except where the list says so (changedSince) and where a list relays a platform cursor the platform expires.
+             */
+            nextCursor: string | null;
+            hasMore: boolean;
+        };
+        platform: 'meta' | 'linkedin';
+    };
+};
+
+export type SearchAdLibraryResponse = SearchAdLibraryResponses[keyof SearchAdLibraryResponses];
+
 export type ListAccountLeadFormsData = {
     body?: never;
     path: {
@@ -23774,6 +24794,107 @@ export type ListAccountLeadFormsResponses = {
 
 export type ListAccountLeadFormsResponse = ListAccountLeadFormsResponses[keyof ListAccountLeadFormsResponses];
 
+export type CreateAccountLeadFormData = {
+    body: LeadFormRequest;
+    headers: {
+        'idempotency-key': string;
+    };
+    path: {
+        /**
+         * The Meta (Page, Instagram or ads) or LinkedIn connection the form is created on.
+         */
+        accountId: string;
+    };
+    query?: {
+        /**
+         * true stores the write as a staged change instead of sending it. A write with a body can send stage: true in the body instead.
+         */
+        stage?: 'true' | 'false';
+    };
+    url: '/accounts/{accountId}/lead-forms';
+};
+
+export type CreateAccountLeadFormErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type CreateAccountLeadFormError = CreateAccountLeadFormErrors[keyof CreateAccountLeadFormErrors];
+
+export type CreateAccountLeadFormResponses = {
+    /**
+     * Success
+     */
+    201: {
+        /**
+         * The platform form id, as GET /v2/lead-forms/{formId} reads it.
+         */
+        id: string;
+        name: string;
+        platform: 'meta' | 'linkedin';
+        /**
+         * Meta: the Page that owns the form. Null on LinkedIn.
+         */
+        pageId: string | null;
+        /**
+         * LinkedIn: the ad account that owns the form. Null on Meta.
+         */
+        adAccountId: string | null;
+    };
+    /**
+     * Staged, with stage true in the body or ?stage=true: the write is stored and not sent. It answers the change (object ad_change), found at the Location header until POST /v2/ads/changes/{changeId}/confirm sends it.
+     */
+    202: AdChange;
+};
+
+export type CreateAccountLeadFormResponse = CreateAccountLeadFormResponses[keyof CreateAccountLeadFormResponses];
+
+export type DeleteLeadFormData = {
+    body?: never;
+    path: {
+        formId: string;
+    };
+    query: {
+        /**
+         * The Meta or LinkedIn connection the form belongs to.
+         */
+        accountId: string;
+        /**
+         * Meta: the Page that owns the form, when the connection reaches several. Defaults to the connection Page.
+         */
+        pageId?: string;
+        /**
+         * true stores the write as a staged change instead of sending it. A write with a body can send stage: true in the body instead.
+         */
+        stage?: 'true' | 'false';
+    };
+    url: '/lead-forms/{formId}';
+};
+
+export type DeleteLeadFormErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type DeleteLeadFormError = DeleteLeadFormErrors[keyof DeleteLeadFormErrors];
+
+export type DeleteLeadFormResponses = {
+    /**
+     * Staged, with stage true in the body or ?stage=true: the write is stored and not sent. It answers the change (object ad_change), found at the Location header until POST /v2/ads/changes/{changeId}/confirm sends it.
+     */
+    202: AdChange;
+    /**
+     * No content
+     */
+    204: void;
+};
+
+export type DeleteLeadFormResponse = DeleteLeadFormResponses[keyof DeleteLeadFormResponses];
+
 export type GetLeadFormData = {
     body?: never;
     path: {
@@ -23811,6 +24932,141 @@ export type GetLeadFormResponses = {
      */
     200: unknown;
 };
+
+export type DeleteLeadFormTestLeadsData = {
+    body?: never;
+    path: {
+        /**
+         * The Meta lead form id.
+         */
+        formId: string;
+    };
+    query: {
+        /**
+         * The Meta connection (Facebook Page, Instagram or ads) the form belongs to.
+         */
+        accountId: string;
+    };
+    url: '/lead-forms/{formId}/test-leads';
+};
+
+export type DeleteLeadFormTestLeadsErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type DeleteLeadFormTestLeadsError = DeleteLeadFormTestLeadsErrors[keyof DeleteLeadFormTestLeadsErrors];
+
+export type DeleteLeadFormTestLeadsResponses = {
+    /**
+     * Success
+     */
+    200: {
+        /**
+         * The test lead ids Meta deleted.
+         */
+        deleted: Array<string>;
+    };
+};
+
+export type DeleteLeadFormTestLeadsResponse = DeleteLeadFormTestLeadsResponses[keyof DeleteLeadFormTestLeadsResponses];
+
+export type CreateLeadFormTestLeadData = {
+    body: {
+        /**
+         * The Meta connection (Facebook Page, Instagram or ads) the form belongs to.
+         */
+        accountId: string;
+        /**
+         * The answers, keyed by the form's question keys. Omitted: Zernio fills every question of the form with sample answers.
+         */
+        fieldData?: Array<{
+            name: string;
+            values: Array<string>;
+        }>;
+    };
+    headers: {
+        'idempotency-key': string;
+    };
+    path: {
+        /**
+         * The Meta lead form id.
+         */
+        formId: string;
+    };
+    query?: never;
+    url: '/lead-forms/{formId}/test-leads';
+};
+
+export type CreateLeadFormTestLeadErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type CreateLeadFormTestLeadError = CreateLeadFormTestLeadErrors[keyof CreateLeadFormTestLeadErrors];
+
+export type CreateLeadFormTestLeadResponses = {
+    /**
+     * Success
+     */
+    201: {
+        /**
+         * The Meta lead id of the test lead.
+         */
+        id: string;
+        formId: string;
+    };
+};
+
+export type CreateLeadFormTestLeadResponse = CreateLeadFormTestLeadResponses[keyof CreateLeadFormTestLeadResponses];
+
+export type DeleteLeadFormTestLeadData = {
+    body?: never;
+    path: {
+        /**
+         * The Meta lead form id.
+         */
+        formId: string;
+        /**
+         * The Meta lead id of the test lead.
+         */
+        leadId: string;
+    };
+    query: {
+        /**
+         * The Meta connection (Facebook Page, Instagram or ads) the form belongs to.
+         */
+        accountId: string;
+    };
+    url: '/lead-forms/{formId}/test-leads/{leadId}';
+};
+
+export type DeleteLeadFormTestLeadErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type DeleteLeadFormTestLeadError = DeleteLeadFormTestLeadErrors[keyof DeleteLeadFormTestLeadErrors];
+
+export type DeleteLeadFormTestLeadResponses = {
+    /**
+     * Success
+     */
+    200: {
+        /**
+         * The test lead ids Meta deleted.
+         */
+        deleted: Array<string>;
+    };
+};
+
+export type DeleteLeadFormTestLeadResponse = DeleteLeadFormTestLeadResponses[keyof DeleteLeadFormTestLeadResponses];
 
 export type ListAdAccountCreativesData = {
     body?: never;
@@ -23872,6 +25128,97 @@ export type ListAdAccountCreativesResponses = {
 
 export type ListAdAccountCreativesResponse = ListAdAccountCreativesResponses[keyof ListAdAccountCreativesResponses];
 
+export type CreateAdAccountCreativeData = {
+    body: CreativeRequest;
+    headers: {
+        'idempotency-key': string;
+    };
+    path: {
+        /**
+         * The Zernio ad account id.
+         */
+        adAccountId: string;
+    };
+    query?: {
+        /**
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted).
+         */
+        connectionId?: string;
+        /**
+         * true stores the write as a staged change instead of sending it. A write with a body can send stage: true in the body instead.
+         */
+        stage?: 'true' | 'false';
+    };
+    url: '/ad-accounts/{adAccountId}/creatives';
+};
+
+export type CreateAdAccountCreativeErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type CreateAdAccountCreativeError = CreateAdAccountCreativeErrors[keyof CreateAdAccountCreativeErrors];
+
+export type CreateAdAccountCreativeResponses = {
+    /**
+     * Success
+     */
+    201: {
+        /**
+         * The Meta creative id, usable as existingCreativeId when creating or changing an ad.
+         */
+        id: string;
+    };
+    /**
+     * Staged, with stage true in the body or ?stage=true: the write is stored and not sent. It answers the change (object ad_change), found at the Location header until POST /v2/ads/changes/{changeId}/confirm sends it.
+     */
+    202: AdChange;
+};
+
+export type CreateAdAccountCreativeResponse = CreateAdAccountCreativeResponses[keyof CreateAdAccountCreativeResponses];
+
+export type DeleteCreativeData = {
+    body?: never;
+    path: {
+        creativeId: string;
+    };
+    query: {
+        /**
+         * The Meta ads connection that reaches the creative.
+         */
+        accountId: string;
+        /**
+         * true stores the write as a staged change instead of sending it. A write with a body can send stage: true in the body instead.
+         */
+        stage?: 'true' | 'false';
+    };
+    url: '/creatives/{creativeId}';
+};
+
+export type DeleteCreativeErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type DeleteCreativeError = DeleteCreativeErrors[keyof DeleteCreativeErrors];
+
+export type DeleteCreativeResponses = {
+    /**
+     * Staged, with stage true in the body or ?stage=true: the write is stored and not sent. It answers the change (object ad_change), found at the Location header until POST /v2/ads/changes/{changeId}/confirm sends it.
+     */
+    202: AdChange;
+    /**
+     * No content
+     */
+    204: void;
+};
+
+export type DeleteCreativeResponse = DeleteCreativeResponses[keyof DeleteCreativeResponses];
+
 export type GetCreativeData = {
     body?: never;
     path: {
@@ -23906,6 +25253,101 @@ export type GetCreativeResponses = {
 };
 
 export type GetCreativeResponse = GetCreativeResponses[keyof GetCreativeResponses];
+
+export type UpdateCreativeData = {
+    body: {
+        name: string;
+    };
+    path: {
+        creativeId: string;
+    };
+    query: {
+        /**
+         * The Meta ads connection that reaches the creative.
+         */
+        accountId: string;
+        /**
+         * true stores the write as a staged change instead of sending it. A write with a body can send stage: true in the body instead.
+         */
+        stage?: 'true' | 'false';
+    };
+    url: '/creatives/{creativeId}';
+};
+
+export type UpdateCreativeErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type UpdateCreativeError = UpdateCreativeErrors[keyof UpdateCreativeErrors];
+
+export type UpdateCreativeResponses = {
+    /**
+     * Success
+     */
+    200: {
+        id: string;
+        name: string;
+    };
+    /**
+     * Staged, with stage true in the body or ?stage=true: the write is stored and not sent. It answers the change (object ad_change), found at the Location header until POST /v2/ads/changes/{changeId}/confirm sends it.
+     */
+    202: AdChange;
+};
+
+export type UpdateCreativeResponse = UpdateCreativeResponses[keyof UpdateCreativeResponses];
+
+export type ValidateAdAccountCreativeData = {
+    body: CreativeRequest;
+    path: {
+        /**
+         * The Zernio ad account id.
+         */
+        adAccountId: string;
+    };
+    query?: {
+        /**
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted).
+         */
+        connectionId?: string;
+    };
+    url: '/ad-accounts/{adAccountId}/creatives/validations';
+};
+
+export type ValidateAdAccountCreativeErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type ValidateAdAccountCreativeError = ValidateAdAccountCreativeErrors[keyof ValidateAdAccountCreativeErrors];
+
+export type ValidateAdAccountCreativeResponses = {
+    /**
+     * Success
+     */
+    200: {
+        /**
+         * What the platform checked, object by object. The answer is 200 only when it accepted the request; a refusal is the error the create would answer.
+         */
+        nodes: Array<{
+            /**
+             * The object the platform checked: campaign, adSet, creative, ad, identity, or the Google campaign type (performanceMaxCampaign, demandGenCampaign).
+             */
+            node: string;
+            /**
+             * validated: the platform accepted it. skipped: it already exists (the request joins it). unverified: the platform cannot check it without creating it; reason says why.
+             */
+            status: 'validated' | 'skipped' | 'unverified';
+            reason?: string;
+        }>;
+    };
+};
+
+export type ValidateAdAccountCreativeResponse = ValidateAdAccountCreativeResponses[keyof ValidateAdAccountCreativeResponses];
 
 export type ListAdAccountSmartPlusMaterialsData = {
     body?: never;
@@ -24089,6 +25531,563 @@ export type GetAdSmartPlusReviewResponses = {
 
 export type GetAdSmartPlusReviewResponse = GetAdSmartPlusReviewResponses[keyof GetAdSmartPlusReviewResponses];
 
+export type CreateAdAccountReachEstimateData = {
+    body: {
+        spec?: TargetingSpec;
+        /**
+         * Meta only: Meta's targeting object, layered under spec.
+         */
+        rawTargeting?: {};
+        /**
+         * Meta only: the optimization_goal the estimate assumes, such as REACH or LINK_CLICKS.
+         */
+        optimizationGoal?: string;
+    };
+    path: {
+        /**
+         * The Zernio ad account id.
+         */
+        adAccountId: string;
+    };
+    query?: {
+        /**
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted).
+         */
+        connectionId?: string;
+    };
+    url: '/ad-accounts/{adAccountId}/reach-estimates';
+};
+
+export type CreateAdAccountReachEstimateErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type CreateAdAccountReachEstimateError = CreateAdAccountReachEstimateErrors[keyof CreateAdAccountReachEstimateErrors];
+
+export type CreateAdAccountReachEstimateResponses = {
+    /**
+     * Success
+     */
+    200: {
+        /**
+         * The platform has no audience estimate before launch (Google, TikTok).
+         */
+        available: false;
+    } | {
+        available: true;
+        lower: number;
+        /**
+         * Equal to lower on platforms that report one figure (LinkedIn).
+         */
+        upper: number;
+        /**
+         * Estimated daily reach, where the platform reports one (Meta).
+         */
+        daily?: number;
+        /**
+         * LinkedIn: the active part of the audience.
+         */
+        active?: number;
+        currency?: string;
+        /**
+         * Meta: false while Meta is still computing; ask again.
+         */
+        estimateReady?: boolean;
+        /**
+         * Meta: false when Meta will never estimate this targeting (for example a country and a city inside it); fix the targeting.
+         */
+        estimable?: boolean;
+    };
+};
+
+export type CreateAdAccountReachEstimateResponse = CreateAdAccountReachEstimateResponses[keyof CreateAdAccountReachEstimateResponses];
+
+export type CreateAdAccountPreviewData = {
+    body: {
+        /**
+         * Meta ad_format values, up to 10. Defaults to DESKTOP_FEED_STANDARD.
+         */
+        formats?: Array<string>;
+        existingCreativeId?: string;
+        /**
+         * Meta's creative spec; the connection's Page and Instagram account fill in when it names none.
+         */
+        creativeSpec?: {};
+        productItemIds?: Array<string>;
+    };
+    path: {
+        /**
+         * The Zernio ad account id.
+         */
+        adAccountId: string;
+    };
+    query?: {
+        /**
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted).
+         */
+        connectionId?: string;
+    };
+    url: '/ad-accounts/{adAccountId}/previews';
+};
+
+export type CreateAdAccountPreviewErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type CreateAdAccountPreviewError = CreateAdAccountPreviewErrors[keyof CreateAdAccountPreviewErrors];
+
+export type CreateAdAccountPreviewResponses = {
+    /**
+     * Success
+     */
+    200: {
+        previews: Array<{
+            format: string;
+            /**
+             * An iframe snippet to embed.
+             */
+            html: string | null;
+        }>;
+    };
+};
+
+export type CreateAdAccountPreviewResponse = CreateAdAccountPreviewResponses[keyof CreateAdAccountPreviewResponses];
+
+export type ListAccountInstagramPostsData = {
+    body?: never;
+    path: {
+        /**
+         * The Meta ads connection.
+         */
+        accountId: string;
+    };
+    query?: {
+        /**
+         * Rows per page, 1 to 100. Defaults to 50.
+         */
+        limit?: number;
+        /**
+         * pagination.nextCursor of the previous page, sent with the same query.
+         */
+        cursor?: string;
+        /**
+         * The Meta ad account (act_...) whose Instagram identities to read; required for a connection made through a business partner.
+         */
+        adAccountId?: string;
+        /**
+         * The Instagram account; defaults to the connection's Page account.
+         */
+        igUserId?: string;
+    };
+    url: '/accounts/{accountId}/instagram-posts';
+};
+
+export type ListAccountInstagramPostsErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type ListAccountInstagramPostsError = ListAccountInstagramPostsErrors[keyof ListAccountInstagramPostsErrors];
+
+export type ListAccountInstagramPostsResponses = {
+    /**
+     * Success
+     */
+    200: {
+        data: Array<{
+            id: string;
+            caption?: string;
+            mediaType: string;
+            mediaUrl?: string;
+            thumbnailUrl?: string;
+            permalink?: string;
+            timestamp: string;
+        }>;
+        pagination: {
+            /**
+             * Send it as cursor, with the same query, to read the next page; null on the last page. To go back, send again a cursor received earlier: it reads from that point. Cursors do not expire, except where the list says so (changedSince) and where a list relays a platform cursor the platform expires.
+             */
+            nextCursor: string | null;
+            hasMore: boolean;
+        };
+        igUserId: string;
+        username: string;
+    };
+};
+
+export type ListAccountInstagramPostsResponse = ListAccountInstagramPostsResponses[keyof ListAccountInstagramPostsResponses];
+
+export type ListAdAccountInstagramIdentitiesData = {
+    body?: never;
+    path: {
+        /**
+         * The Zernio ad account id.
+         */
+        adAccountId: string;
+    };
+    query?: {
+        /**
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted).
+         */
+        connectionId?: string;
+    };
+    url: '/ad-accounts/{adAccountId}/instagram-identities';
+};
+
+export type ListAdAccountInstagramIdentitiesErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type ListAdAccountInstagramIdentitiesError = ListAdAccountInstagramIdentitiesErrors[keyof ListAdAccountInstagramIdentitiesErrors];
+
+export type ListAdAccountInstagramIdentitiesResponses = {
+    /**
+     * Success
+     */
+    200: {
+        accounts: Array<{
+            igUserId: string;
+            /**
+             * Empty when Meta returns no username.
+             */
+            username: string;
+            profilePictureUrl?: string;
+            /**
+             * A page-backed Instagram account: Meta made it from a Page for ads, and it has no Instagram login.
+             */
+            isPageBacked: boolean;
+            /**
+             * Where Meta returned it first: the ad account, a Page read for its page-backed account (a Page the connection manages, the selected Page or a managed row Page), the ad account business, a business partner, or a Page the ad account promotes.
+             */
+            source: 'ad_account' | 'page_backed' | 'business' | 'business_partner' | 'promote_pages';
+        }>;
+        pages: Array<{
+            pageId: string;
+            name: string;
+            instagramBusinessAccount?: {
+                igUserId: string;
+                /**
+                 * Empty when Meta returns no username.
+                 */
+                username: string;
+                profilePictureUrl?: string;
+            };
+            connectedInstagramAccount?: {
+                igUserId: string;
+                /**
+                 * Empty when Meta returns no username.
+                 */
+                username: string;
+                profilePictureUrl?: string;
+            };
+        }>;
+        /**
+         * The Page selected on the connection and its Instagram account; pageId and igUserId are null when the connection has none.
+         */
+        resolved: {
+            pageId: string | null;
+            igUserId: string | null;
+            /**
+             * Null when no listed account matches igUserId.
+             */
+            source: ('ad_account' | 'page_backed' | 'business' | 'business_partner' | 'promote_pages') | null;
+        };
+    };
+};
+
+export type ListAdAccountInstagramIdentitiesResponse = ListAdAccountInstagramIdentitiesResponses[keyof ListAdAccountInstagramIdentitiesResponses];
+
+export type ListAccountCatalogsData = {
+    body?: never;
+    path: {
+        /**
+         * The Meta or WhatsApp connection that reaches the catalog.
+         */
+        accountId: string;
+    };
+    query?: {
+        /**
+         * A second connection whose Meta login holds catalog_management, when accountId alone cannot read the catalog. catalog_management is pending Meta App Review, so your connections do not hold it yet.
+         */
+        catalogAccountId?: string;
+        /**
+         * The Meta ad account whose business owns the catalogs.
+         */
+        adAccountId?: string;
+        businessId?: string;
+    };
+    url: '/accounts/{accountId}/catalogs';
+};
+
+export type ListAccountCatalogsErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type ListAccountCatalogsError = ListAccountCatalogsErrors[keyof ListAccountCatalogsErrors];
+
+export type ListAccountCatalogsResponses = {
+    /**
+     * Success
+     */
+    200: {
+        businessId: string | null;
+        data: Array<unknown>;
+    };
+};
+
+export type ListAccountCatalogsResponse = ListAccountCatalogsResponses[keyof ListAccountCatalogsResponses];
+
+export type GetCatalogData = {
+    body?: never;
+    path: {
+        catalogId: string;
+    };
+    query: {
+        /**
+         * The Meta or WhatsApp connection that reaches the catalog.
+         */
+        accountId: string;
+        /**
+         * A second connection whose Meta login holds catalog_management, when accountId alone cannot read the catalog. catalog_management is pending Meta App Review, so your connections do not hold it yet.
+         */
+        catalogAccountId?: string;
+    };
+    url: '/catalogs/{catalogId}';
+};
+
+export type GetCatalogErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type GetCatalogError = GetCatalogErrors[keyof GetCatalogErrors];
+
+export type GetCatalogResponses = {
+    /**
+     * The catalog as Meta returns it, normalized.
+     */
+    200: unknown;
+};
+
+export type ListCatalogProductsData = {
+    body?: never;
+    path: {
+        catalogId: string;
+    };
+    query: {
+        /**
+         * Rows per page, 1 to 100. Defaults to 50.
+         */
+        limit?: number;
+        /**
+         * pagination.nextCursor of the previous page, sent with the same query.
+         */
+        cursor?: string;
+        /**
+         * The Meta or WhatsApp connection that reaches the catalog.
+         */
+        accountId: string;
+        /**
+         * A second connection whose Meta login holds catalog_management, when accountId alone cannot read the catalog. catalog_management is pending Meta App Review, so your connections do not hold it yet.
+         */
+        catalogAccountId?: string;
+        /**
+         * Only the product with this retailer id (the shop's own SKU).
+         */
+        retailerId?: string;
+    };
+    url: '/catalogs/{catalogId}/products';
+};
+
+export type ListCatalogProductsErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type ListCatalogProductsError = ListCatalogProductsErrors[keyof ListCatalogProductsErrors];
+
+export type ListCatalogProductsResponses = {
+    /**
+     * Success
+     */
+    200: {
+        data: Array<unknown>;
+        pagination: {
+            /**
+             * Send it as cursor, with the same query, to read the next page; null on the last page. To go back, send again a cursor received earlier: it reads from that point. Cursors do not expire, except where the list says so (changedSince) and where a list relays a platform cursor the platform expires.
+             */
+            nextCursor: string | null;
+            hasMore: boolean;
+        };
+    };
+};
+
+export type ListCatalogProductsResponse = ListCatalogProductsResponses[keyof ListCatalogProductsResponses];
+
+export type GetCatalogProductData = {
+    body?: never;
+    path: {
+        catalogId: string;
+        productId: string;
+    };
+    query: {
+        /**
+         * The Meta or WhatsApp connection that reaches the catalog.
+         */
+        accountId: string;
+        /**
+         * A second connection whose Meta login holds catalog_management, when accountId alone cannot read the catalog. catalog_management is pending Meta App Review, so your connections do not hold it yet.
+         */
+        catalogAccountId?: string;
+    };
+    url: '/catalogs/{catalogId}/products/{productId}';
+};
+
+export type GetCatalogProductErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type GetCatalogProductError = GetCatalogProductErrors[keyof GetCatalogProductErrors];
+
+export type GetCatalogProductResponses = {
+    /**
+     * The product as Meta returns it, normalized.
+     */
+    200: unknown;
+};
+
+export type ListCatalogProductSetsData = {
+    body?: never;
+    path: {
+        catalogId: string;
+    };
+    query: {
+        /**
+         * The Meta or WhatsApp connection that reaches the catalog.
+         */
+        accountId: string;
+        /**
+         * A second connection whose Meta login holds catalog_management, when accountId alone cannot read the catalog. catalog_management is pending Meta App Review, so your connections do not hold it yet.
+         */
+        catalogAccountId?: string;
+    };
+    url: '/catalogs/{catalogId}/product-sets';
+};
+
+export type ListCatalogProductSetsErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type ListCatalogProductSetsError = ListCatalogProductSetsErrors[keyof ListCatalogProductSetsErrors];
+
+export type ListCatalogProductSetsResponses = {
+    /**
+     * Success
+     */
+    200: {
+        data: Array<unknown>;
+    };
+};
+
+export type ListCatalogProductSetsResponse = ListCatalogProductSetsResponses[keyof ListCatalogProductSetsResponses];
+
+export type ListCatalogFeedsData = {
+    body?: never;
+    path: {
+        catalogId: string;
+    };
+    query: {
+        /**
+         * The Meta or WhatsApp connection that reaches the catalog.
+         */
+        accountId: string;
+        /**
+         * A second connection whose Meta login holds catalog_management, when accountId alone cannot read the catalog. catalog_management is pending Meta App Review, so your connections do not hold it yet.
+         */
+        catalogAccountId?: string;
+    };
+    url: '/catalogs/{catalogId}/feeds';
+};
+
+export type ListCatalogFeedsErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type ListCatalogFeedsError = ListCatalogFeedsErrors[keyof ListCatalogFeedsErrors];
+
+export type ListCatalogFeedsResponses = {
+    /**
+     * Success
+     */
+    200: {
+        data: Array<unknown>;
+    };
+};
+
+export type ListCatalogFeedsResponse = ListCatalogFeedsResponses[keyof ListCatalogFeedsResponses];
+
+export type GetCatalogBatchData = {
+    body?: never;
+    path: {
+        catalogId: string;
+        handle: string;
+    };
+    query: {
+        /**
+         * The Meta or WhatsApp connection that reaches the catalog.
+         */
+        accountId: string;
+        /**
+         * A second connection whose Meta login holds catalog_management, when accountId alone cannot read the catalog. catalog_management is pending Meta App Review, so your connections do not hold it yet.
+         */
+        catalogAccountId?: string;
+    };
+    url: '/catalogs/{catalogId}/batches/{handle}';
+};
+
+export type GetCatalogBatchErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type GetCatalogBatchError = GetCatalogBatchErrors[keyof GetCatalogBatchErrors];
+
+export type GetCatalogBatchResponses = {
+    /**
+     * The batch status as Meta returns it, normalized.
+     */
+    200: unknown;
+};
+
 export type ListAdAccountImagesData = {
     body?: never;
     path: {
@@ -24141,6 +26140,58 @@ export type ListAdAccountImagesResponses = {
 };
 
 export type ListAdAccountImagesResponse = ListAdAccountImagesResponses[keyof ListAdAccountImagesResponses];
+
+export type CreateAdAccountImageData = {
+    body: {
+        /**
+         * The image as raw base64 or a data URL (data:image/...;base64,). The whole request body may weigh up to 4,485,000 bytes (413 past it), about 3.36 MB of decoded image, although Meta accepts up to 30 MB: for a larger image, pass its public URL as imageUrl when creating the ad.
+         */
+        imageBase64: string;
+        filename?: string;
+    };
+    path: {
+        /**
+         * The Zernio ad account id.
+         */
+        adAccountId: string;
+    };
+    query?: {
+        /**
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted).
+         */
+        connectionId?: string;
+    };
+    url: '/ad-accounts/{adAccountId}/images';
+};
+
+export type CreateAdAccountImageErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type CreateAdAccountImageError = CreateAdAccountImageErrors[keyof CreateAdAccountImageErrors];
+
+export type CreateAdAccountImageResponses = {
+    /**
+     * Success
+     */
+    201: {
+        image: {
+            /**
+             * The image hash Meta keys the ad account image library by. Uploading the same bytes again answers the same hash.
+             */
+            hash: string;
+            /**
+             * The Meta-hosted URL, usable as imageUrl when creating ads.
+             */
+            url: string;
+        };
+    };
+};
+
+export type CreateAdAccountImageResponse = CreateAdAccountImageResponses[keyof CreateAdAccountImageResponses];
 
 export type ListAdAccountVideosData = {
     body?: never;
@@ -24247,6 +26298,50 @@ export type CreateAdAccountVideoResponses = {
 
 export type CreateAdAccountVideoResponse = CreateAdAccountVideoResponses[keyof CreateAdAccountVideoResponses];
 
+export type DeleteAdAccountVideoData = {
+    body?: never;
+    path: {
+        /**
+         * The Zernio ad account id.
+         */
+        adAccountId: string;
+        videoId: string;
+    };
+    query?: {
+        /**
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted).
+         */
+        connectionId?: string;
+        /**
+         * true stores the write as a staged change instead of sending it. A write with a body can send stage: true in the body instead.
+         */
+        stage?: 'true' | 'false';
+    };
+    url: '/ad-accounts/{adAccountId}/videos/{videoId}';
+};
+
+export type DeleteAdAccountVideoErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type DeleteAdAccountVideoError = DeleteAdAccountVideoErrors[keyof DeleteAdAccountVideoErrors];
+
+export type DeleteAdAccountVideoResponses = {
+    /**
+     * Staged, with stage true in the body or ?stage=true: the write is stored and not sent. It answers the change (object ad_change), found at the Location header until POST /v2/ads/changes/{changeId}/confirm sends it.
+     */
+    202: AdChange;
+    /**
+     * No content
+     */
+    204: void;
+};
+
+export type DeleteAdAccountVideoResponse = DeleteAdAccountVideoResponses[keyof DeleteAdAccountVideoResponses];
+
 export type GetAdAccountVideoData = {
     body?: never;
     path: {
@@ -24349,6 +26444,478 @@ export type GetAdMediaResponses = {
 };
 
 export type GetAdMediaResponse = GetAdMediaResponses[keyof GetAdMediaResponses];
+
+export type ListAdAccountHighDemandPeriodsData = {
+    body?: never;
+    path: {
+        /**
+         * The Zernio ad account id.
+         */
+        adAccountId: string;
+    };
+    query?: {
+        /**
+         * Rows per page, 1 to 100. Defaults to 50.
+         */
+        limit?: number;
+        /**
+         * pagination.nextCursor of the previous page, sent with the same query.
+         */
+        cursor?: string;
+        /**
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted).
+         */
+        connectionId?: string;
+        /**
+         * The Meta campaign id. Send campaignId or adSetId, not both.
+         */
+        campaignId?: string;
+        /**
+         * The Meta ad set id. Send campaignId or adSetId, not both.
+         */
+        adSetId?: string;
+    };
+    url: '/ad-accounts/{adAccountId}/high-demand-periods';
+};
+
+export type ListAdAccountHighDemandPeriodsErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type ListAdAccountHighDemandPeriodsError = ListAdAccountHighDemandPeriodsErrors[keyof ListAdAccountHighDemandPeriodsErrors];
+
+export type ListAdAccountHighDemandPeriodsResponses = {
+    /**
+     * Success
+     */
+    200: {
+        data: Array<unknown>;
+        pagination: {
+            /**
+             * Send it as cursor, with the same query, to read the next page; null on the last page. To go back, send again a cursor received earlier: it reads from that point. Cursors do not expire, except where the list says so (changedSince) and where a list relays a platform cursor the platform expires.
+             */
+            nextCursor: string | null;
+            hasMore: boolean;
+        };
+    };
+};
+
+export type ListAdAccountHighDemandPeriodsResponse = ListAdAccountHighDemandPeriodsResponses[keyof ListAdAccountHighDemandPeriodsResponses];
+
+export type CreateAdAccountHighDemandPeriodData = {
+    body: {
+        /**
+         * The Meta campaign id. Send campaignId or adSetId, not both.
+         */
+        campaignId?: string;
+        /**
+         * The Meta ad set id. Send campaignId or adSetId, not both.
+         */
+        adSetId?: string;
+        /**
+         * With ABSOLUTE, a budget in the ad account currency; with MULTIPLIER, a factor of the current budget (2 doubles it), not a currency amount.
+         */
+        budgetValue: number;
+        budgetValueType: 'ABSOLUTE' | 'MULTIPLIER';
+        /**
+         * Start, in Unix seconds, on a 15-minute boundary.
+         */
+        timeStart: number;
+        /**
+         * End, in Unix seconds, on a 15-minute boundary, after timeStart.
+         */
+        timeEnd: number;
+        recurrenceType?: 'ONE_TIME' | 'WEEKLY' | 'MONTHLY';
+        /**
+         * Optional. An ABSOLUTE budgetValue is always read in the ad account currency, taken from Meta; a currency that would convert it differently (one zero-decimal, the other not) is a 400.
+         */
+        currency?: string;
+    };
+    headers: {
+        'idempotency-key': string;
+    };
+    path: {
+        /**
+         * The Zernio ad account id.
+         */
+        adAccountId: string;
+    };
+    query?: {
+        /**
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted).
+         */
+        connectionId?: string;
+        /**
+         * true stores the write as a staged change instead of sending it. A write with a body can send stage: true in the body instead.
+         */
+        stage?: 'true' | 'false';
+    };
+    url: '/ad-accounts/{adAccountId}/high-demand-periods';
+};
+
+export type CreateAdAccountHighDemandPeriodErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type CreateAdAccountHighDemandPeriodError = CreateAdAccountHighDemandPeriodErrors[keyof CreateAdAccountHighDemandPeriodErrors];
+
+export type CreateAdAccountHighDemandPeriodResponses = {
+    /**
+     * Success
+     */
+    201: {
+        /**
+         * The Meta budget schedule id.
+         */
+        id: string;
+        /**
+         * The campaign or ad set the schedule belongs to.
+         */
+        objectId: string;
+    };
+    /**
+     * Staged, with stage true in the body or ?stage=true: the write is stored and not sent. It answers the change (object ad_change), found at the Location header until POST /v2/ads/changes/{changeId}/confirm sends it.
+     */
+    202: AdChange;
+};
+
+export type CreateAdAccountHighDemandPeriodResponse = CreateAdAccountHighDemandPeriodResponses[keyof CreateAdAccountHighDemandPeriodResponses];
+
+export type ListAdAccountValueRuleSetsData = {
+    body?: never;
+    path: {
+        /**
+         * The Zernio ad account id.
+         */
+        adAccountId: string;
+    };
+    query?: {
+        /**
+         * Rows per page, 1 to 100. Defaults to 50.
+         */
+        limit?: number;
+        /**
+         * pagination.nextCursor of the previous page, sent with the same query.
+         */
+        cursor?: string;
+        /**
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted).
+         */
+        connectionId?: string;
+    };
+    url: '/ad-accounts/{adAccountId}/value-rule-sets';
+};
+
+export type ListAdAccountValueRuleSetsErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type ListAdAccountValueRuleSetsError = ListAdAccountValueRuleSetsErrors[keyof ListAdAccountValueRuleSetsErrors];
+
+export type ListAdAccountValueRuleSetsResponses = {
+    /**
+     * Success
+     */
+    200: {
+        data: Array<{
+            id: string;
+            name: string;
+            /**
+             * In order: the first matching rule adjusts the bid.
+             */
+            rules: Array<{
+                id: string;
+                name: string;
+                adjustSign: 'INCREASE' | 'DECREASE';
+                /**
+                 * Unsigned percent: 1 to 1000 with INCREASE, 1 to 90 with DECREASE.
+                 */
+                adjustValue: number;
+                status?: string;
+                criteria: Array<{
+                    id?: string;
+                    criteriaType: string;
+                    operator: string;
+                    criteriaValues: Array<string>;
+                    /**
+                     * One entry per criteriaValues entry, in the same order.
+                     */
+                    criteriaValueTypes: Array<string>;
+                }>;
+            }>;
+        }>;
+        pagination: {
+            /**
+             * Send it as cursor, with the same query, to read the next page; null on the last page. To go back, send again a cursor received earlier: it reads from that point. Cursors do not expire, except where the list says so (changedSince) and where a list relays a platform cursor the platform expires.
+             */
+            nextCursor: string | null;
+            hasMore: boolean;
+        };
+    };
+};
+
+export type ListAdAccountValueRuleSetsResponse = ListAdAccountValueRuleSetsResponses[keyof ListAdAccountValueRuleSetsResponses];
+
+export type GetAdAccountValueRuleSetData = {
+    body?: never;
+    path: {
+        /**
+         * The Zernio ad account id.
+         */
+        adAccountId: string;
+        /**
+         * The Meta value rule set id.
+         */
+        valueRuleSetId: string;
+    };
+    query?: {
+        /**
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted).
+         */
+        connectionId?: string;
+    };
+    url: '/ad-accounts/{adAccountId}/value-rule-sets/{valueRuleSetId}';
+};
+
+export type GetAdAccountValueRuleSetErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type GetAdAccountValueRuleSetError = GetAdAccountValueRuleSetErrors[keyof GetAdAccountValueRuleSetErrors];
+
+export type GetAdAccountValueRuleSetResponses = {
+    /**
+     * Success
+     */
+    200: {
+        id: string;
+        name: string;
+        /**
+         * In order: the first matching rule adjusts the bid.
+         */
+        rules: Array<{
+            id: string;
+            name: string;
+            adjustSign: 'INCREASE' | 'DECREASE';
+            /**
+             * Unsigned percent: 1 to 1000 with INCREASE, 1 to 90 with DECREASE.
+             */
+            adjustValue: number;
+            status?: string;
+            criteria: Array<{
+                id?: string;
+                criteriaType: string;
+                operator: string;
+                criteriaValues: Array<string>;
+                /**
+                 * One entry per criteriaValues entry, in the same order.
+                 */
+                criteriaValueTypes: Array<string>;
+            }>;
+        }>;
+    };
+};
+
+export type GetAdAccountValueRuleSetResponse = GetAdAccountValueRuleSetResponses[keyof GetAdAccountValueRuleSetResponses];
+
+export type ListAdAccountStudiesData = {
+    body?: never;
+    path: {
+        /**
+         * The Zernio ad account id.
+         */
+        adAccountId: string;
+    };
+    query?: {
+        /**
+         * Rows per page, 1 to 100. Defaults to 50.
+         */
+        limit?: number;
+        /**
+         * pagination.nextCursor of the previous page, sent with the same query.
+         */
+        cursor?: string;
+        /**
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted).
+         */
+        connectionId?: string;
+        /**
+         * Graph fields to read instead of the default (id, name, description, type, start, end, cancel, create and update times, cells with split percentages).
+         */
+        fields?: string;
+    };
+    url: '/ad-accounts/{adAccountId}/studies';
+};
+
+export type ListAdAccountStudiesErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type ListAdAccountStudiesError = ListAdAccountStudiesErrors[keyof ListAdAccountStudiesErrors];
+
+export type ListAdAccountStudiesResponses = {
+    /**
+     * Success
+     */
+    200: {
+        data: Array<unknown>;
+        pagination: {
+            /**
+             * Send it as cursor, with the same query, to read the next page; null on the last page. To go back, send again a cursor received earlier: it reads from that point. Cursors do not expire, except where the list says so (changedSince) and where a list relays a platform cursor the platform expires.
+             */
+            nextCursor: string | null;
+            hasMore: boolean;
+        };
+    };
+};
+
+export type ListAdAccountStudiesResponse = ListAdAccountStudiesResponses[keyof ListAdAccountStudiesResponses];
+
+export type ListAdAccountAdvertisableAppsData = {
+    body?: never;
+    path: {
+        /**
+         * The Zernio ad account id.
+         */
+        adAccountId: string;
+    };
+    query?: {
+        /**
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted).
+         */
+        connectionId?: string;
+    };
+    url: '/ad-accounts/{adAccountId}/advertisable-apps';
+};
+
+export type ListAdAccountAdvertisableAppsErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type ListAdAccountAdvertisableAppsError = ListAdAccountAdvertisableAppsErrors[keyof ListAdAccountAdvertisableAppsErrors];
+
+export type ListAdAccountAdvertisableAppsResponses = {
+    /**
+     * Success
+     */
+    200: {
+        data: Array<{
+            /**
+             * The Meta application id.
+             */
+            id: string;
+            name: string;
+            supportedPlatforms: Array<string>;
+            /**
+             * Store URL per platform, as Meta reports them.
+             */
+            storeUrls: {
+                [key: string]: string;
+            };
+        }>;
+    };
+};
+
+export type ListAdAccountAdvertisableAppsResponse = ListAdAccountAdvertisableAppsResponses[keyof ListAdAccountAdvertisableAppsResponses];
+
+export type GetAdAccountDsaDefaultsData = {
+    body?: never;
+    path: {
+        /**
+         * The Zernio ad account id.
+         */
+        adAccountId: string;
+    };
+    query?: {
+        /**
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted).
+         */
+        connectionId?: string;
+    };
+    url: '/ad-accounts/{adAccountId}/dsa-defaults';
+};
+
+export type GetAdAccountDsaDefaultsErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type GetAdAccountDsaDefaultsError = GetAdAccountDsaDefaultsErrors[keyof GetAdAccountDsaDefaultsErrors];
+
+export type GetAdAccountDsaDefaultsResponses = {
+    /**
+     * Success
+     */
+    200: {
+        /**
+         * Who benefits from ads delivered in the EU; null when the ad account has no default.
+         */
+        beneficiary: string | null;
+        /**
+         * Who pays for ads delivered in the EU; null when the ad account has no default.
+         */
+        payor: string | null;
+    };
+};
+
+export type GetAdAccountDsaDefaultsResponse = GetAdAccountDsaDefaultsResponses[keyof GetAdAccountDsaDefaultsResponses];
+
+export type ListAdAccountDsaRecommendationsData = {
+    body?: never;
+    path: {
+        /**
+         * The Zernio ad account id.
+         */
+        adAccountId: string;
+    };
+    query?: {
+        /**
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted).
+         */
+        connectionId?: string;
+    };
+    url: '/ad-accounts/{adAccountId}/dsa-recommendations';
+};
+
+export type ListAdAccountDsaRecommendationsErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type ListAdAccountDsaRecommendationsError = ListAdAccountDsaRecommendationsErrors[keyof ListAdAccountDsaRecommendationsErrors];
+
+export type ListAdAccountDsaRecommendationsResponses = {
+    /**
+     * Success
+     */
+    200: {
+        data: Array<string>;
+    };
+};
+
+export type ListAdAccountDsaRecommendationsResponse = ListAdAccountDsaRecommendationsResponses[keyof ListAdAccountDsaRecommendationsResponses];
 
 export type GetAdAccountData = {
     body?: never;
@@ -25085,6 +27652,402 @@ export type ListConnectionAdAccountsResponses = {
 
 export type ListConnectionAdAccountsResponse = ListConnectionAdAccountsResponses[keyof ListConnectionAdAccountsResponses];
 
+export type ListBusinessesData = {
+    body?: never;
+    path: {
+        /**
+         * The Meta ads connection of the business, or its Facebook or Instagram account. Other ad platforms answer 422, and platforms without ads 400.
+         */
+        accountId: string;
+    };
+    query?: {
+        /**
+         * Rows per page, 1 to 100. Defaults to 50.
+         */
+        limit?: number;
+        /**
+         * pagination.nextCursor of the previous page, sent with the same query.
+         */
+        cursor?: string;
+    };
+    url: '/accounts/{accountId}/businesses';
+};
+
+export type ListBusinessesErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type ListBusinessesError = ListBusinessesErrors[keyof ListBusinessesErrors];
+
+export type ListBusinessesResponses = {
+    /**
+     * Success
+     */
+    200: {
+        data: Array<{
+            id: string;
+            name: string | null;
+            /**
+             * Meta's own value, such as verified or not_verified.
+             */
+            verificationStatus: string | null;
+            createdAt: string | null;
+        }>;
+        pagination: {
+            /**
+             * Send it as cursor, with the same query, to read the next page; null on the last page. To go back, send again a cursor received earlier: it reads from that point. Cursors do not expire, except where the list says so (changedSince) and where a list relays a platform cursor the platform expires.
+             */
+            nextCursor: string | null;
+            hasMore: boolean;
+        };
+    };
+};
+
+export type ListBusinessesResponse = ListBusinessesResponses[keyof ListBusinessesResponses];
+
+export type ListBusinessUsersData = {
+    body?: never;
+    path: {
+        /**
+         * The Meta ads connection of the business, or its Facebook or Instagram account. Other ad platforms answer 422, and platforms without ads 400.
+         */
+        accountId: string;
+        /**
+         * The business portfolio the users belong to, as GET /v2/accounts/{accountId}/businesses returns its id.
+         */
+        businessId: string;
+    };
+    query?: never;
+    url: '/accounts/{accountId}/businesses/{businessId}/users';
+};
+
+export type ListBusinessUsersErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type ListBusinessUsersError = ListBusinessUsersErrors[keyof ListBusinessUsersErrors];
+
+export type ListBusinessUsersResponses = {
+    /**
+     * Success
+     */
+    200: {
+        data: Array<{
+            /**
+             * The id that the routes assigning users to Pages and ad accounts take.
+             */
+            id: string;
+            name: string | null;
+            /**
+             * Null for system users.
+             */
+            email: string | null;
+            role: string | null;
+            type: 'person' | 'system_user';
+        }>;
+    };
+};
+
+export type ListBusinessUsersResponse = ListBusinessUsersResponses[keyof ListBusinessUsersResponses];
+
+export type ListPageUsersData = {
+    body?: never;
+    path: {
+        /**
+         * The Meta ads connection of the business, or its Facebook or Instagram account. Other ad platforms answer 422, and platforms without ads 400.
+         */
+        accountId: string;
+        /**
+         * The Facebook Page id. The business must own the Page or have it shared as a partner (POST /v2/accounts/{accountId}/business-partners).
+         */
+        pageId: string;
+    };
+    query: {
+        /**
+         * The business portfolio the users belong to, as GET /v2/accounts/{accountId}/businesses returns its id.
+         */
+        businessId: string;
+    };
+    url: '/accounts/{accountId}/pages/{pageId}/users';
+};
+
+export type ListPageUsersErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type ListPageUsersError = ListPageUsersErrors[keyof ListPageUsersErrors];
+
+export type ListPageUsersResponses = {
+    /**
+     * Success
+     */
+    200: {
+        data: Array<{
+            id: string;
+            name: string | null;
+            tasks: Array<string>;
+        }>;
+    };
+};
+
+export type ListPageUsersResponse = ListPageUsersResponses[keyof ListPageUsersResponses];
+
+export type RemovePageUserData = {
+    body?: never;
+    path: {
+        /**
+         * The Meta ads connection of the business, or its Facebook or Instagram account. Other ad platforms answer 422, and platforms without ads 400.
+         */
+        accountId: string;
+        /**
+         * The Facebook Page id. The business must own the Page or have it shared as a partner (POST /v2/accounts/{accountId}/business-partners).
+         */
+        pageId: string;
+        /**
+         * The business-scoped user id, as GET /v2/accounts/{accountId}/businesses/{businessId}/users returns it. Not a personal Facebook id.
+         */
+        userId: string;
+    };
+    query?: {
+        /**
+         * true stores the write as a staged change instead of sending it. A write with a body can send stage: true in the body instead.
+         */
+        stage?: 'true' | 'false';
+    };
+    url: '/accounts/{accountId}/pages/{pageId}/users/{userId}';
+};
+
+export type RemovePageUserErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type RemovePageUserError = RemovePageUserErrors[keyof RemovePageUserErrors];
+
+export type RemovePageUserResponses = {
+    /**
+     * Staged, with stage true in the body or ?stage=true: the write is stored and not sent. It answers the change (object ad_change), found at the Location header until POST /v2/ads/changes/{changeId}/confirm sends it.
+     */
+    202: AdChange;
+    /**
+     * No content
+     */
+    204: void;
+};
+
+export type RemovePageUserResponse = RemovePageUserResponses[keyof RemovePageUserResponses];
+
+export type AssignPageUserData = {
+    body: {
+        /**
+         * The business portfolio the users belong to, as GET /v2/accounts/{accountId}/businesses returns its id.
+         */
+        businessId: string;
+        tasks: Array<'MANAGE' | 'CREATE_CONTENT' | 'MODERATE' | 'MESSAGING' | 'ADVERTISE' | 'ANALYZE'>;
+    };
+    path: {
+        /**
+         * The Meta ads connection of the business, or its Facebook or Instagram account. Other ad platforms answer 422, and platforms without ads 400.
+         */
+        accountId: string;
+        /**
+         * The Facebook Page id. The business must own the Page or have it shared as a partner (POST /v2/accounts/{accountId}/business-partners).
+         */
+        pageId: string;
+        /**
+         * The business-scoped user id, as GET /v2/accounts/{accountId}/businesses/{businessId}/users returns it. Not a personal Facebook id.
+         */
+        userId: string;
+    };
+    query?: {
+        /**
+         * true stores the write as a staged change instead of sending it. A write with a body can send stage: true in the body instead.
+         */
+        stage?: 'true' | 'false';
+    };
+    url: '/accounts/{accountId}/pages/{pageId}/users/{userId}';
+};
+
+export type AssignPageUserErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type AssignPageUserError = AssignPageUserErrors[keyof AssignPageUserErrors];
+
+export type AssignPageUserResponses = {
+    /**
+     * Success
+     */
+    200: {
+        userId: string;
+        tasks: Array<string>;
+    };
+    /**
+     * Staged, with stage true in the body or ?stage=true: the write is stored and not sent. It answers the change (object ad_change), found at the Location header until POST /v2/ads/changes/{changeId}/confirm sends it.
+     */
+    202: AdChange;
+};
+
+export type AssignPageUserResponse = AssignPageUserResponses[keyof AssignPageUserResponses];
+
+export type ListAdAccountUsersData = {
+    body?: never;
+    path: {
+        /**
+         * A Zernio Meta ad account (GET /v2/ad-accounts). Other platforms answer 422.
+         */
+        adAccountId: string;
+    };
+    query: {
+        /**
+         * The business portfolio the users belong to, as GET /v2/accounts/{accountId}/businesses returns its id.
+         */
+        businessId: string;
+        /**
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted).
+         */
+        connectionId?: string;
+    };
+    url: '/ad-accounts/{adAccountId}/users';
+};
+
+export type ListAdAccountUsersErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type ListAdAccountUsersError = ListAdAccountUsersErrors[keyof ListAdAccountUsersErrors];
+
+export type ListAdAccountUsersResponses = {
+    /**
+     * Success
+     */
+    200: {
+        data: Array<{
+            id: string;
+            name: string | null;
+            tasks: Array<string>;
+        }>;
+    };
+};
+
+export type ListAdAccountUsersResponse = ListAdAccountUsersResponses[keyof ListAdAccountUsersResponses];
+
+export type RemoveAdAccountUserData = {
+    body?: never;
+    path: {
+        /**
+         * A Zernio Meta ad account (GET /v2/ad-accounts). Other platforms answer 422.
+         */
+        adAccountId: string;
+        /**
+         * The business-scoped user id, as GET /v2/accounts/{accountId}/businesses/{businessId}/users returns it. Not a personal Facebook id.
+         */
+        userId: string;
+    };
+    query?: {
+        /**
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted).
+         */
+        connectionId?: string;
+        /**
+         * true stores the write as a staged change instead of sending it. A write with a body can send stage: true in the body instead.
+         */
+        stage?: 'true' | 'false';
+    };
+    url: '/ad-accounts/{adAccountId}/users/{userId}';
+};
+
+export type RemoveAdAccountUserErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type RemoveAdAccountUserError = RemoveAdAccountUserErrors[keyof RemoveAdAccountUserErrors];
+
+export type RemoveAdAccountUserResponses = {
+    /**
+     * Staged, with stage true in the body or ?stage=true: the write is stored and not sent. It answers the change (object ad_change), found at the Location header until POST /v2/ads/changes/{changeId}/confirm sends it.
+     */
+    202: AdChange;
+    /**
+     * No content
+     */
+    204: void;
+};
+
+export type RemoveAdAccountUserResponse = RemoveAdAccountUserResponses[keyof RemoveAdAccountUserResponses];
+
+export type AssignAdAccountUserData = {
+    body: {
+        tasks: Array<'MANAGE' | 'ADVERTISE' | 'ANALYZE' | 'DRAFT'>;
+    };
+    path: {
+        /**
+         * A Zernio Meta ad account (GET /v2/ad-accounts). Other platforms answer 422.
+         */
+        adAccountId: string;
+        /**
+         * The business-scoped user id, as GET /v2/accounts/{accountId}/businesses/{businessId}/users returns it. Not a personal Facebook id.
+         */
+        userId: string;
+    };
+    query?: {
+        /**
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted).
+         */
+        connectionId?: string;
+        /**
+         * true stores the write as a staged change instead of sending it. A write with a body can send stage: true in the body instead.
+         */
+        stage?: 'true' | 'false';
+    };
+    url: '/ad-accounts/{adAccountId}/users/{userId}';
+};
+
+export type AssignAdAccountUserErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type AssignAdAccountUserError = AssignAdAccountUserErrors[keyof AssignAdAccountUserErrors];
+
+export type AssignAdAccountUserResponses = {
+    /**
+     * Success
+     */
+    200: {
+        userId: string;
+        tasks: Array<string>;
+    };
+    /**
+     * Staged, with stage true in the body or ?stage=true: the write is stored and not sent. It answers the change (object ad_change), found at the Location header until POST /v2/ads/changes/{changeId}/confirm sends it.
+     */
+    202: AdChange;
+};
+
+export type AssignAdAccountUserResponse = AssignAdAccountUserResponses[keyof AssignAdAccountUserResponses];
+
 export type ListAdAccountCampaignsData = {
     body?: never;
     path: {
@@ -25133,7 +28096,7 @@ export type ListAdAccountCampaignsData = {
         /**
          * On Meta ad accounts: facebook or instagram.
          */
-        platform?: 'facebook' | 'instagram' | 'google' | 'tiktok' | 'linkedin' | 'pinterest' | 'twitter' | 'openai' | 'reddit' | 'microsoft' | 'amazon' | 'tradedesk' | 'applovin' | 'snapchat';
+        platform?: 'facebook' | 'instagram' | 'google' | 'tiktok' | 'linkedin' | 'pinterest' | 'twitter' | 'openai' | 'reddit' | 'microsoft' | 'amazon' | 'tradedesk' | 'applovin' | 'snapchat' | 'taboola';
         /**
          * Comma-separated platform campaign ids, up to 100.
          */
@@ -25170,6 +28133,10 @@ export type ListAdAccountCampaignsData = {
          * Only campaigns that spent at least this much over the window.
          */
         minSpend?: number;
+        /**
+         * false lists the campaigns without metrics and reads no stored analytics; the call still counts against the ads listings limit, as in v1. It sorts by created only and takes no adSets, ads, creative or results include, granularity=day, compare, hasDelivery=true or minSpend above 0.
+         */
+        includeMetrics?: boolean;
     };
     url: '/ad-accounts/{adAccountId}/campaigns';
 };
@@ -25197,9 +28164,9 @@ export type ListAdAccountCampaignsResponses = {
             adSetCount: number;
             currency?: string | null;
             /**
-             * Spend and delivery over fromDate to toDate, money in the ad account currency.
+             * Spend and delivery over fromDate to toDate, money in the ad account currency. Absent with includeMetrics=false.
              */
-            metrics: {
+            metrics?: {
                 spend: number;
                 impressions: number;
                 /**
@@ -27580,7 +30547,7 @@ export type ListAdAccountCampaignsResponses = {
                 toDate: string;
             };
             /**
-             * The newest sync of any ad on this page.
+             * The newest sync of any ad on this page, counting a metrics refresh of the ad account of a campaign with active or in-review ads.
              */
             syncedAt: string | null;
             /**
@@ -27607,6 +30574,102 @@ export type ListAdAccountCampaignsResponses = {
 };
 
 export type ListAdAccountCampaignsResponse = ListAdAccountCampaignsResponses[keyof ListAdAccountCampaignsResponses];
+
+export type CreateAdAccountCampaignData = {
+    body: AdAccountCampaignRequest;
+    headers: {
+        'idempotency-key': string;
+    };
+    path: {
+        /**
+         * The Zernio ad account id.
+         */
+        adAccountId: string;
+    };
+    query?: {
+        /**
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted).
+         */
+        connectionId?: string;
+        /**
+         * true stores the write as a staged change instead of sending it. A write with a body can send stage: true in the body instead.
+         */
+        stage?: 'true' | 'false';
+    };
+    url: '/ad-accounts/{adAccountId}/campaigns';
+};
+
+export type CreateAdAccountCampaignErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type CreateAdAccountCampaignError = CreateAdAccountCampaignErrors[keyof CreateAdAccountCampaignErrors];
+
+export type CreateAdAccountCampaignResponses = {
+    /**
+     * Success
+     */
+    201: CreatedAdAccountCampaign;
+    /**
+     * Staged, with stage true in the body or ?stage=true: the write is stored and not sent. It answers the change (object ad_change), found at the Location header until POST /v2/ads/changes/{changeId}/confirm sends it.
+     */
+    202: AdChange;
+};
+
+export type CreateAdAccountCampaignResponse = CreateAdAccountCampaignResponses[keyof CreateAdAccountCampaignResponses];
+
+export type ValidateAdAccountCampaignData = {
+    body: AdAccountCampaignRequest;
+    path: {
+        /**
+         * The Zernio ad account id.
+         */
+        adAccountId: string;
+    };
+    query?: {
+        /**
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted).
+         */
+        connectionId?: string;
+    };
+    url: '/ad-accounts/{adAccountId}/campaigns/validations';
+};
+
+export type ValidateAdAccountCampaignErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type ValidateAdAccountCampaignError = ValidateAdAccountCampaignErrors[keyof ValidateAdAccountCampaignErrors];
+
+export type ValidateAdAccountCampaignResponses = {
+    /**
+     * Success
+     */
+    200: {
+        /**
+         * What the platform checked, object by object. The answer is 200 only when it accepted the request; a refusal is the error the create would answer.
+         */
+        nodes: Array<{
+            /**
+             * The object the platform checked: campaign, adSet, creative, ad, identity, or the Google campaign type (performanceMaxCampaign, demandGenCampaign).
+             */
+            node: string;
+            /**
+             * validated: the platform accepted it. skipped: it already exists (the request joins it). unverified: the platform cannot check it without creating it; reason says why.
+             */
+            status: 'validated' | 'skipped' | 'unverified';
+            reason?: string;
+        }>;
+    };
+};
+
+export type ValidateAdAccountCampaignResponse = ValidateAdAccountCampaignResponses[keyof ValidateAdAccountCampaignResponses];
 
 export type ListLeadsData = {
     body?: never;
@@ -28963,6 +32026,7 @@ export type CreateAdSetCopyData = {
     body: {
         platform?: string;
         campaignId?: string;
+        websiteOnly?: boolean;
         deepCopy?: boolean;
         startTime?: string;
         endTime?: string;
@@ -29488,7 +32552,7 @@ export type CreateTargetingPresetData = {
         accountId: string;
         name: string;
         description?: string;
-        spec: TargetingPresetSpec;
+        spec: TargetingSpec;
     };
     path?: never;
     query?: never;
@@ -29577,7 +32641,7 @@ export type UpdateTargetingPresetData = {
     body: {
         name?: string;
         description?: string;
-        spec?: TargetingPresetSpec;
+        spec?: TargetingSpec;
     };
     path: {
         /**
@@ -31451,11 +34515,11 @@ export type GetInsightsMetricsData = {
          */
         limit?: number;
         /**
-         * First day of the window, YYYY-MM-DD, inclusive. Required unless groupBy=demographic, groupBy=hour, groupBy=retention (the video lifetime without them) or platformPostId.
+         * First day of the window, YYYY-MM-DD, inclusive. Optional: without it, the source reads its default window, as v1 does (account insights: from 30 days before today through today, UTC, shorter where the platform caps the window).
          */
         fromDate?: string;
         /**
-         * Last day of the window, YYYY-MM-DD, inclusive. Required unless groupBy=demographic, groupBy=hour, groupBy=retention (the video lifetime without them) or platformPostId. Each platform caps the window, and a longer one answers 422 naming the cap.
+         * Last day of the window, YYYY-MM-DD, inclusive. Optional: without it, the source reads its default window, as v1 does (account insights: from 30 days before today through today, UTC, shorter where the platform caps the window). Each platform caps the window, and a longer one answers 422 naming the cap.
          */
         toDate?: string;
     };
@@ -31707,15 +34771,15 @@ export type QueryGoogleAnalyticsData = {
          */
         limit?: number;
         /**
-         * Up to 4 GA4 date ranges of at most 366 days each.
+         * Up to 4 GA4 date ranges of at most 366 days each. Defaults to the 28 days ending yesterday.
          */
-        dateRanges: Array<{
+        dateRanges?: Array<{
             /**
-             * First day, YYYY-MM-DD, inclusive.
+             * First day, inclusive: YYYY-MM-DD, today, yesterday or NdaysAgo.
              */
             startDate: string;
             /**
-             * Last day, YYYY-MM-DD, inclusive.
+             * Last day, inclusive: YYYY-MM-DD, today, yesterday or NdaysAgo.
              */
             endDate: string;
             name?: string;
@@ -32618,6 +35682,10 @@ export type ListAutomationsData = {
          */
         kind: 'ad_rule' | 'event' | 'scheduled' | 'sequence' | 'comment' | 'workflow';
         profileId?: string;
+        /**
+         * Only automations whose name contains this text, case ignored.
+         */
+        q?: string;
     };
     url: '/automations';
 };
@@ -33352,6 +36420,14 @@ export type StartAutomationRunResponses = {
     201: {
         runId: string;
         automationId: string;
+        warnings?: Array<{
+            code: 'outside_messaging_window';
+            message: string;
+            /**
+             * When the person last wrote, or null when they never did.
+             */
+            lastIncomingAt: string | null;
+        }>;
     };
 };
 
@@ -36468,7 +39544,7 @@ export type GetWhatsAppCommerceSettingsData = {
     };
     query?: {
         /**
-         * A facebook, instagram or metaads account whose Meta login holds catalog_management. Its token is used instead of the WhatsApp number's, which does not carry that permission.
+         * A facebook, instagram or metaads account whose Meta login holds catalog_management. Its token is used instead of the WhatsApp number's, which does not carry that permission. catalog_management is pending Meta App Review, so your connections do not hold it yet.
          */
         catalogAccountId?: string;
     };
@@ -36507,7 +39583,7 @@ export type UpdateWhatsAppCommerceSettingsData = {
         isCartEnabled?: boolean;
         isCatalogVisible?: boolean;
         /**
-         * A facebook, instagram or metaads account whose Meta login holds catalog_management. Its token is used instead of the WhatsApp number's, which does not carry that permission.
+         * A facebook, instagram or metaads account whose Meta login holds catalog_management. Its token is used instead of the WhatsApp number's, which does not carry that permission. catalog_management is pending Meta App Review, so your connections do not hold it yet.
          */
         catalogAccountId?: string;
     };
@@ -36558,7 +39634,7 @@ export type ListWhatsAppCatalogsData = {
     };
     query?: {
         /**
-         * A facebook, instagram or metaads account whose Meta login holds catalog_management. Its token is used instead of the WhatsApp number's, which does not carry that permission.
+         * A facebook, instagram or metaads account whose Meta login holds catalog_management. Its token is used instead of the WhatsApp number's, which does not carry that permission. catalog_management is pending Meta App Review, so your connections do not hold it yet.
          */
         catalogAccountId?: string;
     };
@@ -36595,7 +39671,7 @@ export type LinkWhatsAppCatalogData = {
     body: {
         catalogId: string;
         /**
-         * A facebook, instagram or metaads account whose Meta login holds catalog_management. Its token is used instead of the WhatsApp number's, which does not carry that permission.
+         * A facebook, instagram or metaads account whose Meta login holds catalog_management. Its token is used instead of the WhatsApp number's, which does not carry that permission. catalog_management is pending Meta App Review, so your connections do not hold it yet.
          */
         catalogAccountId?: string;
     };
@@ -36646,7 +39722,7 @@ export type UnlinkWhatsAppCatalogData = {
     };
     query?: {
         /**
-         * A facebook, instagram or metaads account whose Meta login holds catalog_management. Its token is used instead of the WhatsApp number's, which does not carry that permission.
+         * A facebook, instagram or metaads account whose Meta login holds catalog_management. Its token is used instead of the WhatsApp number's, which does not carry that permission. catalog_management is pending Meta App Review, so your connections do not hold it yet.
          */
         catalogAccountId?: string;
     };
@@ -39138,7 +42214,7 @@ export type RespondToPhoneNumberRemediationResponses = {
             requirementId?: string;
             concern: string;
             severity?: 'block' | 'warn';
-            code?: 'area_match';
+            code?: 'area_match' | 'kyc_fix' | 'kyc_held';
         }>;
     };
 };
@@ -40269,7 +43345,7 @@ export type GetPhoneNumberKycFormResponses = {
          */
         fieldsCheckedAt: string | null;
         /**
-         * Verifications already approved for this country and type that a submission can reuse instead of the form.
+         * Verifications already approved for this country and type that a submission can reuse instead of the form. Always null for a country and type that needs no KYC: buy those with POST /v1/phone-numbers/purchase.
          */
         reusable: {
             available: true;
@@ -40285,6 +43361,9 @@ export type GetPhoneNumberKycFormResponses = {
             options: Array<{
                 id: string;
                 fromPhoneNumber: string;
+                /**
+                 * The verification is approved and the carrier trusts it, so an order placed with it skips review. False where the carrier reviews every order (IL, CL) even with an approved verification.
+                 */
                 instant: boolean;
                 details: Array<{
                     label: string;
@@ -40458,7 +43537,10 @@ export type ReviewPhoneNumberKycResponses = {
             requirementId?: string;
             concern: string;
             severity?: 'block' | 'warn';
-            code?: 'area_match';
+            /**
+             * area_match: the address is outside the area code. kyc_fix: a typed detail to correct. kyc_held: our team checks a document by hand first.
+             */
+            code?: 'area_match' | 'kyc_fix' | 'kyc_held';
         }>;
     };
 };
@@ -43485,6 +46567,9 @@ export type ListReviewsData = {
          * pagination.nextCursor of the previous page, sent with the same query.
          */
         cursor?: string;
+        /**
+         * One Google Business or Facebook account, or up to 25 comma separated. locations takes exactly one.
+         */
         accountId?: string;
         /**
          * Google Business locations to list besides the account's own, as accounts/{accountId}/locations/{locationId}, comma separated, up to 50. Needs accountId of a Google Business account, whose Google user must manage them: each new location is checked with Google once. An account holds up to 50 extra locations, and one unread for 30 days frees its slot. Reviews of these locations are read only (no replies) and fire no webhooks.
@@ -47398,7 +50483,13 @@ export type CreateBroadcastData = {
             name: string;
             language: string;
             category?: 'MARKETING' | 'UTILITY' | 'AUTHENTICATION';
+            /**
+             * Optional. Leave it out to have variableMapping fill the template body. In send shape, a parameter text of "{{1}}" is filled per recipient from variableMapping position "1"; an unmapped {{n}} is refused with 400.
+             */
             components?: Array<unknown>;
+            /**
+             * Template variable positions ("1", "2") to contact fields, resolved per recipient at send: {"1": {"field": "name"}} fills {{1}} with each contact name, or "there" when it has none.
+             */
             variableMapping?: {
                 [key: string]: {
                     field: string;
@@ -47531,7 +50622,13 @@ export type UpdateBroadcastData = {
             name: string;
             language: string;
             category?: 'MARKETING' | 'UTILITY' | 'AUTHENTICATION';
+            /**
+             * Optional. Leave it out to have variableMapping fill the template body. In send shape, a parameter text of "{{1}}" is filled per recipient from variableMapping position "1"; an unmapped {{n}} is refused with 400.
+             */
             components?: Array<unknown>;
+            /**
+             * Template variable positions ("1", "2") to contact fields, resolved per recipient at send: {"1": {"field": "name"}} fills {{1}} with each contact name, or "there" when it has none.
+             */
             variableMapping?: {
                 [key: string]: {
                     field: string;
@@ -48651,6 +51748,10 @@ export type ListConversationsData = {
          * Comma separated contact tags, at most 20.
          */
         tags?: string;
+        /**
+         * true: only conversations with unread messages. Not with folder=requests.
+         */
+        unread?: boolean;
         sort?: 'last-message-desc' | 'last-message-asc';
         include?: string;
     };
@@ -48844,9 +51945,9 @@ export type ListConversationMessagesData = {
          */
         cursor?: string;
         /**
-         * By the time the platform sent the message. A Facebook thread read live from the platform always pages newest first: sortApplied says so.
+         * By the time the platform sent the message, oldest first by default as in a chat. sent-desc pages newest first. A Facebook thread read live from the platform always pages newest first: sortApplied says so.
          */
-        sort?: 'sent-desc' | 'sent-asc';
+        sort?: 'sent-asc' | 'sent-desc';
         include?: string;
     };
     url: '/conversations/{conversationId}/messages';
@@ -48942,7 +52043,7 @@ export type ListConversationMessagesResponses = {
             hasMore: boolean;
             total?: ListTotal;
         };
-        sortApplied: 'sent-desc' | 'sent-asc';
+        sortApplied: 'sent-asc' | 'sent-desc';
     };
 };
 
@@ -49080,7 +52181,7 @@ export type DeleteMessageResponse = DeleteMessageResponses[keyof DeleteMessageRe
 export type UpdateMessageData = {
     body: {
         /**
-         * Telegram and iMessage. iMessage edits only the text, within 15 minutes of sending.
+         * Telegram and iMessage. iMessage edits only the text, within 15 minutes of sending (409 edit_window_expired after that).
          */
         text?: string;
         /**
@@ -49495,7 +52596,7 @@ export type SendMessageData = {
          */
         conversationId?: string;
         /**
-         * With to or toUsername: the account that sends. WhatsApp, SMS, RCS, iMessage, X, Bluesky, Slack, Gmail, Outlook and IMAP accounts can start a conversation. An SMS sender ID is an SMS account: pass the id that GET /v2/channels/sms/sender-ids lists. On WhatsApp the conversation with that number is used, or opened, and every message field applies. On SMS the start takes message, mediaUrls and sendAt, on RCS message and rcs, and on the other platforms message (and subject and cc on email) only.
+         * With to or toUsername: the account that sends. WhatsApp, SMS, RCS, iMessage, X, Bluesky, Slack, Gmail, Outlook and IMAP accounts can start a conversation. An SMS sender ID is an SMS account: pass the id that GET /v2/channels/sms/sender-ids lists. On WhatsApp the conversation with that number is used and every message field applies; a number with no conversation yet needs template or category (Direct Send), or answers 400 template_required. On SMS the start takes message, mediaUrls and sendAt, on RCS message and rcs, and on the other platforms message (and subject and cc on email) only.
          */
         accountId?: string;
         /**
@@ -49507,12 +52608,12 @@ export type SendMessageData = {
          */
         toUsername?: string;
         /**
-         * X, on a start: skip the check that the recipient accepts DMs from this account.
+         * X, on a start: skip the check that the recipient accepts DMs from this account. Without it, a recipient who does not accept them answers 422 dm_not_allowed.
          */
         skipDmCheck?: boolean;
         message?: string;
         attachmentUrl?: string;
-        attachmentType?: 'image' | 'video' | 'audio' | 'file';
+        attachmentType?: 'image' | 'video' | 'audio' | 'file' | 'sticker';
         attachmentName?: string;
         quickReplies?: Array<{}>;
         buttons?: Array<{}>;
@@ -49689,6 +52790,14 @@ export type CreateCreatorCampaignData = {
             type: 'per_post';
             perApprovedPostCents: number;
             maxPostsPerParticipant?: number;
+            maxPostsPeriod?: 'campaign' | 'week';
+            viewBonuses?: {
+                tiers: Array<{
+                    views: number;
+                    cents: number;
+                }>;
+                maxCentsPerPost?: number;
+            };
             budgetCents: number;
         } | {
             type: 'retainer';
@@ -49733,6 +52842,7 @@ export type CreateCreatorCampaignData = {
         startsAt?: string | null;
         endsAt?: string | null;
         trackingDays?: number;
+        trackingFrom?: 'submission' | 'publish';
         holdDays?: number;
         maxPostAgeMinutes?: number | null;
         settlement?: 'none' | 'external' | 'treasury';
@@ -49747,7 +52857,7 @@ export type CreateCreatorCampaignData = {
         codeDiscountPercent?: number | null;
         autoPayout?: {
             enabled: boolean;
-            cadence: 'weekly' | 'daily';
+            cadence: 'weekly' | 'daily' | 'biweekly';
         } | null;
         joinApproval?: 'auto' | 'manual';
         requireDraftApproval?: boolean;
@@ -49824,6 +52934,7 @@ export type UpdateCreatorCampaignData = {
         startsAt?: string | null;
         endsAt?: string | null;
         trackingDays?: number;
+        trackingFrom?: 'submission' | 'publish';
         holdDays?: number;
         maxPostAgeMinutes?: number | null;
         settlement?: 'none' | 'external' | 'treasury';
@@ -49840,6 +52951,14 @@ export type UpdateCreatorCampaignData = {
             type: 'per_post';
             perApprovedPostCents: number;
             maxPostsPerParticipant?: number;
+            maxPostsPeriod?: 'campaign' | 'week';
+            viewBonuses?: {
+                tiers: Array<{
+                    views: number;
+                    cents: number;
+                }>;
+                maxCentsPerPost?: number;
+            };
             budgetCents: number;
         } | {
             type: 'retainer';
@@ -49890,7 +53009,7 @@ export type UpdateCreatorCampaignData = {
         codeDiscountPercent?: number | null;
         autoPayout?: {
             enabled: boolean;
-            cadence: 'weekly' | 'daily';
+            cadence: 'weekly' | 'daily' | 'biweekly';
         } | null;
         joinApproval?: 'auto' | 'manual';
         requireDraftApproval?: boolean;
@@ -51071,7 +54190,7 @@ export type GetCreatorCampaignMetricsData = {
         cursor?: string;
         campaignId: string;
         /**
-         * campaign answers one row of totals; participant ranks every participant who earned, by earnings; post ranks the posts by earnings.
+         * campaign answers one row of totals; participant ranks every participant who earned, by earnings, followed with include=ads by those whose posts ran as ads without earnings, by ads.rank; post ranks the posts by earnings.
          */
         groupBy?: 'campaign' | 'participant' | 'post';
         /**
@@ -51086,6 +54205,10 @@ export type GetCreatorCampaignMetricsData = {
          * Last day of the ad results, YYYY-MM-DD, inclusive. Only with include=ads and with fromDate.
          */
         toDate?: string;
+        /**
+         * What ads.rank of each participant ranks the creators whose posts ran as ads by: spend (default), roas or purchases; ties keep the bigger spender first. Only with groupBy=participant and include=ads.
+         */
+        rankBy?: 'spend' | 'roas' | 'purchases';
     };
     url: '/metrics/creator-campaigns';
 };
@@ -51118,11 +54241,17 @@ export type GetCreatorCampaignMetricsResponses = {
             campaignId: string;
             groupBy: 'campaign' | 'participant' | 'post';
             /**
-             * The UTC days the ad results cover; null without include=ads. Ledger and post figures always cover the whole campaign.
+             * The UTC days the ad results cover and what the caller can launch; null without include=ads. Ledger and post figures always cover the whole campaign.
              */
             adResults: {
                 fromDate: string;
                 toDate: string;
+                capabilities: {
+                    /**
+                     * Whether the caller can launch posts with creator identity (Instagram Partnership Ads); without it, launch with brand identity.
+                     */
+                    partnershipAds: boolean;
+                };
             } | null;
         };
     };
@@ -52518,7 +55647,7 @@ export type UpdateWebhookResponse = UpdateWebhookResponses[keyof UpdateWebhookRe
 
 export type CreateWebhookTestData = {
     body: {
-        event?: 'post.scheduled' | 'post.pending_approval' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.recycled' | 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved' | 'post.external.created' | 'post.external.updated' | 'post.external.deleted' | 'account.connected' | 'account.disconnected' | 'account.permissions_changed' | 'account.rate_limited' | 'account.restricted' | 'account.recovered' | 'account.privacy_request' | 'account.ads.initial_sync_completed' | 'account.ads.sync_failed' | 'account.ads.sync_recovered' | 'calendar.event.created' | 'calendar.event.updated' | 'calendar.event.deleted' | 'file.created' | 'file.updated' | 'file.deleted' | 'file.picked' | 'email.sent' | 'email.opened' | 'email.link_clicked' | 'email.thread_replied' | 'email.send_failed' | 'email.bounced' | 'email.updated' | 'email.deleted' | 'contact.updated' | 'contact.deleted' | 'analytics.synced' | 'post.tracking_completed' | 'post.authenticity_changed' | 'message.received' | 'message.sent' | 'message.edited' | 'message.deleted' | 'message.delivered' | 'message.read' | 'message.played' | 'message.held' | 'message.failed' | 'reaction.received' | 'referral.received' | 'conversation.started' | 'conversation.control_changed' | 'contact.tag_added' | 'contact.tag_removed' | 'contact.field_changed' | 'sequence.enrolled' | 'sequence.exited' | 'workflow.run.started' | 'workflow.run.completed' | 'workflow.run.failed' | 'automation.check.completed' | 'automation.action.applied' | 'automation.action.failed' | 'automation.action.unknown' | 'automation.alert.opened' | 'automation.alert.escalated' | 'automation.alert.resolved' | 'support.run.completed' | 'support.run.failed' | 'call.received' | 'call.ended' | 'call.failed' | 'call.permission_request' | 'call.transcript_segment' | 'call.recording_ready' | 'comment.received' | 'mention.received' | 'review.new' | 'review.updated' | 'review.deleted' | 'review.restored' | 'ad.status_changed' | 'ad.created' | 'ad.updated' | 'ad.review.approved' | 'ad.review.rejected' | 'ad.delivery_issue' | 'campaign.created' | 'campaign.updated' | 'ad_set.created' | 'ad_set.updated' | 'campaign.budget.depleted' | 'ad_account.status_changed' | 'campaign.status_changed' | 'ad.video.processed' | 'ad_rule.triggered' | 'lead.received' | 'conversion.received' | 'tracking_site.ready' | 'whatsapp.template.status_updated' | 'whatsapp.template.category_updated' | 'whatsapp.account.name_status_updated' | 'whatsapp.account.quality_updated' | 'whatsapp.account.status_updated' | 'whatsapp.account.alert_received' | 'whatsapp.contact.identity_changed' | 'whatsapp.number.activated' | 'whatsapp.number.declined' | 'whatsapp.number.action_required' | 'whatsapp.automatic_event' | 'whatsapp.number.verification_required' | 'whatsapp.number.suspended' | 'whatsapp.number.reactivated' | 'whatsapp.number.released' | 'whatsapp.number.kyc_submitted' | 'phone_number.stock_available' | 'sms.registration.action_required' | 'sms.registration.status_updated' | 'branded_calling.identity.status_updated' | 'branded_calling.identity.action_required' | 'branded_calling.number.status_updated' | 'rcs.agent.status_updated' | 'verification.approved' | 'verification.failed' | 'commerce.product.created' | 'commerce.product.updated' | 'commerce.product.deleted' | 'commerce.order.created' | 'commerce.order.updated' | 'commerce.order.refunded' | 'campaign_submission.received' | 'campaign_submission.flagged' | 'campaign_submission.pending_review' | 'campaign_submission.approved' | 'campaign_submission.rejected' | 'creator_campaign.budget_exhausted' | 'creator_campaign.closed' | 'campaign_payout.payable' | 'campaign_payout.settled' | 'campaign_payout.failed' | 'campaign_participant.joined' | 'campaign_participant.pending' | 'campaign_participant.approved' | 'campaign_participant.denied' | 'campaign_participant.suspended' | 'campaign_participant.removed' | 'campaign_draft.submitted' | 'campaign_draft.approved' | 'campaign_draft.revision_requested' | 'campaign_draft.rejected' | 'campaign_sample.requested' | 'campaign_sample.approved' | 'campaign_sample.shipped' | 'campaign_sample.declined' | 'balance.low' | 'balance.empty' | 'balance.charged' | 'billing.publishing_blocked' | 'billing.publishing_unblocked' | 'notification.sent' | 'api.changelog.published';
+        event?: 'post.scheduled' | 'post.pending_approval' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.recycled' | 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved' | 'post.external.created' | 'post.external.updated' | 'post.external.deleted' | 'account.connected' | 'account.disconnected' | 'account.permissions_changed' | 'account.rate_limited' | 'account.restricted' | 'account.recovered' | 'account.privacy_request' | 'account.ads.initial_sync_completed' | 'account.ads.sync_failed' | 'account.ads.sync_recovered' | 'calendar.event.created' | 'calendar.event.updated' | 'calendar.event.deleted' | 'file.created' | 'file.updated' | 'file.deleted' | 'file.picked' | 'email.sent' | 'email.opened' | 'email.link_clicked' | 'email.thread_replied' | 'email.send_failed' | 'email.bounced' | 'email.updated' | 'email.deleted' | 'contact.updated' | 'contact.deleted' | 'analytics.synced' | 'post.tracking_completed' | 'post.authenticity_changed' | 'message.received' | 'message.sent' | 'message.edited' | 'message.deleted' | 'message.delivered' | 'message.read' | 'message.played' | 'message.held' | 'message.failed' | 'reaction.received' | 'referral.received' | 'conversation.started' | 'conversation.control_changed' | 'contact.tag_added' | 'contact.tag_removed' | 'contact.field_changed' | 'sequence.enrolled' | 'sequence.exited' | 'workflow.run.started' | 'workflow.run.completed' | 'workflow.run.failed' | 'automation.check.completed' | 'automation.action.applied' | 'automation.action.failed' | 'automation.action.unknown' | 'automation.alert.opened' | 'automation.alert.escalated' | 'automation.alert.resolved' | 'support.run.completed' | 'support.run.failed' | 'call.received' | 'call.ended' | 'call.failed' | 'call.permission_request' | 'call.transcript_segment' | 'call.recording_ready' | 'comment.received' | 'mention.received' | 'review.new' | 'review.updated' | 'review.deleted' | 'review.restored' | 'ad.status_changed' | 'ad.created' | 'ad.updated' | 'ad.review.approved' | 'ad.review.rejected' | 'ad.delivery_issue' | 'campaign.created' | 'campaign.updated' | 'ad_set.created' | 'ad_set.updated' | 'campaign.budget.depleted' | 'ad_account.status_changed' | 'campaign.status_changed' | 'ad.video.processed' | 'ad_rule.triggered' | 'lead.received' | 'conversion.received' | 'tracking_site.ready' | 'managed_ads.application.submitted' | 'managed_ads.application.needs_info' | 'managed_ads.application.approved' | 'managed_ads.application.rejected' | 'managed_ads.account.opened' | 'managed_ads.account.ready' | 'managed_ads.account.paused' | 'managed_ads.account.resumed' | 'managed_ads.verification.action_needed' | 'managed_ads.verification.verified' | 'managed_ads.balance.low' | 'managed_ads.ad.review' | 'whatsapp.template.status_updated' | 'whatsapp.template.category_updated' | 'whatsapp.account.name_status_updated' | 'whatsapp.account.quality_updated' | 'whatsapp.account.status_updated' | 'whatsapp.account.alert_received' | 'whatsapp.contact.identity_changed' | 'whatsapp.number.activated' | 'whatsapp.number.declined' | 'whatsapp.number.action_required' | 'whatsapp.automatic_event' | 'whatsapp.number.verification_required' | 'whatsapp.number.suspended' | 'whatsapp.number.reactivated' | 'whatsapp.number.released' | 'whatsapp.number.kyc_submitted' | 'phone_number.stock_available' | 'sms.registration.action_required' | 'sms.registration.status_updated' | 'branded_calling.identity.status_updated' | 'branded_calling.identity.action_required' | 'branded_calling.number.status_updated' | 'rcs.agent.status_updated' | 'verification.approved' | 'verification.failed' | 'commerce.product.created' | 'commerce.product.updated' | 'commerce.product.deleted' | 'commerce.order.created' | 'commerce.order.updated' | 'commerce.order.refunded' | 'campaign_submission.received' | 'campaign_submission.flagged' | 'campaign_submission.pending_review' | 'campaign_submission.approved' | 'campaign_submission.rejected' | 'creator_campaign.budget_exhausted' | 'creator_campaign.closed' | 'campaign_payout.payable' | 'campaign_payout.settled' | 'campaign_payout.failed' | 'campaign_participant.joined' | 'campaign_participant.pending' | 'campaign_participant.approved' | 'campaign_participant.denied' | 'campaign_participant.suspended' | 'campaign_participant.removed' | 'campaign_draft.submitted' | 'campaign_draft.approved' | 'campaign_draft.revision_requested' | 'campaign_draft.rejected' | 'campaign_sample.requested' | 'campaign_sample.approved' | 'campaign_sample.shipped' | 'campaign_sample.declined' | 'balance.low' | 'balance.empty' | 'balance.charged' | 'billing.publishing_blocked' | 'billing.publishing_unblocked' | 'notification.sent' | 'api.changelog.published';
     };
     path: {
         webhookId: string;
@@ -53438,6 +56567,10 @@ export type ListPostsData = {
         fromDate?: string;
         toDate?: string;
         /**
+         * Takes status, fromDate and toDate with the scheduled sorts, and no accountId or profileId.
+         */
+        externalId?: string;
+        /**
          * created-desc and created-asc list every post of the team and take no other filter. Filters use the scheduled sorts.
          */
         sort?: 'scheduled-desc' | 'scheduled-asc' | 'created-desc' | 'created-asc';
@@ -53513,6 +56646,9 @@ export type CreatePostData = {
         } & DiscordDestination) | ({
             platform?: 'slack';
         } & SlackDestination)>;
+        /**
+         * ISO 8601 with Z or an offset, or a local date and time without one (YYYY-MM-DDTHH:mm or YYYY-MM-DDTHH:mm:ss), read in timezone: the one sent; else, on create, the profile's timezone (the queue's profile, or the one the accounts' profiles share), and on an update, the post's stored one; else UTC.
+         */
         scheduledFor?: string;
         publishNow?: boolean;
         isDraft?: boolean;
@@ -53535,6 +56671,7 @@ export type CreatePostData = {
         queuedFromProfile?: string;
         queueId?: string;
         profileId?: string;
+        externalId?: string;
     };
     headers: {
         'idempotency-key': string;
@@ -53602,6 +56739,9 @@ export type ValidatePostData = {
         } & DiscordDestination) | ({
             platform?: 'slack';
         } & SlackDestination)>;
+        /**
+         * ISO 8601 with Z or an offset, or a local date and time without one (YYYY-MM-DDTHH:mm or YYYY-MM-DDTHH:mm:ss), read in timezone: the one sent; else, on create, the profile's timezone (the queue's profile, or the one the accounts' profiles share), and on an update, the post's stored one; else UTC.
+         */
         scheduledFor?: string;
         publishNow?: boolean;
         isDraft?: boolean;
@@ -53624,6 +56764,7 @@ export type ValidatePostData = {
         queuedFromProfile?: string;
         queueId?: string;
         profileId?: string;
+        externalId?: string;
     };
     path?: never;
     query?: never;
@@ -53761,6 +56902,7 @@ export type UpdatePostData = {
             expireDate?: string | null;
             contentVariations?: Array<string>;
         };
+        externalId?: string | null;
     };
     path: {
         postId: string;
@@ -53935,6 +57077,7 @@ export type UpdatePostCommentSettingsResponse = UpdatePostCommentSettingsRespons
 export type CreatePostReviewData = {
     body: {
         decision: 'approve' | 'reject';
+        comment?: string;
     };
     path: {
         postId: string;
@@ -53966,7 +57109,12 @@ export type CreatePostReviewResponses = {
 export type CreatePostReviewResponse = CreatePostReviewResponses[keyof CreatePostReviewResponses];
 
 export type CreatePostRetryData = {
-    body?: never;
+    body: {
+        platforms?: Array<{
+            platform: string;
+            accountId?: string;
+        }>;
+    };
     path: {
         postId: string;
     };
@@ -54312,6 +57460,10 @@ export type ListProfilesData = {
         cursor?: string;
         name?: string;
         externalId?: string;
+        /**
+         * Also list the profiles past the plan limit (the oldest fill the plan first), each with isOverLimit.
+         */
+        includeOverLimit?: boolean;
     };
     url: '/profiles';
 };
@@ -54330,7 +57482,7 @@ export type ListProfilesResponses = {
      * Success
      */
     200: {
-        data: Array<Profile>;
+        data: Array<ListedProfile>;
         pagination: {
             /**
              * Send it as cursor, with the same query, to read the next page; null on the last page. To go back, send again a cursor received earlier: it reads from that point. Cursors do not expire, except where the list says so (changedSince) and where a list relays a platform cursor the platform expires.
@@ -54475,6 +57627,36 @@ export type UpdateProfileResponses = {
 };
 
 export type UpdateProfileResponse = UpdateProfileResponses[keyof UpdateProfileResponses];
+
+export type DeleteQueuesData = {
+    body?: never;
+    headers: {
+        'idempotency-key': string;
+    };
+    path: {
+        profileId: string;
+    };
+    query?: never;
+    url: '/profiles/{profileId}/queues';
+};
+
+export type DeleteQueuesErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type DeleteQueuesError = DeleteQueuesErrors[keyof DeleteQueuesErrors];
+
+export type DeleteQueuesResponses = {
+    /**
+     * Success
+     */
+    202: QueueDeleteAllJob;
+};
+
+export type DeleteQueuesResponse = DeleteQueuesResponses[keyof DeleteQueuesResponses];
 
 export type ListQueuesData = {
     body?: never;
@@ -54881,10 +58063,14 @@ export type CreateTrackingEventsData = {
                     scid?: string;
                     tblci?: string;
                     ob_click_id?: string;
+                    qclid?: string;
+                    ndclid?: string;
                     irclickid?: string;
                     awc?: string;
                     dclid?: string;
                     tdid?: string;
+                    adct?: string;
+                    adroll_fpc?: string;
                     uid2?: string;
                     uid2Token?: string;
                 };
@@ -55018,12 +58204,25 @@ export type CreateTrackingEventsResponses = {
             drops: Array<{
                 eventIndex: number;
                 eventId: string;
-                reason: 'consent_denied' | 'consent_missing';
+                /**
+                 * - consent_denied / consent_missing: consent the platform needs is denied or was never given.
+                 * - click_expired (Google): the ad click is older than the conversion action's click-through window.
+                 * - braid_one_per_click (Google): a gbraid or wbraid was the only click id, and the action counts one conversion per click, which takes neither.
+                 */
+                reason: 'consent_denied' | 'consent_missing' | 'click_expired' | 'braid_one_per_click';
             }>;
+            /**
+             * Events not sent to this destination: already accepted, being sent by another request, repeated earlier in this request, or (with `testCode`) refused because the platform has no test mode.
+             */
             eventsSkipped: number;
             skipped: Array<{
                 eventIndex: number;
                 eventId: string;
+                /**
+                 * Why the event was skipped, when that is not a repeat: TEST_MODE_UNSUPPORTED means the platform has no test mode, so nothing was sent for a test event.
+                 */
+                code?: string;
+                message?: string;
             }>;
             processingRequests?: Array<{
                 requestId: string;
@@ -55035,6 +58234,9 @@ export type CreateTrackingEventsResponses = {
          */
         queuedDestinations: number;
         testCode: string | null;
+        /**
+         * Left out when there is nothing to warn about. consent_missing: events of a visitor in the EEA, UK or Switzerland were not sent because the request does not grant consent; no_destination: no forwarding rule took the events.
+         */
         warnings?: Array<{
             code: string;
             message: string;
@@ -56067,7 +59269,7 @@ export type ListConversionsResponses = {
             eventId: string;
             eventName: string;
             /**
-             * sent: accepted. failed: refused for good. retrying: refused for now and queued again. dropped: left unsent for lack of consent. skipped_duplicate: already accepted, so not sent again.
+             * sent: accepted. failed: refused for good. retrying: refused for now and queued again. dropped: left unsent, `errorCode` says why (consent, or a Google click the action would refuse). skipped_duplicate: already accepted, so not sent again.
              */
             status: 'sent' | 'failed' | 'retrying' | 'dropped' | 'skipped_duplicate';
             errorCode: string | null;
@@ -56156,10 +59358,14 @@ export type CreateConversionsData = {
                     scid?: string;
                     tblci?: string;
                     ob_click_id?: string;
+                    qclid?: string;
+                    ndclid?: string;
                     irclickid?: string;
                     awc?: string;
                     dclid?: string;
                     tdid?: string;
+                    adct?: string;
+                    adroll_fpc?: string;
                     uid2?: string;
                     uid2Token?: string;
                 };
@@ -56291,13 +59497,18 @@ export type CreateConversionsResponses = {
             code?: number;
         }>;
         /**
-         * The events left unsent for lack of consent where it is required.
+         * The events left unsent: for lack of consent where it is required, or (Google) for a click the conversion action would refuse. `drops` says why.
          */
         eventsDropped: number;
         drops: Array<{
             eventIndex: number;
             eventId: string;
-            reason: 'consent_denied' | 'consent_missing';
+            /**
+             * - consent_denied / consent_missing: consent the platform needs is denied or was never given.
+             * - click_expired (Google): the ad click is older than the conversion action's click-through window.
+             * - braid_one_per_click (Google): a gbraid or wbraid was the only click id, and the action counts one conversion per click, which takes neither.
+             */
+            reason: 'consent_denied' | 'consent_missing' | 'click_expired' | 'braid_one_per_click';
         }>;
         traceId?: string;
         platformMessages?: Array<string>;
@@ -56305,6 +59516,13 @@ export type CreateConversionsResponses = {
          * Nothing was accepted because the platform was busy or down: the whole request can be sent again later.
          */
         retryable?: boolean;
+        /**
+         * Left out when there is nothing to warn about. consent_missing: events of a visitor in the EEA, UK or Switzerland were not sent because the request does not grant consent; no_destination: no forwarding rule took the events.
+         */
+        warnings?: Array<{
+            code: string;
+            message: string;
+        }>;
         testCode: string | null;
     };
 };
@@ -56505,6 +59723,34 @@ export type CreateTrackingDestinationErrors = {
 export type CreateTrackingDestinationError = CreateTrackingDestinationErrors[keyof CreateTrackingDestinationErrors];
 
 export type CreateTrackingDestinationResponses = {
+    /**
+     * It already existed: the same resource, nothing created
+     */
+    200: {
+        /**
+         * The pixel, dataset, conversion action or conversion rule: send it as destinationId on POST /v2/tracking/conversions.
+         */
+        id: string;
+        /**
+         * Null for the Meta dataset of a WhatsApp account, whose name Zernio does not read.
+         */
+        name: string | null;
+        /**
+         * The event type the platform locks to the destination (Google conversion actions, LinkedIn conversion rules); null where each event names its own.
+         */
+        type: string | null;
+        status: ('active' | 'inactive') | null;
+        platform: string;
+        /**
+         * The Zernio ad account; null for a WhatsApp dataset.
+         */
+        adAccountId: string | null;
+        platformAdAccountId: string | null;
+        /**
+         * False when the WhatsApp account already had a dataset, which is answered as it is. Always true for an ad account.
+         */
+        created: boolean;
+    };
     /**
      * Success
      */
@@ -57014,7 +60260,7 @@ export type GetTrackingMetricsResponses = {
                 failed: number;
                 retrying: number;
                 /**
-                 * Left unsent for lack of consent where it is required.
+                 * Left unsent: for lack of consent where it is required, or (Google) for a click the conversion action would refuse.
                  */
                 dropped: number;
                 /**
@@ -57328,6 +60574,10 @@ export type CreateConversionAuditMonitorErrors = {
 export type CreateConversionAuditMonitorError = CreateConversionAuditMonitorErrors[keyof CreateConversionAuditMonitorErrors];
 
 export type CreateConversionAuditMonitorResponses = {
+    /**
+     * It already existed: the same resource, nothing created
+     */
+    200: ConversionAuditMonitor;
     /**
      * Success
      */
