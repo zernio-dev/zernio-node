@@ -45,23 +45,16 @@ export type YouTubePostEditOptions = {
     defaultAudioLanguage?: string;
 };
 
-export type MailDiscovery = {
-    email: string;
+export type CustomEndpointTest = {
+    delivered: boolean;
     /**
-     * Which connect to use: Gmail and Microsoft addresses answer their OAuth connect.
+     * The endpoint's HTTP status; null when it never answered.
      */
-    route: 'imap' | 'google_oauth' | 'microsoft_oauth' | 'unsupported';
-    confidence: 'high' | 'medium' | 'low';
-    imap: unknown;
-    smtp: unknown;
-    auth: unknown;
+    statusCode: number | null;
     /**
-     * What the user must do before a password works (enable IMAP, an app password).
+     * Why the event was not delivered.
      */
-    preflight: Array<unknown>;
-    reason?: string | null;
-    suggestedEmail: string | null;
-    [key: string]: unknown | string | ('imap' | 'google_oauth' | 'microsoft_oauth' | 'unsupported') | ('high' | 'medium' | 'low') | Array<unknown> | (string | null) | (string | null) | undefined;
+    error?: string;
 };
 
 export type _Error = {
@@ -590,6 +583,25 @@ export type _Error = {
         retryable: boolean;
         docUrl: string;
     };
+};
+
+export type MailDiscovery = {
+    email: string;
+    /**
+     * Which connect to use: Gmail and Microsoft addresses answer their OAuth connect.
+     */
+    route: 'imap' | 'google_oauth' | 'microsoft_oauth' | 'unsupported';
+    confidence: 'high' | 'medium' | 'low';
+    imap: unknown;
+    smtp: unknown;
+    auth: unknown;
+    /**
+     * What the user must do before a password works (enable IMAP, an app password).
+     */
+    preflight: Array<unknown>;
+    reason?: string | null;
+    suggestedEmail: string | null;
+    [key: string]: unknown | string | ('imap' | 'google_oauth' | 'microsoft_oauth' | 'unsupported') | ('high' | 'medium' | 'low') | Array<unknown> | (string | null) | (string | null) | undefined;
 };
 
 export type ImapConnection = {
@@ -6619,6 +6631,53 @@ export type ResponseTimeBucket = {
      * null for the open-ended last bucket.
      */
     upperSeconds: number | null;
+};
+
+export type GoogleAnalyticsMetadata = {
+    accountId: string;
+    propertyId: string;
+    dimensions: Array<{}>;
+    metrics: Array<{}>;
+};
+
+export type SearchConsoleSitemaps = {
+    data: Array<{
+        path: string;
+        lastSubmitted?: string;
+        lastDownloaded?: string;
+        isPending?: boolean;
+        isSitemapsIndex?: boolean;
+        type?: string;
+        warnings?: string;
+        errors?: string;
+        contents?: Array<{
+            type?: string;
+            submitted?: string;
+            indexed?: string;
+            [key: string]: unknown | string | undefined;
+        }>;
+        [key: string]: unknown | string | boolean | Array<{
+            type?: string;
+            submitted?: string;
+            indexed?: string;
+            [key: string]: unknown | string | undefined;
+        }> | undefined;
+    }>;
+    meta: {
+        accountId: string;
+        siteUrl: string;
+    };
+};
+
+export type SearchConsoleUrlInspection = {
+    data: {
+        inspectionUrl: string;
+        result: {};
+    };
+    meta: {
+        accountId: string;
+        siteUrl: string;
+    };
 };
 
 export type MetricReportJob = {
@@ -15439,6 +15498,101 @@ export type TrackingSiteHit = {
     unmapped: boolean;
 };
 
+export type TrackingSiteCheck = {
+    kind: 'proxy';
+    site: TrackingSite;
+} | {
+    kind: 'hostname';
+    site: TrackingSite;
+} | {
+    kind: 'tag';
+    tag: TrackingSiteTagCheck;
+};
+
+/**
+ * What the homepage shows: the tag, a Tag Manager container, a store pixel, nothing, or no answer.
+ */
+export type TrackingSiteTagCheck = {
+    result: 'tag' | 'tag-manager' | 'store-pixel' | 'missing' | 'unreachable';
+    url: string;
+    form: ('script' | 'own-path' | 'own-subdomain' | 'app') | null;
+    failure: {
+        reason: 'status' | 'timeout' | 'off-site-redirect' | 'unreachable';
+        status: number | null;
+        redirectHost: string | null;
+    } | null;
+    tagManagerIds: Array<string>;
+    publishedContainers: Array<{
+        id: string;
+        holdsTag: boolean | null;
+    }>;
+    platform: string | null;
+};
+
+export type TrackingSiteSeenEvent = {
+    name: string;
+    hits: number;
+    lastSeenAt: string;
+};
+
+export type TrackingSiteAdClicks = {
+    platform: string;
+    landings: number;
+};
+
+export type TrackingAdAccount = {
+    accountId: string;
+    platform: string;
+    adAccountId: string | null;
+    name: string | null;
+    destinations: Array<{
+        id: string;
+        name: string;
+        type?: string;
+        status?: 'active' | 'inactive';
+    }>;
+    canCreate: boolean;
+    picked: boolean;
+    error?: string;
+    rules: Array<{
+        id: string;
+        destinationId: string;
+        eventNames: Array<string> | null;
+        sources: Array<string> | null;
+        siteIds: Array<string> | null;
+        eventValues: {
+            [key: string]: {
+                mode: 'original';
+            } | {
+                mode: 'fixed';
+                amount: number;
+                currency: string;
+            } | {
+                mode: 'percent';
+                amount: number;
+            };
+        } | null;
+    }>;
+};
+
+export type TrackingAdAccountLink = {
+    ruleId: string;
+    destination: {
+        id: string;
+        name: string;
+        type?: string;
+        status?: 'active' | 'inactive';
+    };
+    trackingTagProblem?: string;
+};
+
+export type TagManagerContainer = {
+    path: string;
+    accountName: string;
+    name: string;
+    publicId: string;
+};
+
 export type TrackingLink = {
     id: string;
     name: string;
@@ -15819,6 +15973,84 @@ export type TrackingTagAudit = {
     }>;
     checkedAt: string;
 };
+
+export type CreateCustomEndpointTestData = {
+    body?: never;
+    path: {
+        /**
+         * A custom endpoint connection.
+         */
+        accountId: string;
+    };
+    query?: never;
+    url: '/accounts/{accountId}/custom-endpoint-tests';
+};
+
+export type CreateCustomEndpointTestErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired. The WWW-Authenticate header says which.
+     *
+     * Error codes: `invalid_credentials`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs.
+     *
+     * Error codes: `insufficient_permissions`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `invalid_resource_state`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or concurrency cap was reached. details.scope names it; retry after the Retry-After header.
+     *
+     * Error codes: `invalid_resource_state`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+};
+
+export type CreateCustomEndpointTestError = CreateCustomEndpointTestErrors[keyof CreateCustomEndpointTestErrors];
+
+export type CreateCustomEndpointTestResponses = {
+    /**
+     * Success
+     */
+    200: CustomEndpointTest;
+};
+
+export type CreateCustomEndpointTestResponse = CreateCustomEndpointTestResponses[keyof CreateCustomEndpointTestResponses];
 
 export type DiscoverImapSettingsData = {
     body: {
@@ -57743,6 +57975,239 @@ export type QueryGoogleAnalyticsResponses = {
 };
 
 export type QueryGoogleAnalyticsResponse = QueryGoogleAnalyticsResponses[keyof QueryGoogleAnalyticsResponses];
+
+export type GetGoogleAnalyticsMetadataData = {
+    body?: never;
+    path?: never;
+    query: {
+        /**
+         * A connected Google Analytics account.
+         */
+        accountId: string;
+    };
+    url: '/metrics/platform-queries/google-analytics/metadata';
+};
+
+export type GetGoogleAnalyticsMetadataErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `missing_required_field`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired. The WWW-Authenticate header says which.
+     *
+     * Error codes: `invalid_credentials`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs.
+     *
+     * Error codes: `insufficient_permissions`.
+     */
+    403: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `invalid_resource_state`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or concurrency cap was reached. details.scope names it; retry after the Retry-After header.
+     *
+     * Error codes: `invalid_resource_state`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+};
+
+export type GetGoogleAnalyticsMetadataError = GetGoogleAnalyticsMetadataErrors[keyof GetGoogleAnalyticsMetadataErrors];
+
+export type GetGoogleAnalyticsMetadataResponses = {
+    /**
+     * Success
+     */
+    200: GoogleAnalyticsMetadata;
+};
+
+export type GetGoogleAnalyticsMetadataResponse = GetGoogleAnalyticsMetadataResponses[keyof GetGoogleAnalyticsMetadataResponses];
+
+export type ListSearchConsoleSitemapsData = {
+    body?: never;
+    path?: never;
+    query: {
+        /**
+         * A connected Google Search Console account.
+         */
+        accountId: string;
+    };
+    url: '/metrics/platform-queries/google-search-console/sitemaps';
+};
+
+export type ListSearchConsoleSitemapsErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `missing_required_field`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired. The WWW-Authenticate header says which.
+     *
+     * Error codes: `invalid_credentials`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs.
+     *
+     * Error codes: `insufficient_permissions`.
+     */
+    403: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `invalid_resource_state`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or concurrency cap was reached. details.scope names it; retry after the Retry-After header.
+     *
+     * Error codes: `invalid_resource_state`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+};
+
+export type ListSearchConsoleSitemapsError = ListSearchConsoleSitemapsErrors[keyof ListSearchConsoleSitemapsErrors];
+
+export type ListSearchConsoleSitemapsResponses = {
+    /**
+     * Success
+     */
+    200: SearchConsoleSitemaps;
+};
+
+export type ListSearchConsoleSitemapsResponse = ListSearchConsoleSitemapsResponses[keyof ListSearchConsoleSitemapsResponses];
+
+export type CreateSearchConsoleUrlInspectionData = {
+    body: {
+        accountId: string;
+        inspectionUrl: string;
+        languageCode?: string;
+    };
+    path?: never;
+    query?: never;
+    url: '/metrics/platform-queries/google-search-console/url-inspections';
+};
+
+export type CreateSearchConsoleUrlInspectionErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired. The WWW-Authenticate header says which.
+     *
+     * Error codes: `invalid_credentials`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs.
+     *
+     * Error codes: `insufficient_permissions`.
+     */
+    403: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `invalid_resource_state`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or concurrency cap was reached. details.scope names it; retry after the Retry-After header.
+     *
+     * Error codes: `invalid_resource_state`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+};
+
+export type CreateSearchConsoleUrlInspectionError = CreateSearchConsoleUrlInspectionErrors[keyof CreateSearchConsoleUrlInspectionErrors];
+
+export type CreateSearchConsoleUrlInspectionResponses = {
+    /**
+     * Success
+     */
+    200: SearchConsoleUrlInspection;
+};
+
+export type CreateSearchConsoleUrlInspectionResponse = CreateSearchConsoleUrlInspectionResponses[keyof CreateSearchConsoleUrlInspectionResponses];
 
 export type CreateMetricReportData = {
     body: {
@@ -112832,6 +113297,831 @@ export type ListTrackingSiteRecentHitsResponses = {
 
 export type ListTrackingSiteRecentHitsResponse = ListTrackingSiteRecentHitsResponses[keyof ListTrackingSiteRecentHitsResponses];
 
+export type CreateTrackingSiteCheckData = {
+    body: {
+        /**
+         * proxy: load the site's own-domain proxy path and verify it signs visits. tag: load the homepage and find the tag on it. hostname: read again whether a pending custom hostname is now active.
+         */
+        kind: 'proxy' | 'tag' | 'hostname';
+    };
+    path: {
+        /**
+         * The tracking site id.
+         */
+        siteId: string;
+    };
+    query?: never;
+    url: '/tracking/sites/{siteId}/checks';
+};
+
+export type CreateTrackingSiteCheckErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired. The WWW-Authenticate header says which.
+     *
+     * Error codes: `invalid_credentials`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs.
+     *
+     * Error codes: `insufficient_permissions`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `invalid_resource_state`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or concurrency cap was reached. details.scope names it; retry after the Retry-After header.
+     *
+     * Error codes: `invalid_resource_state`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+};
+
+export type CreateTrackingSiteCheckError = CreateTrackingSiteCheckErrors[keyof CreateTrackingSiteCheckErrors];
+
+export type CreateTrackingSiteCheckResponses = {
+    /**
+     * Success
+     */
+    200: TrackingSiteCheck;
+};
+
+export type CreateTrackingSiteCheckResponse = CreateTrackingSiteCheckResponses[keyof CreateTrackingSiteCheckResponses];
+
+export type CreateTrackingSiteTagManagerInstallData = {
+    body: {
+        storeAccountId: string;
+        tagManagerContainer: string;
+    };
+    headers: {
+        'idempotency-key': string;
+    };
+    path: {
+        /**
+         * The tracking site id.
+         */
+        siteId: string;
+    };
+    query?: never;
+    url: '/tracking/sites/{siteId}/tag-manager-installs';
+};
+
+export type CreateTrackingSiteTagManagerInstallErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired. The WWW-Authenticate header says which.
+     *
+     * Error codes: `invalid_credentials`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs.
+     *
+     * Error codes: `insufficient_permissions`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `idempotency_conflict`, `invalid_resource_state`.
+     */
+    409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `idempotency_key_reused`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or concurrency cap was reached. details.scope names it; retry after the Retry-After header.
+     *
+     * Error codes: `invalid_resource_state`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+};
+
+export type CreateTrackingSiteTagManagerInstallError = CreateTrackingSiteTagManagerInstallErrors[keyof CreateTrackingSiteTagManagerInstallErrors];
+
+export type CreateTrackingSiteTagManagerInstallResponses = {
+    /**
+     * Success
+     */
+    200: TrackingSite;
+};
+
+export type CreateTrackingSiteTagManagerInstallResponse = CreateTrackingSiteTagManagerInstallResponses[keyof CreateTrackingSiteTagManagerInstallResponses];
+
+export type CreateTrackingSiteInstallRetryData = {
+    body?: never;
+    path: {
+        /**
+         * The tracking site id.
+         */
+        siteId: string;
+    };
+    query?: never;
+    url: '/tracking/sites/{siteId}/install-retries';
+};
+
+export type CreateTrackingSiteInstallRetryErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_redirect_url`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired. The WWW-Authenticate header says which.
+     *
+     * Error codes: `invalid_credentials`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs.
+     *
+     * Error codes: `insufficient_permissions`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `account_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `invalid_resource_state`, `reconnect_required`.
+     */
+    409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `feature_not_available`, `tracking_tag_install_blocked`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or concurrency cap was reached. details.scope names it; retry after the Retry-After header.
+     *
+     * Error codes: `invalid_resource_state`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Not implemented for this resource.
+     *
+     * Error codes: `platform_not_supported`.
+     */
+    501: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `feature_not_available`, `internal_error`, `temporarily_unavailable`.
+     */
+    503: _Error;
+};
+
+export type CreateTrackingSiteInstallRetryError = CreateTrackingSiteInstallRetryErrors[keyof CreateTrackingSiteInstallRetryErrors];
+
+export type CreateTrackingSiteInstallRetryResponses = {
+    /**
+     * Success
+     */
+    200: TrackingSite;
+};
+
+export type CreateTrackingSiteInstallRetryResponse = CreateTrackingSiteInstallRetryResponses[keyof CreateTrackingSiteInstallRetryResponses];
+
+export type CreateTrackingSiteInstallEmailData = {
+    body: {
+        to: string;
+    };
+    headers: {
+        'idempotency-key': string;
+    };
+    path: {
+        /**
+         * The tracking site id.
+         */
+        siteId: string;
+    };
+    query?: never;
+    url: '/tracking/sites/{siteId}/install-emails';
+};
+
+export type CreateTrackingSiteInstallEmailErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired. The WWW-Authenticate header says which.
+     *
+     * Error codes: `invalid_credentials`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs.
+     *
+     * Error codes: `insufficient_permissions`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `idempotency_conflict`, `invalid_resource_state`.
+     */
+    409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `idempotency_key_reused`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or concurrency cap was reached. details.scope names it; retry after the Retry-After header.
+     *
+     * Error codes: `invalid_resource_state`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+};
+
+export type CreateTrackingSiteInstallEmailError = CreateTrackingSiteInstallEmailErrors[keyof CreateTrackingSiteInstallEmailErrors];
+
+export type CreateTrackingSiteInstallEmailResponses = {
+    /**
+     * Success
+     */
+    200: {
+        sent: true;
+    };
+};
+
+export type CreateTrackingSiteInstallEmailResponse = CreateTrackingSiteInstallEmailResponses[keyof CreateTrackingSiteInstallEmailResponses];
+
+export type ListTrackingSiteSeenEventsData = {
+    body?: never;
+    path: {
+        /**
+         * The tracking site id.
+         */
+        siteId: string;
+    };
+    query?: never;
+    url: '/tracking/sites/{siteId}/seen-events';
+};
+
+export type ListTrackingSiteSeenEventsErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_redirect_url`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired. The WWW-Authenticate header says which.
+     *
+     * Error codes: `invalid_credentials`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs.
+     *
+     * Error codes: `insufficient_permissions`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `account_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `invalid_resource_state`, `reconnect_required`.
+     */
+    409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `feature_not_available`, `tracking_tag_install_blocked`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or concurrency cap was reached. details.scope names it; retry after the Retry-After header.
+     *
+     * Error codes: `invalid_resource_state`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Not implemented for this resource.
+     *
+     * Error codes: `platform_not_supported`.
+     */
+    501: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `feature_not_available`, `internal_error`, `temporarily_unavailable`.
+     */
+    503: _Error;
+};
+
+export type ListTrackingSiteSeenEventsError = ListTrackingSiteSeenEventsErrors[keyof ListTrackingSiteSeenEventsErrors];
+
+export type ListTrackingSiteSeenEventsResponses = {
+    /**
+     * Success
+     */
+    200: {
+        data: Array<TrackingSiteSeenEvent>;
+    };
+};
+
+export type ListTrackingSiteSeenEventsResponse = ListTrackingSiteSeenEventsResponses[keyof ListTrackingSiteSeenEventsResponses];
+
+export type ListTrackingSiteAdClicksData = {
+    body?: never;
+    path: {
+        /**
+         * The tracking site id.
+         */
+        siteId: string;
+    };
+    query?: never;
+    url: '/tracking/sites/{siteId}/ad-clicks';
+};
+
+export type ListTrackingSiteAdClicksErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_redirect_url`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired. The WWW-Authenticate header says which.
+     *
+     * Error codes: `invalid_credentials`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs.
+     *
+     * Error codes: `insufficient_permissions`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `account_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `invalid_resource_state`, `reconnect_required`.
+     */
+    409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `feature_not_available`, `tracking_tag_install_blocked`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or concurrency cap was reached. details.scope names it; retry after the Retry-After header.
+     *
+     * Error codes: `invalid_resource_state`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Not implemented for this resource.
+     *
+     * Error codes: `platform_not_supported`.
+     */
+    501: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `feature_not_available`, `internal_error`, `temporarily_unavailable`.
+     */
+    503: _Error;
+};
+
+export type ListTrackingSiteAdClicksError = ListTrackingSiteAdClicksErrors[keyof ListTrackingSiteAdClicksErrors];
+
+export type ListTrackingSiteAdClicksResponses = {
+    /**
+     * Success
+     */
+    200: {
+        data: Array<TrackingSiteAdClicks>;
+    };
+};
+
+export type ListTrackingSiteAdClicksResponse = ListTrackingSiteAdClicksResponses[keyof ListTrackingSiteAdClicksResponses];
+
+export type ListTrackingAdAccountsData = {
+    body?: never;
+    path?: never;
+    query: {
+        /**
+         * The profile whose sites send the conversions.
+         */
+        profileId: string;
+    };
+    url: '/tracking/ad-accounts';
+};
+
+export type ListTrackingAdAccountsErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `missing_required_field`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired. The WWW-Authenticate header says which.
+     *
+     * Error codes: `invalid_credentials`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs.
+     *
+     * Error codes: `insufficient_permissions`.
+     */
+    403: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `invalid_resource_state`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or concurrency cap was reached. details.scope names it; retry after the Retry-After header.
+     *
+     * Error codes: `invalid_resource_state`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+};
+
+export type ListTrackingAdAccountsError = ListTrackingAdAccountsErrors[keyof ListTrackingAdAccountsErrors];
+
+export type ListTrackingAdAccountsResponses = {
+    /**
+     * Success
+     */
+    200: {
+        data: Array<TrackingAdAccount>;
+    };
+};
+
+export type ListTrackingAdAccountsResponse = ListTrackingAdAccountsResponses[keyof ListTrackingAdAccountsResponses];
+
+export type CreateTrackingAdAccountLinkData = {
+    body: {
+        profileId: string;
+        accountId: string;
+        adAccountId: string | null;
+        destinationId?: string;
+        replaceRuleId?: string;
+        eventNames?: Array<string> | null;
+        sources?: Array<'api' | 'relay' | 'hubspot' | 'meta_leads' | 'google_leads' | 'linkedin_leads' | 'tiktok_leads' | 'shopify' | 'woocommerce' | 'stripe' | 'web' | 'salesforce' | 'postback' | 'form_leads' | 'gohighlevel' | 'paddle' | 'whop' | 'chargebee'> | null;
+        siteIds?: Array<string> | null;
+        webEventNames?: Array<string> | null;
+        eventValues?: {
+            [key: string]: {
+                mode: 'original';
+            } | {
+                mode: 'fixed';
+                amount: number;
+                currency: string;
+            } | {
+                mode: 'percent';
+                amount: number;
+            };
+        } | null;
+        newDestination?: boolean;
+    };
+    headers: {
+        'idempotency-key': string;
+    };
+    path?: never;
+    query?: never;
+    url: '/tracking/ad-account-links';
+};
+
+export type CreateTrackingAdAccountLinkErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired. The WWW-Authenticate header says which.
+     *
+     * Error codes: `invalid_credentials`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs.
+     *
+     * Error codes: `insufficient_permissions`.
+     */
+    403: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `idempotency_conflict`, `invalid_resource_state`.
+     */
+    409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `idempotency_key_reused`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or concurrency cap was reached. details.scope names it; retry after the Retry-After header.
+     *
+     * Error codes: `invalid_resource_state`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+};
+
+export type CreateTrackingAdAccountLinkError = CreateTrackingAdAccountLinkErrors[keyof CreateTrackingAdAccountLinkErrors];
+
+export type CreateTrackingAdAccountLinkResponses = {
+    /**
+     * Success
+     */
+    201: TrackingAdAccountLink;
+};
+
+export type CreateTrackingAdAccountLinkResponse = CreateTrackingAdAccountLinkResponses[keyof CreateTrackingAdAccountLinkResponses];
+
+export type ListTrackingTagManagerContainersData = {
+    body?: never;
+    path?: never;
+    query: {
+        /**
+         * The profile whose sites send the conversions.
+         */
+        profileId: string;
+        /**
+         * The Google Tag Manager connection on that profile.
+         */
+        accountId: string;
+    };
+    url: '/tracking/tag-manager-containers';
+};
+
+export type ListTrackingTagManagerContainersErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `missing_required_field`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired. The WWW-Authenticate header says which.
+     *
+     * Error codes: `invalid_credentials`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs.
+     *
+     * Error codes: `insufficient_permissions`.
+     */
+    403: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `invalid_resource_state`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or concurrency cap was reached. details.scope names it; retry after the Retry-After header.
+     *
+     * Error codes: `invalid_resource_state`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+};
+
+export type ListTrackingTagManagerContainersError = ListTrackingTagManagerContainersErrors[keyof ListTrackingTagManagerContainersErrors];
+
+export type ListTrackingTagManagerContainersResponses = {
+    /**
+     * Success
+     */
+    200: {
+        data: Array<TagManagerContainer>;
+    };
+};
+
+export type ListTrackingTagManagerContainersResponse = ListTrackingTagManagerContainersResponses[keyof ListTrackingTagManagerContainersResponses];
+
 export type ListTrackingLinksData = {
     body?: never;
     path?: never;
@@ -114105,7 +115395,7 @@ export type CreateTrackingDestinationData = {
          */
         connectionId?: string;
         /**
-         * Gets or creates the Meta dataset of this WhatsApp account. Takes no other field.
+         * Gets or creates the Meta dataset of this WhatsApp account or Facebook Page. Takes no other field.
          */
         accountId?: string;
         name?: string;
@@ -114237,7 +115527,7 @@ export type CreateTrackingDestinationResponses = {
         adAccountId: string | null;
         platformAdAccountId: string | null;
         /**
-         * False when the WhatsApp account already had a dataset, which is answered as it is. Always true for an ad account.
+         * False when the WhatsApp account already had a dataset, which is answered as it is. Always true for an ad account. Always false for a Facebook Page: Meta answers the Page dataset, made on the first call, without saying whether it existed.
          */
         created: boolean;
     };
@@ -114265,7 +115555,7 @@ export type CreateTrackingDestinationResponses = {
         adAccountId: string | null;
         platformAdAccountId: string | null;
         /**
-         * False when the WhatsApp account already had a dataset, which is answered as it is. Always true for an ad account.
+         * False when the WhatsApp account already had a dataset, which is answered as it is. Always true for an ad account. Always false for a Facebook Page: Meta answers the Page dataset, made on the first call, without saying whether it existed.
          */
         created: boolean;
     };
@@ -119523,6 +120813,114 @@ export type ListTrackingTagUsersResponses = {
 };
 
 export type ListTrackingTagUsersResponse = ListTrackingTagUsersResponses[keyof ListTrackingTagUsersResponses];
+
+export type RemoveTrackingTagUserData = {
+    body?: never;
+    path: {
+        /**
+         * The tag, as GET /v2/tracking/tags returns its id.
+         */
+        tagId: string;
+        /**
+         * The platform user id, as GET /v2/tracking/tags/{tagId}/users returns it.
+         */
+        userId: string;
+    };
+    query: {
+        /**
+         * A Zernio ad account (GET /v2/ad-accounts) on Meta, Google Ads, TikTok, LinkedIn, X, Pinterest or OpenAI. Other platforms answer 422.
+         */
+        adAccountId: string;
+        /**
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted).
+         */
+        connectionId?: string;
+    };
+    url: '/tracking/tags/{tagId}/users/{userId}';
+};
+
+export type RemoveTrackingTagUserErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `missing_required_field`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired. The WWW-Authenticate header says which.
+     *
+     * Error codes: `invalid_credentials`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs.
+     *
+     * Error codes: `insufficient_permissions`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `resource_not_found`, `tracking_tag_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `ambiguous_account`, `invalid_resource_state`.
+     */
+    409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `ads_connection_required`, `invalid_field_value`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or concurrency cap was reached. details.scope names it; retry after the Retry-After header.
+     *
+     * Error codes: `invalid_resource_state`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Not implemented for this resource.
+     *
+     * Error codes: `platform_not_supported`.
+     */
+    501: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+};
+
+export type RemoveTrackingTagUserError = RemoveTrackingTagUserErrors[keyof RemoveTrackingTagUserErrors];
+
+export type RemoveTrackingTagUserResponses = {
+    /**
+     * Success
+     */
+    200: {
+        userId: string;
+        removed: true;
+    };
+};
+
+export type RemoveTrackingTagUserResponse = RemoveTrackingTagUserResponses[keyof RemoveTrackingTagUserResponses];
 
 export type AssignTrackingTagUserData = {
     body: {
