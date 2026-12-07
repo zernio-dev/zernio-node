@@ -19573,6 +19573,37 @@ export type ManagedAdsEnrollment = {
      */
     representativeIdUploaded: boolean;
     /**
+     * The brand or trading name the ads show, when it differs from the legal name. Null when not given.
+     */
+    brandName?: (string) | null;
+    /**
+     * `own`: the applicant's own business; `client`: an agency or freelancer applying for a client's business. Null on applications made before it was asked.
+     */
+    applyingFor?: ('own' | 'client') | null;
+    /**
+     * With `applyingFor: client`: how the applicant works with that client.
+     */
+    clientNote?: (string) | null;
+    /**
+     * While pending: a detail Zernio's review needs from you (also emailed, and reminded after a day). Answer it with `POST /v1/ads/managed/enrollment/info-answer`. Null when there is none.
+     */
+    infoRequest?: {
+        /**
+         * Send it as `requestId` with your answer.
+         */
+        id: (string) | null;
+        /**
+         * What the review needs.
+         */
+        request: string;
+        requestedAt: (string) | null;
+        /**
+         * Your answer, once sent.
+         */
+        answer: (string) | null;
+        answeredAt: (string) | null;
+    } | null;
+    /**
      * The Zernio fee on media spend the applicant accepted, in basis points (500 = 5%).
      */
     feeBps: number;
@@ -19599,6 +19630,11 @@ export type review = 'automatic' | 'person';
  * Who applied: a business, or a person (a sole trader, for example).
  */
 export type entityType = 'business' | 'individual';
+
+/**
+ * `own`: the applicant's own business; `client`: an agency or freelancer applying for a client's business. Null on applications made before it was asked.
+ */
+export type applyingFor = 'own' | 'client';
 
 /**
  * Where the conversion tracking of an ad account by Zernio stands: `connected` (the profile's tracked sales and leads are sent to it), `needs_tag` (the profile tracks no site yet: add the tracking tag first) or `not_connected` (with `reason`).
@@ -31582,7 +31618,7 @@ export type WebhookPayloadManagedAds = {
     application?: {
         status?: 'pending' | 'awaiting_email_verification' | 'approved' | 'rejected';
         legalName?: string;
-        needs?: Array<('confirm_contact_email')> | null;
+        needs?: Array<('confirm_contact_email' | 'answer_review_question')> | null;
         decidedAt?: (string) | null;
     };
     /**
@@ -31721,7 +31757,7 @@ export type WebhookPayloadManagedAdsWorkspace = {
     application?: {
         status?: 'pending' | 'awaiting_email_verification' | 'approved' | 'rejected';
         legalName?: string;
-        needs?: Array<('confirm_contact_email')> | null;
+        needs?: Array<('confirm_contact_email' | 'answer_review_question')> | null;
         decidedAt?: (string) | null;
     };
     /**
@@ -85090,9 +85126,21 @@ export type CreateManagedAdsEnrollmentData = {
          */
         registeredAddress?: string;
         /**
-         * A business only: the `documentKey` of its company registration document, uploaded with `POST /v1/ads/managed/enrollment/document`.
+         * A business only: the `documentKey` of its company registration document, uploaded with `POST /v1/ads/managed/enrollment/document`. A document of another kind, or issued in another country than `country`, is refused (400) unless it could not be read clearly.
          */
         registrationDocumentKey?: string;
+        /**
+         * The brand or trading name the ads and the website show, when it differs from the legal name.
+         */
+        brandName?: string;
+        /**
+         * `own` for your own business, `client` when you apply for a client's business (an agency or freelancer).
+         */
+        applyingFor?: 'own' | 'client';
+        /**
+         * Required with `applyingFor: client`: how you work with that client, in a sentence.
+         */
+        clientNote?: string;
         /**
          * Must be true: accepts the Zernio fee on media spend.
          */
@@ -85206,6 +85254,28 @@ export type ChangeManagedAdsContactEmailResponse = ({
 export type ChangeManagedAdsContactEmailError = (ErrorResponse | {
     error?: string;
 } | (ErrorResponse | ApiKeyRateLimitError));
+
+export type AnswerManagedAdsInfoRequestData = {
+    body: {
+        /**
+         * The application's `id`.
+         */
+        enrollmentId: string;
+        /**
+         * The `infoRequest.id` you answer. If the question was replaced meanwhile, the answer is refused (409) instead of filed under the new one.
+         */
+        requestId?: string;
+        answer: string;
+    };
+};
+
+export type AnswerManagedAdsInfoRequestResponse = ({
+    enrollment: ManagedAdsEnrollment;
+});
+
+export type AnswerManagedAdsInfoRequestError = (ErrorResponse | {
+    error?: string;
+});
 
 export type PrefillManagedAdsEnrollmentData = {
     body: {

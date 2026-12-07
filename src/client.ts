@@ -31,6 +31,7 @@ import {
   addUsersToAdAudience,
   addWhatsAppGroupParticipants,
   adjustConversions,
+  answerManagedAdsInfoRequest,
   appealSmsRegistration,
   applyGoogleRecommendations,
   approveAutomationApproval,
@@ -2422,6 +2423,7 @@ export class Zernio {
     verifyManagedAdsContactEmail: this._bind(verifyManagedAdsContactEmail),
     resendManagedAdsVerification: this._bind(resendManagedAdsVerification),
     changeManagedAdsContactEmail: this._bind(changeManagedAdsContactEmail),
+    answerManagedAdsInfoRequest: this._bind(answerManagedAdsInfoRequest),
     prefillManagedAdsEnrollment: this._bind(prefillManagedAdsEnrollment),
     createManagedAdsDocumentUpload: this._bind(createManagedAdsDocumentUpload),
     askManagedAdsOwner: this._bind(askManagedAdsOwner),
@@ -4121,6 +4123,8 @@ export class Zernio {
     resendManagedAdsVerification: this._bind(resendManagedAdsVerification),
     /** @deprecated Use `zernio.adaccounts.changeManagedAdsContactEmail` instead. */
     changeManagedAdsContactEmail: this._bind(changeManagedAdsContactEmail),
+    /** @deprecated Use `zernio.adaccounts.answerManagedAdsInfoRequest` instead. */
+    answerManagedAdsInfoRequest: this._bind(answerManagedAdsInfoRequest),
     /** @deprecated Use `zernio.adaccounts.prefillManagedAdsEnrollment` instead. */
     prefillManagedAdsEnrollment: this._bind(prefillManagedAdsEnrollment),
     /** @deprecated Use `zernio.adaccounts.createManagedAdsDocumentUpload` instead. */

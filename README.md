@@ -700,6 +700,7 @@ try {
 | `adAccounts.addAccountCallouts()` | Add account callouts |
 | `adAccounts.addAccountSitelinks()` | Add account sitelinks |
 | `adAccounts.addAccountStructuredSnippets()` | Add account snippets |
+| `adAccounts.answerManagedAdsInfoRequest()` | Answer the review's request for a detail |
 | `adAccounts.askManagedAdsOwner()` | Ask an owner to finish the application |
 | `adAccounts.assignAdAccountUser()` | Assign a user to an ad account |
 | `adAccounts.assignPageUser()` | Assign a user to a Page |
