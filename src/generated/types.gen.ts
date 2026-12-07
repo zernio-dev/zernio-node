@@ -85261,6 +85261,10 @@ export type GetAdBudgetResponse = ({
          */
         fullSpeedAboveCents?: (number) | null;
         /**
+         * Google, before any campaign has a budget: the balance, in cents, above which a first $1/day ad runs. Null otherwise.
+         */
+        firstAdRunsAboveCents?: (number) | null;
+        /**
          * The application. Null before applying.
          */
         enrollment: {
