@@ -64,6 +64,7 @@ import {
   boostPost,
   browseAdTargeting,
   bulkCreateContacts,
+  bulkDeletePosts,
   bulkUpdateAdCampaignStatus,
   bulkUploadPosts,
   calendarAvailability,
@@ -89,6 +90,7 @@ import {
   checkPartnershipApprovedCreators,
   checkPhoneNumberAvailability,
   checkPhoneNumberPortability,
+  checkTrackingSiteHostname,
   checkTrackingSiteProxy,
   checkTrackingSiteTag,
   checkVerification,
@@ -300,6 +302,7 @@ import {
   deleteAdRule,
   deleteAdSet,
   deleteAdVideo,
+  deleteAiProviderKey,
   deleteApiKey,
   deleteAutomation,
   deleteAutomationTemplate,
@@ -425,6 +428,7 @@ import {
   enrollContacts,
   estimateAdReach,
   exchangeOAuthToken,
+  exportLogs,
   fetchGoogleBusinessVerificationOptions,
   followUser,
   forwardEmailMessage,
@@ -470,13 +474,17 @@ import {
   getAdTree,
   getAdVideoStatus,
   getAdsActivityLog,
+  getAdsAddonAccess,
   getAdsSearchTerms,
   getAdsTimeline,
   getAllAccountsHealth,
   getAmazonAdsConnectUrl,
   getAnalytics,
+  getAnalyticsAddonAccess,
   getAnalyticsDashboard,
   getAnalyticsDelta,
+  getAnalyticsShareCard,
+  getAnalyticsShareCardImage,
   getAutoRecharge,
   getAutomation,
   getAutomationApproval,
@@ -531,6 +539,7 @@ import {
   getCampaignTargeting,
   getChargebeeSettings,
   getCommentAutomation,
+  getCommentLinkTracking,
   getCommerceCatalogSync,
   getCommerceCollection,
   getCommerceCustomer,
@@ -549,6 +558,7 @@ import {
   getContact,
   getContactChannels,
   getContentDecay,
+  getContentFormatBreakdown,
   getContentRetention,
   getConversionDestination,
   getConversionMetrics,
@@ -609,6 +619,7 @@ import {
   getHubSpotSettings,
   getImessageGroup,
   getImessageSender,
+  getInboxAddonAccess,
   getInboxConversation,
   getInboxConversationAnalytics,
   getInboxConversationMessages,
@@ -646,6 +657,8 @@ import {
   getLinkedInPostAnalytics,
   getLinkedInPostReactions,
   getLinkedInSupplyForecast,
+  getLogFacets,
+  getLogHistogram,
   getLtvCohorts,
   getManagedAdAccountPage,
   getManagedAdsCapabilities,
@@ -726,6 +739,7 @@ import {
   getTrackingLink,
   getTrackingLinkStats,
   getTrackingSite,
+  getTrackingSiteDnsSetup,
   getTrackingTag,
   getTrackingTagDiagnostics,
   getTrackingTagStats,
@@ -742,6 +756,9 @@ import {
   getVoiceCallEstimate,
   getVoiceCallRecording,
   getWebflowConnectUrl,
+  getWebhookDeliveryStats,
+  getWebhookLogFacets,
+  getWebhookLogHistogram,
   getWebhookLogs,
   getWebhookSettings,
   getWechatIpWhitelist,
@@ -796,12 +813,14 @@ import {
   handleOAuthCallback,
   hideAdComment,
   hideInboxComment,
+  hidePost,
   importEmailSignatures,
   initiateTelegramConnect,
   initiateWhatsAppCall,
   inspectGoogleSearchConsoleUrl,
   installAutomationTemplate,
   installSharedAutomationTemplate,
+  installTrackingSiteWithTagManager,
   installTrackingTagOnStore,
   installZernioAutomationTemplate,
   inviteAdAccountToManager,
@@ -811,6 +830,7 @@ import {
   launchCampaignAds,
   likeInboxComment,
   likePost,
+  linkTrackingSiteAdAccount,
   linkWhatsAppCatalog,
   listAccountCallAssets,
   listAccountCallouts,
@@ -858,6 +878,7 @@ import {
   listAdsInstagramPosts,
   listAdsTikTokIdentities,
   listAdvertisableApplications,
+  listAiProviderKeys,
   listApiKeys,
   listAutomationActions,
   listAutomationApprovals,
@@ -1038,11 +1059,16 @@ import {
   listSmsSenderIds,
   listSnapchatProfiles,
   listSupportAnswers,
+  listTagManagerContainers,
   listTikTokAdPixels,
   listTikTokCommercialMusic,
   listTikTokSmartPlusReviews,
   listTopups,
   listTrackingLinks,
+  listTrackingSiteAdAccounts,
+  listTrackingSiteAdClicks,
+  listTrackingSiteRecentHits,
+  listTrackingSiteSeenEvents,
   listTrackingSites,
   listTrackingTagEvents,
   listTrackingTagPartners,
@@ -1197,6 +1223,7 @@ import {
   resyncPageWebhookSubscription,
   retractEvent,
   retryPost,
+  retryTrackingSiteInstall,
   retweetPost,
   reuseSmsRegistrationForNumber,
   reviewPhoneNumberKycPacket,
@@ -1251,9 +1278,11 @@ import {
   sendPrivateReplyToComment,
   sendRcsMessage,
   sendSms,
+  sendTrackingSiteInstallEmail,
   sendTypingIndicator,
   sendWhatsAppConversion,
   sendWhatsAppFlowMessage,
+  setAiProviderKey,
   setBusinessAgentConnectorCredentials,
   setCampaignResultEvents,
   setCampaignResultMetric,
@@ -1357,7 +1386,9 @@ import {
   updateAdSetStatus,
   updateAdStatus,
   updateAdTrackingTags,
+  updateAiProviderFallback,
   updateAutoRecharge,
+  updateAutoUpgrade,
   updateAutomation,
   updateAutomationAdAccountControls,
   updateAutomationControls,
@@ -1383,6 +1414,7 @@ import {
   updateCampaignTargeting,
   updateChargebeeSettings,
   updateCommentAutomation,
+  updateCommentLinkTracking,
   updateCommerceCollection,
   updateCommerceDiscount,
   updateCommerceMenu,
@@ -1740,6 +1772,9 @@ export class Zernio {
     listPostAuthenticity: this._bind(listPostAuthenticity),
     getGoogleBusinessPerformance: this._bind(getGoogleBusinessPerformance),
     getGoogleBusinessSearchKeywords: this._bind(getGoogleBusinessSearchKeywords),
+    getContentFormatBreakdown: this._bind(getContentFormatBreakdown),
+    getAnalyticsShareCard: this._bind(getAnalyticsShareCard),
+    getAnalyticsShareCardImage: this._bind(getAnalyticsShareCardImage),
     listExternalPosts: this._bind(listExternalPosts),
     syncExternalPosts: this._bind(syncExternalPosts),
     getLinkedInAggregateAnalytics: this._bind(getLinkedInAggregateAnalytics),
@@ -1870,6 +1905,10 @@ export class Zernio {
     getUsageStats: this._bind(getUsageStats),
     getCallsUsage: this._bind(getCallsUsage),
     getSmsUsage: this._bind(getSmsUsage),
+    getAnalyticsAddonAccess: this._bind(getAnalyticsAddonAccess),
+    getInboxAddonAccess: this._bind(getInboxAddonAccess),
+    getAdsAddonAccess: this._bind(getAdsAddonAccess),
+    updateAutoUpgrade: this._bind(updateAutoUpgrade),
   };
 
   /**
@@ -1882,6 +1921,8 @@ export class Zernio {
     updatePost: this._bind(updatePost),
     deletePost: this._bind(deletePost),
     bulkUploadPosts: this._bind(bulkUploadPosts),
+    bulkDeletePosts: this._bind(bulkDeletePosts),
+    hidePost: this._bind(hidePost),
     retryPost: this._bind(retryPost),
     reviewPost: this._bind(reviewPost),
     unpublishPost: this._bind(unpublishPost),
@@ -1890,6 +1931,20 @@ export class Zernio {
     setPostCommentsEnabled: this._bind(setPostCommentsEnabled),
     editPost: this._bind(editPost),
     updatePostMetadata: this._bind(updatePostMetadata),
+  };
+
+  /**
+   * commentautomations API
+   */
+  commentautomations = {
+    getCommentLinkTracking: this._bind(getCommentLinkTracking),
+    updateCommentLinkTracking: this._bind(updateCommentLinkTracking),
+    listCommentAutomations: this._bind(listCommentAutomations),
+    createCommentAutomation: this._bind(createCommentAutomation),
+    getCommentAutomation: this._bind(getCommentAutomation),
+    updateCommentAutomation: this._bind(updateCommentAutomation),
+    deleteCommentAutomation: this._bind(deleteCommentAutomation),
+    listCommentAutomationLogs: this._bind(listCommentAutomationLogs),
   };
 
   /**
@@ -2067,6 +2122,52 @@ export class Zernio {
   connectedapps = {
     listConnectedApps: this._bind(listConnectedApps),
     revokeConnectedApp: this._bind(revokeConnectedApp),
+  };
+
+  /**
+   * automations API
+   */
+  automations = {
+    listAiProviderKeys: this._bind(listAiProviderKeys),
+    updateAiProviderFallback: this._bind(updateAiProviderFallback),
+    setAiProviderKey: this._bind(setAiProviderKey),
+    deleteAiProviderKey: this._bind(deleteAiProviderKey),
+    listAutomations: this._bind(listAutomations),
+    createAutomation: this._bind(createAutomation),
+    getAutomationCatalog: this._bind(getAutomationCatalog),
+    listAutomationActions: this._bind(listAutomationActions),
+    listAutomationChecks: this._bind(listAutomationChecks),
+    listAutomationRuns: this._bind(listAutomationRuns),
+    getAutomationRun: this._bind(getAutomationRun),
+    testAutomation: this._bind(testAutomation),
+    getAutomationTestSample: this._bind(getAutomationTestSample),
+    previewAutomationDraft: this._bind(previewAutomationDraft),
+    getAutomation: this._bind(getAutomation),
+    updateAutomation: this._bind(updateAutomation),
+    deleteAutomation: this._bind(deleteAutomation),
+    activateAutomation: this._bind(activateAutomation),
+    pauseAutomation: this._bind(pauseAutomation),
+    takeOverAutomation: this._bind(takeOverAutomation),
+    previewAutomation: this._bind(previewAutomation),
+    listAutomationTemplates: this._bind(listAutomationTemplates),
+    createAutomationTemplate: this._bind(createAutomationTemplate),
+    getAutomationTemplate: this._bind(getAutomationTemplate),
+    updateAutomationTemplate: this._bind(updateAutomationTemplate),
+    deleteAutomationTemplate: this._bind(deleteAutomationTemplate),
+    installAutomationTemplate: this._bind(installAutomationTemplate),
+    getSharedAutomationTemplate: this._bind(getSharedAutomationTemplate),
+    installSharedAutomationTemplate: this._bind(installSharedAutomationTemplate),
+    getZernioAutomationTemplate: this._bind(getZernioAutomationTemplate),
+    installZernioAutomationTemplate: this._bind(installZernioAutomationTemplate),
+    getAutomationControls: this._bind(getAutomationControls),
+    updateAutomationControls: this._bind(updateAutomationControls),
+    updateAutomationAdAccountControls: this._bind(updateAutomationAdAccountControls),
+    listAutomationApprovals: this._bind(listAutomationApprovals),
+    getAutomationApproval: this._bind(getAutomationApproval),
+    approveAutomationApproval: this._bind(approveAutomationApproval),
+    rejectAutomationApproval: this._bind(rejectAutomationApproval),
+    backtestAutomationDraft: this._bind(backtestAutomationDraft),
+    backtestAutomation: this._bind(backtestAutomation),
   };
 
   /**
@@ -2443,6 +2544,17 @@ export class Zernio {
     rotateTrackingSiteKey: this._bind(rotateTrackingSiteKey),
     checkTrackingSiteProxy: this._bind(checkTrackingSiteProxy),
     checkTrackingSiteTag: this._bind(checkTrackingSiteTag),
+    getTrackingSiteDnsSetup: this._bind(getTrackingSiteDnsSetup),
+    checkTrackingSiteHostname: this._bind(checkTrackingSiteHostname),
+    installTrackingSiteWithTagManager: this._bind(installTrackingSiteWithTagManager),
+    retryTrackingSiteInstall: this._bind(retryTrackingSiteInstall),
+    sendTrackingSiteInstallEmail: this._bind(sendTrackingSiteInstallEmail),
+    listTrackingSiteRecentHits: this._bind(listTrackingSiteRecentHits),
+    listTrackingSiteSeenEvents: this._bind(listTrackingSiteSeenEvents),
+    listTrackingSiteAdClicks: this._bind(listTrackingSiteAdClicks),
+    listTrackingSiteAdAccounts: this._bind(listTrackingSiteAdAccounts),
+    linkTrackingSiteAdAccount: this._bind(linkTrackingSiteAdAccount),
+    listTagManagerContainers: this._bind(listTagManagerContainers),
     listAdConversionDestinations: this._bind(listAdConversionDestinations),
     createAdConversionDestination: this._bind(createAdConversionDestination),
     getAdConversionDestination: this._bind(getAdConversionDestination),
@@ -2593,12 +2705,18 @@ export class Zernio {
     getWebhookLogs: this._bind(getWebhookLogs),
     redeliverWebhookEvent: this._bind(redeliverWebhookEvent),
     testWebhook: this._bind(testWebhook),
+    getWebhookLogFacets: this._bind(getWebhookLogFacets),
+    getWebhookLogHistogram: this._bind(getWebhookLogHistogram),
+    getWebhookDeliveryStats: this._bind(getWebhookDeliveryStats),
   };
 
   /**
    * Logs API - Publishing logs
    */
   logs = {
+    exportLogs: this._bind(exportLogs),
+    getLogFacets: this._bind(getLogFacets),
+    getLogHistogram: this._bind(getLogHistogram),
     listLogs: this._bind(listLogs),
   };
 
@@ -3102,18 +3220,6 @@ export class Zernio {
   };
 
   /**
-   * commentautomations API
-   */
-  commentautomations = {
-    listCommentAutomations: this._bind(listCommentAutomations),
-    createCommentAutomation: this._bind(createCommentAutomation),
-    getCommentAutomation: this._bind(getCommentAutomation),
-    updateCommentAutomation: this._bind(updateCommentAutomation),
-    deleteCommentAutomation: this._bind(deleteCommentAutomation),
-    listCommentAutomationLogs: this._bind(listCommentAutomationLogs),
-  };
-
-  /**
    * adcampaigns API
    */
   adcampaigns = {
@@ -3206,48 +3312,6 @@ export class Zernio {
     getAdInsightsReport: this._bind(getAdInsightsReport),
     getAdAnalytics: this._bind(getAdAnalytics),
     getTikTokSmartPlusMaterialReport: this._bind(getTikTokSmartPlusMaterialReport),
-  };
-
-  /**
-   * automations API
-   */
-  automations = {
-    listAutomations: this._bind(listAutomations),
-    createAutomation: this._bind(createAutomation),
-    getAutomationCatalog: this._bind(getAutomationCatalog),
-    listAutomationActions: this._bind(listAutomationActions),
-    listAutomationChecks: this._bind(listAutomationChecks),
-    listAutomationRuns: this._bind(listAutomationRuns),
-    getAutomationRun: this._bind(getAutomationRun),
-    testAutomation: this._bind(testAutomation),
-    getAutomationTestSample: this._bind(getAutomationTestSample),
-    previewAutomationDraft: this._bind(previewAutomationDraft),
-    getAutomation: this._bind(getAutomation),
-    updateAutomation: this._bind(updateAutomation),
-    deleteAutomation: this._bind(deleteAutomation),
-    activateAutomation: this._bind(activateAutomation),
-    pauseAutomation: this._bind(pauseAutomation),
-    takeOverAutomation: this._bind(takeOverAutomation),
-    previewAutomation: this._bind(previewAutomation),
-    listAutomationTemplates: this._bind(listAutomationTemplates),
-    createAutomationTemplate: this._bind(createAutomationTemplate),
-    getAutomationTemplate: this._bind(getAutomationTemplate),
-    updateAutomationTemplate: this._bind(updateAutomationTemplate),
-    deleteAutomationTemplate: this._bind(deleteAutomationTemplate),
-    installAutomationTemplate: this._bind(installAutomationTemplate),
-    getSharedAutomationTemplate: this._bind(getSharedAutomationTemplate),
-    installSharedAutomationTemplate: this._bind(installSharedAutomationTemplate),
-    getZernioAutomationTemplate: this._bind(getZernioAutomationTemplate),
-    installZernioAutomationTemplate: this._bind(installZernioAutomationTemplate),
-    getAutomationControls: this._bind(getAutomationControls),
-    updateAutomationControls: this._bind(updateAutomationControls),
-    updateAutomationAdAccountControls: this._bind(updateAutomationAdAccountControls),
-    listAutomationApprovals: this._bind(listAutomationApprovals),
-    getAutomationApproval: this._bind(getAutomationApproval),
-    approveAutomationApproval: this._bind(approveAutomationApproval),
-    rejectAutomationApproval: this._bind(rejectAutomationApproval),
-    backtestAutomationDraft: this._bind(backtestAutomationDraft),
-    backtestAutomation: this._bind(backtestAutomation),
   };
 
   /**
@@ -4279,6 +4343,28 @@ export class Zernio {
     checkTrackingSiteProxy: this._bind(checkTrackingSiteProxy),
     /** @deprecated Use `zernio.conversions.checkTrackingSiteTag` instead. */
     checkTrackingSiteTag: this._bind(checkTrackingSiteTag),
+    /** @deprecated Use `zernio.conversions.getTrackingSiteDnsSetup` instead. */
+    getTrackingSiteDnsSetup: this._bind(getTrackingSiteDnsSetup),
+    /** @deprecated Use `zernio.conversions.checkTrackingSiteHostname` instead. */
+    checkTrackingSiteHostname: this._bind(checkTrackingSiteHostname),
+    /** @deprecated Use `zernio.conversions.installTrackingSiteWithTagManager` instead. */
+    installTrackingSiteWithTagManager: this._bind(installTrackingSiteWithTagManager),
+    /** @deprecated Use `zernio.conversions.retryTrackingSiteInstall` instead. */
+    retryTrackingSiteInstall: this._bind(retryTrackingSiteInstall),
+    /** @deprecated Use `zernio.conversions.sendTrackingSiteInstallEmail` instead. */
+    sendTrackingSiteInstallEmail: this._bind(sendTrackingSiteInstallEmail),
+    /** @deprecated Use `zernio.conversions.listTrackingSiteRecentHits` instead. */
+    listTrackingSiteRecentHits: this._bind(listTrackingSiteRecentHits),
+    /** @deprecated Use `zernio.conversions.listTrackingSiteSeenEvents` instead. */
+    listTrackingSiteSeenEvents: this._bind(listTrackingSiteSeenEvents),
+    /** @deprecated Use `zernio.conversions.listTrackingSiteAdClicks` instead. */
+    listTrackingSiteAdClicks: this._bind(listTrackingSiteAdClicks),
+    /** @deprecated Use `zernio.conversions.listTrackingSiteAdAccounts` instead. */
+    listTrackingSiteAdAccounts: this._bind(listTrackingSiteAdAccounts),
+    /** @deprecated Use `zernio.conversions.linkTrackingSiteAdAccount` instead. */
+    linkTrackingSiteAdAccount: this._bind(linkTrackingSiteAdAccount),
+    /** @deprecated Use `zernio.conversions.listTagManagerContainers` instead. */
+    listTagManagerContainers: this._bind(listTagManagerContainers),
     /** @deprecated Use `zernio.conversions.listAdConversionDestinations` instead. */
     listAdConversionDestinations: this._bind(listAdConversionDestinations),
     /** @deprecated Use `zernio.conversions.createAdConversionDestination` instead. */

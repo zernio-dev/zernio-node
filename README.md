@@ -208,6 +208,7 @@ try {
 | Method | Description |
 |--------|-------------|
 | `posts.listPosts()` | List posts |
+| `posts.bulkDeletePosts()` | Delete posts in bulk |
 | `posts.bulkUploadPosts()` | Bulk upload from CSV |
 | `posts.createPost()` | Create post |
 | `posts.getPost()` | Get post |
@@ -215,6 +216,7 @@ try {
 | `posts.updatePostMetadata()` | Update post metadata |
 | `posts.deletePost()` | Delete post |
 | `posts.editPost()` | Edit published post |
+| `posts.hidePost()` | Hide post |
 | `posts.pinPost()` | Pin post |
 | `posts.retryPost()` | Retry failed post |
 | `posts.reviewPost()` | Approve or reject a post |
@@ -297,10 +299,13 @@ try {
 | `analytics.getAnalytics()` | Get post analytics |
 | `analytics.getAnalyticsDashboard()` | Get an analytics dashboard |
 | `analytics.getAnalyticsDelta()` | Analytics changed since a cursor |
+| `analytics.getAnalyticsShareCard()` | Get a period's shareable stats |
+| `analytics.getAnalyticsShareCardImage()` | Get a period's share card image |
 | `analytics.getBestTimeToPost()` | Get best times to post |
 | `analytics.getCampaignManagerFloodlightReport()` | Get a Campaign Manager 360 Floodlight report |
 | `analytics.getCampaignManagerStandardReport()` | Get a Campaign Manager 360 standard report |
 | `analytics.getContentDecay()` | Get content performance decay |
+| `analytics.getContentFormatBreakdown()` | Get performance by content format |
 | `analytics.getDailyMetrics()` | Get daily aggregated metrics |
 | `analytics.getFacebookDemographics()` | Get Facebook Page demographics |
 | `analytics.getFacebookPageInsights()` | Get Facebook Page insights |
@@ -360,6 +365,9 @@ try {
 | Method | Description |
 |--------|-------------|
 | `webhooks.createWebhookSettings()` | Create webhook |
+| `webhooks.getWebhookDeliveryStats()` | Get delivery stats per webhook |
+| `webhooks.getWebhookLogFacets()` | Count webhook deliveries by status and event |
+| `webhooks.getWebhookLogHistogram()` | Count webhook deliveries over time |
 | `webhooks.getWebhookLogs()` | List webhook delivery logs |
 | `webhooks.getWebhookSettings()` | List webhooks |
 | `webhooks.updateWebhookSettings()` | Update webhook |
@@ -392,19 +400,26 @@ try {
 ### Usage
 | Method | Description |
 |--------|-------------|
+| `usage.getAdsAddonAccess()` | Check Ads add-on access |
+| `usage.getAnalyticsAddonAccess()` | Check Analytics add-on access |
 | `usage.getBilling()` | Account billing snapshot (plan, cycle, balance, caps, status) |
 | `usage.getBillingDetails()` | Get billing details |
 | `usage.getCallsUsage()` | Calling usage and cost |
+| `usage.getInboxAddonAccess()` | Check Inbox add-on access |
 | `usage.getSmsUsage()` | SMS usage (volumes) |
 | `usage.getUsage()` | Usage snapshot (default) or billed-spend metering (with params) |
 | `usage.getUsageStats()` | Get plan and usage snapshot (plan, limits, payment status) |
 | `usage.getXApiPricing()` | Get X API pricing table |
+| `usage.updateAutoUpgrade()` | Turn plan auto-upgrade on or off |
 | `usage.updateBillingDetails()` | Update billing details |
 
 ### Logs
 | Method | Description |
 |--------|-------------|
 | `logs.listLogs()` | List activity logs |
+| `logs.getLogFacets()` | Count activity logs by field value |
+| `logs.getLogHistogram()` | Count activity logs over time |
+| `logs.exportLogs()` | Export activity logs |
 
 ### Connect (OAuth)
 | Method | Description |
@@ -884,6 +899,7 @@ try {
 ### Automations
 | Method | Description |
 |--------|-------------|
+| `automations.listAiProviderKeys()` | List AI provider keys |
 | `automations.listAutomationActions()` | List automation actions |
 | `automations.listAutomationApprovals()` | List an automation's approval requests |
 | `automations.listAutomationChecks()` | List an automation's checks |
@@ -901,10 +917,12 @@ try {
 | `automations.getAutomationTestSample()` | Get a sample test body for an automation |
 | `automations.getSharedAutomationTemplate()` | Get a shared automation template |
 | `automations.getZernioAutomationTemplate()` | Get a Zernio automation template |
+| `automations.updateAiProviderFallback()` | Let members use the workspace's AI keys |
 | `automations.updateAutomation()` | Edit an automation |
 | `automations.updateAutomationAdAccountControls()` | Update one ad account's controls |
 | `automations.updateAutomationControls()` | Turn every ad automation off or on |
 | `automations.updateAutomationTemplate()` | Update an automation template |
+| `automations.deleteAiProviderKey()` | Remove an AI provider key |
 | `automations.deleteAutomation()` | Delete an automation |
 | `automations.deleteAutomationTemplate()` | Delete an automation template |
 | `automations.activateAutomation()` | Turn an automation on |
@@ -918,6 +936,7 @@ try {
 | `automations.previewAutomation()` | Preview a saved automation |
 | `automations.previewAutomationDraft()` | Preview an unsaved automation |
 | `automations.rejectAutomationApproval()` | Reject an approval request |
+| `automations.setAiProviderKey()` | Set an AI provider key |
 | `automations.takeOverAutomation()` | Take over an automation |
 | `automations.testAutomation()` | Test an automation on a sample event |
 
@@ -1062,7 +1081,9 @@ try {
 | `commentAutomations.listCommentAutomations()` | List comment-to-DM automations |
 | `commentAutomations.createCommentAutomation()` | Create comment-to-DM automation |
 | `commentAutomations.getCommentAutomation()` | Get automation details |
+| `commentAutomations.getCommentLinkTracking()` | Get comment-to-DM link tracking |
 | `commentAutomations.updateCommentAutomation()` | Update automation settings |
+| `commentAutomations.updateCommentLinkTracking()` | Turn comment-to-DM link tracking on or off |
 | `commentAutomations.deleteCommentAutomation()` | Delete automation |
 
 ### Comments (Inbox)
@@ -1223,7 +1244,12 @@ try {
 | `conversions.listEventNames()` | List stored event names |
 | `conversions.listEvents()` | List stored events |
 | `conversions.listForwardingRules()` | List forwarding rules |
+| `conversions.listTagManagerContainers()` | List Google Tag Manager containers |
+| `conversions.listTrackingSiteAdAccounts()` | List a profile's ad accounts that can receive conversions |
+| `conversions.listTrackingSiteAdClicks()` | List a tracking site's ad clicks by platform |
+| `conversions.listTrackingSiteRecentHits()` | List a tracking site's latest hits |
 | `conversions.listTrackingSites()` | List tracking sites |
+| `conversions.listTrackingSiteSeenEvents()` | List unmapped events seen on a tracking site |
 | `conversions.createAdConversionDestination()` | Create a conversion destination |
 | `conversions.createAdCustomConversion()` | Create custom conversion |
 | `conversions.createConversionAction()` | Create conversion action |
@@ -1246,6 +1272,7 @@ try {
 | `conversions.getLtvCohorts()` | Get buyer cohorts by first purchase month and first channel |
 | `conversions.getSurveyAnswers()` | Get post-purchase survey answers |
 | `conversions.getTrackingSite()` | Get a tracking site |
+| `conversions.getTrackingSiteDnsSetup()` | Get a one-click DNS setup link for a tracking site |
 | `conversions.updateAdConversionDestination()` | Update a conversion destination |
 | `conversions.updateAdConversionGoals()` | Update account conversion goals |
 | `conversions.updateConversionAction()` | Update a conversion action's settings |
@@ -1261,16 +1288,21 @@ try {
 | `conversions.addAdConversionAssociations()` | Associate campaigns |
 | `conversions.addConversionAssociations()` | Associate campaigns |
 | `conversions.adjustConversions()` | Adjust uploaded conversions |
+| `conversions.checkTrackingSiteHostname()` | Check a tracking site's custom subdomain now |
 | `conversions.checkTrackingSiteProxy()` | Check a tracking site's own-domain path |
 | `conversions.checkTrackingSiteTag()` | Check the tag on a tracking site's homepage |
+| `conversions.installTrackingSiteWithTagManager()` | Install a tracking site's tag through Google Tag Manager |
+| `conversions.linkTrackingSiteAdAccount()` | Send a profile's conversions to an ad account |
 | `conversions.removeAdConversionAssociations()` | Remove associated campaigns |
 | `conversions.removeConversionAssociations()` | Remove associated campaigns |
 | `conversions.removeCustomConversionGoal()` | Remove a custom conversion goal |
 | `conversions.restateEvent()` | Change a stored event's value |
 | `conversions.retractEvent()` | Retract a stored event |
+| `conversions.retryTrackingSiteInstall()` | Retry a tracking site's tag install |
 | `conversions.rotateTrackingSiteKey()` | Rotate a tracking site's key |
 | `conversions.sendConversions()` | Send conversion events to one destination (legacy) |
 | `conversions.sendEvents()` | Send events to every destination |
+| `conversions.sendTrackingSiteInstallEmail()` | Email a tracking site's install line |
 | `conversions.testCustomEndpoint()` | Send a test event to a custom endpoint |
 
 ### Creator Campaigns

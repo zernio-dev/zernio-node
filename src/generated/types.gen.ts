@@ -4455,6 +4455,98 @@ export type AnalyticsOverview = {
     };
 };
 
+export type AnalyticsShareCard = {
+    /**
+     * What the card is about. `account` for one account, `workspace` for several.
+     */
+    subject: ({
+    kind: 'account';
+    platform: string;
+    username: string;
+    displayName: (string) | null;
+} | {
+    kind: 'workspace';
+    /**
+     * The workspace name.
+     */
+    name: (string) | null;
+    accountCount: number;
+    /**
+     * Up to 6 platforms, ranked by exposure, the best first.
+     */
+    platforms: Array<{
+        platform: string;
+        exposure: {
+            /**
+             * Views where the platform reports them, impressions otherwise.
+             */
+            metric: 'views' | 'impressions';
+            value: number;
+        };
+        followersGained: number;
+        postsPublished: number;
+        /**
+         * Percent: 7.52 means 7.52%.
+         */
+        engagementRate: number;
+    }>;
+});
+    /**
+     * The period's inclusive days.
+     */
+    period: {
+        fromDate: string;
+        toDate: string;
+    };
+    /**
+     * The sum of each platform's views, or impressions where a platform reports no views. `mixed` when it adds views of some platforms to impressions of others.
+     */
+    exposure: {
+        metric: 'views' | 'impressions' | 'mixed';
+        value: number;
+    };
+    followers: {
+        total: number;
+        /**
+         * Negative when the period lost followers.
+         */
+        gained: number;
+    };
+    /**
+     * Percent: 7.52 means 7.52%.
+     */
+    engagementRate: number;
+    /**
+     * What the period's posts received, summed over every platform. A platform that does not report a metric adds 0 to it.
+     */
+    interactions: {
+        reach: number;
+        likes: number;
+        comments: number;
+        shares: number;
+        saves: number;
+        clicks: number;
+    };
+    postsPublished: number;
+    /**
+     * The period's post with the most views. Null when there is none.
+     */
+    topPost: (null | {
+    platform: string;
+    thumbnailUrl: (string) | null;
+    views: number;
+    publishedAt: string;
+});
+    /**
+     * The time of the newest data the card reads.
+     */
+    dataAsOf: (string) | null;
+};
+
+export type kind2 = 'account';
+
+export type metric = 'views' | 'impressions' | 'mixed';
+
 export type AnalyticsSinglePostResponse = {
     postId?: string;
     /**
@@ -5057,7 +5149,7 @@ export type AutomationAction = AutomationActionResult & {
     createdAt: string;
 };
 
-export type kind2 = 'campaign' | 'adset' | 'ad' | 'keyword' | 'search_term';
+export type kind3 = 'campaign' | 'adset' | 'ad' | 'keyword' | 'search_term';
 
 /**
  * What an ad rule did to one object, as an absolute change: a budget change reads as the budget it set.
@@ -5845,7 +5937,7 @@ export type AutomationRecord = {
     };
 };
 
-export type kind3 = 'ad_rule' | 'event' | 'scheduled' | 'sequence' | 'comment' | 'workflow';
+export type kind4 = 'ad_rule' | 'event' | 'scheduled' | 'sequence' | 'comment' | 'workflow';
 
 /**
  * Only a sequence or a flow can be a draft.
@@ -7757,7 +7849,7 @@ export type CampaignAdjustment = {
     createdAt: string;
 };
 
-export type kind4 = 'adjustment';
+export type kind5 = 'adjustment';
 
 export type CampaignAnalyticsResponse = {
     /**
@@ -8032,7 +8124,7 @@ export type CampaignLedgerEntry = {
     createdAt: string;
 };
 
-export type kind5 = 'accrual' | 'approval' | 'hold_release' | 'adjustment' | 'settling' | 'settlement' | 'reversal' | 'topup' | 'transfer' | 'fee' | 'usage' | 'grant';
+export type kind6 = 'accrual' | 'approval' | 'hold_release' | 'adjustment' | 'settling' | 'settlement' | 'reversal' | 'topup' | 'transfer' | 'fee' | 'usage' | 'grant';
 
 export type CampaignManagerReportMeta = {
     accountId?: string;
@@ -8053,7 +8145,7 @@ export type CampaignManagerReportMeta = {
     toDate?: string;
 };
 
-export type kind6 = 'standard' | 'floodlight';
+export type kind7 = 'standard' | 'floodlight';
 
 export type CampaignMetricRow = {
     platform: string;
@@ -8257,7 +8349,7 @@ export type CampaignResultMetric = {
 /**
  * How the value reads: `percent` values are already multiplied by 100.
  */
-export type kind7 = 'count' | 'money' | 'percent' | 'ratio';
+export type kind8 = 'count' | 'money' | 'percent' | 'ratio';
 
 export type CampaignResultProfit = {
     /**
@@ -11721,7 +11813,7 @@ export type CreatorCampaignEconomicsAdPerformance = {
     budgetCents: number;
 };
 
-export type metric = 'spend' | 'purchases' | 'purchase_value' | 'clicks' | 'impressions';
+export type metric2 = 'spend' | 'purchases' | 'purchase_value' | 'clicks' | 'impressions';
 
 export type CreatorCampaignEconomicsCommission = {
     type: 'commission';
@@ -11756,7 +11848,7 @@ export type CreatorCampaignEconomicsCpm = {
 /**
  * What the rate pays on. `engagements` counts the `engagementTypes` as each platform reports them, and `minViewsToEarn` then applies to engagements. Fixed once the campaign leaves draft.
  */
-export type metric2 = 'views' | 'engagements';
+export type metric3 = 'views' | 'engagements';
 
 export type CreatorCampaignEconomicsPerPost = {
     type: 'per_post';
@@ -12021,7 +12113,7 @@ export type CreatorPortalInvite = {
     campaign: CreatorPortalCampaign;
 };
 
-export type kind8 = 'invite';
+export type kind9 = 'invite';
 
 export type CreatorPortalParticipant = {
     kind: 'participant';
@@ -12103,7 +12195,7 @@ export type CreatorPortalParticipant = {
 } | null);
 };
 
-export type kind9 = 'participant';
+export type kind10 = 'participant';
 
 export type CreatorPortalPayoutEntry = {
     id: string;
@@ -13779,7 +13871,7 @@ export type EmailDraft = EmailMessage & {
 /**
  * Fixed when the draft is created. A draft the user wrote in their mail client is read from its headers.
  */
-export type kind10 = 'new' | 'reply' | 'forward';
+export type kind11 = 'new' | 'reply' | 'forward';
 
 /**
  * Always `draft`.
@@ -15015,7 +15107,7 @@ export type FileItem = {
     trashed: boolean;
 };
 
-export type kind11 = 'file' | 'folder';
+export type kind12 = 'file' | 'folder';
 
 export type FilePickerSession = {
     /**
@@ -17142,7 +17234,7 @@ export type source4 = 'preset' | 'mx' | 'autoconfig' | 'ispdb' | 'srv' | 'probe'
  */
 export type confidence = 'high' | 'medium' | 'low';
 
-export type kind12 = 'password' | 'app_password' | 'oauth';
+export type kind13 = 'password' | 'app_password' | 'oauth';
 
 /**
  * Why an `unsupported` route cannot connect:
@@ -17277,7 +17369,7 @@ export type ImessageSenderLifecycle = {
     createdAt?: string;
 };
 
-export type kind13 = 'phone' | 'email';
+export type kind14 = 'phone' | 'email';
 
 export type region = 'US' | 'GB';
 
@@ -18162,7 +18254,7 @@ export type InstagramDemographicsResponse = {
     note?: string;
 };
 
-export type metric3 = 'follower_demographics' | 'engaged_audience_demographics';
+export type metric4 = 'follower_demographics' | 'engaged_audience_demographics';
 
 export type InstagramHashtagMedia = {
     /**
@@ -18567,7 +18659,7 @@ export type InstagramVideoFallback = {
     };
 };
 
-export type kind14 = 'instagram_video_reuploaded' | 'instagram_video_rehosted_copy';
+export type kind15 = 'instagram_video_reuploaded' | 'instagram_video_rehosted_copy';
 
 /**
  * A Google Search keyword: a bare string (BROAD match), or an object naming the match type.
@@ -19237,6 +19329,21 @@ export type ListedAccount = SocialAccount & {
      * Present only on WhatsApp, Instagram and Facebook accounts. All four stamps are null when no inbound event has been seen since the latest connect. Null for an account connected before tracking shipped until its first inbound event or its next connect.
      */
     inboundActivity?: (InboundActivity | null);
+};
+
+export type LogHistogramBucket = {
+    /**
+     * Start of the bucket (UTC, `YYYY-MM-DD HH:MM:SS`)
+     */
+    bucket: string;
+    /**
+     * Entries in the bucket
+     */
+    total: number;
+    /**
+     * Failed entries in the bucket
+     */
+    errors: number;
 };
 
 /**
@@ -21319,6 +21426,36 @@ export type ParameterLiveStatusRead = boolean;
  * Page number (1-based)
  */
 export type ParameterPageParam = number;
+
+/**
+ * One account to make the card about. Omit for the whole scope.
+ */
+export type ParameterShareCardAccountId = string;
+
+/**
+ * First day of the period (`YYYY-MM-DD`, inclusive). The period covers at most 366 days.
+ */
+export type ParameterShareCardFromDate = string;
+
+/**
+ * Filter by platform (e.g. "instagram", "tiktok"). Omit for all platforms.
+ */
+export type ParameterShareCardPlatform = string;
+
+/**
+ * Filter by profile ID. Omit for all profiles.
+ */
+export type ParameterShareCardProfileId = string;
+
+/**
+ * Filter by post origin. "late" for posts published via Zernio, "external" for posts imported from platforms.
+ */
+export type ParameterShareCardSource = 'all' | 'late' | 'external';
+
+/**
+ * Last day of the period (`YYYY-MM-DD`, inclusive). Defaults to today (UTC).
+ */
+export type ParameterShareCardToDate = string;
 
 /**
  * Meta only. A Zernio connection id (Meta Ads or Facebook connection) used when `{adId}` is a Meta ad not in Zernio's synced store, e.g. an Ads Manager ad on an ad account reached only through a Facebook connection.
@@ -25874,7 +26011,7 @@ export type platform25 = 'metaads' | 'openaiads' | 'tiktokads' | 'googleads' | '
 /**
  * Platform-native flavor of the tag (Meta: `pixel`).
  */
-export type kind15 = 'pixel' | 'tag' | 'insight_tag';
+export type kind16 = 'pixel' | 'tag' | 'insight_tag';
 
 /**
  * One health check the platform runs on a tracking tag.
@@ -40043,6 +40180,190 @@ export type GetGoogleBusinessSearchKeywordsError = ({
     code?: string;
 } | (ApiKeyRateLimitError | ErrorResponse));
 
+export type GetContentFormatBreakdownData = {
+    query?: {
+        /**
+         * Filter by account ID. Omit for all accounts.
+         */
+        accountId?: string;
+        /**
+         * Inclusive start day (`YYYY-MM-DD` or an ISO 8601 timestamp, read as its UTC day). Defaults to 30 days ago.
+         */
+        fromDate?: string;
+        /**
+         * Filter by platform (e.g. "instagram", "tiktok"). Omit for all platforms.
+         */
+        platform?: string;
+        /**
+         * Filter by profile ID. Omit for all profiles.
+         */
+        profileId?: string;
+        /**
+         * Filter by post origin. "late" for posts published via Zernio, "external" for posts imported from platforms.
+         */
+        source?: 'all' | 'late' | 'external';
+        /**
+         * Inclusive end day (`YYYY-MM-DD` or an ISO 8601 timestamp, read as its UTC day). Defaults to today.
+         */
+        toDate?: string;
+    };
+};
+
+export type GetContentFormatBreakdownResponse = ({
+    success: boolean;
+    formats: Array<{
+        mediaType: 'image' | 'video' | 'carousel' | 'text';
+        /**
+         * Posts of this format published in the range.
+         */
+        postCount: number;
+        totalImpressions: number;
+        totalReach: number;
+        totalViews: number;
+        totalLikes: number;
+        totalComments: number;
+        totalShares: number;
+        totalSaves: number;
+        /**
+         * Engagement rate of the format's posts as a percentage: 7.52 means 7.52%.
+         */
+        avgEngagementRate: number;
+    }>;
+    overall: {
+        /**
+         * Engagement rate of every post in the range as a percentage.
+         */
+        avgEngagementRate: number;
+    };
+});
+
+export type GetContentFormatBreakdownError = (ErrorResponse | {
+    error?: string;
+    code?: string;
+} | {
+    error?: string;
+} | {
+    error?: string;
+    details?: {
+        currentCount?: number;
+        limit?: number;
+        retryAfterSeconds?: number;
+        scope?: 'campaign-analytics' | 'ad-analytics' | 'ads-listings' | 'post-analytics' | 'account-insights' | 'account_route';
+        window?: string;
+    };
+});
+
+export type GetAnalyticsShareCardData = {
+    query: {
+        /**
+         * One account to make the card about. Omit for the whole scope.
+         */
+        accountId?: string;
+        /**
+         * First day of the period (`YYYY-MM-DD`, inclusive). The period covers at most 366 days.
+         */
+        fromDate: string;
+        /**
+         * Filter by platform (e.g. "instagram", "tiktok"). Omit for all platforms.
+         */
+        platform?: string;
+        /**
+         * Filter by profile ID. Omit for all profiles.
+         */
+        profileId?: string;
+        /**
+         * Filter by post origin. "late" for posts published via Zernio, "external" for posts imported from platforms.
+         */
+        source?: 'all' | 'late' | 'external';
+        /**
+         * Last day of the period (`YYYY-MM-DD`, inclusive). Defaults to today (UTC).
+         */
+        toDate?: string;
+    };
+};
+
+export type GetAnalyticsShareCardResponse = (AnalyticsShareCard);
+
+export type GetAnalyticsShareCardError = (ErrorResponse | {
+    error?: string;
+    code?: string;
+} | {
+    error?: string;
+    details?: {
+        currentCount?: number;
+        limit?: number;
+        retryAfterSeconds?: number;
+        scope?: 'campaign-analytics' | 'ad-analytics' | 'ads-listings' | 'post-analytics' | 'account-insights' | 'account_route';
+        window?: string;
+    };
+});
+
+export type GetAnalyticsShareCardImageData = {
+    query: {
+        /**
+         * One account to make the card about. Omit for the whole scope.
+         */
+        accountId?: string;
+        /**
+         * With true, the response carries `Content-Disposition` attachment with a file name naming the period and format.
+         */
+        download?: boolean;
+        /**
+         * The image size.
+         */
+        format?: 'square' | 'portrait' | 'story';
+        /**
+         * First day of the period (`YYYY-MM-DD`, inclusive). The period covers at most 366 days.
+         */
+        fromDate: string;
+        /**
+         * The headline figure. Defaults to the first of views, likes, engagementRate, followers and posts with a value.
+         */
+        hero?: 'views' | 'followersGained' | 'followers' | 'engagementRate' | 'posts' | 'bestPlatform' | 'reach' | 'likes' | 'comments' | 'shares' | 'saves' | 'clicks';
+        /**
+         * Filter by platform (e.g. "instagram", "tiktok"). Omit for all platforms.
+         */
+        platform?: string;
+        /**
+         * Filter by profile ID. Omit for all profiles.
+         */
+        profileId?: string;
+        /**
+         * Filter by post origin. "late" for posts published via Zernio, "external" for posts imported from platforms.
+         */
+        source?: 'all' | 'late' | 'external';
+        /**
+         * Up to 4 stats under the headline, comma-separated, in the order drawn, from the `hero` values (e.g. `followersGained,engagementRate,posts,bestPlatform`). The headline is not repeated.
+         */
+        stats?: string;
+        theme?: 'coral' | 'dark';
+        /**
+         * Last day of the period (`YYYY-MM-DD`, inclusive). Defaults to today (UTC).
+         */
+        toDate?: string;
+        /**
+         * Whether to draw the top post. Defaults to true.
+         */
+        topPost?: boolean;
+    };
+};
+
+export type GetAnalyticsShareCardImageResponse = ((Blob | File));
+
+export type GetAnalyticsShareCardImageError = (ErrorResponse | {
+    error?: string;
+    code?: string;
+} | {
+    error?: string;
+    details?: {
+        currentCount?: number;
+        limit?: number;
+        retryAfterSeconds?: number;
+        scope?: 'campaign-analytics' | 'ad-analytics' | 'ads-listings' | 'post-analytics' | 'account-insights' | 'account_route';
+        window?: string;
+    };
+});
+
 export type GetInboxVolumeData = {
     query: {
         accountId?: string;
@@ -41576,6 +41897,80 @@ export type BulkUploadPostsError = (ErrorResponse | {
     };
 } | ApiKeyRateLimitError));
 
+export type BulkDeletePostsData = {
+    body: {
+        /**
+         * The posts to delete. Ignored when `filters` is sent.
+         */
+        postIds?: Array<(string)> | null;
+        /**
+         * Delete the posts that match, as `GET /v1/posts` filters them.
+         */
+        filters?: {
+            /**
+             * A post status, such as `draft`, `scheduled` or `failed`.
+             */
+            status?: string;
+            platform?: string;
+            profileId?: string;
+            /**
+             * The user ID that created the posts.
+             */
+            createdBy?: string;
+            /**
+             * Scheduled on or after this date (`YYYY-MM-DD` or ISO 8601).
+             */
+            dateFrom?: string;
+            /**
+             * Scheduled on or before this date (`YYYY-MM-DD` or ISO 8601).
+             */
+            dateTo?: string;
+            /**
+             * IANA timezone for `dateFrom` and `dateTo`.
+             */
+            timezone?: string;
+        } | null;
+    };
+};
+
+export type BulkDeletePostsResponse = ({
+    message: string;
+    /**
+     * Posts deleted.
+     */
+    deletedCount: number;
+    /**
+     * Published posts hidden from the post list instead.
+     */
+    hiddenCount: number;
+    /**
+     * Same as `hiddenCount`.
+     */
+    skippedPublished: number;
+});
+
+export type BulkDeletePostsError = ((ErrorResponse | {
+    error: string;
+    unauthorizedPosts: Array<(string)>;
+    publishedPosts: Array<(string)>;
+    validPosts: Array<(string)>;
+}) | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
+
+export type HidePostData = {
+    path: {
+        postId: string;
+    };
+};
+
+export type HidePostResponse = ({
+    post: Post;
+    message: string;
+});
+
+export type HidePostError = (ErrorResponse | {
+    error?: string;
+} | (ApiKeyRateLimitError | ErrorResponse));
+
 export type RetryPostData = {
     body?: PostRetryRequest;
     path: {
@@ -41813,6 +42208,220 @@ export type UpdatePostMetadataResponse = ({
 export type UpdatePostMetadataError = (ErrorResponse | {
     error?: string;
 } | (ErrorResponse | ApiKeyRateLimitError) | unknown);
+
+export type GetAnalyticsAddonAccessResponse = ({
+    hasAccess: boolean;
+    /**
+     * The opposite of `hasAccess`: the add-on is needed.
+     */
+    required: boolean;
+    /**
+     * Why there is no access. Absent when `hasAccess` is true.
+     */
+    reason?: 'free_plan' | 'appsumo_no_analytics' | 'no_analytics';
+    /**
+     * The caller has a paid subscription the add-on can be added to.
+     */
+    canAddToSubscription: boolean;
+    isAppSumoUser: boolean;
+    appSumoTier: (number | string) | null;
+    /**
+     * A free trial of the add-on can still be started.
+     */
+    trialAvailable: boolean;
+    plan: {
+        /**
+         * The plan the price is for, such as `Free` or `Build`.
+         */
+        name?: string;
+        billingPeriod?: 'monthly' | 'yearly';
+        quantity?: number;
+    };
+    /**
+     * The add-on's price on this plan.
+     */
+    analytics: {
+        /**
+         * Price per billing period, in USD.
+         */
+        price?: number;
+        priceId?: (string) | null;
+        /**
+         * On a yearly plan, the monthly price for comparison.
+         */
+        monthlyPrice?: number;
+    };
+    /**
+     * Access comes from the team or workspace owner.
+     */
+    inheritedFromRootUser: boolean;
+});
+
+export type GetAnalyticsAddonAccessError = (ErrorResponse | {
+    error?: string;
+} | (ApiKeyRateLimitError | ErrorResponse));
+
+export type GetInboxAddonAccessResponse = ({
+    hasAccess: boolean;
+    /**
+     * The opposite of `hasAccess`: the add-on is needed.
+     */
+    required: boolean;
+    /**
+     * Why there is no access. Absent when `hasAccess` is true.
+     */
+    reason?: 'free_plan' | 'appsumo_no_inbox' | 'no_inbox';
+    /**
+     * The caller has a paid subscription the add-on can be added to.
+     */
+    canAddToSubscription: boolean;
+    isAppSumoUser: boolean;
+    appSumoTier: (number | string) | null;
+    /**
+     * A free trial of the add-on can still be started.
+     */
+    trialAvailable: boolean;
+    /**
+     * The add-on's own subscription, when it is billed as one. Null otherwise.
+     */
+    subscription?: {
+        subscriptionId?: string;
+        priceId?: string;
+        cancelAtPeriodEnd?: boolean;
+        cancelAt?: (string) | null;
+    } | null;
+    plan: {
+        /**
+         * The plan the price is for, such as `Free` or `Build`.
+         */
+        name?: string;
+        billingPeriod?: 'monthly' | 'yearly';
+        quantity?: number;
+    };
+    /**
+     * The add-on's price on this plan.
+     */
+    inbox: {
+        /**
+         * Price per billing period, in USD.
+         */
+        price?: number;
+        priceId?: (string) | null;
+        /**
+         * On a yearly plan, the monthly price for comparison.
+         */
+        monthlyPrice?: number;
+    };
+    /**
+     * Access comes from the team or workspace owner.
+     */
+    inheritedFromRootUser: boolean;
+});
+
+export type GetInboxAddonAccessError = (ErrorResponse | {
+    error?: string;
+} | (ApiKeyRateLimitError | ErrorResponse));
+
+export type GetAdsAddonAccessResponse = ({
+    hasAccess: boolean;
+    /**
+     * The opposite of `hasAccess`: the add-on is needed.
+     */
+    required: boolean;
+    /**
+     * Why there is no access. Absent when `hasAccess` is true.
+     */
+    reason?: 'free_plan' | 'appsumo_no_ads' | 'no_ads';
+    /**
+     * The caller has a paid subscription the add-on can be added to.
+     */
+    canAddToSubscription: boolean;
+    isAppSumoUser: boolean;
+    appSumoTier: (number | string) | null;
+    /**
+     * A free trial of the add-on can still be started.
+     */
+    trialAvailable: boolean;
+    /**
+     * The add-on's own subscription, when it is billed as one. Null otherwise.
+     */
+    subscription?: {
+        subscriptionId?: string;
+        priceId?: string;
+        cancelAtPeriodEnd?: boolean;
+        cancelAt?: (string) | null;
+    } | null;
+    plan: {
+        /**
+         * The plan the price is for, such as `Free` or `Build`.
+         */
+        name?: string;
+        billingPeriod?: 'monthly' | 'yearly';
+        quantity?: number;
+    };
+    /**
+     * The add-on's price on this plan.
+     */
+    ads: {
+        /**
+         * Price per billing period, in USD.
+         */
+        price?: number;
+        priceId?: (string) | null;
+        /**
+         * On a yearly plan, the monthly price for comparison.
+         */
+        monthlyPrice?: number;
+    };
+    /**
+     * Access comes from the team or workspace owner.
+     */
+    inheritedFromRootUser: boolean;
+});
+
+export type GetAdsAddonAccessError = (ErrorResponse | {
+    error?: string;
+} | (ApiKeyRateLimitError | ErrorResponse));
+
+export type UpdateAutoUpgradeData = {
+    body: {
+        autoUpgradeEnabled: boolean;
+    };
+};
+
+export type UpdateAutoUpgradeResponse = ({
+    /**
+     * The user the setting is on (the account that pays).
+     */
+    _id: string;
+    autoUpgradeEnabled: boolean;
+});
+
+export type UpdateAutoUpgradeError = (ErrorResponse | {
+    error?: string;
+} | (ApiKeyRateLimitError | ErrorResponse));
+
+export type GetCommentLinkTrackingResponse = ({
+    enabled: boolean;
+});
+
+export type GetCommentLinkTrackingError = (ErrorResponse | {
+    error?: string;
+} | (ApiKeyRateLimitError | ErrorResponse));
+
+export type UpdateCommentLinkTrackingData = {
+    body: {
+        enabled: boolean;
+    };
+};
+
+export type UpdateCommentLinkTrackingResponse = ({
+    enabled: boolean;
+});
+
+export type UpdateCommentLinkTrackingError = (ErrorResponse | {
+    error?: string;
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListUsersResponse = ({
     currentUserId?: string;
@@ -43742,6 +44351,86 @@ export type RevokeConnectedAppError = (ErrorResponse | {
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
+} | (ApiKeyRateLimitError | ErrorResponse));
+
+export type ListAiProviderKeysResponse = ({
+    /**
+     * One entry per provider, true when a key is set.
+     */
+    providers: {
+        anthropic?: boolean;
+        openai?: boolean;
+        google?: boolean;
+        mistral?: boolean;
+        groq?: boolean;
+        openrouter?: boolean;
+    };
+    /**
+     * In a workspace only. Members with no key of their own run their AI steps on the workspace's key.
+     */
+    workspaceFallback?: boolean;
+    /**
+     * In a workspace only. The caller may set keys and `workspaceFallback`.
+     */
+    canManage?: boolean;
+});
+
+export type ListAiProviderKeysError = (ErrorResponse | {
+    error?: string;
+} | (ApiKeyRateLimitError | ErrorResponse));
+
+export type UpdateAiProviderFallbackData = {
+    body: {
+        workspaceFallback: boolean;
+    };
+};
+
+export type UpdateAiProviderFallbackResponse = ({
+    workspaceFallback: boolean;
+});
+
+export type UpdateAiProviderFallbackError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
+
+export type SetAiProviderKeyData = {
+    body: {
+        /**
+         * The provider's API key, such as `sk-ant-...` for Anthropic.
+         */
+        apiKey: string;
+    };
+    path: {
+        provider: 'anthropic' | 'openai' | 'google' | 'mistral' | 'groq' | 'openrouter';
+    };
+};
+
+export type SetAiProviderKeyResponse = ({
+    provider: string;
+    /**
+     * Always `true`.
+     */
+    configured: boolean;
+});
+
+export type SetAiProviderKeyError = (ErrorResponse | {
+    error?: string;
+} | (ApiKeyRateLimitError | ErrorResponse));
+
+export type DeleteAiProviderKeyData = {
+    path: {
+        provider: 'anthropic' | 'openai' | 'google' | 'mistral' | 'groq' | 'openrouter';
+    };
+};
+
+export type DeleteAiProviderKeyResponse = ({
+    provider: string;
+    /**
+     * Always `false`.
+     */
+    configured: boolean;
+});
+
+export type DeleteAiProviderKeyError = (ErrorResponse | {
+    error?: string;
 } | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateInviteTokenData = {
@@ -56031,6 +56720,341 @@ export type TestWebhookError = (unknown | ErrorResponse | {
     success?: boolean;
     message?: string;
 });
+
+export type GetWebhookLogFacetsData = {
+    query?: {
+        /**
+         * Number of days to look back
+         */
+        days?: number;
+        /**
+         * Filter by webhook configuration ID
+         */
+        webhookId?: string;
+    };
+};
+
+export type GetWebhookLogFacetsResponse = ({
+    facets: {
+        /**
+         * Deliveries per outcome (`success`, `failed`). An outcome with no deliveries is absent.
+         */
+        status: {
+            [key: string]: (number);
+        };
+        /**
+         * Deliveries per event type (e.g. `post.published`). An event with no deliveries is absent.
+         */
+        event: {
+            [key: string]: (number);
+        };
+        /**
+         * Average response time of your endpoints in milliseconds, over deliveries with a recorded response time. 0 when there are none.
+         */
+        latencyAvgMs: number;
+        /**
+         * 95th-percentile response time in milliseconds. 0 when there are none.
+         */
+        latencyP95Ms: number;
+    };
+});
+
+export type GetWebhookLogFacetsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
+
+export type GetWebhookLogHistogramData = {
+    query?: {
+        /**
+         * Bucket width in seconds (60 to 86400; 3600 is hourly, 86400 daily)
+         */
+        bucketSeconds?: number;
+        /**
+         * Number of days to look back
+         */
+        days?: number;
+        /**
+         * Filter by event type (e.g. post.published)
+         */
+        event?: string;
+        /**
+         * Filter by delivery outcome
+         */
+        status?: 'success' | 'failed';
+        /**
+         * Filter by webhook configuration ID
+         */
+        webhookId?: string;
+    };
+};
+
+export type GetWebhookLogHistogramResponse = ({
+    buckets: Array<LogHistogramBucket>;
+});
+
+export type GetWebhookLogHistogramError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
+
+export type GetWebhookDeliveryStatsData = {
+    query?: {
+        /**
+         * Number of days to look back
+         */
+        days?: number;
+    };
+};
+
+export type GetWebhookDeliveryStatsResponse = ({
+    stats: {
+        [key: string]: {
+            /**
+             * Deliveries attempted in the window
+             */
+            total: number;
+            /**
+             * Failed deliveries in the window
+             */
+            failed: number;
+            /**
+             * When the most recent delivery in the window was made (UTC)
+             */
+            lastAt: (string) | null;
+        };
+    };
+});
+
+export type GetWebhookDeliveryStatsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
+
+export type ExportLogsData = {
+    query?: {
+        /**
+         * Filter by connected account ID
+         */
+        accountId?: string;
+        /**
+         * Filter by the API key that made the request (api_request logs)
+         */
+        apiKeyId?: string;
+        /**
+         * Number of days to look back (max 90)
+         */
+        days?: number;
+        /**
+         * Filter failed logs by error message
+         */
+        error?: string;
+        /**
+         * File format
+         */
+        format?: 'ndjson' | 'csv' | 'json';
+        /**
+         * Precise start instant (ISO 8601); narrows within the day range
+         */
+        from?: string;
+        /**
+         * Include message.read / message.delivered events (hidden by default for messaging logs)
+         */
+        includeReadReceipts?: boolean;
+        /**
+         * Filter by platform
+         */
+        platform?: string;
+        /**
+         * Filter API request logs by route pattern (e.g. /v1/posts/{postId})
+         */
+        route?: string;
+        /**
+         * Free-text search across log fields
+         */
+        search?: string;
+        /**
+         * Filter by status
+         */
+        status?: string;
+        /**
+         * Filter by exact HTTP status code (api_request logs)
+         */
+        statusCode?: string;
+        /**
+         * Precise end instant (ISO 8601)
+         */
+        to?: string;
+        /**
+         * Log category, as on `GET /v1/logs`. `all` exports every category.
+         */
+        type?: string;
+    };
+};
+
+export type ExportLogsResponse = (Array<{
+    [key: string]: unknown;
+}>);
+
+export type ExportLogsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
+
+export type GetLogFacetsData = {
+    query?: {
+        /**
+         * Number of days to look back (max 90)
+         */
+        days?: number;
+        /**
+         * Precise start instant (ISO 8601); narrows within the day range
+         */
+        from?: string;
+        /**
+         * Include message.read / message.delivered events (hidden by default for messaging logs)
+         */
+        includeReadReceipts?: boolean;
+        /**
+         * Free-text search across log fields
+         */
+        search?: string;
+    };
+};
+
+export type GetLogFacetsResponse = ({
+    facets: {
+        /**
+         * Logs per status
+         */
+        status: {
+            [key: string]: (number);
+        };
+        /**
+         * Logs per log category
+         */
+        type: {
+            [key: string]: (number);
+        };
+        /**
+         * Logs per platform
+         */
+        platform: {
+            [key: string]: (number);
+        };
+        /**
+         * Most frequent API routes (route pattern to count)
+         */
+        route: {
+            [key: string]: (number);
+        };
+        /**
+         * Distinct routes in the window
+         */
+        routeTotal: number;
+        /**
+         * Most frequent connected accounts (account ID to count)
+         */
+        account: {
+            [key: string]: (number);
+        };
+        /**
+         * Distinct accounts in the window
+         */
+        accountTotal: number;
+        /**
+         * Most frequent error messages among failed logs
+         */
+        error: {
+            [key: string]: (number);
+        };
+        /**
+         * Distinct error messages in the window
+         */
+        errorTotal: number;
+        /**
+         * Logs per HTTP status code
+         */
+        statusCode: {
+            [key: string]: (number);
+        };
+        /**
+         * Most frequent API keys by request count (API key ID to count)
+         */
+        apiKey: {
+            [key: string]: (number);
+        };
+        /**
+         * Distinct API keys in the window
+         */
+        apiKeyTotal: number;
+    };
+    /**
+     * Account ID to its username or display name, for the accounts in `facets.account` that belong to you
+     */
+    accountLabels: {
+        [key: string]: (string);
+    };
+    /**
+     * API key ID to its name and preview, for the keys in `facets.apiKey`
+     */
+    apiKeyLabels: {
+        [key: string]: (string);
+    };
+});
+
+export type GetLogFacetsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
+
+export type GetLogHistogramData = {
+    query?: {
+        /**
+         * Filter by connected account ID
+         */
+        accountId?: string;
+        /**
+         * Filter by the API key that made the request (api_request logs)
+         */
+        apiKeyId?: string;
+        /**
+         * Bucket width in seconds (minimum 60; 3600 is hourly)
+         */
+        bucketSeconds?: number;
+        /**
+         * Number of days to look back (max 90)
+         */
+        days?: number;
+        /**
+         * Filter failed logs by error message
+         */
+        error?: string;
+        /**
+         * Precise start instant (ISO 8601); narrows within the day range
+         */
+        from?: string;
+        /**
+         * Include message.read / message.delivered events (hidden by default for messaging logs)
+         */
+        includeReadReceipts?: boolean;
+        /**
+         * Filter by platform
+         */
+        platform?: string;
+        /**
+         * Filter API request logs by route pattern (e.g. /v1/posts/{postId})
+         */
+        route?: string;
+        /**
+         * Filter by status
+         */
+        status?: string;
+        /**
+         * Filter by exact HTTP status code (api_request logs)
+         */
+        statusCode?: string;
+        /**
+         * Precise end instant (ISO 8601)
+         */
+        to?: string;
+        /**
+         * Log category, as on `GET /v1/logs`. `all` counts every category.
+         */
+        type?: string;
+    };
+};
+
+export type GetLogHistogramResponse = ({
+    buckets: Array<LogHistogramBucket>;
+});
+
+export type GetLogHistogramError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListLogsData = {
     query?: {
@@ -84155,9 +85179,13 @@ export type GetAdBudgetResponse = ({
          */
         runsAboveCents: (number) | null;
         /**
-         * Ads Zernio paused for the balance switch back on once it is above this, in cents: about twice `runsAboveCents`, so they do not switch off again right away. Null when the balance does not pay the ads.
+         * Ads Zernio paused for the balance switch back on once it is above this, in cents. On Google accounts it equals `runsAboveCents`; elsewhere it is about twice it. Null when the balance does not pay the ads.
          */
         resumesAboveCents: (number) | null;
+        /**
+         * Google: above this balance, in cents, your campaigns run at your own daily budgets. Under it, Zernio lowers them on Google so a day at twice the budget plus the fee fits the balance. Null where Zernio does not size budgets.
+         */
+        fullSpeedAboveCents?: (number) | null;
         /**
          * The application. Null before applying.
          */
@@ -84207,6 +85235,19 @@ export type GetAdBudgetResponse = ({
      * When Zernio last switched the account's campaigns back on after a pause.
      */
     resumedAt: (string) | null;
+    /**
+     * Google: while Zernio runs the account's campaign budgets below your own for the balance, the daily totals in cents. Null while they run at your amounts.
+     */
+    dailyBudgetLimit?: {
+        /**
+         * Daily budgets running on Google now, summed.
+         */
+        appliedCents?: number;
+        /**
+         * Your own daily budgets, summed.
+         */
+        requestedCents?: number;
+    } | null;
     /**
      * When the account was asked for.
      */
@@ -84272,6 +85313,10 @@ export type GetAdSpendStatementResponse = ({
              * True once the charge will not move; false while a true-up may still adjust it.
              */
             final: boolean;
+            /**
+             * Google: cost Google served that day above what it bills (past twice the daily budget, or the month's limit). Google covers it, so it is never charged to your balance.
+             */
+            heldSpendCents?: number;
         }>;
     }>;
     /**
@@ -91763,6 +92808,416 @@ export type CheckTrackingSiteTagError = (ErrorResponse | {
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
 } | {
     error?: string;
+} | (ApiKeyRateLimitError | ErrorResponse));
+
+export type GetTrackingSiteDnsSetupData = {
+    path: {
+        siteId: string;
+    };
+};
+
+export type GetTrackingSiteDnsSetupResponse = (({
+    /**
+     * Always `true`.
+     */
+    supported: boolean;
+    /**
+     * The DNS provider's page that adds the record once the domain's owner approves it.
+     */
+    applyUrl: string;
+    /**
+     * The DNS provider, such as `Cloudflare`.
+     */
+    providerName: string;
+} | {
+    /**
+     * Always `false`.
+     */
+    supported: boolean;
+}));
+
+export type GetTrackingSiteDnsSetupError = (ErrorResponse | {
+    error?: string;
+    code?: 'insufficient_permissions' | 'unclassified_resource';
+    /**
+     * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
+     */
+    required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
+} | (ApiKeyRateLimitError | ErrorResponse));
+
+export type CheckTrackingSiteHostnameData = {
+    path: {
+        siteId: string;
+    };
+};
+
+export type CheckTrackingSiteHostnameResponse = ({
+    site?: TrackingSite;
+});
+
+export type CheckTrackingSiteHostnameError = (ErrorResponse | {
+    error?: string;
+    code?: 'insufficient_permissions' | 'unclassified_resource';
+    /**
+     * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
+     */
+    required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
+} | (ApiKeyRateLimitError | ErrorResponse));
+
+export type InstallTrackingSiteWithTagManagerData = {
+    body: {
+        /**
+         * A Google Tag Manager account connected to the site's profile.
+         */
+        storeAccountId: string;
+        /**
+         * The container, as `accounts/{accountId}/containers/{containerId}` (`path` from the containers list).
+         */
+        tagManagerContainer: string;
+    };
+    path: {
+        siteId: string;
+    };
+};
+
+export type InstallTrackingSiteWithTagManagerResponse = ({
+    site?: TrackingSite;
+});
+
+export type InstallTrackingSiteWithTagManagerError = (ErrorResponse | {
+    error?: string;
+    code?: 'insufficient_permissions' | 'unclassified_resource';
+    /**
+     * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
+     */
+    required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
+} | (ApiKeyRateLimitError | ErrorResponse));
+
+export type RetryTrackingSiteInstallData = {
+    path: {
+        siteId: string;
+    };
+};
+
+export type RetryTrackingSiteInstallResponse = ({
+    site?: TrackingSite;
+});
+
+export type RetryTrackingSiteInstallError = (ErrorResponse | {
+    error?: string;
+    code?: 'insufficient_permissions' | 'unclassified_resource';
+    /**
+     * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
+     */
+    required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
+} | (ApiKeyRateLimitError | ErrorResponse));
+
+export type SendTrackingSiteInstallEmailData = {
+    body: {
+        /**
+         * The address to send the install line to.
+         */
+        to: string;
+    };
+    path: {
+        siteId: string;
+    };
+};
+
+export type SendTrackingSiteInstallEmailResponse = ({
+    /**
+     * Always `true`.
+     */
+    sent: boolean;
+});
+
+export type SendTrackingSiteInstallEmailError = (ErrorResponse | {
+    error?: string;
+    code?: 'insufficient_permissions' | 'unclassified_resource';
+    /**
+     * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
+     */
+    required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
+} | (ErrorResponse | ApiKeyRateLimitError));
+
+export type ListTrackingSiteRecentHitsData = {
+    path: {
+        siteId: string;
+    };
+};
+
+export type ListTrackingSiteRecentHitsResponse = ({
+    hits: Array<{
+        /**
+         * The hit's event id.
+         */
+        id: string;
+        receivedAt: string;
+        /**
+         * Such as `PageView`, `Purchase`, or a name the site pushed.
+         */
+        eventName: string;
+        /**
+         * The page's path, without its query.
+         */
+        pagePath: string;
+        /**
+         * The ad pixels that fired for this hit.
+         */
+        pixels: Array<(string)>;
+        /**
+         * Whether the visitor allowed ad storage.
+         */
+        adStorage: boolean;
+        /**
+         * Whether the hit came from a bot.
+         */
+        bot: boolean;
+        /**
+         * An event name the site sent that neither its `customEvents` nor the standard names match. It is recorded but not stored as a conversion or forwarded.
+         */
+        unmapped: boolean;
+    }>;
+});
+
+export type ListTrackingSiteRecentHitsError = (ErrorResponse | {
+    error?: string;
+    code?: 'insufficient_permissions' | 'unclassified_resource';
+    /**
+     * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
+     */
+    required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
+} | (ApiKeyRateLimitError | ErrorResponse));
+
+export type ListTrackingSiteSeenEventsData = {
+    path: {
+        siteId: string;
+    };
+};
+
+export type ListTrackingSiteSeenEventsResponse = ({
+    events: Array<{
+        /**
+         * The event name as the site sent it.
+         */
+        name: string;
+        /**
+         * Distinct hits in the last 7 days.
+         */
+        hits: number;
+        lastSeenAt: string;
+    }>;
+});
+
+export type ListTrackingSiteSeenEventsError = (ErrorResponse | {
+    error?: string;
+    code?: 'insufficient_permissions' | 'unclassified_resource';
+    /**
+     * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
+     */
+    required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
+} | (ApiKeyRateLimitError | ErrorResponse));
+
+export type ListTrackingSiteAdClicksData = {
+    path: {
+        siteId: string;
+    };
+};
+
+export type ListTrackingSiteAdClicksResponse = ({
+    adClicks: Array<{
+        platform: string;
+        landings: number;
+    }>;
+});
+
+export type ListTrackingSiteAdClicksError = (ErrorResponse | {
+    error?: string;
+    code?: 'insufficient_permissions' | 'unclassified_resource';
+    /**
+     * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
+     */
+    required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
+} | (ApiKeyRateLimitError | ErrorResponse));
+
+export type ListTrackingSiteAdAccountsData = {
+    query: {
+        profileId: string;
+    };
+};
+
+export type ListTrackingSiteAdAccountsResponse = ({
+    adAccounts: Array<{
+        /**
+         * The connected account (connection) id.
+         */
+        accountId: string;
+        /**
+         * Such as `metaads`, `googleads` or `tiktokads`.
+         */
+        platform: string;
+        /**
+         * The ad account on the platform. Null for a connection with no ad account level.
+         */
+        adAccountId: (string) | null;
+        name: (string) | null;
+        destinations: Array<{
+            id: string;
+            name: string;
+            type?: string;
+            status?: 'active' | 'inactive';
+        }>;
+        /**
+         * Whether Zernio can create a purchase destination on this account (`newDestination` on link).
+         */
+        canCreate: boolean;
+        /**
+         * The ad account chosen for its connection, or the connection's only one.
+         */
+        picked: boolean;
+        /**
+         * Why its destinations could not be read. Reconnect the account, then retry.
+         */
+        error?: string;
+        /**
+         * The forwarding rules sending this account conversions, one per destination linked.
+         */
+        rules: Array<{
+            /**
+             * The forwarding rule id.
+             */
+            id: string;
+            destinationId: string;
+            /**
+             * Null forwards every event.
+             */
+            eventNames: Array<(string)> | null;
+            /**
+             * Null forwards events from every source.
+             */
+            sources: Array<(string)> | null;
+            /**
+             * Null forwards events from every website of the profile.
+             */
+            siteIds: Array<(string)> | null;
+            eventValues: (ForwardingRuleEventValues | null);
+        }>;
+    }>;
+});
+
+export type ListTrackingSiteAdAccountsError = (ErrorResponse | {
+    error?: string;
+    code?: 'insufficient_permissions' | 'unclassified_resource';
+    /**
+     * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
+     */
+    required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
+} | (ApiKeyRateLimitError | ErrorResponse));
+
+export type LinkTrackingSiteAdAccountData = {
+    body: {
+        profileId: string;
+        /**
+         * The connected ad platform account (`accountId` from the ad accounts list).
+         */
+        accountId: string;
+        /**
+         * `adAccountId` from the ad accounts list (null where it is null there).
+         */
+        adAccountId: (string) | null;
+        /**
+         * One of the ad account's `destinations`.
+         */
+        destinationId?: string;
+        /**
+         * Create a new purchase destination on the ad account instead of using one.
+         */
+        newDestination?: boolean;
+        /**
+         * A rule of this account to replace once the new one is written.
+         */
+        replaceRuleId?: string;
+        /**
+         * Event names to forward; null or left out forwards every event.
+         */
+        eventNames?: Array<(string)> | null;
+        /**
+         * Event sources to forward; null or left out forwards every source.
+         */
+        sources?: Array<('api' | 'relay' | 'hubspot' | 'meta_leads' | 'google_leads' | 'linkedin_leads' | 'tiktok_leads' | 'shopify' | 'woocommerce' | 'stripe' | 'paddle' | 'whop' | 'chargebee' | 'web' | 'salesforce' | 'gohighlevel' | 'postback' | 'form_leads')> | null;
+        /**
+         * Tracking sites of the profile whose events to forward; null or left out forwards every website.
+         */
+        siteIds?: Array<(string)> | null;
+        /**
+         * Page events from the website forwarded besides conversions, such as `PageView`. Left out keeps the rule's current ones (or the replaced rule's); null forwards none.
+         */
+        webEventNames?: Array<(string)> | null;
+        eventValues?: (ForwardingRuleEventValues | null);
+    };
+};
+
+export type LinkTrackingSiteAdAccountResponse = ({
+    /**
+     * The forwarding rule id.
+     */
+    ruleId: string;
+    destination: {
+        id: string;
+        name: string;
+        type?: string;
+        status?: 'active' | 'inactive';
+    };
+    /**
+     * Only when the destination needs a tracking tag Zernio could not set up. The rule is saved, but its events fail until the tag exists.
+     */
+    trackingTagProblem?: string;
+});
+
+export type LinkTrackingSiteAdAccountError = (ErrorResponse | {
+    error?: string;
+    code?: 'insufficient_permissions' | 'unclassified_resource';
+    /**
+     * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
+     */
+    required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
+} | (ApiKeyRateLimitError | ErrorResponse));
+
+export type ListTagManagerContainersData = {
+    query: {
+        /**
+         * A Google Tag Manager account connected to the profile.
+         */
+        accountId: string;
+        profileId: string;
+    };
+};
+
+export type ListTagManagerContainersResponse = ({
+    containers: Array<{
+        /**
+         * `accounts/{accountId}/containers/{containerId}`, the value `tagManagerContainer` takes.
+         */
+        path: string;
+        /**
+         * The Tag Manager account the container is in.
+         */
+        accountName: string;
+        name: string;
+        /**
+         * The `GTM-XXXX` id the site loads.
+         */
+        publicId: string;
+    }>;
+});
+
+export type ListTagManagerContainersError = (ErrorResponse | {
+    error?: string;
+    code?: 'insufficient_permissions' | 'unclassified_resource';
+    /**
+     * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
+     */
+    required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
 } | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListTrackingLinksData = {
