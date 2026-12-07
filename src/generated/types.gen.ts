@@ -166,15 +166,418 @@ export type AccountWithFollowerStats = SocialAccount & {
     };
 };
 
-export type Ad = {
+/**
+ * An ad as list responses return it (GET /v1/ads, the ad nodes of GET /v1/ads/tree), its id in `_id`.
+ */
+export type Ad = AdFields & {
     /**
-     * The ad id, on single-ad responses (create, boost, update and GET /v1/ads/{adId}).
-     */
-    id?: string;
-    /**
-     * The ad id, on list responses (GET /v1/ads, the ad nodes of GET /v1/ads/tree).
+     * The ad id.
      */
     _id?: string;
+};
+
+export type AdAccountMetricsResponse = {
+    /**
+     * Each uploaded result metric summed over the range, by metric key.
+     */
+    results: {
+        [key: string]: (number);
+    };
+    meta: ({
+    fromDate: string;
+    toDate: string;
+} & MetricsFreshness);
+};
+
+/**
+ * Request-side publish switch for `adStatus` on ad creation endpoints only (`status`, `campaignStatus` and `adSetStatus` carry their own inline ACTIVE/PAUSED enum there; the status-update endpoints are a separate lowercase `active`/`paused` enum). Distinct from `AdStatus` (the platform-reported delivery status returned on reads).
+ */
+export type AdActivationStatus = 'ACTIVE' | 'PAUSED';
+
+export type AdAnalyticsResponse = {
+    /**
+     * Meta only. Present and true while historical data is being backfilled.
+     */
+    backfillPending?: boolean;
+    ad?: {
+        id?: string;
+        name?: string;
+        platform?: string;
+        status?: string;
+        /**
+         * ISO 4217 code of the ad account that owns this ad (e.g. USD, THB, INR). All money values in `summary` and `daily` are in this currency. Null only on legacy ads synced before currency was persisted.
+         */
+        currency?: (string) | null;
+    };
+    analytics?: {
+        summary?: AdMetrics;
+        daily?: Array<(AdMetrics & {
+    date?: string;
+})>;
+        /**
+         * Requested demographic breakdowns, keyed by dimension. Fetched live from the
+         * platform per request and never stored, so these rows can carry fields the
+         * stored `summary` and `daily` series do not.
+         *
+         * LinkedIn rows carry `value` (the pivot URN), `name` (resolved label where
+         * LinkedIn provides one), the usual spend/impressions/clicks/ctr/cpc/cpm/engagement
+         * figures, plus two reach fields:
+         *
+         * - `reach`: the segment's `approximateMemberReach`.
+         * - `audiencePenetration`: LinkedIn's own ratio of members reached to the size of
+         * the targeted audience, passed through verbatim.
+         *
+         * LinkedIn withholds both below its audience privacy threshold, in which case the
+         * keys are ABSENT rather than 0. `audiencePenetration` is available here only: it
+         * is not part of the stored metrics series.
+         *
+         * TikTok rows are keyed by TikTok's own dimension name (`country_code` for
+         * `country`, `platform` for `publisher_platform`). `placement` rows carry the
+         * label TikTok Ads Manager shows (`TikTok`, `TikTok Ad Network`, `News Feed App Series`)
+         * in `placement` and TikTok's API value (`PLACEMENT_TIKTOK`, `PLACEMENT_PANGLE`,
+         * `PLACEMENT_GLOBAL_APP_BUNDLE`) in `placementRaw`; a value without a known label
+         * carries the raw value in both.
+         *
+         * A requested dimension with no data in the range is an empty array.
+         *
+         */
+        breakdowns?: {
+            [key: string]: Array<{
+                [key: string]: unknown;
+            }>;
+        };
+        /**
+         * Requested breakdowns this platform cannot break down by (e.g. region on TikTok, any breakdown on Google). Absent when every requested breakdown is supported.
+         */
+        unsupportedBreakdowns?: Array<(string)>;
+        /**
+         * Guidance for some names in unsupportedBreakdowns, keyed by that name (e.g. placement on Meta points at publisher_platform and platform_position; platform_position on TikTok points at placement). Absent when no unsupported name has a hint.
+         */
+        breakdownHints?: {
+            [key: string]: (string);
+        };
+        /**
+         * TikTok only: breakdowns the platform failed to return (rate limit, permission, rejected query). Each one is an empty array under breakdowns; summary and daily are unaffected. Absent when every breakdown answered.
+         */
+        breakdownErrors?: Array<{
+            breakdown?: string;
+            /**
+             * The platform's error message.
+             */
+            message?: string;
+        }>;
+        /**
+         * TikTok only: metric names TikTok refused for a breakdown, keyed by the requested breakdown (e.g. total_purchase and total_purchase_value have no relation to platform, ac or language). Absent when no metric was refused.
+         *
+         * Every row value derived from a refused metric is null in that breakdown (purchaseValue and roas, or the matching actions and actionValues entries), never a number computed without it.
+         *
+         */
+        breakdownDroppedMetrics?: {
+            [key: string]: Array<(string)>;
+        };
+        /**
+         * TikTok only, present when the requested range is longer than the 365 days TikTok serves per breakdown: the window the breakdowns cover (the last 365 days of the range). summary and daily still cover the full range.
+         */
+        breakdownsRange?: {
+            fromDate?: string;
+            toDate?: string;
+        };
+    };
+};
+
+/**
+ * What the create filled in for fields the request left out. Empty when every field was sent. A passing validateOnly returns it too, so a dry run previews these values before anything is created.
+ */
+export type AdAppliedDefaults = {
+    /**
+     * Sent when `name` was omitted: `Ad <YYYY-MM-DD HH:MM:SS>` in UTC.
+     */
+    name?: string;
+    /**
+     * Sent when `goal` was omitted: the goal Zernio inferred.
+     *
+     * - `lead_generation`: with a `leadGenFormId`.
+     * - `app_promotion`: when `promotedObject` names an app.
+     * - `conversions`: with `promotedObject.pixelId` and `customEventType`.
+     * - `traffic`: when the ad has a link (`linkUrl`, a carousel card, `creatives[].linkUrl`, `dynamicCreative.linkUrls` or a LinkedIn carousel card).
+     * - `engagement`: otherwise.
+     *
+     * Each applies only when the platform offers it, falling back to `engagement`, then `awareness`, then the platform's first goal. Never inferred with `existingCampaignId`, `smartPlus` or the LinkedIn spotlight, follower and jobs formats: those still return 400 without `goal`.
+     */
+    goal?: string;
+    /**
+     * Sent when `budgetAmount` came without `budgetType`.
+     */
+    budgetType?: 'daily';
+    /**
+     * Sent when a lifetime budget had no `endDate`: 7 days after the start. A daily budget never gets one and runs until paused.
+     *
+     * - A start with an offset (or no start) gets a UTC instant.
+     * - An offset-less start gets an offset-less end, read in the ad account timezone like the start.
+     * - A date-only start gets the date 6 days later, which runs to 23:59:59.
+     */
+    endDate?: string;
+    /**
+     * Sent when the request sent no countries and the ad gets the long-standing United States default. Not sent on attach, Google Performance Max or Demand Gen, or a Google ad group joining `existingCampaignId`, which keep their own geo.
+     */
+    countries?: Array<(string)>;
+};
+
+/**
+ * Sent when `budgetAmount` came without `budgetType`.
+ */
+export type budgetType = 'daily';
+
+/**
+ * Budget amount in the ad account's native currency (see the campaign's `currency` field for the code).
+ */
+export type AdBudget = {
+    amount: number;
+    type: 'daily' | 'lifetime';
+};
+
+export type type = 'daily' | 'lifetime';
+
+export type AdCampaign = {
+    platformCampaignId?: string;
+    platform?: 'facebook' | 'instagram' | 'tiktok' | 'linkedin' | 'pinterest' | 'google' | 'twitter' | 'openai' | 'reddit' | 'microsoft' | 'amazon';
+    campaignName?: string;
+    /**
+     * Delivery status derived from child ad statuses. Distinct from `reviewStatus`.
+     */
+    status?: (AdStatus);
+    /**
+     * Platform-side review state of the campaign. See AdTreeCampaign.reviewStatus for the full description.
+     */
+    reviewStatus?: (AdReviewStatus | null);
+    /**
+     * Raw platform-level campaign status (Meta `effective_status`; ChatGPT (OpenAI): the campaign's own switch, active / paused / archived; TikTok: the campaign's own switch `operation_status`, ENABLE / DISABLE; Reddit: the campaign's `configured_status`, ACTIVE / PAUSED / ARCHIVED).
+     */
+    platformCampaignStatus?: (string) | null;
+    /**
+     * Only on GET /v1/ads/campaigns with `live=true`. When `platformCampaignStatus` was read from the platform; null when this campaign could not be read live.
+     */
+    statusReadAt?: (string) | null;
+    /**
+     * TikTok only, only on GET /v1/ads/campaigns with `live=true` and only on campaigns read live. A fixed subset of TikTok's campaign/get record, not the whole record, each field with TikTok's own value and present only when TikTok returns it:
+     *
+     * - campaign_id, operation_status, objective_type
+     * - budget_mode (BUDGET_MODE_INFINITE means no campaign budget, so budget lives on the ad groups)
+     * - budget and budget_optimize_on
+     *
+     * Plus advertiser_currency and advertiser_timezone from TikTok's advertiser/info. Whether the campaign is Upgraded Smart+ is `isSmartPlus`.
+     *
+     */
+    nativeSettings?: {
+        [key: string]: unknown;
+    };
+    /**
+     * Only on GET /v1/ads/campaigns with `live=true`. When `nativeSettings` was read from the platform. Null whenever native settings were not read now.
+     */
+    configReadAt?: (string) | null;
+    /**
+     * Platform-reported campaign issues (Meta `issues_info[]`).
+     */
+    campaignIssuesInfo?: Array<{
+        [key: string]: unknown;
+    }> | null;
+    adCount?: number;
+    /**
+     * Effective budget. Google metadata arrives after the next successful sync.
+     */
+    budget?: (AdCampaignBudget | null);
+    /**
+     * Campaign-level budget. Null for ad-set budgets.
+     */
+    campaignBudget?: (AdCampaignBudget | null);
+    /**
+     * Canonical CBO/ABO indicator. See AdTreeCampaign.budgetLevel.
+     */
+    budgetLevel?: ('campaign' | 'adset') | null;
+    /**
+     * Meta-only. Mirrors Campaign.is_budget_schedule_enabled.
+     */
+    isBudgetScheduleEnabled?: boolean;
+    /**
+     * ISO 4217 currency code for all budget amounts. Budgets are NOT normalized to USD.
+     */
+    currency?: (string) | null;
+    metrics?: AdMetrics;
+    platformAdAccountId?: string;
+    /**
+     * Human-readable advertiser/account name from the platform. Refreshed on every sync.
+     */
+    platformAdAccountName?: (string) | null;
+    accountId?: string;
+    /**
+     * Profile the row belongs to: the profile of its owning connection (`accountId`); when that connection no longer exists, the requested profile (`profileId` filter) that reaches the row ad account, else the profile of the oldest connection of the row owner that reaches it.
+     */
+    profileId?: string;
+    /**
+     * TikTok only. true when the campaign is an Upgraded Smart+ campaign. See AdTreeCampaign.isSmartPlus.
+     */
+    isSmartPlus?: boolean;
+    /**
+     * Google-only. Raw campaign.advertising_channel_type. See AdTreeCampaign.advertisingChannelType.
+     */
+    advertisingChannelType?: (string) | null;
+    /**
+     * Raw Meta campaign objective (e.g. OUTCOME_SALES, OUTCOME_LEADS, OUTCOME_TRAFFIC)
+     */
+    platformObjective?: (string) | null;
+    /**
+     * The campaign's optimization goal.
+     *
+     * - Every ad set shares one goal: a single string.
+     * - Ad sets differ: a JSON array of the distinct goals (never a comma-joined string). Element order is not guaranteed; treat it as an unordered set.
+     * - No ad set carries a goal: the key is absent.
+     *
+     * **Values:**
+     *
+     * - Meta: e.g. OFFSITE_CONVERSIONS, VALUE, LEAD_GENERATION.
+     * - LinkedIn: the campaign optimizationTargetType (e.g. MAX_CLICK, MAX_IMPRESSION, NONE). `NONE` with a manual costType is a campaign LinkedIn will not deliver.
+     *
+     */
+    optimizationGoal?: (string | Array<(string)>);
+    /**
+     * Campaign-level bid strategy. Ad sets inherit this unless they override.
+     */
+    bidStrategy?: (BidStrategy | null);
+    /**
+     * Representative bid from the top-spending ad set (whole currency units). Meta: populated when bidStrategy is LOWEST_COST_WITH_BID_CAP or COST_CAP. LinkedIn: the campaign unitCost, ungated, where 0 is a real delivery-stopping value.
+     */
+    bidAmount?: (number) | null;
+    /**
+     * Representative ROAS floor from the top-spending ad set. Decimal multiplier (2.0 = 2.0x).
+     */
+    roasAverageFloor?: (number) | null;
+    /**
+     * Meta promoted object at campaign level (conversion event details)
+     */
+    promotedObject?: {
+        custom_event_type?: string;
+        pixel_id?: string;
+        page_id?: string;
+    } | null;
+    /**
+     * Special ad categories declared when Zernio created the campaign, read from the ad that created it (its earliest ad), e.g. ["HOUSING"]. Absent when none was declared or the campaign was created outside Zernio.
+     */
+    specialAdCategories?: Array<(string)>;
+    /**
+     * Only on a campaign with no ads (`includeEmpty`): its `platformCampaignId`.
+     */
+    _id?: string;
+    /**
+     * Only on a campaign with no ads (`includeEmpty`): the normalized goal of its Meta objective, when it maps to one.
+     */
+    goal?: string;
+    /**
+     * Creation time of the oldest ad in the campaign. On a campaign with no ads (`includeEmpty`), the campaign creation time on the platform, or null when the platform reports none.
+     */
+    earliestAd?: (string) | null;
+    /**
+     * Creation time of the newest ad in the campaign. On a campaign with no ads (`includeEmpty`), the campaign creation time on the platform, or null when the platform reports none.
+     */
+    latestAd?: (string) | null;
+};
+
+export type platform = 'facebook' | 'instagram' | 'tiktok' | 'linkedin' | 'pinterest' | 'google' | 'twitter' | 'openai' | 'reddit' | 'microsoft' | 'amazon';
+
+/**
+ * Canonical CBO/ABO indicator. See AdTreeCampaign.budgetLevel.
+ */
+export type budgetLevel = 'campaign' | 'adset';
+
+export type AdCampaignBudget = AdBudget & {
+    /**
+     * Google only. Exact decimal micros; DAILY uses amount_micros and CUSTOM_PERIOD uses total_amount_micros.
+     */
+    amountMicros?: string;
+    /**
+     * Google only. True for a shared budget; null when unavailable. Shared writes require allowSharedBudgetUpdate=true; unknown sharing status cannot be overridden.
+     */
+    explicitlyShared?: (boolean) | null;
+    /**
+     * Google only. campaign_budget.resource_name, or null when unavailable.
+     */
+    resourceName?: (string) | null;
+    /**
+     * Google only. campaign_budget.delivery_method, typically STANDARD, or null when unavailable.
+     */
+    deliveryMethod?: (string) | null;
+};
+
+/**
+ * One day of metrics: the same fields as `AdMetrics` plus the `date` they apply to. Returned inside a node's `daily[]` when `GET /v1/ads/tree` is called with `timeIncrement=1`.
+ *
+ * Rate metrics (ctr/cpc/cpm/costPerConversion/roas/videoAvgTimeWatchedActions) are recomputed per day from that day's sums, so summing the additive fields across a node's `daily[]` reproduces its aggregated `metrics` total.
+ *
+ * Exceptions:
+ *
+ * - `reach`: on Meta and TikTok the aggregated total is de-duplicated across the range, so daily reach does not sum to it.
+ * - `videoAvgTimeWatchedActions`: do NOT sum or plain-average it across days. The range value is the play-weighted average of the daily values.
+ *
+ */
+export type AdDailyMetrics = AdMetrics & {
+    /**
+     * Calendar day (YYYY-MM-DD) these metrics apply to.
+     */
+    date?: string;
+};
+
+/**
+ * The single `engagement` total, split into the interactions behind it.
+ *
+ * `engagement` is not the sum of these: Meta's own `post_engagement` and `page_engagement` totals already contain the individual interactions, and all of them are counted into `engagement`. Use these fields for a specific interaction, and `engagement` only as the coarse total it has always been.
+ *
+ * **Platforms**: populated for Meta and, since 2026-08, TikTok (`reactions` = paid likes, `comments`, `shares`; TikTok's `follow` count lives in `actions.follow`, not here). Other platforms leave these at 0.
+ *
+ * **TikTok history**: these splits were added in 2026-08, and only the last 7 days are re-fetched on each sync (a stopped ad keeps syncing until its last delivery day is 7 days old). Days stored before the rollout keep 0s here. Spend, impressions, clicks and conversions are not affected.
+ *
+ */
+export type AdEngagementCounts = {
+    /**
+     * Meta's own post-engagement total (`post_engagement`). Meta-only.
+     */
+    postEngagement?: number;
+    /**
+     * Meta's own page-engagement total (`page_engagement`). Meta-only.
+     */
+    pageEngagement?: number;
+    /**
+     * Reactions on the ad's post (`post_reaction`). For TikTok these are its paid likes.
+     */
+    reactions?: number;
+    /**
+     * Comments on the ad's post.
+     */
+    comments?: number;
+    /**
+     * Shares of the ad's post. Meta reports these under the action type literally named `post`; TikTok under `share`.
+     */
+    shares?: number;
+    /**
+     * Saves of the ad's post (`onsite_conversion.post_save`).
+     */
+    saves?: number;
+    /**
+     * New Page likes attributed to the ad (`like`).
+     */
+    pageLikes?: number;
+    /**
+     * Video views, from the `video_view` action. Meta counts a 3-second view; LinkedIn's own `videoViews` threshold (2 continuous seconds, or 25% of the video) lands under the same key, so compare across platforms with care. For completion-based counts use `videoThruplayWatchedActions`.
+     */
+    videoViews?: number;
+    /**
+     * Attributed link clicks (`link_click`). This is the attribution-window count, which differs from the in-session count in the sibling `inlineLinkClicks` field.
+     */
+    linkClicks?: number;
+};
+
+/**
+ * The fields every ad response carries. The id is in `_id` on list responses (`Ad`) and in `id` on single-ad responses (`SingleAdWithIssues`).
+ */
+export type AdFields = {
     name?: string;
     platform?: 'facebook' | 'instagram' | 'tiktok' | 'linkedin' | 'pinterest' | 'google' | 'twitter' | 'openai' | 'reddit' | 'microsoft' | 'amazon';
     /**
@@ -872,8 +1275,6 @@ export type Ad = {
     lastAdsSyncError?: string;
 };
 
-export type platform = 'facebook' | 'instagram' | 'tiktok' | 'linkedin' | 'pinterest' | 'google' | 'twitter' | 'openai' | 'reddit' | 'microsoft' | 'amazon';
-
 export type adType = 'boost' | 'standalone';
 
 /**
@@ -901,406 +1302,10 @@ export type creativeType = 'carousel' | 'video' | 'document' | 'image' | 'text';
  */
 export type goal = 'engagement' | 'traffic' | 'awareness' | 'video_views' | 'lead_generation' | 'lead_conversion' | 'conversions' | 'app_promotion' | 'catalog_sales' | 'page_likes' | 'page_visits' | 'job_applicants';
 
-export type type = 'daily' | 'lifetime';
-
 /**
  * object_story_spec.template_data.format_option, from catalogFormat.
  */
 export type format = 'single_image' | 'carousel_images_multi_items' | 'carousel_images_single_item' | 'carousel_slideshows';
-
-/**
- * Where the budget lives.
- */
-export type budgetLevel = 'campaign' | 'adset';
-
-export type AdAccountMetricsResponse = {
-    /**
-     * Each uploaded result metric summed over the range, by metric key.
-     */
-    results: {
-        [key: string]: (number);
-    };
-    meta: ({
-    fromDate: string;
-    toDate: string;
-} & MetricsFreshness);
-};
-
-/**
- * Request-side publish switch for `adStatus` on ad creation endpoints only (`status`, `campaignStatus` and `adSetStatus` carry their own inline ACTIVE/PAUSED enum there; the status-update endpoints are a separate lowercase `active`/`paused` enum). Distinct from `AdStatus` (the platform-reported delivery status returned on reads).
- */
-export type AdActivationStatus = 'ACTIVE' | 'PAUSED';
-
-export type AdAnalyticsResponse = {
-    /**
-     * Meta only. Present and true while historical data is being backfilled.
-     */
-    backfillPending?: boolean;
-    ad?: {
-        id?: string;
-        name?: string;
-        platform?: string;
-        status?: string;
-        /**
-         * ISO 4217 code of the ad account that owns this ad (e.g. USD, THB, INR). All money values in `summary` and `daily` are in this currency. Null only on legacy ads synced before currency was persisted.
-         */
-        currency?: (string) | null;
-    };
-    analytics?: {
-        summary?: AdMetrics;
-        daily?: Array<(AdMetrics & {
-    date?: string;
-})>;
-        /**
-         * Requested demographic breakdowns, keyed by dimension. Fetched live from the
-         * platform per request and never stored, so these rows can carry fields the
-         * stored `summary` and `daily` series do not.
-         *
-         * LinkedIn rows carry `value` (the pivot URN), `name` (resolved label where
-         * LinkedIn provides one), the usual spend/impressions/clicks/ctr/cpc/cpm/engagement
-         * figures, plus two reach fields:
-         *
-         * - `reach`: the segment's `approximateMemberReach`.
-         * - `audiencePenetration`: LinkedIn's own ratio of members reached to the size of
-         * the targeted audience, passed through verbatim.
-         *
-         * LinkedIn withholds both below its audience privacy threshold, in which case the
-         * keys are ABSENT rather than 0. `audiencePenetration` is available here only: it
-         * is not part of the stored metrics series.
-         *
-         * TikTok rows are keyed by TikTok's own dimension name (`country_code` for
-         * `country`, `platform` for `publisher_platform`). `placement` rows carry the
-         * label TikTok Ads Manager shows (`TikTok`, `TikTok Ad Network`, `News Feed App Series`)
-         * in `placement` and TikTok's API value (`PLACEMENT_TIKTOK`, `PLACEMENT_PANGLE`,
-         * `PLACEMENT_GLOBAL_APP_BUNDLE`) in `placementRaw`; a value without a known label
-         * carries the raw value in both.
-         *
-         * A requested dimension with no data in the range is an empty array.
-         *
-         */
-        breakdowns?: {
-            [key: string]: Array<{
-                [key: string]: unknown;
-            }>;
-        };
-        /**
-         * Requested breakdowns this platform cannot break down by (e.g. region on TikTok, any breakdown on Google). Absent when every requested breakdown is supported.
-         */
-        unsupportedBreakdowns?: Array<(string)>;
-        /**
-         * Guidance for some names in unsupportedBreakdowns, keyed by that name (e.g. placement on Meta points at publisher_platform and platform_position; platform_position on TikTok points at placement). Absent when no unsupported name has a hint.
-         */
-        breakdownHints?: {
-            [key: string]: (string);
-        };
-        /**
-         * TikTok only: breakdowns the platform failed to return (rate limit, permission, rejected query). Each one is an empty array under breakdowns; summary and daily are unaffected. Absent when every breakdown answered.
-         */
-        breakdownErrors?: Array<{
-            breakdown?: string;
-            /**
-             * The platform's error message.
-             */
-            message?: string;
-        }>;
-        /**
-         * TikTok only: metric names TikTok refused for a breakdown, keyed by the requested breakdown (e.g. total_purchase and total_purchase_value have no relation to platform, ac or language). Absent when no metric was refused.
-         *
-         * Every row value derived from a refused metric is null in that breakdown (purchaseValue and roas, or the matching actions and actionValues entries), never a number computed without it.
-         *
-         */
-        breakdownDroppedMetrics?: {
-            [key: string]: Array<(string)>;
-        };
-        /**
-         * TikTok only, present when the requested range is longer than the 365 days TikTok serves per breakdown: the window the breakdowns cover (the last 365 days of the range). summary and daily still cover the full range.
-         */
-        breakdownsRange?: {
-            fromDate?: string;
-            toDate?: string;
-        };
-    };
-};
-
-/**
- * What the create filled in for fields the request left out. Empty when every field was sent. A passing validateOnly returns it too, so a dry run previews these values before anything is created.
- */
-export type AdAppliedDefaults = {
-    /**
-     * Sent when `name` was omitted: `Ad <YYYY-MM-DD HH:MM:SS>` in UTC.
-     */
-    name?: string;
-    /**
-     * Sent when `goal` was omitted: the goal Zernio inferred.
-     *
-     * - `lead_generation`: with a `leadGenFormId`.
-     * - `app_promotion`: when `promotedObject` names an app.
-     * - `conversions`: with `promotedObject.pixelId` and `customEventType`.
-     * - `traffic`: when the ad has a link (`linkUrl`, a carousel card, `creatives[].linkUrl`, `dynamicCreative.linkUrls` or a LinkedIn carousel card).
-     * - `engagement`: otherwise.
-     *
-     * Each applies only when the platform offers it, falling back to `engagement`, then `awareness`, then the platform's first goal. Never inferred with `existingCampaignId`, `smartPlus` or the LinkedIn spotlight, follower and jobs formats: those still return 400 without `goal`.
-     */
-    goal?: string;
-    /**
-     * Sent when `budgetAmount` came without `budgetType`.
-     */
-    budgetType?: 'daily';
-    /**
-     * Sent when a lifetime budget had no `endDate`: 7 days after the start. A daily budget never gets one and runs until paused.
-     *
-     * - A start with an offset (or no start) gets a UTC instant.
-     * - An offset-less start gets an offset-less end, read in the ad account timezone like the start.
-     * - A date-only start gets the date 6 days later, which runs to 23:59:59.
-     */
-    endDate?: string;
-    /**
-     * Sent when the request sent no countries and the ad gets the long-standing United States default. Not sent on attach, Google Performance Max or Demand Gen, or a Google ad group joining `existingCampaignId`, which keep their own geo.
-     */
-    countries?: Array<(string)>;
-};
-
-/**
- * Sent when `budgetAmount` came without `budgetType`.
- */
-export type budgetType = 'daily';
-
-/**
- * Budget amount in the ad account's native currency (see the campaign's `currency` field for the code).
- */
-export type AdBudget = {
-    amount: number;
-    type: 'daily' | 'lifetime';
-};
-
-export type AdCampaign = {
-    platformCampaignId?: string;
-    platform?: 'facebook' | 'instagram' | 'tiktok' | 'linkedin' | 'pinterest' | 'google' | 'twitter' | 'openai' | 'reddit' | 'microsoft' | 'amazon';
-    campaignName?: string;
-    /**
-     * Delivery status derived from child ad statuses. Distinct from `reviewStatus`.
-     */
-    status?: (AdStatus);
-    /**
-     * Platform-side review state of the campaign. See AdTreeCampaign.reviewStatus for the full description.
-     */
-    reviewStatus?: (AdReviewStatus | null);
-    /**
-     * Raw platform-level campaign status (Meta `effective_status`; ChatGPT (OpenAI): the campaign's own switch, active / paused / archived; TikTok: the campaign's own switch `operation_status`, ENABLE / DISABLE; Reddit: the campaign's `configured_status`, ACTIVE / PAUSED / ARCHIVED).
-     */
-    platformCampaignStatus?: (string) | null;
-    /**
-     * Only on GET /v1/ads/campaigns with `live=true`. When `platformCampaignStatus` was read from the platform; null when this campaign could not be read live.
-     */
-    statusReadAt?: (string) | null;
-    /**
-     * TikTok only, only on GET /v1/ads/campaigns with `live=true` and only on campaigns read live. A fixed subset of TikTok's campaign/get record, not the whole record, each field with TikTok's own value and present only when TikTok returns it:
-     *
-     * - campaign_id, operation_status, objective_type
-     * - budget_mode (BUDGET_MODE_INFINITE means no campaign budget, so budget lives on the ad groups)
-     * - budget and budget_optimize_on
-     *
-     * Plus advertiser_currency and advertiser_timezone from TikTok's advertiser/info. Whether the campaign is Upgraded Smart+ is `isSmartPlus`.
-     *
-     */
-    nativeSettings?: {
-        [key: string]: unknown;
-    };
-    /**
-     * Only on GET /v1/ads/campaigns with `live=true`. When `nativeSettings` was read from the platform. Null whenever native settings were not read now.
-     */
-    configReadAt?: (string) | null;
-    /**
-     * Platform-reported campaign issues (Meta `issues_info[]`).
-     */
-    campaignIssuesInfo?: Array<{
-        [key: string]: unknown;
-    }> | null;
-    adCount?: number;
-    /**
-     * Effective budget. Google metadata arrives after the next successful sync.
-     */
-    budget?: (AdCampaignBudget | null);
-    /**
-     * Campaign-level budget. Null for ad-set budgets.
-     */
-    campaignBudget?: (AdCampaignBudget | null);
-    /**
-     * Canonical CBO/ABO indicator. See AdTreeCampaign.budgetLevel.
-     */
-    budgetLevel?: ('campaign' | 'adset') | null;
-    /**
-     * Meta-only. Mirrors Campaign.is_budget_schedule_enabled.
-     */
-    isBudgetScheduleEnabled?: boolean;
-    /**
-     * ISO 4217 currency code for all budget amounts. Budgets are NOT normalized to USD.
-     */
-    currency?: (string) | null;
-    metrics?: AdMetrics;
-    platformAdAccountId?: string;
-    /**
-     * Human-readable advertiser/account name from the platform. Refreshed on every sync.
-     */
-    platformAdAccountName?: (string) | null;
-    accountId?: string;
-    /**
-     * Profile the row belongs to: the profile of its owning connection (`accountId`); when that connection no longer exists, the requested profile (`profileId` filter) that reaches the row ad account, else the profile of the oldest connection of the row owner that reaches it.
-     */
-    profileId?: string;
-    /**
-     * TikTok only. true when the campaign is an Upgraded Smart+ campaign. See AdTreeCampaign.isSmartPlus.
-     */
-    isSmartPlus?: boolean;
-    /**
-     * Google-only. Raw campaign.advertising_channel_type. See AdTreeCampaign.advertisingChannelType.
-     */
-    advertisingChannelType?: (string) | null;
-    /**
-     * Raw Meta campaign objective (e.g. OUTCOME_SALES, OUTCOME_LEADS, OUTCOME_TRAFFIC)
-     */
-    platformObjective?: (string) | null;
-    /**
-     * The campaign's optimization goal.
-     *
-     * - Every ad set shares one goal: a single string.
-     * - Ad sets differ: a JSON array of the distinct goals (never a comma-joined string). Element order is not guaranteed; treat it as an unordered set.
-     * - No ad set carries a goal: the key is absent.
-     *
-     * **Values:**
-     *
-     * - Meta: e.g. OFFSITE_CONVERSIONS, VALUE, LEAD_GENERATION.
-     * - LinkedIn: the campaign optimizationTargetType (e.g. MAX_CLICK, MAX_IMPRESSION, NONE). `NONE` with a manual costType is a campaign LinkedIn will not deliver.
-     *
-     */
-    optimizationGoal?: (string | Array<(string)>);
-    /**
-     * Campaign-level bid strategy. Ad sets inherit this unless they override.
-     */
-    bidStrategy?: (BidStrategy | null);
-    /**
-     * Representative bid from the top-spending ad set (whole currency units). Meta: populated when bidStrategy is LOWEST_COST_WITH_BID_CAP or COST_CAP. LinkedIn: the campaign unitCost, ungated, where 0 is a real delivery-stopping value.
-     */
-    bidAmount?: (number) | null;
-    /**
-     * Representative ROAS floor from the top-spending ad set. Decimal multiplier (2.0 = 2.0x).
-     */
-    roasAverageFloor?: (number) | null;
-    /**
-     * Meta promoted object at campaign level (conversion event details)
-     */
-    promotedObject?: {
-        custom_event_type?: string;
-        pixel_id?: string;
-        page_id?: string;
-    } | null;
-    /**
-     * Special ad categories declared when Zernio created the campaign, read from the ad that created it (its earliest ad), e.g. ["HOUSING"]. Absent when none was declared or the campaign was created outside Zernio.
-     */
-    specialAdCategories?: Array<(string)>;
-    /**
-     * Only on a campaign with no ads (`includeEmpty`): its `platformCampaignId`.
-     */
-    _id?: string;
-    /**
-     * Only on a campaign with no ads (`includeEmpty`): the normalized goal of its Meta objective, when it maps to one.
-     */
-    goal?: string;
-    /**
-     * Creation time of the oldest ad in the campaign. On a campaign with no ads (`includeEmpty`), the campaign creation time on the platform, or null when the platform reports none.
-     */
-    earliestAd?: (string) | null;
-    /**
-     * Creation time of the newest ad in the campaign. On a campaign with no ads (`includeEmpty`), the campaign creation time on the platform, or null when the platform reports none.
-     */
-    latestAd?: (string) | null;
-};
-
-export type AdCampaignBudget = AdBudget & {
-    /**
-     * Google only. Exact decimal micros; DAILY uses amount_micros and CUSTOM_PERIOD uses total_amount_micros.
-     */
-    amountMicros?: string;
-    /**
-     * Google only. True for a shared budget; null when unavailable. Shared writes require allowSharedBudgetUpdate=true; unknown sharing status cannot be overridden.
-     */
-    explicitlyShared?: (boolean) | null;
-    /**
-     * Google only. campaign_budget.resource_name, or null when unavailable.
-     */
-    resourceName?: (string) | null;
-    /**
-     * Google only. campaign_budget.delivery_method, typically STANDARD, or null when unavailable.
-     */
-    deliveryMethod?: (string) | null;
-};
-
-/**
- * One day of metrics: the same fields as `AdMetrics` plus the `date` they apply to. Returned inside a node's `daily[]` when `GET /v1/ads/tree` is called with `timeIncrement=1`.
- *
- * Rate metrics (ctr/cpc/cpm/costPerConversion/roas/videoAvgTimeWatchedActions) are recomputed per day from that day's sums, so summing the additive fields across a node's `daily[]` reproduces its aggregated `metrics` total.
- *
- * Exceptions:
- *
- * - `reach`: on Meta and TikTok the aggregated total is de-duplicated across the range, so daily reach does not sum to it.
- * - `videoAvgTimeWatchedActions`: do NOT sum or plain-average it across days. The range value is the play-weighted average of the daily values.
- *
- */
-export type AdDailyMetrics = AdMetrics & {
-    /**
-     * Calendar day (YYYY-MM-DD) these metrics apply to.
-     */
-    date?: string;
-};
-
-/**
- * The single `engagement` total, split into the interactions behind it.
- *
- * `engagement` is not the sum of these: Meta's own `post_engagement` and `page_engagement` totals already contain the individual interactions, and all of them are counted into `engagement`. Use these fields for a specific interaction, and `engagement` only as the coarse total it has always been.
- *
- * **Platforms**: populated for Meta and, since 2026-08, TikTok (`reactions` = paid likes, `comments`, `shares`; TikTok's `follow` count lives in `actions.follow`, not here). Other platforms leave these at 0.
- *
- * **TikTok history**: these splits were added in 2026-08, and only the last 7 days are re-fetched on each sync (a stopped ad keeps syncing until its last delivery day is 7 days old). Days stored before the rollout keep 0s here. Spend, impressions, clicks and conversions are not affected.
- *
- */
-export type AdEngagementCounts = {
-    /**
-     * Meta's own post-engagement total (`post_engagement`). Meta-only.
-     */
-    postEngagement?: number;
-    /**
-     * Meta's own page-engagement total (`page_engagement`). Meta-only.
-     */
-    pageEngagement?: number;
-    /**
-     * Reactions on the ad's post (`post_reaction`). For TikTok these are its paid likes.
-     */
-    reactions?: number;
-    /**
-     * Comments on the ad's post.
-     */
-    comments?: number;
-    /**
-     * Shares of the ad's post. Meta reports these under the action type literally named `post`; TikTok under `share`.
-     */
-    shares?: number;
-    /**
-     * Saves of the ad's post (`onsite_conversion.post_save`).
-     */
-    saves?: number;
-    /**
-     * New Page likes attributed to the ad (`like`).
-     */
-    pageLikes?: number;
-    /**
-     * Video views, from the `video_view` action. Meta counts a 3-second view; LinkedIn's own `videoViews` threshold (2 continuous seconds, or 25% of the video) lands under the same key, so compare across platforms with care. For completion-based counts use `videoThruplayWatchedActions`.
-     */
-    videoViews?: number;
-    /**
-     * Attributed link clicks (`link_click`). This is the attribution-window count, which differs from the in-session count in the sibling `inlineLinkClicks` field.
-     */
-    linkClicks?: number;
-};
 
 /**
  * Named conversion-funnel steps, resolved from the same data as `actions` so you never have to parse action-type strings yourself.
@@ -1385,6 +1390,33 @@ export type AdFunnelCounts = {
      *
      */
     schedules?: number;
+};
+
+export type AdIssues = {
+    /**
+     * Meta only. The ad's `issues_info` from the last Meta read whose issues Zernio stored: at most 10 issues, each text cut to 500 characters, with credentials redacted. A field Meta left out is absent.
+     *
+     * It can include ad set and account level issues (see `level`), which are not necessarily why an ad was rejected.
+     *
+     * Returned by `GET /v1/ads`, `GET /v1/ads/{adId}`, the ad of the boost and update responses and the ads of `POST /v1/ads/create`. An ad with `synced: false` carries the issues just read from Meta, and nothing is stored.
+     *
+     * `null` when that read found no issues, when no read has stored them yet, and on every other network.
+     *
+     * The sync adds no Meta request for this. Its recurring walk reads ads Meta lists as changed, plus the ads of changed campaigns and ad sets. An existing ad fills in when one of those reads, or a single-ad read, covers it.
+     *
+     * A resolved issue can stay here until a later read of the ad finds none, so `null` or a listed issue is not a live answer. Read `GET /v1/ads/{adId}/review` for the issues Meta reports now.
+     *
+     */
+    issuesInfo?: Array<{
+        /**
+         * Meta's `level`, verbatim.
+         */
+        level?: string;
+        error_code?: number;
+        error_type?: string;
+        error_message?: string;
+        error_summary?: string;
+    }> | null;
 };
 
 export type AdKeyword = {
@@ -3817,32 +3849,7 @@ export type AdValidationResult = {
 /**
  * An `Ad` with `issuesInfo`.
  */
-export type AdWithIssues = Ad & {
-    /**
-     * Meta only. The ad's `issues_info` from the last Meta read whose issues Zernio stored: at most 10 issues, each text cut to 500 characters, with credentials redacted. A field Meta left out is absent.
-     *
-     * It can include ad set and account level issues (see `level`), which are not necessarily why an ad was rejected.
-     *
-     * Returned by `GET /v1/ads`, `GET /v1/ads/{adId}`, the ad of the boost and update responses and the ads of `POST /v1/ads/create`. An ad with `synced: false` carries the issues just read from Meta, and nothing is stored.
-     *
-     * `null` when that read found no issues, when no read has stored them yet, and on every other network.
-     *
-     * The sync adds no Meta request for this. Its recurring walk reads ads Meta lists as changed, plus the ads of changed campaigns and ad sets. An existing ad fills in when one of those reads, or a single-ad read, covers it.
-     *
-     * A resolved issue can stay here until a later read of the ad finds none, so `null` or a listed issue is not a live answer. Read `GET /v1/ads/{adId}/review` for the issues Meta reports now.
-     *
-     */
-    issuesInfo?: Array<{
-        /**
-         * Meta's `level`, verbatim.
-         */
-        level?: string;
-        error_code?: number;
-        error_type?: string;
-        error_message?: string;
-        error_summary?: string;
-    }> | null;
-};
+export type AdWithIssues = Ad & AdIssues;
 
 /**
  * The answer to a single-object Meta write sent with validateOnly: Meta checked every write and nothing was changed on Meta or in Zernio.
@@ -24060,6 +24067,16 @@ export type SharedAdAccount = {
      */
     businessId?: string;
 };
+
+/**
+ * An ad as single-ad responses return it (create, boost, update and GET /v1/ads/{adId}): its id in `id`, with `issuesInfo`.
+ */
+export type SingleAdWithIssues = AdFields & {
+    /**
+     * The ad id.
+     */
+    id?: string;
+} & AdIssues;
 
 /**
  * Slack message settings. Posts mrkdwn text (up to 40,000 chars; Slack truncates beyond that) to the channel fixed by the connected account. Up to 10 media files per post are uploaded via Slack's file API (the text becomes the caption).
@@ -79019,7 +79036,7 @@ export type GetAdResponse = ({
     /**
      * Null only when `{adId}` is a Facebook ad dark post with no resolvable ad; `darkPost` then describes it.
      */
-    ad?: (AdWithIssues | null);
+    ad?: (SingleAdWithIssues | null);
     /**
      * Google RSA details cache timestamp.
      */
@@ -79403,7 +79420,7 @@ export type UpdateAdResponse = ({
      * validateOnly only: one entry, the object Meta validated.
      */
     results?: Array<AdWriteValidationResult>;
-    ad?: AdWithIssues;
+    ad?: SingleAdWithIssues;
     message?: string;
 } | {
     change: StagedAdChange;
@@ -86658,7 +86675,7 @@ export type BoostPostResponse = ({
     }>;
     message?: string;
 } | {
-    ad?: AdWithIssues;
+    ad?: SingleAdWithIssues;
     message?: string;
     instagramVideoFallback?: InstagramVideoFallback;
     recoveredWrites?: MetaRecoveredWrites;
@@ -88442,7 +88459,7 @@ export type CreateStandaloneAdResponse = ({
     }>;
     message?: string;
 } | ({
-    ad: AdWithIssues;
+    ad: SingleAdWithIssues;
     appliedDefaults?: AdAppliedDefaults;
     message?: string;
     recoveredWrites?: MetaRecoveredWrites;
@@ -88457,7 +88474,7 @@ export type CreateStandaloneAdResponse = ({
      */
     warnings?: Array<(string)>;
 } | {
-    ads: Array<AdWithIssues>;
+    ads: Array<SingleAdWithIssues>;
     platformCampaignId?: string;
     platformAdSetId?: string;
     appliedDefaults?: AdAppliedDefaults;
