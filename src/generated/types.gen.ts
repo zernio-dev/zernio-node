@@ -85265,6 +85265,10 @@ export type GetAdBudgetResponse = ({
          */
         firstAdRunsAboveCents?: (number) | null;
         /**
+         * Google: the sum of the daily budgets that can deliver now on your accounts by Zernio, in cents before the fee, as they run on Google. The runway counts at least this plus the fee a day. 0 when none are known (Meta, or not synced yet).
+         */
+        liveDailyBudgetCents?: number;
+        /**
          * The application. Null before applying.
          */
         enrollment: {
