@@ -84,6 +84,7 @@ export type _Error = {
             limit: number;
             window?: string;
             retryAfterSeconds: number;
+            [key: string]: unknown | string | number | undefined;
         } | {
             /**
              * The post that already holds this content, when the caller can read it.
@@ -91,11 +92,13 @@ export type _Error = {
             existingPostId?: string;
             accountId?: string;
             platform?: string;
+            [key: string]: unknown | string | undefined;
         } | {
             /**
              * The profile that already holds this name or externalId, when the caller can read it.
              */
             existingProfileId?: string;
+            [key: string]: unknown | string | undefined;
         } | {
             /**
              * not_sent: Meta refused it (429). unknown: Meta did not confirm it (502); it was most likely delivered and the comment's private reply spent, so check the conversation before sending again.
@@ -109,6 +112,479 @@ export type _Error = {
              * Meta's error (message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id), credentials redacted.
              */
             platformError?: {};
+            [key: string]: unknown | ('not_sent' | 'unknown') | boolean | {} | undefined;
+        } | {
+            /**
+             * The store permissions the Shopify, Wix or Webflow connection has not granted.
+             */
+            missingScopes?: Array<string>;
+            /**
+             * Where to send the store owner to approve the missing permissions; the account id stays the same.
+             */
+            authUrl?: string;
+            /**
+             * The Meta permissions the Facebook or Instagram connection must grant on reconnect.
+             */
+            requiredPermissions?: Array<string>;
+            /**
+             * The Outlook account a shared mailbox was added under, which needs reconnecting (reconnect_required) or the shared_mailboxes area (account_scope_missing).
+             */
+            parentAccountId?: string;
+            /**
+             * On account_scope_missing: the areas the account was connected with.
+             */
+            grantedAreas?: Array<string>;
+            /**
+             * On account_scope_missing: the area this request needs. Reconnect with it added to scopes.
+             */
+            missingArea?: string;
+            [key: string]: unknown | Array<string> | string | Array<string> | Array<string> | undefined;
+        } | {
+            /**
+             * Every problem found; the first one also fills message and param.
+             */
+            problems: Array<{
+                path: string;
+                code: 'invalid_value' | 'not_supported' | 'not_replayable' | 'too_many_ads';
+                message: string;
+            }>;
+            [key: string]: unknown | Array<{
+                path: string;
+                code: 'invalid_value' | 'not_supported' | 'not_replayable' | 'too_many_ads';
+                message: string;
+            }>;
+        } | {
+            /**
+             * The current version: read the automation or template again, then send the edit with it.
+             */
+            version: string;
+            [key: string]: unknown | string;
+        } | {
+            /**
+             * Why the WordPress site refused the tag.
+             */
+            reason: 'no_widget_areas' | 'scripts_stripped' | 'insufficient_permissions' | 'wordpress_com_plan' | 'widgets_api_unavailable' | 'jetpack_site';
+            [key: string]: unknown | ('no_widget_areas' | 'scripts_stripped' | 'insufficient_permissions' | 'wordpress_com_plan' | 'widgets_api_unavailable' | 'jetpack_site');
+        } | {
+            /**
+             * The step of the Meta create that failed.
+             */
+            stage?: 'media' | 'campaign' | 'adset' | 'creative' | 'ad' | 'activation' | 'other';
+            adAccountId?: string;
+            /**
+             * Every object the failed create made on Meta and what the cleanup did with it.
+             */
+            createdObjects?: Array<{
+                type: 'campaign' | 'adset' | 'creative' | 'ad' | 'video' | 'image';
+                id: string;
+                /**
+                 * left_behind: Zernio could not delete it, so it is still on Meta. kept: not deleted, either an image hash (shared with every upload of the same file) or an object Meta wrote despite answering with an error, which Zernio read back and reused.
+                 */
+                cleanup: 'deleted' | 'left_behind' | 'kept';
+            }>;
+            /**
+             * A create Meta did not confirm and Zernio did not retry: list parentId before creating it again.
+             */
+            unconfirmedWrite?: {
+                type: 'campaign' | 'adset' | 'creative' | 'ad' | 'video' | 'image';
+                parentId: string;
+            };
+            [key: string]: unknown | ('media' | 'campaign' | 'adset' | 'creative' | 'ad' | 'activation' | 'other') | string | Array<{
+                type: 'campaign' | 'adset' | 'creative' | 'ad' | 'video' | 'image';
+                id: string;
+                /**
+                 * left_behind: Zernio could not delete it, so it is still on Meta. kept: not deleted, either an image hash (shared with every upload of the same file) or an object Meta wrote despite answering with an error, which Zernio read back and reused.
+                 */
+                cleanup: 'deleted' | 'left_behind' | 'kept';
+            }> | {
+                type: 'campaign' | 'adset' | 'creative' | 'ad' | 'video' | 'image';
+                parentId: string;
+            } | undefined;
+        } | {
+            /**
+             * What happened and how to fix it, in English, whatever language the platform answered in.
+             */
+            hint?: string;
+            /**
+             * The page that resolves it, when there is one.
+             */
+            fix?: {
+                label: string;
+                url: string;
+            };
+            /**
+             * The Meta login the hint names, on a security checkpoint.
+             */
+            heldLogin?: {
+                kind: 'facebook_user';
+                facebookUserId: string;
+            } | {
+                kind: 'system_user';
+                businessId: string | null;
+            };
+            /**
+             * On ad_account_unusable or ad_account_payment_required found before sending: the ad account check that failed (account_status or payment).
+             */
+            check?: string;
+            /**
+             * On ad_account_unusable: Meta's account_status.
+             */
+            accountStatus?: number;
+            /**
+             * On ad_account_unusable: Meta's disable_reason, when it gives one.
+             */
+            disableReason?: number;
+            /**
+             * On ads_connection_required: the call that adds the ads connection.
+             */
+            connect?: string;
+            [key: string]: unknown | string | {
+                label: string;
+                url: string;
+            } | ({
+                kind: 'facebook_user';
+                facebookUserId: string;
+            } | {
+                kind: 'system_user';
+                businessId: string | null;
+            }) | number | undefined;
+        } | {
+            /**
+             * The create may have happened: check before creating again.
+             */
+            creationStatus?: 'unknown';
+            /**
+             * The regional identity keys the declared categories expect; empty when none is declared.
+             */
+            expectedIdentityKeys?: Array<string>;
+            /**
+             * The regional regulated categories the Meta refusal points to.
+             */
+            suggestedCategories?: Array<string>;
+            declaredAds?: number;
+            listedAds?: number;
+            listingTruncated?: boolean;
+            totalNumber?: number;
+            distinctRows?: number;
+            missingRows?: number;
+            /**
+             * On ad_not_found: the Smart+ ads TikTok lists in the ad group (0 means none).
+             */
+            listedSmartPlusAds?: number;
+            /**
+             * A Google billing setup already created: resend the same request to finish.
+             */
+            billingSetupId?: string;
+            /**
+             * On invalid_field_value for an ad creative post: the ad to read its comments through.
+             */
+            adId?: string;
+            /**
+             * On rate_limited: the Google Ads operations budget that refused the call.
+             */
+            budgetScope?: 'account' | 'user';
+            /**
+             * On rate_limited: Google's quota is spent; retrying before resetsAt cannot succeed.
+             */
+            quotaExhausted?: true;
+            /**
+             * DEVELOPER: the shared developer token. ACCOUNT: your own ad account.
+             */
+            quotaScope?: string;
+            resetsAt?: string;
+            /**
+             * On invalid_resource_state with param acknowledge: the objects the failed change left on the ad network.
+             */
+            leftBehind?: Array<{
+                type: string;
+                id: string;
+            }>;
+            /**
+             * On invalid_resource_state with param acknowledge: nothing is known about what the failed change made.
+             */
+            outcomeUnknown?: boolean;
+            /**
+             * On change_target_changed: the object as it is now on the ad network.
+             */
+            current?: {};
+            /**
+             * On missing_required_field: the Meta business portfolios to choose from.
+             */
+            businesses?: Array<{
+                id: string;
+                name: string;
+            }>;
+            /**
+             * On linked_account_required: the Pages connected on the profile.
+             */
+            candidates?: Array<{
+                pageId: string;
+                name: string;
+                accountId: string;
+            }>;
+            [key: string]: unknown | 'unknown' | Array<string> | Array<string> | number | boolean | string | ('account' | 'user') | true | Array<{
+                type: string;
+                id: string;
+            }> | {} | Array<{
+                id: string;
+                name: string;
+            }> | Array<{
+                pageId: string;
+                name: string;
+                accountId: string;
+            }> | undefined;
+        } | {
+            accountId?: string;
+            platform?: string;
+            username?: string;
+            /**
+             * On account_disconnected: the stored reason.
+             */
+            disconnectReason?: string | null;
+            /**
+             * On account_restricted: when the last publish failed.
+             */
+            lastFailedAt?: string;
+            /**
+             * Why it was refused: the restriction (account_restricted), the Meta business problem (insufficient_permissions, invalid_field_value), the ad account write guard (rate_limited: ad_account_busy or ad_account_write_cap), the reconnect cause (account_reconnect_required) or the template state (template_rejected).
+             */
+            reason?: string | null;
+            /**
+             * On account_read_only: the area the account must be reconnected with (posting, comments or messaging).
+             */
+            requiredScope?: string;
+            /**
+             * On rate_limited: when the account cooldown ends.
+             */
+            rateLimitedUntil?: string;
+            /**
+             * On platform_account_limit or invalid_field_value: every pick that could not be connected, with its reason.
+             */
+            failed?: Array<{
+                id: string;
+                code: string;
+                message: string;
+            }>;
+            supportedPlatforms?: Array<string>;
+            /**
+             * On wechat_ip_not_whitelisted: Zernio's IPs to add to the account's API IP whitelist.
+             */
+            ips?: Array<string>;
+            /**
+             * On campaignmanager360_reconnect_for_reports: the call that reconnects the account.
+             */
+            reconnect?: string;
+            /**
+             * On invalid_resource_state: the automation that already exists for this post.
+             */
+            existingAutomationId?: string;
+            /**
+             * On not_thread_owner: the app that owns the thread, when Meta reports it.
+             */
+            ownerAppId?: string;
+            /**
+             * On linkedin_mention_name_unavailable.
+             */
+            authorUrn?: string;
+            /**
+             * On linkedin_mentions_invalid: each mention with its own code.
+             */
+            mentions?: Array<{
+                input: string;
+                code: string;
+                message: string;
+                name?: string;
+            }>;
+            /**
+             * On oauth_app_already_exists: the app that has this client ID.
+             */
+            appId?: string;
+            /**
+             * On oauth_app_in_use: the accounts connected through the app.
+             */
+            accountCount?: number;
+            /**
+             * On store_already_tracked: the tracking site the store already has.
+             */
+            siteId?: string;
+            /**
+             * On platform_api_error: the WhatsApp template definition could not be looked up, so no message was sent.
+             */
+            phase?: 'template_lookup';
+            /**
+             * On template_rejected: the template state in Meta.
+             */
+            status?: string;
+            /**
+             * On ambiguous_template or template_not_found: the languages the template name exists in.
+             */
+            languages?: Array<string>;
+            /**
+             * On template_pending: when to retry.
+             */
+            retryAfterSeconds?: number;
+            /**
+             * On call_limit_reached: the voice call limit that was hit.
+             */
+            limit?: string;
+            /**
+             * On crm_scope_missing: the scope the CRM connection did not grant.
+             */
+            scope?: string | null;
+            /**
+             * On crm_duplicate_record: the record that matches.
+             */
+            existingId?: string | null;
+            /**
+             * On crm_access_denied, crm_duplicate_record or crm_validation_failed: the CRM's own errors.
+             */
+            errors?: Array<{
+                code: string;
+                message: string;
+                fields?: Array<string>;
+            }>;
+            [key: string]: unknown | string | (string | null) | (string | null) | Array<{
+                id: string;
+                code: string;
+                message: string;
+            }> | Array<string> | Array<string> | Array<{
+                input: string;
+                code: string;
+                message: string;
+                name?: string;
+            }> | number | 'template_lookup' | Array<string> | (string | null) | (string | null) | Array<{
+                code: string;
+                message: string;
+                fields?: Array<string>;
+            }> | undefined;
+        } | {
+            title?: string;
+            body?: string;
+            helpUrl?: string | null;
+            /**
+             * Server settings to try instead.
+             */
+            suggestion?: {
+                host?: string;
+                port?: number;
+                security?: 'tls' | 'starttls';
+            };
+            /**
+             * On tls_hostname_mismatch: a name the certificate covers that resolves and verifies.
+             */
+            suggestedHost?: string;
+            /**
+             * The provider's fix (providerId, providerName, summary, steps, helpUrl, appPassword, preflight) when Zernio knows one; null otherwise.
+             */
+            guidance?: {} | null;
+            /**
+             * Which checks of the connect passed.
+             */
+            stages?: {
+                imapConnect: 'ok' | 'failed' | 'skipped';
+                imapAuth: 'ok' | 'failed' | 'skipped';
+                smtpConnect: 'ok' | 'failed' | 'skipped';
+                smtpAuth: 'ok' | 'failed' | 'skipped';
+            };
+            /**
+             * What the address lookup found, and the connect to use for an OAuth provider.
+             */
+            discovery?: {};
+            /**
+             * On account_reconnect_required: the hosted link that reconnects the mailbox in place, while it is valid.
+             */
+            reconnectUrl?: string;
+            /**
+             * On account_reconnect_required: the connect call that reconnects the account.
+             */
+            reconnectPath?: string;
+            /**
+             * On admin_consent_required: the Microsoft Entra admin-consent link.
+             */
+            adminConsentUrl?: string;
+            /**
+             * On draft_conflict: the draft as it is now.
+             */
+            draft?: {};
+            /**
+             * On attachment_too_large: the most the provider takes in one mail.
+             */
+            limitBytes?: number;
+            /**
+             * On email_send_cap_reached or rate_limited: the send cap that was hit.
+             */
+            cap?: {};
+            /**
+             * On rate_limited for a mailbox: the provider's limit, or Zernio's own pacing of the provider quota.
+             */
+            source?: 'provider' | 'zernio';
+            [key: string]: unknown | string | (string | null) | {
+                host?: string;
+                port?: number;
+                security?: 'tls' | 'starttls';
+            } | ({} | null) | {
+                imapConnect: 'ok' | 'failed' | 'skipped';
+                imapAuth: 'ok' | 'failed' | 'skipped';
+                smtpConnect: 'ok' | 'failed' | 'skipped';
+                smtpAuth: 'ok' | 'failed' | 'skipped';
+            } | {} | {} | number | {} | ('provider' | 'zernio') | undefined;
+        } | {
+            /**
+             * Where the workspace switches to usage-based billing.
+             */
+            switchUrl?: string;
+            /**
+             * On payment_method_required: what the inline switch did (status needs_card).
+             */
+            switch?: {};
+            /**
+             * The plan paid today against usage-based billing; null when it cannot be read.
+             */
+            pricing?: {} | null;
+            /**
+             * On funding_total_changed: the total to confirm.
+             */
+            totalCents?: number;
+            /**
+             * On funding_bonus_changed: the bonus to confirm.
+             */
+            bonusCents?: number;
+            /**
+             * On payment_attempts_limited: when card payments are tried again.
+             */
+            retryAt?: string;
+            /**
+             * On card_declined: the bank's reason (generic for a fraud block).
+             */
+            declineReason?: string;
+            retrySameCard?: boolean;
+            /**
+             * On missing_credentials: a signup link that opens the confirm step for this purchase.
+             */
+            claimUrl?: string;
+            /**
+             * On country_out_of_stock or area_code_unavailable: when the first held-back number clears.
+             */
+            undeliverableUntil?: string;
+            areaCode?: string;
+            areaName?: string;
+            estimatedWeeks?: string;
+            billedWhenActive?: boolean;
+            /**
+             * On invalid_field_value for a phone number address: corrections Telnyx or Zernio suggests; a regional_street one must be confirmed by the customer.
+             */
+            addressSuggestions?: Array<{
+                field: string;
+                label: string;
+                value: string;
+                source?: 'regional_street';
+            }>;
+            [key: string]: unknown | string | {} | ({} | null) | number | boolean | Array<{
+                field: string;
+                label: string;
+                value: string;
+                source?: 'regional_street';
+            }> | undefined;
         };
         requestId: string | null;
         retryable: boolean;
