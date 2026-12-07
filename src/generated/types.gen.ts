@@ -90864,7 +90864,7 @@ export type CreateAdAudienceError = (ErrorResponse | (ApiKeyRateLimitError | Err
 export type GetAdAudienceData = {
     path: {
         /**
-         * The Zernio audience id (the id field of GET /v1/ads/audiences), not the platform segment id.
+         * The Zernio audience id (the id field of GET /v1/ads/audiences). For a Google Ads user list, its Google list id (`platformAudienceId`, the id campaign targeting takes) works too, once GET /v1/ads/audiences has listed its ad account.
          */
         audienceId: string;
     };
@@ -90900,6 +90900,9 @@ export type UpdateAdAudienceData = {
         spec?: (TargetingSpec);
     };
     path: {
+        /**
+         * The Zernio audience id (the id field of GET /v1/ads/audiences). For a Google Ads user list, its Google list id (`platformAudienceId`, the id campaign targeting takes) works too, once GET /v1/ads/audiences has listed its ad account.
+         */
         audienceId: string;
     };
 };
@@ -90919,6 +90922,9 @@ export type UpdateAdAudienceError = (ErrorResponse | {
 
 export type DeleteAdAudienceData = {
     path: {
+        /**
+         * The Zernio audience id (the id field of GET /v1/ads/audiences). For a Google Ads user list, its Google list id (`platformAudienceId`, the id campaign targeting takes) works too, once GET /v1/ads/audiences has listed its ad account.
+         */
         audienceId: string;
     };
     query?: {

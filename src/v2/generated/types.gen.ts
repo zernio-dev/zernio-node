@@ -5798,7 +5798,7 @@ export type CampaignCopyJob = {
 
 export type AdAudienceListItem = {
     /**
-     * Null for an audience made outside Zernio, which can be listed but not changed here.
+     * The Zernio audience id. A Google Ads user list made in Google Ads has one once a v1 or dashboard listing stored it. Null for an audience Zernio has not stored (a list Google keeps read-only, unless Zernio stored it under another ad account of the connection, or one made outside Zernio on another network): it can be listed but not changed here.
      */
     id: string | null;
     platformAudienceId: string | null;
@@ -56283,7 +56283,7 @@ export type GetAudienceErrors = {
     /**
      * Not found: the resource does not exist, or the caller cannot see it.
      *
-     * Error codes: `audience_not_found`, `platform_api_error`.
+     * Error codes: `account_not_found`, `audience_not_found`, `platform_api_error`.
      */
     404: _Error;
     /**

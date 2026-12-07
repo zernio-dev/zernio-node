@@ -23432,6 +23432,19 @@ export const deleteAdCatalogProductSet = <ThrowOnError extends boolean = false>(
  * On Reddit, `size` is the lower bound of Reddit's matched-users range, and `status` is `too_small`
  * while the list has matched fewer than 1,000 people.
  *
+ * On Google Ads, every user list the account can change has an `id`, also a list made in Google Ads.
+ * The first listing stores it in Zernio, so GET, PUT and DELETE /v1/ads/audiences/{audienceId} take it.
+ *
+ * `platformAudienceId` is the Google list id, the id campaign targeting takes (`audienceInclude`,
+ * `audienceExclude`), and those routes take it too.
+ *
+ * A list Google keeps read-only (a Google system list, or a list another account shares with this one)
+ * has `id: null`.
+ *
+ * The exception is a list Zernio stored under another ad account of the same connection
+ * (made under a manager and shared into this customer): it has that row's `id`, and a write through it
+ * changes the list in the ad account that owns it.
+ *
  */
 export const listAdAudiences = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<ListAdAudiencesData, ThrowOnError>) => {
     return (options?.client ?? client).get<ListAdAudiencesResponse, ListAdAudiencesError, ThrowOnError>({
@@ -23499,7 +23512,7 @@ export const createAdAudience = <ThrowOnError extends boolean = false>(options: 
  * Get audience details
  * Shows a custom audience's details, including its latest data from the ad platform when available.
  *
- * Returns the local audience record and fresh data from Meta (if available).
+ * Returns the Zernio audience record and fresh data from the ad platform where Zernio reads it (Meta, Google Ads, Microsoft Ads and Snapchat).
  *
  */
 export const getAdAudience = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<GetAdAudienceData, ThrowOnError>) => {
@@ -23523,7 +23536,15 @@ export const getAdAudience = <ThrowOnError extends boolean = false>(options: Opt
  *
  * - They accept `name` and `description` only, updated on the platform first and then mirrored locally.
  * - Their rules are immutable, so `spec` returns 400 for them.
- * - Platform audience updates are Meta-only for now (other platforms return 501).
+ * - Meta and Google Ads update them; other platforms return 501.
+ *
+ * ### Google Ads user lists
+ *
+ * - A list made in Google Ads is updated the same way: list its ad account (GET /v1/ads/audiences) and send its `id` or its Google list id.
+ * - A name another list of the account already uses returns 400 on `name`.
+ * - A list Google keeps read-only (a Google system list, a list another account shares with this one, a lookalike list) returns 422 `feature_not_available`.
+ *
+ * With `stage: true`, the staged change shows the audience's live name and description as the values the update replaces.
  *
  */
 export const updateAdAudience = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<UpdateAdAudienceData, ThrowOnError>) => {
@@ -23545,7 +23566,11 @@ export const updateAdAudience = <ThrowOnError extends boolean = false>(options: 
  * - Archived (how those platforms remove them): Pinterest audiences and LinkedIn `website_retargeting` segments.
  * - Local only: `saved_targeting` audiences exist only on Zernio, so only the local record is removed.
  *
- * Google Ads does not allow removing lookalike lists through its API, so those return 422 `FEATURE_NOT_AVAILABLE`.
+ * Google Ads does not allow removing lookalike lists through its API, so those return 422 `FEATURE_NOT_AVAILABLE`. A list Google keeps read-only (a Google system list, or a list another account shares with this one) returns the same 422.
+ *
+ * A Google list made in Google Ads is deleted the same way: list its ad account (GET /v1/ads/audiences) and send its `id` or its Google list id.
+ *
+ * With `stage: true`, the staged change shows the audience's live name, so the person who confirms sees which list goes.
  *
  * ### Failures and retries
  *
