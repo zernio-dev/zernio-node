@@ -1119,6 +1119,8 @@ export function createNamespaces(transport: Transport<OperationId>) {
     team: {
       listTeamMembers: (options?: OperationInput<T.ListTeamMembersData>) => transport.send<T.ListTeamMembersResponse>('listTeamMembers', options),
       listTeamMembersAll: (options?: OperationInput<T.ListTeamMembersData>) => transport.paginate<T.ListTeamMembersResponse>('listTeamMembers', options),
+      removeTeamMember: (options: OperationInput<T.RemoveTeamMemberData>) => transport.send<T.RemoveTeamMemberResponse>('removeTeamMember', options),
+      createTeamInvitations: (options: OperationInput<T.CreateTeamInvitationsData>) => transport.send<T.CreateTeamInvitationsResponse>('createTeamInvitations', options),
     },
     apiKeys: {
       listApiKeys: (options?: OperationInput<T.ListApiKeysData>) => transport.send<T.ListApiKeysResponse>('listApiKeys', options),
