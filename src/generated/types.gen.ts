@@ -52552,6 +52552,32 @@ export type ConnectLineCredentialsResponse = ({
 
 export type ConnectLineCredentialsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
+export type GetWechatConnectUrlData = {
+    query: {
+        /**
+         * Your Zernio profile ID (get from /v1/profiles).
+         */
+        profileId: string;
+        /**
+         * The WeChat account being reconnected. In a workspace with no billing set up, the connect is allowed only when it returns to that same Official Account.
+         */
+        reconnectAccountId?: string;
+        /**
+         * Custom redirect after connection. Must be an absolute http(s) URL or custom app scheme such as `myapp://callback`; relative and unsafe URLs return 400.
+         */
+        redirect_url?: string;
+    };
+};
+
+export type GetWechatConnectUrlResponse = ({
+    /**
+     * Zernio URL to open in the user agent; it hands the browser to WeChat's authorization page.
+     */
+    authUrl: string;
+});
+
+export type GetWechatConnectUrlError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
+
 export type ConnectWechatCredentialsData = {
     body: {
         /**

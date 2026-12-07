@@ -954,6 +954,11 @@ describe('Endpoint Methods', () => {
       expect(client.connect.connectLineCredentials).toBeTypeOf('function');
     });
 
+    it('should have getWechatConnectUrl method', () => {
+      expect(client.connect.getWechatConnectUrl).toBeDefined();
+      expect(client.connect.getWechatConnectUrl).toBeTypeOf('function');
+    });
+
     it('should have connectWechatCredentials method', () => {
       expect(client.connect.connectWechatCredentials).toBeDefined();
       expect(client.connect.connectWechatCredentials).toBeTypeOf('function');

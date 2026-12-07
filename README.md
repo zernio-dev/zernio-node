@@ -475,6 +475,7 @@ try {
 | `connect.getSubredditRules()` | Get subreddit rules |
 | `connect.getTelegramConnectStatus()` | Generate Telegram code |
 | `connect.getWebflowConnectUrl()` | Get Webflow OAuth URL |
+| `connect.getWechatConnectUrl()` | Get WeChat QR authorization URL |
 | `connect.getWechatIpWhitelist()` | Get WeChat IP whitelist |
 | `connect.getWhatsAppSdkConfig()` | Get Embedded Signup SDK config |
 | `connect.getWixConnectUrl()` | Get Wix site install URL |
