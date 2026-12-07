@@ -19359,6 +19359,10 @@ export type ManagedAdsEnrollment = {
      * Who applied: a business, or a person (a sole trader, for example).
      */
     entityType: 'business' | 'individual';
+    /**
+     * True when the applicant verifies their own identity at Google through a client link Zernio shares: an individual, or a sole trader who applied as a business. False otherwise: Zernio sets up the payments profile.
+     */
+    verifiesWithGoogle?: boolean;
     legalName: string;
     website: string;
     /**
@@ -40596,6 +40600,99 @@ export type GetRedditPostCommentsResponse = ({
 });
 
 export type GetRedditPostCommentsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError) | unknown);
+
+export type ListPaymentMethodsResponse = ({
+    paymentMethods: Array<{
+        /**
+         * The payment method (`pm_...`). Pass it as `paymentMethodId` to `POST /v1/balance/top-ups`.
+         */
+        id: string;
+        /**
+         * Card brand, for example `visa`. `link` for a Stripe Link wallet.
+         */
+        brand: string;
+        last4: (string) | null;
+        expMonth: (number) | null;
+        expYear: (number) | null;
+        /**
+         * The email of a Stripe Link wallet. Absent or null for a card.
+         */
+        linkEmail?: (string) | null;
+        /**
+         * The card charged when no `paymentMethodId` is given.
+         */
+        isDefault: boolean;
+        /**
+         * True for the card on the payer's own wallet that pays a workspace paid from it.
+         */
+        payerWallet?: boolean;
+    }>;
+});
+
+export type ListPaymentMethodsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
+
+export type CreatePaymentMethodSetupLinkData = {
+    body?: {
+        /**
+         * Make the new card the default one. False keeps the current default and saves the new card as a backup.
+         */
+        makeDefault?: boolean;
+    };
+};
+
+export type CreatePaymentMethodSetupLinkResponse = ({
+    /**
+     * Stripe's page where the person saves the card.
+     */
+    url: string;
+    /**
+     * The Stripe Checkout Session (`cs_...`). Read where it stands with `GET /v1/billing/payment-methods/setup-link/{sessionId}`.
+     */
+    sessionId: string;
+    /**
+     * When the link stops working.
+     */
+    expiresAt: string;
+    /**
+     * Whether the saved card will become the default card.
+     */
+    makeDefault: boolean;
+});
+
+export type CreatePaymentMethodSetupLinkError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
+
+export type GetPaymentMethodSetupLinkData = {
+    path: {
+        /**
+         * The `sessionId` the link was created with.
+         */
+        sessionId: string;
+    };
+};
+
+export type GetPaymentMethodSetupLinkResponse = ({
+    sessionId: string;
+    status: 'open' | 'complete' | 'expired';
+    expiresAt: string;
+    /**
+     * The saved card (`pm_...`) once `status` is `complete`.
+     */
+    paymentMethodId: (string) | null;
+    verification: {
+        /**
+         * The account owes the card check, paid from the Billing page of the dashboard.
+         */
+        required: boolean;
+        /**
+         * The amount of the card check, in cents.
+         */
+        amountCents: number;
+    };
+});
+
+export type GetPaymentMethodSetupLinkError = (ErrorResponse | {
+    error?: string;
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetBillingResponse = (BillingSnapshot);
 

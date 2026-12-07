@@ -1832,14 +1832,17 @@ try {
 | Method | Description |
 |--------|-------------|
 | `treasury.listPayees()` | List payees |
+| `treasury.listPaymentMethods()` | List saved cards |
 | `treasury.listTopups()` | List top-ups |
 | `treasury.listTransfers()` | List transfers |
 | `treasury.createHostedTopup()` | Add funds on a hosted payment page |
 | `treasury.createPayeeOnboardingLink()` | Create a payee onboarding link |
+| `treasury.createPaymentMethodSetupLink()` | Get a link to add a card |
 | `treasury.createTopup()` | Add funds |
 | `treasury.createTransfer()` | Create a transfer (removed) |
 | `treasury.getAutoRecharge()` | Get auto top-up settings |
 | `treasury.getBalance()` | Get balance |
+| `treasury.getPaymentMethodSetupLink()` | Get where a card link stands |
 | `treasury.getPayoutBatch()` | Get a payout batch |
 | `treasury.getTopupInvoice()` | Get a top-up invoice |
 | `treasury.getTopupReceipt()` | Get a top-up receipt |

@@ -238,6 +238,7 @@ import {
   createOAuthApp,
   createPartnershipAdCode,
   createPayeeOnboardingLink,
+  createPaymentMethodSetupLink,
   createPhoneNumberKycLink,
   createPhoneNumberPortIn,
   createPhoneNumberStockWatch,
@@ -666,6 +667,7 @@ import {
   getOrgConnection,
   getPaddleSettings,
   getPageWebhookSubscription,
+  getPaymentMethodSetupLink,
   getPayoutBatch,
   getPendingOAuthData,
   getPhoneNumber,
@@ -1009,6 +1011,7 @@ import {
   listPartnershipBoostAccess,
   listPartnershipCreatorPosts,
   listPayees,
+  listPaymentMethods,
   listPhoneNumberCountries,
   listPhoneNumberPortIns,
   listPhoneNumberStockWatches,
@@ -1777,6 +1780,9 @@ export class Zernio {
     getPayoutBatch: this._bind(getPayoutBatch),
     confirmPayoutBatch: this._bind(confirmPayoutBatch),
     cancelPayoutBatch: this._bind(cancelPayoutBatch),
+    listPaymentMethods: this._bind(listPaymentMethods),
+    createPaymentMethodSetupLink: this._bind(createPaymentMethodSetupLink),
+    getPaymentMethodSetupLink: this._bind(getPaymentMethodSetupLink),
   };
 
   /**
