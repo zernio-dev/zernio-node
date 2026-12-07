@@ -122215,7 +122215,7 @@ export type ListTrackingEventsData = {
         from?: string;
         to?: string;
         eventName?: string;
-        source?: 'api' | 'relay' | 'hubspot' | 'meta_leads' | 'google_leads' | 'linkedin_leads' | 'tiktok_leads' | 'shopify' | 'woocommerce' | 'stripe' | 'web' | 'salesforce' | 'postback' | 'form_leads' | 'gohighlevel' | 'paddle' | 'whop' | 'chargebee';
+        source?: 'api' | 'relay' | 'hubspot' | 'meta_leads' | 'google_leads' | 'linkedin_leads' | 'tiktok_leads' | 'shopify' | 'woocommerce' | 'stripe' | 'web' | 'salesforce' | 'postback' | 'form_leads' | 'gohighlevel' | 'paddle' | 'whop' | 'chargebee' | 'agentic_order' | 'agent_conversation';
         /**
          * Only events sent to this ad platform.
          */
@@ -123193,7 +123193,7 @@ export type CreateForwardingRuleData = {
         accountId: string;
         destinationId: string;
         eventNames?: Array<string>;
-        sources?: Array<'api' | 'relay' | 'hubspot' | 'meta_leads' | 'google_leads' | 'linkedin_leads' | 'tiktok_leads' | 'shopify' | 'woocommerce' | 'stripe' | 'web' | 'salesforce' | 'postback' | 'form_leads' | 'gohighlevel' | 'paddle' | 'whop' | 'chargebee'>;
+        sources?: Array<'api' | 'relay' | 'hubspot' | 'meta_leads' | 'google_leads' | 'linkedin_leads' | 'tiktok_leads' | 'shopify' | 'woocommerce' | 'stripe' | 'web' | 'salesforce' | 'postback' | 'form_leads' | 'gohighlevel' | 'paddle' | 'whop' | 'chargebee' | 'agentic_order' | 'agent_conversation'>;
         eventNameMap?: {
             [key: string]: string;
         };
@@ -125228,7 +125228,7 @@ export type CreateTrackingAdAccountLinkData = {
         destinationId?: string;
         replaceRuleId?: string;
         eventNames?: Array<string> | null;
-        sources?: Array<'api' | 'relay' | 'hubspot' | 'meta_leads' | 'google_leads' | 'linkedin_leads' | 'tiktok_leads' | 'shopify' | 'woocommerce' | 'stripe' | 'web' | 'salesforce' | 'postback' | 'form_leads' | 'gohighlevel' | 'paddle' | 'whop' | 'chargebee'> | null;
+        sources?: Array<'api' | 'relay' | 'hubspot' | 'meta_leads' | 'google_leads' | 'linkedin_leads' | 'tiktok_leads' | 'shopify' | 'woocommerce' | 'stripe' | 'web' | 'salesforce' | 'postback' | 'form_leads' | 'gohighlevel' | 'paddle' | 'whop' | 'chargebee' | 'agentic_order' | 'agent_conversation'> | null;
         siteIds?: Array<string> | null;
         webEventNames?: Array<string> | null;
         eventValues?: {

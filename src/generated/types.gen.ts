@@ -15443,7 +15443,7 @@ export type ForwardingRule = {
     /**
      * Event sources forwarded to this destination; null forwards events from every source.
      */
-    sources?: Array<('api' | 'relay' | 'hubspot' | 'meta_leads' | 'google_leads' | 'linkedin_leads' | 'tiktok_leads' | 'shopify' | 'woocommerce' | 'stripe' | 'paddle' | 'whop' | 'chargebee' | 'web' | 'salesforce' | 'gohighlevel' | 'postback' | 'form_leads')> | null;
+    sources?: Array<('api' | 'relay' | 'hubspot' | 'meta_leads' | 'google_leads' | 'linkedin_leads' | 'tiktok_leads' | 'shopify' | 'woocommerce' | 'stripe' | 'paddle' | 'whop' | 'chargebee' | 'web' | 'salesforce' | 'gohighlevel' | 'postback' | 'form_leads' | 'agentic_order' | 'agent_conversation')> | null;
     /**
      * Only when an `apiSecret` was saved by this request. Google Analytics never confirms a Measurement Protocol API secret, so it is `false` there: the first events in GA4 Realtime prove the secret is right.
      */
@@ -91798,7 +91798,7 @@ export type ListEventsData = {
         /**
          * Only events from this source, such as `stripe` for the payments of a connected Stripe account.
          */
-        source?: 'api' | 'relay' | 'hubspot' | 'meta_leads' | 'google_leads' | 'linkedin_leads' | 'tiktok_leads' | 'shopify' | 'woocommerce' | 'stripe' | 'paddle' | 'whop' | 'chargebee' | 'web' | 'salesforce' | 'gohighlevel' | 'postback' | 'form_leads';
+        source?: 'api' | 'relay' | 'hubspot' | 'meta_leads' | 'google_leads' | 'linkedin_leads' | 'tiktok_leads' | 'shopify' | 'woocommerce' | 'stripe' | 'paddle' | 'whop' | 'chargebee' | 'web' | 'salesforce' | 'gohighlevel' | 'postback' | 'form_leads' | 'agentic_order' | 'agent_conversation';
         /**
          * Only events before this time (ISO 8601, on the event time).
          */
@@ -93056,7 +93056,7 @@ export type CreateForwardingRuleData = {
         /**
          * Forward only events from these sources, such as only `web` for a tracked website. Leave it out to forward events from every source.
          */
-        sources?: Array<('api' | 'relay' | 'hubspot' | 'meta_leads' | 'google_leads' | 'linkedin_leads' | 'tiktok_leads' | 'shopify' | 'woocommerce' | 'stripe' | 'paddle' | 'whop' | 'chargebee' | 'web' | 'salesforce' | 'gohighlevel' | 'postback' | 'form_leads')>;
+        sources?: Array<('api' | 'relay' | 'hubspot' | 'meta_leads' | 'google_leads' | 'linkedin_leads' | 'tiktok_leads' | 'shopify' | 'woocommerce' | 'stripe' | 'paddle' | 'whop' | 'chargebee' | 'web' | 'salesforce' | 'gohighlevel' | 'postback' | 'form_leads' | 'agentic_order' | 'agent_conversation')>;
         eventNameMap?: ForwardingRuleEventNameMap;
         valueOverride?: ForwardingRuleValueOverride;
         valueCondition?: ForwardingRuleValueCondition;
@@ -93761,7 +93761,7 @@ export type LinkTrackingSiteAdAccountData = {
         /**
          * Event sources to forward; null or left out forwards every source.
          */
-        sources?: Array<('api' | 'relay' | 'hubspot' | 'meta_leads' | 'google_leads' | 'linkedin_leads' | 'tiktok_leads' | 'shopify' | 'woocommerce' | 'stripe' | 'paddle' | 'whop' | 'chargebee' | 'web' | 'salesforce' | 'gohighlevel' | 'postback' | 'form_leads')> | null;
+        sources?: Array<('api' | 'relay' | 'hubspot' | 'meta_leads' | 'google_leads' | 'linkedin_leads' | 'tiktok_leads' | 'shopify' | 'woocommerce' | 'stripe' | 'paddle' | 'whop' | 'chargebee' | 'web' | 'salesforce' | 'gohighlevel' | 'postback' | 'form_leads' | 'agentic_order' | 'agent_conversation')> | null;
         /**
          * Tracking sites of the profile whose events to forward; null or left out forwards every website.
          */
