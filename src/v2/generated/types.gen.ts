@@ -4509,6 +4509,51 @@ export type ManagedBusiness = {
     createdAt: string;
 };
 
+export type ManagedRegistryPrefill = {
+    /**
+     * The legal name the registry holds; null when no registry answered.
+     */
+    legalName: string | null;
+    /**
+     * The registered address the registry holds; null when no registry answered or it does not disclose one.
+     */
+    registeredAddress: string | null;
+    /**
+     * The registry that answered: vies for an EU VAT number, companies_house for a UK company number.
+     */
+    source: ('vies' | 'companies_house') | null;
+    /**
+     * Only when website was sent: what an ad reviewer would meet there; null when it could not be checked.
+     */
+    website?: {
+        verdict: 'ok' | 'platform_admin' | 'password_protected' | 'coming_soon' | 'unreachable';
+        platform: string | null;
+        suggestedWebsite: string | null;
+        industry: 'ecommerce' | null;
+    } | null;
+};
+
+export type ManagedDocumentUpload = {
+    /**
+     * PUT the file here with exactly contentType, within expiresIn seconds.
+     */
+    uploadUrl: string;
+    /**
+     * Send it as registrationDocumentKey or representativeIdDocumentKey once the PUT succeeded.
+     */
+    documentKey: string;
+    contentType: 'application/pdf' | 'image/jpeg' | 'image/png';
+    maxBytes: number;
+    expiresIn: number;
+};
+
+export type ManagedOwnerRequest = {
+    /**
+     * How many owners and billing admins were emailed; a person asked in the last day is skipped.
+     */
+    asked: number;
+};
+
 export type OpenedManagedAdAccount = {
     state: 'open';
     account: {
@@ -37698,6 +37743,247 @@ export type AnswerManagedBusinessInfoRequestResponses = {
 };
 
 export type AnswerManagedBusinessInfoRequestResponse = AnswerManagedBusinessInfoRequestResponses[keyof AnswerManagedBusinessInfoRequestResponses];
+
+export type LookupManagedAdsRegistryData = {
+    body: {
+        country: string;
+        vatId?: string;
+        /**
+         * UK only: the Companies House company number (8 digits, or 2 letters and 6 digits).
+         */
+        companyNumber?: string;
+        /**
+         * The website the ads will link to: checked as a reviewer meets it (an admin host, a password or "coming soon" page, a dead site).
+         */
+        website?: string;
+    };
+    path?: never;
+    query?: never;
+    url: '/ads/managed-registry-lookups';
+};
+
+export type LookupManagedAdsRegistryErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `invalid_resource_state`, `missing_required_field`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired. The WWW-Authenticate header says which.
+     *
+     * Error codes: `invalid_credentials`, `missing_credentials`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs.
+     *
+     * Error codes: `insufficient_permissions`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `endpoint_not_found`, `invalid_resource_state`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `invalid_resource_state`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or concurrency cap was reached. details.scope names it; retry after the Retry-After header.
+     *
+     * Error codes: `invalid_resource_state`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+};
+
+export type LookupManagedAdsRegistryError = LookupManagedAdsRegistryErrors[keyof LookupManagedAdsRegistryErrors];
+
+export type LookupManagedAdsRegistryResponses = {
+    /**
+     * Success
+     */
+    200: ManagedRegistryPrefill;
+};
+
+export type LookupManagedAdsRegistryResponse = LookupManagedAdsRegistryResponses[keyof LookupManagedAdsRegistryResponses];
+
+export type CreateManagedAdsDocumentUploadData = {
+    body: {
+        /**
+         * The file's type: PDF, JPEG or PNG.
+         */
+        contentType: 'application/pdf' | 'image/jpeg' | 'image/png';
+    };
+    path?: never;
+    query?: never;
+    url: '/ads/managed-document-uploads';
+};
+
+export type CreateManagedAdsDocumentUploadErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `invalid_resource_state`, `missing_required_field`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired. The WWW-Authenticate header says which.
+     *
+     * Error codes: `invalid_credentials`, `missing_credentials`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs.
+     *
+     * Error codes: `insufficient_permissions`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `endpoint_not_found`, `invalid_resource_state`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `invalid_resource_state`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or concurrency cap was reached. details.scope names it; retry after the Retry-After header.
+     *
+     * Error codes: `invalid_resource_state`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+};
+
+export type CreateManagedAdsDocumentUploadError = CreateManagedAdsDocumentUploadErrors[keyof CreateManagedAdsDocumentUploadErrors];
+
+export type CreateManagedAdsDocumentUploadResponses = {
+    /**
+     * Success
+     */
+    201: ManagedDocumentUpload;
+};
+
+export type CreateManagedAdsDocumentUploadResponse = CreateManagedAdsDocumentUploadResponses[keyof CreateManagedAdsDocumentUploadResponses];
+
+export type AskManagedAdsOwnersData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/ads/managed-owner-requests';
+};
+
+export type AskManagedAdsOwnersErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired. The WWW-Authenticate header says which.
+     *
+     * Error codes: `invalid_credentials`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs.
+     *
+     * Error codes: `insufficient_permissions`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `endpoint_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `invalid_resource_state`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or concurrency cap was reached. details.scope names it; retry after the Retry-After header.
+     *
+     * Error codes: `invalid_resource_state`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+};
+
+export type AskManagedAdsOwnersError = AskManagedAdsOwnersErrors[keyof AskManagedAdsOwnersErrors];
+
+export type AskManagedAdsOwnersResponses = {
+    /**
+     * Success
+     */
+    200: ManagedOwnerRequest;
+};
+
+export type AskManagedAdsOwnersResponse = AskManagedAdsOwnersResponses[keyof AskManagedAdsOwnersResponses];
 
 export type OpenManagedAdAccountData = {
     body: {
