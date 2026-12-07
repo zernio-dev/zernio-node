@@ -11591,6 +11591,20 @@ export type CreatorCampaign = {
     pendingParticipantCount: number;
     draftCounts: CampaignDraftCounts;
     sampleCounts: CampaignSampleCounts;
+    /**
+     * Which changes to `economics` a `PATCH` takes now. Returned when a single campaign is read or written, not in lists.
+     *
+     */
+    payTerms?: {
+        /**
+         * `open`: any change. `increase_only`: a creator joined, so only changes that pay creators more. `locked`: none.
+         */
+        state: 'open' | 'increase_only' | 'locked';
+        /**
+         * `joined` with `increase_only`. `started`, `earned` or `closed` with `locked`. Null while `open`.
+         */
+        reason: ('closed' | 'started' | 'earned' | 'joined') | null;
+    };
 };
 
 /**
@@ -11602,6 +11616,16 @@ export type status34 = 'draft' | 'active' | 'paused' | 'closed';
  * Same as economics.type.
  */
 export type type16 = 'cpm' | 'per_post' | 'pool' | 'retainer' | 'commission' | 'ad_performance';
+
+/**
+ * `open`: any change. `increase_only`: a creator joined, so only changes that pay creators more. `locked`: none.
+ */
+export type state = 'open' | 'increase_only' | 'locked';
+
+/**
+ * `joined` with `increase_only`. `started`, `earned` or `closed` with `locked`. Null while `open`.
+ */
+export type reason2 = 'closed' | 'started' | 'earned' | 'joined';
 
 export type CreatorCampaignAdResultFigures = {
     /**
@@ -19429,7 +19453,7 @@ export type ManagedAdAccountState = {
 /**
  * `requested` while it opens (see `waitingFor`), `open` once ads can run, `failed` when it could not be opened, `paused` while you paused it, `suspended` while the network disabled it, `settling` from a close until its final charge, `closed` after.
  */
-export type state = 'requested' | 'open' | 'failed' | 'paused' | 'suspended' | 'settling' | 'closed';
+export type state2 = 'requested' | 'open' | 'failed' | 'paused' | 'suspended' | 'settling' | 'closed';
 
 /**
  * While `requested`: `enrollment` (the workspace's application is not approved yet), `capacity` (the network has no room for a new account yet) or `provisioning` (being created, usually minutes). Null otherwise.
@@ -19608,7 +19632,7 @@ export type ManagedConversions = {
     reason?: string;
 };
 
-export type state2 = 'connected' | 'needs_tag' | 'not_connected';
+export type state3 = 'connected' | 'needs_tag' | 'not_connected';
 
 /**
  * The Merchant Center Zernio set up for a Google ad account by Zernio.
@@ -21065,7 +21089,7 @@ export type OpenedManagedAdAccount = {
     };
 };
 
-export type state3 = 'open' | 'requested';
+export type state4 = 'open' | 'requested';
 
 export type OpenHours = Array<{
     /**
@@ -27862,7 +27886,7 @@ export type WebhookPayloadAccountRateLimited = {
 
 export type event8 = 'account.rate_limited';
 
-export type reason2 = 'recipient_burst' | 'provider_rejection' | 'bounces' | 'daily_cap';
+export type reason3 = 'recipient_burst' | 'provider_rejection' | 'bounces' | 'daily_cap';
 
 /**
  * Webhook payload for account.recovered: a publish succeeded on an account account.restricted reported.
@@ -27906,7 +27930,7 @@ export type event9 = 'account.recovered';
 /**
  * `suspended`: banned or suspended by the platform. `restricted`: locked, restricted or blocked from posting. `verification_required`: the platform asks for an identity or security check. `auth_expired`: the login stopped working; reconnect.
  */
-export type reason3 = 'restricted' | 'suspended' | 'verification_required' | 'auth_expired';
+export type reason4 = 'restricted' | 'suspended' | 'verification_required' | 'auth_expired';
 
 /**
  * Webhook payload for account.restricted: the account failed its last three publishes with the same account-level error.
@@ -29038,7 +29062,7 @@ export type severity2 = 'warning' | 'critical';
 /**
  * Why it resolved, on `automation.alert.resolved` only.
  */
-export type reason4 = 'condition_cleared' | 'action_applied' | 'not_evaluated' | 'automation_changed' | 'automation_off';
+export type reason5 = 'condition_cleared' | 'action_applied' | 'not_evaluated' | 'automation_changed' | 'automation_off';
 
 /**
  * Webhook payload for the `automation.check.completed` event: one scheduled check of an automation finished.
@@ -29260,7 +29284,7 @@ export type WebhookPayloadBillingPublishingBlocked = {
 
 export type event29 = 'billing.publishing_blocked';
 
-export type reason5 = 'payment_failed' | 'no_payment_method' | 'invalid_billing_address';
+export type reason6 = 'payment_failed' | 'no_payment_method' | 'invalid_billing_address';
 
 export type WebhookPayloadBillingPublishingUnblocked = {
     /**
@@ -30024,7 +30048,7 @@ export type event42 = 'campaign_payout.payable' | 'campaign_payout.settled' | 'c
 /**
  * returned: Stripe refused the transfer. stale: it could not be confirmed with Stripe within 24 hours. reversed: Stripe reversed it after it was sent; the settlement is undone.
  */
-export type reason6 = 'returned' | 'stale' | 'reversed';
+export type reason7 = 'returned' | 'stale' | 'reversed';
 
 /**
  * Webhook payload for `campaign_sample.requested`, `campaign_sample.approved`,
@@ -34026,7 +34050,7 @@ export type event95 = 'whatsapp.contact.identity_changed';
 /**
  * Which Meta signal reported the change. `user_changed_number`: new phone number. `user_changed_user_id` and `user_id_update`: new BSUID.
  */
-export type reason7 = 'user_changed_number' | 'user_changed_user_id' | 'user_identity_changed' | 'user_id_update';
+export type reason8 = 'user_changed_number' | 'user_changed_user_id' | 'user_identity_changed' | 'user_id_update';
 
 /**
  * Webhook payload for the `whatsapp.template.category_updated` event.

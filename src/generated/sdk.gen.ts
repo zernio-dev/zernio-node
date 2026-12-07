@@ -28775,9 +28775,19 @@ export const getCreatorCampaign = <ThrowOnError extends boolean = false>(options
  * Update creator campaign
  * Updates any subset of the campaign's settings. An empty body answers 400.
  *
- * - The pay terms in `economics` (and with them the campaign type) lock once the campaign is launched; changing them after that answers 409.
- * - A live campaign's budget is raised with `POST /v1/creator-campaigns/{campaignId}/budget`, and `settlement` and most other settings still change here.
- * - To change pay, create a new campaign and invite or move creators to it.
+ * Pay terms in `economics` follow three states, shown in the campaign's `payTerms`:
+ *
+ * - **Open**: before the start date, before any earnings, with no creator joined or waiting for approval. Any change, up or down, and another pay model.
+ * - **Increase only**: once a creator joined. A change that could pay any creator less answers 409 `invalid_resource_state` with "Pay can only increase once a creator has joined. To lower it, relaunch the campaign." and `param` naming the field.
+ * - **Locked**: once a live campaign's start date passed (its first activation when no `startsAt` is set), anyone earned, or the campaign closed. Any change answers 409. A draft never locks by date.
+ *
+ * A raise of anything but the budget emails every creator who joined or waits for approval. Sending the current `economics` unchanged is not a change.
+ *
+ * Up means higher rates, amounts, percents, caps and budget; a removed cap; lower view or post thresholds; more engagement types; `organicViewsOnly` off; `attribution` widened from `code` to `code_or_link`; view bonuses paying at least as much at every view count.
+ *
+ * A campaign post cap made weekly at the same number or more is up too. A decrease: another pay model, `metric`, retainer `mode` or `period`; `link` to `code_or_link`; any change to a pool's `minViewsToQualify` or `organicViewsOnly`, since a pool splits a fixed sum; a raise combined with a cut.
+ *
+ * Raise a locked campaign's budget with `POST /v1/creator-campaigns/{campaignId}/budget`. To change locked pay, create a new campaign and invite or move creators to it.
  *
  */
 export const updateCreatorCampaign = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<UpdateCreatorCampaignData, ThrowOnError>) => {
@@ -28791,7 +28801,7 @@ export const updateCreatorCampaign = <ThrowOnError extends boolean = false>(opti
  * Raise creator campaign budget
  * Raises the budget of a campaign that is `draft`, `active` or `paused`.
  *
- * Only the budget changes. The pay terms stay as creators joined them, which `PATCH` refuses to change once the campaign is live.
+ * Only the budget changes. The pay terms stay as creators joined them; `PATCH` changes them only as `payTerms` allows.
  *
  * - The new `budgetCents` must be above the current budget, otherwise 400 `invalid_field_value`.
  * - When it is also above what the campaign has spent, `budgetExhaustedAt` is cleared and earnings that stopped at the old budget resume.
