@@ -4714,6 +4714,201 @@ export type AdVideoUploadJob = {
     }>;
 };
 
+export type ManagedAdReview = {
+    /**
+     * The Zernio ad id.
+     */
+    adId: string;
+    /**
+     * The ad's name.
+     */
+    name: string | null;
+    /**
+     * metaads or googleads.
+     */
+    platform: string;
+    /**
+     * The ad account by Zernio the ad is on.
+     */
+    managedAdAccountId: string;
+    /**
+     * The check's own status: pending, approved, rejected, or paused (a reviewer stopped an approved ad).
+     */
+    status: 'pending' | 'approved' | 'rejected' | 'paused';
+    /**
+     * Why the ad did not pass or was paused. Null otherwise.
+     */
+    reason: string | null;
+    /**
+     * Where the Zernio check stands: checking (minutes), staff_review (a person checks it, see expectedBy), passed, not_passed or paused. An ad that did not pass or was paused does not deliver and spends nothing.
+     */
+    stage: 'checking' | 'staff_review' | 'passed' | 'not_passed' | 'paused';
+    /**
+     * The sentence to show.
+     */
+    message: string;
+    /**
+     * With staff_review: when a person should have checked the ad (ISO 8601). Null otherwise.
+     */
+    expectedBy: string | null;
+    /**
+     * What the create asked for: active switches the ad on when the check passes; paused leaves it off. Null on older reviews.
+     */
+    requestedStatus: ('active' | 'paused') | null;
+    /**
+     * When the check started (ISO 8601).
+     */
+    createdAt: string;
+    /**
+     * When it was decided (ISO 8601). Null while pending.
+     */
+    decidedAt: string | null;
+    /**
+     * An edit of the ad waiting for its own check (pending) or refused (rejected); the ad keeps running the approved version. Null when none.
+     */
+    pendingChange: {
+        status: 'pending' | 'rejected';
+        reason: string | null;
+        submittedAt: string;
+    } | null;
+};
+
+export type ManagedAdsCapabilities = {
+    /**
+     * Meta special ad categories refused (400) on an ad account by Zernio.
+     */
+    unavailableSpecialAdCategories: Array<string>;
+    unavailableSpecialAdCategoriesMessage: string;
+    /**
+     * Countries an ad account by Zernio cannot target.
+     */
+    unavailableCountries: Array<{
+        code: string;
+        name: string;
+    }>;
+    /**
+     * Meta country groups that take in an unavailable country.
+     */
+    unavailableCountryGroups: Array<string>;
+    unavailableCountriesMessage: string;
+    unavailableCampaignTypes: Array<string>;
+    unavailableCampaignTypesMessage: string;
+    /**
+     * True: use the Merchant Center Zernio sets up for the account, not your own.
+     */
+    unavailableMerchantCenter: boolean;
+    reservedBuying: {
+        available: boolean;
+        message: string;
+    };
+    /**
+     * The kinds of ad changes the Zernio check reviews before they go live.
+     */
+    checkedChanges: Array<string>;
+};
+
+export type ManagedAdAccountPage = {
+    pageConnection: {
+        /**
+         * approved once ads can run as the Page; pending with the step left in nextAction; none until a Page is shared.
+         */
+        status: 'none' | 'pending' | 'approved' | 'failed';
+        pageId: string | null;
+        /**
+         * The Instagram account linked to the Page, when there is one.
+         */
+        instagramAccountId: string | null;
+        /**
+         * What a pending share waits for. Null otherwise.
+         */
+        waitingFor: ('facebook_permission' | 'business_settings_approval' | 'page_portfolio') | null;
+        /**
+         * The one step left for a pending share: reconnect_facebook (reconnect the Facebook account accountId), approve_in_business_settings or add_page_to_business_portfolio (open url), or create_business_portfolio (with the customer's consent, the sentence in consent, or in Meta at fallbackUrl). connect and request name the v1 operations that do it.
+         */
+        nextAction: ({
+            type: 'reconnect_facebook';
+            accountId: string;
+            connect: string;
+        } | {
+            type: 'approve_in_business_settings';
+            url: string;
+        } | {
+            type: 'add_page_to_business_portfolio';
+            url: string;
+        } | {
+            type: 'create_business_portfolio';
+            request: string;
+            consent: string;
+            fallbackUrl: string;
+        }) | null;
+        failureReason: string | null;
+        approvedAt: string | null;
+        checkedAt: string | null;
+        /**
+         * Zernio chose the Page (the only one connected, or the one the account posts as most) rather than you naming it.
+         */
+        pickedAutomatically: boolean;
+    };
+    /**
+     * The Facebook Pages connected on the account's profile that it may run as, with the connection (accountId) each comes through.
+     */
+    candidates: Array<{
+        pageId: string;
+        name: string | null;
+        accountId: string;
+    }>;
+    /**
+     * The Page Zernio would pick: the only one connected, or the one the profile posted as most in the last 90 days. Null when none is connected.
+     */
+    suggestedPageId: string | null;
+};
+
+export type ManagedMerchantCenter = {
+    /**
+     * Null until a Merchant Center is opened for the account.
+     */
+    merchantCenter: {
+        merchantId: string;
+        websiteUrl: string;
+        /**
+         * verify_website until Google sees the meta tag or DNS record; linking while the product feed and the ad account link finish; ready after.
+         */
+        status: 'verify_website' | 'linking' | 'ready';
+        /**
+         * The meta tag to put on the homepage, or the DNS TXT record, that proves the website is yours.
+         */
+        verification: {
+            metaTag: string | null;
+            dnsTxt: string | null;
+        };
+        feedUrl: string;
+        lastError: string | null;
+    } | null;
+};
+
+export type ManagedAppAuthorization = {
+    /**
+     * True when the app lists the ad account by Zernio under "Authorized ad account IDs" and Meta shows it to the account. A yes is kept for 10 minutes.
+     */
+    ready: boolean;
+    /**
+     * The numeric Meta app id.
+     */
+    appId: string;
+    /**
+     * The id to paste, without the act_ prefix.
+     */
+    adAccountId: string;
+    /**
+     * The app's Advanced settings in Meta for Developers.
+     */
+    settingsUrl: string;
+    /**
+     * What an admin of the app does in Meta when ready is false (Meta has no API for it).
+     */
+    steps: Array<string>;
+};
+
 export type AdAccountFinance = {
     currency: string;
     /**
@@ -6951,6 +7146,27 @@ export type WhatsAppFlowResponse = {
     raw: string | null;
     contentNotRetained?: boolean;
 };
+
+/**
+ * Zernio's shared WhatsApp sandbox number, one for every user, never billed and never counted among your numbers. Null where the sandbox is not configured.
+ */
+export type SharedWhatsAppSandbox = {
+    /**
+     * The shared sandbox number testers message.
+     */
+    phoneNumber: string;
+    /**
+     * The WhatsApp account to send from on the sandbox, as accountId of POST /v2/messages. Null until the sandbox account is provisioned.
+     */
+    accountId: string | null;
+    /**
+     * The only template the sandbox sends.
+     */
+    template: {
+        name: string;
+        language: string;
+    };
+} | null;
 
 export type RcsBrand = {
     id: string;
@@ -14374,6 +14590,25 @@ export type CompletedMediaUpload = {
     id: string;
     url: string;
     status: 'completed';
+};
+
+export type MediaUploadLink = {
+    id: string;
+    /**
+     * The Zernio page to open in a browser, where a person drops the files.
+     */
+    uploadUrl: string;
+    status: 'pending' | 'completed' | 'expired';
+    files: Array<{
+        type: 'image' | 'video' | 'document';
+        url: string;
+        filename: string;
+        size: number;
+        mimeType: string;
+    }>;
+    expiresAt: string;
+    createdAt: string;
+    completedAt: string | null;
 };
 
 export type ListedProfile = {
@@ -26973,6 +27208,173 @@ export type GetAdMediaResponses = {
 };
 
 export type GetAdMediaResponse = GetAdMediaResponses[keyof GetAdMediaResponses];
+
+export type ListManagedAdReviewsData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Rows per page, 1 to 100. Defaults to 50.
+         */
+        limit?: number;
+        /**
+         * pagination.nextCursor of the previous page, sent with the same query.
+         */
+        cursor?: string;
+    };
+    url: '/ads/managed-reviews';
+};
+
+export type ListManagedAdReviewsErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type ListManagedAdReviewsError = ListManagedAdReviewsErrors[keyof ListManagedAdReviewsErrors];
+
+export type ListManagedAdReviewsResponses = {
+    /**
+     * Success
+     */
+    200: {
+        data: Array<ManagedAdReview>;
+        pagination: {
+            /**
+             * Send it as cursor, with the same query, to read the next page; null on the last page. To go back, send again a cursor received earlier: it reads from that point. Cursors do not expire, except where the list says so (changedSince) and where a list relays a platform cursor the platform expires.
+             */
+            nextCursor: string | null;
+            hasMore: boolean;
+        };
+    };
+};
+
+export type ListManagedAdReviewsResponse = ListManagedAdReviewsResponses[keyof ListManagedAdReviewsResponses];
+
+export type GetManagedAdsCapabilitiesData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/ads/managed-capabilities';
+};
+
+export type GetManagedAdsCapabilitiesErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type GetManagedAdsCapabilitiesError = GetManagedAdsCapabilitiesErrors[keyof GetManagedAdsCapabilitiesErrors];
+
+export type GetManagedAdsCapabilitiesResponses = {
+    /**
+     * Success
+     */
+    200: ManagedAdsCapabilities;
+};
+
+export type GetManagedAdsCapabilitiesResponse = GetManagedAdsCapabilitiesResponses[keyof GetManagedAdsCapabilitiesResponses];
+
+export type GetManagedAdAccountPageData = {
+    body?: never;
+    path: {
+        /**
+         * The ad account by Zernio's id.
+         */
+        managedAdAccountId: string;
+    };
+    query?: never;
+    url: '/ads/managed-accounts/{managedAdAccountId}/page';
+};
+
+export type GetManagedAdAccountPageErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type GetManagedAdAccountPageError = GetManagedAdAccountPageErrors[keyof GetManagedAdAccountPageErrors];
+
+export type GetManagedAdAccountPageResponses = {
+    /**
+     * Success
+     */
+    200: ManagedAdAccountPage;
+};
+
+export type GetManagedAdAccountPageResponse = GetManagedAdAccountPageResponses[keyof GetManagedAdAccountPageResponses];
+
+export type GetManagedAdAccountMerchantCenterData = {
+    body?: never;
+    path: {
+        /**
+         * The ad account by Zernio's id.
+         */
+        managedAdAccountId: string;
+    };
+    query?: never;
+    url: '/ads/managed-accounts/{managedAdAccountId}/merchant-center';
+};
+
+export type GetManagedAdAccountMerchantCenterErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type GetManagedAdAccountMerchantCenterError = GetManagedAdAccountMerchantCenterErrors[keyof GetManagedAdAccountMerchantCenterErrors];
+
+export type GetManagedAdAccountMerchantCenterResponses = {
+    /**
+     * Success
+     */
+    200: ManagedMerchantCenter;
+};
+
+export type GetManagedAdAccountMerchantCenterResponse = GetManagedAdAccountMerchantCenterResponses[keyof GetManagedAdAccountMerchantCenterResponses];
+
+export type GetAdAccountAppAuthorizationData = {
+    body?: never;
+    path: {
+        /**
+         * The Zernio ad account id of the Meta ad account by Zernio.
+         */
+        adAccountId: string;
+        /**
+         * The numeric Meta app id.
+         */
+        appId: string;
+    };
+    query?: {
+        /**
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted).
+         */
+        connectionId?: string;
+    };
+    url: '/ad-accounts/{adAccountId}/app-authorizations/{appId}';
+};
+
+export type GetAdAccountAppAuthorizationErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type GetAdAccountAppAuthorizationError = GetAdAccountAppAuthorizationErrors[keyof GetAdAccountAppAuthorizationErrors];
+
+export type GetAdAccountAppAuthorizationResponses = {
+    /**
+     * Success
+     */
+    200: ManagedAppAuthorization;
+};
+
+export type GetAdAccountAppAuthorizationResponse = GetAdAccountAppAuthorizationResponses[keyof GetAdAccountAppAuthorizationResponses];
 
 export type ListAdAccountHighDemandPeriodsData = {
     body?: never;
@@ -41726,6 +42128,7 @@ export type ListPhoneNumbersResponses = {
             nextCursor: string | null;
             hasMore: boolean;
         };
+        sandbox: SharedWhatsAppSandbox;
     };
 };
 
@@ -58367,6 +58770,61 @@ export type CompleteMediaUploadResponses = {
 };
 
 export type CompleteMediaUploadResponse = CompleteMediaUploadResponses[keyof CompleteMediaUploadResponses];
+
+export type CreateMediaUploadLinkData = {
+    body?: never;
+    headers: {
+        'idempotency-key': string;
+    };
+    path?: never;
+    query?: never;
+    url: '/media/upload-links';
+};
+
+export type CreateMediaUploadLinkErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type CreateMediaUploadLinkError = CreateMediaUploadLinkErrors[keyof CreateMediaUploadLinkErrors];
+
+export type CreateMediaUploadLinkResponses = {
+    /**
+     * Success
+     */
+    201: MediaUploadLink;
+};
+
+export type CreateMediaUploadLinkResponse = CreateMediaUploadLinkResponses[keyof CreateMediaUploadLinkResponses];
+
+export type GetMediaUploadLinkData = {
+    body?: never;
+    path: {
+        uploadLinkId: string;
+    };
+    query?: never;
+    url: '/media/upload-links/{uploadLinkId}';
+};
+
+export type GetMediaUploadLinkErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type GetMediaUploadLinkError = GetMediaUploadLinkErrors[keyof GetMediaUploadLinkErrors];
+
+export type GetMediaUploadLinkResponses = {
+    /**
+     * Success
+     */
+    200: MediaUploadLink;
+};
+
+export type GetMediaUploadLinkResponse = GetMediaUploadLinkResponses[keyof GetMediaUploadLinkResponses];
 
 export type CreateMediaPreparationData = {
     body: {

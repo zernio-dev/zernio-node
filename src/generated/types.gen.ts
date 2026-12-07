@@ -4025,6 +4025,9 @@ export type AmazonSponsoredDisplayAdData = AmazonSponsoredDisplayCampaignData & 
     targets?: Array<{
         expression: Array<{
             type: string;
+            /**
+             * A string for a single-value clause, or the nested `{ type, value }` clauses of an audience clause (`views`, `purchases`, `audience`).
+             */
             value?: (string | Array<{
     type: string;
     value?: string;
