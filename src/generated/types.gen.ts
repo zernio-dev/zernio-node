@@ -85070,6 +85070,10 @@ export type ListManagedAdReviewsResponse = ({
     createdAt: string;
     decidedAt: (string) | null;
     /**
+     * What the create asked for: `active` switches the ad on when the Zernio check passes; `paused` ("Create as paused") leaves it off. Null on older reviews.
+     */
+    requestedStatus?: ('active' | 'paused') | null;
+    /**
      * An edit of the ad waiting for its own check (`pending`) or refused (`rejected`). Null when none.
      */
     pendingChange: {
@@ -85277,7 +85281,7 @@ export type GetAdBudgetResponse = ({
      */
     conversions: (ManagedConversions | null);
     /**
-     * Zernio is switching the account back on (`switching_on`: paused for the balance, now above `resumesAboveCents`) or off (`switching_off`: the balance is at or under `runsAboveCents`). Set until the network confirms, a minute at most; read the budget again until it is null.
+     * Zernio is switching the account back on (`switching_on`: paused for the balance, now above `resumesAboveCents`) or off (`switching_off`: while its pause call runs). Set until the network confirms, a minute at most; read the budget again until it is null.
      */
     transition: ('switching_on' | 'switching_off') | null;
 } & ManagedAdAccountState)>;
