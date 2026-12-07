@@ -4244,6 +4244,7 @@ export type AdAudienceRequest = {
     description?: string;
     type: 'customer_list';
     dataSource?: 'first_party' | 'partner_provided' | 'both';
+    retentionDays?: unknown;
 } | {
     name: string;
     description?: string;
