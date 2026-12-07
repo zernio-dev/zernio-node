@@ -5371,6 +5371,41 @@ export type ManagedAppAuthorization = {
     steps: Array<string>;
 };
 
+export type ManagedAdAccount = {
+    /**
+     * The ad account by Zernio's id.
+     */
+    id: string;
+    /**
+     * The ads connection of the account (the connectionId of other ad account operations), not its adAccountId. Null until the account is open.
+     */
+    accountId: string | null;
+    platform: 'metaads' | 'googleads';
+    /**
+     * The ad account id on the network. Null until it is created.
+     */
+    platformAdAccountId: string | null;
+    /**
+     * The account's internal status. Read state for what to show.
+     */
+    status: 'requested' | 'provisioning' | 'active' | 'paused_budget' | 'paused_policy' | 'paused_customer' | 'suspended' | 'settling' | 'closed' | 'failed';
+    /**
+     * Your own monthly spend cap on the account, in USD cents. Null when none.
+     */
+    monthlyCapCents: number | null;
+    state: 'requested' | 'open' | 'failed' | 'paused' | 'suspended' | 'settling' | 'closed';
+    waitingFor: ('enrollment' | 'capacity' | 'provisioning') | null;
+    reason: string | null;
+    message: string | null;
+    takingLonger: boolean;
+    platformStatus: string | null;
+    settlesAt: string | null;
+    closesUnusedAt: string | null;
+    canKeep: boolean;
+    canPause: boolean;
+    canResume: boolean;
+};
+
 export type AdAccountFinance = {
     currency: string;
     /**
@@ -10863,6 +10898,19 @@ export type BalanceTopUpPayment = {
     chargedCents: number;
     totalCents: number;
     [key: string]: unknown | string | ('succeeded' | 'processing' | 'requires_action') | (string | null) | number;
+};
+
+export type BalanceHostedTopUp = {
+    topupId: string;
+    /**
+     * credited: the balance has the money. paid: charged, credit still landing. processing: not paid yet or the bank has not answered. Send the same body again to read it.
+     */
+    status: 'credited' | 'paid' | 'processing' | 'requires_action';
+    /**
+     * Stripe's page to pay on. Null once credited, or while the invoice is still being made.
+     */
+    pageUrl: string | null;
+    [key: string]: unknown | string | ('credited' | 'paid' | 'processing' | 'requires_action') | (string | null);
 };
 
 export type BalanceTopUpPreview = {
@@ -44070,6 +44118,111 @@ export type GetAdAccountAppAuthorizationResponses = {
 };
 
 export type GetAdAccountAppAuthorizationResponse = GetAdAccountAppAuthorizationResponses[keyof GetAdAccountAppAuthorizationResponses];
+
+export type SetAdAccountMonthlyCapData = {
+    body: {
+        /**
+         * The cap in USD cents ($1 to $1,000,000), or null to remove it.
+         */
+        monthlyCapCents: number | null;
+    };
+    headers: {
+        'idempotency-key': string;
+    };
+    path: {
+        /**
+         * The Zernio ad account id.
+         */
+        adAccountId: string;
+    };
+    query?: {
+        /**
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted).
+         */
+        connectionId?: string;
+    };
+    url: '/ad-accounts/{adAccountId}/monthly-cap';
+};
+
+export type SetAdAccountMonthlyCapErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `invalid_resource_state`, `missing_required_field`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired. The WWW-Authenticate header says which.
+     *
+     * Error codes: `invalid_credentials`, `missing_credentials`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs.
+     *
+     * Error codes: `insufficient_permissions`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `endpoint_not_found`, `invalid_resource_state`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`.
+     */
+    409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_field_value`, `platform_api_error`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or concurrency cap was reached. details.scope names it; retry after the Retry-After header.
+     *
+     * Error codes: `invalid_resource_state`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+};
+
+export type SetAdAccountMonthlyCapError = SetAdAccountMonthlyCapErrors[keyof SetAdAccountMonthlyCapErrors];
+
+export type SetAdAccountMonthlyCapResponses = {
+    /**
+     * Success
+     */
+    200: ManagedAdAccount;
+};
+
+export type SetAdAccountMonthlyCapResponse = SetAdAccountMonthlyCapResponses[keyof SetAdAccountMonthlyCapResponses];
 
 export type ListAdAccountHighDemandPeriodsData = {
     body?: never;
@@ -101874,6 +102027,91 @@ export type CreateBalanceTopUpResponses = {
 };
 
 export type CreateBalanceTopUpResponse = CreateBalanceTopUpResponses[keyof CreateBalanceTopUpResponses];
+
+export type CreateBalanceHostedTopUpData = {
+    body: {
+        fundingKey: string;
+        amountCents: number;
+        expectedTotalCents: number;
+    };
+    path?: never;
+    query?: never;
+    url: '/balance/hosted-top-ups';
+};
+
+export type CreateBalanceHostedTopUpErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `billing_address_required`, `invalid_billing_address`, `invalid_field_value`, `invalid_json_body`, `invalid_resource_state`, `missing_required_field`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired. The WWW-Authenticate header says which.
+     *
+     * Error codes: `invalid_credentials`, `missing_credentials`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `card_declined`, `invalid_resource_state`, `payment_method_required`, `payment_required`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs.
+     *
+     * Error codes: `insufficient_permissions`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `invalid_resource_state`, `resource_not_found`, `user_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `balance_billing_required`, `funding_bonus_changed`, `hosted_payment_credited`, `invalid_field_value`, `invalid_resource_state`.
+     */
+    409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `idempotency_conflict`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or concurrency cap was reached. details.scope names it; retry after the Retry-After header.
+     *
+     * Error codes: `invalid_resource_state`, `payment_attempts_limited`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+};
+
+export type CreateBalanceHostedTopUpError = CreateBalanceHostedTopUpErrors[keyof CreateBalanceHostedTopUpErrors];
+
+export type CreateBalanceHostedTopUpResponses = {
+    /**
+     * Success
+     */
+    200: BalanceHostedTopUp;
+};
+
+export type CreateBalanceHostedTopUpResponse = CreateBalanceHostedTopUpResponses[keyof CreateBalanceHostedTopUpResponses];
 
 export type PreviewBalanceTopUpData = {
     body: {
