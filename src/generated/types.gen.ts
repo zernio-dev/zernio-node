@@ -11123,6 +11123,10 @@ export type ConversionEvent = {
     platformData?: {
         [key: string]: unknown;
     };
+    /**
+     * The AI agent behind the event. Stored with the event; see EventAgent for what each destination receives.
+     */
+    agent?: (EventAgent);
 };
 
 /**
@@ -14388,6 +14392,65 @@ export type quotaScope = 'DEVELOPER' | 'ACCOUNT';
  * Zernio Google Ads burst-limit 429 only (never set alongside `quotaExhausted`). `account` is the limit of 15 requests per minute per connected Google Ads account; `user` is the ceiling of 120 requests per minute per Zernio user across all their Google Ads accounts. Both clear within a minute.
  */
 export type budgetScope = 'account' | 'user';
+
+/**
+ * The AI agent behind a conversion: one that converted itself (`involvement: executed`, such as an agentic checkout or an agent browsing for its user) or an assistant that sent the buyer (`referred`, a human conversion with an assistant touch).
+ *
+ * What each destination receives, for an executed agent only:
+ *
+ * - Meta: `custom_data.agent_name`, `agent_protocol` and `agent_verified`. With no `actionSource`, `action_source` is `chat` for the acp, ucp, shopify_agentic, copilot_checkout and perplexity_buy protocols and `website` for browser.
+ * - Custom endpoint: an `agent` object with `agent_name`, `agent_protocol` and `agent_verified`. Klaviyo, Attentive and Mailchimp: the same three event properties. HubSpot and Salesforce: an `Agent` line on the logged activity.
+ * - Google, Microsoft, LinkedIn, TikTok, OpenAI Ads and the other ad platforms: nothing, since their APIs have no agent field.
+ *
+ */
+export type EventAgent = {
+    /**
+     * The assistant or agent product. `other` for anything else, named in `vendor`.
+     */
+    name: 'chatgpt' | 'claude' | 'perplexity' | 'gemini' | 'copilot' | 'meta_ai' | 'grok' | 'deepseek' | 'other';
+    /**
+     * The company or product as you know it, e.g. openai, anthropic, Comet.
+     */
+    vendor?: string;
+    /**
+     * How the agent reached you: Agentic Commerce Protocol (acp), Universal Commerce Protocol (ucp), a Shopify AI channel order (shopify_agentic), Copilot Checkout, Perplexity buying, an MCP tool call, a business messaging agent, or an agent driving a browser on your site.
+     */
+    protocol?: 'acp' | 'ucp' | 'shopify_agentic' | 'copilot_checkout' | 'perplexity_buy' | 'mcp' | 'business_agent' | 'browser';
+    /**
+     * Defaults to executed when `protocol` is given, else referred.
+     */
+    involvement?: 'executed' | 'referred';
+    /**
+     * Set only by Zernio, after checking a Web Bot Auth or Visa Trusted Agent Protocol signature. A value sent through the API is stored as false.
+     */
+    verified?: boolean;
+    verificationMethod?: 'web_bot_auth' | 'visa_tap' | 'user_agent' | 'declared';
+    /**
+     * The agent's session, checkout or conversation id.
+     */
+    sessionId?: string;
+    /**
+     * The agent's run id, when it has one apart from the session.
+     */
+    runId?: string;
+};
+
+/**
+ * The assistant or agent product. `other` for anything else, named in `vendor`.
+ */
+export type name = 'chatgpt' | 'claude' | 'perplexity' | 'gemini' | 'copilot' | 'meta_ai' | 'grok' | 'deepseek' | 'other';
+
+/**
+ * How the agent reached you: Agentic Commerce Protocol (acp), Universal Commerce Protocol (ucp), a Shopify AI channel order (shopify_agentic), Copilot Checkout, Perplexity buying, an MCP tool call, a business messaging agent, or an agent driving a browser on your site.
+ */
+export type protocol = 'acp' | 'ucp' | 'shopify_agentic' | 'copilot_checkout' | 'perplexity_buy' | 'mcp' | 'business_agent' | 'browser';
+
+/**
+ * Defaults to executed when `protocol` is given, else referred.
+ */
+export type involvement = 'executed' | 'referred';
+
+export type verificationMethod = 'web_bot_auth' | 'visa_tap' | 'user_agent' | 'declared';
 
 /**
  * One event that reached an event automation.
@@ -91989,7 +92052,7 @@ export type GetConversionPathsResponse = ({
     toDate: string;
     paths: Array<{
         /**
-         * Each touch as its kind, or `kind:platform` when it named a campaign.
+         * Each touch as its kind, `kind:platform` when it named a campaign, or `ai_assistant:<assistant>` for a visit an AI assistant sent (`ai_assistant:chatgpt`).
          */
         steps?: Array<(string)>;
         conversions?: number;
@@ -92655,6 +92718,28 @@ export type GetEventsOverviewDailyResponse = ({
              * The value of those conversions in the currency of `totals`.
              */
             value?: number;
+        }>;
+        /**
+         * The conversions an AI assistant sent people to (a visit tagged `utm_source=chatgpt.com` or coming from perplexity.ai, claude.ai...), per assistant, most first, with the credit it gets under each credit model. A conversion with an assistant touch counts here even when the assistant was its only touch.
+         */
+        assistants?: Array<{
+            /**
+             * chatgpt, claude, perplexity, gemini, copilot, meta_ai, grok, deepseek, mistral, you, phind or poe; `unknown` for an assistant touch that named none.
+             */
+            assistant?: string;
+            /**
+             * The conversions it touched.
+             */
+            conversions?: number;
+            /**
+             * Per credit model (first_touch, last_non_direct, linear, position_based, time_decay, w_shaped), its share of the conversions (summed, so fractional) and of their value in the currency of `totals`. A model where it got no share is absent.
+             */
+            credit?: {
+                [key: string]: {
+                    conversions?: number;
+                    value?: number;
+                };
+            };
         }>;
     };
     /**
