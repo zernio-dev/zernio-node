@@ -1133,6 +1133,15 @@ export function createNamespaces(transport: Transport<OperationId>) {
       getVerification: (options: OperationInput<T.GetVerificationData>) => transport.send<T.GetVerificationResponse>('getVerification', options),
       createVerificationCheck: (options: OperationInput<T.CreateVerificationCheckData>) => transport.send<T.CreateVerificationCheckResponse>('createVerificationCheck', options),
     },
+    workspaces: {
+      listWorkspaces: (options?: OperationInput<T.ListWorkspacesData>) => transport.send<T.ListWorkspacesResponse>('listWorkspaces', options),
+      listWorkspacesAll: (options?: OperationInput<T.ListWorkspacesData>) => transport.paginate<T.ListWorkspacesResponse>('listWorkspaces', options),
+      createWorkspace: (options: OperationInput<T.CreateWorkspaceData>) => transport.send<T.CreateWorkspaceResponse>('createWorkspace', options),
+      getWorkspace: (options: OperationInput<T.GetWorkspaceData>) => transport.send<T.GetWorkspaceResponse>('getWorkspace', options),
+      updateWorkspace: (options: OperationInput<T.UpdateWorkspaceData>) => transport.send<T.UpdateWorkspaceResponse>('updateWorkspace', options),
+      deleteWorkspace: (options: OperationInput<T.DeleteWorkspaceData>) => transport.send<T.DeleteWorkspaceResponse>('deleteWorkspace', options),
+      createWorkspaceApiKey: (options: OperationInput<T.CreateWorkspaceApiKeyData>) => transport.send<T.CreateWorkspaceApiKeyResponse>('createWorkspaceApiKey', options),
+    },
     jobs: {
       getJob: (options: OperationInput<T.GetJobData>) => transport.send<T.GetJobResponse>('getJob', options),
     },

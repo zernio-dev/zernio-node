@@ -10769,6 +10769,19 @@ export type VerificationCheck = {
     valid: boolean;
 };
 
+export type Workspace = {
+    id: string;
+    name: string;
+    personal: boolean;
+    role: 'owner' | 'admin' | 'billing_admin' | 'member' | 'viewer' | 'approver';
+    createdAt: string;
+    deletionScheduledAt: string | null;
+    billing?: {
+        setUp: boolean;
+        setupUrl: string | null;
+    };
+};
+
 export type MediaItem = {
     type?: 'image' | 'video' | 'gif' | 'document';
     url: string;
@@ -57284,6 +57297,206 @@ export type CreateVerificationCheckResponses = {
 };
 
 export type CreateVerificationCheckResponse = CreateVerificationCheckResponses[keyof CreateVerificationCheckResponses];
+
+export type ListWorkspacesData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Rows per page, 1 to 100. Defaults to 50.
+         */
+        limit?: number;
+        /**
+         * pagination.nextCursor of the previous page, sent with the same query.
+         */
+        cursor?: string;
+    };
+    url: '/workspaces';
+};
+
+export type ListWorkspacesErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type ListWorkspacesError = ListWorkspacesErrors[keyof ListWorkspacesErrors];
+
+export type ListWorkspacesResponses = {
+    /**
+     * Success
+     */
+    200: {
+        data: Array<Workspace>;
+        pagination: {
+            /**
+             * Send it as cursor, with the same query, to read the next page; null on the last page. To go back, send again a cursor received earlier: it reads from that point. Cursors do not expire, except where the list says so (changedSince) and where a list relays a platform cursor the platform expires.
+             */
+            nextCursor: string | null;
+            hasMore: boolean;
+        };
+    };
+};
+
+export type ListWorkspacesResponse = ListWorkspacesResponses[keyof ListWorkspacesResponses];
+
+export type CreateWorkspaceData = {
+    body: {
+        name: string;
+    };
+    headers: {
+        'idempotency-key': string;
+    };
+    path?: never;
+    query?: never;
+    url: '/workspaces';
+};
+
+export type CreateWorkspaceErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type CreateWorkspaceError = CreateWorkspaceErrors[keyof CreateWorkspaceErrors];
+
+export type CreateWorkspaceResponses = {
+    /**
+     * Success
+     */
+    201: Workspace;
+};
+
+export type CreateWorkspaceResponse = CreateWorkspaceResponses[keyof CreateWorkspaceResponses];
+
+export type DeleteWorkspaceData = {
+    body?: never;
+    headers: {
+        'idempotency-key': string;
+    };
+    path: {
+        workspaceId: string;
+    };
+    query?: {
+        /**
+         * A billed workspace you own that receives the balance left in this one.
+         */
+        moveBalanceTo?: string;
+        /**
+         * true leaves the balance to be written off when the workspace is deleted.
+         */
+        forfeitBalance?: boolean;
+    };
+    url: '/workspaces/{workspaceId}';
+};
+
+export type DeleteWorkspaceErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type DeleteWorkspaceError = DeleteWorkspaceErrors[keyof DeleteWorkspaceErrors];
+
+export type DeleteWorkspaceResponses = {
+    /**
+     * Success
+     */
+    200: Workspace;
+};
+
+export type DeleteWorkspaceResponse = DeleteWorkspaceResponses[keyof DeleteWorkspaceResponses];
+
+export type GetWorkspaceData = {
+    body?: never;
+    path: {
+        workspaceId: string;
+    };
+    query?: never;
+    url: '/workspaces/{workspaceId}';
+};
+
+export type GetWorkspaceErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type GetWorkspaceError = GetWorkspaceErrors[keyof GetWorkspaceErrors];
+
+export type GetWorkspaceResponses = {
+    /**
+     * Success
+     */
+    200: Workspace;
+};
+
+export type GetWorkspaceResponse = GetWorkspaceResponses[keyof GetWorkspaceResponses];
+
+export type UpdateWorkspaceData = {
+    body: {
+        name: string;
+    };
+    path: {
+        workspaceId: string;
+    };
+    query?: never;
+    url: '/workspaces/{workspaceId}';
+};
+
+export type UpdateWorkspaceErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type UpdateWorkspaceError = UpdateWorkspaceErrors[keyof UpdateWorkspaceErrors];
+
+export type UpdateWorkspaceResponses = {
+    /**
+     * Success
+     */
+    200: Workspace;
+};
+
+export type UpdateWorkspaceResponse = UpdateWorkspaceResponses[keyof UpdateWorkspaceResponses];
+
+export type CreateWorkspaceApiKeyData = {
+    body: {
+        name: string;
+        permission?: 'read-write' | 'read';
+        expiresIn?: number;
+        disabledResourceGroups?: Array<'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'calendar' | 'files' | 'creator_campaigns' | 'money'>;
+    };
+    path: {
+        workspaceId: string;
+    };
+    query?: never;
+    url: '/workspaces/{workspaceId}/api-keys';
+};
+
+export type CreateWorkspaceApiKeyErrors = {
+    /**
+     * Error
+     */
+    default: _Error;
+};
+
+export type CreateWorkspaceApiKeyError = CreateWorkspaceApiKeyErrors[keyof CreateWorkspaceApiKeyErrors];
+
+export type CreateWorkspaceApiKeyResponses = {
+    /**
+     * Success
+     */
+    201: CreatedApiKey;
+};
+
+export type CreateWorkspaceApiKeyResponse = CreateWorkspaceApiKeyResponses[keyof CreateWorkspaceApiKeyResponses];
 
 export type ListPostsData = {
     body?: never;
