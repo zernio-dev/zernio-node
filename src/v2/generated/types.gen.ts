@@ -54171,7 +54171,12 @@ export type ConfirmAdChangeResponses = {
 export type ConfirmAdChangeResponse = ConfirmAdChangeResponses[keyof ConfirmAdChangeResponses];
 
 export type RestageAdChangeData = {
-    body?: never;
+    body: {
+        /**
+         * True to stage again a failed change that may have made objects on the ad network, after a 409 with param acknowledge that listed them in details.leftBehind or said its outcome is unknown. Check the ad account first: confirming the new change makes them a second time.
+         */
+        acknowledge?: boolean;
+    };
     path: {
         changeId: string;
     };
@@ -54183,7 +54188,7 @@ export type RestageAdChangeErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `staging_not_supported`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
