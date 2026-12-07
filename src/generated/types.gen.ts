@@ -59,7 +59,7 @@ export type attribution = 'publish' | 'received';
 export type AccountsListResponse = {
     accounts: Array<ListedAccount>;
     /**
-     * Whether user has analytics add-on access
+     * Whether user has analytics access
      */
     hasAnalyticsAccess: boolean;
     /**
@@ -167,6 +167,13 @@ export type AccountWithFollowerStats = SocialAccount & {
 };
 
 export type Ad = {
+    /**
+     * The ad id, on single-ad responses (create, boost, update and GET /v1/ads/{adId}).
+     */
+    id?: string;
+    /**
+     * The ad id, on list responses (GET /v1/ads, the ad nodes of GET /v1/ads/tree).
+     */
     _id?: string;
     name?: string;
     platform?: 'facebook' | 'instagram' | 'tiktok' | 'linkedin' | 'pinterest' | 'google' | 'twitter' | 'openai' | 'reddit' | 'microsoft' | 'amazon';
@@ -471,9 +478,9 @@ export type Ad = {
          */
         thumbnailUrl?: (string) | null;
         /**
-         * Alternative image URL
+         * Alternative image URL. Null on a Meta creative that has no direct image.
          */
-        imageUrl?: string;
+        imageUrl?: (string) | null;
         /**
          * Google Display only. Resource name of the landscape marketing image asset (`creative.imageUrl`), for example customers/1234567890/assets/123. Set at creation and updated when PUT /v1/ads/{adId} replaces `creative.imageUrl`; replacing only `creative.squareImageUrl` leaves it unchanged.
          */
@@ -667,9 +674,9 @@ export type Ad = {
          */
         servingHoldReasons?: Array<(string)>;
         /**
-         * Ad copy/text
+         * Ad copy/text. Null on a Meta creative with no copy.
          */
-        body?: string;
+        body?: (string) | null;
         /**
          * Google Ads headline
          */
@@ -678,6 +685,27 @@ export type Ad = {
          * Google Ads description
          */
         googleDescription?: string;
+        /**
+         * Google responsive search ads only. Every headline text, in order. Null when the ad has one headline or fewer.
+         */
+        googleHeadlines?: Array<(string)> | null;
+        /**
+         * Google responsive search ads only. Every description text, in order. Null when the ad has one description or fewer.
+         */
+        googleDescriptions?: Array<(string)> | null;
+        /**
+         * Meta only. The ad creative id as Meta returned it; same value as `creativeId`.
+         */
+        id?: string;
+        /**
+         * Meta only. The ad creative name as Meta returned it.
+         */
+        name?: string;
+        /**
+         * Meta only, sent only by GET /v1/ads and GET /v1/ads/{adId}. Internal fingerprints of the ad copy, used to match comments to the ad. Do not rely on it: it may be removed.
+         * @deprecated
+         */
+        bodyFingerprints?: Array<(string)>;
         /**
          * Google only. YouTube video ids behind a Video campaign ad (video and responsive video ads) or a Demand Gen video ad, same id as `youtubeVideoId` on Performance Max asset groups. When the ad has no image, `thumbnailUrl` is the first video's YouTube thumbnail. Absent on ads without a video.
          */
@@ -716,6 +744,132 @@ export type Ad = {
     rejectionReason?: string;
     createdAt?: string;
     updatedAt?: string;
+    /**
+     * The Zernio user that owns the ad.
+     */
+    userId?: string;
+    /**
+     * The connected account the ad was created or synced through: the posting account for ads created with POST /v1/ads/create or /v1/ads/boost, the ads account for synced ones.
+     */
+    accountId?: string;
+    /**
+     * Boosted Zernio posts only. The post id; on GET /v1/ads/{adId} the post itself (`_id`, `content`, `mediaItems`), or null when that post no longer exists.
+     */
+    postId?: (string | {
+    _id?: string;
+    mediaItems?: Array<{
+        [key: string]: unknown;
+    }>;
+    /**
+     * null when the post content is no longer retained (`contentNotRetained`).
+     */
+    content?: (string) | null;
+    contentNotRetained?: boolean;
+} | null);
+    /**
+     * Boosted ads only. The platform id of the boosted post.
+     */
+    platformPostId?: string;
+    /**
+     * The workflow bound to a Meta messaging ad.
+     */
+    workflowId?: string;
+    /**
+     * The raw platform status the delivery `status` was derived from (e.g. Meta `effective_status`).
+     */
+    platformStatus?: string;
+    /**
+     * The raw platform status of the parent campaign.
+     */
+    platformCampaignStatus?: string;
+    /**
+     * The platform issues reported on the parent campaign (Meta `issues_info`).
+     */
+    campaignIssuesInfo?: Array<{
+        [key: string]: unknown;
+    }>;
+    /**
+     * Google campaign channel type (e.g. SEARCH, PERFORMANCE_MAX).
+     */
+    advertisingChannelType?: string;
+    /**
+     * TikTok Smart+ campaign.
+     */
+    isSmartPlus?: boolean;
+    /**
+     * The parent campaign budget, when the budget lives at campaign level.
+     */
+    campaignBudget?: {
+        amount?: number;
+        type?: 'daily' | 'lifetime';
+    };
+    /**
+     * The parent ad set budget, when the budget lives at ad set level.
+     */
+    adSetBudget?: {
+        amount?: number;
+        type?: 'daily' | 'lifetime';
+    };
+    /**
+     * Where the budget lives.
+     */
+    budgetLevel?: 'campaign' | 'adset';
+    /**
+     * Meta budget scheduling is on for the campaign.
+     */
+    isBudgetScheduleEnabled?: boolean;
+    /**
+     * Currency of the ad account, as an ISO 4217 code.
+     */
+    currency?: string;
+    /**
+     * The `tracking` the ad was created with.
+     */
+    tracking?: {
+        pixelId?: string;
+        urlTags?: Array<{
+            key?: string;
+            value?: string;
+        }>;
+        zernioTag?: boolean;
+    };
+    /**
+     * Meta learning phase of the parent ad set.
+     */
+    adSetLearning?: {
+        status?: string;
+        lastSigEditAt?: string;
+        checkedAt?: string;
+    };
+    /**
+     * When the ad was last synced from the platform.
+     */
+    lastSyncedAt?: string;
+    /**
+     * Internal sync bookkeeping, sent only by GET /v1/ads and GET /v1/ads/{adId}. Do not rely on it: it may be removed.
+     * @deprecated
+     */
+    initialBackfillCounted?: boolean;
+    /**
+     * Internal sync bookkeeping, sent only by GET /v1/ads and GET /v1/ads/{adId}. Do not rely on it: it may be removed.
+     * @deprecated
+     */
+    nextSyncDueAt?: string;
+    /**
+     * Internal sync bookkeeping, sent only by GET /v1/ads and GET /v1/ads/{adId}. Do not rely on it: it may be removed.
+     * @deprecated
+     */
+    adsSyncFailureCount?: number;
+    /**
+     * Internal sync bookkeeping, sent only by GET /v1/ads and GET /v1/ads/{adId}. Do not rely on it: it may be removed.
+     * @deprecated
+     */
+    deletionCheckCount?: number;
+    /**
+     * Internal sync bookkeeping, sent only by GET /v1/ads and GET /v1/ads/{adId}, present only after a failed sync. Do not rely on it: it may be removed.
+     * @deprecated
+     */
+    lastAdsSyncError?: string;
 };
 
 export type platform = 'facebook' | 'instagram' | 'tiktok' | 'linkedin' | 'pinterest' | 'google' | 'twitter' | 'openai' | 'reddit' | 'microsoft' | 'amazon';
@@ -753,6 +907,11 @@ export type type = 'daily' | 'lifetime';
  * object_story_spec.template_data.format_option, from catalogFormat.
  */
 export type format = 'single_image' | 'carousel_images_multi_items' | 'carousel_images_single_item' | 'carousel_slideshows';
+
+/**
+ * Where the budget lives.
+ */
+export type budgetLevel = 'campaign' | 'adset';
 
 export type AdAccountMetricsResponse = {
     /**
@@ -1039,14 +1198,23 @@ export type AdCampaign = {
      * Special ad categories declared when Zernio created the campaign, read from the ad that created it (its earliest ad), e.g. ["HOUSING"]. Absent when none was declared or the campaign was created outside Zernio.
      */
     specialAdCategories?: Array<(string)>;
-    earliestAd?: string;
-    latestAd?: string;
+    /**
+     * Only on a campaign with no ads (`includeEmpty`): its `platformCampaignId`.
+     */
+    _id?: string;
+    /**
+     * Only on a campaign with no ads (`includeEmpty`): the normalized goal of its Meta objective, when it maps to one.
+     */
+    goal?: string;
+    /**
+     * Creation time of the oldest ad in the campaign. On a campaign with no ads (`includeEmpty`), the campaign creation time on the platform, or null when the platform reports none.
+     */
+    earliestAd?: (string) | null;
+    /**
+     * Creation time of the newest ad in the campaign. On a campaign with no ads (`includeEmpty`), the campaign creation time on the platform, or null when the platform reports none.
+     */
+    latestAd?: (string) | null;
 };
-
-/**
- * Canonical CBO/ABO indicator. See AdTreeCampaign.budgetLevel.
- */
-export type budgetLevel = 'campaign' | 'adset';
 
 export type AdCampaignBudget = AdBudget & {
     /**
@@ -1625,7 +1793,7 @@ export type AdMetrics = {
      * - **Meta and TikTok fallback:** on a transient platform error the value temporarily falls back to a sum of per-day reach, which overcounts people reached on multiple days or by multiple child ads.
      * - **Not additive (Meta and TikTok):** because reach is de-duplicated, neither daily values nor child nodes sum to the range total.
      * - **LinkedIn:** the campaign's `approximateMemberReach`, de-duplicated by LinkedIn per day and summed over the range here, so it overcounts members reached on more than one day. LinkedIn withholds it below its audience privacy threshold, where it reads 0.
-     * - **Google, X, Pinterest and OpenAI:** 0 (reach not synced).
+     * - **Google, X, Pinterest, Reddit and OpenAI:** 0 (reach not synced).
      *
      * Frequency (impressions / reach) is only meaningful for Meta and TikTok.
      *
@@ -1653,6 +1821,7 @@ export type AdMetrics = {
      * - X and LinkedIn: their reported website/lead conversions (added 2026-07).
      * - Reddit: key conversions (`key_conversion_total_count`, added 2026-10-23; older days read 0).
      * - OpenAI: goal conversions (`conversions`, 30-day click and 1-day view attribution, added 2026-11-22; older days read 0 until re-synced).
+     * - Microsoft Ads: `ConversionsQualified`, the goals with "Include in Conversions" on. The other goals count only in `allConversions`.
      *
      * Meta uses the optimization goal's result: LEAD_GENERATION and QUALITY_LEAD = leads, CONVERSATIONS = messaging conversations started, APP_INSTALLS = installs, LANDING_PAGE_VIEWS = landing page views, LINK_CLICKS = link clicks, THRUPLAY = ThruPlays. REACH, IMPRESSIONS, POST_ENGAGEMENT and PAGE_LIKES report 0.
      *
@@ -1661,7 +1830,7 @@ export type AdMetrics = {
      */
     conversions?: number;
     /**
-     * All conversions, including actions excluded from the Conversions column (Google metrics.all_conversions). 0 on platforms without the concept.
+     * All conversions, including actions excluded from the Conversions column (Google metrics.all_conversions; Microsoft Ads AllConversionsQualified, which adds goals with "Include in Conversions" off, added 2026-12-05). 0 on platforms without the concept.
      */
     allConversions?: number;
     /**
@@ -1682,6 +1851,7 @@ export type AdMetrics = {
      * - TikTok history: website add_to_cart, initiate_checkout, complete_payment and lead were missing before 2026-10-08 (TikTok rejected the metric names we requested). Each sync re-fetches only the last 7 days, so older days lack them until the ad is re-synced from scratch.
      * - X: conversion types (purchase, sign_up, site_visit, download, custom).
      * - LinkedIn: conversion types (post_click, post_view, lead_gen) plus `video_view`. It carries LinkedIn's `videoViews` under the key every other platform uses, so it feeds `engagementBreakdown.videoViews` too. It is an engagement, NOT a conversion, and is excluded from `conversions`.
+     * - Reddit: `<event>_clicks` and `<event>_views` (click-through and view-through conversions) for purchase, lead, sign_up, add_to_cart, add_to_wishlist, page_visit, view_content, search and custom (every custom event together). Added 2026-12; older days lack them until re-synced.
      * - Google: returns {} (its per-action names aren't synced per ad).
      *
      */
@@ -1689,13 +1859,15 @@ export type AdMetrics = {
         [key: string]: (number);
     };
     /**
-     * Monetary mirror of `actions`, from Meta's Insights `action_values[]` array. Meta and TikTok; other platforms return {}. Same history note as `actions`.
+     * Monetary mirror of `actions`, from Meta's Insights `action_values[]` array. Meta, TikTok and Reddit; other platforms return {}. Same history note as `actions`.
      *
      * Same keying as `actions`: values are the revenue attributed to each action_type, in ad-account native currency (same unit as `spend`; see the campaign node's `currency` field). Use it to compute revenue-per-event (e.g. avg purchase value).
      *
      * TikTok: the value TikTok attributes to each key of `actions`, present only when the advertiser sends a value with the event. Keys: purchase and view_content from app events; complete_payment, initiate_checkout, add_to_cart, view_content and lead from the website pixel.
      *
      * initiate_checkout and add_to_cart values are basket values, not revenue. Revenue is complete_payment or place_order (website) and purchase (app).
+     *
+     * Reddit: one value per event, not split by click and view, so keyed by the event alone (purchase, lead, sign_up, add_to_cart, add_to_wishlist, custom).
      *
      */
     actionValues?: {
@@ -1732,7 +1904,7 @@ export type AdMetrics = {
         [key: string]: (number);
     };
     /**
-     * Clicks leading off Meta's surfaces to the advertiser's destination. Meta-only; other platforms report 0.
+     * Clicks leading off the network to the advertiser's destination. Sources: Meta outbound clicks, Pinterest `OUTBOUND_CLICK_1`. Other platforms report 0.
      */
     outboundClicks?: number;
     /**
@@ -1815,9 +1987,25 @@ export type AdMetrics = {
     funnel?: AdFunnelCounts;
     engagementBreakdown?: AdEngagementCounts;
     /**
-     * Present on individual ads only, not on campaign aggregations
+     * GET /v1/ads/{adId}/analytics `summary` only. Total seconds watched over the range (each day's `videoAvgTimeWatchedActions` times its `videoPlayActions`).
      */
-    lastSyncedAt?: string;
+    videoTotalWatchTime?: number;
+    /**
+     * Meta only, GET /v1/ads/{adId}/analytics only. Meta's `quality_ranking` (e.g. `ABOVE_AVERAGE`), verbatim. On `summary` it is the last day's value. Absent when Meta reports none.
+     */
+    qualityRanking?: string;
+    /**
+     * Meta only, GET /v1/ads/{adId}/analytics only. Meta's `engagement_rate_ranking`, verbatim. On `summary` it is the last day's value. Absent when Meta reports none.
+     */
+    engagementRateRanking?: string;
+    /**
+     * Meta only, GET /v1/ads/{adId}/analytics only. Meta's `conversion_rate_ranking`, verbatim. On `summary` it is the last day's value. Absent when Meta reports none.
+     */
+    conversionRateRanking?: string;
+    /**
+     * Present on individual ads only, not on campaign aggregations. Null when the ad has never been synced or has no stored metrics in the range.
+     */
+    lastSyncedAt?: (string) | null;
 };
 
 export type AdMetricsResponse = {
@@ -3016,7 +3204,7 @@ export type AdSetMetricsResponse = {
 };
 
 export type AdsListResponse = {
-    ads?: Array<Ad>;
+    ads?: Array<AdWithIssues>;
     pagination?: Pagination;
     /**
      * Meta only. Present and true while historical data is being backfilled.
@@ -3077,7 +3265,7 @@ export type AdsPerformanceResponse = {
             purchaseValue?: number;
             roas?: number;
             /**
-             * `conversions` split by what was counted (Meta action_type or Google conversion action name).
+             * `conversions` split by what was counted (Meta action_type, Google conversion action name or Microsoft Ads conversion goal name). Reddit lists every standard event (`purchase`, `lead`, `sign_up`, `add_to_cart`, `add_to_wishlist`, `page_visit`, `view_content`, `search`, `custom`), each click-through plus view-through, so only the key event's entry is part of `conversions`.
              */
             conversionsByType?: {
                 [key: string]: (number);
@@ -3146,24 +3334,31 @@ export type AdsTimelineResponse = {
          */
         conversions?: number;
         /**
-         * All conversions, including actions excluded from the Conversions column (Google metrics.all_conversions). 0 on platforms without the concept.
+         * All conversions, including actions excluded from the Conversions column (Google metrics.all_conversions; Microsoft Ads AllConversionsQualified, which adds goals with "Include in Conversions" off, added 2026-12-05). 0 on platforms without the concept.
          */
         allConversions?: number;
         /**
-         * `conversions` split by what was counted. Keys are the Meta action_type (e.g. `offsite_conversion.fb_pixel_purchase`) or the Google conversion action name, so a goal change shows as one key ending and another starting. Meta and Google only; empty before 2026-11.
+         * `conversions` split by what was counted. Empty before 2026-11.
+         *
+         * - Meta: keys are the action_type (e.g. `offsite_conversion.fb_pixel_purchase`), so a goal change shows as one key ending and another starting.
+         * - Google: keys are the conversion action name.
+         * - Microsoft Ads (added 2026-12-05): keys are the conversion goal name.
+         * - Reddit (added 2026-12): keys are its standard events (`purchase`, `lead`, `sign_up`, `add_to_cart`, `add_to_wishlist`, `page_visit`, `view_content`, `search`, and `custom` for all custom events together), each click-through plus view-through. Reddit `conversions` counts only the ad's key event, so the other events come on top of it.
+         * - Other platforms: empty.
+         *
          */
         conversionsByType?: {
             [key: string]: (number);
         };
         costPerConversion?: number;
         /**
-         * Per-action-type counts merged across all ads on this day. Keys are platform-native action types.
+         * Per-action-type counts merged across all ads on this day. Keys are platform-native action types. Reddit: `<event>_clicks` and `<event>_views` for each `conversionsByType` event (added 2026-12).
          */
         actions?: {
             [key: string]: (number);
         };
         /**
-         * Monetary mirror of `actions` in native currency.
+         * Monetary mirror of `actions` in native currency. Reddit: keyed by event (`purchase`, `lead`, `sign_up`, `add_to_cart`, `add_to_wishlist`, `custom`), since Reddit reports one value per event.
          */
         actionValues?: {
             [key: string]: (number);
@@ -3369,7 +3564,16 @@ export type AdTreeAdSet = {
      * When `timeIncrement=1&dailyLevel=ad`, each entry also carries a `daily[]` array of `AdDailyMetrics`.
      *
      */
-    ads?: Array<Ad>;
+    ads?: Array<(Ad & {
+    /**
+     * Only with `compare=previous`. The same metrics over `previousRange`.
+     */
+    previousMetrics?: (AdMetrics);
+    /**
+     * Only with `timeIncrement=1&dailyLevel=ad`. Per-day metric series for this ad.
+     */
+    daily?: Array<AdDailyMetrics>;
+})>;
     /**
      * Per-day metric series for this ad set. Present only when `GET /v1/ads/tree` is called with `timeIncrement=1` and `dailyLevel` is `adset` or `ad`.
      */
@@ -3561,7 +3765,7 @@ export type AdTreeResponse = {
     campaigns?: Array<AdTreeCampaign>;
     pagination?: Pagination;
     /**
-     * When the most recently synced ad on this page was last read from the platform. Null before the first sync.
+     * When the most recently synced ad on this page was last read from the platform, or a later metrics refresh of an ad account on the page. UTC ending in Z, such as 2026-12-05T03:05:00.000Z. Other ads on the page can have older reads. Null before the first sync.
      */
     syncedAt?: (string) | null;
     /**
@@ -3579,6 +3783,65 @@ export type AdTreeResponse = {
      * Meta only. Present and true while historical data is being backfilled.
      */
     backfillPending?: boolean;
+    /**
+     * The `depth` this answer was built at (the request's, or `ad` by default). At `campaign` every `adSets[]` is empty and at `adset` every `ads[]` is empty, while the counts still count them.
+     */
+    depth?: 'campaign' | 'adset' | 'ad';
+    /**
+     * Only when `depth` cut a level: what was left out and the `depth` that returns it, for example `adSets omitted at depth=campaign; pass depth=adset for ad sets or depth=ad for ad sets and ads.`
+     */
+    depthNote?: string;
+};
+
+/**
+ * The `depth` this answer was built at (the request's, or `ad` by default). At `campaign` every `adSets[]` is empty and at `adset` every `ads[]` is empty, while the counts still count them.
+ */
+export type depth = 'campaign' | 'adset' | 'ad';
+
+export type AdValidationResult = {
+    /**
+     * Always true.
+     */
+    validateOnly: boolean;
+    results: Array<{
+        node: 'campaign' | 'adSet' | 'creative' | 'ad';
+        status: 'validated' | 'skipped' | 'unverified';
+        /**
+         * On unverified: why Meta could not dry-run this node although the other nodes passed.
+         */
+        reason?: string;
+    }>;
+    message: string;
+};
+
+/**
+ * An `Ad` with `issuesInfo`.
+ */
+export type AdWithIssues = Ad & {
+    /**
+     * Meta only. The ad's `issues_info` from the last Meta read whose issues Zernio stored: at most 10 issues, each text cut to 500 characters, with credentials redacted. A field Meta left out is absent.
+     *
+     * It can include ad set and account level issues (see `level`), which are not necessarily why an ad was rejected.
+     *
+     * Returned by `GET /v1/ads`, `GET /v1/ads/{adId}`, the ad of the boost and update responses and the ads of `POST /v1/ads/create`. An ad with `synced: false` carries the issues just read from Meta, and nothing is stored.
+     *
+     * `null` when that read found no issues, when no read has stored them yet, and on every other network.
+     *
+     * The sync adds no Meta request for this. Its recurring walk reads ads Meta lists as changed, plus the ads of changed campaigns and ad sets. An existing ad fills in when one of those reads, or a single-ad read, covers it.
+     *
+     * A resolved issue can stay here until a later read of the ad finds none, so `null` or a listed issue is not a live answer. Read `GET /v1/ads/{adId}/review` for the issues Meta reports now.
+     *
+     */
+    issuesInfo?: Array<{
+        /**
+         * Meta's `level`, verbatim.
+         */
+        level?: string;
+        error_code?: number;
+        error_type?: string;
+        error_message?: string;
+        error_summary?: string;
+    }> | null;
 };
 
 /**
@@ -4129,11 +4392,11 @@ export type AnalyticsListResponse = {
     }>;
     pagination?: Pagination;
     /**
-     * Connected accounts (followerCount and followersLastUpdated only included if user has analytics add-on)
+     * Connected accounts (followerCount and followersLastUpdated only included if user has analytics access)
      */
     accounts?: Array<SocialAccount>;
     /**
-     * Whether user has analytics add-on access
+     * Whether user has analytics access
      */
     hasAnalyticsAccess?: boolean;
     /**
@@ -4191,6 +4454,98 @@ export type AnalyticsOverview = {
         syncTriggered?: boolean;
     };
 };
+
+export type AnalyticsShareCard = {
+    /**
+     * What the card is about. `account` for one account, `workspace` for several.
+     */
+    subject: ({
+    kind: 'account';
+    platform: string;
+    username: string;
+    displayName: (string) | null;
+} | {
+    kind: 'workspace';
+    /**
+     * The workspace name.
+     */
+    name: (string) | null;
+    accountCount: number;
+    /**
+     * Up to 6 platforms, ranked by exposure, the best first.
+     */
+    platforms: Array<{
+        platform: string;
+        exposure: {
+            /**
+             * Views where the platform reports them, impressions otherwise.
+             */
+            metric: 'views' | 'impressions';
+            value: number;
+        };
+        followersGained: number;
+        postsPublished: number;
+        /**
+         * Percent: 7.52 means 7.52%.
+         */
+        engagementRate: number;
+    }>;
+});
+    /**
+     * The period's inclusive days.
+     */
+    period: {
+        fromDate: string;
+        toDate: string;
+    };
+    /**
+     * The sum of each platform's views, or impressions where a platform reports no views. `mixed` when it adds views of some platforms to impressions of others.
+     */
+    exposure: {
+        metric: 'views' | 'impressions' | 'mixed';
+        value: number;
+    };
+    followers: {
+        total: number;
+        /**
+         * Negative when the period lost followers.
+         */
+        gained: number;
+    };
+    /**
+     * Percent: 7.52 means 7.52%.
+     */
+    engagementRate: number;
+    /**
+     * What the period's posts received, summed over every platform. A platform that does not report a metric adds 0 to it.
+     */
+    interactions: {
+        reach: number;
+        likes: number;
+        comments: number;
+        shares: number;
+        saves: number;
+        clicks: number;
+    };
+    postsPublished: number;
+    /**
+     * The period's post with the most views. Null when there is none.
+     */
+    topPost: (null | {
+    platform: string;
+    thumbnailUrl: (string) | null;
+    views: number;
+    publishedAt: string;
+});
+    /**
+     * The time of the newest data the card reads.
+     */
+    dataAsOf: (string) | null;
+};
+
+export type kind2 = 'account';
+
+export type metric = 'views' | 'impressions' | 'mixed';
 
 export type AnalyticsSinglePostResponse = {
     postId?: string;
@@ -4469,6 +4824,35 @@ export type scope = 'full' | 'profiles';
  * 'read-write' allows all operations, 'read' restricts to GET requests only
  */
 export type permission = 'read-write' | 'read';
+
+/**
+ * The body of a 429 from the per-key request limit.
+ */
+export type ApiKeyRateLimitError = {
+    error: string;
+    details: {
+        /**
+         * Requests counted in the current window.
+         */
+        currentCount: number;
+        /**
+         * Requests allowed in the window.
+         */
+        limit: number;
+        /**
+         * The same value as `Retry-After`.
+         */
+        retryAfterSeconds: number;
+        /**
+         * The route limit that was reached, when it is tighter than the key limit.
+         */
+        scope?: string;
+        /**
+         * That route limit's window, for example `1 m`.
+         */
+        window?: string;
+    };
+};
 
 /**
  * Not available yet: an AppLovin create answers 403 `platform_not_available_yet`. AppLovin options in platformSpecificData. Campaign fields apply to a new campaign; assets, languages and brandInfo to the creative set (the ad).
@@ -4765,7 +5149,7 @@ export type AutomationAction = AutomationActionResult & {
     createdAt: string;
 };
 
-export type kind2 = 'campaign' | 'adset' | 'ad' | 'keyword' | 'search_term';
+export type kind3 = 'campaign' | 'adset' | 'ad' | 'keyword' | 'search_term';
 
 /**
  * What an ad rule did to one object, as an absolute change: a budget change reads as the budget it set.
@@ -4927,7 +5311,7 @@ export type AutomationApprovalChange = {
     };
     type: 'ads.pause' | 'ads.activate' | 'ads.set_budget' | 'ads.duplicate' | 'ads.edit_name' | 'ads.set_bid' | 'ads.set_target' | 'ads.reallocate_budget';
     /**
-     * The value before the change, under one of `dailyBudget`, `name`, `bidAmount`, `targetCpa` or `targetRoas`. Null when the change moves no value.
+     * The value before the change, under one of `dailyBudget`, `name`, `bidAmount`, `targetCpa`, `targetRoas` or `status`. Null when the change moves no value.
      */
     previous: {
         dailyBudget?: number;
@@ -4935,6 +5319,10 @@ export type AutomationApprovalChange = {
         bidAmount?: number;
         targetCpa?: number;
         targetRoas?: number;
+        /**
+         * The on or off switch of the object, on a pause or an activation.
+         */
+        status?: 'active' | 'paused';
     } | null;
     /**
      * The value the change sets, keyed like `previous`.
@@ -4945,6 +5333,10 @@ export type AutomationApprovalChange = {
         bidAmount?: number;
         targetCpa?: number;
         targetRoas?: number;
+        /**
+         * The on or off switch of the object, on a pause or an activation.
+         */
+        status?: 'active' | 'paused';
     } | null;
     /**
      * Each condition as it was judged when the request was sent, with its actual value.
@@ -4961,11 +5353,6 @@ export type AutomationApprovalChange = {
      */
     reason: (string) | null;
 };
-
-/**
- * `pending` until the request is decided.
- */
-export type status9 = 'pending' | 'applied' | 'skipped' | 'failed' | 'unknown';
 
 export type AutomationApprovalDecision = {
     /**
@@ -5098,7 +5485,9 @@ export type AutomationBacktestDay = {
 };
 
 /**
- * Promotes each matched Facebook or Instagram post once, as a Meta ad with a lifetime budget. Posts on other platforms are not boosted. It needs the Ads add-on.
+ * Promotes each matched Facebook or Instagram post once, as a Meta ad with a lifetime budget. Posts on other platforms are not boosted.
+ *
+ * Ads access is included on usage-based plans; legacy plans need the Ads add-on.
  *
  * One boost step per automation, and `limits.maxChangesPerDay` (up to 20) is required: the most posts boosted in a day. At most 5 posts are boosted per check.
  *
@@ -5141,7 +5530,7 @@ export type AutomationChangedValue = {
 /**
  * One check, shaped by the automation's kind.
  */
-export type AutomationCheck = AdRuleAutomationCheck | EventAutomationCheck | ScheduledAutomationCheck;
+export type AutomationCheck = AdRuleAutomationCheck | EventAutomationCheck | ScheduledAutomationCheck | CommentAutomationCheck;
 
 export type AutomationConditionResult = {
     path?: string;
@@ -5211,6 +5600,9 @@ export type AutomationEventActionStep = {
 } | {
     id?: string;
     type: "webhook.call";
+    /**
+     * An http or https URL. Without a scheme (`example.com/hook`) it is saved with `https://`.
+     */
     url: string;
     method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
     headers?: {
@@ -5545,12 +5937,12 @@ export type AutomationRecord = {
     };
 };
 
-export type kind3 = 'ad_rule' | 'event' | 'scheduled' | 'sequence' | 'comment' | 'workflow';
+export type kind4 = 'ad_rule' | 'event' | 'scheduled' | 'sequence' | 'comment' | 'workflow';
 
 /**
  * Only a sequence or a flow can be a draft.
  */
-export type status10 = 'draft' | 'active' | 'paused';
+export type status9 = 'draft' | 'active' | 'paused';
 
 /**
  * One subject going through an automation, the same shape for every kind. A flow, sequence or comment to DM run is one conversation, contact or comment; an ad rule, event or scheduled automation run is one check that acted or tried to.
@@ -5603,7 +5995,7 @@ export type AutomationRun = {
 /**
  * `live` while it runs or waits (a comment to DM run waiting for its follow gate is live).
  */
-export type status11 = 'live' | 'paused' | 'completed' | 'exited' | 'failed';
+export type status10 = 'live' | 'paused' | 'completed' | 'exited' | 'failed';
 
 export type AutomationRunDetail = AutomationRun & {
     /**
@@ -5635,6 +6027,11 @@ export type AutomationRunResult = {
 };
 
 export type type7 = 'notify.send' | 'ads.boost_post' | 'messages.send' | 'workflows.start' | 'sequences.enroll' | 'webhook.call' | 'contacts.tag';
+
+/**
+ * `unknown` when the platform never answered, so the outcome is not known.
+ */
+export type status11 = 'pending' | 'applied' | 'skipped' | 'failed' | 'unknown';
 
 /**
  * When an ad rule runs: `every` an interval or at set weekly `times` (send one), optionally only between `startsAt` and `endsAt` and never inside `quietHours`. Times and quiet hours are in the ad account timezone.
@@ -5986,9 +6383,11 @@ export type AutomationTemplateInput = {
     /**
      * What the value is. `ad_account`: `{ accountId, adAccountId }`. `profile`: a profile id. `social_account`: one social account id of that profile (a comment to DM or a sequence).
      *
-     * `social_accounts`: an array of social account ids. `notify_destination`: an array of `{ accountId, to?, channelId? }`. `number`, `money` (in the ad account's currency) and `percent`: a number within the bounds below. `choice`: one of `options[].value`.
+     * `social_accounts`: an array of social account ids. `notify_destination`: an array of `{ accountId, to?, channelId? }`. `number`, `money` (in the ad account's currency) and `percent`: a number within the bounds below. `choice`: one of `options[].value`. `text`: a string of 1 to 500 characters, for example a lead form's consent checkbox key.
+     *
+     * `sequence`: the id of one of your team's sequences, on the account the automation runs on.
      */
-    type: 'ad_account' | 'profile' | 'social_account' | 'social_accounts' | 'notify_destination' | 'number' | 'money' | 'percent' | 'choice';
+    type: 'ad_account' | 'profile' | 'social_account' | 'social_accounts' | 'notify_destination' | 'sequence' | 'number' | 'money' | 'percent' | 'choice' | 'text';
     label: string;
     /**
      * True when an install may leave it out. A field that points at a left-out input is dropped.
@@ -6020,9 +6419,11 @@ export type AutomationTemplateInput = {
 /**
  * What the value is. `ad_account`: `{ accountId, adAccountId }`. `profile`: a profile id. `social_account`: one social account id of that profile (a comment to DM or a sequence).
  *
- * `social_accounts`: an array of social account ids. `notify_destination`: an array of `{ accountId, to?, channelId? }`. `number`, `money` (in the ad account's currency) and `percent`: a number within the bounds below. `choice`: one of `options[].value`.
+ * `social_accounts`: an array of social account ids. `notify_destination`: an array of `{ accountId, to?, channelId? }`. `number`, `money` (in the ad account's currency) and `percent`: a number within the bounds below. `choice`: one of `options[].value`. `text`: a string of 1 to 500 characters, for example a lead form's consent checkbox key.
+ *
+ * `sequence`: the id of one of your team's sequences, on the account the automation runs on.
  */
-export type type9 = 'ad_account' | 'profile' | 'social_account' | 'social_accounts' | 'notify_destination' | 'number' | 'money' | 'percent' | 'choice';
+export type type9 = 'ad_account' | 'profile' | 'social_account' | 'social_accounts' | 'notify_destination' | 'sequence' | 'number' | 'money' | 'percent' | 'choice' | 'text';
 
 export type AutomationTemplateInstallation = {
     templateId: string;
@@ -6166,6 +6567,10 @@ export type AutoRecharge = {
      * True while auto top-up is on but will not charge the saved card until the billing owner adds funds once (paying from the dashboard funding step, which shows the auto top-up line, also counts). Until then a balance at $0 answers 402 `insufficient_balance`.
      */
     awaitsFirstPayment: boolean;
+    /**
+     * True while the rule is the default every account starts with, on but never turned on or agreed to by the billing owner (`awaitsFirstPayment` is true too). It charges nothing until a funding step asks, so the dashboard shows auto top-up as off.
+     */
+    untouchedDefault: boolean;
 };
 
 /**
@@ -6203,6 +6608,38 @@ export type BalanceRequiredError = ErrorResponse & {
  *
  */
 export type BidStrategy = 'LOWEST_COST_WITHOUT_CAP' | 'LOWEST_COST_WITH_BID_CAP' | 'COST_CAP' | 'LOWEST_COST_WITH_MIN_ROAS';
+
+export type BillingDetails = {
+    /**
+     * The person or company invoices are issued to.
+     */
+    name: (string) | null;
+    /**
+     * Null when no address is on file.
+     */
+    address: {
+        line1?: (string) | null;
+        line2?: (string) | null;
+        city?: (string) | null;
+        state?: (string) | null;
+        postal_code?: (string) | null;
+        /**
+         * ISO 3166-1 alpha-2 country code.
+         */
+        country?: (string) | null;
+    } | null;
+    taxIds: Array<{
+        /**
+         * Stripe tax id type, for example eu_vat.
+         */
+        type: string;
+        value: string;
+        /**
+         * Stripe's check of the number (VIES for an EU VAT number). Null when Stripe does not check this type.
+         */
+        verification: ('pending' | 'verified' | 'unverified' | 'unavailable') | null;
+    }>;
+};
 
 /**
  * Account billing state: plan, cycle, balance, spend caps, and payment /
@@ -7317,7 +7754,10 @@ export type CallRecord = {
      */
     transferredAt?: (string) | null;
     durationSeconds?: number;
-    endReason?: 'hangup' | 'no_answer' | 'rejected' | 'error';
+    /**
+     * Why the call ended. `rejected`: the other party declined or was busy. `meta_rejected`: WhatsApp refused to place an outbound WhatsApp call before the person was rung, usually because they have not allowed calls from your business or the number cannot take business calls.
+     */
+    endReason?: 'hangup' | 'no_answer' | 'rejected' | 'meta_rejected' | 'error';
     /**
      * Raw carrier hangup cause behind endReason (e.g. normal_clearing, not_found, time_limit). The actual motive when endReason is a coarse bucket.
      */
@@ -7391,7 +7831,10 @@ export type forwardCallerId = 'business' | 'caller';
 
 export type transcriptionLanguage = 'auto' | 'en' | 'es';
 
-export type endReason = 'hangup' | 'no_answer' | 'rejected' | 'error';
+/**
+ * Why the call ended. `rejected`: the other party declined or was busy. `meta_rejected`: WhatsApp refused to place an outbound WhatsApp call before the person was rung, usually because they have not allowed calls from your business or the number cannot take business calls.
+ */
+export type endReason = 'hangup' | 'no_answer' | 'rejected' | 'meta_rejected' | 'error';
 
 export type CampaignAdjustment = {
     id: string;
@@ -7406,7 +7849,7 @@ export type CampaignAdjustment = {
     createdAt: string;
 };
 
-export type kind4 = 'adjustment';
+export type kind5 = 'adjustment';
 
 export type CampaignAnalyticsResponse = {
     /**
@@ -7681,7 +8124,28 @@ export type CampaignLedgerEntry = {
     createdAt: string;
 };
 
-export type kind5 = 'accrual' | 'approval' | 'hold_release' | 'adjustment' | 'settling' | 'settlement' | 'reversal' | 'topup' | 'transfer' | 'fee' | 'usage' | 'grant';
+export type kind6 = 'accrual' | 'approval' | 'hold_release' | 'adjustment' | 'settling' | 'settlement' | 'reversal' | 'topup' | 'transfer' | 'fee' | 'usage' | 'grant';
+
+export type CampaignManagerReportMeta = {
+    accountId?: string;
+    /**
+     * The CM360 user profile the report runs as.
+     */
+    cmProfileId?: string;
+    kind?: 'standard' | 'floodlight';
+    /**
+     * Standard reports only.
+     */
+    advertiserId?: string;
+    /**
+     * Floodlight reports only.
+     */
+    floodlightConfigurationId?: string;
+    fromDate?: string;
+    toDate?: string;
+};
+
+export type kind7 = 'standard' | 'floodlight';
 
 export type CampaignMetricRow = {
     platform: string;
@@ -7877,7 +8341,7 @@ export type CampaignResultMetric = {
      */
     formula: (string) | null;
     /**
-     * One of the formulas every team has (`cac_percent`, `cost_per_sale`, `cost_per_qualified_lead`, `lead_to_sale`, `qualified_rate`, `zernio_roas`, plus `profit`, `poas` and `profit_after_ads` once a margin is set). Setting the same key replaces it for your team.
+     * One of the formulas every team has (`cac_percent`, `cost_per_sale`, `cost_per_lead`, `cost_per_qualified_lead`, `lead_to_sale`, `qualified_rate`, `zernio_roas`, plus `profit`, `poas` and `profit_after_ads` once a margin is set). Setting the same key replaces it for your team.
      */
     builtIn: boolean;
 };
@@ -7885,7 +8349,7 @@ export type CampaignResultMetric = {
 /**
  * How the value reads: `percent` values are already multiplied by 100.
  */
-export type kind6 = 'count' | 'money' | 'percent' | 'ratio';
+export type kind8 = 'count' | 'money' | 'percent' | 'ratio';
 
 export type CampaignResultProfit = {
     /**
@@ -8067,6 +8531,10 @@ export type CampaignSubmission = {
     lastAccruedViews: number;
     accruedCents: number;
     approvedCents: number;
+    /**
+     * The part of `accruedCents` that view bonus tiers paid (see `viewBonuses` on per-post economics).
+     */
+    viewBonusCents: number;
     authenticityScore: (number) | null;
     authenticityConfidence: (number) | null;
     flags: Array<CampaignSubmissionFlag>;
@@ -8293,6 +8761,13 @@ export type followerStatus = 'any' | 'follower' | 'non_follower';
  *
  */
 export type whenUnknown = 'send' | 'skip' | 'verify';
+
+/**
+ * One check of a comment automation: a comment that matched it, the same entry `GET /v1/comment-automations/{automationId}/logs` lists.
+ */
+export type CommentAutomationCheck = CommentAutomationLog & {
+    [key: string]: unknown;
+};
 
 /**
  * Comment to DM: a comment matching keywords (or a live comment, a story reply or a story mention on Instagram) runs a graph of steps with fixed ids. The same automation `/v1/comment-automations` serves.
@@ -9472,6 +9947,10 @@ export type CommerceStore = {
      * ISO 3166-1 alpha-2 country of the store.
      */
     country: (string) | null;
+    /**
+     * IANA time zone of the store, e.g. America/New_York. WooCommerce: null when the site is set to a UTC offset instead of a city, or the connected user cannot read WordPress settings.
+     */
+    timezone: (string) | null;
     capabilities: Array<CommerceCapability>;
     /**
      * Capabilities the platform supports that this store has not granted yet.
@@ -9569,7 +10048,7 @@ export type ConnectCustomDomain = {
 export type status30 = 'pending' | 'active' | 'failed';
 
 /**
- * An OAuth client (AI assistant / MCP connector) authorized by the user and still
+ * An OAuth client (a third-party app, AI assistant or MCP connector) authorized by the user and still
  * holding at least one live token.
  *
  */
@@ -9579,6 +10058,10 @@ export type ConnectedApp = {
      * Name the client declared at registration. Registration is open, so this is self-declared and not verified.
      */
     clientName?: string;
+    /**
+     * Logo the client registered (`logo_uri`), kept only when it is a public https URL on the same site as every non-loopback redirect URI. Null when it registered none.
+     */
+    logoUri?: (string) | null;
     /**
      * Host of the client's registered redirect URI (non-http schemes are shown as scheme//host). The destination an impostor cannot fake.
      */
@@ -9687,7 +10170,7 @@ export type ConnectWelcomeScreen = {
 };
 
 /**
- * An event the destination did not get because the visitor did not consent.
+ * An event the destination did not get: the visitor did not consent, or (Google) its click is one the conversion action would refuse.
  */
 export type ConsentDrop = {
     /**
@@ -9696,15 +10179,23 @@ export type ConsentDrop = {
     eventIndex?: number;
     eventId?: string;
     /**
-     * `consent_denied`: a signal the platform needs is `DENIED`. `consent_missing`: the visitor is in the EEA, UK or CH and the signal was never given.
+     * - `consent_denied`: a signal the platform needs is `DENIED`.
+     * - `consent_missing`: the visitor is in the EEA, UK or CH and the signal was never given.
+     * - `click_expired` (Google): the ad click is older than the conversion action's click-through window.
+     * - `braid_one_per_click` (Google): a gbraid or wbraid was the only click id, and the action counts one conversion per click, which takes neither.
+     *
      */
-    reason?: 'consent_denied' | 'consent_missing';
+    reason?: 'consent_denied' | 'consent_missing' | 'click_expired' | 'braid_one_per_click';
 };
 
 /**
- * `consent_denied`: a signal the platform needs is `DENIED`. `consent_missing`: the visitor is in the EEA, UK or CH and the signal was never given.
+ * - `consent_denied`: a signal the platform needs is `DENIED`.
+ * - `consent_missing`: the visitor is in the EEA, UK or CH and the signal was never given.
+ * - `click_expired` (Google): the ad click is older than the conversion action's click-through window.
+ * - `braid_one_per_click` (Google): a gbraid or wbraid was the only click id, and the action counts one conversion per click, which takes neither.
+ *
  */
-export type reason = 'consent_denied' | 'consent_missing';
+export type reason = 'consent_denied' | 'consent_missing' | 'click_expired' | 'braid_one_per_click';
 
 export type ContentRetentionResponse = {
     /**
@@ -10203,6 +10694,10 @@ export type ConversionAuditReport = {
      */
     faviconUrl?: string;
     /**
+     * The site's icon as a small `data:` URI (a 64 px PNG or a small SVG), to show it without another request. Absent when no icon was found during the scan.
+     */
+    faviconData?: string;
+    /**
      * One-paragraph summary of the audit.
      */
     summary: string;
@@ -10291,7 +10786,7 @@ export type ConversionEvent = {
      */
     eventName: string;
     /**
-     * When the conversion happened, in unix seconds.
+     * When the conversion happened, in unix seconds. A time in milliseconds (10^11 or more) fails that event alone with `INVALID_EVENT_TIME` and a message giving the divisor, for example "eventTime must be Unix seconds: 1750000000000 looks like milliseconds. Divide it by 1000."; the other events still go out.
      */
     eventTime: number;
     /**
@@ -10317,13 +10812,21 @@ export type ConversionEvent = {
      */
     user: {
         /**
-         * Plaintext email. Hashed server-side.
+         * Plaintext email, hashed server-side. A SHA-256 hex digest is passed on as it is.
          */
         email?: string;
         /**
-         * Phone number, ideally E.164. Hashed server-side.
+         * Phone number, ideally E.164, hashed server-side. A SHA-256 hex digest is passed on as it is.
          */
         phone?: string;
+        /**
+         * The SHA-256 hex digest of the trimmed, lower-cased email, when you only have it hashed (GA4's `sha256_email_address`). Sent to every platform as it is, never hashed again. A plain `email` sent too wins.
+         */
+        emailSha256?: string;
+        /**
+         * The SHA-256 hex digest of the phone as `+` and digits (GA4's `sha256_phone_number`), never hashed again. Meta, Pinterest, Google and AppLovin hash digits only and may not match it. Not joined to site visits. A plain `phone` wins.
+         */
+        phoneSha256?: string;
         /**
          * Plaintext first name. Hashed server-side.
          */
@@ -10481,6 +10984,14 @@ export type ConversionEvent = {
              */
             ob_click_id?: string;
             /**
+             * Quora click ID (the `qclid` URL param Quora adds to ad clicks, which the Quora pixel keeps in the `quora_qclid` cookie). Sent to Quora Ads as `click_id`, and required there.
+             */
+            qclid?: string;
+            /**
+             * Nextdoor click ID (the `ndclid` URL param Nextdoor adds to ad clicks). Sent to Nextdoor Ads as `customer.click_id`, not hashed.
+             */
+            ndclid?: string;
+            /**
              * Impact partner click id (the `irclickid` URL param Impact adds to partner links). Sent to Impact as `ClickId`.
              */
             irclickid?: string;
@@ -10496,6 +11007,14 @@ export type ConversionEvent = {
              * The Trade Desk browser id (TDID) from a TTD cookie sync. Sent to The Trade Desk as `adid` of type `TDID`.
              */
             tdid?: string;
+            /**
+             * AdRoll click ID (the `adct` URL param AdRoll adds to ad clicks). Sent to AdRoll as `identifiers.adct`, not hashed.
+             */
+            adct?: string;
+            /**
+             * AdRoll first-party cookie (the `__adroll_fpc` cookie the AdRoll Pixel sets). Sent to AdRoll as `identifiers.first_party_cookie`, not hashed.
+             */
+            adroll_fpc?: string;
             /**
              * A raw UID2 for the person, from your UID2 integration. Sent to The Trade Desk as `adid` of type `UID2`.
              */
@@ -10631,6 +11150,10 @@ export type CreateCreatorCampaignRequest = {
     startsAt?: (string) | null;
     endsAt?: (string) | null;
     trackingDays?: number;
+    /**
+     * `submission` (the default) counts `trackingDays` from when a post is submitted. `publish` counts them from when it went live: later views never count, and an older post is refused.
+     */
+    trackingFrom?: 'submission' | 'publish';
     holdDays?: number;
     /**
      * Optional maximum age in minutes of a post when it is submitted. Null or omitted (the default) accepts any age. Posts published before the campaign started are always refused.
@@ -10647,7 +11170,7 @@ export type CreateCreatorCampaignRequest = {
      */
     codeDiscountPercent?: (number) | null;
     /**
-     * Treasury campaigns only. Pays every ready creator at 15:00 UTC, daily or on Mondays, with one payout batch on your saved card, paid out 7 days later. A refused card charges nothing and we email you. Needs a money mover and a saved card.
+     * Treasury campaigns only. Pays every ready creator at 15:00 UTC, daily, on Mondays or every other Monday, with one payout batch on your saved card, paid out 7 days later. A refused card charges nothing and we email you. Needs a money mover and a saved card.
      */
     autoPayout?: (CreatorCampaignAutoPayout | null);
     /**
@@ -10689,6 +11212,11 @@ export type CreateCreatorCampaignRequest = {
      */
     creatorPortalUrl?: (string) | null;
 };
+
+/**
+ * `submission` (the default) counts `trackingDays` from when a post is submitted. `publish` counts them from when it went live: later views never count, and an older post is refused.
+ */
+export type trackingFrom = 'submission' | 'publish';
 
 export type settlement = 'none' | 'external' | 'treasury';
 
@@ -10972,6 +11500,10 @@ export type CreatorCampaign = {
      */
     trackingDays: number;
     /**
+     * Where each post's `trackingDays` start: `submission` (the default) or `publish`, when the post went live.
+     */
+    trackingFrom: 'submission' | 'publish';
+    /**
      * Days approved earnings are held before they become payable.
      */
     holdDays: number;
@@ -11059,6 +11591,20 @@ export type CreatorCampaign = {
     pendingParticipantCount: number;
     draftCounts: CampaignDraftCounts;
     sampleCounts: CampaignSampleCounts;
+    /**
+     * Which changes to `economics` a `PATCH` takes now. Returned when a single campaign is read or written, not in lists.
+     *
+     */
+    payTerms?: {
+        /**
+         * `open`: any change. `increase_only`: a creator joined, so only changes that pay creators more. `locked`: none.
+         */
+        state: 'open' | 'increase_only' | 'locked';
+        /**
+         * `joined` with `increase_only`. `started`, `earned` or `closed` with `locked`. Null while `open`.
+         */
+        reason: ('closed' | 'started' | 'earned' | 'joined') | null;
+    };
 };
 
 /**
@@ -11070,6 +11616,16 @@ export type status34 = 'draft' | 'active' | 'paused' | 'closed';
  * Same as economics.type.
  */
 export type type16 = 'cpm' | 'per_post' | 'pool' | 'retainer' | 'commission' | 'ad_performance';
+
+/**
+ * `open`: any change. `increase_only`: a creator joined, so only changes that pay creators more. `locked`: none.
+ */
+export type state = 'open' | 'increase_only' | 'locked';
+
+/**
+ * `joined` with `increase_only`. `started`, `earned` or `closed` with `locked`. Null while `open`.
+ */
+export type reason2 = 'closed' | 'started' | 'earned' | 'joined';
 
 export type CreatorCampaignAdResultFigures = {
     /**
@@ -11168,10 +11724,16 @@ export type CreatorCampaignAdResults = {
 
 export type CreatorCampaignAutoPayout = {
     enabled: boolean;
-    cadence: 'weekly' | 'daily';
+    /**
+     * When the payout batch goes out, at 15:00 UTC. `weekly`: every Monday. `daily`: every day. `biweekly`: every other Monday, the Mondays an even number of whole weeks after Monday 1970-01-05 (for example 2026-11-09 and 2026-11-23).
+     */
+    cadence: 'weekly' | 'daily' | 'biweekly';
 };
 
-export type cadence = 'weekly' | 'daily';
+/**
+ * When the payout batch goes out, at 15:00 UTC. `weekly`: every Monday. `daily`: every day. `biweekly`: every other Monday, the Mondays an even number of whole weeks after Monday 1970-01-05 (for example 2026-11-09 and 2026-11-23).
+ */
+export type cadence = 'weekly' | 'daily' | 'biweekly';
 
 /**
  * Branding of the hosted join page, in the connect-link branding shape.
@@ -11249,7 +11811,7 @@ export type attribution2 = 'code_or_link' | 'code' | 'link';
  * Every type carries `budgetCents`, the most the campaign can pay out in total. Once earnings reach it, the campaign stops accruing and `creator_campaign.budget_exhausted` fires.
  *
  * - `cpm`: `ratePer1kCents` per 1,000 of the counted `metric` (views by default), earned once a post reaches `minViewsToEarn` of it, capped per post by `maxPayoutPerClipCents`.
- * - `per_post`: `perApprovedPostCents` for each approved post, at most `maxPostsPerParticipant` per participant.
+ * - `per_post`: `perApprovedPostCents` for each approved post, at most `maxPostsPerParticipant` per participant over the campaign, or per week with `maxPostsPeriod: week`. Optional `viewBonuses` pay stacked bonuses as each post's own views reach each tier.
  * - `pool`: `budgetCents` is split at close among approved posts by eligible views; a post needs `minViewsToQualify` views to share.
  * - `ad_performance`: pays on the results of the ads that run each post (see `GET /v1/creator-campaigns/{campaignId}/ad-results`), counted once a day through the previous UTC day. Only Instagram, Facebook and TikTok posts.
  * - `retainer`: `amountCents` per `period` once the creator has `requiredApprovedPosts` approved posts in it. `mode: smart` tops the period's commission up to `amountCents`.
@@ -11279,7 +11841,7 @@ export type CreatorCampaignEconomicsAdPerformance = {
     budgetCents: number;
 };
 
-export type metric = 'spend' | 'purchases' | 'purchase_value' | 'clicks' | 'impressions';
+export type metric2 = 'spend' | 'purchases' | 'purchase_value' | 'clicks' | 'impressions';
 
 export type CreatorCampaignEconomicsCommission = {
     type: 'commission';
@@ -11314,14 +11876,33 @@ export type CreatorCampaignEconomicsCpm = {
 /**
  * What the rate pays on. `engagements` counts the `engagementTypes` as each platform reports them, and `minViewsToEarn` then applies to engagements. Fixed once the campaign leaves draft.
  */
-export type metric2 = 'views' | 'engagements';
+export type metric3 = 'views' | 'engagements';
 
 export type CreatorCampaignEconomicsPerPost = {
     type: 'per_post';
     perApprovedPostCents: number;
+    /**
+     * The most posts per participant that earn `perApprovedPostCents`. Posts past it can still be approved: they earn no base pay, but still earn view bonuses.
+     */
     maxPostsPerParticipant?: number;
+    /**
+     * What `maxPostsPerParticipant` counts over. `campaign` (the default when left out) counts every approved post of the participant.
+     *
+     * `week` counts approved posts published in the same Monday-to-Sunday UTC week, by publish time (submission time when the platform reports none). It needs `maxPostsPerParticipant`.
+     *
+     */
+    maxPostsPeriod?: 'campaign' | 'week';
+    viewBonuses?: CreatorCampaignViewBonuses;
     budgetCents: number;
 };
+
+/**
+ * What `maxPostsPerParticipant` counts over. `campaign` (the default when left out) counts every approved post of the participant.
+ *
+ * `week` counts approved posts published in the same Monday-to-Sunday UTC week, by publish time (submission time when the platform reports none). It needs `maxPostsPerParticipant`.
+ *
+ */
+export type maxPostsPeriod = 'campaign' | 'week';
 
 export type CreatorCampaignEconomicsPool = {
     type: 'pool';
@@ -11379,6 +11960,36 @@ export type CreatorCampaignSampleProduct = {
 };
 
 /**
+ * Stacked bonuses a post earns as its own counted views reach each tier, on top of `perApprovedPostCents`.
+ *
+ * - Each tier pays once, as its own ledger entry (cause like `$25 bonus: 20k views`), when the post's views first reach it inside its tracking window (`trackingDays`).
+ * - Views of different posts are never added together. Views that drop later never take a paid bonus back.
+ * - Bonuses count against `budgetCents` and wait out `holdDays`: before approval they accrue, on approval they become owed.
+ * - A tier the remaining budget cannot cover whole waits for a budget raise.
+ * - Rejecting the post reverses its bonuses with the rest of its earnings.
+ *
+ */
+export type CreatorCampaignViewBonuses = {
+    /**
+     * From fewest to most views, each tier above the last.
+     */
+    tiers: Array<{
+        /**
+         * Counted views the post needs.
+         */
+        views: number;
+        /**
+         * What reaching this tier adds, in cents.
+         */
+        cents: number;
+    }>;
+    /**
+     * The most all tiers together pay one post. The tier that would pass it pays only up to it. Unset means the sum of the tiers.
+     */
+    maxCentsPerPost?: number;
+};
+
+/**
  * The campaign as a creator sees it: terms, never the budget.
  */
 export type CreatorPortalCampaign = {
@@ -11418,6 +12029,10 @@ export type CreatorPortalCampaign = {
      * Days each submitted post is tracked for views.
      */
     trackingDays: number;
+    /**
+     * When those days start for each post: `submission`, when it is submitted, or `publish`, when the post went live.
+     */
+    trackingFrom: 'submission' | 'publish';
     /**
      * How many connected accounts can submit posts. Null means no limit.
      */
@@ -11495,6 +12110,11 @@ export type CreatorPortalEconomics = {
     type: 'per_post';
     perApprovedPostCents: number;
     maxPostsPerParticipant?: number;
+    /**
+     * What `maxPostsPerParticipant` counts over. Unset means `campaign`.
+     */
+    maxPostsPeriod?: 'campaign' | 'week';
+    viewBonuses?: CreatorCampaignViewBonuses;
 } | {
     type: 'pool';
     poolCents: number;
@@ -11521,7 +12141,7 @@ export type CreatorPortalInvite = {
     campaign: CreatorPortalCampaign;
 };
 
-export type kind7 = 'invite';
+export type kind9 = 'invite';
 
 export type CreatorPortalParticipant = {
     kind: 'participant';
@@ -11603,7 +12223,7 @@ export type CreatorPortalParticipant = {
 } | null);
 };
 
-export type kind8 = 'participant';
+export type kind10 = 'participant';
 
 export type CreatorPortalPayoutEntry = {
     id: string;
@@ -11735,6 +12355,10 @@ export type CreatorPortalSubmission = {
      */
     viewsFromAds: (number) | null;
     earnedCents: number;
+    /**
+     * The part of `earnedCents` that view bonuses paid.
+     */
+    viewBonusCents: number;
     rejectReason: (string) | null;
     /**
      * Creator-safe flags only. Every other review flag shows as `under_review`.
@@ -11931,6 +12555,17 @@ export type CtwaAdRequestBody = {
      * Meta enhancement settings for single or attached ads, and defaults for creatives[]. An item replaces the entire map, including with an empty object.
      */
     creativeFeatures?: MetaCreativeFeatures;
+    /**
+     * Meta's "Ad includes media created or edited with AI" disclosure (the Ads Manager checkbox), stored on the creative as `generative_asset_spec.transparency_metadata.self_disclosure`, the same as on POST /v1/ads/create.
+     *
+     * - OPT_IN: checks it.
+     * - OPT_OUT: explicitly declares no AI media.
+     * - Omitted: leaves Meta's default.
+     *
+     * Top level only: applied to every creative this request builds (single, creatives[] and `adSetId` attach shapes). This sets the disclosure on the ad; whether and when the viewer-facing label renders is Meta's decision.
+     *
+     */
+    aiDisclosure?: 'OPT_IN' | 'OPT_OUT';
     tracking?: AdTracking;
     /**
      * Facebook or Instagram SocialAccount ID.
@@ -12433,7 +13068,7 @@ export type CtwaAdRequestBody = {
      *
      * Flat fields you also send are layered on top and win per key.
      *
-     * With rawTargeting present the US geo and `advantage_audience: 0` defaults are not injected, so include `targeting_automation` in it (or send `advantageAudience`), as Meta requires it on create.
+     * With rawTargeting present the US geo default is not injected. Meta requires `targeting_automation.advantage_audience` on create: when neither rawTargeting nor `advantageAudience` sets it, Zernio sends `advantage_audience: 0` (off).
      *
      */
     rawTargeting?: {
@@ -12442,7 +13077,7 @@ export type CtwaAdRequestBody = {
     /**
      * The id of a Meta saved audience on `adAccountId` (made in Ads Manager, listed by `GET /v1/ads/saved-audiences`). Its targeting is read live from Meta and used as `rawTargeting` for the new ad set, so flat targeting fields merge on top of it exactly as they do on `rawTargeting`.
      *
-     * Returns 404 when the id is not on the ad account, 400 `mutually_exclusive_fields` with `rawTargeting` or `savedTargetingId`, and 400 with `adSetId` (an existing ad set keeps its targeting). Meta requires `targeting_automation` on create: send `advantageAudience` when the saved audience does not carry it.
+     * Returns 404 when the id is not on the ad account, 400 `mutually_exclusive_fields` with `rawTargeting` or `savedTargetingId`, and 400 with `adSetId` (an existing ad set keeps its targeting). When the saved audience does not set `targeting_automation.advantage_audience`, Zernio sends 0 (off); send `advantageAudience` to turn it on.
      *
      */
     metaSavedAudienceId?: string;
@@ -12459,6 +13094,9 @@ export type CtwaAdRequestBody = {
      * targeting strict; `1` or `true` lets Meta expand beyond the supplied
      * targeting when its delivery system finds better matches.
      * Booleans are sent to Meta as 1/0. Always sent on CREATE (Meta requires it).
+     *
+     * With `1`, Meta takes `ageMin` only from 18 to 25 and fixes the maximum age at 65:
+     * a create with a higher `ageMin` or any `ageMax` below 65 answers 400 naming the field.
      *
      */
     advantageAudience?: (0 | 1 | boolean);
@@ -12577,6 +13215,18 @@ export type CtwaAdRequestBody = {
         [key: string]: (string | number);
     };
 };
+
+/**
+ * Meta's "Ad includes media created or edited with AI" disclosure (the Ads Manager checkbox), stored on the creative as `generative_asset_spec.transparency_metadata.self_disclosure`, the same as on POST /v1/ads/create.
+ *
+ * - OPT_IN: checks it.
+ * - OPT_OUT: explicitly declares no AI media.
+ * - Omitted: leaves Meta's default.
+ *
+ * Top level only: applied to every creative this request builds (single, creatives[] and `adSetId` attach shapes). This sets the disclosure on the ad; whether and when the viewer-facing label renders is Meta's decision.
+ *
+ */
+export type aiDisclosure = 'OPT_IN' | 'OPT_OUT';
 
 /**
  * Required unless `adSetId` is set or `existingCampaignId` names a campaign with a campaign budget. `lifetime` requires `endDate`.
@@ -13249,7 +13899,7 @@ export type EmailDraft = EmailMessage & {
 /**
  * Fixed when the draft is created. A draft the user wrote in their mail client is read from its headers.
  */
-export type kind9 = 'new' | 'reply' | 'forward';
+export type kind11 = 'new' | 'reply' | 'forward';
 
 /**
  * Always `draft`.
@@ -13564,6 +14214,10 @@ export type ErrorResponse = {
      *
      * The code is picked from Meta's numeric `code` and `error_subcode` (and Meta's English developer `message` for the carousel case below), never from `error_user_msg`, so it is the same whatever language Meta wrote `error_user_msg` in. Branch on `code` and show `details.hint`.
      *
+     * The error `message` starts with that English hint. When the rest of it was only Meta's own wording, written in the ad account's language, it is dropped; a next step Zernio wrote stays after the hint. Meta's error stays whole in `platformError`.
+     *
+     * Meta's wording is kept after the hint when the hint points to a detail only Meta gives: the minimum budget or spend cap, an image URL, a button, an object ID.
+     *
      * - `ad_account_payment_required`: the ad account has no usable payment method (subcode 1815010, 1359188).
      * - `ad_account_policy_not_accepted`: a business admin has to accept Meta's non-discrimination policy (subcode 2859002, 2859024).
      * - `lead_ads_terms_not_accepted`: the Facebook Page has not accepted the Lead Ads terms (subcode 1815089).
@@ -13583,9 +14237,8 @@ export type ErrorResponse = {
      * - `invalid_field_value` on `startDate`: an ad set that already started cannot change its start time (subcode 1487057).
      * - `invalid_field_value` on `platformSpecificData`: a published ad set cannot change its pixel, conversion event or optimization; create a new ad set with `POST /v1/ads/ad-sets` (subcode 3260011).
      * - `invalid_field_value` on `callToAction`: the button is not allowed for the objective in a dynamic creative ad set (subcode 1885396).
+     * - `invalid_field_value` on `promotedObject.customEventType`: Meta does not offer this conversion event for the campaign's objective (subcode 2446814).
      * - `meta_object_not_accessible`: Meta cannot load an object the request names (wrong ID, deleted, or no access); `platformError.message` names the ID (subcode 33, on ads routes only).
-     *
-     * Meta's own error stays in the message and in `platformError`.
      *
      * **TikTok unpaid balance.** A TikTok create or boost refused because the advertiser has an outstanding payment or no valid payment method answers 422 `ad_account_payment_required` on `adAccountId`, with `details.hint` (settle the balance or add a payment method in TikTok Ads Manager). TikTok's own message stays in the message and in `platformError`.
      *
@@ -13845,23 +14498,17 @@ export type EventCorrection = {
  */
 export type status39 = 'corrected' | 'not_supported' | 'failed';
 
-export type EventDestination = {
-    /**
-     * Event destination ID, used to delete it.
-     */
-    id?: string;
-    profileId?: string;
-    accountId?: string;
-    /**
-     * Platform destination (pixel, conversion action, rule, ...).
-     */
-    destinationId?: string;
-    /**
-     * Event names forwarded to this destination; null forwards every event.
-     */
-    eventNames?: Array<(string)> | null;
-    createdAt?: string;
+/**
+ * A forwarding rule: `/v1/events/destinations` and `/v1/events/forwarding-rules` answer the same rows.
+ */
+export type EventDestination = ForwardingRule;
+
+export type EventSendWarning = {
+    code?: 'no_destination' | 'consent_missing';
+    message?: string;
 };
+
+export type code3 = 'no_destination' | 'consent_missing';
 
 /**
  * A media item on a native (external/synced) post, as carried by post.external.* webhook payloads. Distinct from the richer MediaItem used for Zernio-authored posts: external items are always already-published and limited to image or video. Kept as a separate schema so the generated SDK model does not collide with MediaItem.
@@ -14180,7 +14827,11 @@ export type FacebookPlatformData = {
      */
     firstComment?: string;
     /**
-     * When true, Facebook shows its AI-disclosure label on the video. Forwarded as is_ai_generated on feed videos, Reels and video Stories. Meta has no such parameter for photo or text posts and photo Stories, so the flag is accepted with a warning and no label there.
+     * When true, Facebook shows its AI-disclosure label on the video. Set it in platformSpecificData on the facebook entry, e.g. `{"contentType": "reel", "isAiGenerated": true}`.
+     *
+     * - Forwarded as is_ai_generated on feed videos, Reels and video Stories.
+     * - Photo and text posts and photo Stories publish without the label, with a warning: Meta has no such parameter for them.
+     *
      */
     isAiGenerated?: boolean;
     /**
@@ -14484,7 +15135,7 @@ export type FileItem = {
     trashed: boolean;
 };
 
-export type kind10 = 'file' | 'folder';
+export type kind12 = 'file' | 'folder';
 
 export type FilePickerSession = {
     /**
@@ -14496,7 +15147,7 @@ export type FilePickerSession = {
      */
     url: string;
     /**
-     * 30 minutes after creation.
+     * 2 hours after creation.
      */
     expiresAt: string;
 };
@@ -15462,6 +16113,28 @@ export type GoogleBiddableGoalInput = {
 };
 
 /**
+ * Where Google stands on a campaign's business name or logo. Google reviews them after the create: a new one is usually PENDING with ASSET_UNDER_REVIEW. A disapproved name or logo does not stop the ads: they show the display URL instead.
+ */
+export type GoogleBusinessAssetReview = {
+    /**
+     * Serving state of the campaign link (`campaign_asset.primary_status`): ELIGIBLE, LIMITED, NOT_ELIGIBLE, PENDING, PAUSED, REMOVED or UNKNOWN.
+     */
+    primaryStatus?: (string) | null;
+    /**
+     * Why it is not serving at full capacity (`campaign_asset.primary_status_reasons`): ASSET_UNDER_REVIEW, ASSET_DISAPPROVED, ASSET_APPROVED_LABELED, ASSET_LINK_PAUSED or ASSET_LINK_REMOVED.
+     */
+    primaryStatusReasons?: Array<(string)>;
+    /**
+     * Policy approval of the asset (`asset.policy_summary.approval_status`): APPROVED, APPROVED_LIMITED, AREA_OF_INTEREST_ONLY, DISAPPROVED or UNKNOWN.
+     */
+    approvalStatus?: (string) | null;
+    /**
+     * Policy review progress (`asset.policy_summary.review_status`): REVIEW_IN_PROGRESS, REVIEWED, UNDER_APPEAL, ELIGIBLE_MAY_SERVE or UNKNOWN.
+     */
+    reviewStatus?: (string) | null;
+};
+
+/**
  * Text and single image only (no videos). Supports STANDARD, EVENT, OFFER, and ALERT post types. Posts appear on Google Business Profile, Google Search, and Maps. Use locationId for multi-location posting. Schedule dates accept both ISO 8601 strings (e.g. '2026-04-15T09:00:00Z') and Google's native {year, month, day} objects.
  */
 export type GoogleBusinessPlatformData = {
@@ -15862,6 +16535,31 @@ export type GoogleDemandGenUpdate = {
      * Attach an existing Google Audience by numeric id instead of audience.
      */
     audienceId?: string;
+};
+
+/**
+ * A linked asset of a field type without its own list, such as one Google created automatically (LOGO, PROMOTION, PRICE, LEAD_FORM). Remove the link with its resource name.
+ */
+export type GoogleLinkedAsset = {
+    assetResourceName?: string;
+    assetId?: string;
+    /**
+     * Google Ads AssetFieldType of the link, e.g. LOGO or PROMOTION.
+     */
+    fieldType?: string;
+    /**
+     * Google Ads AssetType, e.g. IMAGE or PROMOTION.
+     */
+    assetType?: (string) | null;
+    name?: (string) | null;
+    /**
+     * Text of a text asset. Null for other asset types.
+     */
+    text?: (string) | null;
+    /**
+     * Google-hosted copy of an image asset. Null for other asset types.
+     */
+    imageUrl?: (string) | null;
 };
 
 export type GoogleListedCallAsset = {
@@ -16414,7 +17112,7 @@ export type HubSpotSettings = {
 
 export type platform11 = 'hubspot';
 
-export type code3 = 'REQUIRED_CONTACT_PROPERTIES';
+export type code4 = 'REQUIRED_CONTACT_PROPERTIES';
 
 export type ImapConnectResult = {
     dryRun?: boolean;
@@ -16564,7 +17262,7 @@ export type source4 = 'preset' | 'mx' | 'autoconfig' | 'ispdb' | 'srv' | 'probe'
  */
 export type confidence = 'high' | 'medium' | 'low';
 
-export type kind11 = 'password' | 'app_password' | 'oauth';
+export type kind13 = 'password' | 'app_password' | 'oauth';
 
 /**
  * Why an `unsupported` route cannot connect:
@@ -16699,7 +17397,7 @@ export type ImessageSenderLifecycle = {
     createdAt?: string;
 };
 
-export type kind12 = 'phone' | 'email';
+export type kind14 = 'phone' | 'email';
 
 export type region = 'US' | 'GB';
 
@@ -17584,7 +18282,7 @@ export type InstagramDemographicsResponse = {
     note?: string;
 };
 
-export type metric3 = 'follower_demographics' | 'engaged_audience_demographics';
+export type metric4 = 'follower_demographics' | 'engaged_audience_demographics';
 
 export type InstagramHashtagMedia = {
     /**
@@ -17989,7 +18687,7 @@ export type InstagramVideoFallback = {
     };
 };
 
-export type kind13 = 'instagram_video_reuploaded' | 'instagram_video_rehosted_copy';
+export type kind15 = 'instagram_video_reuploaded' | 'instagram_video_rehosted_copy';
 
 /**
  * A Google Search keyword: a bare string (BROAD match), or an object naming the match type.
@@ -18001,6 +18699,32 @@ export type KeywordEntry = string | {
      */
     matchType?: 'exact' | 'phrase' | 'broad';
 };
+
+/**
+ * The connection and the Page or ad account the lead form answer comes from.
+ */
+export type LeadFormMeta = {
+    platform?: 'facebook' | 'linkedin';
+    /**
+     * The Zernio account id the request named.
+     */
+    accountId?: string;
+    /**
+     * Meta only: the Facebook Page of the forms.
+     */
+    pageId?: string;
+    /**
+     * LinkedIn only: the ad account of the forms.
+     */
+    adAccountId?: string;
+    /**
+     * Test leads only: the form the test lead was sent to.
+     */
+    formId?: string;
+    lastUpdated?: string;
+};
+
+export type platform16 = 'facebook' | 'linkedin';
 
 export type LedgerAccountSide = {
     scopeType?: string;
@@ -18451,6 +19175,42 @@ export type LinkedInAggregateAnalyticsTotalResponse = {
 export type aggregation2 = 'TOTAL';
 
 /**
+ * A LinkedIn lead form as LinkedIn's leadForms API returns it, in LinkedIn's own shape. Read through GET /v1/ads/lead-forms/{formId}.
+ */
+export type LinkedInLeadForm = {
+    /**
+     * Lead form id. Ids beyond the JavaScript safe integer range are strings.
+     */
+    id: string | number;
+    /**
+     * The owner: `sponsoredAccount` or `organization` URN.
+     */
+    owner: {
+        sponsoredAccount?: string;
+        organization?: string;
+    };
+    name: string;
+    /**
+     * One of DRAFT, PUBLISHED or ARCHIVED.
+     */
+    state: string;
+    versionTag?: string;
+    creationLocale?: {
+        country?: string;
+        language?: string;
+    };
+    /**
+     * The form's questions, legal disclaimer and post-submission page, in LinkedIn's shape.
+     */
+    content?: {
+        [key: string]: unknown;
+    };
+    hiddenFields?: Array<{
+        [key: string]: unknown;
+    }>;
+};
+
+/**
  * One LinkedIn mention that could not be resolved, listed under `details.mentions[]` of the error.
  */
 export type LinkedInMentionIssue = {
@@ -18471,7 +19231,7 @@ export type LinkedInMentionIssue = {
 /**
  * Why it failed.
  */
-export type code4 = 'linkedin_mention_unresolvable' | 'linkedin_mention_requires_page_admin' | 'linkedin_mention_name_unavailable' | 'linkedin_mentions_limit_exceeded' | 'rate_limited' | 'reconnect_required' | 'temporarily_unavailable';
+export type code5 = 'linkedin_mention_unresolvable' | 'linkedin_mention_requires_page_admin' | 'linkedin_mention_name_unavailable' | 'linkedin_mentions_limit_exceeded' | 'rate_limited' | 'reconnect_required' | 'temporarily_unavailable';
 
 /**
  * LinkedIn post options.
@@ -18599,6 +19359,372 @@ export type ListedAccount = SocialAccount & {
     inboundActivity?: (InboundActivity | null);
 };
 
+export type LogHistogramBucket = {
+    /**
+     * Start of the bucket (UTC, `YYYY-MM-DD HH:MM:SS`)
+     */
+    bucket: string;
+    /**
+     * Entries in the bucket
+     */
+    total: number;
+    /**
+     * Failed entries in the bucket
+     */
+    errors: number;
+};
+
+/**
+ * One of your ad accounts by Zernio.
+ */
+export type ManagedAdAccount = {
+    /**
+     * The ad account by Zernio's id (`managedAdAccountId`).
+     */
+    id: string;
+    /**
+     * The ads account id to use with the other ads endpoints. Null until the account is open.
+     */
+    accountId: (string) | null;
+    platform: 'metaads' | 'googleads';
+    /**
+     * The ad account id on the network. Null until it is created.
+     */
+    platformAdAccountId: (string) | null;
+    status: ManagedAdAccountStatus;
+    /**
+     * Your own monthly spend cap on the account, in USD cents. Null when none.
+     */
+    monthlyCapCents: (number) | null;
+} & ManagedAdAccountState;
+
+export type platform17 = 'metaads' | 'googleads';
+
+/**
+ * Where an ad account by Zernio stands, with the sentence to show.
+ */
+export type ManagedAdAccountState = {
+    /**
+     * `requested` while it opens (see `waitingFor`), `open` once ads can run, `failed` when it could not be opened, `paused` while you paused it, `suspended` while the network disabled it, `settling` from a close until its final charge, `closed` after.
+     */
+    state: 'requested' | 'open' | 'failed' | 'paused' | 'suspended' | 'settling' | 'closed';
+    /**
+     * While `requested`: `enrollment` (the workspace's application is not approved yet), `capacity` (the network has no room for a new account yet) or `provisioning` (being created, usually minutes). Null otherwise.
+     */
+    waitingFor: ('enrollment' | 'capacity' | 'provisioning') | null;
+    /**
+     * The sentence to show. Null while open with nothing to say.
+     */
+    reason: (string) | null;
+    /**
+     * Same as `reason`.
+     */
+    message: (string) | null;
+    /**
+     * True when opening takes longer than usual; `message` says so.
+     */
+    takingLonger: boolean;
+    /**
+     * The network's own status of the account (for example `active`, `disabled`, `unsettled`). Null before the first check.
+     */
+    platformStatus: (string) | null;
+    /**
+     * When the final charge of a settling account runs.
+     */
+    settlesAt: (string) | null;
+    /**
+     * When Zernio closes the account for having no campaigns and no spend. Null unless you were warned.
+     */
+    closesUnusedAt: (string) | null;
+    /**
+     * Whether `POST /v1/ads/accounts/{accountId}/keep` works now: only while warned, once per account.
+     */
+    canKeep: boolean;
+    /**
+     * Whether `POST /v1/ads/accounts/{accountId}/pause` works now.
+     */
+    canPause: boolean;
+    /**
+     * Whether `POST /v1/ads/accounts/{accountId}/resume` works now.
+     */
+    canResume: boolean;
+};
+
+/**
+ * `requested` while it opens (see `waitingFor`), `open` once ads can run, `failed` when it could not be opened, `paused` while you paused it, `suspended` while the network disabled it, `settling` from a close until its final charge, `closed` after.
+ */
+export type state2 = 'requested' | 'open' | 'failed' | 'paused' | 'suspended' | 'settling' | 'closed';
+
+/**
+ * While `requested`: `enrollment` (the workspace's application is not approved yet), `capacity` (the network has no room for a new account yet) or `provisioning` (being created, usually minutes). Null otherwise.
+ */
+export type waitingFor = 'enrollment' | 'capacity' | 'provisioning';
+
+/**
+ * The account's internal status. Read `state` for what to show.
+ */
+export type ManagedAdAccountStatus = 'requested' | 'provisioning' | 'active' | 'paused_budget' | 'paused_policy' | 'paused_customer' | 'suspended' | 'settling' | 'closed' | 'failed';
+
+/**
+ * Only on an ad account by Zernio. The Zernio check of the new ads: they stay paused until they pass it.
+ */
+export type ManagedAdReview = {
+    /**
+     * Always `pending` here: the decision arrives as `ad.review.approved` or `ad.review.rejected` and in GET /v1/ads/managed/reviews.
+     */
+    status?: 'pending';
+    reason?: (string) | null;
+};
+
+/**
+ * Always `pending` here: the decision arrives as `ad.review.approved` or `ad.review.rejected` and in GET /v1/ads/managed/reviews.
+ */
+export type status50 = 'pending';
+
+export type ManagedAdReviewState = {
+    adId: string;
+    status: 'pending' | 'approved' | 'rejected' | 'paused';
+    /**
+     * Why the ad did not pass or was paused.
+     */
+    reason: (string) | null;
+    /**
+     * `checking` while the automatic check runs (seconds to minutes), `staff_review` while a person checks it, then the decision: `passed`, `not_passed` or `paused`.
+     */
+    stage: 'checking' | 'staff_review' | 'passed' | 'not_passed' | 'paused';
+    /**
+     * The sentence to show.
+     */
+    message: string;
+    /**
+     * When a person should have checked the ad. Only on `staff_review`.
+     */
+    expectedBy: (string) | null;
+};
+
+export type status51 = 'pending' | 'approved' | 'rejected' | 'paused';
+
+/**
+ * `checking` while the automatic check runs (seconds to minutes), `staff_review` while a person checks it, then the decision: `passed`, `not_passed` or `paused`.
+ */
+export type stage2 = 'checking' | 'staff_review' | 'passed' | 'not_passed' | 'paused';
+
+/**
+ * The workspace's application for ad accounts by Zernio (Zernio-managed ad accounts), as the applicant sees it.
+ */
+export type ManagedAdsEnrollment = {
+    id: string;
+    /**
+     * `awaiting_email_verification` until the code emailed to `contactEmail` is confirmed (`POST /v1/ads/managed/enrollment/verify-email`). Then `approved` when the checks passed, or `pending` while Zernio reviews it. `rejected` gives `decisionReason`.
+     */
+    status: 'awaiting_email_verification' | 'pending' | 'approved' | 'rejected';
+    /**
+     * While pending: `automatic` (the automatic check, usually a few minutes) or `person` (a person at Zernio, usually within a business day: for example a contact email at a public provider). Null once decided.
+     */
+    review?: ('automatic' | 'person') | null;
+    /**
+     * Who applied: a business, or a person (a sole trader, for example).
+     */
+    entityType: 'business' | 'individual';
+    /**
+     * True when the applicant verifies their own identity at Google through a client link Zernio shares: an individual, or a sole trader who applied as a business. False otherwise: Zernio sets up the payments profile.
+     */
+    verifiesWithGoogle?: boolean;
+    legalName: string;
+    website: string;
+    /**
+     * One of the industry ids `POST /v1/ads/managed/enrollment` accepts.
+     */
+    industry: string;
+    /**
+     * The tax id applied with: an EU VAT number, or the business's tax id elsewhere. An empty string when an individual applied without one.
+     */
+    vatId: string;
+    /**
+     * Two-letter country code.
+     */
+    country: string;
+    /**
+     * Always `USD` for now.
+     */
+    currency: string;
+    contactName: string;
+    contactEmail: string;
+    contactEmailVerified: boolean;
+    /**
+     * When the latest confirmation code was sent (ISO 8601). Null once the email is confirmed.
+     */
+    contactEmailVerificationSentAt: (string) | null;
+    /**
+     * When the latest confirmation code expires (ISO 8601). Null once the email is confirmed.
+     */
+    contactEmailVerificationExpiresAt: (string) | null;
+    contactPhone: (string) | null;
+    /**
+     * The registered address. Null when none was sent; the workspace's billing address stands in.
+     */
+    registeredAddress: (string) | null;
+    /**
+     * Whether the company registration document is on file.
+     */
+    registrationDocumentUploaded: boolean;
+    /**
+     * Whether the photo ID of the business's authorized representative is on file.
+     */
+    representativeIdUploaded: boolean;
+    /**
+     * The Zernio fee on media spend the applicant accepted, in basis points (500 = 5%).
+     */
+    feeBps: number;
+    feeAcceptedAt: string;
+    /**
+     * Why the application was rejected. Null otherwise.
+     */
+    decisionReason: (string) | null;
+    decidedAt: (string) | null;
+    createdAt: string;
+};
+
+/**
+ * `awaiting_email_verification` until the code emailed to `contactEmail` is confirmed (`POST /v1/ads/managed/enrollment/verify-email`). Then `approved` when the checks passed, or `pending` while Zernio reviews it. `rejected` gives `decisionReason`.
+ */
+export type status52 = 'awaiting_email_verification' | 'pending' | 'approved' | 'rejected';
+
+/**
+ * While pending: `automatic` (the automatic check, usually a few minutes) or `person` (a person at Zernio, usually within a business day: for example a contact email at a public provider). Null once decided.
+ */
+export type review = 'automatic' | 'person';
+
+/**
+ * Who applied: a business, or a person (a sole trader, for example).
+ */
+export type entityType = 'business' | 'individual';
+
+/**
+ * Where the conversion tracking of an ad account by Zernio stands: `connected` (the profile's tracked sales and leads are sent to it), `needs_tag` (the profile tracks no site yet: add the tracking tag first) or `not_connected` (with `reason`).
+ */
+export type ManagedConversions = {
+    state: 'connected' | 'needs_tag' | 'not_connected';
+    /**
+     * With `connected`: true only in the answer of the call that just connected it (when the account opened, or `POST .../conversions`). Later reads, `GET /v1/ads/budget` included, give false.
+     */
+    automatic?: boolean;
+    /**
+     * With `connected`: the conversion destinations sending to the account.
+     */
+    destinations?: Array<{
+        destinationId: string;
+        /**
+         * The events sent. Null for every event.
+         */
+        eventNames: Array<(string)> | null;
+    }>;
+    /**
+     * With `connected`, only right after connecting: events the network refused while the others connected. Set them up from Conversions.
+     */
+    missedEvents?: Array<{
+        eventName: string;
+        reason: string;
+    }>;
+    /**
+     * With `not_connected`: why.
+     */
+    reason?: string;
+};
+
+export type state3 = 'connected' | 'needs_tag' | 'not_connected';
+
+/**
+ * The Merchant Center Zernio set up for a Google ad account by Zernio.
+ */
+export type ManagedMerchantCenter = {
+    merchantId: string;
+    websiteUrl: string;
+    /**
+     * `verify_website` until the website carries the meta tag or the DNS record, `linking` while Zernio finishes the setup, `ready` once products can be advertised.
+     */
+    status: 'verify_website' | 'linking' | 'ready';
+    /**
+     * Add either one to prove the website is yours, then call `POST .../merchant-center/check`.
+     */
+    verification: {
+        /**
+         * The meta tag to add to the website's home page.
+         */
+        metaTag?: (string) | null;
+        /**
+         * The DNS TXT record to add to the website's domain.
+         */
+        dnsTxt?: (string) | null;
+    };
+    /**
+     * Where Merchant Center reads the products.
+     */
+    feedUrl: string;
+    lastError: (string) | null;
+    /**
+     * Set when the connected store can carry the tag itself: opening `enableUrl` replaces the copy-paste step.
+     */
+    oneClick?: {
+        enableUrl?: string;
+    } | null;
+};
+
+/**
+ * `verify_website` until the website carries the meta tag or the DNS record, `linking` while Zernio finishes the setup, `ready` once products can be advertised.
+ */
+export type status53 = 'verify_website' | 'linking' | 'ready';
+
+/**
+ * The Facebook Page step of a Meta ad account by Zernio: the Page its ads run as, shared with Zernio's business portfolio. Always `none` on Google and until a Meta account is open.
+ */
+export type ManagedPageConnection = {
+    /**
+     * `approved` once ads can run as the Page; `pending` with the step left in `nextAction`.
+     */
+    status: 'none' | 'pending' | 'approved' | 'failed';
+    pageId: (string) | null;
+    /**
+     * The Instagram account linked to the Page, when there is one.
+     */
+    instagramAccountId: (string) | null;
+    /**
+     * What a `pending` share waits for. Null otherwise.
+     */
+    waitingFor: ('facebook_permission' | 'business_settings_approval' | 'page_portfolio') | null;
+    /**
+     * The one step left for a `pending` share. `type` is `reconnect_facebook` (reconnect the Facebook account `accountId`), `approve_in_business_settings` or `add_page_to_business_portfolio` (open `url`), or `create_business_portfolio` (send `request` with the customer's consent, `consent` being the sentence to show, or do it in Meta at `fallbackUrl`).
+     */
+    nextAction: {
+        type: 'reconnect_facebook' | 'approve_in_business_settings' | 'add_page_to_business_portfolio' | 'create_business_portfolio';
+        accountId?: string;
+        connect?: string;
+        url?: string;
+        request?: string;
+        consent?: string;
+        fallbackUrl?: string;
+    } | null;
+    failureReason: (string) | null;
+    approvedAt: (string) | null;
+    checkedAt: (string) | null;
+    /**
+     * Zernio chose the Page (the only one connected, or the one the account posts as most) rather than you naming it.
+     */
+    pickedAutomatically: boolean;
+};
+
+/**
+ * `approved` once ads can run as the Page; `pending` with the step left in `nextAction`.
+ */
+export type status54 = 'none' | 'pending' | 'approved' | 'failed';
+
+/**
+ * What a `pending` share waits for. Null otherwise.
+ */
+export type waitingFor2 = 'facebook_permission' | 'business_settings_approval' | 'page_portfolio';
+
+export type type27 = 'reconnect_facebook' | 'approve_in_business_settings' | 'add_page_to_business_portfolio' | 'create_business_portfolio';
+
 /**
  * MIME type of the file to upload. Rejected with a 400 (INVALID_FIELD_VALUE on contentType) when it is not one of these values, so generic types such as application/octet-stream are not accepted here.
  */
@@ -18691,7 +19817,7 @@ export type MediaItem = {
 /**
  * Optional when the item names a connected file (`fileId`): inferred from the file's MIME type.
  */
-export type type27 = 'image' | 'video' | 'gif' | 'document';
+export type type28 = 'image' | 'video' | 'gif' | 'document';
 
 export type MediaSubtitle = {
     /**
@@ -19056,7 +20182,7 @@ export type gender2 = 'female' | 'male' | 'unisex';
 /**
  * Meta Advantage+ creative enhancements. Map snake_case feature names to OPT_IN or OPT_OUT; Meta validates supported keys. On creation Zernio sends only the keys you name, so Meta's default applies to the rest; on PUT /v1/ads/{adId} omitted keys keep the creative's current value. Send OPT_OUT to switch an enhancement off.
  *
- * auto_promotion_tag is an Advantage+ enhancement, not the Ads Manager Promotion setting. The deprecated standard_enhancements bundle (subcode 3858504) is a 400 before any Meta call.
+ * auto_promotion_tag is an Advantage+ enhancement, not the Ads Manager Promotion setting. The deprecated standard_enhancements bundle (subcode 3858504) is a 400 before any Meta call. So is multi_advertiser: set multi-advertiser ads with the top-level multiAdvertiser field when creating an ad or a standalone creative.
  *
  */
 export type MetaCreativeFeatures = {
@@ -19240,7 +20366,7 @@ export type MetaInstagramIdentityRef = {
  *
  */
 export type MetaLeadForm = {
-    id?: string;
+    id: string;
     name?: string;
     /**
      * One of ACTIVE, ARCHIVED, DELETED or DRAFT.
@@ -19401,7 +20527,7 @@ export type MetaPagePartner = {
  * Mapped to the creative's `asset_feed_spec` (`optimization_type: PLACEMENT`) + `asset_customization_rules`.
  *
  * - Each rule can pin one `headline`, `body` and `description`; omitted fields and unmatched placements use the request's top-level copy.
- * - Each rule's `placements` accepts the same fields as the top-level `placements` object. Meta enforces co-selection rules and returns an actionable error.
+ * - Each rule's `placements` accepts the same fields as the top-level `placements` object. A rule's positions get their publisher platform added when `publisherPlatforms` leaves it out (`instagramPositions` adds `instagram`); Meta's other co-selection rules come back as its own error.
  *
  * A block is all-image OR all-video, never mixed (Meta's asset_feed_spec carries one ad format). Exactly one catch-all default is required.
  *
@@ -19779,7 +20905,7 @@ export type OAuthApp = {
 /**
  * `ok`: the platform accepted the keys at the last check. `unchecked`: the check could not reach a verdict (see lastError). `invalid`: the platform rejected the keys; connects and token refreshes through this app will fail until the secret is rotated.
  */
-export type status50 = 'ok' | 'unchecked' | 'invalid';
+export type status55 = 'ok' | 'unchecked' | 'invalid';
 
 export type OAuthAppSetup = {
     platform: string;
@@ -19804,6 +20930,166 @@ export type OAuthAppSetup = {
  * The webhook object to configure.
  */
 export type OAuthAppWebhookObject = 'page' | 'instagram';
+
+export type OAuthClientRegistration = {
+    /**
+     * Starts with late_cid_.
+     */
+    client_id: string;
+    client_name: string;
+    /**
+     * Shown once. Enforced at the token and revocation endpoints when token_endpoint_auth_method is client_secret_post or client_secret_basic. For a public client (none) it is returned for compatibility and never checked: do not rely on it.
+     */
+    client_secret: string;
+    /**
+     * Unix seconds.
+     */
+    client_id_issued_at: number;
+    /**
+     * 0 (never expires).
+     */
+    client_secret_expires_at: number;
+    redirect_uris: Array<(string)>;
+    grant_types: Array<('authorization_code' | 'refresh_token')>;
+    response_types: Array<('code')>;
+    token_endpoint_auth_method: 'none' | 'client_secret_post' | 'client_secret_basic';
+    /**
+     * Space-separated scopes the client may request.
+     */
+    scope: string;
+    /**
+     * Present when the logo was kept (see the request field).
+     */
+    logo_uri?: string;
+    /**
+     * Shown once. Authenticates DELETE on registration_client_uri (RFC 7592).
+     */
+    registration_access_token?: string;
+    /**
+     * https://zernio.com/api/oauth/register/{client_id}.
+     */
+    registration_client_uri?: string;
+};
+
+export type token_endpoint_auth_method = 'none' | 'client_secret_post' | 'client_secret_basic';
+
+/**
+ * Error body of the OAuth endpoints (RFC 6749 section 5.2).
+ */
+export type OAuthError = {
+    /**
+     * invalid_request, invalid_client, invalid_grant, invalid_scope, invalid_target, unsupported_grant_type, invalid_client_metadata, invalid_redirect_uri, invalid_token, too_many_requests or server_error.
+     */
+    error: string;
+    /**
+     * Human-readable detail.
+     */
+    error_description?: string;
+};
+
+export type OAuthTokenResponse = {
+    /**
+     * Send as Authorization: Bearer. Starts with late_at_.
+     */
+    access_token: string;
+    token_type: 'bearer';
+    /**
+     * Seconds until the access token expires (3600).
+     */
+    expires_in: number;
+    /**
+     * Starts with late_rt_. Lasts 30 days and is replaced by a new one on every refresh.
+     */
+    refresh_token: string;
+    /**
+     * Space-separated scopes the tokens carry.
+     */
+    scope: string;
+};
+
+export type token_type = 'bearer';
+
+/**
+ * The answer to opening an ad account by Zernio. `conversions` only with `state: open`; `waitingFor`, `takingLonger`, `message` and `enrollment` only with `state: requested`.
+ */
+export type OpenedManagedAdAccount = {
+    state: 'open' | 'requested';
+    account: {
+        /**
+         * The ad account by Zernio's id (`managedAdAccountId`).
+         */
+        id: string;
+        /**
+         * The ads account id to use with the other ads endpoints. Null until the account is open.
+         */
+        accountId: (string) | null;
+        platform: 'metaads' | 'googleads';
+        /**
+         * The ad account id on the network. Null until it is created.
+         */
+        adAccountId: (string) | null;
+        name: string;
+        status: ManagedAdAccountStatus;
+        currency: string;
+        timeZone: string;
+        /**
+         * The Zernio fee on media spend, in basis points (500 = 5%).
+         */
+        feeBps: number;
+        createdAt: string;
+        pageConnection: ManagedPageConnection;
+    };
+    /**
+     * Always true.
+     */
+    managedByZernio: boolean;
+    /**
+     * Whether Zernio connected the profile's conversion tracking to the new account.
+     */
+    conversions?: {
+        state?: 'connected' | 'needs_tag' | 'not_connected';
+        automatic?: boolean;
+        destinations?: Array<{
+            destinationId?: string;
+            eventNames?: Array<(string)> | null;
+        }>;
+        /**
+         * With `connected`: events the network refused while the others connected. Set them up from Conversions.
+         */
+        missedEvents?: Array<{
+            eventName?: string;
+            reason?: string;
+        }>;
+        /**
+         * With `not_connected`: why.
+         */
+        reason?: string;
+    };
+    /**
+     * `enrollment`: the workspace's application is not approved yet. `capacity`: the network has no room for a new account yet. `provisioning`: being created, usually minutes.
+     */
+    waitingFor?: 'enrollment' | 'capacity' | 'provisioning';
+    /**
+     * True when opening takes longer than usual; `message` says so.
+     */
+    takingLonger?: boolean;
+    /**
+     * The sentence to show.
+     */
+    message?: string;
+    enrollment?: {
+        /**
+         * The application's status, null before applying.
+         */
+        status?: (string) | null;
+        /**
+         * Where to apply: `POST /v1/ads/managed/enrollment`.
+         */
+        apply?: string;
+    };
+};
+
+export type state4 = 'open' | 'requested';
 
 export type OpenHours = Array<{
     /**
@@ -19855,9 +21141,9 @@ export type OrgConnection = {
     };
 };
 
-export type status51 = 'pending' | 'active' | 'revoked';
+export type status56 = 'pending' | 'active' | 'revoked';
 
-export type type28 = 'google_domain_wide_delegation' | 'microsoft_admin_consent';
+export type type29 = 'google_domain_wide_delegation' | 'microsoft_admin_consent';
 
 /**
  * A number you bought or ported. Null fields are omitted, except `socialAccountId` and `ownerAccountId`. Credentials stored for the number (such as the SIP digest password) are never returned; `sipAuthUsername` is the only SIP credential field exposed.
@@ -20046,7 +21332,7 @@ export type OwnedPhoneNumber = {
     }>;
 };
 
-export type status52 = 'pending_payment' | 'pending_regulatory' | 'regulatory_declined' | 'provisioning' | 'verifying' | 'active' | 'suspended' | 'releasing' | 'released';
+export type status57 = 'pending_payment' | 'pending_regulatory' | 'regulatory_declined' | 'provisioning' | 'verifying' | 'active' | 'suspended' | 'releasing' | 'released';
 
 export type metaVerificationStatus = 'pending' | 'code_requested' | 'verified' | 'expired';
 
@@ -20087,7 +21373,7 @@ export type ParameterCatalogId = string;
 export type ParameterCatalogProductId = string;
 
 /**
- * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own
+ * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet
  */
 export type ParameterCatalogTokenAccountId = string;
 
@@ -20170,6 +21456,36 @@ export type ParameterLiveStatusRead = boolean;
 export type ParameterPageParam = number;
 
 /**
+ * One account to make the card about. Omit for the whole scope.
+ */
+export type ParameterShareCardAccountId = string;
+
+/**
+ * First day of the period (`YYYY-MM-DD`, inclusive). The period covers at most 366 days.
+ */
+export type ParameterShareCardFromDate = string;
+
+/**
+ * Filter by platform (e.g. "instagram", "tiktok"). Omit for all platforms.
+ */
+export type ParameterShareCardPlatform = string;
+
+/**
+ * Filter by profile ID. Omit for all profiles.
+ */
+export type ParameterShareCardProfileId = string;
+
+/**
+ * Filter by post origin. "late" for posts published via Zernio, "external" for posts imported from platforms.
+ */
+export type ParameterShareCardSource = 'all' | 'late' | 'external';
+
+/**
+ * Last day of the period (`YYYY-MM-DD`, inclusive). Defaults to today (UTC).
+ */
+export type ParameterShareCardToDate = string;
+
+/**
  * Meta only. A Zernio connection id (Meta Ads or Facebook connection) used when `{adId}` is a Meta ad not in Zernio's synced store, e.g. an Ads Manager ad on an ad account reached only through a Facebook connection.
  *
  * The ad is then read live from Meta through that connection, and the response carries `synced: false`. Ads Meta reports as DELETED are returned too, with their status.
@@ -20219,7 +21535,7 @@ export type PayoutBatch = {
 /**
  * `awaiting_payment` until the card charge succeeds (3D Secure included); `paying` during the 7-day card hold and while transfers go out; then `paid`, `partially_failed` (some items failed or were skipped), `failed` (the card was declined, or none paid) or `expired` (the payment was cancelled unpaid, every amount is payable again).
  */
-export type status53 = 'awaiting_payment' | 'paying' | 'paid' | 'partially_failed' | 'failed' | 'expired';
+export type status58 = 'awaiting_payment' | 'paying' | 'paid' | 'partially_failed' | 'failed' | 'expired';
 
 export type method4 = 'card';
 
@@ -20262,7 +21578,7 @@ export type PayoutBatchItem = {
 /**
  * `skipped`: payout setup not finished, or the card payment never completed. `failed`: Stripe refused the transfer. `refunded`: failed or skipped after the card hold; its payout, fee and VAT on the fee went back to the card through a credit note. The amount is payable again in every case.
  */
-export type status54 = 'pending' | 'paid' | 'failed' | 'skipped' | 'refunded';
+export type status59 = 'pending' | 'paid' | 'failed' | 'skipped' | 'refunded';
 
 export type PhoneNumberStockWatch = {
     id: string;
@@ -20380,7 +21696,7 @@ export type PlatformAnalytics = {
     isOwner?: (boolean) | null;
 };
 
-export type status55 = 'published' | 'failed';
+export type status60 = 'published' | 'failed';
 
 /**
  * Sync state of analytics for this platform
@@ -20606,7 +21922,7 @@ export type PortfolioBidStrategy = {
     targetImpressionShare?: (GoogleTargetImpressionShare | null);
 };
 
-export type type29 = 'TARGET_CPA' | 'TARGET_ROAS' | 'MAXIMIZE_CONVERSIONS' | 'MAXIMIZE_CONVERSION_VALUE' | 'TARGET_IMPRESSION_SHARE';
+export type type30 = 'TARGET_CPA' | 'TARGET_ROAS' | 'MAXIMIZE_CONVERSIONS' | 'MAXIMIZE_CONVERSION_VALUE' | 'TARGET_IMPRESSION_SHARE';
 
 export type Post = {
     _id?: string;
@@ -20678,7 +21994,7 @@ export type Post = {
 /**
  * `cancelled` is set by POST /v1/posts/{postId}/unpublish once every platform entry has been removed from its platform (a post with published entries left becomes `partial`); cancelled posts can be edited and rescheduled like drafts. `pending_approval` (set by `requiresApproval: true`) never publishes until POST /v1/posts/{postId}/review approves it.
  */
-export type status56 = 'draft' | 'pending_approval' | 'scheduled' | 'publishing' | 'published' | 'partial' | 'failed' | 'cancelled';
+export type status61 = 'draft' | 'pending_approval' | 'scheduled' | 'publishing' | 'published' | 'partial' | 'failed' | 'cancelled';
 
 export type visibility5 = 'public' | 'private' | 'unlisted';
 
@@ -21377,7 +22693,7 @@ export type Product = {
     publishedAt?: (string) | null;
 };
 
-export type status57 = 'active' | 'draft' | 'archived';
+export type status62 = 'active' | 'draft' | 'archived';
 
 export type ProductImage = {
     url?: string;
@@ -21677,7 +22993,7 @@ export type RcsAgent = {
     createdAt?: string;
 };
 
-export type status58 = 'requested' | 'changes_requested' | 'brand_vetting' | 'agent_review' | 'testing' | 'launch_review' | 'launching' | 'live' | 'rejected' | 'deactivated';
+export type status63 = 'requested' | 'changes_requested' | 'brand_vetting' | 'agent_review' | 'testing' | 'launch_review' | 'launching' | 'live' | 'rejected' | 'deactivated';
 
 export type useCase = 'MULTI_USE' | 'PROMOTIONAL' | 'TRANSACTIONAL' | 'OTP';
 
@@ -21729,7 +23045,7 @@ export type RcsBrand = RcsBrandInput & {
 /**
  * draft = not filed yet (still editable).
  */
-export type status59 = 'draft' | 'vetting' | 'verified' | 'rejected';
+export type status64 = 'draft' | 'vetting' | 'verified' | 'rejected';
 
 export type RcsBrandInput = {
     displayName: string;
@@ -21816,7 +23132,7 @@ export type RcsCarrierApproval = {
 
 export type scope3 = 'carrier' | 'hub' | 'bot';
 
-export type status60 = 'PENDING' | 'SUBMITTED' | 'APPROVED' | 'REJECTED';
+export type status65 = 'PENDING' | 'SUBMITTED' | 'APPROVED' | 'REJECTED';
 
 /**
  * Message content. `suggestions` (max 11) render as chips under the message.
@@ -21842,7 +23158,7 @@ export type RcsContent = {
     suggestions?: Array<RcsSuggestion>;
 };
 
-export type type30 = 'text';
+export type type31 = 'text';
 
 export type orientation = 'VERTICAL' | 'HORIZONTAL';
 
@@ -21955,7 +23271,7 @@ export type RcsSuggestion = {
     postbackData?: string;
 };
 
-export type type31 = 'reply';
+export type type32 = 'reply';
 
 export type application = 'BROWSER' | 'WEBVIEW';
 
@@ -22317,7 +23633,7 @@ export type ReviewWebhookReview = {
 /**
  * Platform the review originated on (Google Business Profile or Facebook Pages).
  */
-export type platform16 = 'googlebusiness' | 'facebook';
+export type platform18 = 'googlebusiness' | 'facebook';
 
 /**
  * Facebook only. Whether the reviewer recommended the Page.
@@ -22424,7 +23740,7 @@ export type SalesforceSettings = {
     reportOpportunitiesToAds: boolean;
 };
 
-export type platform17 = 'salesforce';
+export type platform19 = 'salesforce';
 
 /**
  * Whether the org was connected through login.salesforce.com or test.salesforce.com.
@@ -22452,7 +23768,7 @@ export type SalesSettings = {
     forwardSalesSince: (string) | null;
 };
 
-export type platform18 = 'paddle' | 'whopads' | 'chargebee';
+export type platform20 = 'paddle' | 'whopads' | 'chargebee';
 
 /**
  * One check of a scheduled automation.
@@ -22554,7 +23870,7 @@ export type ScheduledEmail = {
     createdAt?: string;
 };
 
-export type status61 = 'scheduled' | 'sending' | 'sent' | 'failed' | 'cancelled';
+export type status66 = 'scheduled' | 'sending' | 'sent' | 'failed' | 'cancelled';
 
 export type SendEmailRequest = {
     accountId: string;
@@ -22794,7 +24110,7 @@ export type contentType3 = 'story' | 'saved_story' | 'spotlight';
 
 export type SocialAccount = {
     _id: string;
-    platform: 'tiktok' | 'instagram' | 'facebook' | 'youtube' | 'linkedin' | 'twitter' | 'threads' | 'pinterest' | 'reddit' | 'bluesky' | 'googlebusiness' | 'telegram' | 'snapchat' | 'discord' | 'slack' | 'whatsapp' | 'shopify' | 'wordpress' | 'wix' | 'linkedinads' | 'metaads' | 'pinterestads' | 'tiktokads' | 'xads' | 'googleads' | 'openaiads' | 'redditads' | 'sms' | 'phone' | 'rcs' | 'whopads' | 'applovinads' | 'snapchatads' | 'taboolaads' | 'outbrainads' | 'klaviyo' | 'attentive' | 'mailchimp' | 'impact' | 'awin' | 'google' | 'microsoft' | 'imap' | 'hubspot' | 'salesforce' | 'webflow' | 'googleanalytics' | 'imessage' | 'tiktokshop' | 'microsoftads' | 'line' | 'wechat' | 'googletagmanager' | 'stripe' | 'paddle' | 'chargebee' | 'googlesearchconsole' | 'campaignmanager360' | 'tradedeskads' | 'tradedeskdsp' | 'amazonads' | 'gohighlevel';
+    platform: 'tiktok' | 'instagram' | 'facebook' | 'youtube' | 'linkedin' | 'twitter' | 'threads' | 'pinterest' | 'reddit' | 'bluesky' | 'googlebusiness' | 'telegram' | 'snapchat' | 'discord' | 'slack' | 'whatsapp' | 'shopify' | 'wordpress' | 'wix' | 'linkedinads' | 'metaads' | 'pinterestads' | 'tiktokads' | 'xads' | 'googleads' | 'openaiads' | 'redditads' | 'sms' | 'phone' | 'rcs' | 'whopads' | 'applovinads' | 'snapchatads' | 'taboolaads' | 'outbrainads' | 'criteoads' | 'spotifyads' | 'quoraads' | 'nextdoorads' | 'adrollads' | 'klaviyo' | 'attentive' | 'mailchimp' | 'customendpoint' | 'impact' | 'awin' | 'google' | 'microsoft' | 'imap' | 'hubspot' | 'salesforce' | 'webflow' | 'googleanalytics' | 'imessage' | 'tiktokshop' | 'microsoftads' | 'line' | 'wechat' | 'googletagmanager' | 'stripe' | 'paddle' | 'chargebee' | 'googlesearchconsole' | 'campaignmanager360' | 'tradedeskads' | 'tradedeskdsp' | 'amazonads' | 'gohighlevel';
     profileId: (string | Profile);
     username?: string;
     displayName?: string;
@@ -22847,11 +24163,11 @@ export type SocialAccount = {
      */
     needsReconnection?: boolean;
     /**
-     * Follower count (only included if user has analytics add-on)
+     * Follower count (only included if user has analytics access)
      */
     followersCount?: number;
     /**
-     * Last time follower count was updated (only included if user has analytics add-on)
+     * Last time follower count was updated (only included if user has analytics access)
      */
     followersLastUpdated?: string;
     /**
@@ -22877,6 +24193,11 @@ export type SocialAccount = {
      *
      */
     metaAdsSyncEnabled?: boolean;
+    /**
+     * Present (always `true`) only on a `metaads` or `googleads` account opened with `POST /v1/connect/{platform}/zernio-managed`: an ad account by Zernio, paid from your Zernio balance. It works with every `/v1/ads` endpoint, cannot be reconnected, and is not counted as a connected account on your plan. Absent on every other account.
+     *
+     */
+    managedByZernio?: boolean;
     /**
      * End of the account's publishing cooldown. Compare it with the current time: a value in the past means the cooldown has ended (the field is cleared on the next successful publish); null means no cooldown since the last successful publish.
      *
@@ -22941,7 +24262,7 @@ export type SocialAccount = {
     };
 };
 
-export type platform19 = 'tiktok' | 'instagram' | 'facebook' | 'youtube' | 'linkedin' | 'twitter' | 'threads' | 'pinterest' | 'reddit' | 'bluesky' | 'googlebusiness' | 'telegram' | 'snapchat' | 'discord' | 'slack' | 'whatsapp' | 'shopify' | 'wordpress' | 'wix' | 'linkedinads' | 'metaads' | 'pinterestads' | 'tiktokads' | 'xads' | 'googleads' | 'openaiads' | 'redditads' | 'sms' | 'phone' | 'rcs' | 'whopads' | 'applovinads' | 'snapchatads' | 'taboolaads' | 'outbrainads' | 'klaviyo' | 'attentive' | 'mailchimp' | 'impact' | 'awin' | 'google' | 'microsoft' | 'imap' | 'hubspot' | 'salesforce' | 'webflow' | 'googleanalytics' | 'imessage' | 'tiktokshop' | 'microsoftads' | 'line' | 'wechat' | 'googletagmanager' | 'stripe' | 'paddle' | 'chargebee' | 'googlesearchconsole' | 'campaignmanager360' | 'tradedeskads' | 'tradedeskdsp' | 'amazonads' | 'gohighlevel';
+export type platform21 = 'tiktok' | 'instagram' | 'facebook' | 'youtube' | 'linkedin' | 'twitter' | 'threads' | 'pinterest' | 'reddit' | 'bluesky' | 'googlebusiness' | 'telegram' | 'snapchat' | 'discord' | 'slack' | 'whatsapp' | 'shopify' | 'wordpress' | 'wix' | 'linkedinads' | 'metaads' | 'pinterestads' | 'tiktokads' | 'xads' | 'googleads' | 'openaiads' | 'redditads' | 'sms' | 'phone' | 'rcs' | 'whopads' | 'applovinads' | 'snapchatads' | 'taboolaads' | 'outbrainads' | 'criteoads' | 'spotifyads' | 'quoraads' | 'nextdoorads' | 'adrollads' | 'klaviyo' | 'attentive' | 'mailchimp' | 'customendpoint' | 'impact' | 'awin' | 'google' | 'microsoft' | 'imap' | 'hubspot' | 'salesforce' | 'webflow' | 'googleanalytics' | 'imessage' | 'tiktokshop' | 'microsoftads' | 'line' | 'wechat' | 'googletagmanager' | 'stripe' | 'paddle' | 'chargebee' | 'googlesearchconsole' | 'campaignmanager360' | 'tradedeskads' | 'tradedeskdsp' | 'amazonads' | 'gohighlevel';
 
 /**
  * TikTok accounts only. The account type TikTok reported when the account was connected.
@@ -23128,7 +24449,7 @@ export type StagedAdChange = {
 /**
  * Which write was staged: a status route, an update route (campaign, ad set, ad), the campaign targeting route or a create route. `operation` is any other ads write, staged as its request and named by `request`. It has no live read, so its diff shows the sent values only.
  */
-export type type32 = 'campaign_status' | 'ad_set_status' | 'ad_status' | 'campaign_update' | 'ad_set_update' | 'ad_update' | 'campaign_targeting' | 'ad_create' | 'campaign_create' | 'ad_set_create' | 'operation';
+export type type33 = 'campaign_status' | 'ad_set_status' | 'ad_status' | 'campaign_update' | 'ad_set_update' | 'ad_update' | 'campaign_targeting' | 'ad_create' | 'campaign_create' | 'ad_set_create' | 'operation';
 
 /**
  * The operationId of the staged write. Every write in this list accepts `stage: true` in its body, or `?stage=true` when it has no body.
@@ -23144,7 +24465,7 @@ export type method5 = 'POST' | 'PUT' | 'PATCH' | 'DELETE';
  * - `failed`: not applied. `error` says why.
  *
  */
-export type status62 = 'staged' | 'confirming' | 'confirmed' | 'failed';
+export type status67 = 'staged' | 'confirming' | 'confirmed' | 'failed';
 
 /**
  * A staged or failed ad change as the list returns it: what it targets and who staged it, without the diff.
@@ -23218,7 +24539,7 @@ export type StagedAdChangeSummary = {
 /**
  * The status the list was asked for.
  */
-export type status63 = 'staged' | 'failed';
+export type status68 = 'staged' | 'failed';
 
 export type StoredEvent = {
     eventId?: string;
@@ -23309,8 +24630,6 @@ export type StoredEvent = {
      */
     counted?: boolean;
 };
-
-export type platform20 = 'googleads' | 'metaads';
 
 /**
  * `google_click`: the click behind `clickIds.gclid`. `zernio_tag`: the `zrn` ad. `matched`: the campaign Zernio matched the event to. `utm`: only its `utm_campaign`, as `name`.
@@ -23408,7 +24727,7 @@ export type StoreSettings = {
     forwardOrders: boolean;
 };
 
-export type platform21 = 'shopify' | 'wordpress';
+export type platform22 = 'shopify' | 'wordpress';
 
 export type StripeSettings = {
     /**
@@ -23430,7 +24749,7 @@ export type StripeSettings = {
     forwardSales: boolean;
 };
 
-export type platform22 = 'stripe';
+export type platform23 = 'stripe';
 
 export type SupportRun = {
     /**
@@ -23488,7 +24807,7 @@ export type SupportRun = {
 /**
  * queued and running are in progress. needs_human means the assistant handed the question to a person instead of answering; when `supportTicket` is set, a Zernio teammate has been notified and will follow up by email.
  */
-export type status64 = 'queued' | 'running' | 'completed' | 'needs_human' | 'failed';
+export type status69 = 'queued' | 'running' | 'completed' | 'needs_human' | 'failed';
 
 /**
  * Why the run stopped. Null while it is in progress.
@@ -23535,6 +24854,47 @@ export type SupportRunUsage = {
     cacheWriteTokens: number;
 };
 
+export type TargetingSearchResult = {
+    /**
+     * The platform's opaque id. Use as a geo `key` (regions/cities/zips/metros) or an entity `id` (interests/behaviors) in TargetingSpec. A `country` result is the exception on every platform: its id is the ISO 3166-1 alpha-2 code, which is what `targeting.countries` takes.
+     */
+    id: string;
+    /**
+     * Human-readable label.
+     */
+    name: string;
+    /**
+     * What the result is. Equals the requested dimension (interest, interestSuggestion, interestKeyword, behavior, hashtag, income, language, workPosition, workEmployer, workIndustry, industry, jobFunction, jobTitle, seniority, companySize, skill, community, conversationKeyword), or the location level for geo (country, region, city, zip, metro, ...).
+     */
+    type: string;
+    /**
+     * Optional breadcrumb of parent labels (e.g. ['United States', 'California', 'Los Angeles']). Disambiguates same-named results.
+     */
+    path?: Array<(string)>;
+    /**
+     * Optional estimated reachable users for this option, when the platform returns it.
+     */
+    audienceSize?: (number) | null;
+    /**
+     * TikTok `interestKeyword` and `hashtag` results only: TikTok's availability status. `EFFECTIVE` / `INEFFECTIVE` for additional interests, `ONLINE` / `OFFLINE` for hashtags. Only `EFFECTIVE` and `ONLINE` ids can be targeted.
+     */
+    status?: string;
+    /**
+     * ISO-3166 alpha-2 of the country a sub-country geo result (city, region, zip, metro) belongs to, when the platform reports it (Meta does). Useful to know whether a location falls under the EU DSA disclosure rules before creating the ad.
+     */
+    countryCode?: string;
+    /**
+     * The platform's own id for the result.
+     *
+     * - Reddit `community` results: Reddit's own subreddit id (the `id` is the name).
+     * - `country` results: the platform's own id for the country, which `id` replaced with the ISO code. TikTok's native location_id (a GeoNames id such as 2635167 for GB), Meta's country key, Google's geo target constant id, X's targeting value, LinkedIn's geo URN.
+     * - Other results: absent.
+     *
+     * Use it to match a country against what the platform reports back, e.g. `location_ids` in a TikTok `nativeSettings` read.
+     */
+    platformId?: string;
+};
+
 /**
  * Normalized, platform-agnostic ad-targeting spec. Every field is optional; an empty object targets the platform's default broadest audience.
  *
@@ -23557,7 +24917,7 @@ export type TargetingSpec = {
      */
     userDevice?: Array<(string)>;
     /**
-     * ISO 3166-1 alpha-2 country codes (e.g. ['US']).
+     * ISO 3166-1 alpha-2 country codes (e.g. ['US']). On Google only ISO codes are accepted: a Google geo target id goes in regions, cities, zips or metros as { key }.
      */
     countries?: Array<(string)>;
     /**
@@ -23737,6 +25097,8 @@ export type TargetingSpec = {
      *
      * On Meta: ISO 639-1 codes (e.g. ['en']). A bare code targets all regional variants ("en" = all English); use a region-qualified code ("en_GB", "pt_BR") for a specific one. Meta numeric locale ids (e.g. "24" for English UK) are also accepted. Unknown values are rejected.
      *
+     * On LinkedIn: one language per campaign, and the campaign locale follows it. Languages that map to more than one LinkedIn locale return 400 when creating or editing a campaign.
+     *
      * POST /v1/ads/create and POST /v1/ads/boost take the same format.
      */
     languages?: Array<(string)>;
@@ -23825,6 +25187,7 @@ export type TargetingSpec = {
      * - Google: user list ids.
      * - X: custom audience ids.
      * - Reddit: custom audience ids, as returned by GET /v1/ads/audiences (audiences created through Zernio or in Reddit Ads Manager).
+     * - Microsoft Ads: numeric customer list ids (platformAudienceId). On a new ad group, included audiences are target and bid: its ads serve only to those audiences. Excluded ones become negative audiences.
      * - OpenAI: not supported (400).
      */
     audienceInclude?: Array<(string)>;
@@ -24395,10 +25758,14 @@ export type TrackingSite = {
     status?: 'active' | 'paused' | 'removing';
     install?: {
         /**
-         * How the tag is installed. `snippet` means you paste it.
+         * How the tag is installed. `snippet` means you paste it; `googletagmanager` means it is published in a Google Tag Manager container.
          */
-        method?: 'shopify' | 'wordpress' | 'wix' | 'webflow' | 'snippet';
+        method?: 'shopify' | 'wordpress' | 'wix' | 'webflow' | 'googletagmanager' | 'snippet';
         storeAccountId?: (string) | null;
+        /**
+         * The Google Tag Manager container the tag is published in (`accounts/{id}/containers/{id}`), when installed through Tag Manager.
+         */
+        tagManagerContainer?: (string) | null;
         /**
          * The script tag to paste, already pointing at the custom subdomain once it is active.
          */
@@ -24462,6 +25829,30 @@ export type TrackingSite = {
     googleTagIds?: Array<(string)>;
     consentMode?: TrackingSiteConsentMode;
     /**
+     * `auto`: the profile's ad accounts get a forwarding rule for the site's conversions when it is set up. `manual`: only the forwarding rules you create.
+     */
+    destinationsMode?: 'auto' | 'manual';
+    /**
+     * Which amount a purchase carries as its conversion value.
+     */
+    conversionValue?: 'revenue' | 'profit';
+    /**
+     * The site's own event names, each recorded as `as` and, when `conversion` is true, stored and forwarded as a conversion.
+     */
+    customEvents?: Array<{
+        name: string;
+        as: string;
+        conversion: boolean;
+    }>;
+    /**
+     * A submitted form with an email or phone becomes a lead, besides its Lead conversion.
+     */
+    captureLeads?: boolean;
+    /**
+     * The tag turns a booking or form submission in an embedded widget (Calendly, Cal.com, HubSpot, Typeform, Jotform) into a `Schedule` or `Lead`.
+     */
+    captureWidgets?: boolean;
+    /**
      * The ad pixels the tag loads itself. In the EEA, UK and Switzerland none loads before the visitor accepts on the site's consent banner; elsewhere `consentMode` decides.
      */
     pixels?: Array<TrackingSitePixel>;
@@ -24494,14 +25885,24 @@ export type TrackingSite = {
 /**
  * `paused` while the workspace is over its free website events for the month with no payment method: the site records nothing until one is added.
  */
-export type status65 = 'active' | 'paused' | 'removing';
+export type status70 = 'active' | 'paused' | 'removing';
 
 /**
- * How the tag is installed. `snippet` means you paste it.
+ * How the tag is installed. `snippet` means you paste it; `googletagmanager` means it is published in a Google Tag Manager container.
  */
-export type method7 = 'shopify' | 'wordpress' | 'wix' | 'webflow' | 'snippet';
+export type method7 = 'shopify' | 'wordpress' | 'wix' | 'webflow' | 'googletagmanager' | 'snippet';
 
-export type type33 = 'CNAME';
+export type type34 = 'CNAME';
+
+/**
+ * `auto`: the profile's ad accounts get a forwarding rule for the site's conversions when it is set up. `manual`: only the forwarding rules you create.
+ */
+export type destinationsMode = 'auto' | 'manual';
+
+/**
+ * Which amount a purchase carries as its conversion value.
+ */
+export type conversionValue = 'revenue' | 'profit';
 
 /**
  * How a visitor with no consent signal is treated. `eu_opt_in` (default): no consent in the EU, UK and other countries that require it, consent elsewhere. `opt_in`: no consent anywhere. `opt_out`: consent everywhere.
@@ -24554,7 +25955,7 @@ export type TrackingSitePixel = {
     id: string;
 };
 
-export type platform23 = 'meta' | 'google' | 'tiktok' | 'linkedin' | 'pinterest' | 'snapchat' | 'reddit' | 'x' | 'microsoft';
+export type platform24 = 'meta' | 'google' | 'tiktok' | 'linkedin' | 'pinterest' | 'snapchat' | 'reddit' | 'x' | 'microsoft';
 
 /**
  * A platform measurement tag: the thing you create, install on a website, send events to, and target ads against. On Meta this is a Pixel (`kind: pixel`).
@@ -24633,12 +26034,12 @@ export type TrackingTag = {
     autoTagging?: boolean;
 };
 
-export type platform24 = 'metaads' | 'openaiads' | 'tiktokads' | 'googleads' | 'xads' | 'linkedinads' | 'pinterestads' | 'whopads' | 'applovinads';
+export type platform25 = 'metaads' | 'openaiads' | 'tiktokads' | 'googleads' | 'xads' | 'linkedinads' | 'pinterestads' | 'whopads' | 'applovinads';
 
 /**
  * Platform-native flavor of the tag (Meta: `pixel`).
  */
-export type kind14 = 'pixel' | 'tag' | 'insight_tag';
+export type kind16 = 'pixel' | 'tag' | 'insight_tag';
 
 /**
  * One health check the platform runs on a tracking tag.
@@ -24825,7 +26226,7 @@ export type TrackingWindow = {
     } | null;
 };
 
-export type status66 = 'open' | 'completing' | 'completed' | 'cancelled';
+export type status71 = 'open' | 'completing' | 'completed' | 'cancelled';
 
 /**
  * How the window closed. Null while it is open.
@@ -24919,7 +26320,7 @@ export type purpose = 'balance' | 'payout_batch';
 /**
  * `pending` until the card is charged (or 3D Secure is finished) and credited. `expired` means it ended unpaid: cancelled, or 3D Secure left unfinished for 30 minutes. Only `pending` counts toward pendingTopupCents.
  */
-export type status67 = 'pending' | 'succeeded' | 'failed' | 'expired';
+export type status72 = 'pending' | 'succeeded' | 'failed' | 'expired';
 
 export type TreasuryTransfer = {
     id?: string;
@@ -24960,7 +26361,7 @@ export type TreasuryTransfer = {
 
 export type destinationType = 'creator' | 'ad_account';
 
-export type status68 = 'pending' | 'paid' | 'failed' | 'reversed';
+export type status73 = 'pending' | 'paid' | 'failed' | 'reversed';
 
 /**
  * X-specific post options. The article field creates a long-form X Article and is mutually exclusive with tweet media and tweet-only options. Geo-restriction applies at the media level: media is hidden outside the specified countries while tweet text remains visible.
@@ -25066,6 +26467,10 @@ export type UpdateCreatorCampaignRequest = {
     startsAt?: (string) | null;
     endsAt?: (string) | null;
     trackingDays?: number;
+    /**
+     * `submission` counts `trackingDays` from when a post is submitted, `publish` from when it went live. Changes only while the campaign is a draft; once live it answers 409.
+     */
+    trackingFrom?: 'submission' | 'publish';
     holdDays?: number;
     /**
      * Null removes the limit.
@@ -25084,7 +26489,7 @@ export type UpdateCreatorCampaignRequest = {
      */
     codeDiscountPercent?: (number) | null;
     /**
-     * Treasury campaigns only. Pays every ready creator at 15:00 UTC, daily or on Mondays, with one payout batch on your saved card, paid out 7 days later. A refused card charges nothing and we email you. Needs a money mover and a saved card.
+     * Treasury campaigns only. Pays every ready creator at 15:00 UTC, daily, on Mondays or every other Monday, with one payout batch on your saved card, paid out 7 days later. A refused card charges nothing and we email you. Needs a money mover and a saved card.
      */
     autoPayout?: (CreatorCampaignAutoPayout | null);
     /**
@@ -25157,7 +26562,7 @@ export type UploadedFile = {
     mimeType?: string;
 };
 
-export type type34 = 'image' | 'video' | 'document';
+export type type35 = 'image' | 'video' | 'document';
 
 export type UploadTokenResponse = {
     token?: string;
@@ -25166,7 +26571,7 @@ export type UploadTokenResponse = {
     status?: 'pending' | 'completed' | 'expired';
 };
 
-export type status69 = 'pending' | 'completed' | 'expired';
+export type status74 = 'pending' | 'completed' | 'expired';
 
 export type UploadTokenStatusResponse = {
     token?: string;
@@ -25734,7 +27139,7 @@ export type Verification = {
     resend?: boolean;
 };
 
-export type status70 = 'pending' | 'approved' | 'expired' | 'max_attempts_reached' | 'canceled' | 'delivery_failed';
+export type status75 = 'pending' | 'approved' | 'expired' | 'max_attempts_reached' | 'canceled' | 'delivery_failed';
 
 export type channel6 = 'sms' | 'whatsapp';
 
@@ -25993,7 +27398,7 @@ export type WebhookLog = {
 /**
  * Delivery outcome
  */
-export type status71 = 'success' | 'failed';
+export type status76 = 'success' | 'failed';
 
 /**
  * Webhook payload for `account.ads.initial_sync_completed` events.
@@ -26011,6 +27416,10 @@ export type WebhookPayloadAccountAdsInitialSyncCompleted = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'account.ads.initial_sync_completed';
     account: {
         /**
@@ -26023,15 +27432,15 @@ export type WebhookPayloadAccountAdsInitialSyncCompleted = {
         profileId: string;
         platform: string;
         username: string;
-        displayName?: string;
+        displayName?: (string) | null;
         /**
          * The platform-side account/ad-account ID (e.g. Meta ad account ID).
          */
         platformUserId?: string;
         /**
-         * URL of the account's profile picture, when available.
+         * URL of the account's profile picture, or null when the account has none.
          */
-        profilePicture?: string;
+        profilePicture?: (string) | null;
         /**
          * When the consumer scoped the connect call to a single ad account, this echoes
          * that ID back so the webhook can be correlated to the originating connect
@@ -26107,7 +27516,7 @@ export type event = 'account.ads.initial_sync_completed';
 /**
  * Overall outcome of the initial sync.
  */
-export type status72 = 'success' | 'failure';
+export type status77 = 'success' | 'failure';
 
 /**
  * Stable category for UX branching. New values may be added; existing ones are stable.
@@ -26140,6 +27549,10 @@ export type WebhookPayloadAccountAdsSyncFailed = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'account.ads.sync_failed';
     account: WebhookAdsSyncAccount;
     adAccount: WebhookAdsSyncAdAccount;
@@ -26198,6 +27611,10 @@ export type WebhookPayloadAccountAdsSyncRecovered = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'account.ads.sync_recovered';
     account: WebhookAdsSyncAccount;
     adAccount: WebhookAdsSyncAdAccount;
@@ -26229,6 +27646,10 @@ export type WebhookPayloadAccountConnected = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'account.connected';
     account: {
         /**
@@ -26272,6 +27693,10 @@ export type WebhookPayloadAccountDisconnected = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'account.disconnected';
     account: {
         /**
@@ -26338,6 +27763,10 @@ export type WebhookPayloadAccountPermissionsChanged = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'account.permissions_changed';
     account: {
         accountId: string;
@@ -26373,6 +27802,10 @@ export type WebhookPayloadAccountPrivacyRequest = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'account.privacy_request';
     account: {
         accountId: string;
@@ -26421,7 +27854,7 @@ export type event7 = 'account.privacy_request';
  *
  * shop_redact: erase the data you hold about the whole shop. Sent 48 hours after the merchant uninstalled the app.
  */
-export type type35 = 'customer_data_request' | 'customer_redact' | 'shop_redact';
+export type type36 = 'customer_data_request' | 'customer_redact' | 'shop_redact';
 
 /**
  * Webhook payload for account.rate_limited: a mailbox entered a sending cooldown.
@@ -26433,6 +27866,10 @@ export type WebhookPayloadAccountRateLimited = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'account.rate_limited';
     account: {
         accountId: string;
@@ -26449,7 +27886,7 @@ export type WebhookPayloadAccountRateLimited = {
 
 export type event8 = 'account.rate_limited';
 
-export type reason2 = 'recipient_burst' | 'provider_rejection' | 'bounces' | 'daily_cap';
+export type reason3 = 'recipient_burst' | 'provider_rejection' | 'bounces' | 'daily_cap';
 
 /**
  * Webhook payload for account.recovered: a publish succeeded on an account account.restricted reported.
@@ -26461,6 +27898,10 @@ export type WebhookPayloadAccountRecovered = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'account.recovered';
     account: {
         accountId: string;
@@ -26489,7 +27930,7 @@ export type event9 = 'account.recovered';
 /**
  * `suspended`: banned or suspended by the platform. `restricted`: locked, restricted or blocked from posting. `verification_required`: the platform asks for an identity or security check. `auth_expired`: the login stopped working; reconnect.
  */
-export type reason3 = 'restricted' | 'suspended' | 'verification_required' | 'auth_expired';
+export type reason4 = 'restricted' | 'suspended' | 'verification_required' | 'auth_expired';
 
 /**
  * Webhook payload for account.restricted: the account failed its last three publishes with the same account-level error.
@@ -26501,6 +27942,10 @@ export type WebhookPayloadAccountRestricted = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'account.restricted';
     account: {
         accountId: string;
@@ -26559,6 +28004,10 @@ export type WebhookPayloadAdAccountStatusChanged = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'ad_account.status_changed';
     account: WebhookAdsAccount;
     adAccount: {
@@ -26606,6 +28055,10 @@ export type WebhookPayloadAdCreated = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'ad.created';
     account: WebhookAdsAccount;
     adObject: {
@@ -26685,6 +28138,10 @@ export type WebhookPayloadAdDeliveryIssue = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'ad.delivery_issue';
     account: WebhookAdsAccount;
     adObject: {
@@ -26755,6 +28212,10 @@ export type WebhookPayloadAdReview = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'ad.review.approved' | 'ad.review.rejected';
     account: WebhookAdsAccount;
     adObject: {
@@ -26797,7 +28258,7 @@ export type WebhookPayloadAdReview = {
 
 export type event14 = 'ad.review.approved' | 'ad.review.rejected';
 
-export type status73 = 'approved' | 'rejected';
+export type status78 = 'approved' | 'rejected';
 
 /**
  * Webhook payload for the `ad_rule.triggered` event.
@@ -26819,6 +28280,10 @@ export type WebhookPayloadAdRuleTriggered = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'ad_rule.triggered';
     account: WebhookAdsAccount;
     rule: {
@@ -26989,6 +28454,10 @@ export type WebhookPayloadAdSetCreated = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'ad_set.created';
     account: WebhookAdsAccount;
     adObject: {
@@ -27052,6 +28521,10 @@ export type WebhookPayloadAdSetUpdated = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'ad_set.updated';
     account: WebhookAdsAccount;
     adObject: {
@@ -27120,6 +28593,10 @@ export type WebhookPayloadAdStatusChanged = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'ad.status_changed';
     /**
      * The connected ad-platform account that owns the ad object.
@@ -27142,9 +28619,9 @@ export type WebhookPayloadAdStatusChanged = {
          */
         username: string;
         /**
-         * Human-readable display name of the account, when available.
+         * Human-readable display name of the account, or null when it has none.
          */
-        displayName?: string;
+        displayName?: (string) | null;
     };
     /**
      * The ad-platform object the status change applies to.
@@ -27248,6 +28725,10 @@ export type WebhookPayloadAdUpdated = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'ad.updated';
     account: WebhookAdsAccount;
     adObject: {
@@ -27315,6 +28796,10 @@ export type WebhookPayloadAdVideoProcessed = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'ad.video.processed';
     /**
      * The connected ads account the video was uploaded with.
@@ -27368,7 +28853,7 @@ export type event20 = 'ad.video.processed';
 /**
  * `ready`: usable as `video.id` on the create endpoints. `error`: Meta could not process it; upload again.
  */
-export type status74 = 'ready' | 'error';
+export type status79 = 'ready' | 'error';
 
 /**
  * Webhook payload for `analytics.synced`. Fired once per connected account each time its analytics sync cycle completes successfully. Poll-driven (roughly hourly per account), not real-time, and never fired for a skipped or failed cycle.
@@ -27392,6 +28877,10 @@ export type WebhookPayloadAnalyticsSynced = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'analytics.synced';
     account: {
         /**
@@ -27442,6 +28931,10 @@ export type WebhookPayloadApiChangelogPublished = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'api.changelog.published';
     entry: ApiChangelogEntry;
     /**
@@ -27468,6 +28961,10 @@ export type WebhookPayloadAutomationAction = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'automation.action.applied' | 'automation.action.failed' | 'automation.action.unknown';
     automation: WebhookAutomationRef;
     /**
@@ -27509,7 +29006,7 @@ export type WebhookPayloadAutomationAction = {
 
 export type event23 = 'automation.action.applied' | 'automation.action.failed' | 'automation.action.unknown';
 
-export type status75 = 'applied' | 'skipped' | 'failed' | 'unknown';
+export type status80 = 'applied' | 'skipped' | 'failed' | 'unknown';
 
 /**
  * Webhook payload for `automation.alert.opened`, `automation.alert.escalated` and `automation.alert.resolved`: an alert episode of an automation with a lifecycle (an ad rule's `lifecycle`).
@@ -27529,6 +29026,10 @@ export type WebhookPayloadAutomationAlert = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'automation.alert.opened' | 'automation.alert.escalated' | 'automation.alert.resolved';
     automation: WebhookAutomationRef;
     /**
@@ -27561,7 +29062,7 @@ export type severity2 = 'warning' | 'critical';
 /**
  * Why it resolved, on `automation.alert.resolved` only.
  */
-export type reason4 = 'condition_cleared' | 'action_applied' | 'not_evaluated' | 'automation_changed' | 'automation_off';
+export type reason5 = 'condition_cleared' | 'action_applied' | 'not_evaluated' | 'automation_changed' | 'automation_off';
 
 /**
  * Webhook payload for the `automation.check.completed` event: one scheduled check of an automation finished.
@@ -27579,6 +29080,10 @@ export type WebhookPayloadAutomationCheckCompleted = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'automation.check.completed';
     automation: WebhookAutomationRef;
     /**
@@ -27619,6 +29124,10 @@ export type WebhookPayloadBalanceCharged = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'balance.charged';
     topup: {
         /**
@@ -27680,6 +29189,10 @@ export type WebhookPayloadBalanceEmpty = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'balance.empty';
     balance: {
         /**
@@ -27706,7 +29219,7 @@ export type event27 = 'balance.empty';
 /**
  * The 402 code pay-per-use calls get until the balance is funded. `usage_limit_reached` when the auto top-up monthly limit is what keeps it at $0.
  */
-export type code5 = 'insufficient_balance' | 'usage_limit_reached';
+export type code6 = 'insufficient_balance' | 'usage_limit_reached';
 
 export type WebhookPayloadBalanceLow = {
     /**
@@ -27717,6 +29230,10 @@ export type WebhookPayloadBalanceLow = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'balance.low';
     balance: {
         /**
@@ -27749,6 +29266,10 @@ export type WebhookPayloadBillingPublishingBlocked = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'billing.publishing_blocked';
     billing: {
         reason: 'payment_failed' | 'no_payment_method' | 'invalid_billing_address';
@@ -27763,7 +29284,7 @@ export type WebhookPayloadBillingPublishingBlocked = {
 
 export type event29 = 'billing.publishing_blocked';
 
-export type reason5 = 'payment_failed' | 'no_payment_method' | 'invalid_billing_address';
+export type reason6 = 'payment_failed' | 'no_payment_method' | 'invalid_billing_address';
 
 export type WebhookPayloadBillingPublishingUnblocked = {
     /**
@@ -27774,6 +29295,10 @@ export type WebhookPayloadBillingPublishingUnblocked = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'billing.publishing_unblocked';
     billing: {
         blockedAt: (string) | null;
@@ -27794,6 +29319,10 @@ export type WebhookPayloadCalendarEvent = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'calendar.event.created' | 'calendar.event.updated' | 'calendar.event.deleted';
     account: {
         accountId?: string;
@@ -27832,6 +29361,10 @@ export type WebhookPayloadCallEnded = {
      */
     test?: boolean;
     /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
+    /**
      * Stable webhook event ID: the dedupe key, also sent as the X-Zernio-Event-Id header and identical on every retry and redelivery. It identifies the event only, never an account or other resource.
      */
     id: string;
@@ -27848,13 +29381,16 @@ export type WebhookPayloadCallEnded = {
         startedAt?: string;
         endedAt?: string;
         durationSeconds?: number;
-        endReason?: 'hangup' | 'no_answer' | 'rejected' | 'error';
+        /**
+         * Why the call ended. `rejected`: the other party declined or was busy. `meta_rejected`: WhatsApp refused to place an outbound WhatsApp call before the person was rung, usually because they have not allowed calls from your business or the number cannot take business calls.
+         */
+        endReason?: 'hangup' | 'no_answer' | 'rejected' | 'meta_rejected' | 'error';
         /**
          * Raw carrier hangup cause behind endReason (e.g. normal_clearing, call_rejected, not_found). Null when the carrier reported none.
          */
         hangupCause?: (string) | null;
         /**
-         * SIP response code that ended the call when SIP-signalled (e.g. '403', '486', '603'). endReason collapses all three to 'rejected', so this is what separates a refused destination from a busy line. Null on non-SIP legs.
+         * SIP response code that ended the call when SIP-signalled (e.g. '403', '486', '603'). endReason collapses all three to 'rejected' (except a Meta refusal, which is `meta_rejected`), so this is what separates a refused destination from a busy line. Null on non-SIP legs.
          */
         sipHangupCause?: (string) | null;
         /**
@@ -27913,6 +29449,10 @@ export type WebhookPayloadCallFailed = {
      */
     test?: boolean;
     /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
+    /**
      * Stable webhook event ID: the dedupe key, also sent as the X-Zernio-Event-Id header and identical on every retry and redelivery. It identifies the event only, never an account or other resource.
      */
     id: string;
@@ -27952,6 +29492,10 @@ export type WebhookPayloadCallPermissionRequest = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     /**
      * Stable webhook event ID: the dedupe key, also sent as the X-Zernio-Event-Id header and identical on every retry and redelivery. It identifies the event only, never an account or other resource.
      */
@@ -27996,6 +29540,10 @@ export type WebhookPayloadCallReceived = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     /**
      * Stable webhook event ID: the dedupe key, also sent as the X-Zernio-Event-Id header and identical on every retry and redelivery. It identifies the event only, never an account or other resource.
      */
@@ -28063,6 +29611,10 @@ export type WebhookPayloadCallRecordingReady = {
      */
     test?: boolean;
     /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
+    /**
      * Stable webhook event ID: the dedupe key, also sent as the X-Zernio-Event-Id header and identical on every retry and redelivery. It identifies the event only, never an account or other resource.
      */
     id: string;
@@ -28126,6 +29678,10 @@ export type WebhookPayloadCallTranscriptSegment = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     /**
      * Stable webhook event ID: the dedupe key, also sent as the X-Zernio-Event-Id header and identical on every retry and redelivery. It identifies the event only, never an account or other resource.
      */
@@ -28201,6 +29757,10 @@ export type WebhookPayloadCampaignBudgetDepleted = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'campaign.budget.depleted';
     account: WebhookAdsAccount;
     adObject: {
@@ -28255,6 +29815,10 @@ export type WebhookPayloadCampaignCreated = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'campaign.created';
     account: WebhookAdsAccount;
     adObject: {
@@ -28300,6 +29864,10 @@ export type WebhookPayloadCampaignDraft = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'campaign_draft.submitted' | 'campaign_draft.approved' | 'campaign_draft.revision_requested' | 'campaign_draft.rejected';
     campaign: {
         id: string;
@@ -28358,6 +29926,10 @@ export type WebhookPayloadCampaignParticipant = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'campaign_participant.joined' | 'campaign_participant.pending' | 'campaign_participant.approved' | 'campaign_participant.denied' | 'campaign_participant.suspended' | 'campaign_participant.removed';
     campaign: {
         id: string;
@@ -28398,6 +29970,10 @@ export type WebhookPayloadCampaignPayout = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'campaign_payout.payable' | 'campaign_payout.settled' | 'campaign_payout.failed';
     campaign: {
         id: string;
@@ -28472,7 +30048,7 @@ export type event42 = 'campaign_payout.payable' | 'campaign_payout.settled' | 'c
 /**
  * returned: Stripe refused the transfer. stale: it could not be confirmed with Stripe within 24 hours. reversed: Stripe reversed it after it was sent; the settlement is undone.
  */
-export type reason6 = 'returned' | 'stale' | 'reversed';
+export type reason7 = 'returned' | 'stale' | 'reversed';
 
 /**
  * Webhook payload for `campaign_sample.requested`, `campaign_sample.approved`,
@@ -28490,6 +30066,10 @@ export type WebhookPayloadCampaignSample = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'campaign_sample.requested' | 'campaign_sample.approved' | 'campaign_sample.shipped' | 'campaign_sample.declined';
     campaign: {
         id: string;
@@ -28545,6 +30125,10 @@ export type WebhookPayloadCampaignStatusChanged = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'campaign.status_changed';
     account: WebhookAdsAccount;
     campaign: {
@@ -28606,6 +30190,10 @@ export type WebhookPayloadCampaignSubmission = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'campaign_submission.received' | 'campaign_submission.flagged' | 'campaign_submission.pending_review' | 'campaign_submission.approved' | 'campaign_submission.rejected';
     campaign: {
         id: string;
@@ -28674,6 +30262,10 @@ export type WebhookPayloadCampaignUpdated = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'campaign.updated';
     account: WebhookAdsAccount;
     adObject: {
@@ -28720,6 +30312,10 @@ export type WebhookPayloadComment = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'comment.received';
     comment: {
         /**
@@ -28875,13 +30471,17 @@ export type WebhookPayloadComment = {
 
 export type event47 = 'comment.received';
 
-export type platform25 = 'instagram' | 'facebook' | 'threads' | 'youtube' | 'linkedin' | 'bluesky' | 'reddit' | 'tiktok';
+export type platform26 = 'instagram' | 'facebook' | 'threads' | 'youtube' | 'linkedin' | 'bluesky' | 'reddit' | 'tiktok';
 
 export type WebhookPayloadCommerceOrder = {
     /**
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     id?: string;
     event?: 'commerce.order.created' | 'commerce.order.updated' | 'commerce.order.refunded';
     /**
@@ -28922,13 +30522,17 @@ export type WebhookPayloadCommerceOrder = {
 
 export type event48 = 'commerce.order.created' | 'commerce.order.updated' | 'commerce.order.refunded';
 
-export type type36 = 'order';
+export type type37 = 'order';
 
 export type WebhookPayloadCommerceProduct = {
     /**
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     id?: string;
     event?: 'commerce.product.created' | 'commerce.product.updated' | 'commerce.product.deleted';
     /**
@@ -28965,7 +30569,7 @@ export type WebhookPayloadCommerceProduct = {
 
 export type event49 = 'commerce.product.created' | 'commerce.product.updated' | 'commerce.product.deleted';
 
-export type type37 = 'product';
+export type type38 = 'product';
 
 /**
  * Webhook payload for contact.updated and contact.deleted, fired after a provider contacts sync (Google Contacts, Outlook) changed a contact. contact.updated also fires after a WhatsApp coexistence address-book change (WhatsApp never fires contact.deleted). Read the contact with `GET /v1/contacts/{id}`.
@@ -28977,6 +30581,10 @@ export type WebhookPayloadContact = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'contact.updated' | 'contact.deleted';
     account: {
         accountId?: string;
@@ -29001,6 +30609,10 @@ export type WebhookPayloadContactFieldChanged = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     /**
      * Event id, the dedupe key.
      */
@@ -29045,6 +30657,10 @@ export type WebhookPayloadContactTag = {
      */
     test?: boolean;
     /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
+    /**
      * Event id, the dedupe key.
      */
     id: string;
@@ -29077,6 +30693,10 @@ export type WebhookPayloadConversationControlChanged = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     /**
      * Stable webhook event ID: the dedupe key, also sent as the X-Zernio-Event-Id header and identical on every retry and redelivery. It identifies the event only, never an account or other resource.
      */
@@ -29139,6 +30759,10 @@ export type WebhookPayloadConversationStarted = {
      */
     test?: boolean;
     /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
+    /**
      * Stable webhook event ID: the dedupe key, also sent as the X-Zernio-Event-Id header and identical on every retry and redelivery. It identifies the event only, never an account or other resource.
      */
     id: string;
@@ -29174,6 +30798,10 @@ export type WebhookPayloadConversion = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'conversion.received';
     conversion: {
         eventId: string;
@@ -29218,6 +30846,14 @@ export type WebhookPayloadConversion = {
          * `matched`, or why there is no campaign: `no_hint`, `no_campaign`, `ambiguous`, `not_counted` or `match_failed`.
          */
         campaignMatch: string;
+        /**
+         * The profile the event belongs to, the same as the top-level `profileId`.
+         */
+        profileId?: string;
+        /**
+         * Always `true` on this event. Whether the event counts in campaign results is `campaignMatch`: `not_counted` when it does not.
+         */
+        counted?: boolean;
     };
     /**
      * The profile the event belongs to.
@@ -29248,6 +30884,10 @@ export type WebhookPayloadCreatorCampaign = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'creator_campaign.budget_exhausted' | 'creator_campaign.closed';
     campaign: {
         id: string;
@@ -29280,6 +30920,10 @@ export type WebhookPayloadEmailBounced = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'email.bounced';
     account: {
         accountId?: string;
@@ -29366,7 +31010,7 @@ export type event57 = 'email.bounced';
 /**
  * `hard`: 5.x.x, the address does not take mail. `soft`: 4.x.x, a temporary refusal the sending server gave up on. `undetermined`: the report gave no status.
  */
-export type type38 = 'hard' | 'soft' | 'undetermined';
+export type type39 = 'hard' | 'soft' | 'undetermined';
 
 export type category2 = 'user_unknown' | 'mailbox_full' | 'domain_not_found' | 'policy_blocked' | 'spam_blocked' | 'blocklisted' | 'message_too_large' | 'content_rejected' | 'auth_failure' | 'rate_limited' | 'other';
 
@@ -29390,6 +31034,10 @@ export type WebhookPayloadEmailDeleted = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'email.deleted';
     account: {
         accountId?: string;
@@ -29417,6 +31065,10 @@ export type WebhookPayloadEmailLinkClicked = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'email.link_clicked';
     account: {
         accountId?: string;
@@ -29456,6 +31108,10 @@ export type WebhookPayloadEmailOpened = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'email.opened';
     account: {
         accountId?: string;
@@ -29488,6 +31144,10 @@ export type WebhookPayloadEmailSendFailed = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'email.send_failed';
     account: {
         accountId?: string;
@@ -29522,6 +31182,10 @@ export type WebhookPayloadEmailSent = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'email.sent';
     account: {
         accountId?: string;
@@ -29575,6 +31239,10 @@ export type WebhookPayloadEmailThreadReplied = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'email.thread_replied';
     account: {
         accountId?: string;
@@ -29618,6 +31286,10 @@ export type WebhookPayloadEmailUpdated = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'email.updated';
     account: {
         accountId?: string;
@@ -29679,6 +31351,10 @@ export type WebhookPayloadExternalPost = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'post.external.created' | 'post.external.updated' | 'post.external.deleted';
     post: ExternalPostWebhookPost;
     account: {
@@ -29708,6 +31384,10 @@ export type WebhookPayloadFile = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'file.created' | 'file.updated' | 'file.deleted';
     account: {
         accountId?: string;
@@ -29735,6 +31415,10 @@ export type WebhookPayloadFilePicked = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'file.picked';
     account: {
         accountId?: string;
@@ -29773,6 +31457,10 @@ export type WebhookPayloadLead = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'lead.received';
     lead: {
         /**
@@ -29864,6 +31552,10 @@ export type WebhookPayloadMention = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'mention.received';
     mention: {
         /**
@@ -29916,12 +31608,12 @@ export type WebhookPayloadMention = {
 
 export type event69 = 'mention.received';
 
-export type platform26 = 'instagram' | 'facebook' | 'linkedin';
+export type platform27 = 'instagram' | 'facebook' | 'linkedin';
 
 /**
  * Null on LinkedIn.
  */
-export type type39 = 'caption' | 'post' | 'comment';
+export type type40 = 'caption' | 'post' | 'comment';
 
 /**
  * Webhook payload for message received events
@@ -29936,6 +31628,10 @@ export type WebhookPayloadMessage = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'message.received';
     message: {
         /**
@@ -29993,6 +31689,10 @@ export type WebhookPayloadMessage = {
              *
              */
             mimeType?: string;
+            /**
+             * Set when the media has no `url` because the platform refuses Zernio its download (TikTok without Advanced Access for direct message media).
+             */
+            unavailableReason?: 'platform_access';
             /**
              * Where to fetch the attachment. **The contract differs by platform.**
              *
@@ -30562,7 +32262,8 @@ export type contactsOrigin = 'contact_request' | 'other';
  * Webhook payload for message.deleted events. Fires when the sender deletes (unsends) a message. Read `message.direction` to tell the directions apart.
  *
  * - Instagram: incoming unsend.
- * - WhatsApp, both directions: an outgoing message the business deleted (via the Cloud API, or from the WhatsApp Business app on a Coexistence number), and an incoming message the customer deleted.
+ * - LINE: incoming unsend.
+ * - WhatsApp (Coexistence numbers), both directions: an outgoing message the business deleted from the WhatsApp Business app, and an incoming message the customer deleted.
  *
  * message.text and message.attachments retain the content from before the delete. The Zernio dashboard does not show it, but authorized API consumers may access it for moderation, compliance, or archival use.
  *
@@ -30572,6 +32273,10 @@ export type WebhookPayloadMessageDeleted = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     /**
      * Stable webhook event ID: the dedupe key, also sent as the X-Zernio-Event-Id header and identical on every retry and redelivery. It identifies the event only, never an account or other resource.
      */
@@ -30608,6 +32313,10 @@ export type WebhookPayloadMessageDeliveryStatus = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     /**
      * Stable webhook event ID: the dedupe key, also sent as the X-Zernio-Event-Id header and identical on every retry and redelivery. It identifies the event only, never an account or other resource.
      */
@@ -30671,6 +32380,10 @@ export type WebhookPayloadMessageEdited = {
      */
     test?: boolean;
     /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
+    /**
      * Stable webhook event ID: the dedupe key, also sent as the X-Zernio-Event-Id header and identical on every retry and redelivery. It identifies the event only, never an account or other resource.
      */
     id: string;
@@ -30712,6 +32425,10 @@ export type WebhookPayloadMessageSent = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'message.sent';
     message: {
         /**
@@ -31051,7 +32768,7 @@ export type event74 = 'message.sent';
 /**
  * Every platform whose outgoing messages Zernio observes. sms is absent on purpose: its carrier receipts update delivery status and never raise message.sent.
  */
-export type platform27 = 'instagram' | 'facebook' | 'telegram' | 'whatsapp' | 'twitter' | 'reddit' | 'bluesky' | 'slack' | 'tiktok' | 'imessage' | 'line' | 'wechat';
+export type platform28 = 'instagram' | 'facebook' | 'telegram' | 'whatsapp' | 'twitter' | 'reddit' | 'bluesky' | 'slack' | 'tiktok' | 'imessage' | 'line' | 'wechat';
 
 /**
  * WhatsApp send origin. Absent on non-WhatsApp platforms.
@@ -31080,6 +32797,10 @@ export type WebhookPayloadNotificationSent = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'notification.sent';
     notification: {
         /**
@@ -31170,7 +32891,7 @@ export type event75 = 'notification.sent';
  */
 export type category3 = 'postFailures' | 'accountIssues' | 'securityAlerts';
 
-export type type40 = 'post_failed' | 'account_disconnected' | 'conversions_failing' | 'api_key_handed_over' | 'whatsapp_inbound_lost';
+export type type41 = 'post_failed' | 'account_disconnected' | 'conversions_failing' | 'api_key_handed_over' | 'whatsapp_inbound_lost';
 
 /**
  * Webhook payload for phone_number.stock_available events
@@ -31184,6 +32905,10 @@ export type WebhookPayloadPhoneNumberStockAvailable = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'phone_number.stock_available';
     stock: {
         /**
@@ -31233,6 +32958,10 @@ export type WebhookPayloadPost = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'post.scheduled' | 'post.pending_approval' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.recycled';
     post: {
         id: string;
@@ -31298,6 +33027,10 @@ export type WebhookPayloadPostAuthenticityChanged = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'post.authenticity_changed';
     post: {
         /**
@@ -31368,6 +33101,10 @@ export type WebhookPayloadPostPlatform = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved';
     post: {
         id: string;
@@ -31465,7 +33202,7 @@ export type event79 = 'post.platform.published' | 'post.platform.failed' | 'post
 /**
  * Terminal status this event fires on. Matches the event suffix.
  */
-export type status76 = 'published' | 'failed' | 'deleted';
+export type status81 = 'published' | 'failed' | 'deleted';
 
 /**
  * Webhook payload for `post.tracking_completed`. Fired once when a post's tracking window ends and its final analytics read has run.
@@ -31489,6 +33226,10 @@ export type WebhookPayloadPostTrackingCompleted = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'post.tracking_completed';
     post: {
         /**
@@ -31550,6 +33291,10 @@ export type WebhookPayloadReaction = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'reaction.received';
     reaction: {
         /**
@@ -31612,6 +33357,10 @@ export type WebhookPayloadReferral = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'referral.received';
     /**
      * Meta's referral object, forwarded verbatim. Same shape as
@@ -31698,6 +33447,10 @@ export type WebhookPayloadReviewDeleted = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'review.deleted';
     review: {
         /**
@@ -31748,6 +33501,10 @@ export type WebhookPayloadReviewNew = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'review.new';
     review: ReviewWebhookReview;
     account: {
@@ -31783,6 +33540,10 @@ export type WebhookPayloadReviewRestored = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'review.restored';
     review: ReviewWebhookReview;
     account: {
@@ -31837,6 +33598,10 @@ export type WebhookPayloadReviewUpdated = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'review.updated';
     review: ReviewWebhookReview;
     account: {
@@ -31861,6 +33626,10 @@ export type WebhookPayloadSequenceEnrollment = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     /**
      * Event id, the dedupe key.
      */
@@ -31899,6 +33668,10 @@ export type WebhookPayloadSupportRun = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     /**
      * Event id, the dedupe key.
      */
@@ -31944,6 +33717,10 @@ export type WebhookPayloadTrackingSite = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'tracking_site.ready';
     trackingSite: TrackingSite;
     profileId: string;
@@ -31971,6 +33748,10 @@ export type WebhookPayloadWhatsAppAccountAlertReceived = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'whatsapp.account.alert_received';
     account: {
         accountId: string;
@@ -32007,7 +33788,7 @@ export type WebhookPayloadWhatsAppAccountAlertReceived = {
 
 export type event91 = 'whatsapp.account.alert_received';
 
-export type platform28 = 'whatsapp';
+export type platform29 = 'whatsapp';
 
 /**
  * Webhook payload for the `whatsapp.account.name_status_updated` event, fired when Meta finishes reviewing a WhatsApp display-name change on a connected number. Maps Meta's `phone_number_name_update` WABA webhook field onto our event envelope.
@@ -32025,6 +33806,10 @@ export type WebhookPayloadWhatsAppAccountNameStatusUpdated = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'whatsapp.account.name_status_updated';
     account: {
         accountId: string;
@@ -32062,7 +33847,7 @@ export type event92 = 'whatsapp.account.name_status_updated';
 /**
  * Normalized from Meta's `decision` (REJECTED -> DECLINED, DEFERRED -> PENDING_REVIEW; the review is still open on DEFERRED, not a rejection).
  */
-export type status77 = 'APPROVED' | 'DECLINED' | 'PENDING_REVIEW';
+export type status82 = 'APPROVED' | 'DECLINED' | 'PENDING_REVIEW';
 
 /**
  * Webhook payload for `whatsapp.account.quality_updated`. Fired when a connected
@@ -32080,6 +33865,10 @@ export type WebhookPayloadWhatsAppAccountQualityUpdated = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'whatsapp.account.quality_updated';
     account: {
         accountId: string;
@@ -32138,6 +33927,10 @@ export type WebhookPayloadWhatsAppAccountStatusUpdated = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'whatsapp.account.status_updated';
     account: {
         accountId: string;
@@ -32196,7 +33989,7 @@ export type event94 = 'whatsapp.account.status_updated';
 /**
  * `active` only on a reinstatement (DISABLED_UPDATE with ban state REINSTATE).
  */
-export type status78 = 'restricted' | 'active';
+export type status83 = 'restricted' | 'active';
 
 /**
  * Webhook payload for the `whatsapp.contact.identity_changed` event. Fired when
@@ -32216,6 +34009,10 @@ export type WebhookPayloadWhatsAppContactIdentityChanged = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'whatsapp.contact.identity_changed';
     account: {
         accountId: string;
@@ -32253,7 +34050,7 @@ export type event95 = 'whatsapp.contact.identity_changed';
 /**
  * Which Meta signal reported the change. `user_changed_number`: new phone number. `user_changed_user_id` and `user_id_update`: new BSUID.
  */
-export type reason7 = 'user_changed_number' | 'user_changed_user_id' | 'user_identity_changed' | 'user_id_update';
+export type reason8 = 'user_changed_number' | 'user_changed_user_id' | 'user_identity_changed' | 'user_id_update';
 
 /**
  * Webhook payload for the `whatsapp.template.category_updated` event.
@@ -32272,6 +34069,10 @@ export type WebhookPayloadWhatsAppTemplateCategoryUpdated = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'whatsapp.template.category_updated';
     account: {
         accountId: string;
@@ -32363,6 +34164,10 @@ export type WebhookPayloadWhatsAppTemplateStatusUpdated = {
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     event: 'whatsapp.template.status_updated';
     account: {
         accountId: string;
@@ -32412,13 +34217,17 @@ export type event97 = 'whatsapp.template.status_updated';
  * request before the template is actually removed.
  *
  */
-export type status79 = 'APPROVED' | 'REJECTED' | 'PENDING' | 'PAUSED' | 'DISABLED' | 'IN_APPEAL' | 'PENDING_DELETION';
+export type status84 = 'APPROVED' | 'REJECTED' | 'PENDING' | 'PAUSED' | 'DISABLED' | 'IN_APPEAL' | 'PENDING_DELETION';
 
 export type WebhookPayloadWorkflowRun = {
     /**
      * Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do.
      */
     test?: boolean;
+    /**
+     * Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text.
+     */
+    truncated?: boolean;
     /**
      * Event id, the dedupe key.
      */
@@ -32476,7 +34285,7 @@ export type event98 = 'workflow.run.started' | 'workflow.run.completed' | 'workf
 /**
  * running on workflow.run.started; completed or exited (ended on purpose before the last node, e.g. a handoff) on workflow.run.completed; failed on workflow.run.failed.
  */
-export type status80 = 'running' | 'waiting' | 'completed' | 'exited' | 'failed';
+export type status85 = 'running' | 'waiting' | 'completed' | 'exited' | 'failed';
 
 /**
  * The profiles this event belongs to, each with the externalId you set on it (null when none is set). Use it to route the event to your tenant without storing Zernio profile ids.
@@ -32565,7 +34374,7 @@ export type WhatsAppConnectWarning = {
     message: string;
 };
 
-export type code6 = 'WHATSAPP_NUMBER_LIVE_ON_ANOTHER_APP';
+export type code7 = 'WHATSAPP_NUMBER_LIVE_ON_ANOTHER_APP';
 
 export type WhatsAppContactIdentity = {
     /**
@@ -32762,7 +34571,7 @@ export type WhatsAppTemplateButton = {
     navigate_screen?: string;
 };
 
-export type type41 = 'quick_reply' | 'url' | 'phone_number' | 'otp' | 'copy_code' | 'flow' | 'mpm' | 'catalog';
+export type type42 = 'quick_reply' | 'url' | 'phone_number' | 'otp' | 'copy_code' | 'flow' | 'mpm' | 'catalog';
 
 /**
  * Required when type is otp
@@ -32804,9 +34613,9 @@ export type WhatsAppTemplateLookupError = {
     };
 };
 
-export type type42 = 'platform_error';
+export type type43 = 'platform_error';
 
-export type code7 = 'platform_api_error';
+export type code8 = 'platform_api_error';
 
 export type phase = 'template_lookup';
 
@@ -32871,6 +34680,10 @@ export type WorkflowExecutionEvent = {
      */
     errorMessage?: (string) | null;
     /**
+     * The platform of the account the run talks through, such as instagram or whatsapp.
+     */
+    platform?: string;
+    /**
      * Per-node-type payload. Shape varies; see WorkflowNode `type`. Examples:
      * `send_message` → `{ messageType, text, recipient }`,
      * `webhook` → `{ url, method, statusCode, responseTimeMs, responsePreview }`,
@@ -32890,7 +34703,7 @@ export type WorkflowExecutionEvent = {
 
 export type action3 = 'execution_started' | 'execution_completed' | 'execution_exited' | 'execution_paused' | 'execution_resumed' | 'node_started' | 'node_completed' | 'node_failed' | 'node_skipped';
 
-export type status81 = 'success' | 'failed' | 'pending';
+export type status86 = 'success' | 'failed' | 'pending';
 
 /**
  * A node in a workflow graph. `config` shape depends on `type`.
@@ -32987,6 +34800,8 @@ export type WorkflowNode = {
      * **delay**: `{ delayMinutes:int (max 43200) }`. Suspends the run, resumes via timer.
      *
      * **webhook**: `{ url, method: GET|POST|PUT|PATCH|DELETE, headers, bodyTemplate, saveAs }`. SSRF-guarded (private/loopback/metadata IPs rejected). The response is saved as `{ status, ok, body }` to `vars[saveAs]`. Edges: `'success'` on 2xx, `'error'` otherwise.
+     *
+     * `url` is http or https. Without a scheme (`example.com/hook`) it is saved with `https://`. One holding a `{{variable}}` is saved as sent, and gets `https://` at run time when the filled-in address has no scheme.
      *
      * Webhook header values are write-only: every response (and the version reads) returns `********` for each value of `headers`, and templates carry no `headers` at all.
      *
@@ -33101,7 +34916,7 @@ export type WorkflowNode = {
  * integrations (webhook, hubspot_upsert_contact, salesforce_upsert_contact, gohighlevel_upsert_contact, crm_upsert_deal, crm_add_note, crm_create_task, ai, agent, handoff, start_call).
  *
  */
-export type type43 = 'trigger' | 'send_message' | 'reply_to_comment' | 'wait_for_reply' | 'condition' | 'set_variable' | 'delay' | 'webhook' | 'hubspot_upsert_contact' | 'salesforce_upsert_contact' | 'gohighlevel_upsert_contact' | 'crm_upsert_deal' | 'crm_add_note' | 'crm_create_task' | 'ai' | 'agent' | 'handoff' | 'start_call' | 'a_b_split' | 'set_field' | 'enroll_sequence' | 'add_tag' | 'remove_tag' | 'end';
+export type type44 = 'trigger' | 'send_message' | 'reply_to_comment' | 'wait_for_reply' | 'condition' | 'set_variable' | 'delay' | 'webhook' | 'hubspot_upsert_contact' | 'salesforce_upsert_contact' | 'gohighlevel_upsert_contact' | 'crm_upsert_deal' | 'crm_add_note' | 'crm_create_task' | 'ai' | 'agent' | 'handoff' | 'start_call' | 'a_b_split' | 'set_field' | 'enroll_sequence' | 'add_tag' | 'remove_tag' | 'end';
 
 export type Workspace = {
     id?: string;
@@ -33276,7 +35091,7 @@ export type XArticleBlock = {
     entity_ranges?: Array<XArticleEntityRange>;
 };
 
-export type type44 = 'unstyled' | 'header-one' | 'header-two' | 'header-three' | 'unordered-list-item' | 'ordered-list-item' | 'blockquote' | 'atomic';
+export type type45 = 'unstyled' | 'header-one' | 'header-two' | 'header-three' | 'unordered-list-item' | 'ordered-list-item' | 'blockquote' | 'atomic';
 
 /**
  * X's snake_case content-state shape. Standard DraftJS camelCase fields such as entityMap, inlineStyleRanges, and entityRanges are rejected.
@@ -33355,7 +35170,7 @@ export type XArticleEntity = {
 
 export type mutability = 'immutable' | 'mutable' | 'segmented';
 
-export type type45 = 'divider' | 'latex';
+export type type46 = 'divider' | 'latex';
 
 /**
  * The referenced entity must exist, and offset plus length must not exceed the containing block's text length.
@@ -33660,7 +35475,7 @@ export type ValidatePostLengthResponse = ({
     };
 });
 
-export type ValidatePostLengthError = (ErrorResponse);
+export type ValidatePostLengthError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ValidatePostData = {
     body: {
@@ -33713,7 +35528,7 @@ export type ValidatePostResponse = (({
     }>;
 }));
 
-export type ValidatePostError = (ErrorResponse);
+export type ValidatePostError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ValidateMediaData = {
     body: {
@@ -33779,7 +35594,7 @@ export type ValidateMediaResponse = ({
     };
 });
 
-export type ValidateMediaError = (ErrorResponse);
+export type ValidateMediaError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ValidateSubredditData = {
     query: {
@@ -33811,7 +35626,7 @@ export type ValidateSubredditResponse = (({
     error?: string;
 }));
 
-export type ValidateSubredditError = (ErrorResponse | unknown);
+export type ValidateSubredditError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse) | unknown);
 
 export type GetMetricsCatalogData = {
     query?: {
@@ -33927,14 +35742,14 @@ export type GetPostMetricsError = (ErrorResponse | {
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
-} | (ErrorResponse & {
+} | ((ErrorResponse & {
     details?: {
         scope?: 'post-analytics' | 'account-insights' | 'ad-analytics' | 'campaign-analytics' | 'account_route' | 'team_budget' | 'in_flight';
         limit?: number;
         window?: string;
         retryAfterSeconds?: number;
     };
-}));
+}) | ApiKeyRateLimitError));
 
 export type GetAccountMetricsData = {
     query?: {
@@ -33991,14 +35806,14 @@ export type GetAccountMetricsError = (ErrorResponse | {
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
-} | (ErrorResponse & {
+} | ((ErrorResponse & {
     details?: {
         scope?: 'post-analytics' | 'account-insights' | 'ad-analytics' | 'campaign-analytics' | 'account_route' | 'team_budget' | 'in_flight';
         limit?: number;
         window?: string;
         retryAfterSeconds?: number;
     };
-}));
+}) | ApiKeyRateLimitError));
 
 export type GetInsightMetricsData = {
     query: {
@@ -34067,14 +35882,14 @@ export type GetInsightMetricsError = (ErrorResponse | (ErrorResponse & {
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
-} | (ErrorResponse & {
+} | ((ErrorResponse & {
     details?: {
         scope?: 'post-analytics' | 'account-insights' | 'ad-analytics' | 'campaign-analytics' | 'account_route' | 'team_budget' | 'in_flight';
         limit?: number;
         window?: string;
         retryAfterSeconds?: number;
     };
-}));
+}) | ApiKeyRateLimitError));
 
 export type GetInboxMetricsData = {
     query?: {
@@ -34143,14 +35958,14 @@ export type GetInboxMetricsError = (ErrorResponse | {
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
-} | (ErrorResponse & {
+} | ((ErrorResponse & {
     details?: {
         scope?: 'post-analytics' | 'account-insights' | 'ad-analytics' | 'campaign-analytics' | 'account_route' | 'team_budget' | 'in_flight';
         limit?: number;
         window?: string;
         retryAfterSeconds?: number;
     };
-}));
+}) | ApiKeyRateLimitError));
 
 export type GetAdMetricsData = {
     query: {
@@ -34183,14 +35998,14 @@ export type GetAdMetricsData = {
 
 export type GetAdMetricsResponse = (AdMetricsResponse);
 
-export type GetAdMetricsError = (ErrorResponse | (ErrorResponse & {
+export type GetAdMetricsError = (ErrorResponse | ((ErrorResponse & {
     details?: {
         scope?: 'post-analytics' | 'account-insights' | 'ad-analytics' | 'campaign-analytics' | 'account_route' | 'team_budget' | 'in_flight';
         limit?: number;
         window?: string;
         retryAfterSeconds?: number;
     };
-}));
+}) | ApiKeyRateLimitError));
 
 export type GetCampaignMetricsData = {
     query: {
@@ -34227,14 +36042,14 @@ export type GetCampaignMetricsData = {
 
 export type GetCampaignMetricsResponse = (CampaignMetricsResponse);
 
-export type GetCampaignMetricsError = (ErrorResponse | (ErrorResponse & {
+export type GetCampaignMetricsError = (ErrorResponse | ((ErrorResponse & {
     details?: {
         scope?: 'post-analytics' | 'account-insights' | 'ad-analytics' | 'campaign-analytics' | 'account_route' | 'team_budget' | 'in_flight';
         limit?: number;
         window?: string;
         retryAfterSeconds?: number;
     };
-}));
+}) | ApiKeyRateLimitError));
 
 export type GetAdSetMetricsData = {
     query: {
@@ -34275,14 +36090,14 @@ export type GetAdSetMetricsData = {
 
 export type GetAdSetMetricsResponse = (AdSetMetricsResponse);
 
-export type GetAdSetMetricsError = (ErrorResponse | (ErrorResponse & {
+export type GetAdSetMetricsError = (ErrorResponse | ((ErrorResponse & {
     details?: {
         scope?: 'post-analytics' | 'account-insights' | 'ad-analytics' | 'campaign-analytics' | 'account_route' | 'team_budget' | 'in_flight';
         limit?: number;
         window?: string;
         retryAfterSeconds?: number;
     };
-}));
+}) | ApiKeyRateLimitError));
 
 export type GetAdAccountMetricsData = {
     query: {
@@ -34303,14 +36118,14 @@ export type GetAdAccountMetricsData = {
 
 export type GetAdAccountMetricsResponse = (AdAccountMetricsResponse);
 
-export type GetAdAccountMetricsError = (ErrorResponse | (ErrorResponse & {
+export type GetAdAccountMetricsError = (ErrorResponse | ((ErrorResponse & {
     details?: {
         scope?: 'post-analytics' | 'account-insights' | 'ad-analytics' | 'campaign-analytics' | 'account_route' | 'team_budget' | 'in_flight';
         limit?: number;
         window?: string;
         retryAfterSeconds?: number;
     };
-}));
+}) | ApiKeyRateLimitError));
 
 export type QueryMetaAdsData = {
     body: MetaAdsPlatformQueryBody;
@@ -34318,14 +36133,14 @@ export type QueryMetaAdsData = {
 
 export type QueryMetaAdsResponse = (PlatformQueryPage);
 
-export type QueryMetaAdsError = (ErrorResponse | (ErrorResponse & {
+export type QueryMetaAdsError = (ErrorResponse | ((ErrorResponse & {
     details?: {
         scope?: 'post-analytics' | 'account-insights' | 'ad-analytics' | 'campaign-analytics' | 'account_route' | 'team_budget' | 'in_flight';
         limit?: number;
         window?: string;
         retryAfterSeconds?: number;
     };
-}));
+}) | ApiKeyRateLimitError));
 
 export type QueryGoogleAdsData = {
     body: GoogleAdsPlatformQueryBody;
@@ -34333,14 +36148,14 @@ export type QueryGoogleAdsData = {
 
 export type QueryGoogleAdsResponse = (PlatformQueryPage);
 
-export type QueryGoogleAdsError = (ErrorResponse | (ErrorResponse & {
+export type QueryGoogleAdsError = (ErrorResponse | ((ErrorResponse & {
     details?: {
         scope?: 'post-analytics' | 'account-insights' | 'ad-analytics' | 'campaign-analytics' | 'account_route' | 'team_budget' | 'in_flight';
         limit?: number;
         window?: string;
         retryAfterSeconds?: number;
     };
-}));
+}) | ApiKeyRateLimitError));
 
 export type QueryTikTokAdsData = {
     body: TikTokAdsPlatformQueryBody;
@@ -34348,14 +36163,14 @@ export type QueryTikTokAdsData = {
 
 export type QueryTikTokAdsResponse = (PlatformQueryPage);
 
-export type QueryTikTokAdsError = (ErrorResponse | (ErrorResponse & {
+export type QueryTikTokAdsError = (ErrorResponse | ((ErrorResponse & {
     details?: {
         scope?: 'post-analytics' | 'account-insights' | 'ad-analytics' | 'campaign-analytics' | 'account_route' | 'team_budget' | 'in_flight';
         limit?: number;
         window?: string;
         retryAfterSeconds?: number;
     };
-}));
+}) | ApiKeyRateLimitError));
 
 export type QueryGoogleAnalyticsData = {
     body: GoogleAnalyticsPlatformQueryBody;
@@ -34373,14 +36188,14 @@ export type QueryGoogleAnalyticsError = (ErrorResponse | {
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
-} | (ErrorResponse & {
+} | ((ErrorResponse & {
     details?: {
         scope?: 'post-analytics' | 'account-insights' | 'ad-analytics' | 'campaign-analytics' | 'account_route' | 'team_budget' | 'in_flight';
         limit?: number;
         window?: string;
         retryAfterSeconds?: number;
     };
-}));
+}) | ApiKeyRateLimitError));
 
 export type GetAnalyticsData = {
     query?: {
@@ -34565,7 +36380,7 @@ export type GetYouTubeChannelInsightsData = {
 
 export type GetYouTubeChannelInsightsResponse = (InstagramAccountInsightsResponse);
 
-export type GetYouTubeChannelInsightsError = (unknown | ErrorResponse | YouTubeScopeMissingResponse);
+export type GetYouTubeChannelInsightsError = (unknown | ErrorResponse | YouTubeScopeMissingResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetLinkedInOrgAggregateAnalyticsData = {
     query: {
@@ -34627,7 +36442,7 @@ export type GetLinkedInOrgAggregateAnalyticsData = {
 
 export type GetLinkedInOrgAggregateAnalyticsResponse = (InstagramAccountInsightsResponse);
 
-export type GetLinkedInOrgAggregateAnalyticsError = (unknown | ErrorResponse);
+export type GetLinkedInOrgAggregateAnalyticsError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetTikTokAccountInsightsData = {
     query: {
@@ -34687,7 +36502,7 @@ export type GetTikTokAccountInsightsData = {
 
 export type GetTikTokAccountInsightsResponse = (InstagramAccountInsightsResponse);
 
-export type GetTikTokAccountInsightsError = (unknown | ErrorResponse);
+export type GetTikTokAccountInsightsError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetPinterestAccountInsightsData = {
     query: {
@@ -34741,7 +36556,7 @@ export type GetPinterestAccountInsightsData = {
 
 export type GetPinterestAccountInsightsResponse = (InstagramAccountInsightsResponse);
 
-export type GetPinterestAccountInsightsError = (unknown | ErrorResponse);
+export type GetPinterestAccountInsightsError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetTikTokDemographicsData = {
     query: {
@@ -34792,7 +36607,7 @@ export type GetTikTokDemographicsError = (ErrorResponse | {
         requiresReauthorization?: boolean;
         hasInsightsScope?: boolean;
     };
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetYouTubeDailyViewsData = {
     query: {
@@ -34835,7 +36650,7 @@ export type GetYouTubeDailyViewsError = ({
 } | ErrorResponse | {
     error?: string;
     code?: string;
-} | YouTubeScopeMissingResponse | {
+} | YouTubeScopeMissingResponse | (ErrorResponse | ApiKeyRateLimitError) | {
     success?: boolean;
     error?: string;
 });
@@ -34887,7 +36702,7 @@ export type GetYouTubeVideoRetentionError = ({
     type?: string;
     code?: string;
     param?: string;
-} | YouTubeScopeMissingResponse | {
+} | YouTubeScopeMissingResponse | (ErrorResponse | ApiKeyRateLimitError) | {
     success?: boolean;
     error?: string;
 });
@@ -34965,7 +36780,7 @@ export type GetFacebookPageInsightsData = {
 
 export type GetFacebookPageInsightsResponse = (InstagramAccountInsightsResponse);
 
-export type GetFacebookPageInsightsError = (unknown | ErrorResponse);
+export type GetFacebookPageInsightsError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetFacebookPostEarningsData = {
     query: {
@@ -34996,7 +36811,7 @@ export type GetFacebookPostEarningsData = {
 
 export type GetFacebookPostEarningsResponse = (FacebookPostEarningsResponse);
 
-export type GetFacebookPostEarningsError = (unknown | ErrorResponse);
+export type GetFacebookPostEarningsError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetInstagramAccountInsightsData = {
     query: {
@@ -35055,7 +36870,7 @@ export type GetInstagramAccountInsightsError = ({
 } | ErrorResponse | {
     error?: string;
     code?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetInstagramFollowerHistoryData = {
     query: {
@@ -35100,7 +36915,7 @@ export type GetInstagramFollowerHistoryData = {
 
 export type GetInstagramFollowerHistoryResponse = (InstagramAccountInsightsResponse);
 
-export type GetInstagramFollowerHistoryError = (unknown | ErrorResponse);
+export type GetInstagramFollowerHistoryError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetFacebookDemographicsData = {
     query: {
@@ -35153,7 +36968,7 @@ export type GetFacebookDemographicsError = (ErrorResponse | {
     code?: string;
 } | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetLinkedInDemographicsData = {
     query: {
@@ -35202,7 +37017,7 @@ export type GetLinkedInDemographicsError = (ErrorResponse | {
     code?: string;
 } | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetInstagramDemographicsData = {
     query: {
@@ -35236,7 +37051,7 @@ export type GetInstagramDemographicsError = ({
 } | ErrorResponse | {
     error?: string;
     code?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetInstagramOnlineFollowersData = {
     query: {
@@ -35275,7 +37090,7 @@ export type GetInstagramOnlineFollowersError = (ErrorResponse | {
     code?: string;
 } | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetYouTubeDemographicsData = {
     query: {
@@ -35338,7 +37153,7 @@ export type GetYouTubeDemographicsError = ({
         requiresReauthorization?: boolean;
         reauthorizeUrl?: string;
     };
-});
+} | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetDailyMetricsData = {
     query?: {
@@ -35727,7 +37542,7 @@ export type GetLedgerBalancesError = (ErrorResponse | {
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListLedgerEntriesData = {
     query?: {
@@ -35774,13 +37589,26 @@ export type ListLedgerEntriesError = (ErrorResponse | {
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetBalanceResponse = ({
     /**
      * Your balance. It goes negative after a dispute or refund of funds already spent, or when pay-per-use already in flight lands past zero. The next funds you add cover it. New payout batches are refused while it is negative.
      */
     availableCents?: number;
+    /**
+     * Only while availableCents is below zero (absent otherwise): what made it negative. Counts the latest charges back to when the balance was last at or above $0; a payment into the balance pays the oldest charges first. The two parts add up to minus availableCents.
+     */
+    negativeBreakdown?: {
+        /**
+         * Spend of ad accounts by Zernio and its fee, in USD cents, including spend the ad network reported after your ads paused.
+         */
+        adSpendCents: number;
+        /**
+         * Everything else, in USD cents: pay-per-use such as X API, SMS, calls and phone numbers, and any refunded or disputed payment into the balance.
+         */
+        otherUsageCents: number;
+    };
     /**
      * True when the account pays pay-per-use from this prepaid balance (new signups). Absent otherwise: that pay-per-use is on the monthly invoice.
      */
@@ -35928,7 +37756,7 @@ export type GetBalanceError = ({
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetAutoRechargeResponse = (AutoRecharge);
 
@@ -35939,7 +37767,7 @@ export type GetAutoRechargeError = ({
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
-} | unknown);
+} | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateAutoRechargeData = {
     body: {
@@ -35979,7 +37807,7 @@ export type UpdateAutoRechargeError = (ErrorResponse | {
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
-} | unknown);
+} | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateTopupData = {
     body: {
@@ -36056,7 +37884,7 @@ export type CreateTopupResponse = ({
 
 export type CreateTopupError = (ErrorResponse | {
     error?: string;
-} | unknown);
+} | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListTopupsData = {
     query?: {
@@ -36135,7 +37963,7 @@ export type ListTopupsError = (ErrorResponse | {
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type PreviewTopupData = {
     body: {
@@ -36239,7 +38067,35 @@ export type PreviewTopupError = (ErrorResponse | {
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
+} | (ApiKeyRateLimitError | ErrorResponse));
+
+export type CreateHostedTopupData = {
+    body: {
+        /**
+         * One per payment attempt. Resend the same body with the same key to read where it stands.
+         */
+        fundingKey: string;
+        /**
+         * Amount to credit to your balance, in cents: $5 to $100,000. Tax is charged on top.
+         */
+        amountCents: number;
+        /**
+         * The `totalCents` from `POST /v1/balance/top-ups/preview`.
+         */
+        expectedTotalCents: number;
+    };
+};
+
+export type CreateHostedTopupResponse = ({
+    topupId: string;
+    status: 'processing' | 'paid' | 'credited' | 'requires_action';
+    /**
+     * Stripe's page to pay on. Null once the top-up is credited, or while its invoice is still being made.
+     */
+    pageUrl: (string) | null;
 });
+
+export type CreateHostedTopupError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetTopupReceiptData = {
     path: {
@@ -36350,7 +38206,7 @@ export type GetTopupReceiptError = (ErrorResponse | {
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
 } | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetTopupInvoiceData = {
     path: {
@@ -36451,7 +38307,7 @@ export type GetTopupInvoiceError = (ErrorResponse | {
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
 } | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetTopupStatementData = {
     path: {
@@ -36552,7 +38408,7 @@ export type GetTopupStatementError = (ErrorResponse | {
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
 } | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ConfirmTopupData = {
     path: {
@@ -36623,7 +38479,7 @@ export type ConfirmTopupError = (ErrorResponse | {
     };
 } | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CancelTopupData = {
     path: {
@@ -36694,7 +38550,7 @@ export type CancelTopupError = (ErrorResponse | {
     };
 } | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListPayeesResponse = ({
     payees?: Array<TreasuryPayee>;
@@ -36766,7 +38622,7 @@ export type ListPayeesError = ({
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreatePayeeOnboardingLinkData = {
     path: {
@@ -36840,7 +38696,7 @@ export type CreatePayeeOnboardingLinkError = (ErrorResponse | {
     };
 } | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateTransferData = {
     body: {
@@ -36951,7 +38807,7 @@ export type ListTransfersError = (ErrorResponse | {
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetTransferData = {
     path: {
@@ -37029,7 +38885,122 @@ export type GetTransferError = (ErrorResponse | {
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
 } | {
     error?: string;
+} | (ApiKeyRateLimitError | ErrorResponse));
+
+export type RegisterOAuthClientData = {
+    body: {
+        /**
+         * Shown on the consent screen and in Connected apps. Cut to 200 characters.
+         */
+        client_name: string;
+        redirect_uris: Array<(string)>;
+        token_endpoint_auth_method?: 'none' | 'client_secret_post' | 'client_secret_basic';
+        /**
+         * Unknown values are ignored. Default [authorization_code]; refresh works either way.
+         */
+        grant_types?: Array<('authorization_code' | 'refresh_token')>;
+        response_types?: Array<('code')>;
+        /**
+         * Space-separated scopes. Unknown scopes are refused.
+         */
+        scope?: string;
+        logo_uri?: string;
+    };
+};
+
+export type RegisterOAuthClientResponse = (OAuthClientRegistration);
+
+export type RegisterOAuthClientError = (OAuthError);
+
+export type ExchangeOAuthTokenData = {
+    body: {
+        grant_type: 'authorization_code' | 'refresh_token';
+        client_id: string;
+        /**
+         * Confidential clients using client_secret_post.
+         */
+        client_secret?: string;
+        /**
+         * authorization_code only.
+         */
+        code?: string;
+        /**
+         * authorization_code only. Must equal the one sent to /oauth/authorize.
+         */
+        redirect_uri?: string;
+        /**
+         * authorization_code only. The PKCE verifier whose S256 hash was the code_challenge.
+         */
+        code_verifier?: string;
+        /**
+         * refresh_token only.
+         */
+        refresh_token?: string;
+        /**
+         * refresh_token only. A subset of the granted scope.
+         */
+        scope?: string;
+        /**
+         * Optional RFC 8707 resource indicator. Must match the one sent to /oauth/authorize, if any.
+         */
+        resource?: string;
+    };
+};
+
+export type ExchangeOAuthTokenResponse = (OAuthTokenResponse);
+
+export type ExchangeOAuthTokenError = (OAuthError);
+
+export type RevokeOAuthTokenData = {
+    body: {
+        token: string;
+        /**
+         * Accepted and ignored.
+         */
+        token_type_hint?: 'access_token' | 'refresh_token';
+        client_id: string;
+        /**
+         * Confidential clients using client_secret_post.
+         */
+        client_secret?: string;
+    };
+};
+
+export type RevokeOAuthTokenResponse = (unknown);
+
+export type RevokeOAuthTokenError = (OAuthError);
+
+export type DeleteOAuthClientData = {
+    path: {
+        /**
+         * The `client_id`, starting with late_cid_.
+         */
+        clientId: string;
+    };
+};
+
+export type DeleteOAuthClientResponse = (void);
+
+export type DeleteOAuthClientError = (OAuthError);
+
+export type GetOAuthUserInfoResponse = ({
+    /**
+     * Stable Zernio user id.
+     */
+    sub: string;
+    name?: string;
+    picture?: string;
+    /**
+     * With the email scope.
+     */
+    email?: string;
+    /**
+     * With the email scope.
+     */
+    email_verified?: boolean;
 });
+
+export type GetOAuthUserInfoError = (OAuthError);
 
 export type RecoverCreatorPortalLinksData = {
     body: {
@@ -37372,7 +39343,7 @@ export type GetPayoutBatchResponse = ({
     batch: PayoutBatch;
 });
 
-export type GetPayoutBatchError = (ErrorResponse);
+export type GetPayoutBatchError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ConfirmPayoutBatchData = {
     path: {
@@ -37389,7 +39360,7 @@ export type ConfirmPayoutBatchResponse = ({
 
 export type ConfirmPayoutBatchError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CancelPayoutBatchData = {
     path: {
@@ -37404,7 +39375,7 @@ export type CancelPayoutBatchResponse = ({
     batch: PayoutBatch;
 });
 
-export type CancelPayoutBatchError = (ErrorResponse);
+export type CancelPayoutBatchError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetPostTimelineData = {
     query: {
@@ -37582,7 +39553,7 @@ export type RunGoogleAnalyticsReportResponse = (GoogleAnalyticsReport);
 
 export type RunGoogleAnalyticsReportError = (ErrorResponse | unknown | {
     error?: string;
-});
+} | (ErrorResponse | ApiKeyRateLimitError));
 
 export type RunGoogleAnalyticsRealtimeReportData = {
     body: (GoogleAnalyticsReportFields & {
@@ -37598,7 +39569,7 @@ export type RunGoogleAnalyticsRealtimeReportResponse = (GoogleAnalyticsReport);
 
 export type RunGoogleAnalyticsRealtimeReportError = (ErrorResponse | unknown | {
     error?: string;
-});
+} | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetGoogleAnalyticsMetadataData = {
     query: {
@@ -37631,7 +39602,7 @@ export type GetGoogleAnalyticsMetadataResponse = ({
 
 export type GetGoogleAnalyticsMetadataError = (ErrorResponse | unknown | {
     error?: string;
-});
+} | (ErrorResponse | ApiKeyRateLimitError));
 
 export type QueryGoogleSearchConsoleSearchAnalyticsData = {
     body: {
@@ -37735,7 +39706,7 @@ export type QueryGoogleSearchConsoleSearchAnalyticsResponse = ({
 
 export type QueryGoogleSearchConsoleSearchAnalyticsError = (ErrorResponse | unknown | {
     error?: string;
-});
+} | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListGoogleSearchConsoleSitemapsData = {
     query: {
@@ -37776,7 +39747,7 @@ export type ListGoogleSearchConsoleSitemapsResponse = ({
 
 export type ListGoogleSearchConsoleSitemapsError = (ErrorResponse | unknown | {
     error?: string;
-});
+} | (ErrorResponse | ApiKeyRateLimitError));
 
 export type InspectGoogleSearchConsoleUrlData = {
     body: {
@@ -37810,7 +39781,99 @@ export type InspectGoogleSearchConsoleUrlResponse = ({
 
 export type InspectGoogleSearchConsoleUrlError = (ErrorResponse | unknown | {
     error?: string;
+} | (ErrorResponse | ApiKeyRateLimitError));
+
+export type GetCampaignManagerStandardReportData = {
+    query: {
+        /**
+         * Zernio account ID of the Campaign Manager 360 connection.
+         */
+        accountId: string;
+        /**
+         * CM360 advertiser ID, as listed in `adAccountId` by GET /v1/ads/conversions/destinations.
+         */
+        advertiserId: string;
+        /**
+         * First day, inclusive (YYYY-MM-DD). Defaults to 28 days before toDate.
+         */
+        fromDate?: string;
+        /**
+         * Last day, inclusive (YYYY-MM-DD). Defaults to yesterday, Pacific time. At most 366 days after fromDate.
+         */
+        toDate?: string;
+    };
+};
+
+export type GetCampaignManagerStandardReportResponse = ({
+    status?: 'ready';
+    data?: Array<{
+        date?: string;
+        campaignId?: string;
+        campaignName?: string;
+        impressions?: number;
+        clicks?: number;
+        /**
+         * In the advertiser's currency.
+         */
+        mediaCost?: number;
+        totalConversions?: number;
+    }>;
+    meta?: CampaignManagerReportMeta;
+} | {
+    status?: 'processing';
+    retryAfterSeconds?: number;
+    meta?: CampaignManagerReportMeta;
 });
+
+export type GetCampaignManagerStandardReportError = (ErrorResponse | {
+    error?: string;
+} | unknown | (ErrorResponse | ApiKeyRateLimitError));
+
+export type GetCampaignManagerFloodlightReportData = {
+    query: {
+        /**
+         * Zernio account ID of the Campaign Manager 360 connection.
+         */
+        accountId: string;
+        /**
+         * Floodlight configuration ID: the part before the colon of a destination `id` from GET /v1/ads/conversions/destinations.
+         */
+        floodlightConfigurationId: string;
+        /**
+         * First day, inclusive (YYYY-MM-DD). Defaults to 28 days before toDate.
+         */
+        fromDate?: string;
+        /**
+         * Last day, inclusive (YYYY-MM-DD). Defaults to yesterday, Pacific time. At most 366 days after fromDate.
+         */
+        toDate?: string;
+    };
+};
+
+export type GetCampaignManagerFloodlightReportResponse = ({
+    status?: 'ready';
+    data?: Array<{
+        date?: string;
+        activityId?: string;
+        activityName?: string;
+        totalConversions?: number;
+        clickThroughConversions?: number;
+        viewThroughConversions?: number;
+        /**
+         * Total Floodlight revenue, in the advertiser's currency.
+         */
+        revenue?: number;
+    }>;
+    meta?: CampaignManagerReportMeta;
+} | {
+    status?: 'processing';
+    retryAfterSeconds?: number;
+    meta?: CampaignManagerReportMeta;
+});
+
+export type GetCampaignManagerFloodlightReportError = (ErrorResponse | {
+    error?: string;
+} | unknown | (ErrorResponse | ApiKeyRateLimitError));
 
 export type OpenTrackingWindowData = {
     body: {
@@ -37842,7 +39905,7 @@ export type OpenTrackingWindowResponse = (TrackingWindowResponse);
 export type OpenTrackingWindowError = (ErrorResponse | {
     error?: string;
     code?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListTrackingWindowsData = {
     query?: {
@@ -37916,7 +39979,7 @@ export type CancelTrackingWindowResponse = (TrackingWindowResponse);
 export type CancelTrackingWindowError = (ErrorResponse | {
     error?: string;
     code?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetPostSamplesData = {
     query: {
@@ -37975,7 +40038,7 @@ export type GetPostAuthenticityResponse = (PostAuthenticity);
 export type GetPostAuthenticityError = (ErrorResponse | {
     error?: string;
     code?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListPostAuthenticityData = {
     query: {
@@ -38017,7 +40080,7 @@ export type ListPostAuthenticityResponse = ({
 export type ListPostAuthenticityError = (ErrorResponse | {
     error?: string;
     code?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetGoogleBusinessPerformanceData = {
     query: {
@@ -38089,7 +40152,7 @@ export type GetGoogleBusinessPerformanceError = ({
     code?: string;
 } | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetGoogleBusinessSearchKeywordsData = {
     query: {
@@ -38143,6 +40206,190 @@ export type GetGoogleBusinessSearchKeywordsError = ({
 } | ErrorResponse | {
     error?: string;
     code?: string;
+} | (ApiKeyRateLimitError | ErrorResponse));
+
+export type GetContentFormatBreakdownData = {
+    query?: {
+        /**
+         * Filter by account ID. Omit for all accounts.
+         */
+        accountId?: string;
+        /**
+         * Inclusive start day (`YYYY-MM-DD` or an ISO 8601 timestamp, read as its UTC day). Defaults to 30 days ago.
+         */
+        fromDate?: string;
+        /**
+         * Filter by platform (e.g. "instagram", "tiktok"). Omit for all platforms.
+         */
+        platform?: string;
+        /**
+         * Filter by profile ID. Omit for all profiles.
+         */
+        profileId?: string;
+        /**
+         * Filter by post origin. "late" for posts published via Zernio, "external" for posts imported from platforms.
+         */
+        source?: 'all' | 'late' | 'external';
+        /**
+         * Inclusive end day (`YYYY-MM-DD` or an ISO 8601 timestamp, read as its UTC day). Defaults to today.
+         */
+        toDate?: string;
+    };
+};
+
+export type GetContentFormatBreakdownResponse = ({
+    success: boolean;
+    formats: Array<{
+        mediaType: 'image' | 'video' | 'carousel' | 'text';
+        /**
+         * Posts of this format published in the range.
+         */
+        postCount: number;
+        totalImpressions: number;
+        totalReach: number;
+        totalViews: number;
+        totalLikes: number;
+        totalComments: number;
+        totalShares: number;
+        totalSaves: number;
+        /**
+         * Engagement rate of the format's posts as a percentage: 7.52 means 7.52%.
+         */
+        avgEngagementRate: number;
+    }>;
+    overall: {
+        /**
+         * Engagement rate of every post in the range as a percentage.
+         */
+        avgEngagementRate: number;
+    };
+});
+
+export type GetContentFormatBreakdownError = (ErrorResponse | {
+    error?: string;
+    code?: string;
+} | {
+    error?: string;
+} | {
+    error?: string;
+    details?: {
+        currentCount?: number;
+        limit?: number;
+        retryAfterSeconds?: number;
+        scope?: 'campaign-analytics' | 'ad-analytics' | 'ads-listings' | 'post-analytics' | 'account-insights' | 'account_route';
+        window?: string;
+    };
+});
+
+export type GetAnalyticsShareCardData = {
+    query: {
+        /**
+         * One account to make the card about. Omit for the whole scope.
+         */
+        accountId?: string;
+        /**
+         * First day of the period (`YYYY-MM-DD`, inclusive). The period covers at most 366 days.
+         */
+        fromDate: string;
+        /**
+         * Filter by platform (e.g. "instagram", "tiktok"). Omit for all platforms.
+         */
+        platform?: string;
+        /**
+         * Filter by profile ID. Omit for all profiles.
+         */
+        profileId?: string;
+        /**
+         * Filter by post origin. "late" for posts published via Zernio, "external" for posts imported from platforms.
+         */
+        source?: 'all' | 'late' | 'external';
+        /**
+         * Last day of the period (`YYYY-MM-DD`, inclusive). Defaults to today (UTC).
+         */
+        toDate?: string;
+    };
+};
+
+export type GetAnalyticsShareCardResponse = (AnalyticsShareCard);
+
+export type GetAnalyticsShareCardError = (ErrorResponse | {
+    error?: string;
+    code?: string;
+} | {
+    error?: string;
+    details?: {
+        currentCount?: number;
+        limit?: number;
+        retryAfterSeconds?: number;
+        scope?: 'campaign-analytics' | 'ad-analytics' | 'ads-listings' | 'post-analytics' | 'account-insights' | 'account_route';
+        window?: string;
+    };
+});
+
+export type GetAnalyticsShareCardImageData = {
+    query: {
+        /**
+         * One account to make the card about. Omit for the whole scope.
+         */
+        accountId?: string;
+        /**
+         * With true, the response carries `Content-Disposition` attachment with a file name naming the period and format.
+         */
+        download?: boolean;
+        /**
+         * The image size.
+         */
+        format?: 'square' | 'portrait' | 'story';
+        /**
+         * First day of the period (`YYYY-MM-DD`, inclusive). The period covers at most 366 days.
+         */
+        fromDate: string;
+        /**
+         * The headline figure. Defaults to the first of views, likes, engagementRate, followers and posts with a value.
+         */
+        hero?: 'views' | 'followersGained' | 'followers' | 'engagementRate' | 'posts' | 'bestPlatform' | 'reach' | 'likes' | 'comments' | 'shares' | 'saves' | 'clicks';
+        /**
+         * Filter by platform (e.g. "instagram", "tiktok"). Omit for all platforms.
+         */
+        platform?: string;
+        /**
+         * Filter by profile ID. Omit for all profiles.
+         */
+        profileId?: string;
+        /**
+         * Filter by post origin. "late" for posts published via Zernio, "external" for posts imported from platforms.
+         */
+        source?: 'all' | 'late' | 'external';
+        /**
+         * Up to 4 stats under the headline, comma-separated, in the order drawn, from the `hero` values (e.g. `followersGained,engagementRate,posts,bestPlatform`). The headline is not repeated.
+         */
+        stats?: string;
+        theme?: 'coral' | 'dark';
+        /**
+         * Last day of the period (`YYYY-MM-DD`, inclusive). Defaults to today (UTC).
+         */
+        toDate?: string;
+        /**
+         * Whether to draw the top post. Defaults to true.
+         */
+        topPost?: boolean;
+    };
+};
+
+export type GetAnalyticsShareCardImageResponse = ((Blob | File));
+
+export type GetAnalyticsShareCardImageError = (ErrorResponse | {
+    error?: string;
+    code?: string;
+} | {
+    error?: string;
+    details?: {
+        currentCount?: number;
+        limit?: number;
+        retryAfterSeconds?: number;
+        scope?: 'campaign-analytics' | 'ad-analytics' | 'ads-listings' | 'post-analytics' | 'account-insights' | 'account_route';
+        window?: string;
+    };
 });
 
 export type GetInboxVolumeData = {
@@ -38561,7 +40808,7 @@ export type ListAccountGroupsResponse = ({
     }>;
 });
 
-export type ListAccountGroupsError = (ErrorResponse);
+export type ListAccountGroupsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateAccountGroupData = {
     body: {
@@ -38586,7 +40833,7 @@ export type CreateAccountGroupResponse = ({
     };
 });
 
-export type CreateAccountGroupError = (unknown | ErrorResponse);
+export type CreateAccountGroupError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateAccountGroupData = {
     body: {
@@ -38607,7 +40854,7 @@ export type UpdateAccountGroupResponse = ({
 
 export type UpdateAccountGroupError = (unknown | ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteAccountGroupData = {
     path: {
@@ -38621,7 +40868,7 @@ export type DeleteAccountGroupResponse = ({
 
 export type DeleteAccountGroupError = (unknown | ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetMediaPresignedUrlData = {
     body: {
@@ -38656,7 +40903,7 @@ export type GetMediaPresignedUrlResponse = ({
     expiresIn?: number;
 });
 
-export type GetMediaPresignedUrlError = (ErrorResponse);
+export type GetMediaPresignedUrlError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SearchRedditData = {
     query: {
@@ -38676,7 +40923,7 @@ export type SearchRedditResponse = ({
     before?: (string) | null;
 });
 
-export type SearchRedditError = (ErrorResponse | unknown);
+export type SearchRedditError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError) | unknown);
 
 export type GetRedditFeedData = {
     query: {
@@ -38695,7 +40942,7 @@ export type GetRedditFeedResponse = ({
     before?: (string) | null;
 });
 
-export type GetRedditFeedError = (ErrorResponse | unknown);
+export type GetRedditFeedError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError) | unknown);
 
 export type GetRedditPostCommentsData = {
     path: {
@@ -38733,17 +40980,171 @@ export type GetRedditPostCommentsResponse = ({
     more?: Array<(string)>;
 });
 
-export type GetRedditPostCommentsError = (ErrorResponse | unknown);
+export type GetRedditPostCommentsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError) | unknown);
+
+export type ListPaymentMethodsResponse = ({
+    paymentMethods: Array<{
+        /**
+         * The payment method (`pm_...`). Pass it as `paymentMethodId` to `POST /v1/balance/top-ups`.
+         */
+        id: string;
+        /**
+         * Card brand, for example `visa`. `link` for a Stripe Link wallet.
+         */
+        brand: string;
+        last4: (string) | null;
+        expMonth: (number) | null;
+        expYear: (number) | null;
+        /**
+         * The email of a Stripe Link wallet. Absent or null for a card.
+         */
+        linkEmail?: (string) | null;
+        /**
+         * The card charged when no `paymentMethodId` is given.
+         */
+        isDefault: boolean;
+        /**
+         * True for the card on the payer's own wallet that pays a workspace paid from it.
+         */
+        payerWallet?: boolean;
+    }>;
+});
+
+export type ListPaymentMethodsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
+
+export type CreatePaymentMethodSetupLinkData = {
+    body?: {
+        /**
+         * Make the new card the default one. False keeps the current default and saves the new card as a backup.
+         */
+        makeDefault?: boolean;
+    };
+};
+
+export type CreatePaymentMethodSetupLinkResponse = ({
+    /**
+     * Stripe's page where the person saves the card.
+     */
+    url: string;
+    /**
+     * The Stripe Checkout Session (`cs_...`). Read where it stands with `GET /v1/billing/payment-methods/setup-link/{sessionId}`.
+     */
+    sessionId: string;
+    /**
+     * When the link stops working.
+     */
+    expiresAt: string;
+    /**
+     * Whether the saved card will become the default card.
+     */
+    makeDefault: boolean;
+});
+
+export type CreatePaymentMethodSetupLinkError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
+
+export type GetPaymentMethodSetupLinkData = {
+    path: {
+        /**
+         * The `sessionId` the link was created with.
+         */
+        sessionId: string;
+    };
+};
+
+export type GetPaymentMethodSetupLinkResponse = ({
+    sessionId: string;
+    status: 'open' | 'complete' | 'expired';
+    expiresAt: string;
+    /**
+     * The saved card (`pm_...`) once `status` is `complete`.
+     */
+    paymentMethodId: (string) | null;
+    verification: {
+        /**
+         * The account owes the card check, paid from the Billing page of the dashboard.
+         */
+        required: boolean;
+        /**
+         * The amount of the card check, in cents.
+         */
+        amountCents: number;
+    };
+});
+
+export type GetPaymentMethodSetupLinkError = (ErrorResponse | {
+    error?: string;
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetBillingResponse = (BillingSnapshot);
 
 export type GetBillingError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
+
+export type GetBillingDetailsResponse = (BillingDetails);
+
+export type GetBillingDetailsError = (ErrorResponse | {
+    error?: string;
+    code?: 'insufficient_permissions' | 'unclassified_resource';
+    /**
+     * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
+     */
+    required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
+} | unknown | (ApiKeyRateLimitError | ErrorResponse));
+
+export type UpdateBillingDetailsData = {
+    body: {
+        /**
+         * The person or company invoices are issued to.
+         */
+        name?: string;
+        address?: {
+            /**
+             * Street address. Omit to send only the country (and postal code).
+             */
+            line1?: string;
+            line2?: (string) | null;
+            city?: (string) | null;
+            state?: (string) | null;
+            /**
+             * Required by Stripe Tax in the US and Canada.
+             */
+            postal_code?: (string) | null;
+            /**
+             * ISO 3166-1 alpha-2 country code, for example ES.
+             */
+            country: string;
+        };
+        /**
+         * The tax id to keep on file, replacing any other. Null removes it.
+         */
+        taxId?: {
+            /**
+             * A Stripe tax id type, for example eu_vat, gb_vat, us_ein, au_abn.
+             */
+            type: string;
+            /**
+             * The number, for example ESB12345678.
+             */
+            value: string;
+        } | null;
+    };
+};
+
+export type UpdateBillingDetailsResponse = (BillingDetails);
+
+export type UpdateBillingDetailsError = (ErrorResponse | {
+    error?: string;
+    code?: 'insufficient_permissions' | 'unclassified_resource';
+    /**
+     * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
+     */
+    required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
+} | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetXApiPricingResponse = (XApiPricing);
 
-export type GetXApiPricingError = (ErrorResponse);
+export type GetXApiPricingError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetUsageData = {
     query?: {
@@ -38798,7 +41199,7 @@ export type GetUsageData = {
 
 export type GetUsageResponse = ((UsageStats | UsageMetering));
 
-export type GetUsageError = (unknown | ErrorResponse);
+export type GetUsageError = (unknown | ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetUsageStatsData = {
     query?: {
@@ -38824,7 +41225,7 @@ export type GetUsageStatsData = {
 
 export type GetUsageStatsResponse = (UsageStats);
 
-export type GetUsageStatsError = (unknown | ErrorResponse);
+export type GetUsageStatsError = (unknown | ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetCallsUsageData = {
     query?: {
@@ -38908,7 +41309,7 @@ export type GetCallsUsageResponse = ({
     }>;
 });
 
-export type GetCallsUsageError = (unknown | ErrorResponse);
+export type GetCallsUsageError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetSmsUsageData = {
     query?: {
@@ -38971,7 +41372,7 @@ export type GetSmsUsageResponse = ({
     }>;
 });
 
-export type GetSmsUsageError = (unknown | ErrorResponse);
+export type GetSmsUsageError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListPostsData = {
     query?: {
@@ -39094,7 +41495,7 @@ export type ListPostsData = {
 
 export type ListPostsResponse = (PostsListResponse);
 
-export type ListPostsError = (ErrorResponse);
+export type ListPostsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreatePostData = {
     body: {
@@ -39274,7 +41675,7 @@ export type CreatePostError = ({
     /**
      * Stable machine-readable cause. Absent for ownership failures.
      */
-    code?: 'ACCOUNT_DISCONNECTED' | 'ACCOUNT_NOT_ENABLED_FOR_POSTING' | 'PROFILE_OVER_LIMIT';
+    code?: 'ACCOUNT_DISCONNECTED' | 'ACCOUNT_NOT_ENABLED_FOR_POSTING' | 'PROFILE_OVER_LIMIT' | 'account_read_only';
 } | {
     error?: string;
     code?: 'account_not_found';
@@ -39296,7 +41697,7 @@ export type CreatePostError = ({
         since?: string;
         lastFailedAt?: string;
     };
-} | {
+} | ({
     error?: string;
     /**
      * Additional context about the rate limit
@@ -39304,7 +41705,7 @@ export type CreatePostError = ({
     details?: {
         [key: string]: unknown;
     };
-});
+} | ApiKeyRateLimitError));
 
 export type ListExternalPostsData = {
     query: {
@@ -39337,7 +41738,7 @@ export type ListExternalPostsResponse = ({
     pagination?: Pagination;
 });
 
-export type ListExternalPostsError = (ErrorResponse);
+export type ListExternalPostsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SyncExternalPostsData = {
     body: {
@@ -39385,7 +41786,7 @@ export type SyncExternalPostsResponse = ({
     posts?: Array<ExternalPostSummary>;
 });
 
-export type SyncExternalPostsError = (ErrorResponse | unknown);
+export type SyncExternalPostsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetPostData = {
     path: {
@@ -39397,7 +41798,7 @@ export type GetPostResponse = (PostGetResponse);
 
 export type GetPostError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdatePostData = {
     body: {
@@ -39490,7 +41891,7 @@ export type UpdatePostData = {
 
 export type UpdatePostResponse = (PostUpdateResponse | PostPublishIncompleteResponse);
 
-export type UpdatePostError = (ErrorResponse | BalanceRequiredError);
+export type UpdatePostError = (ErrorResponse | BalanceRequiredError | (ErrorResponse | ApiKeyRateLimitError));
 
 export type DeletePostData = {
     path: {
@@ -39502,7 +41903,7 @@ export type DeletePostResponse = (PostDeleteResponse);
 
 export type DeletePostError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type BulkUploadPostsData = {
     body: {
@@ -39517,12 +41918,86 @@ export type BulkUploadPostsResponse = (BulkUploadResult);
 
 export type BulkUploadPostsError = (ErrorResponse | {
     error?: string;
-} | {
+} | ({
     error?: string;
     details?: {
         [key: string]: unknown;
     };
+} | ApiKeyRateLimitError));
+
+export type BulkDeletePostsData = {
+    body: {
+        /**
+         * The posts to delete. Ignored when `filters` is sent.
+         */
+        postIds?: Array<(string)> | null;
+        /**
+         * Delete the posts that match, as `GET /v1/posts` filters them.
+         */
+        filters?: {
+            /**
+             * A post status, such as `draft`, `scheduled` or `failed`.
+             */
+            status?: string;
+            platform?: string;
+            profileId?: string;
+            /**
+             * The user ID that created the posts.
+             */
+            createdBy?: string;
+            /**
+             * Scheduled on or after this date (`YYYY-MM-DD` or ISO 8601).
+             */
+            dateFrom?: string;
+            /**
+             * Scheduled on or before this date (`YYYY-MM-DD` or ISO 8601).
+             */
+            dateTo?: string;
+            /**
+             * IANA timezone for `dateFrom` and `dateTo`.
+             */
+            timezone?: string;
+        } | null;
+    };
+};
+
+export type BulkDeletePostsResponse = ({
+    message: string;
+    /**
+     * Posts deleted.
+     */
+    deletedCount: number;
+    /**
+     * Published posts hidden from the post list instead.
+     */
+    hiddenCount: number;
+    /**
+     * Same as `hiddenCount`.
+     */
+    skippedPublished: number;
 });
+
+export type BulkDeletePostsError = ((ErrorResponse | {
+    error: string;
+    unauthorizedPosts: Array<(string)>;
+    publishedPosts: Array<(string)>;
+    validPosts: Array<(string)>;
+}) | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
+
+export type HidePostData = {
+    path: {
+        postId: string;
+    };
+};
+
+export type HidePostResponse = ({
+    post: Post;
+    message: string;
+});
+
+export type HidePostError = (ErrorResponse | {
+    error?: string;
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RetryPostData = {
     body?: PostRetryRequest;
@@ -39537,12 +42012,12 @@ export type RetryPostError = (ErrorResponse | ({
     error?: string;
 } | BalanceRequiredError) | {
     error?: string;
-} | {
+} | ({
     error?: string;
     details?: {
         [key: string]: unknown;
     };
-});
+} | ApiKeyRateLimitError));
 
 export type ReviewPostData = {
     body: {
@@ -39564,7 +42039,7 @@ export type ReviewPostResponse = (PostGetResponse);
 
 export type ReviewPostError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UnpublishPostData = {
     body: {
@@ -39589,7 +42064,7 @@ export type UnpublishPostResponse = ({
 
 export type UnpublishPostError = (ErrorResponse | {
     error?: string;
-} | unknown);
+} | (ApiKeyRateLimitError | ErrorResponse) | unknown);
 
 export type PinPostData = {
     body: PinPostRequest;
@@ -39602,7 +42077,7 @@ export type PinPostResponse2 = (PinPostResponse);
 
 export type PinPostError = (ErrorResponse | {
     error?: string;
-} | unknown);
+} | (ApiKeyRateLimitError | ErrorResponse) | unknown);
 
 export type UnpinPostData = {
     body: PinPostRequest;
@@ -39615,7 +42090,7 @@ export type UnpinPostResponse = (PinPostResponse);
 
 export type UnpinPostError = (ErrorResponse | {
     error?: string;
-} | unknown);
+} | (ApiKeyRateLimitError | ErrorResponse) | unknown);
 
 export type SetPostCommentsEnabledData = {
     body: SetPostCommentsEnabledRequest;
@@ -39628,7 +42103,7 @@ export type SetPostCommentsEnabledResponse2 = (SetPostCommentsEnabledResponse);
 
 export type SetPostCommentsEnabledError = (ErrorResponse | {
     error?: string;
-} | unknown);
+} | (ApiKeyRateLimitError | ErrorResponse) | unknown);
 
 export type EditPostData = {
     body: {
@@ -39667,7 +42142,7 @@ export type EditPostResponse = ({
 
 export type EditPostError = (unknown | ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdatePostMetadataData = {
     body: {
@@ -39760,7 +42235,221 @@ export type UpdatePostMetadataResponse = ({
 
 export type UpdatePostMetadataError = (ErrorResponse | {
     error?: string;
-} | unknown);
+} | (ErrorResponse | ApiKeyRateLimitError) | unknown);
+
+export type GetAnalyticsAddonAccessResponse = ({
+    hasAccess: boolean;
+    /**
+     * The opposite of `hasAccess`: the add-on is needed.
+     */
+    required: boolean;
+    /**
+     * Why there is no access. Absent when `hasAccess` is true.
+     */
+    reason?: 'free_plan' | 'appsumo_no_analytics' | 'no_analytics';
+    /**
+     * The caller has a paid subscription the add-on can be added to.
+     */
+    canAddToSubscription: boolean;
+    isAppSumoUser: boolean;
+    appSumoTier: (number | string) | null;
+    /**
+     * A free trial of the add-on can still be started.
+     */
+    trialAvailable: boolean;
+    plan: {
+        /**
+         * The plan the price is for, such as `Free` or `Build`.
+         */
+        name?: string;
+        billingPeriod?: 'monthly' | 'yearly';
+        quantity?: number;
+    };
+    /**
+     * The add-on's price on this plan.
+     */
+    analytics: {
+        /**
+         * Price per billing period, in USD.
+         */
+        price?: number;
+        priceId?: (string) | null;
+        /**
+         * On a yearly plan, the monthly price for comparison.
+         */
+        monthlyPrice?: number;
+    };
+    /**
+     * Access comes from the team or workspace owner.
+     */
+    inheritedFromRootUser: boolean;
+});
+
+export type GetAnalyticsAddonAccessError = (ErrorResponse | {
+    error?: string;
+} | (ApiKeyRateLimitError | ErrorResponse));
+
+export type GetInboxAddonAccessResponse = ({
+    hasAccess: boolean;
+    /**
+     * The opposite of `hasAccess`: the add-on is needed.
+     */
+    required: boolean;
+    /**
+     * Why there is no access. Absent when `hasAccess` is true.
+     */
+    reason?: 'free_plan' | 'appsumo_no_inbox' | 'no_inbox';
+    /**
+     * The caller has a paid subscription the add-on can be added to.
+     */
+    canAddToSubscription: boolean;
+    isAppSumoUser: boolean;
+    appSumoTier: (number | string) | null;
+    /**
+     * A free trial of the add-on can still be started.
+     */
+    trialAvailable: boolean;
+    /**
+     * The add-on's own subscription, when it is billed as one. Null otherwise.
+     */
+    subscription?: {
+        subscriptionId?: string;
+        priceId?: string;
+        cancelAtPeriodEnd?: boolean;
+        cancelAt?: (string) | null;
+    } | null;
+    plan: {
+        /**
+         * The plan the price is for, such as `Free` or `Build`.
+         */
+        name?: string;
+        billingPeriod?: 'monthly' | 'yearly';
+        quantity?: number;
+    };
+    /**
+     * The add-on's price on this plan.
+     */
+    inbox: {
+        /**
+         * Price per billing period, in USD.
+         */
+        price?: number;
+        priceId?: (string) | null;
+        /**
+         * On a yearly plan, the monthly price for comparison.
+         */
+        monthlyPrice?: number;
+    };
+    /**
+     * Access comes from the team or workspace owner.
+     */
+    inheritedFromRootUser: boolean;
+});
+
+export type GetInboxAddonAccessError = (ErrorResponse | {
+    error?: string;
+} | (ApiKeyRateLimitError | ErrorResponse));
+
+export type GetAdsAddonAccessResponse = ({
+    hasAccess: boolean;
+    /**
+     * The opposite of `hasAccess`: the add-on is needed.
+     */
+    required: boolean;
+    /**
+     * Why there is no access. Absent when `hasAccess` is true.
+     */
+    reason?: 'free_plan' | 'appsumo_no_ads' | 'no_ads';
+    /**
+     * The caller has a paid subscription the add-on can be added to.
+     */
+    canAddToSubscription: boolean;
+    isAppSumoUser: boolean;
+    appSumoTier: (number | string) | null;
+    /**
+     * A free trial of the add-on can still be started.
+     */
+    trialAvailable: boolean;
+    /**
+     * The add-on's own subscription, when it is billed as one. Null otherwise.
+     */
+    subscription?: {
+        subscriptionId?: string;
+        priceId?: string;
+        cancelAtPeriodEnd?: boolean;
+        cancelAt?: (string) | null;
+    } | null;
+    plan: {
+        /**
+         * The plan the price is for, such as `Free` or `Build`.
+         */
+        name?: string;
+        billingPeriod?: 'monthly' | 'yearly';
+        quantity?: number;
+    };
+    /**
+     * The add-on's price on this plan.
+     */
+    ads: {
+        /**
+         * Price per billing period, in USD.
+         */
+        price?: number;
+        priceId?: (string) | null;
+        /**
+         * On a yearly plan, the monthly price for comparison.
+         */
+        monthlyPrice?: number;
+    };
+    /**
+     * Access comes from the team or workspace owner.
+     */
+    inheritedFromRootUser: boolean;
+});
+
+export type GetAdsAddonAccessError = (ErrorResponse | {
+    error?: string;
+} | (ApiKeyRateLimitError | ErrorResponse));
+
+export type UpdateAutoUpgradeData = {
+    body: {
+        autoUpgradeEnabled: boolean;
+    };
+};
+
+export type UpdateAutoUpgradeResponse = ({
+    /**
+     * The user the setting is on (the account that pays).
+     */
+    _id: string;
+    autoUpgradeEnabled: boolean;
+});
+
+export type UpdateAutoUpgradeError = (ErrorResponse | {
+    error?: string;
+} | (ApiKeyRateLimitError | ErrorResponse));
+
+export type GetCommentLinkTrackingResponse = ({
+    enabled: boolean;
+});
+
+export type GetCommentLinkTrackingError = (ErrorResponse | {
+    error?: string;
+} | (ApiKeyRateLimitError | ErrorResponse));
+
+export type UpdateCommentLinkTrackingData = {
+    body: {
+        enabled: boolean;
+    };
+};
+
+export type UpdateCommentLinkTrackingResponse = ({
+    enabled: boolean;
+});
+
+export type UpdateCommentLinkTrackingError = (ErrorResponse | {
+    error?: string;
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListUsersResponse = ({
     currentUserId?: string;
@@ -39779,7 +42468,7 @@ export type ListUsersResponse = ({
     }>;
 });
 
-export type ListUsersError = (ErrorResponse);
+export type ListUsersError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetCurrentUserResponse = ({
     _id?: string;
@@ -39830,7 +42519,7 @@ export type GetCurrentUserResponse = ({
 
 export type GetCurrentUserError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetUserData = {
     path: {
@@ -39851,7 +42540,7 @@ export type GetUserResponse = ({
 
 export type GetUserError = (ErrorResponse | unknown | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RemoveUserData = {
     path: {
@@ -39873,7 +42562,7 @@ export type RemoveUserError = (ErrorResponse | {
     code?: string;
 } | {
     error?: string;
-} | unknown);
+} | (ApiKeyRateLimitError | ErrorResponse) | unknown);
 
 export type ListProfilesData = {
     query?: {
@@ -39902,7 +42591,7 @@ export type ListProfilesData = {
 
 export type ListProfilesResponse = (ProfilesListResponse);
 
-export type ListProfilesError = (ErrorResponse);
+export type ListProfilesError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateProfileData = {
     body: {
@@ -40012,7 +42701,7 @@ export type CreateProfileError = (unknown | ErrorResponse | {
          */
         effective_account_limit?: number;
     };
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetProfileData = {
     path: {
@@ -40024,7 +42713,7 @@ export type GetProfileResponse = (ProfileGetResponse);
 
 export type GetProfileError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateProfileData = {
     body: {
@@ -40069,7 +42758,7 @@ export type UpdateProfileResponse = (ProfileUpdateResponse);
 
 export type UpdateProfileError = (unknown | ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteProfileData = {
     path: {
@@ -40081,7 +42770,7 @@ export type DeleteProfileResponse = (ProfileDeleteResponse);
 
 export type DeleteProfileError = (unknown | ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetProfileLimitsData = {
     path: {
@@ -40093,7 +42782,7 @@ export type GetProfileLimitsResponse = (ProfileCallLimitsResponse);
 
 export type GetProfileLimitsError = (ErrorResponse | unknown | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListAccountsData = {
     query?: {
@@ -40199,7 +42888,7 @@ export type ListAccountsData = {
 
 export type ListAccountsResponse = (AccountsListResponse);
 
-export type ListAccountsError = (ErrorResponse);
+export type ListAccountsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetFollowerStatsData = {
     query?: {
@@ -40240,7 +42929,7 @@ export type GetFollowerStatsError = (ErrorResponse | {
     error?: string;
     message?: string;
     requiresAddon?: boolean;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetAccountData = {
     path: {
@@ -40254,7 +42943,7 @@ export type GetAccountResponse = ({
 
 export type GetAccountError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateAccountData = {
     body: {
@@ -40273,6 +42962,10 @@ export type UpdateAccountData = {
              * for this X account. Each X API call is metered as
              * `posts_read` and billed pass-through (~$0.005/call at the
              * time of writing; the actual rate depends on X's pricing tier).
+             *
+             * Also required for on-demand `GET /v1/twitter/search` and
+             * `GET /v1/twitter/tweet`, which return 403
+             * `X_ANALYTICS_NOT_ENABLED` while it is off.
              *
              */
             analytics?: boolean;
@@ -40335,12 +43028,12 @@ export type UpdateAccountResponse = ({
 
 export type UpdateAccountError = (ErrorResponse | unknown | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type MoveAccountToProfileData = {
     body: {
         /**
-         * Target profile ID (must be a valid ObjectId and owned by the same user as the account).
+         * Target profile ID (must be a valid ObjectId and a profile of the same team as the account).
          */
         profileId: string;
     };
@@ -40354,28 +43047,49 @@ export type MoveAccountToProfileResponse = ({
     profileId?: string;
 });
 
-export type MoveAccountToProfileError = (unknown | ErrorResponse);
+export type MoveAccountToProfileError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteAccountData = {
     path: {
         accountId: string;
     };
+    query?: {
+        /**
+         * Delete the account and all its data now, including the chat history of a WhatsApp Business app number, instead of keeping it through the grace window. Only true or false is accepted.
+         */
+        purge?: boolean;
+    };
 };
 
 export type DeleteAccountResponse = ({
     message?: string;
+    /**
+     * Present with purge=true: whether the account and its data were deleted. False only when the account was reconnected before the delete.
+     */
+    purged?: boolean;
+    /**
+     * When the account is deleted for good unless reconnected. Absent with purge=true.
+     */
+    gracePeriodEndsAt?: string;
+    /**
+     * Present for a WhatsApp Business app number, whose synced chat history is kept 30 days and comes back only on a reconnect in the same workspace.
+     */
+    warning?: {
+        code: 'whatsapp_history_retained';
+        message: string;
+    };
 });
 
 export type DeleteAccountError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetAllAccountsHealthData = {
     query?: {
         /**
          * Filter by platform
          */
-        platform?: 'facebook' | 'instagram' | 'linkedin' | 'twitter' | 'tiktok' | 'youtube' | 'threads' | 'pinterest' | 'reddit' | 'bluesky' | 'googlebusiness' | 'telegram' | 'snapchat' | 'discord' | 'slack' | 'whatsapp' | 'shopify' | 'wordpress' | 'wix' | 'linkedinads' | 'metaads' | 'pinterestads' | 'tiktokads' | 'xads' | 'googleads' | 'openaiads' | 'redditads' | 'microsoftads' | 'whopads' | 'applovinads' | 'snapchatads' | 'taboolaads' | 'outbrainads' | 'klaviyo' | 'attentive' | 'mailchimp' | 'impact' | 'awin' | 'hubspot' | 'salesforce' | 'gohighlevel' | 'webflow' | 'googleanalytics' | 'line' | 'wechat' | 'googletagmanager' | 'googlesearchconsole' | 'stripe' | 'paddle' | 'chargebee' | 'campaignmanager360' | 'tradedeskads' | 'tradedeskdsp' | 'amazonads';
+        platform?: 'facebook' | 'instagram' | 'linkedin' | 'twitter' | 'tiktok' | 'youtube' | 'threads' | 'pinterest' | 'reddit' | 'bluesky' | 'googlebusiness' | 'telegram' | 'snapchat' | 'discord' | 'slack' | 'whatsapp' | 'shopify' | 'wordpress' | 'wix' | 'linkedinads' | 'metaads' | 'pinterestads' | 'tiktokads' | 'xads' | 'googleads' | 'openaiads' | 'redditads' | 'microsoftads' | 'whopads' | 'applovinads' | 'snapchatads' | 'taboolaads' | 'outbrainads' | 'criteoads' | 'spotifyads' | 'quoraads' | 'nextdoorads' | 'adrollads' | 'klaviyo' | 'attentive' | 'mailchimp' | 'customendpoint' | 'impact' | 'awin' | 'hubspot' | 'salesforce' | 'gohighlevel' | 'webflow' | 'googleanalytics' | 'line' | 'wechat' | 'googletagmanager' | 'googlesearchconsole' | 'stripe' | 'paddle' | 'chargebee' | 'campaignmanager360' | 'tradedeskads' | 'tradedeskdsp' | 'amazonads';
         /**
          * Filter by profile ID
          */
@@ -40517,7 +43231,7 @@ export type GetAllAccountsHealthResponse = ({
     }>;
 });
 
-export type GetAllAccountsHealthError = (ErrorResponse);
+export type GetAllAccountsHealthError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RegisterWhatsAppNumberData = {
     body?: {
@@ -40540,7 +43254,7 @@ export type RegisterWhatsAppNumberResponse = ({
     phoneNumberId?: string;
 });
 
-export type RegisterWhatsAppNumberError = (ErrorResponse | unknown);
+export type RegisterWhatsAppNumberError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RequestWhatsAppVerificationCodeData = {
     body?: {
@@ -40568,7 +43282,7 @@ export type RequestWhatsAppVerificationCodeResponse = ({
 
 export type RequestWhatsAppVerificationCodeError = (ErrorResponse | {
     error?: string;
-} | unknown);
+} | unknown | (ErrorResponse | ApiKeyRateLimitError));
 
 export type VerifyWhatsAppNumberData = {
     body: {
@@ -40593,7 +43307,7 @@ export type VerifyWhatsAppNumberResponse = ({
 
 export type VerifyWhatsAppNumberError = (unknown | ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetAccountHealthData = {
     path: {
@@ -40636,14 +43350,18 @@ export type GetAccountHealthResponse = ({
      */
     push?: 'active' | 'pending' | 'failed' | 'not_applicable';
     /**
-     * Microsoft only: present while the login has no Exchange Online mailbox (no Exchange license, inactive, soft-deleted or on-premises). Mail and calendar requests then answer 412 `mailbox_not_available`; files are not affected. Absent when the mailbox works. `status` is also `warning`, with the reason in `issues`.
+     * Present while the email area cannot work. `status` is also `warning`, with the reason in `issues`.
+     *
+     * - `no_mailbox` (Microsoft): the login has no Exchange Online mailbox (no Exchange license, inactive, soft-deleted or on-premises). Mail and calendar requests answer 412 `mailbox_not_available`; files are not affected. Cleared once the mailbox works again.
+     * - `gmail_not_enabled` (Google): Gmail answered that it is not enabled for the account (its mail is hosted elsewhere). Mail requests answer 412 `invalid_resource_state` and no `message.received` webhooks are sent; calendar, files and contacts are not affected. Kept until the account reconnects.
+     *
      */
     mailbox?: {
         status?: 'unavailable';
-        reason?: 'no_mailbox';
+        reason?: 'no_mailbox' | 'gmail_not_enabled';
         message?: string;
         /**
-         * When Microsoft last answered that the login has no mailbox.
+         * When the provider last answered that the mailbox is unavailable.
          */
         detectedAt?: string;
     };
@@ -40897,7 +43615,7 @@ export type GetAccountHealthResponse = ({
 
 export type GetAccountHealthError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetAccountPostsData = {
     path: {
@@ -40992,7 +43710,7 @@ export type GetAccountPostsResponse = ({
 
 export type GetAccountPostsError = (unknown | ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetInstagramFollowStatusData = {
     path: {
@@ -41036,7 +43754,7 @@ export type GetInstagramFollowStatusResponse = ({
 
 export type GetInstagramFollowStatusError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListTikTokCommercialMusicData = {
     path: {
@@ -41087,7 +43805,7 @@ export type ListTikTokCommercialMusicResponse = ({
     }>;
 });
 
-export type ListTikTokCommercialMusicError = (ErrorResponse | unknown);
+export type ListTikTokCommercialMusicError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SearchTikTokLocationsData = {
     path: {
@@ -41121,7 +43839,7 @@ export type SearchTikTokLocationsResponse = ({
     }>;
 });
 
-export type SearchTikTokLocationsError = (ErrorResponse | unknown);
+export type SearchTikTokLocationsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetTikTokCreatorInfoData = {
     path: {
@@ -41256,7 +43974,9 @@ export type GetTikTokCreatorInfoResponse = ({
 
 export type GetTikTokCreatorInfoError = ({
     error?: string;
-} | ErrorResponse);
+} | ErrorResponse | ({
+    error?: string;
+} | ApiKeyRateLimitError));
 
 export type VerifyCredentialResponse = ({
     valid?: boolean;
@@ -41278,9 +43998,17 @@ export type VerifyCredentialResponse = ({
      * Resource the OAuth token was issued for (RFC 8707), for example https://mcp.zernio.com/mcp. Null for API keys and for tokens issued without one.
      */
     audience?: (string) | null;
+    /**
+     * OAuth client the token was issued to (its client_id). Null for API keys.
+     */
+    clientId?: (string) | null;
+    /**
+     * The workspace the credential acts in: for an OAuth token, the one the user picked on the consent screen. Key your stored connection on userId and workspaceId. Null for a credential of an account with no workspace yet.
+     */
+    workspaceId?: (string) | null;
 });
 
-export type VerifyCredentialError = (ErrorResponse);
+export type VerifyCredentialError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SubmitFeedbackData = {
     body: {
@@ -41330,7 +44058,7 @@ export type SubmitFeedbackData = {
 
 export type SubmitFeedbackResponse = (FeedbackReceipt);
 
-export type SubmitFeedbackError = (ErrorResponse);
+export type SubmitFeedbackError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListApiKeysResponse = ({
     apiKeys?: Array<ApiKey>;
@@ -41343,7 +44071,7 @@ export type ListApiKeysError = (ErrorResponse | {
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateApiKeyData = {
     body: {
@@ -41394,7 +44122,7 @@ export type CreateApiKeyError = (unknown | ErrorResponse | {
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteApiKeyData = {
     path: {
@@ -41415,7 +44143,7 @@ export type DeleteApiKeyError = (ErrorResponse | {
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
 } | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListWorkspacesData = {
     query?: {
@@ -41447,7 +44175,7 @@ export type ListWorkspacesError = (ErrorResponse | {
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateWorkspaceData = {
     body: {
@@ -41492,7 +44220,7 @@ export type CreateWorkspaceError = (ErrorResponse | {
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
-});
+} | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetWorkspaceData = {
     path: {
@@ -41513,7 +44241,7 @@ export type GetWorkspaceError = (ErrorResponse | {
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
 } | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateWorkspaceData = {
     body: {
@@ -41533,7 +44261,7 @@ export type UpdateWorkspaceResponse = ({
 
 export type UpdateWorkspaceError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteWorkspaceData = {
     path: {
@@ -41557,7 +44285,7 @@ export type DeleteWorkspaceResponse = ({
 
 export type DeleteWorkspaceError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateWorkspaceApiKeyData = {
     body: {
@@ -41586,7 +44314,7 @@ export type CreateWorkspaceApiKeyResponse = ({
 
 export type CreateWorkspaceApiKeyError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetContentRetentionResponse = (ContentRetentionResponse);
 
@@ -41597,7 +44325,7 @@ export type GetContentRetentionError = (ErrorResponse | {
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateContentRetentionData = {
     body: {
@@ -41607,7 +44335,7 @@ export type UpdateContentRetentionData = {
 
 export type UpdateContentRetentionResponse = (ContentRetentionResponse);
 
-export type UpdateContentRetentionError = (ErrorResponse);
+export type UpdateContentRetentionError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListConnectedAppsResponse = ({
     connectedApps?: Array<ConnectedApp>;
@@ -41620,7 +44348,7 @@ export type ListConnectedAppsError = (ErrorResponse | {
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RevokeConnectedAppData = {
     path: {
@@ -41651,7 +44379,87 @@ export type RevokeConnectedAppError = (ErrorResponse | {
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
+} | (ApiKeyRateLimitError | ErrorResponse));
+
+export type ListAiProviderKeysResponse = ({
+    /**
+     * One entry per provider, true when a key is set.
+     */
+    providers: {
+        anthropic?: boolean;
+        openai?: boolean;
+        google?: boolean;
+        mistral?: boolean;
+        groq?: boolean;
+        openrouter?: boolean;
+    };
+    /**
+     * In a workspace only. Members with no key of their own run their AI steps on the workspace's key.
+     */
+    workspaceFallback?: boolean;
+    /**
+     * In a workspace only. The caller may set keys and `workspaceFallback`.
+     */
+    canManage?: boolean;
 });
+
+export type ListAiProviderKeysError = (ErrorResponse | {
+    error?: string;
+} | (ApiKeyRateLimitError | ErrorResponse));
+
+export type UpdateAiProviderFallbackData = {
+    body: {
+        workspaceFallback: boolean;
+    };
+};
+
+export type UpdateAiProviderFallbackResponse = ({
+    workspaceFallback: boolean;
+});
+
+export type UpdateAiProviderFallbackError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
+
+export type SetAiProviderKeyData = {
+    body: {
+        /**
+         * The provider's API key, such as `sk-ant-...` for Anthropic.
+         */
+        apiKey: string;
+    };
+    path: {
+        provider: 'anthropic' | 'openai' | 'google' | 'mistral' | 'groq' | 'openrouter';
+    };
+};
+
+export type SetAiProviderKeyResponse = ({
+    provider: string;
+    /**
+     * Always `true`.
+     */
+    configured: boolean;
+});
+
+export type SetAiProviderKeyError = (ErrorResponse | {
+    error?: string;
+} | (ApiKeyRateLimitError | ErrorResponse));
+
+export type DeleteAiProviderKeyData = {
+    path: {
+        provider: 'anthropic' | 'openai' | 'google' | 'mistral' | 'groq' | 'openrouter';
+    };
+};
+
+export type DeleteAiProviderKeyResponse = ({
+    provider: string;
+    /**
+     * Always `false`.
+     */
+    configured: boolean;
+});
+
+export type DeleteAiProviderKeyError = (ErrorResponse | {
+    error?: string;
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateInviteTokenData = {
     body: {
@@ -41705,7 +44513,7 @@ export type CreateInviteTokenError = (unknown | ErrorResponse | {
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreatePlatformInviteData = {
     body: {
@@ -41749,7 +44557,7 @@ export type CreatePlatformInviteError = (ErrorResponse | {
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
 } | {
     error?: string;
-});
+} | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetConnectUrlData = {
     path: {
@@ -41994,7 +44802,7 @@ export type GetConnectUrlData = {
         /**
          * Comma-separated permission areas to request instead of the platform's full permission set.
          *
-         * **Values:** `posting`, `analytics`, `comments`, `messaging`, `ads`, `ads_read`; on google and microsoft, `email`, `calendar`, `files`, `contacts`, `directory`; on microsoft only, `shared_mailboxes`. `directory` adds people search (Google: `directory.readonly` and `contacts.other.readonly`; Microsoft: `People.Read` and `User.ReadBasic.All`).
+         * **Values:** `read` (the read-only preset, below), or `posting`, `analytics`, `comments`, `messaging`, `comments_read`, `messaging_read`, `ads`, `ads_read`; on google and microsoft, `email`, `calendar`, `files`, `contacts`, `directory`; on microsoft only, `shared_mailboxes`. `directory` adds people search (Google: `directory.readonly` and `contacts.other.readonly`; Microsoft: `People.Read` and `User.ReadBasic.All`).
          *
          * `shared_mailboxes` (Microsoft only) adds `Mail.ReadWrite.Shared` and `Mail.Send.Shared`, so the account can add shared mailboxes it has access to with `POST /v1/email/shared-mailboxes`. Pass it next to `email`. To add it to a connected account, reconnect with `scopes=email,shared_mailboxes`.
          *
@@ -42010,7 +44818,20 @@ export type GetConnectUrlData = {
          *
          * **Supported on** facebook, instagram (both login methods), linkedin, twitter, tiktok, youtube, threads, reddit, pinterest, googlebusiness and slack (via `GET /v1/connect/slack`).
          *
-         * **Rejected** with 400 `INVALID_FIELD_VALUE` (`param: scopes`) on bluesky, telegram, discord, snapchat and whatsapp (their dialog cannot be reduced), and for an empty list or an unknown area.
+         * **Rejected** with 400 `INVALID_FIELD_VALUE` (`param: scopes`) on bluesky, telegram, discord, snapchat and whatsapp (their dialog cannot be reduced), and for an empty list or an unknown area. Bluesky, Discord and Snapchat still take `read`, `comments_read` and `messaging_read` (see Read-only accounts); Telegram and WhatsApp have no read-only option yet.
+         *
+         * **Read-only accounts.** `scopes=read` connects the account read-only. It expands to `analytics,comments_read,messaging_read`.
+         *
+         * - `comments_read` and `messaging_read` can also be listed on their own, e.g. `scopes=posting,comments_read`.
+         * - A read area asks the platform for the same scopes as its write area where the platform cannot separate read from write (Meta comments and inbox, X, TikTok, Reddit, YouTube). Zernio refuses the writes itself.
+         * - Platforms whose dialog cannot be reduced (e.g. discord) show the full consent and store the account read-only.
+         * - Analytics, comments and the inbox read as usual.
+         * - Publishing (`POST /v1/posts`, `PUT /v1/posts/{postId}`, retry), comment writes (reply, edit, delete, hide, like, pin, private reply) and messages (send, start a conversation) answer 403 `account_read_only` (`permission_error`).
+         * - `details.requiredScope` names the missing area: `posting`, `comments` or `messaging`. With `posting,comments_read`, only comment writes get this 403.
+         * - Posts already scheduled on the account fail with "This account was connected read-only. Reconnect it with Posting to publish, then reschedule the post."
+         * - To give it write access, reconnect it (`reconnectAccountId`) without `scopes` for full access, or with the area it needs.
+         * - Rejected with 400 `INVALID_FIELD_VALUE` on google and microsoft: pass their mailbox areas instead.
+         * - Accounts connected without `scopes`, or with a list that has no read area (e.g. `scopes=analytics`), keep every write.
          *
          * What each area asks for, per platform (Google scopes shortened to their last path segment):
          *
@@ -42042,7 +44863,7 @@ export type GetConnectUrlData = {
          *
          * `ads_read` (facebook, linkedin, pinterest) connects ads read-only:
          *
-         * - It asks only for the ads read scopes: facebook `ads_read`; linkedin `r_ads` and `r_ads_reporting`; pinterest `ads:read` and `pins:read`. Nothing that can change ads or audiences, or read leads, is requested.
+         * - It asks for the ads read scopes and the platform's always-requested scopes (table above): facebook `ads_read`, `pages_show_list` and `pages_read_engagement`; linkedin `r_ads` and `r_ads_reporting`; pinterest `ads:read` and `pins:read`. Nothing that can change ads or audiences, or read leads, is requested.
          * - Ad reads and insights work. Every ad write through a connection made with `ads_read` and without `ads` answers 403 `ads_connection_read_only`.
          * - Reconnect with `ads` to give it write access.
          * - To connect a Meta ad account read-only, use `GET /v1/connect/facebook/ads?scopes=ads_read`.
@@ -42189,7 +45010,7 @@ export type GetConnectUrlError = (unknown | ErrorResponse | {
          */
         effective_account_limit?: number;
     };
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type HandleOAuthCallbackData = {
     body: {
@@ -42271,7 +45092,7 @@ export type HandleOAuthCallbackError = (unknown | ErrorResponse | {
          */
         effective_account_limit?: number;
     };
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ConnectAdsData = {
     path: {
@@ -42436,7 +45257,7 @@ export type ConnectAdsData = {
          *
          * `ads_read` connects read-only: every ad write through the connection answers 403 `ads_connection_read_only`, and reads and insights work as usual.
          *
-         * - facebook, linkedin and pinterest: the platform is asked only for its ads read scopes (Meta `ads_read`, LinkedIn `r_ads` and `r_ads_reporting`, Pinterest `ads:read` and `pins:read`).
+         * - facebook, linkedin and pinterest: the platform is asked only for its ads read scopes (Meta `ads_read`, LinkedIn `r_ads` and `r_ads_reporting`, Pinterest `ads:read` and `pins:read`) and the scopes every connect on it asks for (Meta `pages_show_list` and `pages_read_engagement`).
          * - googleads, microsoftads, snapchatads, tiktok and twitter have no read-only OAuth scope: the consent screen is the same as for `ads`, and only Zernio enforces read-only. For Amazon Ads pass `scopes=ads_read` on `GET /v1/connect/amazonads`.
          * - 400 `INVALID_FIELD_VALUE` (`param: scopes`) on other platforms and with `loginMode=business`. For Meta use `facebook`: the Instagram variant of the login always asks for Page permissions, and both land on the same Meta ads connection.
          *
@@ -42545,7 +45366,258 @@ export type ConnectAdsError = (unknown | ErrorResponse | {
          */
         effective_account_limit?: number;
     };
+} | (ApiKeyRateLimitError | ErrorResponse));
+
+export type CreateZernioManagedAdAccountData = {
+    body: {
+        /**
+         * The profile to open the account in.
+         */
+        profileId: string;
+        /**
+         * IANA time zone of the account, for example `Europe/Madrid`. Days of spend are counted in it.
+         */
+        timeZone: string;
+        /**
+         * The legal name of the business the ads are for.
+         */
+        customerLegalName: string;
+        /**
+         * The account's name.
+         */
+        name?: string;
+        /**
+         * Meta: the numeric id of your Facebook Page the ads are for.
+         */
+        endAdvertiserId?: string;
+        /**
+         * Meta: who pays for the ads, as the EU Digital Services Act asks.
+         */
+        dsaPayor?: string;
+        /**
+         * Where account alerts are emailed.
+         */
+        alertEmail?: string;
+    };
+    headers?: {
+        /**
+         * Optional client-generated unique key (e.g. a UUID) that makes retries safe.
+         *
+         * - Same key + same body: replays the original response.
+         * - Same key + different body: 422.
+         * - Key still processing: 409.
+         *
+         * A request cut off mid-handler (e.g. by a function timeout) can leave its key in progress, answering 409 until the key expires after 24 hours.
+         *
+         * On the Ads create, boost and duplicate endpoints, a same-body retry runs again once the cut-off request started more than 15 minutes ago.
+         *
+         */
+        'Idempotency-Key'?: string;
+    };
+    path: {
+        platform: 'metaads' | 'googleads';
+    };
+};
+
+export type CreateZernioManagedAdAccountResponse = (OpenedManagedAdAccount);
+
+export type CreateZernioManagedAdAccountError = (ErrorResponse | {
+    error?: string;
+} | (ApiKeyRateLimitError | ErrorResponse));
+
+export type GetManagedAdAccountPageData = {
+    path: {
+        /**
+         * The ad account by Zernio's id (`account.id` of the open call).
+         */
+        managedAdAccountId: string;
+        platform: 'metaads';
+    };
+};
+
+export type GetManagedAdAccountPageResponse = ({
+    pageConnection: ManagedPageConnection;
+    candidates: Array<{
+        pageId: string;
+        name: (string) | null;
+        /**
+         * The connected Facebook or Instagram account the Page comes from.
+         */
+        accountId: string;
+    }>;
+    suggestedPageId: (string) | null;
 });
+
+export type GetManagedAdAccountPageError = (ErrorResponse | {
+    error?: string;
+} | (ApiKeyRateLimitError | ErrorResponse));
+
+export type ConnectManagedAdAccountPageData = {
+    body?: {
+        /**
+         * The numeric id of the Facebook Page. Defaults to the profile's only connected Page.
+         */
+        pageId?: string;
+    };
+    path: {
+        /**
+         * The ad account by Zernio's id.
+         */
+        managedAdAccountId: string;
+        platform: 'metaads';
+    };
+};
+
+export type ConnectManagedAdAccountPageResponse = ({
+    pageConnection: ManagedPageConnection;
+});
+
+export type ConnectManagedAdAccountPageError = (ErrorResponse | {
+    error?: string;
+} | (ApiKeyRateLimitError | ErrorResponse));
+
+export type CheckManagedAdAccountPageData = {
+    path: {
+        /**
+         * The ad account by Zernio's id.
+         */
+        managedAdAccountId: string;
+        platform: 'metaads';
+    };
+};
+
+export type CheckManagedAdAccountPageResponse = ({
+    pageConnection: ManagedPageConnection;
+});
+
+export type CheckManagedAdAccountPageError = (ErrorResponse | {
+    error?: string;
+} | (ErrorResponse | ApiKeyRateLimitError));
+
+export type CreateManagedAdAccountPagePortfolioData = {
+    body: {
+        /**
+         * Must be true: the person agreed that Meta keeps the portfolio permanently.
+         */
+        consent: boolean;
+        /**
+         * The portfolio's name. Defaults to the Page's name.
+         */
+        name?: string;
+    };
+    path: {
+        /**
+         * The ad account by Zernio's id.
+         */
+        managedAdAccountId: string;
+        platform: 'metaads';
+    };
+};
+
+export type CreateManagedAdAccountPagePortfolioResponse = ({
+    pageConnection: ManagedPageConnection;
+});
+
+export type CreateManagedAdAccountPagePortfolioError = (ErrorResponse | {
+    error?: string;
+} | (ApiKeyRateLimitError | ErrorResponse));
+
+export type GetManagedMerchantCenterData = {
+    path: {
+        /**
+         * The ad account by Zernio's id.
+         */
+        managedAdAccountId: string;
+        platform: 'googleads';
+    };
+};
+
+export type GetManagedMerchantCenterResponse = ({
+    /**
+     * Null until started.
+     */
+    merchantCenter: (ManagedMerchantCenter | null);
+});
+
+export type GetManagedMerchantCenterError = (ErrorResponse | {
+    error?: string;
+} | (ApiKeyRateLimitError | ErrorResponse));
+
+export type StartManagedMerchantCenterData = {
+    body: {
+        /**
+         * Your store's website.
+         */
+        websiteUrl: string;
+        /**
+         * A Shopify or WooCommerce store connected in the account's workspace.
+         */
+        storeAccountId?: string;
+        /**
+         * A product feed URL.
+         */
+        feedUrl?: string;
+        /**
+         * Two-letter ISO 639-1 language of the products.
+         */
+        contentLanguage?: string;
+        /**
+         * Two-letter countries the products are sold in. The first is the feed label.
+         */
+        targetCountries: Array<(string)>;
+    };
+    path: {
+        /**
+         * The ad account by Zernio's id.
+         */
+        managedAdAccountId: string;
+        platform: 'googleads';
+    };
+};
+
+export type StartManagedMerchantCenterResponse = ({
+    merchantCenter: ManagedMerchantCenter;
+});
+
+export type StartManagedMerchantCenterError = (ErrorResponse | {
+    error?: string;
+} | (ApiKeyRateLimitError | ErrorResponse));
+
+export type CheckManagedMerchantCenterData = {
+    path: {
+        /**
+         * The ad account by Zernio's id.
+         */
+        managedAdAccountId: string;
+        platform: 'googleads';
+    };
+};
+
+export type CheckManagedMerchantCenterResponse = ({
+    merchantCenter: ManagedMerchantCenter;
+});
+
+export type CheckManagedMerchantCenterError = (ErrorResponse | {
+    error?: string;
+} | (ApiKeyRateLimitError | ErrorResponse));
+
+export type ConnectManagedAdAccountConversionsData = {
+    path: {
+        /**
+         * The ad account by Zernio's id.
+         */
+        managedAdAccountId: string;
+        platform: 'metaads' | 'googleads';
+    };
+};
+
+export type ConnectManagedAdAccountConversionsResponse = ({
+    conversions: ManagedConversions;
+});
+
+export type ConnectManagedAdAccountConversionsError = (ErrorResponse | {
+    error?: string;
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CompleteMetaAdsBusinessLoginData = {
     query: {
@@ -42651,7 +45723,7 @@ export type GetShopifyConnectUrlError = (unknown | ErrorResponse | {
          */
         effective_account_limit?: number;
     };
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ConnectShopifyWithTokenData = {
     body: {
@@ -42742,7 +45814,7 @@ export type ConnectShopifyWithTokenError = (unknown | ErrorResponse | {
          */
         effective_account_limit?: number;
     };
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetGoogleAnalyticsConnectUrlData = {
     query: {
@@ -42856,7 +45928,7 @@ export type GetGoogleAnalyticsConnectUrlError = (ErrorResponse | {
          */
         effective_account_limit?: number;
     };
-} | unknown);
+} | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListGoogleAnalyticsPropertiesData = {
     query: {
@@ -42882,7 +45954,7 @@ export type ListGoogleAnalyticsPropertiesResponse = ({
     }>;
 });
 
-export type ListGoogleAnalyticsPropertiesError = (ErrorResponse | unknown);
+export type ListGoogleAnalyticsPropertiesError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SelectGoogleAnalyticsPropertyData = {
     body: {
@@ -42913,7 +45985,7 @@ export type SelectGoogleAnalyticsPropertyResponse = ({
     } | null;
 });
 
-export type SelectGoogleAnalyticsPropertyError = (ErrorResponse | unknown);
+export type SelectGoogleAnalyticsPropertyError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetGoogleSearchConsoleConnectUrlData = {
     query: {
@@ -43027,7 +46099,7 @@ export type GetGoogleSearchConsoleConnectUrlError = (ErrorResponse | {
          */
         effective_account_limit?: number;
     };
-} | unknown);
+} | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListGoogleSearchConsoleSitesData = {
     query: {
@@ -43048,7 +46120,7 @@ export type ListGoogleSearchConsoleSitesResponse = ({
     }>;
 });
 
-export type ListGoogleSearchConsoleSitesError = (ErrorResponse | unknown);
+export type ListGoogleSearchConsoleSitesError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SelectGoogleSearchConsoleSiteData = {
     body: {
@@ -43079,7 +46151,7 @@ export type SelectGoogleSearchConsoleSiteResponse = ({
     } | null;
 });
 
-export type SelectGoogleSearchConsoleSiteError = (ErrorResponse | unknown);
+export type SelectGoogleSearchConsoleSiteError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetCampaignManagerConnectUrlData = {
     query: {
@@ -43168,7 +46240,7 @@ export type GetCampaignManagerConnectUrlError = (ErrorResponse | {
          */
         effective_account_limit?: number;
     };
-} | unknown);
+} | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListCampaignManagerProfilesData = {
     query: {
@@ -43191,7 +46263,7 @@ export type ListCampaignManagerProfilesResponse = ({
     }>;
 });
 
-export type ListCampaignManagerProfilesError = (ErrorResponse | unknown);
+export type ListCampaignManagerProfilesError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SelectCampaignManagerProfileData = {
     body: {
@@ -43222,7 +46294,7 @@ export type SelectCampaignManagerProfileResponse = ({
     } | null;
 });
 
-export type SelectCampaignManagerProfileError = (ErrorResponse | unknown);
+export type SelectCampaignManagerProfileError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetAmazonAdsConnectUrlData = {
     query: {
@@ -43315,7 +46387,7 @@ export type GetAmazonAdsConnectUrlError = (ErrorResponse | {
          */
         effective_account_limit?: number;
     };
-} | unknown);
+} | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetHubSpotConnectUrlData = {
     query: {
@@ -43404,7 +46476,7 @@ export type GetHubSpotConnectUrlError = (ErrorResponse | {
          */
         effective_account_limit?: number;
     };
-} | unknown);
+} | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetGohighlevelConnectUrlData = {
     query: {
@@ -43434,7 +46506,7 @@ export type GetGohighlevelConnectUrlResponse = ({
     state: string;
 });
 
-export type GetGohighlevelConnectUrlError = (ErrorResponse | unknown);
+export type GetGohighlevelConnectUrlError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetSalesforceConnectUrlData = {
     query: {
@@ -43527,7 +46599,7 @@ export type GetSalesforceConnectUrlError = (ErrorResponse | {
          */
         effective_account_limit?: number;
     };
-} | unknown);
+} | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetStripeConnectUrlData = {
     query: {
@@ -43616,7 +46688,7 @@ export type GetStripeConnectUrlError = (ErrorResponse | {
          */
         effective_account_limit?: number;
     };
-} | unknown);
+} | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWordPressAuthUrlData = {
     query: {
@@ -43705,7 +46777,7 @@ export type GetWordPressAuthUrlError = (unknown | ErrorResponse | {
          */
         effective_account_limit?: number;
     };
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWixConnectUrlData = {
     query: {
@@ -43794,7 +46866,7 @@ export type GetWixConnectUrlError = (unknown | ErrorResponse | {
          */
         effective_account_limit?: number;
     };
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWebflowConnectUrlData = {
     query: {
@@ -43883,7 +46955,7 @@ export type GetWebflowConnectUrlError = (unknown | ErrorResponse | {
          */
         effective_account_limit?: number;
     };
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ConnectWebflowWithSiteTokenData = {
     body: {
@@ -43977,7 +47049,7 @@ export type ConnectWebflowWithSiteTokenError = (unknown | ErrorResponse | {
          */
         effective_account_limit?: number;
     };
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetEmailConnectUrlData = {
     query: {
@@ -44006,7 +47078,7 @@ export type GetEmailConnectUrlResponse = ({
     expiresAt?: string;
 });
 
-export type GetEmailConnectUrlError = (ErrorResponse);
+export type GetEmailConnectUrlError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ConnectWordPressWithApplicationPasswordData = {
     body: {
@@ -44108,7 +47180,7 @@ export type ConnectWordPressWithApplicationPasswordError = (unknown | {
          */
         effective_account_limit?: number;
     };
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ConfigureTikTokAdsBrandIdentityData = {
     body: {
@@ -44136,7 +47208,7 @@ export type ConfigureTikTokAdsBrandIdentityResponse = ({
     displayName?: string;
 });
 
-export type ConfigureTikTokAdsBrandIdentityError = (unknown | ErrorResponse);
+export type ConfigureTikTokAdsBrandIdentityError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListFacebookPagesData = {
     headers?: {
@@ -44198,7 +47270,7 @@ export type ListFacebookPagesResponse = ({
     truncated?: boolean;
 });
 
-export type ListFacebookPagesError = (unknown | ErrorResponse | string | {
+export type ListFacebookPagesError = (unknown | ErrorResponse | ApiKeyRateLimitError | {
     error?: string;
 });
 
@@ -44299,7 +47371,7 @@ export type SelectFacebookPageResponse = ({
     }>;
 });
 
-export type SelectFacebookPageError = (unknown | ErrorResponse | string);
+export type SelectFacebookPageError = (unknown | ErrorResponse | ApiKeyRateLimitError);
 
 export type ListInstagramPagesData = {
     headers?: {
@@ -44356,7 +47428,7 @@ export type ListInstagramPagesResponse = ({
     }>;
 });
 
-export type ListInstagramPagesError = (unknown | ErrorResponse | string);
+export type ListInstagramPagesError = (unknown | ErrorResponse | ApiKeyRateLimitError);
 
 export type SelectInstagramAccountData = {
     body: {
@@ -44498,7 +47570,7 @@ export type SelectInstagramAccountError = (unknown | ErrorResponse | {
          */
         effective_account_limit?: number;
     };
-} | string);
+} | ApiKeyRateLimitError);
 
 export type ListGoogleBusinessLocationsData = {
     query?: {
@@ -44565,7 +47637,7 @@ export type ListGoogleBusinessLocationsResponse = ({
     hasMore?: boolean;
 });
 
-export type ListGoogleBusinessLocationsError = (ErrorResponse | unknown | {
+export type ListGoogleBusinessLocationsError = (ErrorResponse | unknown | (ErrorResponse | ApiKeyRateLimitError) | {
     error?: string;
 });
 
@@ -44659,7 +47731,7 @@ export type SelectGoogleBusinessLocationResponse = ({
     }>;
 });
 
-export type SelectGoogleBusinessLocationError = (unknown | ErrorResponse);
+export type SelectGoogleBusinessLocationError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetGoogleBusinessReviewsData = {
     path: {
@@ -44705,7 +47777,7 @@ export type GetGoogleBusinessReviewsResponse = ({
 
 export type GetGoogleBusinessReviewsError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetGoogleBusinessVerificationsData = {
     path: {
@@ -44767,7 +47839,7 @@ export type GetGoogleBusinessVerificationsResponse = ({
 
 export type GetGoogleBusinessVerificationsError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type StartGoogleBusinessVerificationData = {
     body: {
@@ -44825,7 +47897,7 @@ export type StartGoogleBusinessVerificationResponse = ({
 
 export type StartGoogleBusinessVerificationError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type FetchGoogleBusinessVerificationOptionsData = {
     body: {
@@ -44866,7 +47938,7 @@ export type FetchGoogleBusinessVerificationOptionsResponse = ({
 
 export type FetchGoogleBusinessVerificationOptionsError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CompleteGoogleBusinessVerificationData = {
     body: {
@@ -44907,7 +47979,7 @@ export type CompleteGoogleBusinessVerificationResponse = ({
 
 export type CompleteGoogleBusinessVerificationError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetGoogleBusinessFoodMenusData = {
     path: {
@@ -44937,7 +48009,7 @@ export type GetGoogleBusinessFoodMenusResponse = ({
 
 export type GetGoogleBusinessFoodMenusError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateGoogleBusinessFoodMenusData = {
     body: {
@@ -44974,7 +48046,7 @@ export type UpdateGoogleBusinessFoodMenusResponse = ({
 
 export type UpdateGoogleBusinessFoodMenusError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetGoogleBusinessLocationDetailsData = {
     path: {
@@ -45121,7 +48193,7 @@ export type GetGoogleBusinessLocationDetailsResponse = ({
 
 export type GetGoogleBusinessLocationDetailsError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateGoogleBusinessLocationDetailsData = {
     body: {
@@ -45350,7 +48422,7 @@ export type UpdateGoogleBusinessLocationDetailsResponse = ({
 
 export type UpdateGoogleBusinessLocationDetailsError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListGoogleBusinessMediaData = {
     path: {
@@ -45398,7 +48470,7 @@ export type ListGoogleBusinessMediaResponse = ({
     totalMediaItemsCount?: number;
 });
 
-export type ListGoogleBusinessMediaError = (ErrorResponse);
+export type ListGoogleBusinessMediaError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateGoogleBusinessMediaData = {
     body: {
@@ -45434,7 +48506,7 @@ export type CreateGoogleBusinessMediaResponse = ({
     googleUrl?: string;
 });
 
-export type CreateGoogleBusinessMediaError = (ErrorResponse);
+export type CreateGoogleBusinessMediaError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteGoogleBusinessMediaData = {
     path: {
@@ -45458,7 +48530,7 @@ export type DeleteGoogleBusinessMediaResponse = ({
     mediaId?: string;
 });
 
-export type DeleteGoogleBusinessMediaError = (ErrorResponse);
+export type DeleteGoogleBusinessMediaError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetGmbAttributeMetadataData = {
     path: {
@@ -45542,7 +48614,7 @@ export type GetGmbAttributeMetadataResponse = ({
     nextPageToken?: string;
 });
 
-export type GetGmbAttributeMetadataError = (ErrorResponse);
+export type GetGmbAttributeMetadataError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListGoogleBusinessCategoriesData = {
     path: {
@@ -45592,7 +48664,7 @@ export type ListGoogleBusinessCategoriesResponse = ({
 
 export type ListGoogleBusinessCategoriesError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetGoogleBusinessAttributesData = {
     path: {
@@ -45627,7 +48699,7 @@ export type GetGoogleBusinessAttributesResponse = ({
     }>;
 });
 
-export type GetGoogleBusinessAttributesError = (ErrorResponse);
+export type GetGoogleBusinessAttributesError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateGoogleBusinessAttributesData = {
     body: {
@@ -45668,7 +48740,7 @@ export type UpdateGoogleBusinessAttributesResponse = ({
     }>;
 });
 
-export type UpdateGoogleBusinessAttributesError = (ErrorResponse);
+export type UpdateGoogleBusinessAttributesError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListGoogleBusinessPlaceActionsData = {
     path: {
@@ -45704,7 +48776,7 @@ export type ListGoogleBusinessPlaceActionsResponse = ({
     nextPageToken?: string;
 });
 
-export type ListGoogleBusinessPlaceActionsError = (ErrorResponse);
+export type ListGoogleBusinessPlaceActionsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateGoogleBusinessPlaceActionData = {
     body: {
@@ -45738,7 +48810,7 @@ export type CreateGoogleBusinessPlaceActionResponse = ({
     placeActionType?: string;
 });
 
-export type CreateGoogleBusinessPlaceActionError = (ErrorResponse);
+export type CreateGoogleBusinessPlaceActionError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteGoogleBusinessPlaceActionData = {
     path: {
@@ -45762,7 +48834,7 @@ export type DeleteGoogleBusinessPlaceActionResponse = ({
     name?: string;
 });
 
-export type DeleteGoogleBusinessPlaceActionError = (ErrorResponse);
+export type DeleteGoogleBusinessPlaceActionError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateGoogleBusinessPlaceActionData = {
     body: {
@@ -45797,7 +48869,7 @@ export type UpdateGoogleBusinessPlaceActionResponse = ({
     placeActionType?: string;
 });
 
-export type UpdateGoogleBusinessPlaceActionError = (ErrorResponse);
+export type UpdateGoogleBusinessPlaceActionError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetGoogleBusinessServicesData = {
     path: {
@@ -45835,7 +48907,7 @@ export type GetGoogleBusinessServicesResponse = ({
     }>;
 });
 
-export type GetGoogleBusinessServicesError = (ErrorResponse);
+export type GetGoogleBusinessServicesError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateGoogleBusinessServicesData = {
     body: {
@@ -45880,7 +48952,7 @@ export type UpdateGoogleBusinessServicesResponse = ({
     }>;
 });
 
-export type UpdateGoogleBusinessServicesError = (ErrorResponse);
+export type UpdateGoogleBusinessServicesError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type BatchGetGoogleBusinessReviewsData = {
     body: {
@@ -45924,7 +48996,7 @@ export type BatchGetGoogleBusinessReviewsResponse = ({
     nextPageToken?: string;
 });
 
-export type BatchGetGoogleBusinessReviewsError = (ErrorResponse);
+export type BatchGetGoogleBusinessReviewsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetGoogleBusinessReviewData = {
     path: {
@@ -45952,7 +49024,7 @@ export type GetGoogleBusinessReviewResponse = ({
     review?: GoogleBusinessReview;
 });
 
-export type GetGoogleBusinessReviewError = (ErrorResponse);
+export type GetGoogleBusinessReviewError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ReplyToGoogleBusinessReviewData = {
     body: {
@@ -45981,7 +49053,7 @@ export type ReplyToGoogleBusinessReviewResponse = ({
 
 export type ReplyToGoogleBusinessReviewError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteGoogleBusinessReviewReplyData = {
     path: {
@@ -46004,7 +49076,7 @@ export type DeleteGoogleBusinessReviewReplyResponse = ({
 
 export type DeleteGoogleBusinessReviewReplyError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetConnectHandoffData = {
     path: {
@@ -46017,11 +49089,11 @@ export type GetConnectHandoffData = {
 
 export type GetConnectHandoffResponse = (ConnectHandoff);
 
-export type GetConnectHandoffError = (ErrorResponse | unknown);
+export type GetConnectHandoffError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetConnectWelcomeScreenResponse = (ConnectWelcomeScreen);
 
-export type GetConnectWelcomeScreenError = (ErrorResponse);
+export type GetConnectWelcomeScreenError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateConnectWelcomeScreenData = {
     body: {
@@ -46045,13 +49117,13 @@ export type UpdateConnectWelcomeScreenData = {
 
 export type UpdateConnectWelcomeScreenResponse = (ConnectWelcomeScreen);
 
-export type UpdateConnectWelcomeScreenError = (ErrorResponse | unknown);
+export type UpdateConnectWelcomeScreenError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListConnectCustomDomainsResponse = ({
     customDomains: Array<ConnectCustomDomain>;
 });
 
-export type ListConnectCustomDomainsError = (ErrorResponse);
+export type ListConnectCustomDomainsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateConnectCustomDomainData = {
     body: {
@@ -46066,7 +49138,7 @@ export type CreateConnectCustomDomainResponse = ({
     customDomain: ConnectCustomDomain;
 });
 
-export type CreateConnectCustomDomainError = (ErrorResponse | unknown);
+export type CreateConnectCustomDomainError = (ErrorResponse | unknown | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetConnectCustomDomainData = {
     path: {
@@ -46083,7 +49155,7 @@ export type GetConnectCustomDomainResponse = ({
 
 export type GetConnectCustomDomainError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateConnectCustomDomainData = {
     body: {
@@ -46103,7 +49175,7 @@ export type UpdateConnectCustomDomainResponse = ({
 
 export type UpdateConnectCustomDomainError = (ErrorResponse | unknown | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteConnectCustomDomainData = {
     path: {
@@ -46118,7 +49190,7 @@ export type DeleteConnectCustomDomainResponse = (void);
 
 export type DeleteConnectCustomDomainError = (ErrorResponse | unknown | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type VerifyConnectCustomDomainData = {
     path: {
@@ -46135,7 +49207,7 @@ export type VerifyConnectCustomDomainResponse = ({
 
 export type VerifyConnectCustomDomainError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListOAuthAppsData = {
     query?: {
@@ -46158,7 +49230,7 @@ export type ListOAuthAppsResponse = ({
     platforms: Array<OAuthAppSetup>;
 });
 
-export type ListOAuthAppsError = (ErrorResponse);
+export type ListOAuthAppsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateOAuthAppData = {
     body: {
@@ -46196,7 +49268,7 @@ export type CreateOAuthAppResponse = ({
     app: OAuthApp;
 });
 
-export type CreateOAuthAppError = (ErrorResponse | unknown);
+export type CreateOAuthAppError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetOAuthAppData = {
     path: {
@@ -46210,7 +49282,7 @@ export type GetOAuthAppResponse = ({
 
 export type GetOAuthAppError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateOAuthAppData = {
     body: {
@@ -46248,7 +49320,7 @@ export type UpdateOAuthAppResponse = ({
 
 export type UpdateOAuthAppError = (ErrorResponse | unknown | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteOAuthAppData = {
     path: {
@@ -46265,7 +49337,7 @@ export type DeleteOAuthAppResponse = ({
 
 export type DeleteOAuthAppError = (ErrorResponse | unknown | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type TestOAuthAppData = {
     path: {
@@ -46279,7 +49351,7 @@ export type TestOAuthAppResponse = ({
 
 export type TestOAuthAppError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetPendingOAuthDataData = {
     query: {
@@ -46458,7 +49530,7 @@ export type SelectLinkedInOrganizationResponse = ({
     };
 });
 
-export type SelectLinkedInOrganizationError = (unknown | ErrorResponse);
+export type SelectLinkedInOrganizationError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListPinterestBoardsForSelectionData = {
     headers: {
@@ -46500,7 +49572,7 @@ export type ListPinterestBoardsForSelectionResponse = ({
     }>;
 });
 
-export type ListPinterestBoardsForSelectionError = (unknown | ErrorResponse);
+export type ListPinterestBoardsForSelectionError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SelectPinterestBoardData = {
     body: {
@@ -46565,7 +49637,7 @@ export type SelectPinterestBoardResponse = ({
     };
 });
 
-export type SelectPinterestBoardError = (unknown | ErrorResponse);
+export type SelectPinterestBoardError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListSnapchatProfilesData = {
     headers: {
@@ -46611,7 +49683,7 @@ export type ListSnapchatProfilesResponse = ({
     }>;
 });
 
-export type ListSnapchatProfilesError = (unknown | ErrorResponse);
+export type ListSnapchatProfilesError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SelectSnapchatProfileData = {
     body: {
@@ -46699,7 +49771,7 @@ export type SelectSnapchatProfileResponse = ({
     };
 });
 
-export type SelectSnapchatProfileError = (unknown | ErrorResponse);
+export type SelectSnapchatProfileError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ConnectBlueskyCredentialsData = {
     body: {
@@ -46732,7 +49804,7 @@ export type ConnectBlueskyCredentialsResponse = ({
     account?: SocialAccount;
 });
 
-export type ConnectBlueskyCredentialsError = (unknown | ErrorResponse);
+export type ConnectBlueskyCredentialsError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ConnectOpenAiAdsCredentialsData = {
     body: {
@@ -46825,7 +49897,7 @@ export type ConnectOpenAiAdsCredentialsError = (ErrorResponse | unknown | {
          */
         effective_account_limit?: number;
     };
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ConnectAppLovinAdsCredentialsData = {
     body: {
@@ -46945,7 +50017,7 @@ export type ConnectAppLovinAdsCredentialsError = (ErrorResponse | unknown | {
          */
         effective_account_limit?: number;
     };
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ConnectSnapchatAdsCredentialsData = {
     body: {
@@ -47042,7 +50114,7 @@ export type ConnectSnapchatAdsCredentialsError = (ErrorResponse | unknown | {
          */
         effective_account_limit?: number;
     };
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ConnectKlaviyoCredentialsData = {
     body: {
@@ -47136,7 +50208,7 @@ export type ConnectKlaviyoCredentialsError = (ErrorResponse | unknown | {
          */
         effective_account_limit?: number;
     };
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ConnectMailchimpCredentialsData = {
     body: {
@@ -47229,7 +50301,7 @@ export type ConnectMailchimpCredentialsError = (ErrorResponse | unknown | {
          */
         effective_account_limit?: number;
     };
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ConnectPaddleCredentialsData = {
     body: {
@@ -47318,7 +50390,7 @@ export type ConnectPaddleCredentialsError = (ErrorResponse | unknown | {
          */
         effective_account_limit?: number;
     };
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ConnectChargebeeCredentialsData = {
     body: {
@@ -47414,7 +50486,143 @@ export type ConnectChargebeeCredentialsError = (ErrorResponse | unknown | {
          */
         effective_account_limit?: number;
     };
+} | (ApiKeyRateLimitError | ErrorResponse));
+
+export type ConnectCustomEndpointCredentialsData = {
+    body: {
+        /**
+         * The https URL the conversions are POSTed to, on port 443 (or 8443). No user or password in it.
+         */
+        url: string;
+        /**
+         * Headers sent with every request, such as `Authorization: Bearer <token>` or `X-Api-Key`. Stored encrypted. `Content-Type`, `User-Agent`, `Host` and the `webhook-*` headers are set by Zernio and cannot be replaced.
+         */
+        headers?: {
+            [key: string]: (string);
+        };
+        /**
+         * The secret requests are signed with: `whsec_` and 24 to 64 base64-encoded bytes, the Standard Webhooks format. Leave it out to keep the endpoint's current one, or to have Zernio make one.
+         */
+        signingSecret?: string;
+        /**
+         * Optional display name. Defaults to the URL's host.
+         */
+        name?: string;
+        /**
+         * Your Zernio profile ID
+         */
+        profileId: string;
+        /**
+         * Optional state passthrough for the connect flow.
+         */
+        state?: string;
+        /**
+         * Optional URL to redirect to after a successful connection, echoed back as redirectUrl.
+         */
+        redirect_url?: string;
+    };
+};
+
+export type ConnectCustomEndpointCredentialsResponse = ({
+    accountId?: string;
+    /**
+     * The destination id forwarding rules send to (`ep_...`).
+     */
+    endpointId?: string;
+    accountName?: string;
+    /**
+     * The secret every request is signed with.
+     */
+    signingSecret?: string;
+    redirectUrl?: string;
 });
+
+export type ConnectCustomEndpointCredentialsError = (unknown | {
+    /**
+     * Human-readable error message suitable for end-user display.
+     */
+    error: string;
+    /**
+     * Machine-readable error code. Stable across versions.
+     */
+    code: 'PAYMENT_REQUIRED';
+    /**
+     * Discriminator for which gate fired.
+     */
+    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required' | 'workspace_billing_required';
+    /**
+     * Link to the relevant documentation page.
+     */
+    documentation_url?: string;
+    /**
+     * Deep-link to send the end-user to. For
+     * `free_tier_exceeded` and `twitter_passthrough` this opens
+     * the add-payment-method drawer on the Zernio billing page.
+     * For `enterprise_required` this is the Zernio enterprise
+     * contact page.
+     *
+     */
+    dashboard_url?: string;
+    /**
+     * Structured context for SDK clients that want to render their own UX. Keys vary by `reason`.
+     */
+    details?: {
+        /**
+         * How many accounts the free tier allows. Only set when reason=free_tier_exceeded.
+         */
+        free_tier_account_limit?: number;
+        /**
+         * How many accounts the team currently has connected. Set when reason=free_tier_exceeded or reason=enterprise_required.
+         */
+        current_account_count?: number;
+        /**
+         * Whether the team currently has a card on file in Stripe. Set when reason=free_tier_exceeded or reason=twitter_passthrough.
+         */
+        has_payment_method?: boolean;
+        /**
+         * Whether the caller can add the card themselves (the payer, or an owner, admin or billing admin of the workspace). False for a member or a viewer: the workspace owner has to add it. Set for the card reasons.
+         */
+        can_add_card?: boolean;
+        /**
+         * One-time card verification charge in USD cents, credited to usage. Only set when reason=card_verification_required.
+         */
+        verification_amount_cents?: number;
+        /**
+         * The negotiated connected-account cap from the
+         * team's enterprise contract. Self-service teams
+         * have no cap and never receive this reason. Only
+         * set when reason=enterprise_required.
+         *
+         */
+        effective_account_limit?: number;
+    };
+} | (ApiKeyRateLimitError | ErrorResponse));
+
+export type TestCustomEndpointData = {
+    path: {
+        /**
+         * The custom endpoint connection's account ID.
+         */
+        accountId: string;
+    };
+};
+
+export type TestCustomEndpointResponse = ({
+    /**
+     * The endpoint answered with a 2xx.
+     */
+    delivered: boolean;
+    /**
+     * The HTTP status; null when the endpoint never answered.
+     */
+    statusCode: (number) | null;
+    /**
+     * Why the test event was not delivered.
+     */
+    error?: string;
+});
+
+export type TestCustomEndpointError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ConnectAttentiveCredentialsData = {
     body: {
@@ -47507,7 +50715,7 @@ export type ConnectAttentiveCredentialsError = (ErrorResponse | unknown | {
          */
         effective_account_limit?: number;
     };
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ConnectImpactCredentialsData = {
     body: {
@@ -47612,7 +50820,7 @@ export type ConnectImpactCredentialsError = (ErrorResponse | unknown | {
          */
         effective_account_limit?: number;
     };
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ConnectAwinCredentialsData = {
     body: {
@@ -47709,7 +50917,7 @@ export type ConnectAwinCredentialsError = (ErrorResponse | unknown | {
          */
         effective_account_limit?: number;
     };
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ConnectTradeDeskAdsCredentialsData = {
     body: {
@@ -47807,7 +51015,7 @@ export type ConnectTradeDeskAdsCredentialsError = (ErrorResponse | {
          */
         effective_account_limit?: number;
     };
-} | unknown);
+} | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ConnectTradeDeskAdsPartnerData = {
     body: {
@@ -47915,7 +51123,7 @@ export type ConnectTradeDeskAdsPartnerError = (ErrorResponse | unknown | {
          */
         effective_account_limit?: number;
     };
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ConnectTaboolaAdsCredentialsData = {
     body: {
@@ -47923,6 +51131,14 @@ export type ConnectTaboolaAdsCredentialsData = {
          * Numeric Taboola Account ID, shown in Realize under the account name.
          */
         taboolaAccountId: string;
+        /**
+         * Backstage API client ID. Send it with clientSecret to sync the account's spend, clicks, impressions and conversions.
+         */
+        clientId?: string;
+        /**
+         * Backstage API client secret, sent with clientId. Stored encrypted.
+         */
+        clientSecret?: string;
         /**
          * Optional display name for the account.
          */
@@ -47946,6 +51162,10 @@ export type ConnectTaboolaAdsCredentialsResponse = ({
     accountId?: string;
     taboolaAccountId?: string;
     accountName?: string;
+    /**
+     * Whether the connection holds Backstage API credentials, so its campaign results sync into the ads analytics.
+     */
+    syncsMetrics?: boolean;
     redirectUrl?: string;
 });
 
@@ -48008,7 +51228,7 @@ export type ConnectTaboolaAdsCredentialsError = (ErrorResponse | {
          */
         effective_account_limit?: number;
     };
-} | unknown);
+} | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ConnectOutbrainAdsCredentialsData = {
     body: {
@@ -48101,7 +51321,493 @@ export type ConnectOutbrainAdsCredentialsError = (ErrorResponse | {
          */
         effective_account_limit?: number;
     };
-} | unknown);
+} | unknown | (ApiKeyRateLimitError | ErrorResponse));
+
+export type ConnectCriteoAdsCredentialsData = {
+    body: {
+        /**
+         * Criteo partner ID, digits only: the account your OneTag sets.
+         */
+        criteoPartnerId: string;
+        /**
+         * Optional display name for the partner.
+         */
+        name?: string;
+        /**
+         * Your Zernio profile ID
+         */
+        profileId: string;
+        /**
+         * Optional state passthrough for the connect flow.
+         */
+        state?: string;
+        /**
+         * Optional URL to redirect to after a successful connection, echoed back as redirectUrl.
+         */
+        redirect_url?: string;
+    };
+};
+
+export type ConnectCriteoAdsCredentialsResponse = ({
+    accountId?: string;
+    criteoPartnerId?: string;
+    accountName?: string;
+    redirectUrl?: string;
+});
+
+export type ConnectCriteoAdsCredentialsError = (ErrorResponse | {
+    /**
+     * Human-readable error message suitable for end-user display.
+     */
+    error: string;
+    /**
+     * Machine-readable error code. Stable across versions.
+     */
+    code: 'PAYMENT_REQUIRED';
+    /**
+     * Discriminator for which gate fired.
+     */
+    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required' | 'workspace_billing_required';
+    /**
+     * Link to the relevant documentation page.
+     */
+    documentation_url?: string;
+    /**
+     * Deep-link to send the end-user to. For
+     * `free_tier_exceeded` and `twitter_passthrough` this opens
+     * the add-payment-method drawer on the Zernio billing page.
+     * For `enterprise_required` this is the Zernio enterprise
+     * contact page.
+     *
+     */
+    dashboard_url?: string;
+    /**
+     * Structured context for SDK clients that want to render their own UX. Keys vary by `reason`.
+     */
+    details?: {
+        /**
+         * How many accounts the free tier allows. Only set when reason=free_tier_exceeded.
+         */
+        free_tier_account_limit?: number;
+        /**
+         * How many accounts the team currently has connected. Set when reason=free_tier_exceeded or reason=enterprise_required.
+         */
+        current_account_count?: number;
+        /**
+         * Whether the team currently has a card on file in Stripe. Set when reason=free_tier_exceeded or reason=twitter_passthrough.
+         */
+        has_payment_method?: boolean;
+        /**
+         * Whether the caller can add the card themselves (the payer, or an owner, admin or billing admin of the workspace). False for a member or a viewer: the workspace owner has to add it. Set for the card reasons.
+         */
+        can_add_card?: boolean;
+        /**
+         * One-time card verification charge in USD cents, credited to usage. Only set when reason=card_verification_required.
+         */
+        verification_amount_cents?: number;
+        /**
+         * The negotiated connected-account cap from the
+         * team's enterprise contract. Self-service teams
+         * have no cap and never receive this reason. Only
+         * set when reason=enterprise_required.
+         *
+         */
+        effective_account_limit?: number;
+    };
+} | unknown | (ApiKeyRateLimitError | ErrorResponse));
+
+export type ConnectSpotifyAdsCredentialsData = {
+    body: {
+        /**
+         * The Conversions API access token generated for this connection in Spotify Ads Manager. Not the Ads API OAuth token.
+         */
+        accessToken: string;
+        /**
+         * The Connection ID from View Conversions API Instructions in Spotify Ads Manager, a UUID.
+         */
+        spotifyConnectionId: string;
+        /**
+         * Optional display name for the connection.
+         */
+        name?: string;
+        /**
+         * Your Zernio profile ID
+         */
+        profileId: string;
+        /**
+         * Optional state passthrough for the connect flow.
+         */
+        state?: string;
+        /**
+         * Optional URL to redirect to after a successful connection, echoed back as redirectUrl.
+         */
+        redirect_url?: string;
+    };
+};
+
+export type ConnectSpotifyAdsCredentialsResponse = ({
+    accountId?: string;
+    spotifyConnectionId?: string;
+    accountName?: string;
+    redirectUrl?: string;
+});
+
+export type ConnectSpotifyAdsCredentialsError = (ErrorResponse | {
+    /**
+     * Human-readable error message suitable for end-user display.
+     */
+    error: string;
+    /**
+     * Machine-readable error code. Stable across versions.
+     */
+    code: 'PAYMENT_REQUIRED';
+    /**
+     * Discriminator for which gate fired.
+     */
+    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required' | 'workspace_billing_required';
+    /**
+     * Link to the relevant documentation page.
+     */
+    documentation_url?: string;
+    /**
+     * Deep-link to send the end-user to. For
+     * `free_tier_exceeded` and `twitter_passthrough` this opens
+     * the add-payment-method drawer on the Zernio billing page.
+     * For `enterprise_required` this is the Zernio enterprise
+     * contact page.
+     *
+     */
+    dashboard_url?: string;
+    /**
+     * Structured context for SDK clients that want to render their own UX. Keys vary by `reason`.
+     */
+    details?: {
+        /**
+         * How many accounts the free tier allows. Only set when reason=free_tier_exceeded.
+         */
+        free_tier_account_limit?: number;
+        /**
+         * How many accounts the team currently has connected. Set when reason=free_tier_exceeded or reason=enterprise_required.
+         */
+        current_account_count?: number;
+        /**
+         * Whether the team currently has a card on file in Stripe. Set when reason=free_tier_exceeded or reason=twitter_passthrough.
+         */
+        has_payment_method?: boolean;
+        /**
+         * Whether the caller can add the card themselves (the payer, or an owner, admin or billing admin of the workspace). False for a member or a viewer: the workspace owner has to add it. Set for the card reasons.
+         */
+        can_add_card?: boolean;
+        /**
+         * One-time card verification charge in USD cents, credited to usage. Only set when reason=card_verification_required.
+         */
+        verification_amount_cents?: number;
+        /**
+         * The negotiated connected-account cap from the
+         * team's enterprise contract. Self-service teams
+         * have no cap and never receive this reason. Only
+         * set when reason=enterprise_required.
+         *
+         */
+        effective_account_limit?: number;
+    };
+} | unknown | (ApiKeyRateLimitError | ErrorResponse));
+
+export type ConnectQuoraAdsCredentialsData = {
+    body: {
+        /**
+         * The Conversion API token generated in Quora Ads Manager (Conversion API tab, Generate Token).
+         */
+        accessToken: string;
+        /**
+         * The numeric Quora Ads Account ID, the number after id= in the Quora Ads Manager address.
+         */
+        quoraAccountId: string;
+        /**
+         * Optional display name for the connection.
+         */
+        name?: string;
+        /**
+         * Your Zernio profile ID
+         */
+        profileId: string;
+        /**
+         * Optional state passthrough for the connect flow.
+         */
+        state?: string;
+        /**
+         * Optional URL to redirect to after a successful connection, echoed back as redirectUrl.
+         */
+        redirect_url?: string;
+    };
+};
+
+export type ConnectQuoraAdsCredentialsResponse = ({
+    accountId?: string;
+    quoraAccountId?: string;
+    accountName?: string;
+    redirectUrl?: string;
+});
+
+export type ConnectQuoraAdsCredentialsError = (ErrorResponse | {
+    /**
+     * Human-readable error message suitable for end-user display.
+     */
+    error: string;
+    /**
+     * Machine-readable error code. Stable across versions.
+     */
+    code: 'PAYMENT_REQUIRED';
+    /**
+     * Discriminator for which gate fired.
+     */
+    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required' | 'workspace_billing_required';
+    /**
+     * Link to the relevant documentation page.
+     */
+    documentation_url?: string;
+    /**
+     * Deep-link to send the end-user to. For
+     * `free_tier_exceeded` and `twitter_passthrough` this opens
+     * the add-payment-method drawer on the Zernio billing page.
+     * For `enterprise_required` this is the Zernio enterprise
+     * contact page.
+     *
+     */
+    dashboard_url?: string;
+    /**
+     * Structured context for SDK clients that want to render their own UX. Keys vary by `reason`.
+     */
+    details?: {
+        /**
+         * How many accounts the free tier allows. Only set when reason=free_tier_exceeded.
+         */
+        free_tier_account_limit?: number;
+        /**
+         * How many accounts the team currently has connected. Set when reason=free_tier_exceeded or reason=enterprise_required.
+         */
+        current_account_count?: number;
+        /**
+         * Whether the team currently has a card on file in Stripe. Set when reason=free_tier_exceeded or reason=twitter_passthrough.
+         */
+        has_payment_method?: boolean;
+        /**
+         * Whether the caller can add the card themselves (the payer, or an owner, admin or billing admin of the workspace). False for a member or a viewer: the workspace owner has to add it. Set for the card reasons.
+         */
+        can_add_card?: boolean;
+        /**
+         * One-time card verification charge in USD cents, credited to usage. Only set when reason=card_verification_required.
+         */
+        verification_amount_cents?: number;
+        /**
+         * The negotiated connected-account cap from the
+         * team's enterprise contract. Self-service teams
+         * have no cap and never receive this reason. Only
+         * set when reason=enterprise_required.
+         *
+         */
+        effective_account_limit?: number;
+    };
+} | unknown | (ApiKeyRateLimitError | ErrorResponse));
+
+export type ConnectNextdoorAdsCredentialsData = {
+    body: {
+        /**
+         * The Conversions API access token generated in Nextdoor Ads Manager (Business Settings, Ads API, Generate token).
+         */
+        accessToken: string;
+        /**
+         * The ID of the Nextdoor pixel the events belong to, from Assets, Pixels in Nextdoor Ads Manager.
+         */
+        nextdoorPixelId: string;
+        /**
+         * Optional display name for the connection.
+         */
+        name?: string;
+        /**
+         * Your Zernio profile ID
+         */
+        profileId: string;
+        /**
+         * Optional state passthrough for the connect flow.
+         */
+        state?: string;
+        /**
+         * Optional URL to redirect to after a successful connection, echoed back as redirectUrl.
+         */
+        redirect_url?: string;
+    };
+};
+
+export type ConnectNextdoorAdsCredentialsResponse = ({
+    accountId?: string;
+    nextdoorPixelId?: string;
+    accountName?: string;
+    redirectUrl?: string;
+});
+
+export type ConnectNextdoorAdsCredentialsError = (ErrorResponse | {
+    /**
+     * Human-readable error message suitable for end-user display.
+     */
+    error: string;
+    /**
+     * Machine-readable error code. Stable across versions.
+     */
+    code: 'PAYMENT_REQUIRED';
+    /**
+     * Discriminator for which gate fired.
+     */
+    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required' | 'workspace_billing_required';
+    /**
+     * Link to the relevant documentation page.
+     */
+    documentation_url?: string;
+    /**
+     * Deep-link to send the end-user to. For
+     * `free_tier_exceeded` and `twitter_passthrough` this opens
+     * the add-payment-method drawer on the Zernio billing page.
+     * For `enterprise_required` this is the Zernio enterprise
+     * contact page.
+     *
+     */
+    dashboard_url?: string;
+    /**
+     * Structured context for SDK clients that want to render their own UX. Keys vary by `reason`.
+     */
+    details?: {
+        /**
+         * How many accounts the free tier allows. Only set when reason=free_tier_exceeded.
+         */
+        free_tier_account_limit?: number;
+        /**
+         * How many accounts the team currently has connected. Set when reason=free_tier_exceeded or reason=enterprise_required.
+         */
+        current_account_count?: number;
+        /**
+         * Whether the team currently has a card on file in Stripe. Set when reason=free_tier_exceeded or reason=twitter_passthrough.
+         */
+        has_payment_method?: boolean;
+        /**
+         * Whether the caller can add the card themselves (the payer, or an owner, admin or billing admin of the workspace). False for a member or a viewer: the workspace owner has to add it. Set for the card reasons.
+         */
+        can_add_card?: boolean;
+        /**
+         * One-time card verification charge in USD cents, credited to usage. Only set when reason=card_verification_required.
+         */
+        verification_amount_cents?: number;
+        /**
+         * The negotiated connected-account cap from the
+         * team's enterprise contract. Self-service teams
+         * have no cap and never receive this reason. Only
+         * set when reason=enterprise_required.
+         *
+         */
+        effective_account_limit?: number;
+    };
+} | unknown | (ApiKeyRateLimitError | ErrorResponse));
+
+export type ConnectAdRollAdsCredentialsData = {
+    body: {
+        /**
+         * The Server Access Token your AdRoll account manager issued for the Conversions and Events API.
+         */
+        accessToken: string;
+        /**
+         * The Advertisable EID (`adroll_adv_id` in your AdRoll Pixel code), upper-case letters and digits.
+         */
+        advertisableEid: string;
+        /**
+         * The Pixel EID (`adroll_pix_id` in your AdRoll Pixel code), upper-case letters and digits.
+         */
+        pixelEid: string;
+        /**
+         * Optional display name for the connection.
+         */
+        name?: string;
+        /**
+         * Your Zernio profile ID
+         */
+        profileId: string;
+        /**
+         * Optional state passthrough for the connect flow.
+         */
+        state?: string;
+        /**
+         * Optional URL to redirect to after a successful connection, echoed back as redirectUrl.
+         */
+        redirect_url?: string;
+    };
+};
+
+export type ConnectAdRollAdsCredentialsResponse = ({
+    accountId?: string;
+    advertisableEid?: string;
+    pixelEid?: string;
+    accountName?: string;
+    redirectUrl?: string;
+});
+
+export type ConnectAdRollAdsCredentialsError = (ErrorResponse | {
+    /**
+     * Human-readable error message suitable for end-user display.
+     */
+    error: string;
+    /**
+     * Machine-readable error code. Stable across versions.
+     */
+    code: 'PAYMENT_REQUIRED';
+    /**
+     * Discriminator for which gate fired.
+     */
+    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required' | 'workspace_billing_required';
+    /**
+     * Link to the relevant documentation page.
+     */
+    documentation_url?: string;
+    /**
+     * Deep-link to send the end-user to. For
+     * `free_tier_exceeded` and `twitter_passthrough` this opens
+     * the add-payment-method drawer on the Zernio billing page.
+     * For `enterprise_required` this is the Zernio enterprise
+     * contact page.
+     *
+     */
+    dashboard_url?: string;
+    /**
+     * Structured context for SDK clients that want to render their own UX. Keys vary by `reason`.
+     */
+    details?: {
+        /**
+         * How many accounts the free tier allows. Only set when reason=free_tier_exceeded.
+         */
+        free_tier_account_limit?: number;
+        /**
+         * How many accounts the team currently has connected. Set when reason=free_tier_exceeded or reason=enterprise_required.
+         */
+        current_account_count?: number;
+        /**
+         * Whether the team currently has a card on file in Stripe. Set when reason=free_tier_exceeded or reason=twitter_passthrough.
+         */
+        has_payment_method?: boolean;
+        /**
+         * Whether the caller can add the card themselves (the payer, or an owner, admin or billing admin of the workspace). False for a member or a viewer: the workspace owner has to add it. Set for the card reasons.
+         */
+        can_add_card?: boolean;
+        /**
+         * One-time card verification charge in USD cents, credited to usage. Only set when reason=card_verification_required.
+         */
+        verification_amount_cents?: number;
+        /**
+         * The negotiated connected-account cap from the
+         * team's enterprise contract. Self-service teams
+         * have no cap and never receive this reason. Only
+         * set when reason=enterprise_required.
+         *
+         */
+        effective_account_limit?: number;
+    };
+} | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ConnectWhopAdsCredentialsData = {
     body: {
@@ -48200,7 +51906,7 @@ export type ConnectWhopAdsCredentialsError = (ErrorResponse | unknown | {
          */
         effective_account_limit?: number;
     };
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ConnectWhatsAppCredentialsData = {
     body: {
@@ -48268,7 +51974,7 @@ export type ConnectWhatsAppCredentialsResponse = ({
     };
 });
 
-export type ConnectWhatsAppCredentialsError = (unknown);
+export type ConnectWhatsAppCredentialsError = (unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListWhatsAppPhoneNumbersData = {
     headers?: {
@@ -48334,7 +52040,7 @@ export type ListWhatsAppPhoneNumbersResponse = ({
     }>;
 });
 
-export type ListWhatsAppPhoneNumbersError = (ErrorResponse);
+export type ListWhatsAppPhoneNumbersError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CompleteWhatsAppPhoneSelectionData = {
     body: {
@@ -48408,7 +52114,7 @@ export type CompleteWhatsAppPhoneSelectionResponse = ({
     };
 });
 
-export type CompleteWhatsAppPhoneSelectionError = (ErrorResponse | unknown);
+export type CompleteWhatsAppPhoneSelectionError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ConnectWhatsAppEmbeddedSignupData = {
     body: {
@@ -48526,7 +52232,7 @@ export type ConnectWhatsAppEmbeddedSignupError = (ErrorResponse | {
          */
         effective_account_limit?: number;
     };
-} | unknown);
+} | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWhatsAppSdkConfigData = {
     headers?: {
@@ -48559,7 +52265,7 @@ export type GetWhatsAppSdkConfigResponse = ({
     } | null;
 });
 
-export type GetWhatsAppSdkConfigError = (ErrorResponse);
+export type GetWhatsAppSdkConfigError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ConnectDiscordChannelData = {
     body: {
@@ -48647,7 +52353,7 @@ export type ConnectDiscordChannelError = (ErrorResponse | {
          */
         effective_account_limit?: number;
     };
-} | unknown);
+} | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListSlackChannelsData = {
     query: {
@@ -48717,7 +52423,7 @@ export type ListSlackChannelsResponse = (({
     state: string;
 }));
 
-export type ListSlackChannelsError = (unknown | ErrorResponse);
+export type ListSlackChannelsError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ConnectSlackChannelData = {
     body: {
@@ -48806,7 +52512,7 @@ export type ConnectSlackChannelError = (ErrorResponse | {
          */
         effective_account_limit?: number;
     };
-} | unknown);
+} | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ConnectLineCredentialsData = {
     body: {
@@ -48868,7 +52574,33 @@ export type ConnectLineCredentialsResponse = ({
     redirectUrl?: string;
 });
 
-export type ConnectLineCredentialsError = (ErrorResponse);
+export type ConnectLineCredentialsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
+
+export type GetWechatConnectUrlData = {
+    query: {
+        /**
+         * Your Zernio profile ID (get from /v1/profiles).
+         */
+        profileId: string;
+        /**
+         * The WeChat account being reconnected. In a workspace with no billing set up, the connect is allowed only when it returns to that same Official Account.
+         */
+        reconnectAccountId?: string;
+        /**
+         * Custom redirect after connection. Must be an absolute http(s) URL or custom app scheme such as `myapp://callback`; relative and unsafe URLs return 400.
+         */
+        redirect_url?: string;
+    };
+};
+
+export type GetWechatConnectUrlResponse = ({
+    /**
+     * Zernio URL to open in the user agent; it hands the browser to WeChat's authorization page.
+     */
+    authUrl: string;
+});
+
+export type GetWechatConnectUrlError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ConnectWechatCredentialsData = {
     body: {
@@ -48915,7 +52647,7 @@ export type ConnectWechatCredentialsResponse = ({
     redirectUrl?: string;
 });
 
-export type ConnectWechatCredentialsError = (ErrorResponse);
+export type ConnectWechatCredentialsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWechatIpWhitelistResponse = ({
     ips: Array<(string)>;
@@ -48928,7 +52660,7 @@ export type GetWechatIpWhitelistError = (ErrorResponse | {
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetTelegramConnectStatusData = {
     query: {
@@ -48969,7 +52701,7 @@ export type GetTelegramConnectStatusResponse = ({
     instructions?: Array<(string)>;
 });
 
-export type GetTelegramConnectStatusError = (unknown | ErrorResponse);
+export type GetTelegramConnectStatusError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type InitiateTelegramConnectData = {
     body: {
@@ -49002,7 +52734,7 @@ export type InitiateTelegramConnectResponse = ({
     };
 });
 
-export type InitiateTelegramConnectError = (unknown | ErrorResponse);
+export type InitiateTelegramConnectError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CompleteTelegramConnectData = {
     query: {
@@ -49036,7 +52768,7 @@ export type CompleteTelegramConnectResponse = (({
     message?: string;
 }));
 
-export type CompleteTelegramConnectError = (ErrorResponse | unknown);
+export type CompleteTelegramConnectError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetPageWebhookSubscriptionData = {
     path: {
@@ -49075,7 +52807,7 @@ export type GetPageWebhookSubscriptionResponse = ({
 
 export type GetPageWebhookSubscriptionError = (ErrorResponse | {
     error?: string;
-} | unknown);
+} | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ResyncPageWebhookSubscriptionData = {
     path: {
@@ -49114,7 +52846,7 @@ export type ResyncPageWebhookSubscriptionResponse = ({
 
 export type ResyncPageWebhookSubscriptionError = (ErrorResponse | {
     error?: string;
-} | unknown);
+} | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListBusinessPartnersData = {
     path: {
@@ -49130,7 +52862,7 @@ export type ListBusinessPartnersResponse = ({
     partners?: Array<MetaPagePartner>;
 });
 
-export type ListBusinessPartnersError = (ErrorResponse | unknown);
+export type ListBusinessPartnersError = (ErrorResponse | unknown | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GrantBusinessPartnerData = {
     body: {
@@ -49172,7 +52904,7 @@ export type GrantBusinessPartnerResponse = ({
     };
 });
 
-export type GrantBusinessPartnerError = (ErrorResponse | unknown);
+export type GrantBusinessPartnerError = (ErrorResponse | unknown | (ErrorResponse | ApiKeyRateLimitError));
 
 export type RevokeBusinessPartnerData = {
     path: {
@@ -49195,7 +52927,7 @@ export type RevokeBusinessPartnerResponse = ({
     revoked?: boolean;
 });
 
-export type RevokeBusinessPartnerError = (ErrorResponse | unknown);
+export type RevokeBusinessPartnerError = (ErrorResponse | unknown | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetFacebookPagesData = {
     path: {
@@ -49235,7 +52967,7 @@ export type GetFacebookPagesResponse = ({
     cached?: boolean;
 });
 
-export type GetFacebookPagesError = (ErrorResponse | unknown);
+export type GetFacebookPagesError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateFacebookPageData = {
     body: {
@@ -49254,7 +52986,7 @@ export type UpdateFacebookPageResponse = ({
     };
 });
 
-export type UpdateFacebookPageError = (unknown | ErrorResponse);
+export type UpdateFacebookPageError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetFacebookPageInfoData = {
     path: {
@@ -49267,7 +52999,7 @@ export type GetFacebookPageInfoData = {
 
 export type GetFacebookPageInfoResponse = (FacebookPageInfo);
 
-export type GetFacebookPageInfoError = (ErrorResponse);
+export type GetFacebookPageInfoError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateFacebookPageInfoData = {
     body: {
@@ -49305,7 +53037,7 @@ export type UpdateFacebookPageInfoData = {
 
 export type UpdateFacebookPageInfoResponse = (FacebookPageInfo);
 
-export type UpdateFacebookPageInfoError = (ErrorResponse);
+export type UpdateFacebookPageInfoError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetFacebookPageImagesData = {
     path: {
@@ -49318,7 +53050,7 @@ export type GetFacebookPageImagesData = {
 
 export type GetFacebookPageImagesResponse = (FacebookPageImages);
 
-export type GetFacebookPageImagesError = (ErrorResponse);
+export type GetFacebookPageImagesError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateFacebookPageImagesData = {
     body: {
@@ -49341,7 +53073,7 @@ export type UpdateFacebookPageImagesData = {
 
 export type UpdateFacebookPageImagesResponse = (FacebookPageImages);
 
-export type UpdateFacebookPageImagesError = (ErrorResponse);
+export type UpdateFacebookPageImagesError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListFacebookAlbumsData = {
     path: {
@@ -49370,7 +53102,7 @@ export type ListFacebookAlbumsResponse = ({
     nextCursor: (string) | null;
 });
 
-export type ListFacebookAlbumsError = (ErrorResponse);
+export type ListFacebookAlbumsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetLinkedInOrganizationsData = {
     path: {
@@ -49387,7 +53119,7 @@ export type GetLinkedInOrganizationsResponse = ({
     }>;
 });
 
-export type GetLinkedInOrganizationsError = (ErrorResponse | unknown);
+export type GetLinkedInOrganizationsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetLinkedInAggregateAnalyticsData = {
     path: {
@@ -49444,7 +53176,7 @@ export type GetLinkedInAggregateAnalyticsError = ({
     code?: string;
     requiredScope?: string;
     action?: string;
-} | unknown);
+} | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetLinkedInPostAnalyticsData = {
     path: {
@@ -49539,7 +53271,7 @@ export type GetLinkedInPostAnalyticsError = ({
 } | {
     error?: string;
     code?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetLinkedInPostReactionsData = {
     path: {
@@ -49621,7 +53353,7 @@ export type GetLinkedInPostReactionsResponse = ({
     lastUpdated?: string;
 });
 
-export type GetLinkedInPostReactionsError = (ErrorResponse | unknown);
+export type GetLinkedInPostReactionsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateLinkedInOrganizationData = {
     body: {
@@ -49641,7 +53373,7 @@ export type UpdateLinkedInOrganizationResponse = ({
     accountName?: string;
 });
 
-export type UpdateLinkedInOrganizationError = (unknown | ErrorResponse);
+export type UpdateLinkedInOrganizationError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetLinkedInMentionsData = {
     path: {
@@ -49693,7 +53425,7 @@ export type GetLinkedInMentionsResponse = ({
     warning?: string;
 });
 
-export type GetLinkedInMentionsError = (ErrorResponse);
+export type GetLinkedInMentionsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListInstagramStoriesData = {
     path: {
@@ -49767,7 +53499,7 @@ export type ListInstagramStoriesResponse = ({
     }>;
 });
 
-export type ListInstagramStoriesError = (ErrorResponse);
+export type ListInstagramStoriesError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetInstagramPublishingLimitData = {
     path: {
@@ -49793,7 +53525,7 @@ export type GetInstagramPublishingLimitResponse = ({
     quotaDurationSeconds?: number;
 });
 
-export type GetInstagramPublishingLimitError = (unknown | ErrorResponse);
+export type GetInstagramPublishingLimitError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SearchInstagramAudioData = {
     path: {
@@ -49818,7 +53550,7 @@ export type SearchInstagramAudioResponse = ({
     audio?: Array<InstagramAudioAsset>;
 });
 
-export type SearchInstagramAudioError = (ErrorResponse | unknown);
+export type SearchInstagramAudioError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse) | unknown);
 
 export type GetInstagramAudioData = {
     path: {
@@ -49837,7 +53569,7 @@ export type GetInstagramAudioResponse = ({
     audio?: InstagramAudioAsset;
 });
 
-export type GetInstagramAudioError = (ErrorResponse | unknown);
+export type GetInstagramAudioError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse) | unknown);
 
 export type GetInstagramBusinessDiscoveryData = {
     path: {
@@ -49860,7 +53592,7 @@ export type GetInstagramBusinessDiscoveryData = {
 
 export type GetInstagramBusinessDiscoveryResponse = (InstagramBusinessDiscovery);
 
-export type GetInstagramBusinessDiscoveryError = (ErrorResponse);
+export type GetInstagramBusinessDiscoveryError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SearchInstagramHashtagData = {
     path: {
@@ -49883,7 +53615,7 @@ export type SearchInstagramHashtagData = {
 
 export type SearchInstagramHashtagResponse = (InstagramHashtagResearch);
 
-export type SearchInstagramHashtagError = (ErrorResponse);
+export type SearchInstagramHashtagError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListInstagramMediaCollaboratorsData = {
     path: {
@@ -49902,7 +53634,7 @@ export type ListInstagramMediaCollaboratorsResponse = ({
     data: Array<InstagramMediaCollaborator>;
 });
 
-export type ListInstagramMediaCollaboratorsError = (ErrorResponse);
+export type ListInstagramMediaCollaboratorsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListInstagramLiveMediaData = {
     path: {
@@ -49917,7 +53649,7 @@ export type ListInstagramLiveMediaResponse = ({
     data: Array<InstagramLiveMedia>;
 });
 
-export type ListInstagramLiveMediaError = (ErrorResponse);
+export type ListInstagramLiveMediaError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListInstagramTaggedMediaData = {
     path: {
@@ -49946,7 +53678,7 @@ export type ListInstagramTaggedMediaResponse = ({
     nextCursor: (string) | null;
 });
 
-export type ListInstagramTaggedMediaError = (ErrorResponse);
+export type ListInstagramTaggedMediaError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListInstagramCollaborationInvitesData = {
     path: {
@@ -49975,7 +53707,7 @@ export type ListInstagramCollaborationInvitesResponse = ({
     nextCursor: (string) | null;
 });
 
-export type ListInstagramCollaborationInvitesError = (ErrorResponse);
+export type ListInstagramCollaborationInvitesError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RespondToInstagramCollaborationInviteData = {
     body: {
@@ -50008,7 +53740,7 @@ export type RespondToInstagramCollaborationInviteResponse = ({
     action: 'accept' | 'decline';
 });
 
-export type RespondToInstagramCollaborationInviteError = (ErrorResponse);
+export type RespondToInstagramCollaborationInviteError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetInstagramMentionedMediaData = {
     path: {
@@ -50025,7 +53757,7 @@ export type GetInstagramMentionedMediaData = {
 
 export type GetInstagramMentionedMediaResponse = (InstagramMentionedMedia);
 
-export type GetInstagramMentionedMediaError = (ErrorResponse);
+export type GetInstagramMentionedMediaError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetInstagramMentionedCommentData = {
     path: {
@@ -50042,7 +53774,7 @@ export type GetInstagramMentionedCommentData = {
 
 export type GetInstagramMentionedCommentResponse = (InstagramMentionedComment);
 
-export type GetInstagramMentionedCommentError = (ErrorResponse);
+export type GetInstagramMentionedCommentError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetInstagramStoryInsightsData = {
     path: {
@@ -50106,7 +53838,7 @@ export type GetInstagramStoryInsightsResponse = ({
     };
 });
 
-export type GetInstagramStoryInsightsError = (unknown | ErrorResponse);
+export type GetInstagramStoryInsightsError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetPinterestBoardsData = {
     path: {
@@ -50123,7 +53855,7 @@ export type GetPinterestBoardsResponse = ({
     }>;
 });
 
-export type GetPinterestBoardsError = (unknown);
+export type GetPinterestBoardsError = (unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdatePinterestBoardsData = {
     body: {
@@ -50140,7 +53872,7 @@ export type UpdatePinterestBoardsResponse = ({
     account?: SocialAccount;
 });
 
-export type UpdatePinterestBoardsError = (unknown | ErrorResponse);
+export type UpdatePinterestBoardsError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreatePinterestBoardData = {
     body: {
@@ -50172,7 +53904,7 @@ export type CreatePinterestBoardResponse = ({
     };
 });
 
-export type CreatePinterestBoardError = (unknown | ErrorResponse);
+export type CreatePinterestBoardError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetYoutubeCaptionsData = {
     path: {
@@ -50257,7 +53989,7 @@ export type GetYoutubeCaptionsResponse = ({
     }>;
 });
 
-export type GetYoutubeCaptionsError = (ErrorResponse);
+export type GetYoutubeCaptionsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetYoutubePlaylistsData = {
     path: {
@@ -50277,7 +54009,7 @@ export type GetYoutubePlaylistsResponse = ({
     defaultPlaylistId?: (string) | null;
 });
 
-export type GetYoutubePlaylistsError = (unknown);
+export type GetYoutubePlaylistsError = (unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateYoutubePlaylistData = {
     body: {
@@ -50307,7 +54039,7 @@ export type CreateYoutubePlaylistResponse = ({
     };
 });
 
-export type CreateYoutubePlaylistError = (ErrorResponse | unknown);
+export type CreateYoutubePlaylistError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type UpdateYoutubeDefaultPlaylistData = {
     body: {
@@ -50323,7 +54055,7 @@ export type UpdateYoutubeDefaultPlaylistResponse = ({
     success?: boolean;
 });
 
-export type UpdateYoutubeDefaultPlaylistError = (unknown | ErrorResponse);
+export type UpdateYoutubeDefaultPlaylistError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetGmbLocationsData = {
     path: {
@@ -50363,7 +54095,7 @@ export type GetGmbLocationsResponse = ({
     selectedLocationId?: string;
 });
 
-export type GetGmbLocationsError = (ErrorResponse | unknown);
+export type GetGmbLocationsError = (ErrorResponse | unknown | (ErrorResponse | ApiKeyRateLimitError));
 
 export type UpdateGmbLocationData = {
     body: {
@@ -50391,7 +54123,7 @@ export type UpdateGmbLocationResponse = ({
     };
 });
 
-export type UpdateGmbLocationError = (unknown | ErrorResponse);
+export type UpdateGmbLocationError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateGoogleBusinessLocationData = {
     body: {
@@ -50512,7 +54244,7 @@ export type CreateGoogleBusinessLocationError = (ErrorResponse | {
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
-} | unknown);
+} | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SearchGoogleBusinessLocationsData = {
     body: {
@@ -50566,7 +54298,7 @@ export type SearchGoogleBusinessLocationsResponse = ({
 
 export type SearchGoogleBusinessLocationsError = (ErrorResponse | unknown | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type AssignGoogleBusinessLocationData = {
     body: {
@@ -50611,7 +54343,7 @@ export type AssignGoogleBusinessLocationResponse = ({
     };
 });
 
-export type AssignGoogleBusinessLocationError = (unknown | ErrorResponse);
+export type AssignGoogleBusinessLocationError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetFacebookPostReactionsData = {
     path: {
@@ -50652,7 +54384,7 @@ export type GetFacebookPostReactionsResponse = ({
     lastUpdated?: string;
 });
 
-export type GetFacebookPostReactionsError = (unknown | ErrorResponse);
+export type GetFacebookPostReactionsError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListFacebookVisitorPostsData = {
     path: {
@@ -50681,7 +54413,7 @@ export type ListFacebookVisitorPostsResponse = ({
     nextCursor: (string) | null;
 });
 
-export type ListFacebookVisitorPostsError = (ErrorResponse);
+export type ListFacebookVisitorPostsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListFacebookTaggedPostsData = {
     path: {
@@ -50710,7 +54442,7 @@ export type ListFacebookTaggedPostsResponse = ({
     nextCursor: (string) | null;
 });
 
-export type ListFacebookTaggedPostsError = (ErrorResponse);
+export type ListFacebookTaggedPostsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListFacebookBlockedUsersData = {
     path: {
@@ -50739,7 +54471,7 @@ export type ListFacebookBlockedUsersResponse = ({
     nextCursor: (string) | null;
 });
 
-export type ListFacebookBlockedUsersError = (ErrorResponse);
+export type ListFacebookBlockedUsersError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type BlockFacebookUserData = {
     body: FacebookBlockedUserRef;
@@ -50762,7 +54494,7 @@ export type BlockFacebookUserResponse = ({
     blocked: boolean;
 });
 
-export type BlockFacebookUserError = (ErrorResponse);
+export type BlockFacebookUserError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UnblockFacebookUserData = {
     path: {
@@ -50794,7 +54526,7 @@ export type UnblockFacebookUserResponse = ({
     unblocked: boolean;
 });
 
-export type UnblockFacebookUserError = (ErrorResponse);
+export type UnblockFacebookUserError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetRedditSubredditsData = {
     path: {
@@ -50831,7 +54563,7 @@ export type GetRedditSubredditsResponse = ({
     defaultSubreddit?: string;
 });
 
-export type GetRedditSubredditsError = (unknown | ErrorResponse);
+export type GetRedditSubredditsError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateRedditSubredditsData = {
     body: {
@@ -50846,7 +54578,7 @@ export type UpdateRedditSubredditsResponse = ({
     success?: boolean;
 });
 
-export type UpdateRedditSubredditsError = (unknown | ErrorResponse);
+export type UpdateRedditSubredditsError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetSubredditRulesData = {
     path: {
@@ -50894,7 +54626,7 @@ export type GetSubredditRulesResponse = ({
     siteRules?: Array<(string)>;
 });
 
-export type GetSubredditRulesError = (unknown | ErrorResponse);
+export type GetSubredditRulesError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type VoteRedditThingData = {
     body: {
@@ -50920,7 +54652,7 @@ export type VoteRedditThingResponse = ({
     success?: boolean;
 });
 
-export type VoteRedditThingError = (unknown | ErrorResponse);
+export type VoteRedditThingError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetRedditFlairsData = {
     path: {
@@ -50955,7 +54687,7 @@ export type GetRedditFlairsResponse = ({
     }>;
 });
 
-export type GetRedditFlairsError = (unknown | ErrorResponse);
+export type GetRedditFlairsError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SetRedditPostFlairData = {
     body: {
@@ -50988,7 +54720,7 @@ export type SetRedditPostFlairResponse = ({
     success?: boolean;
 });
 
-export type SetRedditPostFlairError = (unknown | ErrorResponse);
+export type SetRedditPostFlairError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetHubSpotSettingsData = {
     path: {
@@ -51000,7 +54732,7 @@ export type GetHubSpotSettingsResponse = ({
     account?: HubSpotSettings;
 });
 
-export type GetHubSpotSettingsError = (ErrorResponse | unknown);
+export type GetHubSpotSettingsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateHubSpotSettingsData = {
     body: {
@@ -51058,7 +54790,7 @@ export type UpdateHubSpotSettingsResponse = ({
     account?: HubSpotSettings;
 });
 
-export type UpdateHubSpotSettingsError = (ErrorResponse | unknown);
+export type UpdateHubSpotSettingsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListHubSpotContactPropertiesData = {
     path: {
@@ -51070,7 +54802,7 @@ export type ListHubSpotContactPropertiesResponse = ({
     properties?: Array<HubSpotContactProperty>;
 });
 
-export type ListHubSpotContactPropertiesError = (ErrorResponse | unknown);
+export type ListHubSpotContactPropertiesError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetGohighlevelSettingsData = {
     path: {
@@ -51082,7 +54814,7 @@ export type GetGohighlevelSettingsResponse = ({
     account?: GohighlevelSettings;
 });
 
-export type GetGohighlevelSettingsError = (ErrorResponse | unknown);
+export type GetGohighlevelSettingsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateGohighlevelSettingsData = {
     body: {
@@ -51129,7 +54861,7 @@ export type UpdateGohighlevelSettingsResponse = ({
     account?: GohighlevelSettings;
 });
 
-export type UpdateGohighlevelSettingsError = (ErrorResponse | unknown);
+export type UpdateGohighlevelSettingsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListGohighlevelAudienceSyncsData = {
     path: {
@@ -51142,7 +54874,7 @@ export type ListGohighlevelAudienceSyncsData = {
 
 export type ListGohighlevelAudienceSyncsResponse = (GohighlevelAudienceSyncOverview);
 
-export type ListGohighlevelAudienceSyncsError = (ErrorResponse | unknown);
+export type ListGohighlevelAudienceSyncsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type StartGohighlevelAudienceSyncData = {
     body: {
@@ -51184,7 +54916,7 @@ export type StartGohighlevelAudienceSyncResponse = ({
     failedTargets?: Array<(string)>;
 });
 
-export type StartGohighlevelAudienceSyncError = (ErrorResponse | unknown);
+export type StartGohighlevelAudienceSyncError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type StopGohighlevelAudienceSyncData = {
     path: {
@@ -51203,7 +54935,7 @@ export type StopGohighlevelAudienceSyncResponse = ({
     message?: string;
 });
 
-export type StopGohighlevelAudienceSyncError = (ErrorResponse | unknown);
+export type StopGohighlevelAudienceSyncError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetGohighlevelFunnelTrackingData = {
     path: {
@@ -51216,7 +54948,7 @@ export type GetGohighlevelFunnelTrackingData = {
 
 export type GetGohighlevelFunnelTrackingResponse = (GohighlevelFunnelTracking);
 
-export type GetGohighlevelFunnelTrackingError = (ErrorResponse | unknown);
+export type GetGohighlevelFunnelTrackingError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type VerifyGohighlevelFunnelTrackingData = {
     body: {
@@ -51235,7 +54967,7 @@ export type VerifyGohighlevelFunnelTrackingData = {
 
 export type VerifyGohighlevelFunnelTrackingResponse = (GohighlevelFunnelTracking);
 
-export type VerifyGohighlevelFunnelTrackingError = (ErrorResponse | unknown);
+export type VerifyGohighlevelFunnelTrackingError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SendGohighlevelPastWonDealsData = {
     path: {
@@ -51262,7 +54994,7 @@ export type SendGohighlevelPastWonDealsResponse = ({
     remaining?: number;
 });
 
-export type SendGohighlevelPastWonDealsError = (ErrorResponse | unknown);
+export type SendGohighlevelPastWonDealsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetSalesforceSettingsData = {
     path: {
@@ -51274,7 +55006,7 @@ export type GetSalesforceSettingsResponse = ({
     account?: SalesforceSettings;
 });
 
-export type GetSalesforceSettingsError = (ErrorResponse | unknown);
+export type GetSalesforceSettingsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateSalesforceSettingsData = {
     body: {
@@ -51313,7 +55045,7 @@ export type UpdateSalesforceSettingsResponse = ({
     account?: SalesforceSettings;
 });
 
-export type UpdateSalesforceSettingsError = (ErrorResponse | unknown);
+export type UpdateSalesforceSettingsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SearchCrmContactsData = {
     path: {
@@ -51356,7 +55088,7 @@ export type SearchCrmContactsResponse = ({
     nextCursor: (string) | null;
 });
 
-export type SearchCrmContactsError = (ErrorResponse);
+export type SearchCrmContactsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type CreateCrmContactData = {
     body: (CrmContactInput & {
@@ -51377,7 +55109,7 @@ export type CreateCrmContactResponse = ({
     contact: CrmContact;
 });
 
-export type CreateCrmContactError = (ErrorResponse);
+export type CreateCrmContactError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetCrmContactData = {
     path: {
@@ -51406,7 +55138,7 @@ export type GetCrmContactResponse = ({
     contact: CrmContact;
 });
 
-export type GetCrmContactError = (ErrorResponse);
+export type GetCrmContactError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type UpdateCrmContactData = {
     body: CrmContactInput;
@@ -51426,7 +55158,7 @@ export type UpdateCrmContactResponse = ({
     contact: CrmContact;
 });
 
-export type UpdateCrmContactError = (ErrorResponse);
+export type UpdateCrmContactError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type CreateCrmActivityData = {
     body: {
@@ -51461,7 +55193,7 @@ export type CreateCrmActivityResponse = ({
     activity: CrmActivity;
 });
 
-export type CreateCrmActivityError = (ErrorResponse);
+export type CreateCrmActivityError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListCrmDealsData = {
     path: {
@@ -51503,7 +55235,7 @@ export type ListCrmDealsResponse = ({
     nextCursor: (string) | null;
 });
 
-export type ListCrmDealsError = (ErrorResponse);
+export type ListCrmDealsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetCrmDealData = {
     path: {
@@ -51532,7 +55264,7 @@ export type GetCrmDealResponse = ({
     deal: CrmDeal;
 });
 
-export type GetCrmDealError = (ErrorResponse);
+export type GetCrmDealError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type UpdateCrmDealData = {
     body: {
@@ -51569,7 +55301,7 @@ export type UpdateCrmDealResponse = ({
     deal: CrmDeal;
 });
 
-export type UpdateCrmDealError = (ErrorResponse);
+export type UpdateCrmDealError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListCrmOwnersData = {
     path: {
@@ -51599,7 +55331,7 @@ export type ListCrmOwnersResponse = ({
     nextCursor: (string) | null;
 });
 
-export type ListCrmOwnersError = (ErrorResponse);
+export type ListCrmOwnersError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetStripeSettingsData = {
     path: {
@@ -51611,7 +55343,7 @@ export type GetStripeSettingsResponse = ({
     account?: StripeSettings;
 });
 
-export type GetStripeSettingsError = (ErrorResponse | unknown);
+export type GetStripeSettingsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateStripeSettingsData = {
     body: {
@@ -51630,7 +55362,7 @@ export type UpdateStripeSettingsResponse = ({
     account?: StripeSettings;
 });
 
-export type UpdateStripeSettingsError = (ErrorResponse | unknown);
+export type UpdateStripeSettingsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetStoreSettingsData = {
     path: {
@@ -51642,7 +55374,7 @@ export type GetStoreSettingsResponse = ({
     account?: StoreSettings;
 });
 
-export type GetStoreSettingsError = (ErrorResponse | unknown);
+export type GetStoreSettingsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateStoreSettingsData = {
     body: {
@@ -51661,7 +55393,7 @@ export type UpdateStoreSettingsResponse = ({
     account?: StoreSettings;
 });
 
-export type UpdateStoreSettingsError = (ErrorResponse | unknown);
+export type UpdateStoreSettingsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetPaddleSettingsData = {
     path: {
@@ -51673,7 +55405,7 @@ export type GetPaddleSettingsResponse = ({
     account?: SalesSettings;
 });
 
-export type GetPaddleSettingsError = (ErrorResponse | unknown);
+export type GetPaddleSettingsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdatePaddleSettingsData = {
     body: {
@@ -51692,7 +55424,7 @@ export type UpdatePaddleSettingsResponse = ({
     account?: SalesSettings;
 });
 
-export type UpdatePaddleSettingsError = (ErrorResponse | unknown);
+export type UpdatePaddleSettingsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWhopSettingsData = {
     path: {
@@ -51704,7 +55436,7 @@ export type GetWhopSettingsResponse = ({
     account?: SalesSettings;
 });
 
-export type GetWhopSettingsError = (ErrorResponse | unknown);
+export type GetWhopSettingsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateWhopSettingsData = {
     body: {
@@ -51723,7 +55455,7 @@ export type UpdateWhopSettingsResponse = ({
     account?: SalesSettings;
 });
 
-export type UpdateWhopSettingsError = (ErrorResponse | unknown);
+export type UpdateWhopSettingsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetChargebeeSettingsData = {
     path: {
@@ -51735,7 +55467,7 @@ export type GetChargebeeSettingsResponse = ({
     account?: SalesSettings;
 });
 
-export type GetChargebeeSettingsError = (ErrorResponse | unknown);
+export type GetChargebeeSettingsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateChargebeeSettingsData = {
     body: {
@@ -51754,7 +55486,7 @@ export type UpdateChargebeeSettingsResponse = ({
     account?: SalesSettings;
 });
 
-export type UpdateChargebeeSettingsError = (ErrorResponse | unknown);
+export type UpdateChargebeeSettingsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetSlackSettingsData = {
     path: {
@@ -51780,7 +55512,7 @@ export type GetSlackSettingsResponse = ({
     };
 });
 
-export type GetSlackSettingsError = (ErrorResponse | unknown);
+export type GetSlackSettingsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateSlackSettingsData = {
     body: {
@@ -51804,7 +55536,7 @@ export type UpdateSlackSettingsData = {
 
 export type UpdateSlackSettingsResponse = (unknown);
 
-export type UpdateSlackSettingsError = (ErrorResponse | unknown);
+export type UpdateSlackSettingsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetBlueskySettingsData = {
     path: {
@@ -51816,7 +55548,7 @@ export type GetBlueskySettingsResponse = ({
     defaultLangs?: Array<(string)> | null;
 });
 
-export type GetBlueskySettingsError = (ErrorResponse | unknown);
+export type GetBlueskySettingsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateBlueskySettingsData = {
     body: {
@@ -51829,7 +55561,7 @@ export type UpdateBlueskySettingsData = {
 
 export type UpdateBlueskySettingsResponse = (unknown);
 
-export type UpdateBlueskySettingsError = (ErrorResponse | unknown);
+export type UpdateBlueskySettingsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetDiscordSettingsData = {
     path: {
@@ -51880,7 +55612,7 @@ export type GetDiscordSettingsResponse = ({
     };
 });
 
-export type GetDiscordSettingsError = (unknown | ErrorResponse);
+export type GetDiscordSettingsError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateDiscordSettingsData = {
     body: {
@@ -51919,7 +55651,7 @@ export type UpdateDiscordSettingsResponse = ({
     };
 });
 
-export type UpdateDiscordSettingsError = (unknown | ErrorResponse);
+export type UpdateDiscordSettingsError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetDiscordChannelsData = {
     path: {
@@ -51944,7 +55676,7 @@ export type GetDiscordChannelsResponse = ({
     }>;
 });
 
-export type GetDiscordChannelsError = (unknown | ErrorResponse);
+export type GetDiscordChannelsError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListSlackMembersData = {
     path: {
@@ -51980,7 +55712,7 @@ export type ListSlackMembersResponse = ({
     }>;
 });
 
-export type ListSlackMembersError = (ErrorResponse | unknown);
+export type ListSlackMembersError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SendDiscordDirectMessageData = {
     body: {
@@ -52044,7 +55776,7 @@ export type SendDiscordDirectMessageResponse = ({
     };
 });
 
-export type SendDiscordDirectMessageError = (unknown | ErrorResponse);
+export type SendDiscordDirectMessageError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListDiscordGuildRolesData = {
     path: {
@@ -52092,7 +55824,7 @@ export type ListDiscordGuildRolesResponse = ({
     }>;
 });
 
-export type ListDiscordGuildRolesError = (unknown | ErrorResponse);
+export type ListDiscordGuildRolesError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateDiscordGuildRoleData = {
     body: {
@@ -52132,7 +55864,7 @@ export type CreateDiscordGuildRoleResponse = ({
     data?: DiscordRole;
 });
 
-export type CreateDiscordGuildRoleError = (unknown | ErrorResponse);
+export type CreateDiscordGuildRoleError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type EditDiscordGuildRoleData = {
     body: {
@@ -52167,7 +55899,7 @@ export type EditDiscordGuildRoleResponse = ({
     data?: DiscordRole;
 });
 
-export type EditDiscordGuildRoleError = (unknown | ErrorResponse);
+export type EditDiscordGuildRoleError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteDiscordGuildRoleData = {
     path: {
@@ -52192,7 +55924,7 @@ export type DeleteDiscordGuildRoleResponse = ({
     success?: boolean;
 });
 
-export type DeleteDiscordGuildRoleError = (unknown | ErrorResponse);
+export type DeleteDiscordGuildRoleError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListDiscordGuildMembersData = {
     path: {
@@ -52222,7 +55954,7 @@ export type ListDiscordGuildMembersResponse = ({
     };
 });
 
-export type ListDiscordGuildMembersError = (unknown | ErrorResponse);
+export type ListDiscordGuildMembersError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SearchDiscordGuildMembersData = {
     path: {
@@ -52242,7 +55974,7 @@ export type SearchDiscordGuildMembersResponse = ({
     data?: Array<DiscordGuildMember>;
 });
 
-export type SearchDiscordGuildMembersError = (unknown | ErrorResponse);
+export type SearchDiscordGuildMembersError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetDiscordGuildMemberData = {
     path: {
@@ -52261,7 +55993,7 @@ export type GetDiscordGuildMemberResponse = ({
     data?: DiscordGuildMember;
 });
 
-export type GetDiscordGuildMemberError = (ErrorResponse | unknown);
+export type GetDiscordGuildMemberError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type AddDiscordMemberRoleData = {
     path: {
@@ -52285,7 +56017,7 @@ export type AddDiscordMemberRoleResponse = ({
     roleId?: string;
 });
 
-export type AddDiscordMemberRoleError = (unknown | ErrorResponse);
+export type AddDiscordMemberRoleError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RemoveDiscordMemberRoleData = {
     path: {
@@ -52306,7 +56038,7 @@ export type RemoveDiscordMemberRoleResponse = ({
     roleId?: string;
 });
 
-export type RemoveDiscordMemberRoleError = (unknown | ErrorResponse);
+export type RemoveDiscordMemberRoleError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteDiscordMessageData = {
     path: {
@@ -52331,7 +56063,7 @@ export type DeleteDiscordMessageResponse = ({
     success?: boolean;
 });
 
-export type DeleteDiscordMessageError = (unknown | ErrorResponse);
+export type DeleteDiscordMessageError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CrosspostDiscordMessageData = {
     path: {
@@ -52361,7 +56093,7 @@ export type CrosspostDiscordMessageResponse = ({
     };
 });
 
-export type CrosspostDiscordMessageError = (unknown | ErrorResponse);
+export type CrosspostDiscordMessageError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateDiscordThreadData = {
     body: {
@@ -52402,7 +56134,7 @@ export type CreateDiscordThreadResponse = ({
     };
 });
 
-export type CreateDiscordThreadError = (unknown | ErrorResponse);
+export type CreateDiscordThreadError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListDiscordPinnedMessagesData = {
     path: {
@@ -52437,7 +56169,7 @@ export type ListDiscordPinnedMessagesResponse = ({
     }>;
 });
 
-export type ListDiscordPinnedMessagesError = (unknown | ErrorResponse);
+export type ListDiscordPinnedMessagesError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type PinDiscordMessageData = {
     path: {
@@ -52456,7 +56188,7 @@ export type PinDiscordMessageResponse = ({
     messageId?: string;
 });
 
-export type PinDiscordMessageError = (unknown | ErrorResponse);
+export type PinDiscordMessageError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UnpinDiscordMessageData = {
     path: {
@@ -52475,7 +56207,7 @@ export type UnpinDiscordMessageResponse = ({
     messageId?: string;
 });
 
-export type UnpinDiscordMessageError = (unknown | ErrorResponse);
+export type UnpinDiscordMessageError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListDiscordScheduledEventsData = {
     path: {
@@ -52494,7 +56226,7 @@ export type ListDiscordScheduledEventsResponse = ({
     data?: Array<DiscordScheduledEvent>;
 });
 
-export type ListDiscordScheduledEventsError = (unknown | ErrorResponse);
+export type ListDiscordScheduledEventsError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateDiscordScheduledEventData = {
     body: {
@@ -52541,7 +56273,7 @@ export type CreateDiscordScheduledEventResponse = ({
     data?: DiscordScheduledEvent;
 });
 
-export type CreateDiscordScheduledEventError = (unknown | ErrorResponse);
+export type CreateDiscordScheduledEventError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetDiscordScheduledEventData = {
     path: {
@@ -52557,7 +56289,7 @@ export type GetDiscordScheduledEventResponse = ({
     data?: DiscordScheduledEvent;
 });
 
-export type GetDiscordScheduledEventError = (ErrorResponse | unknown);
+export type GetDiscordScheduledEventError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateDiscordScheduledEventData = {
     body: {
@@ -52586,7 +56318,7 @@ export type UpdateDiscordScheduledEventResponse = ({
     data?: DiscordScheduledEvent;
 });
 
-export type UpdateDiscordScheduledEventError = (unknown | ErrorResponse);
+export type UpdateDiscordScheduledEventError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteDiscordScheduledEventData = {
     path: {
@@ -52606,7 +56338,7 @@ export type DeleteDiscordScheduledEventResponse = ({
     deleted?: string;
 });
 
-export type DeleteDiscordScheduledEventError = (ErrorResponse | unknown);
+export type DeleteDiscordScheduledEventError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListQueueSlotsData = {
     query: {
@@ -52630,7 +56362,7 @@ export type ListQueueSlotsResponse = ((QueueSlotsResponse | {
     count?: number;
 }));
 
-export type ListQueueSlotsError = (unknown | ErrorResponse);
+export type ListQueueSlotsError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateQueueSlotData = {
     body: {
@@ -52657,7 +56389,7 @@ export type CreateQueueSlotResponse = ({
     nextSlots?: Array<(string)>;
 });
 
-export type CreateQueueSlotError = (unknown | ErrorResponse);
+export type CreateQueueSlotError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateQueueSlotData = {
     body: {
@@ -52686,7 +56418,7 @@ export type UpdateQueueSlotData = {
 
 export type UpdateQueueSlotResponse = (QueueUpdateResponse);
 
-export type UpdateQueueSlotError = (unknown | ErrorResponse);
+export type UpdateQueueSlotError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteQueueSlotData = {
     query: {
@@ -52700,7 +56432,7 @@ export type DeleteQueueSlotData = {
 
 export type DeleteQueueSlotResponse = (QueueDeleteResponse);
 
-export type DeleteQueueSlotError = (unknown | ErrorResponse);
+export type DeleteQueueSlotError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type PreviewQueueData = {
     query: {
@@ -52715,7 +56447,7 @@ export type PreviewQueueData = {
 
 export type PreviewQueueResponse = (QueuePreviewResponse);
 
-export type PreviewQueueError = (unknown | ErrorResponse);
+export type PreviewQueueError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetNextQueueSlotData = {
     query: {
@@ -52729,7 +56461,7 @@ export type GetNextQueueSlotData = {
 
 export type GetNextQueueSlotResponse = (QueueNextSlotResponse);
 
-export type GetNextQueueSlotError = (unknown | ErrorResponse);
+export type GetNextQueueSlotError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWebhookSettingsResponse = ({
     webhooks?: Array<Webhook>;
@@ -52742,7 +56474,7 @@ export type GetWebhookSettingsError = (ErrorResponse | {
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateWebhookSettingsData = {
     body: {
@@ -52805,7 +56537,7 @@ export type CreateWebhookSettingsError = (unknown | ErrorResponse | {
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateWebhookSettingsData = {
     body: {
@@ -52890,7 +56622,7 @@ export type UpdateWebhookSettingsError = (unknown | ErrorResponse | {
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteWebhookSettingsData = {
     query?: {
@@ -52917,7 +56649,7 @@ export type DeleteWebhookSettingsError = (unknown | ErrorResponse | {
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWebhookLogsData = {
     query?: {
@@ -52981,7 +56713,7 @@ export type GetWebhookLogsError = (unknown | ErrorResponse | {
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RedeliverWebhookEventData = {
     body: {
@@ -53008,7 +56740,7 @@ export type RedeliverWebhookEventError = (unknown | ErrorResponse | {
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
-} | {
+} | (ApiKeyRateLimitError | ErrorResponse) | {
     success?: boolean;
     message?: string;
 });
@@ -53038,10 +56770,345 @@ export type TestWebhookError = (unknown | ErrorResponse | {
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
-} | {
+} | (ApiKeyRateLimitError | ErrorResponse) | {
     success?: boolean;
     message?: string;
 });
+
+export type GetWebhookLogFacetsData = {
+    query?: {
+        /**
+         * Number of days to look back
+         */
+        days?: number;
+        /**
+         * Filter by webhook configuration ID
+         */
+        webhookId?: string;
+    };
+};
+
+export type GetWebhookLogFacetsResponse = ({
+    facets: {
+        /**
+         * Deliveries per outcome (`success`, `failed`). An outcome with no deliveries is absent.
+         */
+        status: {
+            [key: string]: (number);
+        };
+        /**
+         * Deliveries per event type (e.g. `post.published`). An event with no deliveries is absent.
+         */
+        event: {
+            [key: string]: (number);
+        };
+        /**
+         * Average response time of your endpoints in milliseconds, over deliveries with a recorded response time. 0 when there are none.
+         */
+        latencyAvgMs: number;
+        /**
+         * 95th-percentile response time in milliseconds. 0 when there are none.
+         */
+        latencyP95Ms: number;
+    };
+});
+
+export type GetWebhookLogFacetsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
+
+export type GetWebhookLogHistogramData = {
+    query?: {
+        /**
+         * Bucket width in seconds (60 to 86400; 3600 is hourly, 86400 daily)
+         */
+        bucketSeconds?: number;
+        /**
+         * Number of days to look back
+         */
+        days?: number;
+        /**
+         * Filter by event type (e.g. post.published)
+         */
+        event?: string;
+        /**
+         * Filter by delivery outcome
+         */
+        status?: 'success' | 'failed';
+        /**
+         * Filter by webhook configuration ID
+         */
+        webhookId?: string;
+    };
+};
+
+export type GetWebhookLogHistogramResponse = ({
+    buckets: Array<LogHistogramBucket>;
+});
+
+export type GetWebhookLogHistogramError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
+
+export type GetWebhookDeliveryStatsData = {
+    query?: {
+        /**
+         * Number of days to look back
+         */
+        days?: number;
+    };
+};
+
+export type GetWebhookDeliveryStatsResponse = ({
+    stats: {
+        [key: string]: {
+            /**
+             * Deliveries attempted in the window
+             */
+            total: number;
+            /**
+             * Failed deliveries in the window
+             */
+            failed: number;
+            /**
+             * When the most recent delivery in the window was made (UTC)
+             */
+            lastAt: (string) | null;
+        };
+    };
+});
+
+export type GetWebhookDeliveryStatsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
+
+export type ExportLogsData = {
+    query?: {
+        /**
+         * Filter by connected account ID
+         */
+        accountId?: string;
+        /**
+         * Filter by the API key that made the request (api_request logs)
+         */
+        apiKeyId?: string;
+        /**
+         * Number of days to look back (max 90)
+         */
+        days?: number;
+        /**
+         * Filter failed logs by error message
+         */
+        error?: string;
+        /**
+         * File format
+         */
+        format?: 'ndjson' | 'csv' | 'json';
+        /**
+         * Precise start instant (ISO 8601); narrows within the day range
+         */
+        from?: string;
+        /**
+         * Include message.read / message.delivered events (hidden by default for messaging logs)
+         */
+        includeReadReceipts?: boolean;
+        /**
+         * Filter by platform
+         */
+        platform?: string;
+        /**
+         * Filter API request logs by route pattern (e.g. /v1/posts/{postId})
+         */
+        route?: string;
+        /**
+         * Free-text search across log fields
+         */
+        search?: string;
+        /**
+         * Filter by status
+         */
+        status?: string;
+        /**
+         * Filter by exact HTTP status code (api_request logs)
+         */
+        statusCode?: string;
+        /**
+         * Precise end instant (ISO 8601)
+         */
+        to?: string;
+        /**
+         * Log category, as on `GET /v1/logs`. `all` exports every category.
+         */
+        type?: string;
+    };
+};
+
+export type ExportLogsResponse = (Array<{
+    [key: string]: unknown;
+}>);
+
+export type ExportLogsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
+
+export type GetLogFacetsData = {
+    query?: {
+        /**
+         * Number of days to look back (max 90)
+         */
+        days?: number;
+        /**
+         * Precise start instant (ISO 8601); narrows within the day range
+         */
+        from?: string;
+        /**
+         * Include message.read / message.delivered events (hidden by default for messaging logs)
+         */
+        includeReadReceipts?: boolean;
+        /**
+         * Free-text search across log fields
+         */
+        search?: string;
+    };
+};
+
+export type GetLogFacetsResponse = ({
+    facets: {
+        /**
+         * Logs per status
+         */
+        status: {
+            [key: string]: (number);
+        };
+        /**
+         * Logs per log category
+         */
+        type: {
+            [key: string]: (number);
+        };
+        /**
+         * Logs per platform
+         */
+        platform: {
+            [key: string]: (number);
+        };
+        /**
+         * Most frequent API routes (route pattern to count)
+         */
+        route: {
+            [key: string]: (number);
+        };
+        /**
+         * Distinct routes in the window
+         */
+        routeTotal: number;
+        /**
+         * Most frequent connected accounts (account ID to count)
+         */
+        account: {
+            [key: string]: (number);
+        };
+        /**
+         * Distinct accounts in the window
+         */
+        accountTotal: number;
+        /**
+         * Most frequent error messages among failed logs
+         */
+        error: {
+            [key: string]: (number);
+        };
+        /**
+         * Distinct error messages in the window
+         */
+        errorTotal: number;
+        /**
+         * Logs per HTTP status code
+         */
+        statusCode: {
+            [key: string]: (number);
+        };
+        /**
+         * Most frequent API keys by request count (API key ID to count)
+         */
+        apiKey: {
+            [key: string]: (number);
+        };
+        /**
+         * Distinct API keys in the window
+         */
+        apiKeyTotal: number;
+    };
+    /**
+     * Account ID to its username or display name, for the accounts in `facets.account` that belong to you
+     */
+    accountLabels: {
+        [key: string]: (string);
+    };
+    /**
+     * API key ID to its name and preview, for the keys in `facets.apiKey`
+     */
+    apiKeyLabels: {
+        [key: string]: (string);
+    };
+});
+
+export type GetLogFacetsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
+
+export type GetLogHistogramData = {
+    query?: {
+        /**
+         * Filter by connected account ID
+         */
+        accountId?: string;
+        /**
+         * Filter by the API key that made the request (api_request logs)
+         */
+        apiKeyId?: string;
+        /**
+         * Bucket width in seconds (minimum 60; 3600 is hourly)
+         */
+        bucketSeconds?: number;
+        /**
+         * Number of days to look back (max 90)
+         */
+        days?: number;
+        /**
+         * Filter failed logs by error message
+         */
+        error?: string;
+        /**
+         * Precise start instant (ISO 8601); narrows within the day range
+         */
+        from?: string;
+        /**
+         * Include message.read / message.delivered events (hidden by default for messaging logs)
+         */
+        includeReadReceipts?: boolean;
+        /**
+         * Filter by platform
+         */
+        platform?: string;
+        /**
+         * Filter API request logs by route pattern (e.g. /v1/posts/{postId})
+         */
+        route?: string;
+        /**
+         * Filter by status
+         */
+        status?: string;
+        /**
+         * Filter by exact HTTP status code (api_request logs)
+         */
+        statusCode?: string;
+        /**
+         * Precise end instant (ISO 8601)
+         */
+        to?: string;
+        /**
+         * Log category, as on `GET /v1/logs`. `all` counts every category.
+         */
+        type?: string;
+    };
+};
+
+export type GetLogHistogramResponse = ({
+    buckets: Array<LogHistogramBucket>;
+});
+
+export type GetLogHistogramError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListLogsData = {
     query?: {
@@ -53195,7 +57262,7 @@ export type ListLogsResponse = ({
     };
 });
 
-export type ListLogsError = (unknown | ErrorResponse);
+export type ListLogsError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListEmailThreadsData = {
     query: {
@@ -53249,7 +57316,7 @@ export type ListEmailThreadsResponse = ({
     meta?: EmailListMeta;
 });
 
-export type ListEmailThreadsError = (ErrorResponse);
+export type ListEmailThreadsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetEmailThreadData = {
     path: {
@@ -53275,7 +57342,7 @@ export type GetEmailThreadResponse = ({
 
 export type GetEmailThreadError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateEmailThreadData = {
     body: EmailMessagePatch;
@@ -53290,7 +57357,7 @@ export type UpdateEmailThreadResponse = ({
 
 export type UpdateEmailThreadError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListEmailMessagesData = {
     query: {
@@ -53323,7 +57390,7 @@ export type ListEmailMessagesResponse = ({
     meta?: EmailListMeta;
 });
 
-export type ListEmailMessagesError = (ErrorResponse);
+export type ListEmailMessagesError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type SendEmailMessageData = {
     body: SendEmailRequest;
@@ -53409,7 +57476,7 @@ export type SendEmailMessageError = (ErrorResponse | {
          */
         effective_account_limit?: number;
     };
-});
+} | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListScheduledEmailsData = {
     query: {
@@ -53431,7 +57498,7 @@ export type ListScheduledEmailsResponse = ({
     pagination?: CursorPagination;
 });
 
-export type ListScheduledEmailsError = (ErrorResponse);
+export type ListScheduledEmailsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetScheduledEmailData = {
     path: {
@@ -53451,7 +57518,7 @@ export type GetScheduledEmailResponse = ({
 
 export type GetScheduledEmailError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CancelScheduledEmailData = {
     path: {
@@ -53471,7 +57538,7 @@ export type CancelScheduledEmailResponse = ({
 
 export type CancelScheduledEmailError = (ErrorResponse | {
     error?: string;
-} | unknown);
+} | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetEmailMessageData = {
     path: {
@@ -53503,7 +57570,7 @@ export type GetEmailMessageResponse = ({
 
 export type GetEmailMessageError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateEmailMessageData = {
     body: EmailMessagePatch;
@@ -53518,7 +57585,7 @@ export type UpdateEmailMessageResponse = ({
 
 export type UpdateEmailMessageError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type TrashEmailMessageData = {
     path: {
@@ -53541,7 +57608,7 @@ export type TrashEmailMessageResponse = ({
 
 export type TrashEmailMessageError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ReplyEmailMessageData = {
     body: (SendEmailRequest & {
@@ -53638,7 +57705,7 @@ export type ReplyEmailMessageError = (ErrorResponse | {
     };
 } | {
     error?: string;
-});
+} | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ForwardEmailMessageData = {
     body: ForwardEmailRequest;
@@ -53727,7 +57794,7 @@ export type ForwardEmailMessageError = (ErrorResponse | {
     };
 } | {
     error?: string;
-});
+} | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListEmailDraftsData = {
     query: {
@@ -53748,7 +57815,7 @@ export type ListEmailDraftsResponse = ({
 
 export type ListEmailDraftsError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateEmailDraftData = {
     body: CreateEmailDraftRequest;
@@ -53775,7 +57842,7 @@ export type CreateEmailDraftResponse = ({
 
 export type CreateEmailDraftError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetEmailDraftData = {
     path: {
@@ -53795,7 +57862,7 @@ export type GetEmailDraftResponse = ({
 
 export type GetEmailDraftError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateEmailDraftData = {
     body: UpdateEmailDraftRequest;
@@ -53816,7 +57883,7 @@ export type UpdateEmailDraftResponse = ({
 
 export type UpdateEmailDraftError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteEmailDraftData = {
     path: {
@@ -53839,7 +57906,7 @@ export type DeleteEmailDraftResponse = ({
 
 export type DeleteEmailDraftError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SendEmailDraftData = {
     body: {
@@ -53940,7 +58007,7 @@ export type SendEmailDraftError = (ErrorResponse | {
     };
 } | {
     error?: string;
-});
+} | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListEmailFoldersData = {
     query: {
@@ -53963,7 +58030,7 @@ export type ListEmailFoldersResponse = ({
     asOf?: string;
 });
 
-export type ListEmailFoldersError = (ErrorResponse);
+export type ListEmailFoldersError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DiscoverImapSettingsData = {
     body: {
@@ -53975,7 +58042,7 @@ export type DiscoverImapSettingsResponse = ({
     data?: ImapDiscovery;
 });
 
-export type DiscoverImapSettingsError = (ErrorResponse);
+export type DiscoverImapSettingsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateImapAccountData = {
     body: {
@@ -54033,7 +58100,7 @@ export type CreateImapAccountData = {
 
 export type CreateImapAccountResponse = (ImapConnectResult);
 
-export type CreateImapAccountError = (ErrorResponse);
+export type CreateImapAccountError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListEmailLabelsData = {
     query: {
@@ -54048,7 +58115,7 @@ export type ListEmailLabelsResponse = ({
     data?: Array<EmailLabel>;
 });
 
-export type ListEmailLabelsError = (ErrorResponse);
+export type ListEmailLabelsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateEmailLabelData = {
     body: {
@@ -54068,7 +58135,7 @@ export type CreateEmailLabelResponse = ({
     data?: EmailLabel;
 });
 
-export type CreateEmailLabelError = (ErrorResponse);
+export type CreateEmailLabelError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListEmailSendAsData = {
     query: {
@@ -54093,7 +58160,7 @@ export type ListEmailSendAsResponse = ({
     };
 });
 
-export type ListEmailSendAsError = (ErrorResponse);
+export type ListEmailSendAsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeclareEmailSendAsData = {
     body: {
@@ -54107,7 +58174,7 @@ export type DeclareEmailSendAsResponse = ({
     data?: EmailSendAs;
 });
 
-export type DeclareEmailSendAsError = (ErrorResponse);
+export type DeclareEmailSendAsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteEmailSendAsData = {
     path: {
@@ -54130,7 +58197,7 @@ export type DeleteEmailSendAsResponse = ({
 
 export type DeleteEmailSendAsError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListEmailSharedMailboxesData = {
     query: {
@@ -54145,7 +58212,7 @@ export type ListEmailSharedMailboxesResponse = ({
     data?: Array<EmailSharedMailbox>;
 });
 
-export type ListEmailSharedMailboxesError = (ErrorResponse);
+export type ListEmailSharedMailboxesError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type AddEmailSharedMailboxData = {
     body: {
@@ -54162,7 +58229,7 @@ export type AddEmailSharedMailboxResponse = ({
     data?: EmailSharedMailbox;
 });
 
-export type AddEmailSharedMailboxError = (ErrorResponse);
+export type AddEmailSharedMailboxError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListEmailSignaturesData = {
     query?: {
@@ -54174,7 +58241,7 @@ export type ListEmailSignaturesResponse = ({
     data?: Array<EmailSignature>;
 });
 
-export type ListEmailSignaturesError = (ErrorResponse);
+export type ListEmailSignaturesError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateEmailSignatureData = {
     body: {
@@ -54190,7 +58257,7 @@ export type CreateEmailSignatureResponse = ({
     data?: EmailSignature;
 });
 
-export type CreateEmailSignatureError = (ErrorResponse);
+export type CreateEmailSignatureError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ImportEmailSignaturesData = {
     query: {
@@ -54205,7 +58272,7 @@ export type ImportEmailSignaturesResponse = ({
     data?: Array<EmailSignature>;
 });
 
-export type ImportEmailSignaturesError = (ErrorResponse);
+export type ImportEmailSignaturesError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetEmailSignatureData = {
     path: {
@@ -54219,7 +58286,7 @@ export type GetEmailSignatureResponse = ({
 
 export type GetEmailSignatureError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateEmailSignatureData = {
     body: {
@@ -54239,7 +58306,7 @@ export type UpdateEmailSignatureResponse = ({
 
 export type UpdateEmailSignatureError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteEmailSignatureData = {
     path: {
@@ -54256,7 +58323,7 @@ export type DeleteEmailSignatureResponse = ({
 
 export type DeleteEmailSignatureError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteEmailLabelData = {
     path: {
@@ -54279,7 +58346,7 @@ export type DeleteEmailLabelResponse = ({
 
 export type DeleteEmailLabelError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DownloadEmailAttachmentData = {
     path: {
@@ -54298,7 +58365,7 @@ export type DownloadEmailAttachmentResponse = ((Blob | File));
 
 export type DownloadEmailAttachmentError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListCalendarsData = {
     query: {
@@ -54313,7 +58380,7 @@ export type ListCalendarsResponse = ({
     data?: Array<Calendar>;
 });
 
-export type ListCalendarsError = (ErrorResponse);
+export type ListCalendarsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListCalendarEventsData = {
     query: {
@@ -54370,7 +58437,7 @@ export type ListCalendarEventsResponse = ({
     coveredTo?: string;
 });
 
-export type ListCalendarEventsError = (ErrorResponse);
+export type ListCalendarEventsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type CreateCalendarEventData = {
     body: CreateCalendarEventRequest;
@@ -54380,7 +58447,7 @@ export type CreateCalendarEventResponse = ({
     data?: CalendarEvent;
 });
 
-export type CreateCalendarEventError = (ErrorResponse);
+export type CreateCalendarEventError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetCalendarEventData = {
     path: {
@@ -54405,7 +58472,7 @@ export type GetCalendarEventResponse = ({
 
 export type GetCalendarEventError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateCalendarEventData = {
     body: ({
@@ -54426,7 +58493,7 @@ export type UpdateCalendarEventResponse = ({
 
 export type UpdateCalendarEventError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteCalendarEventData = {
     path: {
@@ -54457,7 +58524,7 @@ export type DeleteCalendarEventResponse = ({
 
 export type DeleteCalendarEventError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListCalendarEventInstancesData = {
     path: {
@@ -54493,7 +58560,7 @@ export type ListCalendarEventInstancesResponse = ({
 
 export type ListCalendarEventInstancesError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RsvpCalendarEventData = {
     body: {
@@ -54520,7 +58587,7 @@ export type RsvpCalendarEventResponse = ({
 
 export type RsvpCalendarEventError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CalendarFreeBusyData = {
     body: {
@@ -54570,7 +58637,7 @@ export type CalendarFreeBusyResponse = ({
     }>;
 });
 
-export type CalendarFreeBusyError = (ErrorResponse);
+export type CalendarFreeBusyError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CalendarAvailabilityData = {
     body: {
@@ -54608,7 +58675,7 @@ export type CalendarAvailabilityResponse = ({
     };
 });
 
-export type CalendarAvailabilityError = (ErrorResponse);
+export type CalendarAvailabilityError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListFilesData = {
     query: {
@@ -54637,7 +58704,7 @@ export type ListFilesResponse = ({
     };
 });
 
-export type ListFilesError = (ErrorResponse);
+export type ListFilesError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UploadFileData = {
     body: {
@@ -54660,7 +58727,7 @@ export type UploadFileResponse = ({
     data?: FileItem;
 });
 
-export type UploadFileError = (ErrorResponse);
+export type UploadFileError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateFolderData = {
     body: {
@@ -54674,7 +58741,7 @@ export type CreateFolderResponse = ({
     data?: FileItem;
 });
 
-export type CreateFolderError = (ErrorResponse);
+export type CreateFolderError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateFilePickerSessionData = {
     body: {
@@ -54707,7 +58774,7 @@ export type CreateFilePickerSessionResponse = ({
 
 export type CreateFilePickerSessionError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetFileData = {
     path: {
@@ -54727,7 +58794,7 @@ export type GetFileResponse = ({
 
 export type GetFileError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateFileData = {
     body: {
@@ -54746,7 +58813,7 @@ export type UpdateFileResponse = ({
 
 export type UpdateFileError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type TrashFileData = {
     path: {
@@ -54772,7 +58839,7 @@ export type TrashFileResponse = ({
 
 export type TrashFileError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DownloadFileData = {
     path: {
@@ -54790,7 +58857,7 @@ export type DownloadFileResponse = ((Blob | File));
 
 export type DownloadFileError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetFileShareLinkData = {
     path: {
@@ -54810,7 +58877,7 @@ export type GetFileShareLinkResponse = ({
 
 export type GetFileShareLinkError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type StartMicrosoftAdminConsentData = {
     query: {
@@ -54830,7 +58897,7 @@ export type StartMicrosoftAdminConsentResponse = ({
 
 export type StartMicrosoftAdminConsentError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateGoogleOrgConnectionData = {
     body: {
@@ -54858,7 +58925,7 @@ export type CreateGoogleOrgConnectionResponse = ({
     data?: OrgConnection;
 });
 
-export type CreateGoogleOrgConnectionError = (ErrorResponse);
+export type CreateGoogleOrgConnectionError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateMicrosoftOrgConnectionData = {
     body: {
@@ -54879,7 +58946,7 @@ export type CreateMicrosoftOrgConnectionResponse = ({
     data?: OrgConnection;
 });
 
-export type CreateMicrosoftOrgConnectionError = (ErrorResponse);
+export type CreateMicrosoftOrgConnectionError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListOrgConnectionsData = {
     query?: {
@@ -54894,7 +58961,7 @@ export type ListOrgConnectionsResponse = ({
     data?: Array<OrgConnection>;
 });
 
-export type ListOrgConnectionsError = (ErrorResponse);
+export type ListOrgConnectionsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetOrgConnectionData = {
     path: {
@@ -54908,7 +58975,7 @@ export type GetOrgConnectionResponse = ({
 
 export type GetOrgConnectionError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateOrgConnectionData = {
     body: {
@@ -54926,7 +58993,7 @@ export type UpdateOrgConnectionResponse = ({
 
 export type UpdateOrgConnectionError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteOrgConnectionData = {
     path: {
@@ -54943,7 +59010,7 @@ export type DeleteOrgConnectionResponse = ({
 
 export type DeleteOrgConnectionError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type VerifyOrgConnectionData = {
     body?: {
@@ -54963,7 +59030,7 @@ export type VerifyOrgConnectionResponse = ({
 
 export type VerifyOrgConnectionError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListOrgConnectionUsersData = {
     path: {
@@ -54987,7 +59054,7 @@ export type ListOrgConnectionUsersResponse = ({
 
 export type ListOrgConnectionUsersError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type AddOrgConnectionMailboxData = {
     body: {
@@ -55018,7 +59085,7 @@ export type AddOrgConnectionMailboxResponse = ({
 
 export type AddOrgConnectionMailboxError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListInboxConversationsData = {
     query?: {
@@ -55221,7 +59288,7 @@ export type ListInboxConversationsResponse = ({
     };
 });
 
-export type ListInboxConversationsError = (ErrorResponse | unknown);
+export type ListInboxConversationsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateInboxConversationData = {
     body: {
@@ -55461,10 +59528,10 @@ export type CreateInboxConversationError = (({
 } | ({
     error?: string;
     code?: 'DM_NOT_ALLOWED';
-} | WhatsAppTemplateLookupError) | ({
+} | WhatsAppTemplateLookupError) | (({
     error?: string;
     code?: 'rate_limited' | 'new_contact_limit';
-} | WhatsAppTemplateLookupError) | (ErrorResponse | WhatsAppTemplateLookupError) | WhatsAppTemplateLookupError);
+} | WhatsAppTemplateLookupError) | ApiKeyRateLimitError) | (ErrorResponse | WhatsAppTemplateLookupError) | WhatsAppTemplateLookupError);
 
 export type GetInboxUnreadCountData = {
     query?: {
@@ -55513,7 +59580,7 @@ export type GetInboxUnreadCountResponse = ({
     };
 });
 
-export type GetInboxUnreadCountError = (ErrorResponse | unknown);
+export type GetInboxUnreadCountError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SearchInboxConversationsData = {
     query: {
@@ -55622,7 +59689,7 @@ export type SearchInboxConversationsResponse = ({
     };
 });
 
-export type SearchInboxConversationsError = (unknown | ErrorResponse);
+export type SearchInboxConversationsError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetInboxConversationData = {
     path: {
@@ -55705,7 +59772,7 @@ export type GetInboxConversationResponse = ({
     };
 });
 
-export type GetInboxConversationError = (ErrorResponse | unknown);
+export type GetInboxConversationError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateInboxConversationData = {
     body: {
@@ -55734,7 +59801,7 @@ export type UpdateInboxConversationResponse = ({
     };
 });
 
-export type UpdateInboxConversationError = (ErrorResponse | unknown);
+export type UpdateInboxConversationError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteInboxConversationData = {
     path: {
@@ -55761,7 +59828,7 @@ export type DeleteInboxConversationResponse = ({
     };
 });
 
-export type DeleteInboxConversationError = (ErrorResponse | unknown);
+export type DeleteInboxConversationError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetInboxConversationMessagesData = {
     path: {
@@ -55869,6 +59936,10 @@ export type GetInboxConversationMessagesResponse = ({
              * Direct media link. On Instagram and Facebook this is a signed Meta CDN url that EXPIRES: use it now, do not store it. Persist `refreshUrl` instead.
              */
             url?: string;
+            /**
+             * Set when the media has no `url` because the platform refuses Zernio its download: `platform_access` on TikTok when the account lacks TikTok's Advanced Access for direct message media. Show a placeholder.
+             */
+            unavailableReason?: 'platform_access';
             /**
              * Instagram and Facebook only. Endpoint that resolves this attachment to a working url every time, re-minting it from Meta when the stored one has expired. Safe to store and render indefinitely.
              *
@@ -56005,7 +60076,7 @@ export type GetInboxConversationMessagesResponse = ({
     lastUpdated?: string;
 });
 
-export type GetInboxConversationMessagesError = (ErrorResponse | unknown);
+export type GetInboxConversationMessagesError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SendInboxMessageData = {
     body: {
@@ -56045,9 +60116,9 @@ export type SendInboxMessageData = {
          */
         linkPreview?: boolean;
         /**
-         * Type of attachment. Defaults to file if not specified.
+         * Type of attachment. Defaults to file if not specified. `sticker` is WhatsApp only: attachmentUrl must be a WebP image (up to 100 KB static, 500 KB animated) and the sticker is sent alone, without message, buttons, quickReplies, template, interactive, location or contacts.
          */
-        attachmentType?: 'image' | 'video' | 'audio' | 'file';
+        attachmentType?: 'image' | 'video' | 'audio' | 'file' | 'sticker';
         /**
          * WhatsApp only. Display name for a document sent via attachmentUrl with attachmentType: file (e.g. "Report.pdf"). Maps to the recipient's file name; without it WhatsApp derives the name from the URL and shows "Untitled". Ignored for image/video/audio and for binary uploads (which use the uploaded file's name).
          */
@@ -56713,7 +60784,7 @@ export type SendInboxMessageError = ({
          */
         request_id?: string;
     };
-} | ErrorResponse | BalanceRequiredError | (ErrorResponse | WhatsAppTemplateLookupError) | unknown | WhatsAppTemplateLookupError);
+} | ErrorResponse | BalanceRequiredError | ((ErrorResponse | WhatsAppTemplateLookupError) | ApiKeyRateLimitError) | unknown | (ErrorResponse | WhatsAppTemplateLookupError) | WhatsAppTemplateLookupError);
 
 export type GetWhatsAppMediaData = {
     path: {
@@ -56732,7 +60803,7 @@ export type GetWhatsAppMediaData = {
 
 export type GetWhatsAppMediaResponse = ((Blob | File));
 
-export type GetWhatsAppMediaError = (unknown | ErrorResponse);
+export type GetWhatsAppMediaError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type EditInboxMessageData = {
     body: {
@@ -56775,7 +60846,7 @@ export type EditInboxMessageResponse = ({
     };
 });
 
-export type EditInboxMessageError = (unknown | ErrorResponse);
+export type EditInboxMessageError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteInboxMessageData = {
     path: {
@@ -56800,7 +60871,7 @@ export type DeleteInboxMessageResponse = ({
     success?: boolean;
 });
 
-export type DeleteInboxMessageError = (unknown | ErrorResponse);
+export type DeleteInboxMessageError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SendTypingIndicatorData = {
     body: {
@@ -56821,7 +60892,7 @@ export type SendTypingIndicatorResponse = ({
     success?: boolean;
 });
 
-export type SendTypingIndicatorError = (ErrorResponse | unknown);
+export type SendTypingIndicatorError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SetConversationThreadControlData = {
     body: {
@@ -56865,7 +60936,7 @@ export type SetConversationThreadControlResponse = ({
     };
 });
 
-export type SetConversationThreadControlError = (ErrorResponse | unknown);
+export type SetConversationThreadControlError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetMessengerContactData = {
     path: {
@@ -56899,7 +60970,7 @@ export type GetMessengerContactResponse = ({
     };
 });
 
-export type GetMessengerContactError = (ErrorResponse | unknown);
+export type GetMessengerContactError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type AcceptConversationRequestData = {
     body: {
@@ -56927,7 +60998,7 @@ export type AcceptConversationRequestResponse = ({
     };
 });
 
-export type AcceptConversationRequestError = (ErrorResponse | unknown);
+export type AcceptConversationRequestError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListInboxLabelsData = {
     query: {
@@ -56948,7 +61019,7 @@ export type ListInboxLabelsResponse = ({
     }>;
 });
 
-export type ListInboxLabelsError = (ErrorResponse | unknown);
+export type ListInboxLabelsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateInboxLabelData = {
     body: {
@@ -56973,7 +61044,7 @@ export type CreateInboxLabelResponse = ({
     };
 });
 
-export type CreateInboxLabelError = (ErrorResponse | unknown);
+export type CreateInboxLabelError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteInboxLabelData = {
     path: {
@@ -56994,7 +61065,7 @@ export type DeleteInboxLabelResponse = ({
     success?: boolean;
 });
 
-export type DeleteInboxLabelError = (ErrorResponse | unknown);
+export type DeleteInboxLabelError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListConversationLabelsData = {
     path: {
@@ -57021,7 +61092,7 @@ export type ListConversationLabelsResponse = ({
     }>;
 });
 
-export type ListConversationLabelsError = (ErrorResponse | unknown);
+export type ListConversationLabelsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type AddConversationLabelData = {
     body: {
@@ -57046,7 +61117,7 @@ export type AddConversationLabelResponse = ({
     success?: boolean;
 });
 
-export type AddConversationLabelError = (ErrorResponse | unknown);
+export type AddConversationLabelError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RemoveConversationLabelData = {
     path: {
@@ -57071,7 +61142,7 @@ export type RemoveConversationLabelResponse = ({
     success?: boolean;
 });
 
-export type RemoveConversationLabelError = (ErrorResponse | unknown);
+export type RemoveConversationLabelError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type MarkConversationReadData = {
     body: {
@@ -57096,7 +61167,7 @@ export type MarkConversationReadResponse = ({
     markedCount?: number;
 });
 
-export type MarkConversationReadError = (ErrorResponse | unknown);
+export type MarkConversationReadError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type AddMessageReactionData = {
     body: {
@@ -57133,7 +61204,7 @@ export type AddMessageReactionResponse = ({
     platformMessageId?: string;
 });
 
-export type AddMessageReactionError = (unknown | ErrorResponse);
+export type AddMessageReactionError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RemoveMessageReactionData = {
     path: {
@@ -57166,7 +61237,7 @@ export type RemoveMessageReactionResponse = ({
     platformMessageId?: string;
 });
 
-export type RemoveMessageReactionError = (unknown | ErrorResponse);
+export type RemoveMessageReactionError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UploadMediaDirectData = {
     body: {
@@ -57200,7 +61271,7 @@ export type UploadMediaDirectResponse = ({
     size?: number;
 });
 
-export type UploadMediaDirectError = (unknown | ErrorResponse);
+export type UploadMediaDirectError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetMessengerMenuData = {
     path: {
@@ -57214,7 +61285,7 @@ export type GetMessengerMenuResponse = ({
     }>;
 });
 
-export type GetMessengerMenuError = (unknown | ErrorResponse);
+export type GetMessengerMenuError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SetMessengerMenuData = {
     body: {
@@ -57232,7 +61303,7 @@ export type SetMessengerMenuData = {
 
 export type SetMessengerMenuResponse = (unknown);
 
-export type SetMessengerMenuError = (unknown | ErrorResponse);
+export type SetMessengerMenuError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteMessengerMenuData = {
     path: {
@@ -57242,7 +61313,7 @@ export type DeleteMessengerMenuData = {
 
 export type DeleteMessengerMenuResponse = (unknown);
 
-export type DeleteMessengerMenuError = (ErrorResponse);
+export type DeleteMessengerMenuError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetMessengerGetStartedData = {
     path: {
@@ -57261,7 +61332,7 @@ export type GetMessengerGetStartedResponse = ({
 
 export type GetMessengerGetStartedError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SetMessengerGetStartedData = {
     body: {
@@ -57281,7 +61352,7 @@ export type SetMessengerGetStartedResponse = ({
 
 export type SetMessengerGetStartedError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteMessengerGetStartedData = {
     path: {
@@ -57295,7 +61366,7 @@ export type DeleteMessengerGetStartedResponse = ({
 
 export type DeleteMessengerGetStartedError = (ErrorResponse | {
     error?: string;
-} | unknown);
+} | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetMessengerGreetingData = {
     path: {
@@ -57309,7 +61380,7 @@ export type GetMessengerGreetingResponse = ({
 
 export type GetMessengerGreetingError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SetMessengerGreetingData = {
     body: {
@@ -57329,7 +61400,7 @@ export type SetMessengerGreetingResponse = ({
 
 export type SetMessengerGreetingError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteMessengerGreetingData = {
     path: {
@@ -57343,7 +61414,7 @@ export type DeleteMessengerGreetingResponse = ({
 
 export type DeleteMessengerGreetingError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetMessengerIceBreakersData = {
     path: {
@@ -57357,7 +61428,7 @@ export type GetMessengerIceBreakersResponse = ({
 
 export type GetMessengerIceBreakersError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SetMessengerIceBreakersData = {
     body: {
@@ -57377,7 +61448,7 @@ export type SetMessengerIceBreakersResponse = ({
 
 export type SetMessengerIceBreakersError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteMessengerIceBreakersData = {
     path: {
@@ -57391,7 +61462,7 @@ export type DeleteMessengerIceBreakersResponse = ({
 
 export type DeleteMessengerIceBreakersError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetInstagramIceBreakersData = {
     path: {
@@ -57405,7 +61476,7 @@ export type GetInstagramIceBreakersResponse = ({
     }>;
 });
 
-export type GetInstagramIceBreakersError = (unknown | ErrorResponse);
+export type GetInstagramIceBreakersError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SetInstagramIceBreakersData = {
     body: {
@@ -57421,7 +61492,7 @@ export type SetInstagramIceBreakersData = {
 
 export type SetInstagramIceBreakersResponse = (unknown);
 
-export type SetInstagramIceBreakersError = (unknown | ErrorResponse);
+export type SetInstagramIceBreakersError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteInstagramIceBreakersData = {
     path: {
@@ -57431,7 +61502,7 @@ export type DeleteInstagramIceBreakersData = {
 
 export type DeleteInstagramIceBreakersResponse = (unknown);
 
-export type DeleteInstagramIceBreakersError = (ErrorResponse);
+export type DeleteInstagramIceBreakersError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetTelegramCommandsData = {
     path: {
@@ -57446,7 +61517,7 @@ export type GetTelegramCommandsResponse = ({
     }>;
 });
 
-export type GetTelegramCommandsError = (unknown | ErrorResponse);
+export type GetTelegramCommandsError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SetTelegramCommandsData = {
     body: {
@@ -57468,7 +61539,7 @@ export type SetTelegramCommandsData = {
 
 export type SetTelegramCommandsResponse = (unknown);
 
-export type SetTelegramCommandsError = (unknown | ErrorResponse);
+export type SetTelegramCommandsError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteTelegramCommandsData = {
     path: {
@@ -57478,7 +61549,7 @@ export type DeleteTelegramCommandsData = {
 
 export type DeleteTelegramCommandsResponse = (unknown);
 
-export type DeleteTelegramCommandsError = (ErrorResponse);
+export type DeleteTelegramCommandsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWechatServerConfigData = {
     path: {
@@ -57497,7 +61568,7 @@ export type GetWechatServerConfigResponse = ({
 
 export type GetWechatServerConfigError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetMessageAttachmentData = {
     path: {
@@ -57538,7 +61609,7 @@ export type GetMessageAttachmentResponse = ({
     refreshed?: boolean;
 });
 
-export type GetMessageAttachmentError = (unknown | ErrorResponse);
+export type GetMessageAttachmentError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListInboxCommentsData = {
     query?: {
@@ -57668,7 +61739,7 @@ export type ListInboxCommentsResponse = ({
     };
 });
 
-export type ListInboxCommentsError = (ErrorResponse | unknown);
+export type ListInboxCommentsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetInboxPostCommentsData = {
     path: {
@@ -57955,7 +62026,7 @@ export type GetInboxPostCommentsResponse = ({
     };
 });
 
-export type GetInboxPostCommentsError = (unknown | ErrorResponse);
+export type GetInboxPostCommentsError = (unknown | ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ReplyToInboxPostData = {
     body: {
@@ -58053,7 +62124,7 @@ export type ReplyToInboxPostError = ({
         authorUrn?: string;
         mentions?: Array<LinkedInMentionIssue>;
     };
-} | ErrorResponse | unknown);
+} | ErrorResponse | unknown | (ErrorResponse | ApiKeyRateLimitError));
 
 export type DeleteInboxCommentData = {
     path: {
@@ -58080,7 +62151,7 @@ export type DeleteInboxCommentResponse = ({
 
 export type DeleteInboxCommentError = ({
     error?: string;
-} | ErrorResponse | unknown);
+} | ErrorResponse | unknown | (ErrorResponse | ApiKeyRateLimitError));
 
 export type EditInboxCommentData = {
     body: {
@@ -58109,7 +62180,7 @@ export type EditInboxCommentResponse = ({
     platform?: string;
 });
 
-export type EditInboxCommentError = (unknown | ErrorResponse);
+export type EditInboxCommentError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SetCommentModerationData = {
     body: {
@@ -58141,7 +62212,7 @@ export type SetCommentModerationResponse = ({
     success?: boolean;
 });
 
-export type SetCommentModerationError = (unknown | ErrorResponse);
+export type SetCommentModerationError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type HideInboxCommentData = {
     body: {
@@ -58163,7 +62234,7 @@ export type HideInboxCommentResponse = ({
     platform?: string;
 });
 
-export type HideInboxCommentError = (unknown | ErrorResponse);
+export type HideInboxCommentError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UnhideInboxCommentData = {
     path: {
@@ -58182,7 +62253,7 @@ export type UnhideInboxCommentResponse = ({
     platform?: string;
 });
 
-export type UnhideInboxCommentError = (unknown | ErrorResponse);
+export type UnhideInboxCommentError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type PinInboxCommentData = {
     body: {
@@ -58204,7 +62275,7 @@ export type PinInboxCommentResponse = ({
     platform?: string;
 });
 
-export type PinInboxCommentError = (ErrorResponse | unknown);
+export type PinInboxCommentError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UnpinInboxCommentData = {
     path: {
@@ -58223,7 +62294,7 @@ export type UnpinInboxCommentResponse = ({
     platform?: string;
 });
 
-export type UnpinInboxCommentError = (ErrorResponse | unknown);
+export type UnpinInboxCommentError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type LikeInboxCommentData = {
     body: {
@@ -58265,7 +62336,7 @@ export type LikeInboxCommentResponse = ({
     platform?: string;
 });
 
-export type LikeInboxCommentError = (unknown | ErrorResponse);
+export type LikeInboxCommentError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UnlikeInboxCommentData = {
     path: {
@@ -58288,7 +62359,7 @@ export type UnlikeInboxCommentResponse = ({
     platform?: string;
 });
 
-export type UnlikeInboxCommentError = (unknown | ErrorResponse);
+export type UnlikeInboxCommentError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type LikePostData = {
     body: {
@@ -58335,7 +62406,7 @@ export type LikePostResponse = ({
     reactionType?: string;
 });
 
-export type LikePostError = (ErrorResponse | unknown);
+export type LikePostError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UnlikePostData = {
     path: {
@@ -58363,7 +62434,7 @@ export type UnlikePostResponse = ({
     liked?: boolean;
 });
 
-export type UnlikePostError = (ErrorResponse | unknown);
+export type UnlikePostError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SendPrivateReplyToCommentData = {
     body: {
@@ -58460,7 +62531,7 @@ export type SendPrivateReplyToCommentResponse = ({
     platform?: 'instagram' | 'facebook';
 });
 
-export type SendPrivateReplyToCommentError = (ErrorResponse | unknown);
+export type SendPrivateReplyToCommentError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RetweetPostData = {
     body: {
@@ -58482,7 +62553,7 @@ export type RetweetPostResponse = ({
     platform?: string;
 });
 
-export type RetweetPostError = (unknown | ErrorResponse | BalanceRequiredError);
+export type RetweetPostError = (unknown | ErrorResponse | BalanceRequiredError | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UndoRetweetData = {
     query: {
@@ -58501,7 +62572,7 @@ export type UndoRetweetResponse = ({
     platform?: string;
 });
 
-export type UndoRetweetError = (unknown | ErrorResponse);
+export type UndoRetweetError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type BookmarkPostData = {
     body: {
@@ -58523,7 +62594,7 @@ export type BookmarkPostResponse = ({
     platform?: string;
 });
 
-export type BookmarkPostError = (unknown | ErrorResponse | BalanceRequiredError);
+export type BookmarkPostError = (unknown | ErrorResponse | BalanceRequiredError | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RemoveBookmarkData = {
     query: {
@@ -58542,7 +62613,7 @@ export type RemoveBookmarkResponse = ({
     platform?: string;
 });
 
-export type RemoveBookmarkError = (unknown | ErrorResponse);
+export type RemoveBookmarkError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type FollowUserData = {
     body: {
@@ -58568,7 +62639,7 @@ export type FollowUserResponse = ({
     platform?: string;
 });
 
-export type FollowUserError = (unknown | ErrorResponse | BalanceRequiredError);
+export type FollowUserError = (unknown | ErrorResponse | BalanceRequiredError | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UnfollowUserData = {
     query: {
@@ -58587,7 +62658,7 @@ export type UnfollowUserResponse = ({
     platform?: string;
 });
 
-export type UnfollowUserError = (unknown | ErrorResponse);
+export type UnfollowUserError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SearchTweetsData = {
     query: {
@@ -58664,7 +62735,7 @@ export type SearchTweetsResponse = ({
     };
 });
 
-export type SearchTweetsError = (unknown | ErrorResponse);
+export type SearchTweetsError = (unknown | ErrorResponse | ApiKeyRateLimitError);
 
 export type GetTweetData = {
     query: {
@@ -58711,7 +62782,7 @@ export type GetTweetResponse = ({
     };
 });
 
-export type GetTweetError = (unknown | ErrorResponse);
+export type GetTweetError = (unknown | ErrorResponse | ApiKeyRateLimitError);
 
 export type ListInboxMentionsData = {
     query?: {
@@ -58805,7 +62876,7 @@ export type ListInboxMentionsResponse = ({
     };
 });
 
-export type ListInboxMentionsError = (ErrorResponse | unknown);
+export type ListInboxMentionsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ReplyToMentionData = {
     body: {
@@ -58836,7 +62907,7 @@ export type ReplyToMentionResponse = ({
     id?: string;
 });
 
-export type ReplyToMentionError = (unknown | ErrorResponse);
+export type ReplyToMentionError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListInboxReviewsData = {
     query?: {
@@ -59018,7 +63089,7 @@ export type ListInboxReviewsResponse = ({
     };
 });
 
-export type ListInboxReviewsError = (ErrorResponse | unknown);
+export type ListInboxReviewsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ReplyToInboxReviewData = {
     body: {
@@ -59065,7 +63136,7 @@ export type ReplyToInboxReviewResponse = ({
     platform?: string;
 });
 
-export type ReplyToInboxReviewError = (ErrorResponse | unknown);
+export type ReplyToInboxReviewError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteInboxReviewReplyData = {
     body: {
@@ -59082,7 +63153,7 @@ export type DeleteInboxReviewReplyResponse = ({
     platform?: string;
 });
 
-export type DeleteInboxReviewReplyError = (ErrorResponse | unknown);
+export type DeleteInboxReviewReplyError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWhatsAppTemplatesData = {
     query: {
@@ -59123,7 +63194,7 @@ export type GetWhatsAppTemplatesResponse = ({
     }>;
 });
 
-export type GetWhatsAppTemplatesError = (unknown | ErrorResponse);
+export type GetWhatsAppTemplatesError = (unknown | ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type CreateWhatsAppTemplateData = {
     body: {
@@ -59211,7 +63282,7 @@ export type CreateWhatsAppTemplateResponse = ({
     };
 });
 
-export type CreateWhatsAppTemplateError = (unknown | ErrorResponse);
+export type CreateWhatsAppTemplateError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWhatsAppTemplateData = {
     path: {
@@ -59274,7 +63345,7 @@ export type GetWhatsAppTemplateError = (ErrorResponse | unknown | {
     details?: {
         languages?: Array<(string)>;
     };
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateWhatsAppTemplateData = {
     body: {
@@ -59339,7 +63410,7 @@ export type UpdateWhatsAppTemplateError = (ErrorResponse | unknown | {
     details?: {
         languages?: Array<(string)>;
     };
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteWhatsAppTemplateData = {
     path: {
@@ -59381,7 +63452,7 @@ export type DeleteWhatsAppTemplateError = (ErrorResponse | unknown | {
     details?: {
         languages?: Array<(string)>;
     };
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWhatsAppTemplateByIdData = {
     path: {
@@ -59432,7 +63503,7 @@ export type GetWhatsAppTemplateByIdResponse = ({
     };
 });
 
-export type GetWhatsAppTemplateByIdError = (ErrorResponse | unknown);
+export type GetWhatsAppTemplateByIdError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateWhatsAppTemplateByIdData = {
     body: {
@@ -59481,7 +63552,7 @@ export type UpdateWhatsAppTemplateByIdResponse = ({
     };
 });
 
-export type UpdateWhatsAppTemplateByIdError = (ErrorResponse | unknown);
+export type UpdateWhatsAppTemplateByIdError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteWhatsAppTemplateByIdData = {
     path: {
@@ -59505,7 +63576,7 @@ export type DeleteWhatsAppTemplateByIdResponse = ({
     message?: string;
 });
 
-export type DeleteWhatsAppTemplateByIdError = (ErrorResponse | unknown);
+export type DeleteWhatsAppTemplateByIdError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWhatsAppCallingConfigData = {
     query: {
@@ -59553,7 +63624,7 @@ export type GetWhatsAppCallingConfigResponse = ({
     forwardCallerId?: 'business' | 'caller';
 });
 
-export type GetWhatsAppCallingConfigError = (ErrorResponse | unknown);
+export type GetWhatsAppCallingConfigError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type EnableWhatsAppCallingLegacyData = {
     body: {
@@ -59597,7 +63668,7 @@ export type EnableWhatsAppCallingLegacyResponse = ({
     callerIdMode?: 'business' | 'platform';
 });
 
-export type EnableWhatsAppCallingLegacyError = (unknown | ErrorResponse);
+export type EnableWhatsAppCallingLegacyError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateWhatsAppCallingLegacyData = {
     body: {
@@ -59623,7 +63694,7 @@ export type UpdateWhatsAppCallingLegacyData = {
 
 export type UpdateWhatsAppCallingLegacyResponse = (unknown);
 
-export type UpdateWhatsAppCallingLegacyError = (unknown | ErrorResponse);
+export type UpdateWhatsAppCallingLegacyError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DisableWhatsAppCallingLegacyData = {
     path: {
@@ -59636,7 +63707,7 @@ export type DisableWhatsAppCallingLegacyData = {
 
 export type DisableWhatsAppCallingLegacyResponse = (unknown);
 
-export type DisableWhatsAppCallingLegacyError = (unknown | ErrorResponse);
+export type DisableWhatsAppCallingLegacyError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWhatsAppCallPermissionsData = {
     query: {
@@ -59662,7 +63733,7 @@ export type GetWhatsAppCallPermissionsResponse = ({
     }>;
 });
 
-export type GetWhatsAppCallPermissionsError = (ErrorResponse | unknown);
+export type GetWhatsAppCallPermissionsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type InitiateWhatsAppCallData = {
     body: {
@@ -59728,7 +63799,7 @@ export type InitiateWhatsAppCallResponse = ({
     recordingEnabled?: boolean;
 });
 
-export type InitiateWhatsAppCallError = (ErrorResponse | BalanceRequiredError | unknown);
+export type InitiateWhatsAppCallError = (ErrorResponse | BalanceRequiredError | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListWhatsAppCallsData = {
     query: {
@@ -59755,7 +63826,10 @@ export type ListWhatsAppCallsResponse = ({
         startedAt?: string;
         endedAt?: string;
         durationSeconds?: number;
-        endReason?: 'hangup' | 'no_answer' | 'rejected' | 'error';
+        /**
+         * Why the call ended. `rejected`: the other party declined or was busy. `meta_rejected`: WhatsApp refused to place an outbound WhatsApp call before the person was rung, usually because they have not allowed calls from your business or the number cannot take business calls.
+         */
+        endReason?: 'hangup' | 'no_answer' | 'rejected' | 'meta_rejected' | 'error';
         recordingUrl?: string;
         billing?: {
             /**
@@ -59781,7 +63855,7 @@ export type ListWhatsAppCallsResponse = ({
     nextCursor?: (string) | null;
 });
 
-export type ListWhatsAppCallsError = (ErrorResponse);
+export type ListWhatsAppCallsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWhatsAppCallData = {
     path: {
@@ -59798,7 +63872,7 @@ export type GetWhatsAppCallResponse = ({
     };
 });
 
-export type GetWhatsAppCallError = (ErrorResponse | unknown);
+export type GetWhatsAppCallError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWhatsAppCallRecordingData = {
     path: {
@@ -59821,7 +63895,7 @@ export type GetWhatsAppCallRecordingResponse = ({
     contentNotRetained?: boolean;
 });
 
-export type GetWhatsAppCallRecordingError = (unknown | ErrorResponse);
+export type GetWhatsAppCallRecordingError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWhatsAppCallEstimateData = {
     query: {
@@ -59854,7 +63928,7 @@ export type GetWhatsAppCallEstimateResponse = ({
     };
 });
 
-export type GetWhatsAppCallEstimateError = (ErrorResponse);
+export type GetWhatsAppCallEstimateError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListCallsData = {
     query?: {
@@ -59890,7 +63964,7 @@ export type ListCallsResponse = ({
     nextCursor?: (string) | null;
 });
 
-export type ListCallsError = (ErrorResponse);
+export type ListCallsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetCallData = {
     path: {
@@ -59907,7 +63981,7 @@ export type GetCallResponse = ({
 });
 });
 
-export type GetCallError = (ErrorResponse | unknown);
+export type GetCallError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetCallRecordingData = {
     path: {
@@ -59929,7 +64003,7 @@ export type GetCallRecordingResponse = ({
     contentNotRetained?: boolean;
 });
 
-export type GetCallRecordingError = (unknown | ErrorResponse);
+export type GetCallRecordingError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateVoiceCallData = {
     body: {
@@ -60009,7 +64083,7 @@ export type CreateVoiceCallResponse = ({
     transcriptionLanguage?: 'auto' | 'en' | 'es';
 });
 
-export type CreateVoiceCallError = (ErrorResponse | BalanceRequiredError | unknown);
+export type CreateVoiceCallError = (ErrorResponse | BalanceRequiredError | unknown | ApiKeyRateLimitError);
 
 export type ListVoiceCallsData = {
     query?: {
@@ -60037,7 +64111,7 @@ export type ListVoiceCallsResponse = ({
     nextCursor?: (string) | null;
 });
 
-export type ListVoiceCallsError = (unknown | ErrorResponse);
+export type ListVoiceCallsError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetVoiceCallData = {
     path: {
@@ -60049,7 +64123,7 @@ export type GetVoiceCallResponse = ({
     call?: CallRecord;
 });
 
-export type GetVoiceCallError = (ErrorResponse | unknown);
+export type GetVoiceCallError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type EndVoiceCallData = {
     path: {
@@ -60066,7 +64140,7 @@ export type EndVoiceCallResponse = ({
     status?: string;
 });
 
-export type EndVoiceCallError = (ErrorResponse | unknown);
+export type EndVoiceCallError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetVoiceCallRecordingData = {
     path: {
@@ -60088,7 +64162,7 @@ export type GetVoiceCallRecordingResponse = ({
     contentNotRetained?: boolean;
 });
 
-export type GetVoiceCallRecordingError = (unknown | ErrorResponse);
+export type GetVoiceCallRecordingError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type TransferVoiceCallData = {
     body: {
@@ -60112,7 +64186,7 @@ export type TransferVoiceCallResponse = ({
     transferredTo?: string;
 });
 
-export type TransferVoiceCallError = (ErrorResponse | unknown);
+export type TransferVoiceCallError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetVoiceCallEstimateData = {
     query: {
@@ -60246,7 +64320,7 @@ export type GetVoiceCallEstimateResponse = ({
 
 export type GetVoiceCallEstimateError = (ErrorResponse | {
     error?: string;
-} | unknown);
+} | (ApiKeyRateLimitError | ErrorResponse) | unknown);
 
 export type CreateVoiceWebSessionResponse = ({
     success?: boolean;
@@ -60262,7 +64336,7 @@ export type CreateVoiceWebSessionResponse = ({
     sdk?: string;
 });
 
-export type CreateVoiceWebSessionError = (ErrorResponse | unknown);
+export type CreateVoiceWebSessionError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse) | unknown);
 
 export type CreateVoiceWebInboundSessionData = {
     body?: {
@@ -60284,7 +64358,7 @@ export type CreateVoiceWebInboundSessionResponse = ({
 
 export type CreateVoiceWebInboundSessionError = (ErrorResponse | unknown | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DialVoiceWebCallData = {
     body: {
@@ -60319,13 +64393,13 @@ export type DialVoiceWebCallResponse = ({
     recordingEnabled?: boolean;
 });
 
-export type DialVoiceWebCallError = (ErrorResponse | BalanceRequiredError | unknown);
+export type DialVoiceWebCallError = (ErrorResponse | BalanceRequiredError | unknown | ApiKeyRateLimitError);
 
 export type ListImessageSendersResponse = ({
     senders?: Array<ImessageSender>;
 });
 
-export type ListImessageSendersError = (ErrorResponse);
+export type ListImessageSendersError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RegisterImessageSenderData = {
     body: {
@@ -60350,7 +64424,7 @@ export type RegisterImessageSenderResponse = ({
     account?: ImessageSender;
 });
 
-export type RegisterImessageSenderError = (ErrorResponse | unknown);
+export type RegisterImessageSenderError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListImessageSenderOrdersData = {
     query?: {
@@ -60362,7 +64436,7 @@ export type ListImessageSenderOrdersResponse = ({
     senders?: Array<ImessageSenderLifecycle>;
 });
 
-export type ListImessageSenderOrdersError = (ErrorResponse);
+export type ListImessageSenderOrdersError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type OrderImessageSenderData = {
     body: {
@@ -60409,7 +64483,7 @@ export type OrderImessageSenderResponse = ({
     sender?: ImessageSenderLifecycle;
 });
 
-export type OrderImessageSenderError = (ErrorResponse | unknown);
+export type OrderImessageSenderError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetImessageSenderData = {
     path: {
@@ -60433,7 +64507,7 @@ export type GetImessageSenderResponse = ({
     imessageLink?: (string) | null;
 });
 
-export type GetImessageSenderError = (ErrorResponse | unknown);
+export type GetImessageSenderError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateImessageSenderData = {
     body: {
@@ -60461,7 +64535,7 @@ export type UpdateImessageSenderResponse = ({
     sender?: ImessageSenderLifecycle;
 });
 
-export type UpdateImessageSenderError = (ErrorResponse | unknown);
+export type UpdateImessageSenderError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CancelImessageSenderData = {
     path: {
@@ -60474,7 +64548,7 @@ export type CancelImessageSenderResponse = ({
     sender?: ImessageSenderLifecycle;
 });
 
-export type CancelImessageSenderError = (ErrorResponse | unknown);
+export type CancelImessageSenderError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListImessageAudienceData = {
     query?: {
@@ -60499,7 +64573,7 @@ export type ListImessageAudienceResponse = ({
     skip?: number;
 });
 
-export type ListImessageAudienceError = (ErrorResponse);
+export type ListImessageAudienceError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListImessageSandboxContactsResponse = ({
     sandbox?: {
@@ -60516,7 +64590,7 @@ export type ListImessageSandboxContactsResponse = ({
     contacts?: Array<ImessageSandboxContact>;
 });
 
-export type ListImessageSandboxContactsError = (ErrorResponse | unknown);
+export type ListImessageSandboxContactsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type AddImessageSandboxContactData = {
     body: {
@@ -60531,7 +64605,7 @@ export type AddImessageSandboxContactResponse = ({
     contact?: ImessageSandboxContact;
 });
 
-export type AddImessageSandboxContactError = (ErrorResponse | unknown);
+export type AddImessageSandboxContactError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RemoveImessageSandboxContactData = {
     path: {
@@ -60543,7 +64617,7 @@ export type RemoveImessageSandboxContactResponse = ({
     success?: boolean;
 });
 
-export type RemoveImessageSandboxContactError = (ErrorResponse | unknown);
+export type RemoveImessageSandboxContactError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SetImessageSubscriptionData = {
     body: {
@@ -60559,7 +64633,7 @@ export type SetImessageSubscriptionResponse = ({
     subscribed?: boolean;
 });
 
-export type SetImessageSubscriptionError = (ErrorResponse | unknown);
+export type SetImessageSubscriptionError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateImessageOptInLinkData = {
     body: {
@@ -60603,7 +64677,7 @@ export type CreateImessageOptInLinkResponse = ({
     };
 });
 
-export type CreateImessageOptInLinkError = (ErrorResponse | unknown);
+export type CreateImessageOptInLinkError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListImessageAvailableNumbersData = {
     query?: {
@@ -60630,7 +64704,7 @@ export type ListImessageAvailableNumbersResponse = ({
     region?: (string) | null;
 });
 
-export type ListImessageAvailableNumbersError = (ErrorResponse | unknown);
+export type ListImessageAvailableNumbersError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse) | unknown);
 
 export type ReserveImessageAvailableNumberData = {
     path: {
@@ -60644,7 +64718,7 @@ export type ReserveImessageAvailableNumberResponse = ({
     expiresInSeconds?: number;
 });
 
-export type ReserveImessageAvailableNumberError = (ErrorResponse | unknown);
+export type ReserveImessageAvailableNumberError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateImessageGroupData = {
     body: {
@@ -60676,7 +64750,7 @@ export type CreateImessageGroupResponse = ({
     requestId?: string;
 });
 
-export type CreateImessageGroupError = (ErrorResponse | unknown);
+export type CreateImessageGroupError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetImessageGroupData = {
     path: {
@@ -60705,7 +64779,7 @@ export type GetImessageGroupResponse = ({
     };
 });
 
-export type GetImessageGroupError = (unknown | ErrorResponse);
+export type GetImessageGroupError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateImessageGroupData = {
     body: {
@@ -60726,7 +64800,7 @@ export type UpdateImessageGroupResponse = ({
     conversationId?: string;
 });
 
-export type UpdateImessageGroupError = (unknown | ErrorResponse);
+export type UpdateImessageGroupError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type AddImessageGroupParticipantData = {
     body: {
@@ -60747,7 +64821,7 @@ export type AddImessageGroupParticipantResponse = ({
     contact?: string;
 });
 
-export type AddImessageGroupParticipantError = (unknown | ErrorResponse);
+export type AddImessageGroupParticipantError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RemoveImessageGroupParticipantData = {
     path: {
@@ -60768,7 +64842,7 @@ export type RemoveImessageGroupParticipantResponse = ({
     contact?: string;
 });
 
-export type RemoveImessageGroupParticipantError = (unknown | ErrorResponse);
+export type RemoveImessageGroupParticipantError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SendSmsData = {
     body: {
@@ -60822,13 +64896,13 @@ export type SendSmsResponse = ({
     status?: 'sent';
 });
 
-export type SendSmsError = (ErrorResponse | unknown);
+export type SendSmsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListRcsBrandsResponse = ({
     brands?: Array<RcsBrand>;
 });
 
-export type ListRcsBrandsError = (ErrorResponse | unknown);
+export type ListRcsBrandsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListRcsAgentsData = {
     query?: {
@@ -60843,7 +64917,7 @@ export type ListRcsAgentsResponse = ({
     agents?: Array<RcsAgent>;
 });
 
-export type ListRcsAgentsError = (ErrorResponse | unknown);
+export type ListRcsAgentsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateRcsAgentData = {
     body: {
@@ -60882,7 +64956,7 @@ export type CreateRcsAgentResponse = ({
     agent?: RcsAgent;
 });
 
-export type CreateRcsAgentError = (ErrorResponse | unknown);
+export type CreateRcsAgentError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetRcsAgentData = {
     path: {
@@ -60894,7 +64968,7 @@ export type GetRcsAgentResponse = ({
     agent?: RcsAgent;
 });
 
-export type GetRcsAgentError = (ErrorResponse | unknown);
+export type GetRcsAgentError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateRcsAgentData = {
     body: {
@@ -60913,7 +64987,7 @@ export type UpdateRcsAgentResponse = ({
     agent?: RcsAgent;
 });
 
-export type UpdateRcsAgentError = (ErrorResponse | unknown);
+export type UpdateRcsAgentError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeactivateRcsAgentData = {
     path: {
@@ -60925,7 +64999,7 @@ export type DeactivateRcsAgentResponse = ({
     agent?: RcsAgent;
 });
 
-export type DeactivateRcsAgentError = (ErrorResponse | unknown);
+export type DeactivateRcsAgentError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RequestRcsAgentLaunchData = {
     body: RcsLaunchRequest;
@@ -60938,7 +65012,7 @@ export type RequestRcsAgentLaunchResponse = ({
     agent?: RcsAgent;
 });
 
-export type RequestRcsAgentLaunchError = (ErrorResponse | unknown);
+export type RequestRcsAgentLaunchError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListRcsTestDevicesData = {
     path: {
@@ -60950,7 +65024,7 @@ export type ListRcsTestDevicesResponse = ({
     testDevices?: Array<RcsTestDevice>;
 });
 
-export type ListRcsTestDevicesError = (ErrorResponse | unknown);
+export type ListRcsTestDevicesError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type AddRcsTestDeviceData = {
     body: {
@@ -60968,7 +65042,7 @@ export type AddRcsTestDeviceResponse = ({
     testDevice?: RcsTestDevice;
 });
 
-export type AddRcsTestDeviceError = (unknown | ErrorResponse);
+export type AddRcsTestDeviceError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RemoveRcsTestDeviceData = {
     path: {
@@ -60981,7 +65055,7 @@ export type RemoveRcsTestDeviceResponse = ({
     success?: boolean;
 });
 
-export type RemoveRcsTestDeviceError = (ErrorResponse | unknown);
+export type RemoveRcsTestDeviceError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UploadRcsAssetData = {
     body: {
@@ -60997,7 +65071,7 @@ export type UploadRcsAssetResponse = ({
     url?: string;
 });
 
-export type UploadRcsAssetError = (ErrorResponse | unknown);
+export type UploadRcsAssetError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SendRcsMessageData = {
     body: {
@@ -61040,7 +65114,7 @@ export type SendRcsMessageResponse = ({
     status?: 'sent';
 });
 
-export type SendRcsMessageError = (ErrorResponse | unknown);
+export type SendRcsMessageError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetRcsCapabilitiesData = {
     query: {
@@ -61056,7 +65130,7 @@ export type GetRcsCapabilitiesResponse = ({
     capabilities?: Array<RcsCapability>;
 });
 
-export type GetRcsCapabilitiesError = (ErrorResponse | unknown);
+export type GetRcsCapabilitiesError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type LookupSmsNumberData = {
     query: {
@@ -61077,7 +65151,7 @@ export type LookupSmsNumberResponse = ({
     smsReachable?: boolean;
 });
 
-export type LookupSmsNumberError = (ErrorResponse | unknown);
+export type LookupSmsNumberError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse) | unknown);
 
 export type ListSmsOptOutsData = {
     query?: {
@@ -61106,7 +65180,7 @@ export type ListSmsOptOutsResponse = ({
     count?: number;
 });
 
-export type ListSmsOptOutsError = (ErrorResponse);
+export type ListSmsOptOutsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateSmsOptOutData = {
     body: SmsOptOutRequest;
@@ -61127,7 +65201,7 @@ export type CreateSmsOptOutResponse = ({
 
 export type CreateSmsOptOutError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteSmsOptOutData = {
     body: SmsOptOutRequest;
@@ -61144,7 +65218,7 @@ export type DeleteSmsOptOutResponse = ({
 
 export type DeleteSmsOptOutError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateSmsSenderIdData = {
     body: {
@@ -61164,7 +65238,7 @@ export type CreateSmsSenderIdResponse = ({
     isActive?: boolean;
 });
 
-export type CreateSmsSenderIdError = (ErrorResponse | unknown);
+export type CreateSmsSenderIdError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListSmsSenderIdsResponse = ({
     senderIds?: Array<{
@@ -61200,7 +65274,7 @@ export type ListSmsSenderIdsResponse = ({
     };
 });
 
-export type ListSmsSenderIdsError = (ErrorResponse);
+export type ListSmsSenderIdsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RequestSmsSenderIdLimitIncreaseData = {
     body: {
@@ -61220,7 +65294,7 @@ export type RequestSmsSenderIdLimitIncreaseResponse = ({
     requestedCap?: number;
 });
 
-export type RequestSmsSenderIdLimitIncreaseError = (ErrorResponse | unknown);
+export type RequestSmsSenderIdLimitIncreaseError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteSmsSenderIdData = {
     path: {
@@ -61235,7 +65309,7 @@ export type DeleteSmsSenderIdResponse = ({
     deleted?: boolean;
 });
 
-export type DeleteSmsSenderIdError = (ErrorResponse | unknown);
+export type DeleteSmsSenderIdError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateBrandedCallingEnterpriseData = {
     body: {
@@ -61288,13 +65362,13 @@ export type CreateBrandedCallingEnterpriseData = {
 
 export type CreateBrandedCallingEnterpriseResponse = (BrandedCallingEnterprise);
 
-export type CreateBrandedCallingEnterpriseError = (ErrorResponse | unknown);
+export type CreateBrandedCallingEnterpriseError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListBrandedCallingEnterprisesResponse = ({
     enterprises?: Array<BrandedCallingEnterprise>;
 });
 
-export type ListBrandedCallingEnterprisesError = (ErrorResponse);
+export type ListBrandedCallingEnterprisesError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetBrandedCallingEnterpriseData = {
     path: {
@@ -61304,7 +65378,7 @@ export type GetBrandedCallingEnterpriseData = {
 
 export type GetBrandedCallingEnterpriseResponse = (BrandedCallingEnterprise);
 
-export type GetBrandedCallingEnterpriseError = (ErrorResponse | unknown);
+export type GetBrandedCallingEnterpriseError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteBrandedCallingEnterpriseData = {
     path: {
@@ -61316,7 +65390,7 @@ export type DeleteBrandedCallingEnterpriseResponse = ({
     status?: 'deleted';
 });
 
-export type DeleteBrandedCallingEnterpriseError = (ErrorResponse | unknown);
+export type DeleteBrandedCallingEnterpriseError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ShareBrandedCallingIdentityFormData = {
     body?: {
@@ -61336,13 +65410,13 @@ export type ShareBrandedCallingIdentityFormResponse = ({
     expiresAt?: string;
 });
 
-export type ShareBrandedCallingIdentityFormError = (ErrorResponse | BalanceRequiredError | unknown);
+export type ShareBrandedCallingIdentityFormError = (ErrorResponse | BalanceRequiredError | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListBrandedCallingCallReasonsResponse = ({
     callReasons?: Array<(string)>;
 });
 
-export type ListBrandedCallingCallReasonsError = (ErrorResponse);
+export type ListBrandedCallingCallReasonsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateBrandedCallingIdentityData = {
     body: {
@@ -61393,13 +65467,13 @@ export type CreateBrandedCallingIdentityData = {
 
 export type CreateBrandedCallingIdentityResponse = (BrandedCallingIdentity);
 
-export type CreateBrandedCallingIdentityError = (ErrorResponse | BalanceRequiredError | unknown);
+export type CreateBrandedCallingIdentityError = (ErrorResponse | BalanceRequiredError | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListBrandedCallingIdentitiesResponse = ({
     identities?: Array<BrandedCallingIdentity>;
 });
 
-export type ListBrandedCallingIdentitiesError = (ErrorResponse);
+export type ListBrandedCallingIdentitiesError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type PreflightBrandedCallingIdentityData = {
     body: {
@@ -61431,7 +65505,7 @@ export type PreflightBrandedCallingIdentityResponse = ({
     }>;
 });
 
-export type PreflightBrandedCallingIdentityError = (ErrorResponse | unknown);
+export type PreflightBrandedCallingIdentityError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetBrandedCallingIdentityData = {
     path: {
@@ -61441,7 +65515,7 @@ export type GetBrandedCallingIdentityData = {
 
 export type GetBrandedCallingIdentityResponse = (BrandedCallingIdentity);
 
-export type GetBrandedCallingIdentityError = (ErrorResponse | unknown);
+export type GetBrandedCallingIdentityError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateBrandedCallingIdentityData = {
     body: {
@@ -61489,7 +65563,7 @@ export type UpdateBrandedCallingIdentityData = {
 
 export type UpdateBrandedCallingIdentityResponse = (BrandedCallingIdentity);
 
-export type UpdateBrandedCallingIdentityError = (ErrorResponse | unknown);
+export type UpdateBrandedCallingIdentityError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteBrandedCallingIdentityData = {
     path: {
@@ -61501,7 +65575,7 @@ export type DeleteBrandedCallingIdentityResponse = ({
     status?: 'deleted';
 });
 
-export type DeleteBrandedCallingIdentityError = (ErrorResponse | unknown);
+export type DeleteBrandedCallingIdentityError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ResendBrandedCallingAuthorizerCodeData = {
     path: {
@@ -61513,7 +65587,7 @@ export type ResendBrandedCallingAuthorizerCodeResponse = ({
     status?: 'sent';
 });
 
-export type ResendBrandedCallingAuthorizerCodeError = (ErrorResponse | unknown);
+export type ResendBrandedCallingAuthorizerCodeError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ConfirmBrandedCallingAuthorizerEmailData = {
     body: {
@@ -61526,7 +65600,7 @@ export type ConfirmBrandedCallingAuthorizerEmailData = {
 
 export type ConfirmBrandedCallingAuthorizerEmailResponse = (BrandedCallingIdentity);
 
-export type ConfirmBrandedCallingAuthorizerEmailError = (unknown | ErrorResponse);
+export type ConfirmBrandedCallingAuthorizerEmailError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListBrandedCallingIdentityNumbersData = {
     path: {
@@ -61538,7 +65612,7 @@ export type ListBrandedCallingIdentityNumbersResponse = ({
     numbers?: Array<BrandedCallingIdentityNumber>;
 });
 
-export type ListBrandedCallingIdentityNumbersError = (ErrorResponse | unknown);
+export type ListBrandedCallingIdentityNumbersError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type AttachBrandedCallingNumbersData = {
     body: {
@@ -61566,7 +65640,7 @@ export type AttachBrandedCallingNumbersResponse = ({
     numbers?: Array<BrandedCallingIdentityNumber>;
 });
 
-export type AttachBrandedCallingNumbersError = (ErrorResponse | unknown);
+export type AttachBrandedCallingNumbersError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DetachBrandedCallingNumbersData = {
     body: {
@@ -61584,7 +65658,7 @@ export type DetachBrandedCallingNumbersResponse = ({
     removed?: Array<(string)>;
 });
 
-export type DetachBrandedCallingNumbersError = (ErrorResponse | unknown);
+export type DetachBrandedCallingNumbersError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type StartSmsRegistrationData = {
     body: {
@@ -61755,7 +65829,7 @@ export type StartSmsRegistrationResponse = ({
     awaitingOtp?: boolean;
 });
 
-export type StartSmsRegistrationError = (ErrorResponse | BalanceRequiredError | unknown);
+export type StartSmsRegistrationError = (ErrorResponse | BalanceRequiredError | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListSmsRegistrationsData = {
     query?: {
@@ -61841,7 +65915,7 @@ export type ListSmsRegistrationsResponse = ({
     }>;
 });
 
-export type ListSmsRegistrationsError = (ErrorResponse | unknown);
+export type ListSmsRegistrationsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type PreflightSmsRegistrationData = {
     body: {
@@ -61894,7 +65968,7 @@ export type PreflightSmsRegistrationResponse = ({
     aiUnavailable?: boolean;
 });
 
-export type PreflightSmsRegistrationError = (ErrorResponse);
+export type PreflightSmsRegistrationError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeactivateSmsRegistrationData = {
     path: {
@@ -61906,7 +65980,7 @@ export type DeactivateSmsRegistrationResponse = ({
     status?: 'deactivated';
 });
 
-export type DeactivateSmsRegistrationError = (ErrorResponse | unknown);
+export type DeactivateSmsRegistrationError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetSmsRegistrationData = {
     path: {
@@ -61947,7 +66021,7 @@ export type GetSmsRegistrationResponse = ({
     };
 });
 
-export type GetSmsRegistrationError = (ErrorResponse | unknown);
+export type GetSmsRegistrationError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type VerifySmsRegistrationOtpData = {
     body: {
@@ -61962,7 +66036,7 @@ export type VerifySmsRegistrationOtpResponse = ({
     verified?: boolean;
 });
 
-export type VerifySmsRegistrationOtpError = (ErrorResponse | unknown);
+export type VerifySmsRegistrationOtpError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ResendSmsRegistrationOtpData = {
     path: {
@@ -61974,7 +66048,7 @@ export type ResendSmsRegistrationOtpResponse = ({
     sent?: boolean;
 });
 
-export type ResendSmsRegistrationOtpError = (unknown | ErrorResponse);
+export type ResendSmsRegistrationOtpError = (unknown | ErrorResponse | ApiKeyRateLimitError);
 
 export type AppealSmsRegistrationData = {
     body: {
@@ -61998,7 +66072,7 @@ export type AppealSmsRegistrationResponse = ({
     status?: 'pending';
 });
 
-export type AppealSmsRegistrationError = (unknown | ErrorResponse);
+export type AppealSmsRegistrationError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RespondToSmsRegistrationReviewData = {
     body: {
@@ -62045,7 +66119,7 @@ export type RespondToSmsRegistrationReviewResponse = ({
     status?: 'requested' | 'rejected';
 });
 
-export type RespondToSmsRegistrationReviewError = (ErrorResponse | unknown);
+export type RespondToSmsRegistrationReviewError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UploadSmsOptInProofFileData = {
     body: {
@@ -62063,7 +66137,7 @@ export type UploadSmsOptInProofFileResponse = ({
     url?: string;
 });
 
-export type UploadSmsOptInProofFileError = (ErrorResponse | unknown);
+export type UploadSmsOptInProofFileError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UploadSmsOptInProofData = {
     body: {
@@ -62084,7 +66158,7 @@ export type UploadSmsOptInProofResponse = ({
     url?: string;
 });
 
-export type UploadSmsOptInProofError = (ErrorResponse | unknown);
+export type UploadSmsOptInProofError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ShareSmsRegistrationData = {
     body: {
@@ -62100,7 +66174,7 @@ export type ShareSmsRegistrationResponse = ({
     expiresAt?: string;
 });
 
-export type ShareSmsRegistrationError = (ErrorResponse | unknown);
+export type ShareSmsRegistrationError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWhatsAppLibraryTemplateData = {
     query: {
@@ -62137,7 +66211,7 @@ export type GetWhatsAppLibraryTemplateResponse = ({
     } | null;
 });
 
-export type GetWhatsAppLibraryTemplateError = (unknown | ErrorResponse);
+export type GetWhatsAppLibraryTemplateError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListWhatsAppCatalogsData = {
     query: {
@@ -62146,7 +66220,7 @@ export type ListWhatsAppCatalogsData = {
          */
         accountId: string;
         /**
-         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own
+         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet
          */
         catalogAccountId?: string;
     };
@@ -62160,7 +66234,7 @@ export type ListWhatsAppCatalogsResponse = ({
     }>;
 });
 
-export type ListWhatsAppCatalogsError = (ErrorResponse);
+export type ListWhatsAppCatalogsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type LinkWhatsAppCatalogData = {
     body: {
@@ -62187,7 +66261,7 @@ export type LinkWhatsAppCatalogResponse = ({
     }>;
 });
 
-export type LinkWhatsAppCatalogError = (ErrorResponse);
+export type LinkWhatsAppCatalogError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UnlinkWhatsAppCatalogData = {
     query: {
@@ -62196,7 +66270,7 @@ export type UnlinkWhatsAppCatalogData = {
          */
         accountId: string;
         /**
-         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own
+         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet
          */
         catalogAccountId?: string;
         /**
@@ -62212,7 +66286,7 @@ export type UnlinkWhatsAppCatalogResponse = ({
     catalogId?: string;
 });
 
-export type UnlinkWhatsAppCatalogError = (ErrorResponse);
+export type UnlinkWhatsAppCatalogError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWhatsAppCommerceSettingsData = {
     query: {
@@ -62221,7 +66295,7 @@ export type GetWhatsAppCommerceSettingsData = {
          */
         accountId: string;
         /**
-         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own
+         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet
          */
         catalogAccountId?: string;
     };
@@ -62231,7 +66305,7 @@ export type GetWhatsAppCommerceSettingsResponse = ({
     settings?: WhatsAppCommerceSettings;
 });
 
-export type GetWhatsAppCommerceSettingsError = (ErrorResponse);
+export type GetWhatsAppCommerceSettingsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateWhatsAppCommerceSettingsData = {
     body: {
@@ -62249,7 +66323,7 @@ export type UpdateWhatsAppCommerceSettingsResponse = ({
     settings?: WhatsAppCommerceSettings;
 });
 
-export type UpdateWhatsAppCommerceSettingsError = (ErrorResponse);
+export type UpdateWhatsAppCommerceSettingsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWhatsAppConversationalAutomationData = {
     query: {
@@ -62266,7 +66340,7 @@ export type GetWhatsAppConversationalAutomationResponse = ({
 
 export type GetWhatsAppConversationalAutomationError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SetWhatsAppConversationalAutomationData = {
     body: ({
@@ -62283,7 +66357,7 @@ export type SetWhatsAppConversationalAutomationResponse = ({
 
 export type SetWhatsAppConversationalAutomationError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteWhatsAppConversationalAutomationData = {
     query: {
@@ -62300,7 +66374,7 @@ export type DeleteWhatsAppConversationalAutomationResponse = ({
 
 export type DeleteWhatsAppConversationalAutomationError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWhatsAppBusinessProfileData = {
     query: {
@@ -62333,7 +66407,7 @@ export type GetWhatsAppBusinessProfileResponse = ({
     };
 });
 
-export type GetWhatsAppBusinessProfileError = (unknown | ErrorResponse);
+export type GetWhatsAppBusinessProfileError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateWhatsAppBusinessProfileData = {
     body: {
@@ -62377,7 +66451,7 @@ export type UpdateWhatsAppBusinessProfileResponse = ({
     message?: string;
 });
 
-export type UpdateWhatsAppBusinessProfileError = (unknown | ErrorResponse);
+export type UpdateWhatsAppBusinessProfileError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UploadWhatsAppProfilePhotoData = {
     body: {
@@ -62397,7 +66471,7 @@ export type UploadWhatsAppProfilePhotoResponse = ({
     message?: string;
 });
 
-export type UploadWhatsAppProfilePhotoError = (unknown | ErrorResponse);
+export type UploadWhatsAppProfilePhotoError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWhatsAppDisplayNameData = {
     query: {
@@ -62426,7 +66500,7 @@ export type GetWhatsAppDisplayNameResponse = ({
     };
 });
 
-export type GetWhatsAppDisplayNameError = (unknown | ErrorResponse);
+export type GetWhatsAppDisplayNameError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateWhatsAppDisplayNameData = {
     body: {
@@ -62450,7 +66524,7 @@ export type UpdateWhatsAppDisplayNameResponse = ({
     };
 });
 
-export type UpdateWhatsAppDisplayNameError = (unknown | ErrorResponse);
+export type UpdateWhatsAppDisplayNameError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWhatsappBusinessUsernameData = {
     query: {
@@ -62473,7 +66547,7 @@ export type GetWhatsappBusinessUsernameResponse = ({
     status?: 'approved' | 'reserved' | 'none';
 });
 
-export type GetWhatsappBusinessUsernameError = (ErrorResponse | unknown);
+export type GetWhatsappBusinessUsernameError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SetWhatsappBusinessUsernameData = {
     body: {
@@ -62499,7 +66573,7 @@ export type SetWhatsappBusinessUsernameResponse = ({
     status?: 'approved' | 'reserved' | 'none';
 });
 
-export type SetWhatsappBusinessUsernameError = (unknown | ErrorResponse);
+export type SetWhatsappBusinessUsernameError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteWhatsappBusinessUsernameData = {
     body: {
@@ -62514,7 +66588,7 @@ export type DeleteWhatsappBusinessUsernameResponse = ({
     success?: boolean;
 });
 
-export type DeleteWhatsappBusinessUsernameError = (ErrorResponse | unknown);
+export type DeleteWhatsappBusinessUsernameError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWhatsappBusinessUsernameSuggestionsData = {
     query: {
@@ -62533,7 +66607,7 @@ export type GetWhatsappBusinessUsernameSuggestionsResponse = ({
     suggestions?: Array<(string)>;
 });
 
-export type GetWhatsappBusinessUsernameSuggestionsError = (ErrorResponse | unknown);
+export type GetWhatsappBusinessUsernameSuggestionsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWhatsAppNumberInfoData = {
     query: {
@@ -62602,7 +66676,7 @@ export type GetWhatsAppNumberInfoResponse = ({
     } | null;
 });
 
-export type GetWhatsAppNumberInfoError = (unknown | ErrorResponse);
+export type GetWhatsAppNumberInfoError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWhatsAppPricingAnalyticsData = {
     query: {
@@ -62697,7 +66771,7 @@ export type GetWhatsAppPricingAnalyticsResponse = ({
 
 export type GetWhatsAppPricingAnalyticsError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWhatsAppBlockStatusData = {
     query: {
@@ -62713,7 +66787,7 @@ export type GetWhatsAppBlockStatusResponse = ({
     blocked?: boolean;
 });
 
-export type GetWhatsAppBlockStatusError = (ErrorResponse | unknown);
+export type GetWhatsAppBlockStatusError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWhatsAppBlockedUsersData = {
     query: {
@@ -62745,7 +66819,7 @@ export type GetWhatsAppBlockedUsersResponse = ({
     nextCursor?: (string) | null;
 });
 
-export type GetWhatsAppBlockedUsersError = (ErrorResponse | unknown);
+export type GetWhatsAppBlockedUsersError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type BlockWhatsAppUsersData = {
     body: {
@@ -62783,7 +66857,7 @@ export type BlockWhatsAppUsersResponse = ({
     }>;
 });
 
-export type BlockWhatsAppUsersError = (ErrorResponse | unknown);
+export type BlockWhatsAppUsersError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UnblockWhatsAppUsersData = {
     body: {
@@ -62821,7 +66895,7 @@ export type UnblockWhatsAppUsersResponse = ({
     }>;
 });
 
-export type UnblockWhatsAppUsersError = (ErrorResponse | unknown);
+export type UnblockWhatsAppUsersError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListWhatsAppAccountEventsData = {
     query: {
@@ -62854,7 +66928,7 @@ export type ListWhatsAppAccountEventsResponse = ({
     }>;
 });
 
-export type ListWhatsAppAccountEventsError = (ErrorResponse | unknown);
+export type ListWhatsAppAccountEventsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWhatsAppDatasetData = {
     query: {
@@ -62872,7 +66946,7 @@ export type GetWhatsAppDatasetResponse = ({
     datasetId?: (string) | null;
 });
 
-export type GetWhatsAppDatasetError = (ErrorResponse | unknown);
+export type GetWhatsAppDatasetError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateWhatsAppDatasetData = {
     body: {
@@ -62894,7 +66968,7 @@ export type CreateWhatsAppDatasetResponse = ({
     created?: boolean;
 });
 
-export type CreateWhatsAppDatasetError = (ErrorResponse | unknown);
+export type CreateWhatsAppDatasetError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateFacebookDatasetData = {
     body: {
@@ -62912,7 +66986,7 @@ export type CreateFacebookDatasetResponse = ({
     datasetId?: string;
 });
 
-export type CreateFacebookDatasetError = (ErrorResponse | unknown);
+export type CreateFacebookDatasetError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListPhoneNumbersData = {
     query?: {
@@ -62980,7 +67054,7 @@ export type ListPhoneNumbersResponse = ({
     } | null;
 });
 
-export type ListPhoneNumbersError = (ErrorResponse);
+export type ListPhoneNumbersError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetPhoneNumberData = {
     path: {
@@ -63019,7 +67093,7 @@ export type GetPhoneNumberResponse = ({
 
 export type GetPhoneNumberError = (ErrorResponse | unknown | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ReleasePhoneNumberData = {
     path: {
@@ -63045,7 +67119,7 @@ export type ReleasePhoneNumberResponse = ({
 
 export type ReleasePhoneNumberError = (unknown | ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type PurchasePhoneNumberData = {
     body: {
@@ -63174,7 +67248,7 @@ export type PurchasePhoneNumberError = (unknown | {
 } | {
     error?: string;
     code?: 'PURCHASE_VELOCITY' | 'AREA_CODE_UNAVAILABLE' | 'PHONE_NUMBER_UNAVAILABLE' | 'COUNTRY_OUT_OF_STOCK' | 'NO_WHATSAPP_ELIGIBLE_NUMBER';
-} | {
+} | (ApiKeyRateLimitError | ErrorResponse) | {
     error?: string;
     code?: 'CARRIER_UNAVAILABLE';
 });
@@ -63211,7 +67285,7 @@ export type GetPhoneNumberClaimResponse = ({
     phoneNumber?: (string) | null;
 });
 
-export type GetPhoneNumberClaimError = (ErrorResponse | unknown);
+export type GetPhoneNumberClaimError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListPhoneNumberCountriesResponse = ({
     countries?: Array<{
@@ -63388,7 +67462,7 @@ export type SearchAvailablePhoneNumbersResponse = ({
     claimUrl?: string;
 });
 
-export type SearchAvailablePhoneNumbersError = (unknown | ErrorResponse);
+export type SearchAvailablePhoneNumbersError = (unknown | ErrorResponse | ApiKeyRateLimitError);
 
 export type CheckPhoneNumberAvailabilityData = {
     query: {
@@ -63526,7 +67600,7 @@ export type CheckPhoneNumberAvailabilityResponse = ({
     };
 });
 
-export type CheckPhoneNumberAvailabilityError = (unknown | ErrorResponse);
+export type CheckPhoneNumberAvailabilityError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWhatsAppPhoneNumbersData = {
     query?: {
@@ -63594,7 +67668,7 @@ export type GetWhatsAppPhoneNumbersResponse = ({
     } | null;
 });
 
-export type GetWhatsAppPhoneNumbersError = (ErrorResponse);
+export type GetWhatsAppPhoneNumbersError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type PurchaseWhatsAppPhoneNumberData = {
     body: {
@@ -63660,7 +67734,7 @@ export type PurchaseWhatsAppPhoneNumberResponse = (({
 export type PurchaseWhatsAppPhoneNumberError = (unknown | ErrorResponse | {
     error?: string;
     code?: 'PURCHASE_VELOCITY' | 'AREA_CODE_UNAVAILABLE' | 'PHONE_NUMBER_UNAVAILABLE' | 'COUNTRY_OUT_OF_STOCK' | 'NO_WHATSAPP_ELIGIBLE_NUMBER';
-} | {
+} | (ApiKeyRateLimitError | ErrorResponse) | {
     error?: string;
     code?: 'CARRIER_UNAVAILABLE';
 });
@@ -63726,7 +67800,7 @@ export type SearchAvailableWhatsAppNumbersResponse = ({
     }>;
 });
 
-export type SearchAvailableWhatsAppNumbersError = (unknown | ErrorResponse);
+export type SearchAvailableWhatsAppNumbersError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CheckWhatsAppNumberAvailabilityData = {
     query: {
@@ -63862,7 +67936,7 @@ export type CheckWhatsAppNumberAvailabilityResponse = ({
     };
 });
 
-export type CheckWhatsAppNumberAvailabilityError = (unknown | ErrorResponse);
+export type CheckWhatsAppNumberAvailabilityError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetPhoneNumberKycFormData = {
     query: {
@@ -63907,6 +67981,7 @@ export type GetPhoneNumberKycFormResponse = ({
      * - `fromPhoneNumber`/`details` mirror the first option.
      * - `options` lists the reusable verifications held by numbers on `profileId` (all of the account's when omitted), approved-first. Pass the chosen option's `id` as `reuseOptionId` on POST.
      * - Each option's `instant` says whether it activates in minutes (group-approved) or still queues for carrier review (1-3 days).
+     * - Always null for a country and type that needs no KYC (Israeli mobile numbers, for example): buy those with POST /v1/phone-numbers/purchase. POST here answers 400 for them.
      *
      */
     reusable?: {
@@ -63932,7 +68007,7 @@ export type GetPhoneNumberKycFormResponse = ({
              */
             fromPhoneNumber?: string;
             /**
-             * true = group-approved, a new order activates in minutes; false = documents are reused but the order still queues for carrier review (1-3 days).
+             * true = group-approved, a new order activates in minutes; false = documents are reused but the order still queues for carrier review (1-3 days). Always false in IL and CL, where the carrier reviews every order even on an approved verification.
              */
             instant?: boolean;
             details?: Array<{
@@ -63956,7 +68031,7 @@ export type GetPhoneNumberKycFormResponse = ({
     pendingReview?: boolean;
 });
 
-export type GetPhoneNumberKycFormError = (ErrorResponse | unknown);
+export type GetPhoneNumberKycFormError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SubmitPhoneNumberKycData = {
     body: {
@@ -64093,7 +68168,7 @@ export type SubmitPhoneNumberKycResponse = ({
     }>;
 });
 
-export type SubmitPhoneNumberKycError = (unknown | ErrorResponse | BalanceRequiredError);
+export type SubmitPhoneNumberKycError = (unknown | ErrorResponse | BalanceRequiredError | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ViewPhoneNumberKycDocumentData = {
     path: {
@@ -64106,7 +68181,7 @@ export type ViewPhoneNumberKycDocumentData = {
 
 export type ViewPhoneNumberKycDocumentResponse = ((Blob | File));
 
-export type ViewPhoneNumberKycDocumentError = (ErrorResponse | unknown);
+export type ViewPhoneNumberKycDocumentError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UploadPhoneNumberKycDocumentData = {
     body: (Blob | File);
@@ -64125,7 +68200,7 @@ export type UploadPhoneNumberKycDocumentResponse = ({
     documentId?: string;
 });
 
-export type UploadPhoneNumberKycDocumentError = (unknown | ErrorResponse);
+export type UploadPhoneNumberKycDocumentError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ValidatePhoneNumberKycAddressData = {
     body: {
@@ -64177,7 +68252,7 @@ export type ValidatePhoneNumberKycAddressError = ({
             source?: 'regional_street';
         }>;
     };
-} | ErrorResponse);
+} | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreatePhoneNumberKycLinkData = {
     body: {
@@ -64238,7 +68313,7 @@ export type CreatePhoneNumberKycLinkResponse = ({
     expiresAt?: string;
 });
 
-export type CreatePhoneNumberKycLinkError = (unknown | ErrorResponse | BalanceRequiredError);
+export type CreatePhoneNumberKycLinkError = (unknown | ErrorResponse | BalanceRequiredError | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreatePhoneNumberPortInData = {
     body: {
@@ -64355,7 +68430,7 @@ export type CreatePhoneNumberPortInResponse = ({
     }>;
 });
 
-export type CreatePhoneNumberPortInError = (ErrorResponse | unknown);
+export type CreatePhoneNumberPortInError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListPhoneNumberPortInsResponse = ({
     orders?: Array<{
@@ -64376,7 +68451,7 @@ export type ListPhoneNumberPortInsResponse = ({
     }>;
 });
 
-export type ListPhoneNumberPortInsError = (ErrorResponse);
+export type ListPhoneNumberPortInsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CheckPhoneNumberPortabilityData = {
     body: {
@@ -64434,7 +68509,7 @@ export type CheckPhoneNumberPortabilityResponse = ({
     }>;
 });
 
-export type CheckPhoneNumberPortabilityError = (ErrorResponse | unknown);
+export type CheckPhoneNumberPortabilityError = (ErrorResponse | ApiKeyRateLimitError);
 
 export type GetPhoneNumberPortClaimData = {
     path: {
@@ -64453,7 +68528,7 @@ export type GetPhoneNumberPortClaimResponse = ({
     countryCode?: (string) | null;
 });
 
-export type GetPhoneNumberPortClaimError = (ErrorResponse | unknown);
+export type GetPhoneNumberPortClaimError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UploadPhoneNumberPortInDocumentData = {
     body: {
@@ -64472,7 +68547,7 @@ export type UploadPhoneNumberPortInDocumentResponse = ({
     documentId?: string;
 });
 
-export type UploadPhoneNumberPortInDocumentError = (unknown | ErrorResponse);
+export type UploadPhoneNumberPortInDocumentError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetPhoneNumberPortInRequirementsData = {
     query: {
@@ -64513,7 +68588,7 @@ export type GetPhoneNumberPortInRequirementsResponse = ({
     }>;
 });
 
-export type GetPhoneNumberPortInRequirementsError = (ErrorResponse | unknown);
+export type GetPhoneNumberPortInRequirementsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetPhoneNumberPortInOrderRequirementsData = {
     path: {
@@ -64541,7 +68616,7 @@ export type GetPhoneNumberPortInOrderRequirementsResponse = ({
     }>;
 });
 
-export type GetPhoneNumberPortInOrderRequirementsError = (ErrorResponse | unknown);
+export type GetPhoneNumberPortInOrderRequirementsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CancelPhoneNumberPortInData = {
     path: {
@@ -64557,7 +68632,7 @@ export type CancelPhoneNumberPortInResponse = ({
     status?: 'draft' | 'pending' | 'foc_confirmed' | 'ported' | 'exception' | 'cancelled';
 });
 
-export type CancelPhoneNumberPortInError = (ErrorResponse | unknown);
+export type CancelPhoneNumberPortInError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ReviewPhoneNumberKycPacketData = {
     body: {
@@ -64599,7 +68674,7 @@ export type ReviewPhoneNumberKycPacketResponse = ({
     }>;
 });
 
-export type ReviewPhoneNumberKycPacketError = (ErrorResponse);
+export type ReviewPhoneNumberKycPacketError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetPhoneNumberRemediationData = {
     path: {
@@ -64622,7 +68697,7 @@ export type GetPhoneNumberRemediationResponse = ({
     }>;
 });
 
-export type GetPhoneNumberRemediationError = (unknown | ErrorResponse);
+export type GetPhoneNumberRemediationError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RemediatePhoneNumberData = {
     body: {
@@ -64657,7 +68732,7 @@ export type RemediatePhoneNumberResponse = ({
     };
 });
 
-export type RemediatePhoneNumberError = (unknown | ErrorResponse);
+export type RemediatePhoneNumberError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ReplyToPhoneNumberReviewerData = {
     body: {
@@ -64689,7 +68764,7 @@ export type ReplyToPhoneNumberReviewerResponse = ({
     attachments?: number;
 });
 
-export type ReplyToPhoneNumberReviewerError = (ErrorResponse | unknown);
+export type ReplyToPhoneNumberReviewerError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RespondToPhoneNumberReviewerData = {
     body: {
@@ -64758,7 +68833,7 @@ export type RespondToPhoneNumberReviewerResponse = ({
     siblingsResubmitted?: number;
 });
 
-export type RespondToPhoneNumberReviewerError = (ErrorResponse | unknown);
+export type RespondToPhoneNumberReviewerError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWhatsAppNumberKycFormData = {
     query: {
@@ -64807,6 +68882,7 @@ export type GetWhatsAppNumberKycFormResponse = ({
      * - `fromPhoneNumber`/`details` mirror the first option.
      * - `options` lists the reusable verifications held by numbers on `profileId` (all of the account's when omitted), approved-first. Pass the chosen option's `id` as `reuseOptionId` on POST.
      * - Each option's `instant` says whether it activates in minutes (group-approved) or still queues for carrier review (1-3 days).
+     * - Always null for a country and type that needs no KYC (Israeli mobile numbers, for example): buy those with POST /v1/phone-numbers/purchase. POST here answers 400 for them.
      *
      */
     reusable?: {
@@ -64832,7 +68908,7 @@ export type GetWhatsAppNumberKycFormResponse = ({
              */
             fromPhoneNumber?: string;
             /**
-             * true = group-approved, a new order activates in minutes; false = documents are reused but the order still queues for carrier review (1-3 days).
+             * true = group-approved, a new order activates in minutes; false = documents are reused but the order still queues for carrier review (1-3 days). Always false in IL and CL, where the carrier reviews every order even on an approved verification.
              */
             instant?: boolean;
             details?: Array<{
@@ -64855,7 +68931,7 @@ export type GetWhatsAppNumberKycFormResponse = ({
     pendingReview?: boolean;
 });
 
-export type GetWhatsAppNumberKycFormError = (ErrorResponse | unknown);
+export type GetWhatsAppNumberKycFormError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SubmitWhatsAppNumberKycData = {
     body: {
@@ -64988,7 +69064,7 @@ export type SubmitWhatsAppNumberKycResponse = ({
     }>;
 });
 
-export type SubmitWhatsAppNumberKycError = (unknown | ErrorResponse | BalanceRequiredError);
+export type SubmitWhatsAppNumberKycError = (unknown | ErrorResponse | BalanceRequiredError | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UploadWhatsAppNumberKycDocumentData = {
     body: (Blob | File);
@@ -65007,7 +69083,7 @@ export type UploadWhatsAppNumberKycDocumentResponse = ({
     documentId?: string;
 });
 
-export type UploadWhatsAppNumberKycDocumentError = (unknown | ErrorResponse);
+export type UploadWhatsAppNumberKycDocumentError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ValidateWhatsAppNumberKycAddressData = {
     body: {
@@ -65059,7 +69135,7 @@ export type ValidateWhatsAppNumberKycAddressError = ({
             source?: 'regional_street';
         }>;
     };
-} | ErrorResponse);
+} | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateWhatsAppNumberKycLinkData = {
     body: {
@@ -65120,7 +69196,7 @@ export type CreateWhatsAppNumberKycLinkResponse = ({
     expiresAt?: string;
 });
 
-export type CreateWhatsAppNumberKycLinkError = (unknown | ErrorResponse | BalanceRequiredError);
+export type CreateWhatsAppNumberKycLinkError = (unknown | ErrorResponse | BalanceRequiredError | (ApiKeyRateLimitError | ErrorResponse));
 
 export type MoveWhatsAppNumberToProfileData = {
     body: {
@@ -65149,7 +69225,7 @@ export type MoveWhatsAppNumberToProfileResponse = ({
     movedPlatforms?: Array<(string)>;
 });
 
-export type MoveWhatsAppNumberToProfileError = (ErrorResponse | unknown);
+export type MoveWhatsAppNumberToProfileError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWhatsAppNumberRemediationData = {
     path: {
@@ -65172,7 +69248,7 @@ export type GetWhatsAppNumberRemediationResponse = ({
     }>;
 });
 
-export type GetWhatsAppNumberRemediationError = (unknown | ErrorResponse);
+export type GetWhatsAppNumberRemediationError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RemediateWhatsAppNumberData = {
     body: {
@@ -65207,7 +69283,7 @@ export type RemediateWhatsAppNumberResponse = ({
     };
 });
 
-export type RemediateWhatsAppNumberError = (unknown | ErrorResponse);
+export type RemediateWhatsAppNumberError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type EnableVoiceOnNumberData = {
     body?: {
@@ -65304,7 +69380,7 @@ export type EnableVoiceOnNumberResponse = ({
     }>;
 });
 
-export type EnableVoiceOnNumberError = (ErrorResponse | unknown);
+export type EnableVoiceOnNumberError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DisableVoiceOnNumberData = {
     path: {
@@ -65320,7 +69396,7 @@ export type DisableVoiceOnNumberResponse = ({
     phoneNumber?: string;
 });
 
-export type DisableVoiceOnNumberError = (ErrorResponse | unknown);
+export type DisableVoiceOnNumberError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreatePhoneNumberStockWatchData = {
     body: {
@@ -65351,13 +69427,13 @@ export type CreatePhoneNumberStockWatchResponse = ((PhoneNumberStockWatch & {
     preOrderable?: boolean;
 }));
 
-export type CreatePhoneNumberStockWatchError = (ErrorResponse | unknown);
+export type CreatePhoneNumberStockWatchError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListPhoneNumberStockWatchesResponse = ({
     watches?: Array<PhoneNumberStockWatch>;
 });
 
-export type ListPhoneNumberStockWatchesError = (ErrorResponse);
+export type ListPhoneNumberStockWatchesError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeletePhoneNumberStockWatchData = {
     path: {
@@ -65369,7 +69445,7 @@ export type DeletePhoneNumberStockWatchResponse = ({
     deleted?: boolean;
 });
 
-export type DeletePhoneNumberStockWatchError = (ErrorResponse | unknown);
+export type DeletePhoneNumberStockWatchError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateSipTrunkData = {
     body: {
@@ -65416,7 +69492,7 @@ export type CreateSipTrunkResponse = ({
     digestPassword?: string;
 });
 
-export type CreateSipTrunkError = (ErrorResponse | BalanceRequiredError | unknown);
+export type CreateSipTrunkError = (ErrorResponse | BalanceRequiredError | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListSipTrunksResponse = ({
     trunks?: Array<{
@@ -65438,7 +69514,7 @@ export type ListSipTrunksResponse = ({
     enabled?: boolean;
 });
 
-export type ListSipTrunksError = (ErrorResponse);
+export type ListSipTrunksError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetSipTrunkData = {
     path: {
@@ -65467,7 +69543,7 @@ export type GetSipTrunkResponse = ({
     }>;
 });
 
-export type GetSipTrunkError = (ErrorResponse | unknown);
+export type GetSipTrunkError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteSipTrunkData = {
     path: {
@@ -65483,7 +69559,7 @@ export type DeleteSipTrunkResponse = ({
     detachedNumbers?: Array<(string)>;
 });
 
-export type DeleteSipTrunkError = (ErrorResponse | unknown);
+export type DeleteSipTrunkError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RotateSipTrunkCredentialsData = {
     path: {
@@ -65505,7 +69581,7 @@ export type RotateSipTrunkCredentialsResponse = ({
     digestPassword?: string;
 });
 
-export type RotateSipTrunkCredentialsError = (ErrorResponse | unknown);
+export type RotateSipTrunkCredentialsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type AttachNumberToSipTrunkData = {
     body: {
@@ -65528,7 +69604,7 @@ export type AttachNumberToSipTrunkResponse = ({
     trunkId?: string;
 });
 
-export type AttachNumberToSipTrunkError = (ErrorResponse | BalanceRequiredError | unknown);
+export type AttachNumberToSipTrunkError = (ErrorResponse | BalanceRequiredError | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DetachNumberFromSipTrunkData = {
     path: {
@@ -65544,7 +69620,7 @@ export type DetachNumberFromSipTrunkResponse = ({
     phoneNumber?: string;
 });
 
-export type DetachNumberFromSipTrunkError = (ErrorResponse | unknown);
+export type DetachNumberFromSipTrunkError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type EnableSmsOnNumberData = {
     path: {
@@ -65603,7 +69679,7 @@ export type EnableSmsOnNumberResponse = ({
     message?: string;
 });
 
-export type EnableSmsOnNumberError = (ErrorResponse | unknown);
+export type EnableSmsOnNumberError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DisableSmsOnNumberData = {
     path: {
@@ -65623,7 +69699,7 @@ export type DisableSmsOnNumberResponse = ({
     disabled?: boolean;
 });
 
-export type DisableSmsOnNumberError = (ErrorResponse | unknown);
+export type DisableSmsOnNumberError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ReuseSmsRegistrationForNumberData = {
     path: {
@@ -65639,7 +69715,7 @@ export type ReuseSmsRegistrationForNumberResponse = ({
     status?: 'pending' | 'approved' | 'rejected' | 'requested' | 'changes_requested' | 'deactivated';
 });
 
-export type ReuseSmsRegistrationForNumberError = (ErrorResponse | unknown);
+export type ReuseSmsRegistrationForNumberError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RequestPhoneNumberWhatsAppCodeData = {
     body?: {
@@ -65675,7 +69751,7 @@ export type RequestPhoneNumberWhatsAppCodeResponse = ({
 
 export type RequestPhoneNumberWhatsAppCodeError = (ErrorResponse | unknown | {
     error?: string;
-});
+} | ApiKeyRateLimitError);
 
 export type GetWhatsAppCallingData = {
     path: {
@@ -65723,7 +69799,7 @@ export type GetWhatsAppCallingResponse = ({
     forwardCallerId?: 'business' | 'caller';
 });
 
-export type GetWhatsAppCallingError = (unknown | ErrorResponse);
+export type GetWhatsAppCallingError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type EnableWhatsAppCallingData = {
     body: {
@@ -65767,7 +69843,7 @@ export type EnableWhatsAppCallingResponse = ({
     callerIdMode?: 'business' | 'platform';
 });
 
-export type EnableWhatsAppCallingError = (unknown | ErrorResponse);
+export type EnableWhatsAppCallingError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateWhatsAppCallingData = {
     body: {
@@ -65793,7 +69869,7 @@ export type UpdateWhatsAppCallingData = {
 
 export type UpdateWhatsAppCallingResponse = (unknown);
 
-export type UpdateWhatsAppCallingError = (unknown | ErrorResponse);
+export type UpdateWhatsAppCallingError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DisableWhatsAppCallingData = {
     path: {
@@ -65806,7 +69882,7 @@ export type DisableWhatsAppCallingData = {
 
 export type DisableWhatsAppCallingResponse = (unknown);
 
-export type DisableWhatsAppCallingError = (unknown | ErrorResponse);
+export type DisableWhatsAppCallingError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type StartWhatsAppCallerIdVerificationData = {
     body?: {
@@ -65826,7 +69902,7 @@ export type StartWhatsAppCallerIdVerificationResponse = ({
     method?: 'sms' | 'call';
 });
 
-export type StartWhatsAppCallerIdVerificationError = (ErrorResponse | unknown);
+export type StartWhatsAppCallerIdVerificationError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type VerifyWhatsAppCallerIdData = {
     body: {
@@ -65844,7 +69920,7 @@ export type VerifyWhatsAppCallerIdResponse = ({
     verified?: boolean;
 });
 
-export type VerifyWhatsAppCallerIdError = (unknown | ErrorResponse);
+export type VerifyWhatsAppCallerIdError = (unknown | ErrorResponse | ApiKeyRateLimitError);
 
 export type GetWhatsAppPhoneNumberData = {
     path: {
@@ -65883,7 +69959,7 @@ export type GetWhatsAppPhoneNumberResponse = ({
 
 export type GetWhatsAppPhoneNumberError = (ErrorResponse | unknown | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ReleaseWhatsAppPhoneNumberData = {
     path: {
@@ -65909,7 +69985,7 @@ export type ReleaseWhatsAppPhoneNumberResponse = ({
 
 export type ReleaseWhatsAppPhoneNumberError = (unknown | ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListWhatsAppSandboxSessionsResponse = ({
     sessions?: Array<WhatsAppSandboxSession>;
@@ -65919,7 +69995,7 @@ export type ListWhatsAppSandboxSessionsResponse = ({
     sandboxNumber?: (string) | null;
 });
 
-export type ListWhatsAppSandboxSessionsError = (ErrorResponse | unknown);
+export type ListWhatsAppSandboxSessionsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateWhatsAppSandboxSessionData = {
     body: {
@@ -65935,7 +70011,7 @@ export type CreateWhatsAppSandboxSessionResponse = ({
     sandboxNumber?: string;
 });
 
-export type CreateWhatsAppSandboxSessionError = (unknown | ErrorResponse);
+export type CreateWhatsAppSandboxSessionError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteWhatsAppSandboxSessionData = {
     path: {
@@ -65950,7 +70026,7 @@ export type DeleteWhatsAppSandboxSessionResponse = ({
     success?: boolean;
 });
 
-export type DeleteWhatsAppSandboxSessionError = (unknown | ErrorResponse);
+export type DeleteWhatsAppSandboxSessionError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListWhatsAppGroupChatsData = {
     query: {
@@ -65992,7 +70068,7 @@ export type ListWhatsAppGroupChatsResponse = ({
     };
 });
 
-export type ListWhatsAppGroupChatsError = (ErrorResponse);
+export type ListWhatsAppGroupChatsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateWhatsAppGroupChatData = {
     body: {
@@ -66023,7 +70099,7 @@ export type CreateWhatsAppGroupChatResponse = ({
     };
 });
 
-export type CreateWhatsAppGroupChatError = (ErrorResponse);
+export type CreateWhatsAppGroupChatError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWhatsAppGroupChatData = {
     path: {
@@ -66065,7 +70141,7 @@ export type GetWhatsAppGroupChatResponse = ({
 
 export type GetWhatsAppGroupChatError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateWhatsAppGroupChatData = {
     body: {
@@ -66094,7 +70170,7 @@ export type UpdateWhatsAppGroupChatResponse = ({
 
 export type UpdateWhatsAppGroupChatError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteWhatsAppGroupChatData = {
     path: {
@@ -66118,7 +70194,7 @@ export type DeleteWhatsAppGroupChatResponse = ({
 
 export type DeleteWhatsAppGroupChatError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type AddWhatsAppGroupParticipantsData = {
     body: {
@@ -66146,7 +70222,7 @@ export type AddWhatsAppGroupParticipantsResponse = ({
     message?: string;
 });
 
-export type AddWhatsAppGroupParticipantsError = (ErrorResponse);
+export type AddWhatsAppGroupParticipantsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RemoveWhatsAppGroupParticipantsData = {
     body: {
@@ -66174,7 +70250,7 @@ export type RemoveWhatsAppGroupParticipantsResponse = ({
     message?: string;
 });
 
-export type RemoveWhatsAppGroupParticipantsError = (ErrorResponse);
+export type RemoveWhatsAppGroupParticipantsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateWhatsAppGroupInviteLinkData = {
     path: {
@@ -66196,7 +70272,7 @@ export type CreateWhatsAppGroupInviteLinkResponse = ({
     inviteLink?: string;
 });
 
-export type CreateWhatsAppGroupInviteLinkError = (ErrorResponse);
+export type CreateWhatsAppGroupInviteLinkError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListWhatsAppGroupJoinRequestsData = {
     path: {
@@ -66227,7 +70303,7 @@ export type ListWhatsAppGroupJoinRequestsResponse = ({
     }>;
 });
 
-export type ListWhatsAppGroupJoinRequestsError = (ErrorResponse);
+export type ListWhatsAppGroupJoinRequestsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ApproveWhatsAppGroupJoinRequestsData = {
     body: {
@@ -66255,7 +70331,7 @@ export type ApproveWhatsAppGroupJoinRequestsResponse = ({
     message?: string;
 });
 
-export type ApproveWhatsAppGroupJoinRequestsError = (ErrorResponse);
+export type ApproveWhatsAppGroupJoinRequestsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RejectWhatsAppGroupJoinRequestsData = {
     body: {
@@ -66283,7 +70359,7 @@ export type RejectWhatsAppGroupJoinRequestsResponse = ({
     message?: string;
 });
 
-export type RejectWhatsAppGroupJoinRequestsError = (ErrorResponse);
+export type RejectWhatsAppGroupJoinRequestsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListWhatsAppFlowsData = {
     query: {
@@ -66315,7 +70391,7 @@ export type ListWhatsAppFlowsResponse = ({
     }>;
 });
 
-export type ListWhatsAppFlowsError = (unknown | ErrorResponse);
+export type ListWhatsAppFlowsError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateWhatsAppFlowData = {
     body: {
@@ -66364,7 +70440,7 @@ export type CreateWhatsAppFlowResponse = ({
     };
 });
 
-export type CreateWhatsAppFlowError = (unknown | ErrorResponse);
+export type CreateWhatsAppFlowError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWhatsAppFlowData = {
     path: {
@@ -66403,7 +70479,7 @@ export type GetWhatsAppFlowResponse = ({
     };
 });
 
-export type GetWhatsAppFlowError = (ErrorResponse | unknown);
+export type GetWhatsAppFlowError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateWhatsAppFlowData = {
     body: {
@@ -66433,7 +70509,7 @@ export type UpdateWhatsAppFlowResponse = ({
     success?: boolean;
 });
 
-export type UpdateWhatsAppFlowError = (unknown | ErrorResponse);
+export type UpdateWhatsAppFlowError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteWhatsAppFlowData = {
     path: {
@@ -66454,7 +70530,7 @@ export type DeleteWhatsAppFlowResponse = ({
     success?: boolean;
 });
 
-export type DeleteWhatsAppFlowError = (unknown | ErrorResponse);
+export type DeleteWhatsAppFlowError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWhatsAppFlowJsonData = {
     path: {
@@ -66483,7 +70559,7 @@ export type GetWhatsAppFlowJsonResponse = ({
     }>;
 });
 
-export type GetWhatsAppFlowJsonError = (ErrorResponse | unknown);
+export type GetWhatsAppFlowJsonError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UploadWhatsAppFlowJsonData = {
     body: {
@@ -66522,7 +70598,7 @@ export type UploadWhatsAppFlowJsonResponse = ({
     }>;
 });
 
-export type UploadWhatsAppFlowJsonError = (unknown | ErrorResponse);
+export type UploadWhatsAppFlowJsonError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWhatsAppFlowPreviewData = {
     path: {
@@ -66548,7 +70624,7 @@ export type GetWhatsAppFlowPreviewResponse = ({
     expires_at?: (string) | null;
 });
 
-export type GetWhatsAppFlowPreviewError = (ErrorResponse | unknown);
+export type GetWhatsAppFlowPreviewError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListWhatsAppFlowVersionsData = {
     path: {
@@ -66579,7 +70655,7 @@ export type ListWhatsAppFlowVersionsResponse = ({
     }>;
 });
 
-export type ListWhatsAppFlowVersionsError = (ErrorResponse | unknown);
+export type ListWhatsAppFlowVersionsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type PublishWhatsAppFlowData = {
     body: {
@@ -66600,7 +70676,7 @@ export type PublishWhatsAppFlowResponse = ({
     success?: boolean;
 });
 
-export type PublishWhatsAppFlowError = (unknown | ErrorResponse);
+export type PublishWhatsAppFlowError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeprecateWhatsAppFlowData = {
     body: {
@@ -66621,7 +70697,7 @@ export type DeprecateWhatsAppFlowResponse = ({
     success?: boolean;
 });
 
-export type DeprecateWhatsAppFlowError = (unknown | ErrorResponse);
+export type DeprecateWhatsAppFlowError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWhatsAppFlowsEncryptionKeyData = {
     query: {
@@ -66654,7 +70730,7 @@ export type GetWhatsAppFlowsEncryptionKeyError = (ErrorResponse | {
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
-} | unknown);
+} | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SetWhatsAppFlowsEncryptionKeyData = {
     body: {
@@ -66680,7 +70756,7 @@ export type SetWhatsAppFlowsEncryptionKeyError = (ErrorResponse | {
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
-} | unknown);
+} | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SendWhatsAppFlowMessageData = {
     body: {
@@ -66747,7 +70823,7 @@ export type SendWhatsAppFlowMessageResponse = ({
     messageId?: string;
 });
 
-export type SendWhatsAppFlowMessageError = (unknown | ErrorResponse);
+export type SendWhatsAppFlowMessageError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListWhatsAppFlowResponsesData = {
     query: {
@@ -66797,7 +70873,7 @@ export type ListWhatsAppFlowResponsesResponse = ({
     }>;
 });
 
-export type ListWhatsAppFlowResponsesError = (ErrorResponse | unknown);
+export type ListWhatsAppFlowResponsesError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListContactsData = {
     query?: {
@@ -66864,7 +70940,7 @@ export type ListContactsResponse = ({
     };
 });
 
-export type ListContactsError = (unknown | ErrorResponse);
+export type ListContactsError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateContactData = {
     body: {
@@ -66916,7 +70992,7 @@ export type CreateContactResponse = ({
     warning?: string;
 });
 
-export type CreateContactError = (unknown | ErrorResponse);
+export type CreateContactError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListContactGroupsData = {
     query: {
@@ -66951,7 +71027,7 @@ export type ListContactGroupsResponse = ({
 
 export type ListContactGroupsError = (unknown | ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type AutocompleteContactsData = {
     query: {
@@ -66999,7 +71075,7 @@ export type AutocompleteContactsResponse = ({
 
 export type AutocompleteContactsError = (unknown | ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetContactData = {
     path: {
@@ -67060,7 +71136,7 @@ export type GetContactResponse = ({
 
 export type GetContactError = (unknown | ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateContactData = {
     body?: {
@@ -67096,7 +71172,7 @@ export type UpdateContactResponse = ({
 
 export type UpdateContactError = (unknown | ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteContactData = {
     path: {
@@ -67108,7 +71184,7 @@ export type DeleteContactResponse = (unknown);
 
 export type DeleteContactError = (unknown | ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetContactChannelsData = {
     path: {
@@ -67135,7 +71211,7 @@ export type GetContactChannelsResponse = ({
 
 export type GetContactChannelsError = (unknown | ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type BulkCreateContactsData = {
     body: {
@@ -67173,7 +71249,7 @@ export type BulkCreateContactsResponse = ({
     total?: number;
 });
 
-export type BulkCreateContactsError = (unknown | ErrorResponse);
+export type BulkCreateContactsError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SetContactFieldValueData = {
     body: {
@@ -67192,7 +71268,7 @@ export type SetContactFieldValueResponse = (unknown);
 
 export type SetContactFieldValueError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ClearContactFieldValueData = {
     path: {
@@ -67205,7 +71281,7 @@ export type ClearContactFieldValueResponse = (unknown);
 
 export type ClearContactFieldValueError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListCustomFieldsData = {
     query?: {
@@ -67228,7 +71304,7 @@ export type ListCustomFieldsResponse = ({
     }>;
 });
 
-export type ListCustomFieldsError = (unknown | ErrorResponse);
+export type ListCustomFieldsError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateCustomFieldData = {
     body: {
@@ -67258,7 +71334,7 @@ export type CreateCustomFieldResponse = ({
     };
 });
 
-export type CreateCustomFieldError = (unknown | ErrorResponse);
+export type CreateCustomFieldError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateCustomFieldData = {
     body: {
@@ -67283,7 +71359,7 @@ export type UpdateCustomFieldResponse = ({
 
 export type UpdateCustomFieldError = (unknown | ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteCustomFieldData = {
     path: {
@@ -67295,7 +71371,7 @@ export type DeleteCustomFieldResponse = (unknown);
 
 export type DeleteCustomFieldError = (unknown | ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListBroadcastsData = {
     query?: {
@@ -67357,7 +71433,7 @@ export type ListBroadcastsResponse = ({
     };
 });
 
-export type ListBroadcastsError = (unknown | ErrorResponse);
+export type ListBroadcastsError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateBroadcastData = {
     body: {
@@ -67390,11 +71466,14 @@ export type CreateBroadcastData = {
         template?: {
             name?: string;
             language?: string;
+            /**
+             * Optional. Without it, variableMapping fills the template body. In send shape, a parameter text of "{{1}}" is filled per recipient from variableMapping position "1". An unmapped {{n}} is refused with 400.
+             */
             components?: Array<{
                 [key: string]: unknown;
             }>;
             /**
-             * Maps template variable positions ("1", "2") to contact fields or static values. Resolved per recipient at send time.
+             * Maps template variable positions ("1", "2") to contact fields or static values. Resolved per recipient at send time: {"1": {"field": "name"}} fills {{1}} with each contact name (or "there" when it has none).
              */
             variableMapping?: {
                 [key: string]: {
@@ -67432,7 +71511,7 @@ export type CreateBroadcastResponse = ({
     };
 });
 
-export type CreateBroadcastError = (unknown | ErrorResponse);
+export type CreateBroadcastError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetBroadcastData = {
     path: {
@@ -67490,7 +71569,7 @@ export type GetBroadcastResponse = ({
 
 export type GetBroadcastError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateBroadcastData = {
     body?: {
@@ -67555,7 +71634,7 @@ export type UpdateBroadcastResponse = ({
 
 export type UpdateBroadcastError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteBroadcastData = {
     path: {
@@ -67567,7 +71646,7 @@ export type DeleteBroadcastResponse = (unknown);
 
 export type DeleteBroadcastError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SendBroadcastData = {
     path: {
@@ -67597,7 +71676,7 @@ export type SendBroadcastResponse = ({
 
 export type SendBroadcastError = (unknown | ErrorResponse | BalanceRequiredError | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ScheduleBroadcastData = {
     body: {
@@ -67619,7 +71698,7 @@ export type ScheduleBroadcastResponse = ({
 
 export type ScheduleBroadcastError = (unknown | ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CancelBroadcastData = {
     path: {
@@ -67637,7 +71716,7 @@ export type CancelBroadcastResponse = ({
 
 export type CancelBroadcastError = (unknown | ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListBroadcastRecipientsData = {
     path: {
@@ -67698,7 +71777,7 @@ export type ListBroadcastRecipientsResponse = ({
 
 export type ListBroadcastRecipientsError = (unknown | ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type AddBroadcastRecipientsData = {
     body: {
@@ -67734,7 +71813,7 @@ export type AddBroadcastRecipientsResponse = ({
 
 export type AddBroadcastRecipientsError = (unknown | ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListSupportAnswersData = {
     query: {
@@ -67761,7 +71840,7 @@ export type ListSupportAnswersResponse = ({
     nextCursor: (string) | null;
 });
 
-export type ListSupportAnswersError = (ErrorResponse);
+export type ListSupportAnswersError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type AskSupportQuestionData = {
     body: {
@@ -67817,7 +71896,7 @@ export type AskSupportQuestionResponse = ({
     pollAfterSeconds: number;
 });
 
-export type AskSupportQuestionError = (ErrorResponse);
+export type AskSupportQuestionError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetSupportAnswerData = {
     path: {
@@ -67827,7 +71906,7 @@ export type GetSupportAnswerData = {
 
 export type GetSupportAnswerResponse = (SupportRun);
 
-export type GetSupportAnswerError = (ErrorResponse);
+export type GetSupportAnswerError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListWorkflowsData = {
     query?: {
@@ -67865,7 +71944,9 @@ export type ListWorkflowsResponse = ({
     };
 });
 
-export type ListWorkflowsError = (ErrorResponse);
+export type ListWorkflowsError = (ErrorResponse | (ErrorResponse & {
+    trialAvailable?: boolean;
+}) | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateWorkflowData = {
     body: {
@@ -67897,7 +71978,9 @@ export type CreateWorkflowResponse = ({
     };
 });
 
-export type CreateWorkflowError = (unknown | ErrorResponse);
+export type CreateWorkflowError = (ErrorResponse | (ErrorResponse & {
+    trialAvailable?: boolean;
+}) | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWorkflowData = {
     path: {
@@ -67910,12 +71993,12 @@ export type GetWorkflowResponse = ({
     workflow?: {
         id?: string;
         name?: string;
-        description?: string;
+        description?: (string) | null;
         platform?: string;
         accountId?: string;
         profileId?: string;
         status?: 'draft' | 'active' | 'paused';
-        entryNodeId?: string;
+        entryNodeId?: (string) | null;
         nodes?: Array<WorkflowNode>;
         edges?: Array<WorkflowEdge>;
         totalStarted?: number;
@@ -67926,9 +72009,11 @@ export type GetWorkflowResponse = ({
     };
 });
 
-export type GetWorkflowError = (ErrorResponse | {
+export type GetWorkflowError = (ErrorResponse | (ErrorResponse & {
+    trialAvailable?: boolean;
+}) | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateWorkflowData = {
     body?: {
@@ -67955,17 +72040,19 @@ export type UpdateWorkflowResponse = ({
     workflow?: {
         id?: string;
         name?: string;
-        description?: string;
+        description?: (string) | null;
         status?: string;
-        entryNodeId?: string;
+        entryNodeId?: (string) | null;
         nodeCount?: number;
         updatedAt?: string;
     };
 });
 
-export type UpdateWorkflowError = (unknown | ErrorResponse | {
+export type UpdateWorkflowError = (ErrorResponse | (ErrorResponse & {
+    trialAvailable?: boolean;
+}) | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteWorkflowData = {
     path: {
@@ -67973,11 +72060,15 @@ export type DeleteWorkflowData = {
     };
 };
 
-export type DeleteWorkflowResponse = (unknown);
-
-export type DeleteWorkflowError = (ErrorResponse | {
-    error?: string;
+export type DeleteWorkflowResponse = ({
+    success?: boolean;
 });
+
+export type DeleteWorkflowError = (ErrorResponse | (ErrorResponse & {
+    trialAvailable?: boolean;
+}) | {
+    error?: string;
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ActivateWorkflowData = {
     path: {
@@ -67994,9 +72085,11 @@ export type ActivateWorkflowResponse = ({
     };
 });
 
-export type ActivateWorkflowError = (unknown | ErrorResponse | {
+export type ActivateWorkflowError = (ErrorResponse | (ErrorResponse & {
+    trialAvailable?: boolean;
+}) | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type PauseWorkflowData = {
     path: {
@@ -68012,9 +72105,11 @@ export type PauseWorkflowResponse = ({
     };
 });
 
-export type PauseWorkflowError = (ErrorResponse | {
+export type PauseWorkflowError = (ErrorResponse | (ErrorResponse & {
+    trialAvailable?: boolean;
+}) | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type TakeOverWorkflowData = {
     path: {
@@ -68033,9 +72128,9 @@ export type TakeOverWorkflowResponse = ({
     };
 });
 
-export type TakeOverWorkflowError = (ErrorResponse | unknown | {
+export type TakeOverWorkflowError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListWorkflowExecutionsData = {
     path: {
@@ -68057,7 +72152,7 @@ export type ListWorkflowExecutionsResponse = ({
     executions?: Array<{
         id?: string;
         status?: 'running' | 'waiting' | 'completed' | 'exited' | 'failed';
-        currentNodeId?: string;
+        currentNodeId?: (string) | null;
         waitingFor?: {
             kind?: 'timer' | 'reply';
             nodeId?: string;
@@ -68092,9 +72187,11 @@ export type ListWorkflowExecutionsResponse = ({
     };
 });
 
-export type ListWorkflowExecutionsError = (unknown | ErrorResponse | {
+export type ListWorkflowExecutionsError = (ErrorResponse | (ErrorResponse & {
+    trialAvailable?: boolean;
+}) | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type TriggerWorkflowData = {
     body: {
@@ -68121,7 +72218,7 @@ export type TriggerWorkflowResponse = ({
     execution?: {
         id?: string;
         status?: string;
-        currentNodeId?: string;
+        currentNodeId?: (string) | null;
         waitingFor?: {
             [key: string]: unknown;
         } | null;
@@ -68132,9 +72229,9 @@ export type TriggerWorkflowResponse = ({
     } | null;
 });
 
-export type TriggerWorkflowError = (unknown | ErrorResponse | {
+export type TriggerWorkflowError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type TriggerApiCallWorkflowData = {
     body: {
@@ -68164,11 +72261,22 @@ export type TriggerApiCallWorkflowData = {
 
 export type TriggerApiCallWorkflowResponse = ({
     executionId: string;
+    /**
+     * Present only when the run's messages will likely fail, for example outside Meta's 24-hour messaging window.
+     */
+    warnings?: Array<{
+        code: 'outside_messaging_window';
+        message: string;
+        /**
+         * When the person last wrote, or null when they never did
+         */
+        lastIncomingAt: (string) | null;
+    }>;
 });
 
-export type TriggerApiCallWorkflowError = (ErrorResponse | unknown | {
+export type TriggerApiCallWorkflowError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListWorkflowExecutionEventsData = {
     path: {
@@ -68191,9 +72299,11 @@ export type ListWorkflowExecutionEventsResponse = ({
     events?: Array<WorkflowExecutionEvent>;
 });
 
-export type ListWorkflowExecutionEventsError = (ErrorResponse | {
+export type ListWorkflowExecutionEventsError = (ErrorResponse | (ErrorResponse & {
+    trialAvailable?: boolean;
+}) | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DuplicateWorkflowData = {
     path: {
@@ -68217,9 +72327,11 @@ export type DuplicateWorkflowResponse = ({
     };
 });
 
-export type DuplicateWorkflowError = (ErrorResponse | {
+export type DuplicateWorkflowError = (ErrorResponse | (ErrorResponse & {
+    trialAvailable?: boolean;
+}) | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListWorkflowVersionsData = {
     path: {
@@ -68255,9 +72367,11 @@ export type ListWorkflowVersionsResponse = ({
     }>;
 });
 
-export type ListWorkflowVersionsError = (ErrorResponse | {
+export type ListWorkflowVersionsError = (ErrorResponse | (ErrorResponse & {
+    trialAvailable?: boolean;
+}) | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetWorkflowVersionData = {
     path: {
@@ -68285,9 +72399,11 @@ export type GetWorkflowVersionResponse = ({
     };
 });
 
-export type GetWorkflowVersionError = (ErrorResponse | {
+export type GetWorkflowVersionError = (ErrorResponse | (ErrorResponse & {
+    trialAvailable?: boolean;
+}) | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RestoreWorkflowVersionData = {
     path: {
@@ -68310,9 +72426,11 @@ export type RestoreWorkflowVersionResponse = ({
     restoredFromVersion?: number;
 });
 
-export type RestoreWorkflowVersionError = (unknown | ErrorResponse | {
+export type RestoreWorkflowVersionError = (ErrorResponse | (ErrorResponse & {
+    trialAvailable?: boolean;
+}) | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListSequencesData = {
     query?: {
@@ -68331,7 +72449,7 @@ export type ListSequencesResponse = ({
     sequences?: Array<{
         id?: string;
         name?: string;
-        description?: string;
+        description?: (string) | null;
         platform?: string;
         accountId?: string;
         /**
@@ -68359,7 +72477,9 @@ export type ListSequencesResponse = ({
     };
 });
 
-export type ListSequencesError = (unknown | ErrorResponse);
+export type ListSequencesError = (ErrorResponse | (ErrorResponse & {
+    trialAvailable?: boolean;
+}) | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateSequenceData = {
     body: {
@@ -68401,7 +72521,7 @@ export type CreateSequenceResponse = ({
     sequence?: {
         id?: string;
         name?: string;
-        description?: string;
+        description?: (string) | null;
         platform?: string;
         status?: string;
         stepsCount?: number;
@@ -68409,7 +72529,9 @@ export type CreateSequenceResponse = ({
     };
 });
 
-export type CreateSequenceError = (unknown | ErrorResponse);
+export type CreateSequenceError = (ErrorResponse | (ErrorResponse & {
+    trialAvailable?: boolean;
+}) | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetSequenceData = {
     path: {
@@ -68422,7 +72544,7 @@ export type GetSequenceResponse = ({
     sequence?: {
         id?: string;
         name?: string;
-        description?: string;
+        description?: (string) | null;
         platform?: string;
         accountId?: string;
         status?: 'draft' | 'active' | 'paused';
@@ -68450,9 +72572,11 @@ export type GetSequenceResponse = ({
     };
 });
 
-export type GetSequenceError = (unknown | ErrorResponse | {
+export type GetSequenceError = (ErrorResponse | (ErrorResponse & {
+    trialAvailable?: boolean;
+}) | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateSequenceData = {
     body?: {
@@ -68491,7 +72615,7 @@ export type UpdateSequenceResponse = ({
     sequence?: {
         id?: string;
         name?: string;
-        description?: string;
+        description?: (string) | null;
         status?: string;
         steps?: Array<{
             [key: string]: unknown;
@@ -68502,9 +72626,11 @@ export type UpdateSequenceResponse = ({
     };
 });
 
-export type UpdateSequenceError = (unknown | ErrorResponse | {
+export type UpdateSequenceError = (ErrorResponse | (ErrorResponse & {
+    trialAvailable?: boolean;
+}) | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteSequenceData = {
     path: {
@@ -68512,11 +72638,15 @@ export type DeleteSequenceData = {
     };
 };
 
-export type DeleteSequenceResponse = (unknown);
-
-export type DeleteSequenceError = (unknown | ErrorResponse | {
-    error?: string;
+export type DeleteSequenceResponse = ({
+    success?: boolean;
 });
+
+export type DeleteSequenceError = (ErrorResponse | (ErrorResponse & {
+    trialAvailable?: boolean;
+}) | {
+    error?: string;
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ActivateSequenceData = {
     path: {
@@ -68532,9 +72662,11 @@ export type ActivateSequenceResponse = ({
     };
 });
 
-export type ActivateSequenceError = (unknown | ErrorResponse | {
+export type ActivateSequenceError = (ErrorResponse | (ErrorResponse & {
+    trialAvailable?: boolean;
+}) | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type PauseSequenceData = {
     path: {
@@ -68550,9 +72682,11 @@ export type PauseSequenceResponse = ({
     };
 });
 
-export type PauseSequenceError = (unknown | ErrorResponse | {
+export type PauseSequenceError = (ErrorResponse | (ErrorResponse & {
+    trialAvailable?: boolean;
+}) | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type EnrollContactsData = {
     body: {
@@ -68590,9 +72724,9 @@ export type EnrollContactsResponse = ({
     }>;
 });
 
-export type EnrollContactsError = (unknown | ErrorResponse | {
+export type EnrollContactsError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UnenrollContactData = {
     path: {
@@ -68601,11 +72735,15 @@ export type UnenrollContactData = {
     };
 };
 
-export type UnenrollContactResponse = (unknown);
-
-export type UnenrollContactError = (unknown | ErrorResponse | {
-    error?: string;
+export type UnenrollContactResponse = ({
+    success?: boolean;
 });
+
+export type UnenrollContactError = (ErrorResponse | (ErrorResponse & {
+    trialAvailable?: boolean;
+}) | {
+    error?: string;
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListSequenceEnrollmentsData = {
     path: {
@@ -68642,9 +72780,11 @@ export type ListSequenceEnrollmentsResponse = ({
     };
 });
 
-export type ListSequenceEnrollmentsError = (unknown | ErrorResponse | {
+export type ListSequenceEnrollmentsError = (ErrorResponse | (ErrorResponse & {
+    trialAvailable?: boolean;
+}) | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListCommentAutomationsData = {
     query?: {
@@ -68734,7 +72874,7 @@ export type ListCommentAutomationsResponse = ({
     }>;
 });
 
-export type ListCommentAutomationsError = (unknown | ErrorResponse);
+export type ListCommentAutomationsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateCommentAutomationData = {
     body: {
@@ -68938,7 +73078,14 @@ export type CreateCommentAutomationResponse = ({
     };
 });
 
-export type CreateCommentAutomationError = (ErrorResponse | unknown);
+export type CreateCommentAutomationError = (ErrorResponse | (ErrorResponse & {
+    details?: {
+        /**
+         * The active automation that already owns this post.
+         */
+        existingAutomationId?: string;
+    };
+}) | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetCommentAutomationData = {
     path: {
@@ -69026,7 +73173,7 @@ export type GetCommentAutomationResponse = ({
 
 export type GetCommentAutomationError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateCommentAutomationData = {
     body?: {
@@ -69145,6 +73292,10 @@ export type UpdateCommentAutomationResponse = ({
     automation?: {
         id?: string;
         name?: string;
+        platform?: 'instagram' | 'facebook' | 'tiktok' | 'threads' | 'linkedin' | 'youtube';
+        trigger?: 'comment' | 'live_comment' | 'story_reply' | 'story_mention';
+        accountId?: string;
+        platformPostId?: string;
         keywords?: Array<(string)>;
         /**
          * How a keyword is compared with the comment. 'contains' (default) matches anywhere, even inside another word (keyword 'app' fires on 'happy'). 'word' matches the keyword only as a standalone word. 'exact' requires the whole comment to be exactly the keyword.
@@ -69191,15 +73342,19 @@ export type UpdateCommentAutomationResponse = ({
         actions?: CommentAutomationActions;
         quickReplies?: Array<CommentAutomationQuickReply>;
         dmMedia?: CommentAutomationDmMedia;
+        linkTracking?: boolean;
+        createdAt?: string;
         isActive?: boolean;
         stats?: CommentAutomationStats;
         updatedAt?: string;
     };
 });
 
-export type UpdateCommentAutomationError = (ErrorResponse | {
+export type UpdateCommentAutomationError = (ErrorResponse | (ErrorResponse & {
+    trialAvailable?: boolean;
+}) | {
     error?: string;
-} | unknown);
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteCommentAutomationData = {
     path: {
@@ -69207,11 +73362,13 @@ export type DeleteCommentAutomationData = {
     };
 };
 
-export type DeleteCommentAutomationResponse = (unknown);
+export type DeleteCommentAutomationResponse = ({
+    success?: boolean;
+});
 
 export type DeleteCommentAutomationError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListCommentAutomationLogsData = {
     path: {
@@ -69236,6 +73393,10 @@ export type ListCommentAutomationLogsResponse = ({
         skip?: number;
         hasMore?: boolean;
     };
+    /**
+     * Present, and true, when the owner keeps no comment content: the logs and miss samples carry no comment text.
+     */
+    contentNotRetained?: boolean;
     /**
      * Comments that reached this automation but matched none of its keywords. These produce no log entry, so this is the only signal that a keyword is catching nothing. Retained for a short window, then dropped.
      */
@@ -69263,9 +73424,11 @@ export type ListCommentAutomationLogsResponse = ({
     };
 });
 
-export type ListCommentAutomationLogsError = (ErrorResponse | {
+export type ListCommentAutomationLogsError = (ErrorResponse | (ErrorResponse & {
+    trialAvailable?: boolean;
+}) | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListAdsData = {
     query?: {
@@ -69310,7 +73473,10 @@ export type ListAdsData = {
          * Meta only: Facebook Page ID. Returns only ads whose creative is backed by this Page (a Meta ad account serves ads for every Page in the Business Manager). Matches each ad's `creative.pageId`; ads with no page signal (rare IG-only creatives) never match. Mirrors the same filter on /v1/ads/campaigns and /v1/ads/tree.
          */
         pageId?: string;
-        platform?: 'facebook' | 'instagram' | 'tiktok' | 'linkedin' | 'pinterest' | 'google' | 'twitter' | 'openai' | 'reddit' | 'microsoft' | 'amazon' | 'tradedesk' | 'snapchat';
+        /**
+         * A content name filters that platform only. An ads connection name covers all its rows: metaads matches facebook and instagram.
+         */
+        platform?: 'facebook' | 'instagram' | 'tiktok' | 'linkedin' | 'pinterest' | 'google' | 'twitter' | 'openai' | 'reddit' | 'microsoft' | 'amazon' | 'tradedesk' | 'snapchat' | 'taboola' | 'applovin' | 'metaads' | 'tiktokads' | 'linkedinads' | 'pinterestads' | 'googleads' | 'xads' | 'openaiads' | 'redditads' | 'microsoftads' | 'amazonads' | 'tradedeskdsp' | 'snapchatads' | 'taboolaads' | 'applovinads';
         /**
          * Platform ad ID, or up to 100 comma-separated (`?platformAdId=120,121`). Returns the ads with these platform-side ad IDs.
          */
@@ -69331,7 +73497,7 @@ export type ListAdsData = {
         /**
          * `full` (default) returns every field. `summary` is about 80% smaller per ad and keeps only:
          *
-         * - `_id`, `name`, `platform`, `status`, `platformStatus`, `servingStatuses` (left out when empty), `configuredStatus`, `reviewStatus`, `rejectionReason`, `goal`.
+         * - `_id`, `name`, `platform`, `status`, `platformStatus`, `servingStatuses` (left out when empty), `configuredStatus`, `reviewStatus`, `issuesInfo` (left out when null), `rejectionReason`, `goal`.
          * - The platform ids, `accountId`, `profileId`, `campaignName`, `adSetName`, `budget`, `currency`, `isExternal`, `creativeType`, `platformCreatedAt`, `createdAt`.
          * - `postId` as the post id, not the expanded post.
          * - `creative` with only `headline`, `body` (cut to 200 characters), `linkUrl`, `callToAction` and `effectiveObjectStoryId`.
@@ -69350,7 +73516,7 @@ export type ListAdsResponse = (AdsListResponse | (AdsListResponse & {
     backfillPending: boolean;
 }));
 
-export type ListAdsError = (ErrorResponse | unknown | {
+export type ListAdsError = (ErrorResponse | {
     error?: string;
     details?: {
         currentCount?: number;
@@ -69449,7 +73615,7 @@ export type GetAdsSearchTermsResponse = ({
     stale?: boolean;
 });
 
-export type GetAdsSearchTermsError = (ErrorResponse | unknown);
+export type GetAdsSearchTermsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListGoogleRecommendationsData = {
     query: {
@@ -69486,7 +73652,7 @@ export type ListGoogleRecommendationsResponse = ({
 
 export type ListGoogleRecommendationsError = (ErrorResponse | {
     error?: string;
-} | unknown);
+} | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ApplyGoogleRecommendationsData = {
     body: {
@@ -69520,11 +73686,13 @@ export type ApplyGoogleRecommendationsData = {
 export type ApplyGoogleRecommendationsResponse = ({
     adAccountId: string;
     results: Array<GoogleRecommendationResult>;
+} | {
+    change: StagedAdChange;
 });
 
 export type ApplyGoogleRecommendationsError = (ErrorResponse | {
     error?: string;
-} | unknown);
+} | (ErrorResponse | ApiKeyRateLimitError));
 
 export type DismissGoogleRecommendationsData = {
     body: {
@@ -69550,11 +73718,13 @@ export type DismissGoogleRecommendationsData = {
 export type DismissGoogleRecommendationsResponse = ({
     adAccountId: string;
     results: Array<GoogleRecommendationResult>;
+} | {
+    change: StagedAdChange;
 });
 
 export type DismissGoogleRecommendationsError = (ErrorResponse | {
     error?: string;
-} | unknown);
+} | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListBidStrategiesData = {
     query: {
@@ -69599,7 +73769,7 @@ export type ListBidStrategiesResponse = ({
     stale?: boolean;
 });
 
-export type ListBidStrategiesError = (ErrorResponse | unknown);
+export type ListBidStrategiesError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type CreateBidStrategyData = {
     body: {
@@ -69646,9 +73816,11 @@ export type CreateBidStrategyResponse = ({
         id?: string;
         resourceName?: string;
     };
+} | {
+    change: StagedAdChange;
 });
 
-export type CreateBidStrategyError = (unknown | ErrorResponse);
+export type CreateBidStrategyError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type UpdateBidStrategyData = {
     body: {
@@ -69690,9 +73862,11 @@ export type UpdateBidStrategyResponse = ({
     strategy?: {
         customerId?: string;
     };
+} | {
+    change: StagedAdChange;
 });
 
-export type UpdateBidStrategyError = (ErrorResponse | unknown);
+export type UpdateBidStrategyError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListSharedBudgetsData = {
     query: {
@@ -69729,7 +73903,7 @@ export type ListSharedBudgetsResponse = ({
     }>;
 });
 
-export type ListSharedBudgetsError = (ErrorResponse | unknown);
+export type ListSharedBudgetsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateSharedBudgetData = {
     body: {
@@ -69763,9 +73937,11 @@ export type CreateSharedBudgetResponse = ({
         id?: string;
         resourceName?: string;
     };
+} | {
+    change: StagedAdChange;
 });
 
-export type CreateSharedBudgetError = (ErrorResponse | unknown);
+export type CreateSharedBudgetError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListLocalServicesLeadsData = {
     query: {
@@ -69848,7 +74024,7 @@ export type ListLocalServicesLeadsResponse = ({
     };
 });
 
-export type ListLocalServicesLeadsError = (ErrorResponse | unknown);
+export type ListLocalServicesLeadsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListLocalServicesLeadConversationsData = {
     path: {
@@ -69914,7 +74090,7 @@ export type ListLocalServicesLeadConversationsResponse = ({
     };
 });
 
-export type ListLocalServicesLeadConversationsError = (ErrorResponse | unknown);
+export type ListLocalServicesLeadConversationsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListAdKeywordsData = {
     query?: {
@@ -69967,7 +74143,7 @@ export type ListAdKeywordsResponse = ({
     pagination?: Pagination;
 });
 
-export type ListAdKeywordsError = (ErrorResponse | unknown);
+export type ListAdKeywordsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type AddAdKeywordsData = {
     body: {
@@ -70011,9 +74187,11 @@ export type AddAdKeywordsData = {
 
 export type AddAdKeywordsResponse = ({
     keywords?: Array<AdKeyword>;
+} | {
+    change: StagedAdChange;
 });
 
-export type AddAdKeywordsError = (ErrorResponse | unknown);
+export type AddAdKeywordsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateAdKeywordData = {
     body: {
@@ -70052,9 +74230,11 @@ export type UpdateAdKeywordData = {
 
 export type UpdateAdKeywordResponse = ({
     keyword?: AdKeyword;
+} | {
+    change: StagedAdChange;
 });
 
-export type UpdateAdKeywordError = (ErrorResponse | unknown);
+export type UpdateAdKeywordError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RemoveAdKeywordData = {
     headers?: {
@@ -70111,9 +74291,11 @@ export type RemoveAdKeywordResponse = ({
      * Google ad group ID
      */
     adSetId?: string;
+} | {
+    change: StagedAdChange;
 });
 
-export type RemoveAdKeywordError = (ErrorResponse);
+export type RemoveAdKeywordError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListAutomationsData = {
     query?: {
@@ -70152,7 +74334,7 @@ export type ListAutomationsResponse = ({
     nextCursor: (string) | null;
 });
 
-export type ListAutomationsError = (ErrorResponse);
+export type ListAutomationsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateAutomationData = {
     body: (AutomationDefinition | GraphAutomationDefinition);
@@ -70179,7 +74361,7 @@ export type CreateAutomationResponse = ({
 
 export type CreateAutomationError = ((ErrorResponse & {
     details?: AutomationProblems;
-}) | ErrorResponse | unknown);
+}) | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetAutomationCatalogResponse = ({
     /**
@@ -70225,6 +74407,10 @@ export type GetAutomationCatalogResponse = ({
          */
         platforms?: Array<(string)>;
         /**
+         * The trigger types that can be added as `orTriggers` beside this one, so a DM with the keywords also starts it.
+         */
+        orTriggers?: Array<(string)>;
+        /**
          * The facts a `filter` can compare, for an event trigger.
          */
         facts?: Array<{
@@ -70264,6 +74450,10 @@ export type GetAutomationCatalogResponse = ({
     subjects: Array<{
         each?: 'campaign' | 'adset' | 'ad' | 'keyword' | 'search_term';
         platforms?: Array<(string)>;
+        /**
+         * The only baselines a condition on this subject may compare with, when it is restricted (keyword and search-term rules compare with their campaign).
+         */
+        compareTo?: Array<(string)>;
         metrics?: Array<{
             metric?: string;
             platforms?: Array<(string)>;
@@ -70306,7 +74496,7 @@ export type GetAutomationCatalogResponse = ({
     };
 });
 
-export type GetAutomationCatalogError = (ErrorResponse);
+export type GetAutomationCatalogError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListAutomationActionsData = {
     query?: {
@@ -70334,7 +74524,7 @@ export type ListAutomationActionsResponse = ({
     nextCursor: (string) | null;
 });
 
-export type ListAutomationActionsError = (ErrorResponse);
+export type ListAutomationActionsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListAutomationChecksData = {
     path: {
@@ -70359,7 +74549,7 @@ export type ListAutomationChecksResponse = ({
 
 export type ListAutomationChecksError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListAutomationRunsData = {
     path: {
@@ -70389,7 +74579,7 @@ export type ListAutomationRunsResponse = ({
 
 export type ListAutomationRunsError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetAutomationRunData = {
     path: {
@@ -70404,7 +74594,7 @@ export type GetAutomationRunResponse = ({
 
 export type GetAutomationRunError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type TestAutomationData = {
     body?: {
@@ -70432,7 +74622,7 @@ export type TestAutomationError = ((ErrorResponse & {
     details?: AutomationProblems;
 }) | ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetAutomationTestSampleData = {
     path: {
@@ -70453,7 +74643,7 @@ export type GetAutomationTestSampleResponse = ({
 
 export type GetAutomationTestSampleError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type PreviewAutomationDraftData = {
     body: (AutomationDefinition | GraphAutomationDefinition);
@@ -70469,7 +74659,7 @@ export type PreviewAutomationDraftResponse = (AutomationPreview);
 
 export type PreviewAutomationDraftError = ((ErrorResponse & {
     details?: AutomationProblems;
-}) | ErrorResponse);
+}) | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetAutomationData = {
     path: {
@@ -70483,7 +74673,7 @@ export type GetAutomationResponse = ({
 
 export type GetAutomationError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateAutomationData = {
     body: {
@@ -70548,7 +74738,7 @@ export type UpdateAutomationError = ((ErrorResponse & {
     details?: AutomationProblems;
 }) | ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteAutomationData = {
     path: {
@@ -70562,7 +74752,7 @@ export type DeleteAutomationResponse = ({
 
 export type DeleteAutomationError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ActivateAutomationData = {
     path: {
@@ -70576,7 +74766,7 @@ export type ActivateAutomationResponse = ({
 
 export type ActivateAutomationError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type PauseAutomationData = {
     path: {
@@ -70590,7 +74780,7 @@ export type PauseAutomationResponse = ({
 
 export type PauseAutomationError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type TakeOverAutomationData = {
     path: {
@@ -70608,9 +74798,9 @@ export type TakeOverAutomationResponse = ({
     };
 });
 
-export type TakeOverAutomationError = (ErrorResponse | unknown | {
+export type TakeOverAutomationError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type PreviewAutomationData = {
     path: {
@@ -70630,7 +74820,7 @@ export type PreviewAutomationError = ((ErrorResponse & {
     details?: AutomationProblems;
 }) | ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListAutomationTemplatesData = {
     query?: {
@@ -70645,7 +74835,7 @@ export type ListAutomationTemplatesResponse = ({
     templates: Array<AutomationTemplate>;
 });
 
-export type ListAutomationTemplatesError = (ErrorResponse);
+export type ListAutomationTemplatesError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateAutomationTemplateData = {
     body: ({
@@ -70675,7 +74865,7 @@ export type CreateAutomationTemplateResponse = ({
 
 export type CreateAutomationTemplateError = ((ErrorResponse & {
     details?: AutomationProblems;
-}) | ErrorResponse | unknown);
+}) | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetAutomationTemplateData = {
     path: {
@@ -70690,7 +74880,7 @@ export type GetAutomationTemplateResponse = ({
     template: AutomationTemplate;
 });
 
-export type GetAutomationTemplateError = (ErrorResponse);
+export type GetAutomationTemplateError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateAutomationTemplateData = {
     body: ({
@@ -70712,7 +74902,7 @@ export type UpdateAutomationTemplateResponse = ({
 
 export type UpdateAutomationTemplateError = ((ErrorResponse & {
     details?: AutomationProblems;
-}) | ErrorResponse);
+}) | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteAutomationTemplateData = {
     path: {
@@ -70730,7 +74920,7 @@ export type DeleteAutomationTemplateResponse = ({
     deleted: boolean;
 });
 
-export type DeleteAutomationTemplateError = (ErrorResponse);
+export type DeleteAutomationTemplateError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type InstallAutomationTemplateData = {
     body: AutomationTemplateInstallRequest;
@@ -70763,7 +74953,7 @@ export type InstallAutomationTemplateResponse = (AutomationTemplateInstallRespon
 
 export type InstallAutomationTemplateError = ((ErrorResponse & {
     details?: AutomationProblems;
-}) | ErrorResponse | unknown);
+}) | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetSharedAutomationTemplateData = {
     path: {
@@ -70778,7 +74968,7 @@ export type GetSharedAutomationTemplateResponse = ({
     template: AutomationTemplate;
 });
 
-export type GetSharedAutomationTemplateError = (ErrorResponse);
+export type GetSharedAutomationTemplateError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type InstallSharedAutomationTemplateData = {
     body: AutomationTemplateInstallRequest;
@@ -70811,7 +75001,7 @@ export type InstallSharedAutomationTemplateResponse = (AutomationTemplateInstall
 
 export type InstallSharedAutomationTemplateError = ((ErrorResponse & {
     details?: AutomationProblems;
-}) | ErrorResponse | unknown);
+}) | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetZernioAutomationTemplateData = {
     path: {
@@ -70826,7 +75016,7 @@ export type GetZernioAutomationTemplateResponse = ({
     template: AutomationTemplate;
 });
 
-export type GetZernioAutomationTemplateError = (ErrorResponse);
+export type GetZernioAutomationTemplateError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type InstallZernioAutomationTemplateData = {
     body: AutomationTemplateInstallRequest;
@@ -70859,13 +75049,13 @@ export type InstallZernioAutomationTemplateResponse = (AutomationTemplateInstall
 
 export type InstallZernioAutomationTemplateError = ((ErrorResponse & {
     details?: AutomationProblems;
-}) | ErrorResponse | unknown);
+}) | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetAutomationControlsResponse = ({
     controls: AutomationControls;
 });
 
-export type GetAutomationControlsError = (ErrorResponse);
+export type GetAutomationControlsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateAutomationControlsData = {
     body: {
@@ -70880,7 +75070,7 @@ export type UpdateAutomationControlsResponse = ({
     controls: AutomationControls;
 });
 
-export type UpdateAutomationControlsError = (ErrorResponse);
+export type UpdateAutomationControlsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateAutomationAdAccountControlsData = {
     body: {
@@ -70912,7 +75102,7 @@ export type UpdateAutomationAdAccountControlsResponse = ({
 
 export type UpdateAutomationAdAccountControlsError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListAutomationApprovalsData = {
     path: {
@@ -70936,7 +75126,7 @@ export type ListAutomationApprovalsResponse = ({
 
 export type ListAutomationApprovalsError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetAutomationApprovalData = {
     path: {
@@ -70951,7 +75141,7 @@ export type GetAutomationApprovalResponse = ({
 
 export type GetAutomationApprovalError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ApproveAutomationApprovalData = {
     body?: AutomationApprovalDecision;
@@ -70967,7 +75157,7 @@ export type ApproveAutomationApprovalResponse = ({
 
 export type ApproveAutomationApprovalError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RejectAutomationApprovalData = {
     body?: AutomationApprovalDecision;
@@ -70983,7 +75173,7 @@ export type RejectAutomationApprovalResponse = ({
 
 export type RejectAutomationApprovalError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type BacktestAutomationDraftData = {
     body: (AutomationDefinition | GraphAutomationDefinition);
@@ -70999,7 +75189,7 @@ export type BacktestAutomationDraftResponse = (AutomationBacktest);
 
 export type BacktestAutomationDraftError = ((ErrorResponse & {
     details?: AutomationProblems;
-}) | ErrorResponse);
+}) | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type BacktestAutomationData = {
     path: {
@@ -71019,7 +75209,7 @@ export type BacktestAutomationError = ((ErrorResponse & {
     details?: AutomationProblems;
 }) | ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListAdRulesData = {
     query?: {
@@ -71040,7 +75230,7 @@ export type ListAdRulesResponse = ({
     rules: Array<AdRule>;
 });
 
-export type ListAdRulesError = (ErrorResponse);
+export type ListAdRulesError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateAdRuleData = {
     body: {
@@ -71082,7 +75272,7 @@ export type CreateAdRuleResponse = ({
     rule: AdRule;
 });
 
-export type CreateAdRuleError = (ErrorResponse);
+export type CreateAdRuleError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListAdRuleTemplatesResponse = ({
     templates: Array<{
@@ -71099,10 +75289,15 @@ export type ListAdRuleTemplatesResponse = ({
         schedule: AdRuleSchedule;
         cooldownMinutes: number;
         platforms: Array<(string)> | null;
+        filters?: AdRuleFilters;
+        /**
+         * Always true when present. Present only on templates that act on every delivering campaign of the ad account: pick the campaigns (`campaignIds`) before saving the rule.
+         */
+        asksForCampaigns?: boolean;
     }>;
 });
 
-export type ListAdRuleTemplatesError = (ErrorResponse);
+export type ListAdRuleTemplatesError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetAdRuleHourlyWindowsData = {
     query: {
@@ -71123,7 +75318,7 @@ export type GetAdRuleHourlyWindowsResponse = ({
 
 export type GetAdRuleHourlyWindowsError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListAdRuleActivityData = {
     query?: {
@@ -71154,7 +75349,7 @@ export type ListAdRuleActivityResponse = ({
     nextCursor: (string) | null;
 });
 
-export type ListAdRuleActivityError = (ErrorResponse);
+export type ListAdRuleActivityError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UndoAdRuleActivityData = {
     path: {
@@ -71179,7 +75374,7 @@ export type UndoAdRuleActivityResponse = ({
     };
 } | unknown);
 
-export type UndoAdRuleActivityError = (ErrorResponse);
+export type UndoAdRuleActivityError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListAdChangesData = {
     query?: {
@@ -71222,7 +75417,7 @@ export type ListAdChangesResponse = ({
     nextCursor: (string) | null;
 });
 
-export type ListAdChangesError = (ErrorResponse);
+export type ListAdChangesError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetAdChangeData = {
     path: {
@@ -71239,7 +75434,7 @@ export type GetAdChangeResponse = ({
 
 export type GetAdChangeError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateAdChangeData = {
     body?: {
@@ -71259,7 +75454,7 @@ export type UpdateAdChangeResponse = ({
 
 export type UpdateAdChangeError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DiscardAdChangeData = {
     path: {
@@ -71274,7 +75469,7 @@ export type DiscardAdChangeResponse = (void);
 
 export type DiscardAdChangeError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RestageAdChangeData = {
     body?: {
@@ -71297,7 +75492,7 @@ export type RestageAdChangeResponse = ({
 
 export type RestageAdChangeError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ConfirmAdChangeData = {
     path: {
@@ -71314,7 +75509,7 @@ export type ConfirmAdChangeResponse = ({
 
 export type ConfirmAdChangeError = (ErrorResponse | {
     error?: string;
-});
+} | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetAdRuleData = {
     path: {
@@ -71328,7 +75523,7 @@ export type GetAdRuleResponse = ({
 
 export type GetAdRuleError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateAdRuleData = {
     body: {
@@ -71361,7 +75556,7 @@ export type UpdateAdRuleResponse = ({
 
 export type UpdateAdRuleError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteAdRuleData = {
     path: {
@@ -71375,7 +75570,7 @@ export type DeleteAdRuleResponse = ({
 
 export type DeleteAdRuleError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type PreviewAdRuleData = {
     path: {
@@ -71387,7 +75582,7 @@ export type PreviewAdRuleResponse = (AdRuleEvaluation);
 
 export type PreviewAdRuleError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListAdAccountRuleAlertsData = {
     query: {
@@ -71439,7 +75634,7 @@ export type ListAdAccountRuleAlertsResponse = ({
     nextCursor: (string) | null;
 });
 
-export type ListAdAccountRuleAlertsError = (ErrorResponse);
+export type ListAdAccountRuleAlertsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListAdRuleAlertsData = {
     path: {
@@ -71477,7 +75672,7 @@ export type ListAdRuleAlertsResponse = ({
     nextCursor: (string) | null;
 });
 
-export type ListAdRuleAlertsError = (ErrorResponse);
+export type ListAdRuleAlertsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListAdRuleRunsData = {
     path: {
@@ -71495,7 +75690,7 @@ export type ListAdRuleRunsResponse = ({
 
 export type ListAdRuleRunsError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UploadCampaignResultsData = {
     body: {
@@ -71542,7 +75737,7 @@ export type UploadCampaignResultsResponse = ({
     status: 'queued';
 });
 
-export type UploadCampaignResultsError = (ErrorResponse | unknown);
+export type UploadCampaignResultsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListCampaignResultsData = {
     query: {
@@ -71588,7 +75783,7 @@ export type ListCampaignResultsResponse = ({
     nextCursor: (string) | null;
 });
 
-export type ListCampaignResultsError = (ErrorResponse);
+export type ListCampaignResultsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetCampaignResultsUploadData = {
     path: {
@@ -71624,7 +75819,7 @@ export type GetCampaignResultsUploadResponse = ({
 
 export type GetCampaignResultsUploadError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetCampaignResultsTotalsData = {
     query: {
@@ -71656,13 +75851,13 @@ export type GetCampaignResultsTotalsResponse = ({
     };
 });
 
-export type GetCampaignResultsTotalsError = (ErrorResponse);
+export type GetCampaignResultsTotalsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetCampaignResultEventsResponse = ({
     eventNames: Array<(string)>;
 });
 
-export type GetCampaignResultEventsError = (ErrorResponse);
+export type GetCampaignResultEventsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SetCampaignResultEventsData = {
     body: {
@@ -71674,13 +75869,13 @@ export type SetCampaignResultEventsResponse = ({
     eventNames: Array<(string)>;
 });
 
-export type SetCampaignResultEventsError = (ErrorResponse);
+export type SetCampaignResultEventsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetTagNewAdsResponse = ({
     enabled: boolean;
 });
 
-export type GetTagNewAdsError = (ErrorResponse);
+export type GetTagNewAdsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SetTagNewAdsData = {
     body: {
@@ -71692,11 +75887,11 @@ export type SetTagNewAdsResponse = ({
     enabled: boolean;
 });
 
-export type SetTagNewAdsError = (ErrorResponse);
+export type SetTagNewAdsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetCampaignResultProfitResponse = (CampaignResultProfit);
 
-export type GetCampaignResultProfitError = (ErrorResponse);
+export type GetCampaignResultProfitError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SetCampaignResultProfitData = {
     body: {
@@ -71710,13 +75905,13 @@ export type SetCampaignResultProfitData = {
 
 export type SetCampaignResultProfitResponse = (CampaignResultProfit);
 
-export type SetCampaignResultProfitError = (ErrorResponse);
+export type SetCampaignResultProfitError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListCampaignResultMetricsResponse = ({
     metrics: Array<CampaignResultMetric>;
 });
 
-export type ListCampaignResultMetricsError = (ErrorResponse);
+export type ListCampaignResultMetricsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListCampaignResultConversionActionsResponse = ({
     conversionActions: Array<{
@@ -71725,7 +75920,7 @@ export type ListCampaignResultConversionActionsResponse = ({
     }>;
 });
 
-export type ListCampaignResultConversionActionsError = (ErrorResponse);
+export type ListCampaignResultConversionActionsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SetCampaignResultMetricData = {
     body: {
@@ -71749,7 +75944,7 @@ export type SetCampaignResultMetricResponse = ({
     metric: CampaignResultMetric;
 });
 
-export type SetCampaignResultMetricError = (ErrorResponse);
+export type SetCampaignResultMetricError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteCampaignResultMetricData = {
     path: {
@@ -71761,7 +75956,7 @@ export type DeleteCampaignResultMetricResponse = (void);
 
 export type DeleteCampaignResultMetricError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListAdCampaignsData = {
     query?: {
@@ -71801,7 +75996,7 @@ export type ListAdCampaignsData = {
          */
         includeEmpty?: boolean;
         /**
-         * Set `false` to list the campaigns without metrics: no `metrics` field, no metrics read and no reach overlay, newest campaign first. A delivery filter (`hasDelivery=true`, or `minSpend` above 0) needs metrics and answers 400 with it.
+         * Set `false` to skip metrics: no `metrics` field, no metrics read, no reach overlay. Campaigns then sort by their newest ad's creation date, newest first; one with no ads (`includeEmpty`) by its own platform creation date, undated last. A delivery filter (`hasDelivery=true`, or `minSpend` above 0) answers 400.
          */
         includeMetrics?: boolean;
         limit?: number;
@@ -71833,7 +76028,10 @@ export type ListAdCampaignsData = {
          * Meta only: Facebook Page ID. Campaigns have no Page of their own, so this keeps campaigns having at least one ad backed by this Page, with adCount and metrics computed over those ads only. Mirrors the same filter on /v1/ads and /v1/ads/tree.
          */
         pageId?: string;
-        platform?: 'facebook' | 'instagram' | 'tiktok' | 'linkedin' | 'pinterest' | 'google' | 'twitter' | 'openai' | 'reddit' | 'microsoft' | 'amazon' | 'tradedesk' | 'snapchat';
+        /**
+         * A content name filters that platform only. An ads connection name covers all its rows: metaads matches facebook and instagram.
+         */
+        platform?: 'facebook' | 'instagram' | 'tiktok' | 'linkedin' | 'pinterest' | 'google' | 'twitter' | 'openai' | 'reddit' | 'microsoft' | 'amazon' | 'tradedesk' | 'snapchat' | 'taboola' | 'applovin' | 'metaads' | 'tiktokads' | 'linkedinads' | 'pinterestads' | 'googleads' | 'xads' | 'openaiads' | 'redditads' | 'microsoftads' | 'amazonads' | 'tradedeskdsp' | 'snapchatads' | 'taboolaads' | 'applovinads';
         /**
          * Profile ID
          */
@@ -71858,7 +76056,7 @@ export type ListAdCampaignsResponse = ({
     pagination?: Pagination;
 });
 
-export type ListAdCampaignsError = (ErrorResponse | unknown | {
+export type ListAdCampaignsError = (ErrorResponse | {
     error?: string;
     details?: {
         currentCount?: number;
@@ -71904,6 +76102,9 @@ export type CreateAdCampaignData = {
          *
          */
         validateOnly?: boolean;
+        /**
+         * Meta and Reddit only (400 elsewhere). Reddit takes HOUSING, EMPLOYMENT and CREDIT, sent as `special_ad_categories: [HOUSING_EMPLOYMENT_CREDIT]`; other values return 400.
+         */
         specialAdCategories?: Array<('HOUSING' | 'EMPLOYMENT' | 'CREDIT' | 'ISSUES_ELECTIONS_POLITICS' | 'FINANCIAL_PRODUCTS_SERVICES' | 'ONLINE_GAMBLING_AND_GAMING')>;
         /**
          * Campaign-level (CBO) budget in WHOLE currency units (USD: 50 = $50.00), NOT cents. Meta's own Marketing API takes this same number in minor units, so it is an easy and expensive mix-up. Requires budgetType.
@@ -72025,7 +76226,7 @@ export type CreateAdCampaignResponse = ({
     change: StagedAdChange;
 });
 
-export type CreateAdCampaignError = (unknown | ErrorResponse);
+export type CreateAdCampaignError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type UpdateAdCampaignStatusData = {
     body: {
@@ -72094,7 +76295,7 @@ export type UpdateAdCampaignStatusResponse = ({
     change: StagedAdChange;
 });
 
-export type UpdateAdCampaignStatusError = (unknown);
+export type UpdateAdCampaignStatusError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetCampaignAdScheduleData = {
     path: {
@@ -72176,7 +76377,7 @@ export type GetCampaignAdScheduleResponse = ({
     };
 });
 
-export type GetCampaignAdScheduleError = (ErrorResponse | unknown);
+export type GetCampaignAdScheduleError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateCampaignAdScheduleData = {
     body: {
@@ -72220,9 +76421,11 @@ export type UpdateCampaignAdScheduleResponse = ({
     campaignId?: string;
     schedule?: Array<AdScheduleWindow>;
     servesAroundTheClock?: boolean;
+} | {
+    change: StagedAdChange;
 });
 
-export type UpdateCampaignAdScheduleError = (ErrorResponse | unknown);
+export type UpdateCampaignAdScheduleError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetCampaignBiddingData = {
     path: {
@@ -72256,7 +76459,7 @@ export type GetCampaignBiddingResponse = (({
     campaignId?: string;
 } & CampaignBidding));
 
-export type GetCampaignBiddingError = (unknown | ErrorResponse);
+export type GetCampaignBiddingError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetAdCampaignDetailsData = {
     path: {
@@ -72286,7 +76489,7 @@ export type GetAdCampaignDetailsResponse = ({
     };
 });
 
-export type GetAdCampaignDetailsError = (ErrorResponse | unknown);
+export type GetAdCampaignDetailsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateAdCampaignData = {
     body: {
@@ -72400,6 +76603,10 @@ export type UpdateAdCampaignResponse = ({
      * Local Ad documents mirrored. 0 on the empty-campaign path.
      */
     updated?: number;
+    /**
+     * The new campaign name, when the request renamed it.
+     */
+    name?: string;
     budget?: AdCampaignBudget;
     budgetLevel?: 'campaign';
     bidStrategy?: BidStrategy;
@@ -72425,7 +76632,7 @@ export type UpdateAdCampaignResponse = ({
     change: StagedAdChange;
 });
 
-export type UpdateAdCampaignError = (unknown | ErrorResponse);
+export type UpdateAdCampaignError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteAdCampaignData = {
     body: {
@@ -72457,9 +76664,11 @@ export type DeleteAdCampaignResponse = ({
      * Number of local Ad docs marked cancelled
      */
     adCount?: number;
+} | {
+    change: StagedAdChange;
 });
 
-export type DeleteAdCampaignError = (ErrorResponse | unknown);
+export type DeleteAdCampaignError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListCampaignNegativeKeywordsData = {
     path: {
@@ -72492,7 +76701,7 @@ export type ListCampaignNegativeKeywordsResponse = ({
     stale?: boolean;
 });
 
-export type ListCampaignNegativeKeywordsError = (ErrorResponse | unknown);
+export type ListCampaignNegativeKeywordsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ReplaceCampaignNegativeKeywordsData = {
     body: {
@@ -72546,9 +76755,11 @@ export type ReplaceCampaignNegativeKeywordsResponse = ({
         text?: string;
         matchType?: 'exact' | 'phrase' | 'broad';
     }>;
+} | {
+    change: StagedAdChange;
 });
 
-export type ReplaceCampaignNegativeKeywordsError = (ErrorResponse | unknown);
+export type ReplaceCampaignNegativeKeywordsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type EditCampaignNegativeKeywordsData = {
     body: {
@@ -72609,9 +76820,11 @@ export type EditCampaignNegativeKeywordsResponse = ({
         text?: string;
         matchType?: 'exact' | 'phrase' | 'broad';
     }>;
+} | {
+    change: StagedAdChange;
 });
 
-export type EditCampaignNegativeKeywordsError = (ErrorResponse | unknown);
+export type EditCampaignNegativeKeywordsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type BulkUpdateAdCampaignStatusData = {
     body: {
@@ -72665,10 +76878,22 @@ export type BulkUpdateAdCampaignStatusResponse = ({
          */
         platformCampaignStatus?: (string) | null;
         error?: string;
+        /**
+         * Stable machine-readable reason for `error`, present on failed rows: `rate_limited` when the platform throttled the change, `not_found`, `reconnect_required`, `platform_api_error`, or `update_failed` when no finer code applies. New values may be added.
+         */
+        errorCode?: string;
+        /**
+         * Seconds to wait before resending this row. Present on throttled rows (`errorCode: rate_limited`) and other retryable failures.
+         */
+        retryAfterSeconds?: number;
     }>;
+} | {
+    change: StagedAdChange;
 });
 
-export type BulkUpdateAdCampaignStatusError = (unknown | ErrorResponse);
+export type BulkUpdateAdCampaignStatusError = (ErrorResponse | {
+    error?: string;
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DuplicateAdCampaignData = {
     body: {
@@ -72774,9 +76999,11 @@ export type DuplicateAdCampaignResponse = ({
     raw?: {
         [key: string]: unknown;
     };
+} | {
+    change: StagedAdChange;
 });
 
-export type DuplicateAdCampaignError = (unknown | ErrorResponse);
+export type DuplicateAdCampaignError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetCampaignTargetingData = {
     path: {
@@ -72882,7 +77109,7 @@ export type GetCampaignTargetingResponse = ({
     stale?: boolean;
 });
 
-export type GetCampaignTargetingError = (ErrorResponse | unknown);
+export type GetCampaignTargetingError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateCampaignTargetingData = {
     body: {
@@ -73045,7 +77272,7 @@ export type UpdateCampaignTargetingResponse = ({
     change: StagedAdChange;
 });
 
-export type UpdateCampaignTargetingError = (ErrorResponse | unknown);
+export type UpdateCampaignTargetingError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListAdSetsData = {
     query?: {
@@ -73083,7 +77310,10 @@ export type ListAdSetsData = {
          */
         live?: boolean;
         page?: number;
-        platform?: 'facebook' | 'instagram' | 'tiktok' | 'linkedin' | 'pinterest' | 'google' | 'twitter' | 'openai' | 'reddit' | 'snapchat';
+        /**
+         * A content name filters that platform only. An ads connection name covers all its rows: metaads matches facebook and instagram.
+         */
+        platform?: 'facebook' | 'instagram' | 'tiktok' | 'linkedin' | 'pinterest' | 'google' | 'twitter' | 'openai' | 'reddit' | 'microsoft' | 'amazon' | 'tradedesk' | 'snapchat' | 'taboola' | 'applovin' | 'metaads' | 'tiktokads' | 'linkedinads' | 'pinterestads' | 'googleads' | 'xads' | 'openaiads' | 'redditads' | 'microsoftads' | 'amazonads' | 'tradedeskdsp' | 'snapchatads' | 'taboolaads' | 'applovinads';
         /**
          * Filter by the ad set's stored `status`, the value each row returns. A live read does not change it. Rows whose `status` is null match no filter.
          */
@@ -73242,7 +77472,7 @@ export type ListAdSetsResponse = ({
     pagination?: Pagination;
 });
 
-export type ListAdSetsError = (ErrorResponse | unknown);
+export type ListAdSetsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateAdSetData = {
     body: {
@@ -73348,7 +77578,7 @@ export type CreateAdSetResponse = ({
     change: StagedAdChange;
 });
 
-export type CreateAdSetError = (ErrorResponse | unknown);
+export type CreateAdSetError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DuplicateAdSetData = {
     body: {
@@ -73454,9 +77684,11 @@ export type DuplicateAdSetResponse = ({
     raw?: {
         [key: string]: unknown;
     };
+} | {
+    change: StagedAdChange;
 });
 
-export type DuplicateAdSetError = (unknown | ErrorResponse);
+export type DuplicateAdSetError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type DuplicateAdData = {
     body?: {
@@ -73529,9 +77761,11 @@ export type DuplicateAdResponse = ({
     raw?: {
         [key: string]: unknown;
     };
+} | {
+    change: StagedAdChange;
 });
 
-export type DuplicateAdError = (unknown | ErrorResponse);
+export type DuplicateAdError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetAdSetDetailsData = {
     path: {
@@ -73561,7 +77795,7 @@ export type GetAdSetDetailsResponse = ({
     };
 });
 
-export type GetAdSetDetailsError = (unknown | ErrorResponse);
+export type GetAdSetDetailsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateAdSetData = {
     body: {
@@ -73963,11 +78197,51 @@ export type UpdateAdSetResponse = ({
      * Reddit: the end_time written, a UTC instant, or null when the end date was removed. Present when `endDate` was sent.
      */
     endDate?: (string) | null;
+    /**
+     * The new ad set name. Present when `name` was sent.
+     */
+    name?: string;
+    /**
+     * Meta only. The value rule set attached. Present when `valueRuleSetId` was sent.
+     */
+    valueRuleSetId?: string;
+    /**
+     * Meta only. Whether value rules apply to the ad set. Present when `valueRulesApplied` was sent.
+     */
+    valueRulesApplied?: boolean;
+    /**
+     * TikTok only. The smart targeting switches written. Present when `smartTargeting` was sent.
+     */
+    smartTargeting?: {
+        [key: string]: unknown;
+    };
+    /**
+     * TikTok only. The placements written. Present when `platformSpecificData.placements` was sent.
+     */
+    placements?: unknown;
+    /**
+     * Meta only. The beneficiary written. Present when `dsaBeneficiary` was sent.
+     */
+    dsaBeneficiary?: string;
+    /**
+     * Meta only. The payor written. Present when `dsaPayor` was sent.
+     */
+    dsaPayor?: string;
+    /**
+     * Meta only. The regional regulated categories written. Present when sent.
+     */
+    regionalRegulatedCategories?: Array<(string)>;
+    /**
+     * Meta only. The regional regulation identities written. Present when sent.
+     */
+    regionalRegulationIdentities?: {
+        [key: string]: (string);
+    };
 } | {
     change: StagedAdChange;
 });
 
-export type UpdateAdSetError = (unknown | ErrorResponse);
+export type UpdateAdSetError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteAdSetData = {
     path: {
@@ -73990,9 +78264,11 @@ export type DeleteAdSetResponse = ({
      * Local Ad documents marked cancelled (0 for an ad set with no ads)
      */
     adCount?: number;
+} | {
+    change: StagedAdChange;
 });
 
-export type DeleteAdSetError = (ErrorResponse | unknown);
+export type DeleteAdSetError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetAdSetTargetingData = {
     path: {
@@ -74073,7 +78349,7 @@ export type GetAdSetTargetingResponse = ({
     }>;
 });
 
-export type GetAdSetTargetingError = (ErrorResponse | unknown);
+export type GetAdSetTargetingError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateAdSetStatusData = {
     body: {
@@ -74151,7 +78427,7 @@ export type UpdateAdSetStatusResponse = ({
     change: StagedAdChange;
 });
 
-export type UpdateAdSetStatusError = (unknown | ErrorResponse);
+export type UpdateAdSetStatusError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetAdTreeData = {
     query?: {
@@ -74223,7 +78499,10 @@ export type GetAdTreeData = {
          * Meta only: Facebook Page ID. Prunes the tree to ads whose creative is backed by this Page: campaigns and ad sets with no ad on the Page drop out, and rolled-up metrics cover only the Page's ads. Mirrors the same filter on /v1/ads and /v1/ads/campaigns.
          */
         pageId?: string;
-        platform?: 'facebook' | 'instagram' | 'tiktok' | 'linkedin' | 'pinterest' | 'google' | 'twitter' | 'openai' | 'reddit' | 'microsoft' | 'amazon' | 'tradedesk' | 'snapchat';
+        /**
+         * A content name filters that platform only. An ads connection name covers all its rows: metaads matches facebook and instagram.
+         */
+        platform?: 'facebook' | 'instagram' | 'tiktok' | 'linkedin' | 'pinterest' | 'google' | 'twitter' | 'openai' | 'reddit' | 'microsoft' | 'amazon' | 'tradedesk' | 'snapchat' | 'taboola' | 'applovin' | 'metaads' | 'tiktokads' | 'linkedinads' | 'pinterestads' | 'googleads' | 'xads' | 'openaiads' | 'redditads' | 'microsoftads' | 'amazonads' | 'tradedeskdsp' | 'snapchatads' | 'taboolaads' | 'applovinads';
         /**
          * Profile ID
          */
@@ -74282,7 +78561,7 @@ export type GetAdTreeResponse = (AdTreeResponse | (AdTreeResponse & {
     backfillPending: boolean;
 }));
 
-export type GetAdTreeError = (ErrorResponse | unknown | {
+export type GetAdTreeError = (ErrorResponse | {
     error?: string;
     details?: {
         currentCount?: number;
@@ -74314,7 +78593,7 @@ export type ListAdsByPerformanceData = {
         /**
          * Restrict to one platform.
          */
-        platform?: 'facebook' | 'instagram' | 'tiktok' | 'linkedin' | 'pinterest' | 'google' | 'twitter' | 'openai' | 'reddit' | 'microsoft' | 'amazon' | 'applovin' | 'snapchat';
+        platform?: 'facebook' | 'instagram' | 'tiktok' | 'linkedin' | 'pinterest' | 'google' | 'twitter' | 'openai' | 'reddit' | 'microsoft' | 'amazon' | 'applovin' | 'snapchat' | 'taboola';
         /**
          * Metric the ads are ranked by, highest first.
          */
@@ -74333,7 +78612,7 @@ export type ListAdsByPerformanceResponse = (AdsPerformanceResponse | (AdsPerform
     backfillPending: boolean;
 }));
 
-export type ListAdsByPerformanceError = (ErrorResponse | unknown | {
+export type ListAdsByPerformanceError = (ErrorResponse | {
     error?: string;
     details?: {
         currentCount?: number;
@@ -74384,7 +78663,7 @@ export type GetAdsTimelineResponse = (AdsTimelineResponse | (AdsTimelineResponse
     backfillPending: boolean;
 }));
 
-export type GetAdsTimelineError = (ErrorResponse | unknown | {
+export type GetAdsTimelineError = (ErrorResponse | {
     error?: string;
     details?: {
         currentCount?: number;
@@ -74440,7 +78719,10 @@ export type GetAdData = {
 };
 
 export type GetAdResponse = ({
-    ad?: Ad;
+    /**
+     * Null only when `{adId}` is a Facebook ad dark post with no resolvable ad; `darkPost` then describes it.
+     */
+    ad?: (AdWithIssues | null);
     /**
      * Google RSA details cache timestamp.
      */
@@ -74490,7 +78772,7 @@ export type GetAdResponse = ({
 
 export type GetAdError = (ErrorResponse | {
     error?: string;
-} | unknown);
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateAdData = {
     body: {
@@ -74824,13 +79106,13 @@ export type UpdateAdResponse = ({
      * validateOnly only: one entry, the object Meta validated.
      */
     results?: Array<AdWriteValidationResult>;
-    ad?: Ad;
+    ad?: AdWithIssues;
     message?: string;
 } | {
     change: StagedAdChange;
 });
 
-export type UpdateAdError = (unknown | ErrorResponse);
+export type UpdateAdError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type DeleteAdData = {
     path: {
@@ -74846,9 +79128,11 @@ export type DeleteAdData = {
 
 export type DeleteAdResponse = ({
     message?: string;
+} | {
+    change: StagedAdChange;
 });
 
-export type DeleteAdError = (ErrorResponse);
+export type DeleteAdError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateAdStatusData = {
     body: {
@@ -74910,7 +79194,7 @@ export type UpdateAdStatusResponse = ({
     change: StagedAdChange;
 });
 
-export type UpdateAdStatusError = (unknown | ErrorResponse);
+export type UpdateAdStatusError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListCampaignAssetsData = {
     path: {
@@ -74965,6 +79249,33 @@ export type ListCampaignAssetsResponse = ({
         height?: number;
     }>;
     /**
+     * The campaign's business name (Search), with its approval. Usually one.
+     */
+    businessNames?: Array<({
+    assetResourceName?: string;
+    campaignAssetResourceName?: string;
+    text?: string;
+} & GoogleBusinessAssetReview)>;
+    /**
+     * The campaign's business logo (Search), with its approval. Usually one.
+     */
+    businessLogos?: Array<({
+    assetResourceName?: string;
+    campaignAssetResourceName?: string;
+    /**
+     * Google-hosted copy of the logo.
+     */
+    imageUrl?: string;
+    width?: number;
+    height?: number;
+} & GoogleBusinessAssetReview)>;
+    /**
+     * Every other linked asset, such as logos or promotions Google added automatically. Detach one with DELETE using its campaignAssetResourceName.
+     */
+    otherAssets?: Array<({
+    campaignAssetResourceName?: string;
+} & GoogleLinkedAsset)>;
+    /**
      * Time of the cached Google read. Null when no cache was used.
      */
     cachedAt?: (string) | null;
@@ -74974,7 +79285,7 @@ export type ListCampaignAssetsResponse = ({
     stale?: boolean;
 });
 
-export type ListCampaignAssetsError = (ErrorResponse | unknown);
+export type ListCampaignAssetsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type AttachCampaignAssetsData = {
     body: {
@@ -75003,6 +79314,14 @@ export type AttachCampaignAssetsData = {
          * Public image URLs, uploaded to Google as image assets. Landscape 1.91:1 (min 600x314) or square 1:1 (min 300x300), up to 5 MB each.
          */
         images?: Array<(string)>;
+        /**
+         * Search campaigns: the business name Google shows next to the ads (`BUSINESS_NAME` campaign asset).
+         */
+        businessName?: string;
+        /**
+         * Search campaigns: public URL of the business logo (`BUSINESS_LOGO` campaign asset). PNG or JPG, square, at least 128x128 (1200x1200 recommended), up to 5120 KB.
+         */
+        businessLogo?: string;
     };
     path: {
         /**
@@ -75019,9 +79338,23 @@ export type AttachCampaignAssetsResponse = ({
     structuredSnippetAssetResourceNames?: Array<(string)>;
     callAssetResourceNames?: Array<(string)>;
     imageAssetResourceNames?: Array<(string)>;
+    /**
+     * Present when the business name was attached.
+     */
+    businessNameAssetResourceName?: string;
+    /**
+     * Present when the business logo was attached.
+     */
+    businessLogoAssetResourceName?: string;
+    /**
+     * A business name or logo Google refused, while the rest of the request was attached.
+     */
+    warnings?: Array<(string)>;
+} | {
+    change: StagedAdChange;
 });
 
-export type AttachCampaignAssetsError = (ErrorResponse | unknown);
+export type AttachCampaignAssetsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type UpdateCampaignAssetsData = {
     body: {
@@ -75054,9 +79387,11 @@ export type UpdateCampaignAssetsData = {
 
 export type UpdateCampaignAssetsResponse = ({
     updated?: number;
+} | {
+    change: StagedAdChange;
 });
 
-export type UpdateCampaignAssetsError = (ErrorResponse | unknown);
+export type UpdateCampaignAssetsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type RemoveCampaignAssetsData = {
     path: {
@@ -75096,9 +79431,11 @@ export type RemoveCampaignAssetsData = {
 
 export type RemoveCampaignAssetsResponse = ({
     removed?: boolean;
+} | {
+    change: StagedAdChange;
 });
 
-export type RemoveCampaignAssetsError = (ErrorResponse | unknown);
+export type RemoveCampaignAssetsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListAdGroupAssetsData = {
     path: {
@@ -75153,6 +79490,12 @@ export type ListAdGroupAssetsResponse = ({
         height?: number;
     }>;
     /**
+     * Every other linked asset, such as ones Google added automatically. Detach one with DELETE using its adGroupAssetResourceName.
+     */
+    otherAssets?: Array<({
+    adGroupAssetResourceName?: string;
+} & GoogleLinkedAsset)>;
+    /**
      * Time of the cached Google read. Null when no cache was used.
      */
     cachedAt?: (string) | null;
@@ -75162,7 +79505,7 @@ export type ListAdGroupAssetsResponse = ({
     stale?: boolean;
 });
 
-export type ListAdGroupAssetsError = (ErrorResponse | unknown);
+export type ListAdGroupAssetsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type AttachAdGroupAssetsData = {
     body: {
@@ -75207,9 +79550,11 @@ export type AttachAdGroupAssetsResponse = ({
     structuredSnippetAssetResourceNames?: Array<(string)>;
     callAssetResourceNames?: Array<(string)>;
     imageAssetResourceNames?: Array<(string)>;
+} | {
+    change: StagedAdChange;
 });
 
-export type AttachAdGroupAssetsError = (ErrorResponse | unknown);
+export type AttachAdGroupAssetsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type UpdateAdGroupAssetsData = {
     body: {
@@ -75242,9 +79587,11 @@ export type UpdateAdGroupAssetsData = {
 
 export type UpdateAdGroupAssetsResponse = ({
     updated?: number;
+} | {
+    change: StagedAdChange;
 });
 
-export type UpdateAdGroupAssetsError = (ErrorResponse | unknown);
+export type UpdateAdGroupAssetsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type RemoveAdGroupAssetsData = {
     path: {
@@ -75284,9 +79631,11 @@ export type RemoveAdGroupAssetsData = {
 
 export type RemoveAdGroupAssetsResponse = ({
     removed?: boolean;
+} | {
+    change: StagedAdChange;
 });
 
-export type RemoveAdGroupAssetsError = (ErrorResponse | unknown);
+export type RemoveAdGroupAssetsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetCampaignAnalyticsData = {
     path: {
@@ -75334,9 +79683,9 @@ export type GetCampaignAnalyticsResponse = (CampaignAnalyticsResponse | (Campaig
     backfillPending: boolean;
 }));
 
-export type GetCampaignAnalyticsError = (ErrorResponse | unknown | {
+export type GetCampaignAnalyticsError = (ErrorResponse | {
     error?: string;
-});
+} | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GenerateAdPreviewsData = {
     body: {
@@ -75379,7 +79728,7 @@ export type GenerateAdPreviewsResponse = ({
     }>;
 });
 
-export type GenerateAdPreviewsError = (unknown | ErrorResponse);
+export type GenerateAdPreviewsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetAdPreviewsData = {
     path: {
@@ -75442,7 +79791,7 @@ export type GetAdPreviewsResponse = ({
     }>;
 });
 
-export type GetAdPreviewsError = (unknown | ErrorResponse);
+export type GetAdPreviewsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetAdReviewData = {
     path: {
@@ -75593,7 +79942,7 @@ export type GetAdReviewResponse = ({
     };
 });
 
-export type GetAdReviewError = (ErrorResponse | unknown);
+export type GetAdReviewError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetTikTokSmartPlusAdReviewData = {
     path: {
@@ -75623,7 +79972,7 @@ export type GetTikTokSmartPlusAdReviewResponse = ({
     readAt?: string;
 });
 
-export type GetTikTokSmartPlusAdReviewError = (ErrorResponse | unknown);
+export type GetTikTokSmartPlusAdReviewError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetAdMediaData = {
     path: {
@@ -75687,7 +80036,7 @@ export type GetAdMediaResponse = ({
     }>;
 });
 
-export type GetAdMediaError = (unknown | ErrorResponse);
+export type GetAdMediaError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GenerateKeywordIdeasData = {
     body: {
@@ -75749,7 +80098,7 @@ export type GenerateKeywordIdeasResponse = ({
     };
 });
 
-export type GenerateKeywordIdeasError = (unknown | ErrorResponse);
+export type GenerateKeywordIdeasError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GenerateKeywordHistoricalMetricsData = {
     body: {
@@ -75797,7 +80146,7 @@ export type GenerateKeywordHistoricalMetricsResponse = ({
     } | null;
 });
 
-export type GenerateKeywordHistoricalMetricsError = (unknown | ErrorResponse);
+export type GenerateKeywordHistoricalMetricsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type QueryAdInsightsData = {
     query: {
@@ -75957,7 +80306,7 @@ export type QueryAdInsightsResponse = ({
     };
 });
 
-export type QueryAdInsightsError = (unknown | ErrorResponse);
+export type QueryAdInsightsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type CreateAdInsightsReportData = {
     body: {
@@ -76017,7 +80366,7 @@ export type CreateAdInsightsReportResponse = ({
     status?: string;
 });
 
-export type CreateAdInsightsReportError = (unknown | ErrorResponse);
+export type CreateAdInsightsReportError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetAdInsightsReportData = {
     path: {
@@ -76053,7 +80402,7 @@ export type GetAdInsightsReportResponse = ({
     };
 });
 
-export type GetAdInsightsReportError = (unknown | ErrorResponse);
+export type GetAdInsightsReportError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetAdAnalyticsData = {
     path: {
@@ -76094,7 +80443,7 @@ export type GetAdAnalyticsResponse = (AdAnalyticsResponse | (AdAnalyticsResponse
     backfillPending: boolean;
 }));
 
-export type GetAdAnalyticsError = (ErrorResponse | unknown | {
+export type GetAdAnalyticsError = (ErrorResponse | {
     error?: string;
 } | {
     error?: string;
@@ -76151,7 +80500,7 @@ export type GetAdTrackingTagsResponse = ({
     } | null;
 });
 
-export type GetAdTrackingTagsError = (ErrorResponse | unknown);
+export type GetAdTrackingTagsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateAdTrackingTagsData = {
     body: {
@@ -76210,9 +80559,11 @@ export type UpdateAdTrackingTagsData = {
 export type UpdateAdTrackingTagsResponse = ({
     platform?: string;
     [key: string]: unknown | string;
+} | {
+    change: StagedAdChange;
 });
 
-export type UpdateAdTrackingTagsError = (ErrorResponse | unknown);
+export type UpdateAdTrackingTagsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetAdCommentsData = {
     path: {
@@ -76269,9 +80620,9 @@ export type GetAdCommentsResponse = ({
          */
         placement?: 'facebook' | 'instagram';
         /**
-         * Internal Zernio ad ID.
+         * Internal Zernio ad ID. Null when the id you passed is a Meta post that Zernio found as an ad's dark post but holds no ad for.
          */
-        adId: string;
+        adId: (string) | null;
         /**
          * Platform ad ID.
          */
@@ -76309,16 +80660,16 @@ export type GetAdCommentsResponse = ({
          */
         instagramAccountId?: string;
         /**
-         * Account ID (ads SocialAccount).
+         * Account ID (ads SocialAccount). Null when no ads connection is linked, for example a dark post whose Page has no Meta Ads connection.
          */
-        accountId: string;
+        accountId: (string) | null;
         lastUpdated: string;
     };
 });
 
-export type GetAdCommentsError = (unknown | ErrorResponse | {
+export type GetAdCommentsError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ReplyToAdCommentData = {
     body: {
@@ -76357,7 +80708,7 @@ export type ReplyToAdCommentResponse = ({
     commentId: string;
 });
 
-export type ReplyToAdCommentError = (ErrorResponse | unknown);
+export type ReplyToAdCommentError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type HideAdCommentData = {
     body: {
@@ -76400,7 +80751,7 @@ export type HideAdCommentResponse = ({
     hidden?: boolean;
 });
 
-export type HideAdCommentError = (ErrorResponse | unknown);
+export type HideAdCommentError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteAdCommentData = {
     path: {
@@ -76433,7 +80784,7 @@ export type DeleteAdCommentResponse = ({
     commentId: string;
 });
 
-export type DeleteAdCommentError = (ErrorResponse | unknown);
+export type DeleteAdCommentError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListAdsBusinessCentersData = {
     query: {
@@ -76448,7 +80799,7 @@ export type ListAdsBusinessCentersResponse = ({
     businessCenters?: Array<BusinessCenter>;
 });
 
-export type ListAdsBusinessCentersError = (ErrorResponse | unknown);
+export type ListAdsBusinessCentersError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListAdsAlertsData = {
     query?: {
@@ -76479,7 +80830,7 @@ export type ListAdsAlertsResponse = ({
     };
 });
 
-export type ListAdsAlertsError = (ErrorResponse | unknown | {
+export type ListAdsAlertsError = (ErrorResponse | {
     error?: string;
     details?: {
         currentCount?: number;
@@ -76505,7 +80856,7 @@ export type DismissAdsAlertResponse = ({
     dismissedUntil?: string;
 });
 
-export type DismissAdsAlertError = (ErrorResponse | unknown);
+export type DismissAdsAlertError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetAdsActivityLogData = {
     query: {
@@ -76553,7 +80904,7 @@ export type GetAdsActivityLogResponse = ({
     };
 });
 
-export type GetAdsActivityLogError = (unknown | ErrorResponse);
+export type GetAdsActivityLogError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateRfPredictionData = {
     body: {
@@ -76603,7 +80954,7 @@ export type CreateRfPredictionResponse = ({
     prediction?: RfPrediction;
 });
 
-export type CreateRfPredictionError = (unknown | ErrorResponse);
+export type CreateRfPredictionError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetRfPredictionData = {
     path: {
@@ -76621,7 +80972,7 @@ export type GetRfPredictionResponse = ({
     prediction?: RfPrediction;
 });
 
-export type GetRfPredictionError = (unknown | ErrorResponse);
+export type GetRfPredictionError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CancelRfReservationData = {
     path: {
@@ -76635,7 +80986,7 @@ export type CancelRfReservationData = {
 
 export type CancelRfReservationResponse = (unknown);
 
-export type CancelRfReservationError = (unknown | ErrorResponse);
+export type CancelRfReservationError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ReserveRfPredictionData = {
     body: {
@@ -76650,9 +81001,13 @@ export type ReserveRfPredictionData = {
 export type ReserveRfPredictionResponse = ({
     adAccountId?: string;
     prediction?: RfPrediction;
+    /**
+     * Present only when the reserve succeeded but its details could not be read back from Meta. `prediction` then holds only `predictionId`: the reservation exists, so use it or release it with DELETE.
+     */
+    warnings?: Array<(string)>;
 });
 
-export type ReserveRfPredictionError = (unknown | ErrorResponse);
+export type ReserveRfPredictionError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListAdStudiesData = {
     query: {
@@ -76692,7 +81047,7 @@ export type ListAdStudiesResponse = ({
     };
 });
 
-export type ListAdStudiesError = (unknown | ErrorResponse);
+export type ListAdStudiesError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListAdsTikTokIdentitiesData = {
     query: {
@@ -76722,7 +81077,7 @@ export type ListAdsTikTokIdentitiesResponse = ({
     }>;
 });
 
-export type ListAdsTikTokIdentitiesError = (ErrorResponse);
+export type ListAdsTikTokIdentitiesError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetTikTokSmartPlusMaterialReportData = {
     query: {
@@ -76812,7 +81167,7 @@ export type GetTikTokSmartPlusMaterialReportResponse = ({
     }>;
 });
 
-export type GetTikTokSmartPlusMaterialReportError = (ErrorResponse | unknown);
+export type GetTikTokSmartPlusMaterialReportError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListTikTokSmartPlusReviewsData = {
     query: {
@@ -76974,7 +81329,7 @@ export type ListTikTokSmartPlusReviewsResponse = ({
     refreshState?: 'ok' | 'paused' | 'refused' | 'error';
 });
 
-export type ListTikTokSmartPlusReviewsError = (ErrorResponse | unknown);
+export type ListTikTokSmartPlusReviewsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListAdsInstagramAccountsData = {
     query: {
@@ -77028,7 +81383,7 @@ export type ListAdsInstagramAccountsResponse = ({
     };
 });
 
-export type ListAdsInstagramAccountsError = (ErrorResponse | unknown);
+export type ListAdsInstagramAccountsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListAdsInstagramPostsData = {
     query: {
@@ -77102,7 +81457,7 @@ export type ListAdsInstagramPostsResponse = ({
     };
 });
 
-export type ListAdsInstagramPostsError = (ErrorResponse | unknown);
+export type ListAdsInstagramPostsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListAdvertisableApplicationsData = {
     query: {
@@ -77140,7 +81495,7 @@ export type ListAdvertisableApplicationsResponse = ({
     }>;
 });
 
-export type ListAdvertisableApplicationsError = (ErrorResponse | unknown);
+export type ListAdvertisableApplicationsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetIosFourteenCampaignLimitsData = {
     query: {
@@ -77176,7 +81531,7 @@ export type GetIosFourteenCampaignLimitsResponse = ({
     } | null;
 });
 
-export type GetIosFourteenCampaignLimitsError = (ErrorResponse | unknown);
+export type GetIosFourteenCampaignLimitsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListMetaBusinessesData = {
     query: {
@@ -77207,7 +81562,7 @@ export type ListMetaBusinessesResponse = ({
     };
 });
 
-export type ListMetaBusinessesError = (unknown | ErrorResponse);
+export type ListMetaBusinessesError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListMetaBusinessUsersData = {
     query: {
@@ -77228,7 +81583,7 @@ export type ListMetaBusinessUsersResponse = ({
     systemUsers?: Array<MetaBusinessUser>;
 });
 
-export type ListMetaBusinessUsersError = (unknown | ErrorResponse);
+export type ListMetaBusinessUsersError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListPageUsersData = {
     query: {
@@ -77253,7 +81608,7 @@ export type ListPageUsersResponse = ({
     users?: Array<MetaAssignedUser>;
 });
 
-export type ListPageUsersError = (unknown | ErrorResponse);
+export type ListPageUsersError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type AssignPageUserData = {
     body: {
@@ -77288,9 +81643,11 @@ export type AssignPageUserResponse = ({
         id?: string;
         tasks?: Array<(string)>;
     };
+} | {
+    change: StagedAdChange;
 });
 
-export type AssignPageUserError = (unknown | ErrorResponse);
+export type AssignPageUserError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type RemovePageUserData = {
     query: {
@@ -77317,9 +81674,11 @@ export type RemovePageUserResponse = ({
     pageId?: string;
     userId?: string;
     removed?: boolean;
+} | {
+    change: StagedAdChange;
 });
 
-export type RemovePageUserError = (unknown | ErrorResponse);
+export type RemovePageUserError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListAdLabelsData = {
     query: {
@@ -77353,7 +81712,10 @@ export type ListAdLabelsResponse = ({
      */
     adAccountId?: string;
     data?: Array<(GoogleAdLabel | {
-    [key: string]: unknown;
+    id: string;
+    name: string;
+    created_time?: string;
+    updated_time?: string;
 })>;
     paging?: {
         /**
@@ -77371,7 +81733,7 @@ export type ListAdLabelsResponse = ({
     stale?: boolean;
 });
 
-export type ListAdLabelsError = (ErrorResponse | unknown);
+export type ListAdLabelsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateAdLabelData = {
     body: {
@@ -77414,9 +81776,11 @@ export type CreateAdLabelResponse = ({
      * customers/{customerId}/labels/{id}
      */
     resourceName?: string;
+} | {
+    change: StagedAdChange;
 });
 
-export type CreateAdLabelError = (ErrorResponse | unknown);
+export type CreateAdLabelError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateAdLabelData = {
     body: {
@@ -77455,9 +81819,11 @@ export type UpdateAdLabelData = {
 export type UpdateAdLabelResponse = ({
     customerId?: string;
     label?: GoogleAdLabel;
+} | {
+    change: StagedAdChange;
 });
 
-export type UpdateAdLabelError = (ErrorResponse | unknown);
+export type UpdateAdLabelError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RemoveAdLabelData = {
     path: {
@@ -77494,9 +81860,11 @@ export type RemoveAdLabelResponse = ({
      * Always true on success
      */
     removed?: boolean;
+} | {
+    change: StagedAdChange;
 });
 
-export type RemoveAdLabelError = (ErrorResponse | unknown);
+export type RemoveAdLabelError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type AttachAdLabelData = {
     body: GoogleAdLabelAssignments;
@@ -77519,9 +81887,11 @@ export type AttachAdLabelResponse = ({
      * Targets that already carried the label
      */
     unchanged?: number;
+} | {
+    change: StagedAdChange;
 });
 
-export type AttachAdLabelError = (ErrorResponse | unknown);
+export type AttachAdLabelError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DetachAdLabelData = {
     path: {
@@ -77578,9 +81948,11 @@ export type DetachAdLabelResponse = ({
      * Targets that did not carry the label
      */
     unchanged?: number;
+} | {
+    change: StagedAdChange;
 });
 
-export type DetachAdLabelError = (ErrorResponse | unknown);
+export type DetachAdLabelError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListHighDemandPeriodsData = {
     query: {
@@ -77623,7 +81995,7 @@ export type ListHighDemandPeriodsResponse = ({
     };
 });
 
-export type ListHighDemandPeriodsError = (unknown | ErrorResponse);
+export type ListHighDemandPeriodsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateHighDemandPeriodData = {
     body: {
@@ -77658,7 +82030,7 @@ export type CreateHighDemandPeriodData = {
         timeEnd: number;
         recurrenceType?: 'ONE_TIME' | 'WEEKLY' | 'MONTHLY';
         /**
-         * Ad account currency, for the ABSOLUTE minor-unit conversion. Ignored for MULTIPLIER.
+         * Optional. The ABSOLUTE amount is always read in the ad account's currency, taken from Meta; a currency that would convert it differently (one zero-decimal, the other not) is a 400. Ignored for MULTIPLIER.
          */
         currency?: string;
     };
@@ -77673,9 +82045,11 @@ export type CreateHighDemandPeriodResponse = ({
      * Meta budget schedule id.
      */
     id?: string;
+} | {
+    change: StagedAdChange;
 });
 
-export type CreateHighDemandPeriodError = (unknown | ErrorResponse);
+export type CreateHighDemandPeriodError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListAdCreativesData = {
     query: {
@@ -77715,7 +82089,7 @@ export type ListAdCreativesResponse = ({
     };
 });
 
-export type ListAdCreativesError = (unknown | ErrorResponse);
+export type ListAdCreativesError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateAdCreativeData = {
     body: {
@@ -77831,9 +82205,11 @@ export type CreateAdCreativeResponse = (AdWriteValidation | {
      * Platform creative id, reusable via existingCreativeId.
      */
     creativeId?: string;
+} | {
+    change: StagedAdChange;
 });
 
-export type CreateAdCreativeError = (unknown | ErrorResponse);
+export type CreateAdCreativeError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetAdCreativeData = {
     path: {
@@ -77871,7 +82247,7 @@ export type GetAdCreativeResponse = ({
     };
 });
 
-export type GetAdCreativeError = (unknown | ErrorResponse);
+export type GetAdCreativeError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateAdCreativeData = {
     body: {
@@ -77897,9 +82273,11 @@ export type UpdateAdCreativeResponse = ({
     creativeId?: string;
     name?: string;
     message?: string;
+} | {
+    change: StagedAdChange;
 });
 
-export type UpdateAdCreativeError = (unknown | ErrorResponse);
+export type UpdateAdCreativeError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteAdCreativeData = {
     path: {
@@ -77923,9 +82301,11 @@ export type DeleteAdCreativeData = {
 export type DeleteAdCreativeResponse = ({
     creativeId?: string;
     message?: string;
+} | {
+    change: StagedAdChange;
 });
 
-export type DeleteAdCreativeError = (unknown | ErrorResponse);
+export type DeleteAdCreativeError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListMetaSavedAudiencesData = {
     query: {
@@ -77959,7 +82339,7 @@ export type ListMetaSavedAudiencesResponse = ({
     };
 });
 
-export type ListMetaSavedAudiencesError = (ErrorResponse | unknown);
+export type ListMetaSavedAudiencesError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetMetaSavedAudienceData = {
     path: {
@@ -77985,7 +82365,7 @@ export type GetMetaSavedAudienceResponse = ({
     savedAudience?: MetaSavedAudience;
 });
 
-export type GetMetaSavedAudienceError = (ErrorResponse | unknown);
+export type GetMetaSavedAudienceError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListValueRuleSetsData = {
     query: {
@@ -78019,7 +82399,7 @@ export type ListValueRuleSetsResponse = ({
     };
 });
 
-export type ListValueRuleSetsError = (unknown | ErrorResponse);
+export type ListValueRuleSetsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateValueRuleSetData = {
     body: {
@@ -78049,9 +82429,11 @@ export type CreateValueRuleSetResponse = ({
      * The new rule set id. Meta does not document the create response body, so this is null on the (unobserved) case where it omits the id.
      */
     valueRuleSetId?: (string) | null;
+} | {
+    change: StagedAdChange;
 });
 
-export type CreateValueRuleSetError = (unknown | ErrorResponse);
+export type CreateValueRuleSetError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetValueRuleSetData = {
     path: {
@@ -78072,7 +82454,7 @@ export type GetValueRuleSetResponse = ({
     valueRuleSet?: ValueRuleSet;
 });
 
-export type GetValueRuleSetError = (unknown | ErrorResponse);
+export type GetValueRuleSetError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateValueRuleSetData = {
     body: {
@@ -78106,9 +82488,11 @@ export type UpdateValueRuleSetResponse = ({
     name?: string;
     rules?: Array<ValueRule>;
     message?: string;
+} | {
+    change: StagedAdChange;
 });
 
-export type UpdateValueRuleSetError = (unknown | ErrorResponse);
+export type UpdateValueRuleSetError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteValueRuleSetData = {
     path: {
@@ -78132,9 +82516,11 @@ export type DeleteValueRuleSetData = {
 export type DeleteValueRuleSetResponse = ({
     valueRuleSetId?: string;
     message?: string;
+} | {
+    change: StagedAdChange;
 });
 
-export type DeleteValueRuleSetError = (unknown | ErrorResponse);
+export type DeleteValueRuleSetError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListAdNegativeKeywordListsData = {
     query: {
@@ -78164,7 +82550,7 @@ export type ListAdNegativeKeywordListsResponse = ({
     stale?: boolean;
 });
 
-export type ListAdNegativeKeywordListsError = (ErrorResponse | unknown);
+export type ListAdNegativeKeywordListsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type CreateAdNegativeKeywordListData = {
     body: {
@@ -78232,9 +82618,11 @@ export type CreateAdNegativeKeywordListResponse = ({
      * Resolved Google Ads customer id.
      */
     customerId?: string;
+} | {
+    change: StagedAdChange;
 });
 
-export type CreateAdNegativeKeywordListError = (ErrorResponse | unknown);
+export type CreateAdNegativeKeywordListError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetAdNegativeKeywordListData = {
     path: {
@@ -78269,7 +82657,7 @@ export type GetAdNegativeKeywordListResponse = ({
     stale?: boolean;
 });
 
-export type GetAdNegativeKeywordListError = (ErrorResponse | unknown);
+export type GetAdNegativeKeywordListError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type UpdateAdNegativeKeywordListData = {
     body: {
@@ -78325,9 +82713,11 @@ export type UpdateAdNegativeKeywordListResponse = ({
      * Resolved Google Ads customer id.
      */
     customerId?: string;
+} | {
+    change: StagedAdChange;
 });
 
-export type UpdateAdNegativeKeywordListError = (ErrorResponse | unknown);
+export type UpdateAdNegativeKeywordListError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type DeleteAdNegativeKeywordListData = {
     headers?: {
@@ -78369,9 +82759,11 @@ export type DeleteAdNegativeKeywordListResponse = ({
      * Resolved Google Ads customer id.
      */
     customerId?: string;
+} | {
+    change: StagedAdChange;
 });
 
-export type DeleteAdNegativeKeywordListError = (ErrorResponse | unknown);
+export type DeleteAdNegativeKeywordListError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ReplaceAdNegativeKeywordListKeywordsData = {
     body: {
@@ -78434,9 +82826,11 @@ export type ReplaceAdNegativeKeywordListKeywordsResponse = ({
      * Resolved Google Ads customer id.
      */
     customerId?: string;
+} | {
+    change: StagedAdChange;
 });
 
-export type ReplaceAdNegativeKeywordListKeywordsError = (ErrorResponse | unknown);
+export type ReplaceAdNegativeKeywordListKeywordsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type EditAdNegativeKeywordListKeywordsData = {
     body: {
@@ -78503,9 +82897,11 @@ export type EditAdNegativeKeywordListKeywordsResponse = ({
      * Resolved Google Ads customer id.
      */
     customerId?: string;
+} | {
+    change: StagedAdChange;
 });
 
-export type EditAdNegativeKeywordListKeywordsError = (ErrorResponse | unknown);
+export type EditAdNegativeKeywordListKeywordsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListCampaignNegativeKeywordListsData = {
     path: {
@@ -78532,7 +82928,7 @@ export type ListCampaignNegativeKeywordListsResponse = ({
     stale?: boolean;
 });
 
-export type ListCampaignNegativeKeywordListsError = (ErrorResponse | unknown);
+export type ListCampaignNegativeKeywordListsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ReplaceCampaignNegativeKeywordListsData = {
     body: {
@@ -78579,9 +82975,11 @@ export type ReplaceCampaignNegativeKeywordListsResponse = ({
      * Resolved Google Ads customer id.
      */
     customerId?: string;
+} | {
+    change: StagedAdChange;
 });
 
-export type ReplaceCampaignNegativeKeywordListsError = (ErrorResponse | unknown);
+export type ReplaceCampaignNegativeKeywordListsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type EditCampaignNegativeKeywordListsData = {
     body: {
@@ -78635,9 +83033,11 @@ export type EditCampaignNegativeKeywordListsResponse = ({
      * Resolved Google Ads customer id.
      */
     customerId?: string;
+} | {
+    change: StagedAdChange;
 });
 
-export type EditCampaignNegativeKeywordListsError = (ErrorResponse | unknown);
+export type EditCampaignNegativeKeywordListsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListAccountCalloutsData = {
     query: {
@@ -78667,7 +83067,7 @@ export type ListAccountCalloutsResponse = ({
     stale?: boolean;
 });
 
-export type ListAccountCalloutsError = (ErrorResponse | unknown);
+export type ListAccountCalloutsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type AddAccountCalloutsData = {
     body: {
@@ -78698,9 +83098,11 @@ export type AddAccountCalloutsResponse = ({
         assetId?: string;
         text?: string;
     }>;
+} | {
+    change: StagedAdChange;
 });
 
-export type AddAccountCalloutsError = (ErrorResponse | unknown);
+export type AddAccountCalloutsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type UpdateAccountCalloutsData = {
     body: {
@@ -78736,9 +83138,11 @@ export type UpdateAccountCalloutsData = {
 export type UpdateAccountCalloutsResponse = ({
     updated?: number;
     customerId?: string;
+} | {
+    change: StagedAdChange;
 });
 
-export type UpdateAccountCalloutsError = (ErrorResponse | unknown);
+export type UpdateAccountCalloutsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type RemoveAccountCalloutData = {
     query: {
@@ -78769,9 +83173,11 @@ export type RemoveAccountCalloutData = {
 export type RemoveAccountCalloutResponse = ({
     removed?: boolean;
     customerId?: string;
+} | {
+    change: StagedAdChange;
 });
 
-export type RemoveAccountCalloutError = (ErrorResponse | unknown);
+export type RemoveAccountCalloutError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListAccountSitelinksData = {
     query: {
@@ -78806,7 +83212,7 @@ export type ListAccountSitelinksResponse = ({
     stale?: boolean;
 });
 
-export type ListAccountSitelinksError = (ErrorResponse | unknown);
+export type ListAccountSitelinksError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type AddAccountSitelinksData = {
     body: {
@@ -78840,9 +83246,11 @@ export type AddAccountSitelinksResponse = ({
         description1?: string;
         description2?: string;
     }>;
+} | {
+    change: StagedAdChange;
 });
 
-export type AddAccountSitelinksError = (ErrorResponse | unknown);
+export type AddAccountSitelinksError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type UpdateAccountSitelinksData = {
     body: {
@@ -78885,9 +83293,11 @@ export type UpdateAccountSitelinksData = {
 export type UpdateAccountSitelinksResponse = ({
     updated?: number;
     customerId?: string;
+} | {
+    change: StagedAdChange;
 });
 
-export type UpdateAccountSitelinksError = (ErrorResponse | unknown);
+export type UpdateAccountSitelinksError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type RemoveAccountSitelinkData = {
     query: {
@@ -78918,9 +83328,11 @@ export type RemoveAccountSitelinkData = {
 export type RemoveAccountSitelinkResponse = ({
     removed?: boolean;
     customerId?: string;
+} | {
+    change: StagedAdChange;
 });
 
-export type RemoveAccountSitelinkError = (ErrorResponse | unknown);
+export type RemoveAccountSitelinkError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListAccountStructuredSnippetsData = {
     query: {
@@ -78953,7 +83365,7 @@ export type ListAccountStructuredSnippetsResponse = ({
     stale?: boolean;
 });
 
-export type ListAccountStructuredSnippetsError = (ErrorResponse | unknown);
+export type ListAccountStructuredSnippetsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type AddAccountStructuredSnippetsData = {
     body: {
@@ -78985,9 +83397,11 @@ export type AddAccountStructuredSnippetsResponse = ({
         header?: 'Amenities' | 'Brands' | 'Courses' | 'Degree programs' | 'Destinations' | 'Featured hotels' | 'Insurance coverage' | 'Models' | 'Neighborhoods' | 'Service catalog' | 'Shows' | 'Styles' | 'Types';
         values?: Array<(string)>;
     }>;
+} | {
+    change: StagedAdChange;
 });
 
-export type AddAccountStructuredSnippetsError = (ErrorResponse | unknown);
+export type AddAccountStructuredSnippetsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type UpdateAccountStructuredSnippetsData = {
     body: {
@@ -79021,9 +83435,11 @@ export type UpdateAccountStructuredSnippetsData = {
 export type UpdateAccountStructuredSnippetsResponse = ({
     updated?: number;
     customerId?: string;
+} | {
+    change: StagedAdChange;
 });
 
-export type UpdateAccountStructuredSnippetsError = (ErrorResponse | unknown);
+export type UpdateAccountStructuredSnippetsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type RemoveAccountStructuredSnippetData = {
     query: {
@@ -79054,9 +83470,11 @@ export type RemoveAccountStructuredSnippetData = {
 export type RemoveAccountStructuredSnippetResponse = ({
     removed?: boolean;
     customerId?: string;
+} | {
+    change: StagedAdChange;
 });
 
-export type RemoveAccountStructuredSnippetError = (ErrorResponse | unknown);
+export type RemoveAccountStructuredSnippetError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListAccountCallAssetsData = {
     query: {
@@ -79087,7 +83505,7 @@ export type ListAccountCallAssetsResponse = ({
     stale?: boolean;
 });
 
-export type ListAccountCallAssetsError = (ErrorResponse | unknown);
+export type ListAccountCallAssetsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type AddAccountCallAssetsData = {
     body: {
@@ -79117,9 +83535,11 @@ export type AddAccountCallAssetsResponse = ({
     callAssets?: Array<({
     assetId?: string;
 } & GoogleCallAsset)>;
+} | {
+    change: StagedAdChange;
 });
 
-export type AddAccountCallAssetsError = (ErrorResponse | unknown);
+export type AddAccountCallAssetsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type UpdateAccountCallAssetsData = {
     body: {
@@ -79153,9 +83573,11 @@ export type UpdateAccountCallAssetsData = {
 export type UpdateAccountCallAssetsResponse = ({
     updated?: number;
     customerId?: string;
+} | {
+    change: StagedAdChange;
 });
 
-export type UpdateAccountCallAssetsError = (ErrorResponse | unknown);
+export type UpdateAccountCallAssetsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type RemoveAccountCallAssetData = {
     query: {
@@ -79186,9 +83608,11 @@ export type RemoveAccountCallAssetData = {
 export type RemoveAccountCallAssetResponse = ({
     removed?: boolean;
     customerId?: string;
+} | {
+    change: StagedAdChange;
 });
 
-export type RemoveAccountCallAssetError = (ErrorResponse | unknown);
+export type RemoveAccountCallAssetError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetAdAccountHierarchyData = {
     query: {
@@ -79275,7 +83699,7 @@ export type GetAdAccountHierarchyResponse = ({
     stale?: boolean;
 });
 
-export type GetAdAccountHierarchyError = (ErrorResponse | unknown);
+export type GetAdAccountHierarchyError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type InviteAdAccountToManagerData = {
     body: {
@@ -79299,9 +83723,11 @@ export type InviteAdAccountToManagerData = {
     };
 };
 
-export type InviteAdAccountToManagerResponse = (GoogleAdsManagerLink);
+export type InviteAdAccountToManagerResponse = (GoogleAdsManagerLink | {
+    change: StagedAdChange;
+});
 
-export type InviteAdAccountToManagerError = (ErrorResponse | unknown);
+export type InviteAdAccountToManagerError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type UpdateAdAccountManagerLinkData = {
     body: {
@@ -79330,9 +83756,11 @@ export type UpdateAdAccountManagerLinkData = {
     };
 };
 
-export type UpdateAdAccountManagerLinkResponse = (GoogleAdsManagerLink);
+export type UpdateAdAccountManagerLinkResponse = (GoogleAdsManagerLink | {
+    change: StagedAdChange;
+});
 
-export type UpdateAdAccountManagerLinkError = (ErrorResponse | unknown);
+export type UpdateAdAccountManagerLinkError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetAdAccountBillingData = {
     query: {
@@ -79406,7 +83834,7 @@ export type GetAdAccountBillingResponse = ({
     stale?: boolean;
 });
 
-export type GetAdAccountBillingError = (ErrorResponse | unknown);
+export type GetAdAccountBillingError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type SetUpAdAccountBillingData = {
     body: {
@@ -79462,9 +83890,11 @@ export type SetUpAdAccountBillingResponse = ({
     accountBudgetProposalId?: (string) | null;
     validateOnly?: boolean;
     nextSteps?: string;
+} | {
+    change: StagedAdChange;
 });
 
-export type SetUpAdAccountBillingError = (ErrorResponse | unknown);
+export type SetUpAdAccountBillingError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListAdAccountUserInvitationsData = {
     query: {
@@ -79492,7 +83922,7 @@ export type ListAdAccountUserInvitationsResponse = ({
     stale?: boolean;
 });
 
-export type ListAdAccountUserInvitationsError = (ErrorResponse | unknown);
+export type ListAdAccountUserInvitationsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type InviteAdAccountUserData = {
     body: {
@@ -79514,9 +83944,11 @@ export type InviteAdAccountUserData = {
     };
 };
 
-export type InviteAdAccountUserResponse = (GoogleAdsUserAccessInvitationResult);
+export type InviteAdAccountUserResponse = (GoogleAdsUserAccessInvitationResult | {
+    change: StagedAdChange;
+});
 
-export type InviteAdAccountUserError = (ErrorResponse | unknown);
+export type InviteAdAccountUserError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type RevokeAdAccountUserInvitationData = {
     query: {
@@ -79546,9 +83978,11 @@ export type RevokeAdAccountUserInvitationResponse = ({
      * Always true.
      */
     revoked?: boolean;
+} | {
+    change: StagedAdChange;
 });
 
-export type RevokeAdAccountUserInvitationError = (ErrorResponse | unknown);
+export type RevokeAdAccountUserInvitationError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListAdAccountUserInvitationApprovalsData = {
     query: {
@@ -79576,7 +84010,7 @@ export type ListAdAccountUserInvitationApprovalsResponse = ({
     stale?: boolean;
 });
 
-export type ListAdAccountUserInvitationApprovalsError = (ErrorResponse | unknown);
+export type ListAdAccountUserInvitationApprovalsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type WithdrawAdAccountUserInvitationApprovalData = {
     query: {
@@ -79603,9 +84037,11 @@ export type WithdrawAdAccountUserInvitationApprovalResponse = ({
     customerId?: string;
     multiPartyAuthReviewId?: string;
     status?: 'REVOKED';
+} | {
+    change: StagedAdChange;
 });
 
-export type WithdrawAdAccountUserInvitationApprovalError = (ErrorResponse | unknown);
+export type WithdrawAdAccountUserInvitationApprovalError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListAdAccountUsersData = {
     query: {
@@ -79630,7 +84066,7 @@ export type ListAdAccountUsersResponse = ({
     users?: Array<MetaAssignedUser>;
 });
 
-export type ListAdAccountUsersError = (unknown | ErrorResponse);
+export type ListAdAccountUsersError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type AssignAdAccountUserData = {
     body: {
@@ -79660,9 +84096,11 @@ export type AssignAdAccountUserResponse = ({
         id?: string;
         tasks?: Array<(string)>;
     };
+} | {
+    change: StagedAdChange;
 });
 
-export type AssignAdAccountUserError = (unknown | ErrorResponse);
+export type AssignAdAccountUserError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type RemoveAdAccountUserData = {
     query: {
@@ -79689,9 +84127,11 @@ export type RemoveAdAccountUserResponse = ({
     adAccountId?: string;
     userId?: string;
     removed?: boolean;
+} | {
+    change: StagedAdChange;
 });
 
-export type RemoveAdAccountUserError = (unknown | ErrorResponse);
+export type RemoveAdAccountUserError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetAdAccountFinanceData = {
     query: {
@@ -79736,7 +84176,7 @@ export type GetAdAccountFinanceResponse = ({
     } | null;
 });
 
-export type GetAdAccountFinanceError = (unknown | ErrorResponse);
+export type GetAdAccountFinanceError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetAdAccountHealthData = {
     query: {
@@ -79795,7 +84235,7 @@ export type GetAdAccountHealthResponse = ({
     }>;
 });
 
-export type GetAdAccountHealthError = (ErrorResponse | unknown);
+export type GetAdAccountHealthError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetAdAccountLiveEntitiesData = {
     query: {
@@ -79998,7 +84438,7 @@ export type GetAdAccountLiveEntitiesResponse = ({
     };
 });
 
-export type GetAdAccountLiveEntitiesError = (ErrorResponse | unknown);
+export type GetAdAccountLiveEntitiesError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type CreateAdAccountData = {
     body: (CreateMetaAdAccountRequest | CreateGoogleAdAccountRequest);
@@ -80028,7 +84468,7 @@ export type CreateAdAccountResponse = ({
     validateOnly: boolean;
 } | (CreatedMetaAdAccount | CreatedGoogleAdAccount));
 
-export type CreateAdAccountError = (ErrorResponse | unknown);
+export type CreateAdAccountError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListAdAccountsData = {
     query: {
@@ -80079,6 +84519,10 @@ export type ListAdAccountsResponse = ({
          * Owning business name when supplied by the platform.
          */
         businessName?: string;
+        /**
+         * Google only. The manager (MCC) account this customer is reached through, when it is not reached directly.
+         */
+        managerCustomerId?: string;
         /**
          * LinkedIn only. LinkedIn's own ad account status. In practice always `ACTIVE`, because the LinkedIn query filters to active accounts. Meta, Google, TikTok and Pinterest report `accountStatus` instead; X reports `approvalStatus`.
          */
@@ -80197,6 +84641,10 @@ export type ListAdAccountsResponse = ({
          * - `inScopeOnly=true` lists only the selected ones.
          */
         selected?: boolean;
+        /**
+         * Present (always `true`) only on an ad account by Zernio, opened with POST /v1/connect/{platform}/zernio-managed. Such a connection lists only its own ad account, never other accounts of the business or manager behind it.
+         */
+        managedByZernio?: boolean;
     }>;
     /**
      * Google only. When this list was fetched from Google. Null when it was never served from cache. Absent on other platforms.
@@ -80208,7 +84656,7 @@ export type ListAdAccountsResponse = ({
     stale?: boolean;
 });
 
-export type ListAdAccountsError = (ErrorResponse | unknown);
+export type ListAdAccountsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type UpdateAdAccountData = {
     body: {
@@ -80285,9 +84733,858 @@ export type UpdateAdAccountResponse = ({
             type?: number;
         } | null;
     };
+} | {
+    change: StagedAdChange;
 });
 
-export type UpdateAdAccountError = (unknown | ErrorResponse);
+export type UpdateAdAccountError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
+
+export type GetManagedAdsEnrollmentResponse = ({
+    /**
+     * Null until the workspace applies.
+     */
+    enrollment: (ManagedAdsEnrollment | null);
+    googleVerifications: Array<{
+        managedAdAccountId: string;
+        name: string;
+        /**
+         * The Google Ads customer id.
+         */
+        platformAdAccountId: (string) | null;
+        /**
+         * `handled`: Zernio completes the verification, nothing for you to do. `documents_needed`: upload what `needs` lists. `verify_with_google`: verify at Google, at `link`, which Zernio shared (usually for an individual applicant).
+         */
+        display: 'handled' | 'documents_needed' | 'verify_with_google';
+        /**
+         * With `handled`: whether Google verified the advertiser.
+         */
+        verified?: boolean;
+        /**
+         * With `handled`: `not_asked` while Google has not asked for verification, `in_progress` once it has, `verified` once Google confirmed the advertiser.
+         */
+        stage?: 'not_asked' | 'in_progress' | 'verified';
+        /**
+         * With `verify_with_google`: Google's verification page.
+         */
+        link?: string;
+        /**
+         * With `documents_needed`: the documents still missing.
+         */
+        needs?: Array<('representative_id' | 'registration_document')>;
+        /**
+         * With `documents_needed` or `verify_with_google`: Google's deadline.
+         */
+        deadline?: (string) | null;
+    }>;
+    prefill: {
+        /**
+         * The workspace's billing address, to suggest as the registered address. Null when there is none.
+         */
+        registeredAddress?: (string) | null;
+    };
+});
+
+export type GetManagedAdsEnrollmentError = (ErrorResponse | {
+    error?: string;
+} | (ApiKeyRateLimitError | ErrorResponse));
+
+export type CreateManagedAdsEnrollmentData = {
+    body: {
+        /**
+         * Who applies: a `business`, or an `individual` (a sole trader, for example).
+         */
+        entityType?: 'business' | 'individual';
+        /**
+         * The business's registered name, or the person's full legal name with `entityType: individual`.
+         */
+        legalName: string;
+        /**
+         * The business's website (http or https).
+         */
+        website: string;
+        /**
+         * The business's industry. `crypto`, `gambling`, `finance`, `health`, `weight_loss`, `political`, `dating`, `adult`, `weapons` and `tobacco` are refused (400): Meta and Google restrict them.
+         */
+        industry: 'ecommerce' | 'software' | 'agency' | 'professional_services' | 'education' | 'hospitality' | 'local_services' | 'media' | 'real_estate' | 'nonprofit' | 'other' | 'crypto' | 'gambling' | 'finance' | 'health' | 'weight_loss' | 'political' | 'dating' | 'adult' | 'weapons' | 'tobacco';
+        /**
+         * An EU VAT number (checked with VIES), or the business's tax id elsewhere. Required of a business; optional with `entityType: individual`, where an application without it waits for review.
+         */
+        vatId?: string;
+        /**
+         * Two-letter country code of the business.
+         */
+        country: string;
+        /**
+         * Only USD for now (the default).
+         */
+        currency?: 'USD';
+        contactName: string;
+        /**
+         * An address on the website's domain. A code to confirm it is emailed to it.
+         */
+        contactEmail: string;
+        contactPhone?: string;
+        /**
+         * The registered address. Defaults to the workspace's billing address.
+         */
+        registeredAddress?: string;
+        /**
+         * A business only: the `documentKey` of its company registration document, uploaded with `POST /v1/ads/managed/enrollment/document`.
+         */
+        registrationDocumentKey?: string;
+        /**
+         * Must be true: accepts the Zernio fee on media spend.
+         */
+        acceptFee: boolean;
+        /**
+         * True to switch a per-seat workspace to usage-based billing in the same request.
+         */
+        switchBilling?: boolean;
+    };
+};
+
+export type CreateManagedAdsEnrollmentResponse = ({
+    enrollment: ManagedAdsEnrollment;
+    /**
+     * Only with `switchBilling: true` on a per-seat workspace: the switch to usage-based billing that ran (`status: active`).
+     */
+    billingSwitch?: {
+        status?: 'active' | 'scheduled' | 'pending' | 'needs_card';
+        mode?: string;
+        migratesAt?: (string) | null;
+        switchUrl?: string;
+        /**
+         * The plan paid today compared with usage-based billing. Null when it cannot be read.
+         */
+        pricing?: {
+            [key: string]: unknown;
+        } | null;
+        [key: string]: unknown | string;
+    };
+} | {
+    /**
+     * Always null: the application was not stored.
+     */
+    enrollment: {
+        [key: string]: unknown;
+    } | null;
+    billingSwitch: {
+        status?: 'scheduled' | 'pending';
+        mode?: string;
+        migratesAt?: (string) | null;
+        switchUrl?: string;
+        pricing?: {
+            [key: string]: unknown;
+        } | null;
+        [key: string]: unknown | string;
+    };
+    message: string;
+});
+
+export type CreateManagedAdsEnrollmentError = (ErrorResponse | {
+    error?: string;
+} | (ApiKeyRateLimitError | ErrorResponse));
+
+export type UpdateManagedAdsEnrollmentData = {
+    body: {
+        registeredAddress?: string;
+        /**
+         * The `documentKey` of an uploaded company registration document.
+         */
+        registrationDocumentKey?: string;
+        /**
+         * The `documentKey` of an uploaded photo ID (passport, ID card or driving licence) of the authorized representative.
+         */
+        representativeIdDocumentKey?: string;
+    };
+};
+
+export type UpdateManagedAdsEnrollmentResponse = ({
+    enrollment: ManagedAdsEnrollment;
+});
+
+export type UpdateManagedAdsEnrollmentError = (ErrorResponse | {
+    error?: string;
+} | (ApiKeyRateLimitError | ErrorResponse));
+
+export type VerifyManagedAdsContactEmailData = {
+    body: {
+        /**
+         * The 6 digits from the confirmation email.
+         */
+        code: string;
+    };
+};
+
+export type VerifyManagedAdsContactEmailResponse = ({
+    enrollment: ManagedAdsEnrollment;
+});
+
+export type VerifyManagedAdsContactEmailError = (ErrorResponse | {
+    error?: string;
+} | (ErrorResponse | ApiKeyRateLimitError));
+
+export type ResendManagedAdsVerificationResponse = ({
+    enrollment: ManagedAdsEnrollment;
+});
+
+export type ResendManagedAdsVerificationError = (ErrorResponse | {
+    error?: string;
+} | (ErrorResponse | ApiKeyRateLimitError));
+
+export type ChangeManagedAdsContactEmailData = {
+    body: {
+        contactEmail: string;
+    };
+};
+
+export type ChangeManagedAdsContactEmailResponse = ({
+    enrollment: ManagedAdsEnrollment;
+});
+
+export type ChangeManagedAdsContactEmailError = (ErrorResponse | {
+    error?: string;
+} | (ErrorResponse | ApiKeyRateLimitError));
+
+export type PrefillManagedAdsEnrollmentData = {
+    body: {
+        /**
+         * Two-letter country code.
+         */
+        country: string;
+        /**
+         * An EU VAT number.
+         */
+        vatId?: string;
+        /**
+         * UK only: the Companies House company number.
+         */
+        companyNumber?: string;
+        /**
+         * The website your ads link to, to check it.
+         */
+        website?: string;
+    };
+};
+
+export type PrefillManagedAdsEnrollmentResponse = ({
+    prefill: {
+        legalName: (string) | null;
+        registeredAddress: (string) | null;
+        source: ('vies' | 'companies_house') | null;
+        /**
+         * Only when `website` was sent; null when it could not be checked.
+         */
+        website?: {
+            verdict: 'ok' | 'platform_admin' | 'password_protected' | 'coming_soon' | 'unreachable';
+            /**
+             * The site builder, e.g. Shopify.
+             */
+            platform: (string) | null;
+            /**
+             * The public address an admin URL names.
+             */
+            suggestedWebsite: (string) | null;
+            industry: ('ecommerce') | null;
+        } | null;
+    };
+});
+
+export type PrefillManagedAdsEnrollmentError = (ErrorResponse | {
+    error?: string;
+} | (ErrorResponse | ApiKeyRateLimitError));
+
+export type CreateManagedAdsDocumentUploadData = {
+    body: {
+        contentType: 'application/pdf' | 'image/jpeg' | 'image/png';
+    };
+};
+
+export type CreateManagedAdsDocumentUploadResponse = ({
+    /**
+     * PUT the file here with the `Content-Type` header set to `contentType`.
+     */
+    uploadUrl: string;
+    /**
+     * Send this to `POST` or `PATCH /v1/ads/managed/enrollment` once uploaded.
+     */
+    documentKey: string;
+    contentType: string;
+    /**
+     * The largest file accepted, in bytes (10 MB).
+     */
+    maxBytes: number;
+    /**
+     * Seconds the link stays valid.
+     */
+    expiresIn: number;
+});
+
+export type CreateManagedAdsDocumentUploadError = (ErrorResponse | {
+    error?: string;
+} | (ApiKeyRateLimitError | ErrorResponse));
+
+export type AskManagedAdsOwnerResponse = ({
+    /**
+     * How many people were emailed.
+     */
+    asked: number;
+});
+
+export type AskManagedAdsOwnerError = (ErrorResponse | {
+    error?: string;
+} | (ErrorResponse | ApiKeyRateLimitError));
+
+export type GetManagedAdsCapabilitiesResponse = ({
+    capabilities: {
+        /**
+         * Meta special ad categories refused (400) on an ad account by Zernio.
+         */
+        unavailableSpecialAdCategories?: Array<(string)>;
+        unavailableSpecialAdCategoriesMessage?: string;
+        unavailableCountries?: Array<{
+            code?: string;
+            name?: string;
+        }>;
+        /**
+         * Meta country groups that take in an unavailable country.
+         */
+        unavailableCountryGroups?: Array<(string)>;
+        unavailableCountriesMessage?: string;
+        unavailableCampaignTypes?: Array<(string)>;
+        unavailableCampaignTypesMessage?: string;
+        /**
+         * True: use the Merchant Center Zernio sets up (`POST /v1/connect/googleads/zernio-managed/{managedAdAccountId}/merchant-center`), not your own.
+         */
+        unavailableMerchantCenter?: boolean;
+        reservedBuying?: {
+            available?: boolean;
+            message?: string;
+        };
+        /**
+         * The kinds of ad changes the Zernio check reviews before they go live.
+         */
+        checkedChanges?: Array<(string)>;
+    };
+});
+
+export type GetManagedAdsCapabilitiesError = (ErrorResponse | {
+    error?: string;
+} | (ApiKeyRateLimitError | ErrorResponse));
+
+export type GetManagedAppAuthorizationData = {
+    query: {
+        /**
+         * The ads account id of the Meta ad account by Zernio.
+         */
+        accountId: string;
+        /**
+         * The numeric Meta app id.
+         */
+        appId: string;
+    };
+};
+
+export type GetManagedAppAuthorizationResponse = ({
+    authorization: {
+        ready: boolean;
+        appId: string;
+        /**
+         * The id to paste, without the `act_` prefix.
+         */
+        adAccountId: string;
+        /**
+         * The app's Advanced settings in Meta for Developers.
+         */
+        settingsUrl: string;
+        steps: Array<(string)>;
+    };
+});
+
+export type GetManagedAppAuthorizationError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
+
+export type ListManagedAdReviewsData = {
+    query?: {
+        limit?: number;
+    };
+};
+
+export type ListManagedAdReviewsResponse = ({
+    reviews: Array<(ManagedAdReviewState & {
+    /**
+     * The ad's name.
+     */
+    name: (string) | null;
+    platform: 'metaads' | 'googleads';
+    managedAdAccountId: string;
+    createdAt: string;
+    decidedAt: (string) | null;
+    /**
+     * What the create asked for: `active` switches the ad on when the Zernio check passes; `paused` ("Create as paused") leaves it off. Null on older reviews.
+     */
+    requestedStatus?: ('active' | 'paused') | null;
+    /**
+     * An edit of the ad waiting for its own check (`pending`) or refused (`rejected`). Null when none.
+     */
+    pendingChange: {
+        status?: 'pending' | 'rejected';
+        reason?: (string) | null;
+        submittedAt?: string;
+    } | null;
+})>;
+});
+
+export type ListManagedAdReviewsError = (ErrorResponse | {
+    error?: string;
+} | (ApiKeyRateLimitError | ErrorResponse));
+
+export type DisputeManagedAdReviewData = {
+    body?: {
+        /**
+         * What the reviewer should know.
+         */
+        note?: string;
+    };
+    path: {
+        /**
+         * The Zernio ad id.
+         */
+        adId: string;
+    };
+};
+
+export type DisputeManagedAdReviewResponse = ({
+    review: (ManagedAdReviewState & {
+    disputedAt: (string) | null;
+});
+});
+
+export type DisputeManagedAdReviewError = (ErrorResponse | {
+    error?: string;
+} | (ApiKeyRateLimitError | ErrorResponse));
+
+export type RecheckManagedAdReviewData = {
+    path: {
+        /**
+         * The Zernio ad id.
+         */
+        adId: string;
+    };
+};
+
+export type RecheckManagedAdReviewResponse = ({
+    review: ManagedAdReviewState;
+    /**
+     * Whether the check passed. The ad stays paused until Zernio switches it back on.
+     */
+    passed: boolean;
+});
+
+export type RecheckManagedAdReviewError = (ErrorResponse | {
+    error?: string;
+} | (ErrorResponse | ApiKeyRateLimitError));
+
+export type GetAdBudgetResponse = ({
+    adBudget: {
+        /**
+         * `not_enrolled` before applying, `in_review` while the application is reviewed, `rejected`, then `active`, `low` (the balance runs out soon), `empty` (nothing left) or `paused` (an account is paused for the budget).
+         */
+        state: 'not_enrolled' | 'in_review' | 'rejected' | 'active' | 'low' | 'empty' | 'paused';
+        currency: string;
+        /**
+         * The balance available, in cents. Negative while something is owed.
+         */
+        balanceCents: number;
+        /**
+         * What the balance is below zero (usually ad spend reported late); the next top-up pays it first. 0 when nothing is owed.
+         */
+        owedCents: number;
+        /**
+         * The sentence to show while something is owed.
+         */
+        owedExplanation: (string) | null;
+        /**
+         * The whole balance, as Billing shows it: balanceCents plus promo and bonus credit, less usage not posted yet. Absent before billing is set up.
+         */
+        totalBalanceCents?: number;
+        /**
+         * Promo and bonus credit in totalBalanceCents. Ad spend never uses it; only balanceCents pays ads. 0 when there is none.
+         */
+        creditCents?: number;
+        /**
+         * True for a Zernio internal-testing workspace, whose ads are not paid from the balance.
+         */
+        internalBilling?: boolean;
+        /**
+         * Whether these ad accounts by Zernio have spent anything yet. False for new accounts with no spend.
+         */
+        adsEverSpent?: boolean;
+        /**
+         * Only while owedCents is above 0 (absent otherwise): how much of what is owed is ad spend and how much other usage. Counts the latest charges back to when the balance was last at or above $0. The two parts add up to owedCents.
+         */
+        negativeBreakdown?: {
+            /**
+             * Spend of ad accounts by Zernio and its fee, including spend the ad network reported after your ads paused.
+             */
+            adSpendCents: number;
+            /**
+             * Everything else: pay-per-use such as X API, SMS, calls and phone numbers, and any refunded or disputed payment into the balance.
+             */
+            otherUsageCents: number;
+        };
+        /**
+         * The Zernio fee on media spend, in basis points (500 = 5%).
+         */
+        feeBps: number;
+        spendTodayCents: number;
+        feeTodayCents: number;
+        spendMonthCents: number;
+        feeMonthCents: number;
+        /**
+         * Whole days of spend the balance covers at the last 7 days' rate. Null without spend.
+         */
+        runwayDays: (number) | null;
+        /**
+         * `low` under 2 days of spend, `critical` under 6 hours.
+         */
+        lowBalance: ('low' | 'critical') | null;
+        /**
+         * Ads run only while the balance is above this, in cents. At or under it, Zernio pauses ads at the next spend check. It comes from the spend guard and rises with fast spend or a large past balance. Null when the balance does not pay ads.
+         */
+        runsAboveCents: (number) | null;
+        /**
+         * Ads Zernio paused for the balance switch back on once it is above this, in cents. On Google accounts it equals `runsAboveCents`; elsewhere it is about twice it. Null when the balance does not pay the ads.
+         */
+        resumesAboveCents: (number) | null;
+        /**
+         * Google: above this balance, in cents, your campaigns run at your own daily budgets. Under it, Zernio lowers them on Google so a day at twice the budget plus the fee fits the balance. Null where Zernio does not size budgets.
+         */
+        fullSpeedAboveCents?: (number) | null;
+        /**
+         * Google, before any campaign has a budget: the balance, in cents, above which a first $1/day ad runs. Null otherwise.
+         */
+        firstAdRunsAboveCents?: (number) | null;
+        /**
+         * Google: the sum of the daily budgets that can deliver now on your accounts by Zernio, in cents before the fee, as they run on Google. The runway counts at least this plus the fee a day. 0 when none are known (Meta, or not synced yet).
+         */
+        liveDailyBudgetCents?: number;
+        /**
+         * The application. Null before applying.
+         */
+        enrollment: {
+            /**
+             * `awaiting_email_verification` until the code emailed to the contact email is confirmed, as `GET /v1/ads/managed/enrollment` says.
+             */
+            status?: 'awaiting_email_verification' | 'pending' | 'approved' | 'rejected';
+            reason?: (string) | null;
+            legalName?: string;
+            feeAcceptedAt?: string;
+            /**
+             * While `pending`: `automatic` while the automatic check decides it (usually a few minutes), `person` once a person at Zernio reviews it (usually within a business day). Null once decided.
+             */
+            review?: ('automatic' | 'person') | null;
+        } | null;
+        accounts: Array<({
+    /**
+     * The ad account by Zernio's id (`managedAdAccountId`).
+     */
+    id: string;
+    /**
+     * The ads account id to use with the other ads endpoints. Null until the account is open, and once it is closed.
+     */
+    accountId: (string) | null;
+    profileId: (string) | null;
+    platform: 'metaads' | 'googleads';
+    name: string;
+    platformAdAccountId: (string) | null;
+    status: ManagedAdAccountStatus;
+    /**
+     * Why the account is not delivering, with the sentence to show. Null while it may deliver.
+     */
+    pause: {
+        reason?: 'budget' | 'monthly_limit' | 'charge_failed' | 'policy' | 'paused_by_you' | 'paused_by_api' | 'suspended' | 'verification_deadline' | 'verification_failed';
+        message?: string;
+    } | null;
+    /**
+     * Your own monthly cap on the account, in cents. Null when none.
+     */
+    monthlyCapCents: (number) | null;
+    /**
+     * The account's media spend charged this calendar month (UTC), in cents.
+     */
+    spendMonthCents: number;
+    /**
+     * When Zernio last switched the account's campaigns back on after a pause.
+     */
+    resumedAt: (string) | null;
+    /**
+     * Google: while Zernio runs the account's campaign budgets below your own for the balance, the daily totals in cents. Null while they run at your amounts.
+     */
+    dailyBudgetLimit?: {
+        /**
+         * Daily budgets running on Google now, summed.
+         */
+        appliedCents?: number;
+        /**
+         * Your own daily budgets, summed.
+         */
+        requestedCents?: number;
+    } | null;
+    /**
+     * When the account was asked for.
+     */
+    createdAt: string;
+    /**
+     * Where the account's conversion tracking stands. Null unless `state` is `open` or `paused`, or when it could not be read.
+     */
+    conversions: (ManagedConversions | null);
+    /**
+     * Zernio is switching the account back on (`switching_on`: paused for the balance, now above `resumesAboveCents`) or off (`switching_off`: while its pause call runs). Set until the network confirms, a minute at most; read the budget again until it is null.
+     */
+    transition: ('switching_on' | 'switching_off') | null;
+} & ManagedAdAccountState)>;
+    };
+});
+
+export type GetAdBudgetError = (ErrorResponse | {
+    error?: string;
+} | (ApiKeyRateLimitError | ErrorResponse));
+
+export type GetAdSpendStatementData = {
+    query: {
+        currency?: 'usd' | 'eur';
+        /**
+         * Start, included (ISO 8601).
+         */
+        from: string;
+        /**
+         * End, excluded (ISO 8601). After `from`.
+         */
+        to: string;
+    };
+};
+
+export type GetAdSpendStatementResponse = ({
+    currency: 'usd' | 'eur';
+    from: string;
+    to: string;
+    /**
+     * The Zernio fee on media spend, in basis points.
+     */
+    feeBps: number;
+    /**
+     * Media spend charged in the period.
+     */
+    spendCents: number;
+    /**
+     * Zernio fee charged in the period.
+     */
+    feeCents: number;
+    accounts: Array<{
+        managedAdAccountId: string;
+        spendCents: number;
+        feeCents: number;
+        days: Array<{
+            /**
+             * The account's local day the charge is for.
+             */
+            day: string;
+            spendCents: number;
+            feeCents: number;
+            /**
+             * True once the charge will not move; false while a true-up may still adjust it.
+             */
+            final: boolean;
+            /**
+             * Google: cost Google served that day above what it bills (past twice the daily budget, or the month's limit). Google covers it, so it is never charged to your balance.
+             */
+            heldSpendCents?: number;
+        }>;
+    }>;
+    /**
+     * Only with `currency: usd`.
+     */
+    owedCurrency?: 'usd';
+    /**
+     * Only with `currency: usd`: what the balance is below zero now.
+     */
+    owedCents?: number;
+    /**
+     * Only with `currency: usd`: the sentence to show while something is owed.
+     */
+    owedExplanation?: (string) | null;
+});
+
+export type GetAdSpendStatementError = (ErrorResponse | {
+    /**
+     * Human-readable error message suitable for end-user display.
+     */
+    error: string;
+    /**
+     * Machine-readable error code. Stable across versions.
+     */
+    code: 'PAYMENT_REQUIRED';
+    /**
+     * Discriminator for which gate fired.
+     */
+    reason: 'free_tier_exceeded' | 'twitter_passthrough' | 'enterprise_required' | 'card_verification_required' | 'workspace_billing_required';
+    /**
+     * Link to the relevant documentation page.
+     */
+    documentation_url?: string;
+    /**
+     * Deep-link to send the end-user to. For
+     * `free_tier_exceeded` and `twitter_passthrough` this opens
+     * the add-payment-method drawer on the Zernio billing page.
+     * For `enterprise_required` this is the Zernio enterprise
+     * contact page.
+     *
+     */
+    dashboard_url?: string;
+    /**
+     * Structured context for SDK clients that want to render their own UX. Keys vary by `reason`.
+     */
+    details?: {
+        /**
+         * How many accounts the free tier allows. Only set when reason=free_tier_exceeded.
+         */
+        free_tier_account_limit?: number;
+        /**
+         * How many accounts the team currently has connected. Set when reason=free_tier_exceeded or reason=enterprise_required.
+         */
+        current_account_count?: number;
+        /**
+         * Whether the team currently has a card on file in Stripe. Set when reason=free_tier_exceeded or reason=twitter_passthrough.
+         */
+        has_payment_method?: boolean;
+        /**
+         * Whether the caller can add the card themselves (the payer, or an owner, admin or billing admin of the workspace). False for a member or a viewer: the workspace owner has to add it. Set for the card reasons.
+         */
+        can_add_card?: boolean;
+        /**
+         * One-time card verification charge in USD cents, credited to usage. Only set when reason=card_verification_required.
+         */
+        verification_amount_cents?: number;
+        /**
+         * The negotiated connected-account cap from the
+         * team's enterprise contract. Self-service teams
+         * have no cap and never receive this reason. Only
+         * set when reason=enterprise_required.
+         *
+         */
+        effective_account_limit?: number;
+    };
+} | {
+    error?: string;
+} | (ApiKeyRateLimitError | ErrorResponse));
+
+export type SetManagedAdAccountMonthlyCapData = {
+    body: {
+        /**
+         * The cap in USD cents ($1 to $1,000,000), or null to remove it.
+         */
+        monthlyCapCents: (number) | null;
+    };
+    path: {
+        /**
+         * The ads account id of the ad account by Zernio.
+         */
+        accountId: string;
+    };
+};
+
+export type SetManagedAdAccountMonthlyCapResponse = ({
+    account: ManagedAdAccount;
+});
+
+export type SetManagedAdAccountMonthlyCapError = (ErrorResponse | {
+    error?: string;
+} | (ApiKeyRateLimitError | ErrorResponse));
+
+export type PauseManagedAdAccountData = {
+    path: {
+        /**
+         * The ads account id of the ad account by Zernio.
+         */
+        accountId: string;
+    };
+};
+
+export type PauseManagedAdAccountResponse = ({
+    account: ManagedAdAccount;
+});
+
+export type PauseManagedAdAccountError = (ErrorResponse | {
+    error?: string;
+} | (ApiKeyRateLimitError | ErrorResponse));
+
+export type ResumeManagedAdAccountData = {
+    path: {
+        /**
+         * The ads account id of the ad account by Zernio.
+         */
+        accountId: string;
+    };
+};
+
+export type ResumeManagedAdAccountResponse = ({
+    account: ManagedAdAccount;
+});
+
+export type ResumeManagedAdAccountError = (ErrorResponse | {
+    error?: string;
+} | (ApiKeyRateLimitError | ErrorResponse));
+
+export type StopManagedAdAccountSpendData = {
+    path: {
+        /**
+         * The ads account id of the ad account by Zernio.
+         */
+        accountId: string;
+    };
+};
+
+export type StopManagedAdAccountSpendResponse = ({
+    account: ManagedAdAccount;
+});
+
+export type StopManagedAdAccountSpendError = (ErrorResponse | {
+    error?: string;
+} | (ApiKeyRateLimitError | ErrorResponse));
+
+export type KeepManagedAdAccountData = {
+    path: {
+        /**
+         * The ads account id of the ad account by Zernio.
+         */
+        accountId: string;
+    };
+};
+
+export type KeepManagedAdAccountResponse = ({
+    account: ManagedAdAccount;
+});
+
+export type KeepManagedAdAccountError = (ErrorResponse | {
+    error?: string;
+} | (ApiKeyRateLimitError | ErrorResponse));
+
+export type CloseManagedAdAccountData = {
+    path: {
+        /**
+         * The ads account id of the ad account by Zernio.
+         */
+        accountId: string;
+    };
+};
+
+export type CloseManagedAdAccountResponse = ({
+    account: ManagedAdAccount;
+});
+
+export type CloseManagedAdAccountError = (ErrorResponse | {
+    error?: string;
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetDsaDefaultsData = {
     query: {
@@ -80310,7 +85607,7 @@ export type GetDsaDefaultsResponse = ({
     };
 });
 
-export type GetDsaDefaultsError = (unknown | ErrorResponse);
+export type GetDsaDefaultsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetDsaRecommendationsData = {
     query: {
@@ -80330,7 +85627,7 @@ export type GetDsaRecommendationsResponse = ({
     recommendations?: Array<(string)>;
 });
 
-export type GetDsaRecommendationsError = (unknown | ErrorResponse);
+export type GetDsaRecommendationsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type BoostPostData = {
     body: {
@@ -80562,7 +85859,7 @@ export type BoostPostData = {
          * - The merge goes one level deep inside `geo_locations` and `excluded_geo_locations` (built sub-keys win; raw-only sub-keys such as `location_types` survive).
          * - Array values (`flexible_spec`, ...) are replaced as a whole key, never element-merged.
          *
-         * **`targeting_automation`.** When `rawTargeting` is present, Zernio no longer emits its usual `advantage_audience: 0` default, so it cannot clobber a `targeting_automation` in the raw spec. Meta requires `targeting_automation` on ad set creation: include it in the raw spec, or send `targeting.advantage_audience` (0/1 or false/true), merged over raw as `targeting_automation`.
+         * **`targeting_automation`.** A `targeting_automation.advantage_audience` in the raw spec is kept, and `targeting.advantage_audience` (0/1 or false/true) is merged over it. Meta requires the flag on ad set creation, so when neither sets it Zernio sends `advantage_audience: 0` (off).
          *
          */
         rawTargeting?: {
@@ -80573,7 +85870,7 @@ export type BoostPostData = {
          *
          * Its targeting is read live from Meta and used as `rawTargeting` for the ad set the boost creates, so `targeting` merges on top of it exactly as it does on `rawTargeting`. Also applied with `validateOnly`.
          *
-         * Returns 404 when the id is not on the ad account, 400 `mutually_exclusive_fields` with `rawTargeting`, and 400 with `adSetId` (an existing ad set keeps its targeting) or on another network. Meta requires `targeting_automation` on create: send `targeting.advantage_audience` when the saved audience does not carry it.
+         * Returns 404 when the id is not on the ad account, 400 `mutually_exclusive_fields` with `rawTargeting`, and 400 with `adSetId` (an existing ad set keeps its targeting) or on another network. When the saved audience does not set `targeting_automation.advantage_audience`, Zernio sends 0 (off); send `targeting.advantage_audience` to turn it on.
          *
          */
         metaSavedAudienceId?: string;
@@ -80642,6 +85939,7 @@ export type BoostPostData = {
          * - TikTok targeting: a 400 names the field for ZIP codes (`targeting.locations.zips`), gender, ages under 18 (`targeting.ageMin`), interest keywords (`keyword:` ids in `targeting.interests`) and hashtag behaviors.
          * - TikTok also refuses Smart Targeting (`smartTargeting`) and lookalike audiences (`targeting.audienceInclude` / `targeting.audienceExclude`). Without an age, the ad group targets 18+.
          * - TikTok sets the category when the campaign is created, so it is a 400 with `smartPlus` or `existingCampaignId`.
+         * - Reddit: HOUSING, EMPLOYMENT and CREDIT, sent as the new campaign's `special_ad_categories: [HOUSING_EMPLOYMENT_CREDIT]`. Other values return 400.
          *
          */
         specialAdCategories?: Array<('HOUSING' | 'EMPLOYMENT' | 'CREDIT' | 'FINANCIAL_PRODUCTS_SERVICES' | 'ISSUES_ELECTIONS_POLITICS' | 'ONLINE_GAMBLING_AND_GAMING')>;
@@ -80711,6 +86009,10 @@ export type BoostPostData = {
          * and a boost's only button link is `linkUrl`, a website. Create the ad
          * with POST /v1/ads/create and `callToActionLink` instead.
          *
+         * **Meta** with `leadGenFormId`: the form's button, no `linkUrl` needed. One of
+         * `APPLY_NOW`, `DOWNLOAD`, `GET_QUOTE`, `LEARN_MORE`, `SIGN_UP`, `SUBSCRIBE`
+         * (400 otherwise); omitted is `SIGN_UP`.
+         *
          * **TikTok**: pass-through to `call_to_action` on the Spark Ad creative; the
          * platform validates the value. See TikTok's "Enumeration - Call-to-Action".
          *
@@ -80734,6 +86036,8 @@ export type BoostPostData = {
          * `app_promotion` is not available on a Spark post.
          *
          * A Smart+ Spark ad uses a dynamic CTA portfolio, sent as ad_configuration.call_to_action_id (TikTok accepts no named call to action there). Zernio creates one per ad account and reuses it; `callToAction` is rejected with a 400 on this path.
+         *
+         * TikTok bids for a Smart+ ad itself: any `bidStrategy` other than LOWEST_COST_WITHOUT_CAP, or a `bidAmount`, is rejected with a 400.
          */
         smartPlus?: boolean;
         /**
@@ -80836,7 +86140,7 @@ export type BoostPostData = {
         /**
          * Lead Gen form ID to attach to the boosted ad's creative. REQUIRED when `goal` is `lead_generation`; ignored for other goals.
          *
-         * - Meta: the leadgen_forms ID (create one via POST /v1/ads/lead-forms).
+         * - Meta: the leadgen_forms ID (create one via POST /v1/ads/lead-forms). The ad set runs on the form, so `optimizationGoal: OFFSITE_CONVERSIONS`, sent or implied by `goal` `conversions` or `lead_conversion`, is a 400 on a new boost (Meta refuses it, 100/2446814); a "Website and instant forms" ad is made with POST /v1/ads/create.
          * - LinkedIn: the adForm ID (create one via POST /v1/ads/lead-forms with a LinkedIn account). The creative's `leadgenCallToAction.destination` is set to `urn:li:adForm:{id}`.
          * - Reddit: rejected with 400 on every goal (Reddit retired its native lead forms).
          */
@@ -81023,10 +86327,14 @@ export type BoostPostResponse = ({
     }>;
     message?: string;
 } | {
-    ad?: Ad;
+    ad?: AdWithIssues;
     message?: string;
     instagramVideoFallback?: InstagramVideoFallback;
     recoveredWrites?: MetaRecoveredWrites;
+    /**
+     * Only on an ad account opened with `POST /v1/connect/{platform}/zernio-managed`: the boost is created paused and waits for the Zernio check. The decision arrives as `ad.review.approved` or `ad.review.rejected`.
+     */
+    managedReview?: (ManagedAdReview);
     /**
      * Human-readable notes about the boost.
      *
@@ -81037,9 +86345,11 @@ export type BoostPostResponse = ({
      *
      */
     warnings?: Array<(string)>;
+} | {
+    change: StagedAdChange;
 });
 
-export type BoostPostError = (unknown | ErrorResponse);
+export type BoostPostError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListGoogleAssetGroupsData = {
     path: {
@@ -81058,7 +86368,7 @@ export type ListGoogleAssetGroupsResponse = ({
 
 export type ListGoogleAssetGroupsError = (ErrorResponse | {
     error?: string;
-} | unknown);
+} | (ErrorResponse | ApiKeyRateLimitError));
 
 export type CreateGoogleAssetGroupData = {
     body: {
@@ -81099,11 +86409,13 @@ export type CreateGoogleAssetGroupResponse = ({
         resourceName: string;
         campaignId: string;
     };
+} | {
+    change: StagedAdChange;
 });
 
 export type CreateGoogleAssetGroupError = (ErrorResponse | {
     error?: string;
-} | unknown);
+} | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetGoogleAssetGroupData = {
     path: {
@@ -81126,7 +86438,7 @@ export type GetGoogleAssetGroupResponse = ({
 
 export type GetGoogleAssetGroupError = (ErrorResponse | {
     error?: string;
-} | unknown);
+} | (ErrorResponse | ApiKeyRateLimitError));
 
 export type UpdateGoogleAssetGroupData = {
     body: {
@@ -81158,11 +86470,13 @@ export type UpdateGoogleAssetGroupResponse = ({
     assetGroupId?: string;
     updated?: Array<(string)>;
     validateOnly?: boolean;
+} | {
+    change: StagedAdChange;
 });
 
 export type UpdateGoogleAssetGroupError = (ErrorResponse | {
     error?: string;
-} | unknown);
+} | (ErrorResponse | ApiKeyRateLimitError));
 
 export type RemoveGoogleAssetGroupData = {
     path: {
@@ -81182,11 +86496,13 @@ export type RemoveGoogleAssetGroupResponse = ({
     assetGroupId?: string;
     removed?: boolean;
     validateOnly?: boolean;
+} | {
+    change: StagedAdChange;
 });
 
 export type RemoveGoogleAssetGroupError = (ErrorResponse | {
     error?: string;
-} | unknown);
+} | (ErrorResponse | ApiKeyRateLimitError));
 
 export type EditGoogleAssetGroupAssetsData = {
     body: {
@@ -81215,11 +86531,13 @@ export type EditGoogleAssetGroupAssetsResponse = ({
     linked?: number;
     unlinked?: number;
     validateOnly?: boolean;
+} | {
+    change: StagedAdChange;
 });
 
 export type EditGoogleAssetGroupAssetsError = (ErrorResponse | {
     error?: string;
-} | unknown);
+} | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ReplaceGoogleListingGroupFiltersData = {
     body: {
@@ -81253,11 +86571,13 @@ export type ReplaceGoogleListingGroupFiltersResponse = ({
      */
     created?: number;
     validateOnly?: boolean;
+} | {
+    change: StagedAdChange;
 });
 
 export type ReplaceGoogleListingGroupFiltersError = (ErrorResponse | {
     error?: string;
-} | unknown);
+} | (ErrorResponse | ApiKeyRateLimitError));
 
 export type CreateStandaloneAdData = {
     body: {
@@ -81470,6 +86790,10 @@ export type CreateStandaloneAdData = {
          */
         websiteOnly?: boolean;
         /**
+         * Reddit only (400 elsewhere). `false` creates the ad post with comments turned off. Defaults to true. Applies to every Reddit create shape, since each one creates a new ad post.
+         */
+        allowComments?: boolean;
+        /**
          * Meta only. `true` returns a 400 elsewhere, `false` is ignored there.
          *
          * When Meta answers a create with a 5xx and reading the parent back by name finds no such object, Zernio sends the create again (at most 3 POSTs per object, never for an object created ACTIVE) and reports it in `recoveredWrites`.
@@ -81492,7 +86816,7 @@ export type CreateStandaloneAdData = {
          * - Return 400: dynamicCreative, translations, carousel cards with video.url, placement videos by URL or with thumbnails, new video uploads, creatives[], adSetId, RESERVED buying.
          * - Placement validation uses existing Instagram identities only. Existing campaign or creative nodes are marked skipped.
          * - When Meta cannot dry-run the nested tree, the campaign and creative are validated alone and the adSet and ad nodes return unverified with the reason. This covers code 2, and two errors Meta returns but then creates normally (below).
-         * - Code 1 (unknown error) on an OFFSITE_CONVERSIONS ad set nested in a new campaign (some website-conversion ad sets).
+         * - Code 1 (unknown error) on an OFFSITE_CONVERSIONS ad set (some website-conversion ad sets). With existingCampaignId the ad set is validated alone in that campaign and only the ad returns unverified.
          * - Code 100 subcode 2446880 "WhatsApp number required" on an ad that does not message on WhatsApp (intermittent). If the creative's own dry run also asks for a WhatsApp number, the creative is unverified too. Messaging ads still fail on 2446880.
          *
          * **ChatGPT (OpenAI)**: no platform dry-run. Zernio runs every check it knows (creative lengths, budget, bid strategy, targeting) plus live lookups of the conversion event and target countries, and uploads or creates nothing. OpenAI's own checks (image fetch, currency-specific minimums, ad review) run only on a real create.
@@ -81653,7 +86977,7 @@ export type CreateStandaloneAdData = {
         /**
          * The ad's call-to-action button.
          *
-         * - **Meta:** required on legacy + attach shapes. Accepts every call to action type Meta itself accepts (the enum lists them), including values such as SEE_DETAILS that ads synced from Meta carry.
+         * - **Meta:** required on legacy + attach shapes. Accepts every call to action type Meta itself accepts (the enum lists them), including values such as SEE_DETAILS that ads synced from Meta carry. WHATSAPP_MESSAGE returns 400 on single image or video, text option, carousel and creatives[] ads: use POST /v1/ads/messaging (destination whatsapp) instead.
          * - **TikTok:** honoured, passed through to the Spark Ad creative's `call_to_action`.
          * - **LinkedIn:** the CTA button on the ad; defaults to LEARN_MORE when `linkUrl` is set. Accepts LEARN_MORE, SIGN_UP, DOWNLOAD, SUBSCRIBE, REGISTER, JOIN, ATTEND, REQUEST_DEMO, VIEW_QUOTE, APPLY, SEE_MORE, SHOP_NOW, BUY_NOW.
          * - **Reddit** (image, video and carousel ads): accepts LEARN_MORE, SHOP_NOW, SIGN_UP, CONTACT_US, DOWNLOAD, GET_QUOTE, SUBSCRIBE, APPLY_NOW, BOOK_NOW, BUY_TICKETS, DONATE_NOW, GET_DIRECTIONS, GET_SHOWTIMES, LISTEN_NOW, ORDER_NOW, SEE_MENU, INSTALL_MOBILE_APP. Other values return 400.
@@ -81685,6 +87009,7 @@ export type CreateStandaloneAdData = {
          * - Meta: also required on every ATTACH (`adSetId`) call targeting an Instant Form lead ad set (the form attaches per-ad; Meta rejects a formless ad in a lead ad set, so Zernio returns a 400 naming `leadGenFormId` before uploading anything). This includes a carousel attached with `carouselCards`.
          * - Meta: with `goal: lead_conversion` (pixel + leads-class event) the ad set is created as "Website and instant forms" (destination_type WEBSITE_AND_LEAD_FORM) instead of ON_AD, and `linkUrl` (the website the form's thank-you screen opens) is required and kept as the ad's link. Attaching to an existing WEBSITE_AND_LEAD_FORM ad set needs both `leadGenFormId` and `linkUrl`.
          * - Meta: `placementAssets`, `dynamicCreative` and `carouselCards` (multi-card Instant-Form lead ad) ARE supported on instant-form lead ads. `linkUrl` and per-card `linkUrl` are optional, forwarded as real destinations when sent, else falling back to Meta's lead-form link.
+         * - Meta: the button is `callToAction` (and `creatives[].callToAction`, `carouselCards[].callToAction`, the first `dynamicCreative.callToActionTypes`) when it is one of Meta's instant form buttons (`APPLY_NOW`, `DOWNLOAD`, `GET_QUOTE`, `LEARN_MORE`, `SIGN_UP`, `SUBSCRIBE`). Any other button is a 400 on that field before anything is created (Meta refuses it, 100/1856030). Not checked with `existingCreativeId`.
          * - LinkedIn: the adForm ID. The creative's `leadgenCallToAction.destination` is set to `urn:li:adForm:{id}` and the campaign objective to MAX_LEAD. Forms must be owned by the sponsoredAccount (not the organization) for the URN to resolve.
          * - Reddit: rejected with 400 on every goal (Reddit retired its native lead forms).
          */
@@ -81702,7 +87027,9 @@ export type CreateStandaloneAdData = {
          */
         imageUrl?: string;
         /**
-         * Google Display (Responsive Display Ads) only. Google RDA requires both a landscape (1.91:1) and a square (1:1) marketing image; sending only one is rejected upstream as 'Too few.' (NOT_ENOUGH_*_MARKETING_IMAGE_ASSET). Supply both URLs here.
+         * Google Display (Responsive Display Ads): `landscape` and `square`. Google RDA requires both a landscape (1.91:1) and a square (1:1) marketing image; sending only one is rejected upstream as 'Too few.' (NOT_ENOUGH_*_MARKETING_IMAGE_ASSET). Supply both URLs here.
+         *
+         * Google Search: `logo` only, the campaign's business logo.
          *
          * Either this field or the legacy `imageUrl` can provide the landscape, but `square` has no legacy counterpart, so it must be set here for Display.
          *
@@ -81716,6 +87043,17 @@ export type CreateStandaloneAdData = {
              * Square 1:1 marketing image URL (e.g. 1080x1080). Required for Google Display.
              */
             square?: string;
+            /**
+             * Google Search only (ignored on every other campaign type and on Microsoft Ads). The business logo shown with the ads of the new campaign, attached to it after the create as a campaign asset (`field_type` BUSINESS_LOGO) when Google accepts it.
+             *
+             * It never fails the create: when it is not attached, the response carries a `business_logo_not_attached:` (or `business_identity_not_attached:`) entry in `warnings` with the reason.
+             *
+             * - PNG or JPG, square (1:1), at least 128x128 (1200x1200 recommended), at most 5120 KB. Zernio downloads it first and skips it with a warning when it is not.
+             * - Google accepts it only for an account that completed Advertiser verification and has recent Search activity, when it matches the verified business and appears on the landing page.
+             * - Only a create that makes the campaign attaches it; with `existingCampaignId` or `adSetId` the existing campaign keeps its own.
+             * - The response's `creative.businessLogo` echoes the URL with the Google asset `resourceName`. Read its approval with GET /v1/ads/campaigns/{campaignId}/assets (`businessLogos`).
+             */
+            logo?: string;
         };
         /**
          * Creates a single VIDEO ad. Meta (facebook, instagram), LinkedIn and Reddit. Mutually exclusive with `imageUrl`.
@@ -81857,7 +87195,16 @@ export type CreateStandaloneAdData = {
          */
         existingCreativeId?: string;
         /**
-         * Google Display only
+         * Google Display: the responsive display ad's business name (required).
+         *
+         * Google Search: the business name shown with the ads of the new campaign, attached to it after the create as a campaign asset (`field_type` BUSINESS_NAME) when Google accepts it.
+         *
+         * It never fails the create: when it is not attached, the response carries a `business_name_not_attached:` (or `business_identity_not_attached:`) entry in `warnings` with the reason.
+         *
+         * - Google takes at most 25 characters.
+         * - Google accepts it only for an account that completed Advertiser verification and has recent Search activity, when it exactly matches the verified domain or legal name (or a name covered by brand verification) and appears on the landing page.
+         * - Only a create that makes the campaign attaches it; with `existingCampaignId` or `adSetId` the existing campaign keeps its own.
+         * - The response's `creative.businessNameAssetResourceName` is the Google asset. Read its approval with GET /v1/ads/campaigns/{campaignId}/assets (`businessNames`).
          */
         businessName?: string;
         /**
@@ -82058,7 +87405,7 @@ export type CreateStandaloneAdData = {
         /**
          * Meta only. The id of a Meta saved audience on `adAccountId` (made in Ads Manager, listed by `GET /v1/ads/saved-audiences`). Its targeting is read live from Meta and used as `rawTargeting` for the new ad set, so camelCase targeting fields merge on top of it exactly as they do on `rawTargeting`.
          *
-         * Returns 404 when the id is not on the ad account, 400 `mutually_exclusive_fields` with `rawTargeting` or `savedTargetingId`, and 400 on another network or with `adSetId` (an existing ad set keeps its targeting). Meta requires `targeting_automation` on create: send `advantageAudience` when the saved audience does not carry it.
+         * Returns 404 when the id is not on the ad account, 400 `mutually_exclusive_fields` with `rawTargeting` or `savedTargetingId`, and 400 on another network or with `adSetId` (an existing ad set keeps its targeting). When the saved audience does not set `targeting_automation.advantage_audience`, Zernio sends 0 (off); send `advantageAudience` to turn it on.
          *
          */
         metaSavedAudienceId?: string;
@@ -82073,9 +87420,9 @@ export type CreateStandaloneAdData = {
          *
          * - Inside `geo_locations` and `excluded_geo_locations` the merge goes one level deep: built sub-keys win, and raw-only sub-keys such as `location_types` survive alongside built `countries`.
          * - Array values (`flexible_spec`, ...) are replaced as a WHOLE key when the camelCase spec builds them, never element-merged.
-         * - With rawTargeting present, the defaults the camelCase builder normally injects (US geo, `targeting_automation.advantage_audience: 0`) are suppressed, so raw values are not clobbered.
+         * - With rawTargeting present, the US geo default the camelCase builder normally injects is suppressed, so raw values are not clobbered.
          *
-         * Include `targeting_automation` in the raw spec (or send `advantageAudience`), as Meta requires it on create. When cloning an EU campaign, also pass `dsaBeneficiary` / `dsaPayor` (separate fields, not part of targeting).
+         * Meta requires `targeting_automation.advantage_audience` on create: a value in the raw spec or `advantageAudience` is kept, otherwise Zernio sends 0 (off). When cloning an EU campaign, also pass `dsaBeneficiary` / `dsaPayor` (separate fields, not part of targeting).
          *
          */
         rawTargeting?: {
@@ -82097,6 +87444,9 @@ export type CreateStandaloneAdData = {
          * targets 18+.
          * - TikTok sets the category when the campaign is created, so it is a 400 with `smartPlus`,
          * `existingCampaignId` or `adSetId`.
+         * - Reddit: HOUSING, EMPLOYMENT and CREDIT, sent as the new campaign's
+         * `special_ad_categories: [HOUSING_EMPLOYMENT_CREDIT]`. Other values return 400. Reddit sets it at
+         * campaign creation, so it is a 400 with `existingCampaignId` or `adSetId`.
          *
          */
         specialAdCategories?: Array<('HOUSING' | 'EMPLOYMENT' | 'CREDIT' | 'FINANCIAL_PRODUCTS_SERVICES' | 'ISSUES_ELECTIONS_POLITICS' | 'ONLINE_GAMBLING_AND_GAMING')>;
@@ -82362,7 +87712,7 @@ export type CreateStandaloneAdData = {
          *
          * **Text.** Each rule can override `headline`, `body` and `description` with one string per field. Omitted fields and unmatched placements use the top-level copy; `linkUrl` and `callToAction` remain shared. Zernio emits labelled text with `optimization_type: PLACEMENT`. Multiple text options rotating within a placement are not supported by this input.
          *
-         * **Placements.** Each rule's `placements` accepts the same fields as the top-level `placements` object; Meta enforces co-selection rules and returns an actionable error.
+         * **Placements.** Each rule's `placements` accepts the same fields as the top-level `placements` object. A rule's positions get their publisher platform added when `publisherPlatforms` leaves it out (`instagramPositions` adds `instagram`); Meta's other co-selection rules come back as its own error.
          *
          * Meta controls text rendering by placement and format. Validation accepts these fields but does not prove that every field appears in delivery. Preview the ad, and put copy that must always be visible into the image or video itself.
          *
@@ -82408,6 +87758,8 @@ export type CreateStandaloneAdData = {
         demandGen?: GoogleDemandGenInput;
         /**
          * Google Search, Microsoft Ads, and Amazon Sponsored Products (MANUAL campaigns) and Sponsored Brands. Keywords on the new ad group; entries are strings (BROAD) or { text, matchType }. Editable later via PUT /v1/ads/{adId} targeting.keywords.
+         *
+         * On Google, start a new campaign with 5 to 15 short, common terms (2 to 3 words) in broad match. Long, very specific phrases get too few searches for a new campaign's ads to show. Add narrower ones once the campaign has impressions.
          */
         keywords?: Array<KeywordEntry>;
         /**
@@ -82422,6 +87774,8 @@ export type CreateStandaloneAdData = {
          * Google Search RSA only. Extra text assets, as strings or objects with text and optional pinnedField. String input remains supported.
          *
          * - The effective create lists, including primary text and after deduplication, must contain 3-15 headlines and 2-4 descriptions. Excess entries return 400.
+         * - Send at least 2 here (3 headlines with `headline`) so you control every headline.
+         * - Missing ones are filled from `businessName`, then from the brand in the link's domain (`brand.myshopify.com` gives `Shop Brand`, `Visit Brand`), never from `name`. A link with no brand to read (an IP address) returns 400 naming `additionalHeadlines`.
          * - Each headline is at most 30 characters (Google's limit). A longer one returns 400 naming the field and index (e.g. `additionalHeadlines[2]`); it is never truncated.
          * - On Search the same limit applies to `headline` and `longHeadline` (30) and to `body` (90).
          *
@@ -82431,6 +87785,7 @@ export type CreateStandaloneAdData = {
          * Google Search RSA only. Extra text assets, as strings or objects with text and optional pinnedField. Existing string input remains supported.
          *
          * - The effective create lists, including primary text and deduplication, must contain 3-15 headlines and 2-4 descriptions; excess entries return 400.
+         * - Send at least 1 here (2 descriptions with `body`) so you control every description. A missing one is filled from the brand in the link's domain (`Learn more about Acme Studio.`, `Visit Acme Studio today.`), never from `name`.
          * - Each description is at most 90 characters (Google's limit). A longer one returns 400 naming the field and index (e.g. `additionalDescriptions[2]`); it is never truncated.
          * - On Search the same limit applies to `headline` and `longHeadline` (30) and to `body` (90).
          *
@@ -82494,7 +87849,7 @@ export type CreateStandaloneAdData = {
          */
         callAssets?: Array<GoogleCallAsset>;
         /**
-         * Meta only. Controls the Advantage audience feature (targeting_automation). 0 or false = disabled (default), 1 or true = enabled (booleans are sent to Meta as 1/0). Meta Marketing API requires this field on all ad set creation requests.
+         * Meta only. Controls the Advantage audience feature (targeting_automation). 0 or false = disabled (default), 1 or true = enabled (booleans are sent to Meta as 1/0). Required by Meta on every ad set create. With 1, ageMin must be 18 to 25 and ageMax 65, else 400.
          */
         advantageAudience?: (0 | 1 | boolean);
         /**
@@ -82756,24 +88111,28 @@ export type CreateStandaloneAdResponse = ({
     }>;
     message?: string;
 } | ({
-    ad?: Ad;
+    ad: AdWithIssues;
     appliedDefaults?: AdAppliedDefaults;
     message?: string;
     recoveredWrites?: MetaRecoveredWrites;
+    managedReview?: ManagedAdReview;
     /**
-     * Meta only, present only when needed.
+     * Meta and Google Search, present only when needed. The create itself succeeded.
+     *
+     * - Google Search: a `business_name_not_attached:`, `business_logo_not_attached:` or `business_identity_not_attached:` entry names the `businessName` or `images.logo` left off the new campaign and quotes the reason (Google's refusal, a logo that fails the checks, a name over 25 characters, or a create joining an existing campaign).
      *
      * An `activation_failed:` entry means Meta refused the final switch to ACTIVE. The entry names what was kept PAUSED (the ad, plus its ad set or campaign when Meta refused those) and what was switched ACTIVE, and quotes Meta's error and the status calls that switch the PAUSED ones on later.
      *
      */
     warnings?: Array<(string)>;
 } | {
-    ads?: Array<Ad>;
+    ads: Array<AdWithIssues>;
     platformCampaignId?: string;
     platformAdSetId?: string;
     appliedDefaults?: AdAppliedDefaults;
     message?: string;
     recoveredWrites?: MetaRecoveredWrites;
+    managedReview?: ManagedAdReview;
     /**
      * Meta only, present only when needed.
      *
@@ -82785,7 +88144,7 @@ export type CreateStandaloneAdResponse = ({
     change: StagedAdChange;
 });
 
-export type CreateStandaloneAdError = (unknown | ErrorResponse);
+export type CreateStandaloneAdError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListLeadsData = {
     query?: {
@@ -82859,7 +88218,7 @@ export type ListLeadsResponse = ({
     };
 });
 
-export type ListLeadsError = (ErrorResponse | unknown);
+export type ListLeadsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CountLeadsData = {
     query?: {
@@ -82887,7 +88246,7 @@ export type CountLeadsResponse = ({
     total?: number;
 });
 
-export type CountLeadsError = (ErrorResponse | unknown);
+export type CountLeadsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateLeadData = {
     body: {
@@ -82918,7 +88277,7 @@ export type UpdateLeadResponse = ({
     lead?: AdLead;
 });
 
-export type UpdateLeadError = (ErrorResponse | unknown);
+export type UpdateLeadError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteLeadData = {
     path: {
@@ -82954,7 +88313,7 @@ export type DeleteLeadResponse = ({
     metaError?: string;
 });
 
-export type DeleteLeadError = (ErrorResponse | unknown);
+export type DeleteLeadError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateLeadData = {
     body: {
@@ -83026,7 +88385,7 @@ export type CreateLeadResponse = ({
     created?: boolean;
 });
 
-export type CreateLeadError = (ErrorResponse | unknown);
+export type CreateLeadError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListLeadFormsData = {
     query: {
@@ -83059,9 +88418,10 @@ export type ListLeadFormsResponse = ({
         hasMore?: boolean;
         cursor?: (string) | null;
     };
+    meta?: LeadFormMeta;
 });
 
-export type ListLeadFormsError = (ErrorResponse | unknown);
+export type ListLeadFormsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateLeadFormData = {
     body: {
@@ -83288,9 +88648,12 @@ export type CreateLeadFormResponse = ({
         id?: string;
         name?: string;
     };
+    meta?: LeadFormMeta;
+} | {
+    change: StagedAdChange;
 });
 
-export type CreateLeadFormError = (ErrorResponse | unknown);
+export type CreateLeadFormError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetLeadFormData = {
     path: {
@@ -83325,12 +88688,10 @@ export type GetLeadFormData = {
 
 export type GetLeadFormResponse = ({
     status?: string;
-    form?: (MetaLeadForm | {
-    [key: string]: unknown;
-});
+    form?: (MetaLeadForm | LinkedInLeadForm);
 });
 
-export type GetLeadFormError = (ErrorResponse | unknown);
+export type GetLeadFormError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ArchiveLeadFormData = {
     path: {
@@ -83362,9 +88723,11 @@ export type ArchiveLeadFormResponse = ({
     status?: string;
     formId?: string;
     archived?: boolean;
+} | {
+    change: StagedAdChange;
 });
 
-export type ArchiveLeadFormError = (ErrorResponse | unknown);
+export type ArchiveLeadFormError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListFormLeadsData = {
     path: {
@@ -83441,7 +88804,7 @@ export type ListFormLeadsResponse = ({
     };
 });
 
-export type ListFormLeadsError = (ErrorResponse);
+export type ListFormLeadsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateTestLeadData = {
     body: {
@@ -83461,9 +88824,12 @@ export type CreateTestLeadResponse = ({
     testLead?: {
         id?: string;
     };
+    meta?: LeadFormMeta;
 });
 
-export type CreateTestLeadError = (ErrorResponse);
+export type CreateTestLeadError = (ErrorResponse | {
+    error?: string;
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteTestLeadData = {
     path: {
@@ -83489,7 +88855,7 @@ export type DeleteTestLeadResponse = ({
     deleted?: Array<(string)>;
 });
 
-export type DeleteTestLeadError = (ErrorResponse | unknown);
+export type DeleteTestLeadError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UploadAdImageData = {
     body: {
@@ -83526,7 +88892,7 @@ export type UploadAdImageResponse = ({
     };
 });
 
-export type UploadAdImageError = (unknown | ErrorResponse);
+export type UploadAdImageError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListAdImagesData = {
     query: {
@@ -83566,7 +88932,7 @@ export type ListAdImagesResponse = ({
     };
 });
 
-export type ListAdImagesError = (unknown | ErrorResponse);
+export type ListAdImagesError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UploadAdVideoData = {
     body: {
@@ -83595,7 +88961,7 @@ export type UploadAdVideoData = {
          */
         name?: string;
         /**
-         * true: answer 202 once Meta accepts the upload instead of waiting for processing. Poll GET /v1/ads/videos/{videoId} or subscribe to ad.video.processed.
+         * true: answer 202 once Meta opens the upload session (videoUrl) or has the bytes (videoBase64), instead of waiting for processing. Poll GET /v1/ads/videos/{videoId} or subscribe to ad.video.processed.
          */
         async?: boolean;
     };
@@ -83629,7 +88995,7 @@ export type UploadAdVideoResponse = ({
     };
 });
 
-export type UploadAdVideoError = (unknown | ErrorResponse);
+export type UploadAdVideoError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListAdVideosData = {
     query: {
@@ -83669,7 +89035,7 @@ export type ListAdVideosResponse = ({
     };
 });
 
-export type ListAdVideosError = (ErrorResponse | unknown);
+export type ListAdVideosError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetAdVideoStatusData = {
     path: {
@@ -83714,7 +89080,7 @@ export type GetAdVideoStatusResponse = ({
     };
 });
 
-export type GetAdVideoStatusError = (ErrorResponse | unknown);
+export type GetAdVideoStatusError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteAdVideoData = {
     path: {
@@ -83743,9 +89109,11 @@ export type DeleteAdVideoResponse = ({
     adAccountId?: string;
     videoId?: string;
     success?: boolean;
+} | {
+    change: StagedAdChange;
 });
 
-export type DeleteAdVideoError = (ErrorResponse | unknown);
+export type DeleteAdVideoError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SearchAdInterestsData = {
     query: {
@@ -83761,14 +89129,12 @@ export type SearchAdInterestsData = {
 };
 
 export type SearchAdInterestsResponse = ({
-    interests?: Array<{
-        id?: string;
-        name?: string;
-        category?: string;
-    }>;
+    interests?: Array<(TargetingSearchResult & {
+    category?: string;
+})>;
 });
 
-export type SearchAdInterestsError = (ErrorResponse | unknown);
+export type SearchAdInterestsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SearchAdTargetingData = {
     query: {
@@ -83821,49 +89187,10 @@ export type SearchAdTargetingData = {
 };
 
 export type SearchAdTargetingResponse = ({
-    results?: Array<{
-        /**
-         * The platform's opaque id. Use as a geo `key` (regions/cities/zips/metros) or an entity `id` (interests/behaviors) in TargetingSpec. A `country` result is the exception on every platform: its id is the ISO 3166-1 alpha-2 code, which is what `targeting.countries` takes.
-         */
-        id: string;
-        /**
-         * Human-readable label.
-         */
-        name: string;
-        /**
-         * What the result is. Equals the requested dimension (interest, interestSuggestion, interestKeyword, behavior, hashtag, income, language, workPosition, workEmployer, workIndustry, industry, jobFunction, jobTitle, seniority, companySize, skill, community, conversationKeyword), or the location level for geo (country, region, city, zip, metro, ...).
-         */
-        type: string;
-        /**
-         * Optional breadcrumb of parent labels (e.g. ['United States', 'California', 'Los Angeles']). Disambiguates same-named results.
-         */
-        path?: Array<(string)>;
-        /**
-         * Optional estimated reachable users for this option, when the platform returns it.
-         */
-        audienceSize?: (number) | null;
-        /**
-         * TikTok `interestKeyword` and `hashtag` results only: TikTok's availability status. `EFFECTIVE` / `INEFFECTIVE` for additional interests, `ONLINE` / `OFFLINE` for hashtags. Only `EFFECTIVE` and `ONLINE` ids can be targeted.
-         */
-        status?: string;
-        /**
-         * ISO-3166 alpha-2 of the country a sub-country geo result (city, region, zip, metro) belongs to, when the platform reports it (Meta does). Useful to know whether a location falls under the EU DSA disclosure rules before creating the ad.
-         */
-        countryCode?: string;
-        /**
-         * The platform's own id for the result.
-         *
-         * - Reddit `community` results: Reddit's own subreddit id (the `id` is the name).
-         * - `country` results: the platform's own id for the country, which `id` replaced with the ISO code. TikTok's native location_id (a GeoNames id such as 2635167 for GB), Meta's country key, Google's geo target constant id, X's targeting value, LinkedIn's geo URN.
-         * - Other results: absent.
-         *
-         * Use it to match a country against what the platform reports back, e.g. `location_ids` in a TikTok `nativeSettings` read.
-         */
-        platformId?: string;
-    }>;
+    results?: Array<TargetingSearchResult>;
 });
 
-export type SearchAdTargetingError = (unknown | ErrorResponse);
+export type SearchAdTargetingError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type BrowseAdTargetingData = {
     query: {
@@ -83933,7 +89260,7 @@ export type BrowseAdTargetingResponse = ({
     }>;
 });
 
-export type BrowseAdTargetingError = (ErrorResponse | unknown);
+export type BrowseAdTargetingError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SearchAdLibraryData = {
     query?: {
@@ -84002,7 +89329,7 @@ export type SearchAdLibraryData = {
          */
         q?: string;
         /**
-         * Meta only. Whether q matches words in any order or as an exact phrase (comma-separate phrases to match all of them).
+         * Meta only. Whether q matches words in any order or as an exact phrase (comma-separate phrases to match all of them). It applies only with q: a search by pageIds alone ignores it.
          */
         searchType?: 'KEYWORD_UNORDERED' | 'KEYWORD_EXACT_PHRASE';
         /**
@@ -84037,7 +89364,7 @@ export type SearchAdLibraryResponse = ({
     };
 });
 
-export type SearchAdLibraryError = (ErrorResponse | unknown);
+export type SearchAdLibraryError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type EstimateAdReachData = {
     body: {
@@ -84046,7 +89373,7 @@ export type EstimateAdReachData = {
          */
         accountId: string;
         /**
-         * Required. The platform ad-account ID the reach call runs against (Meta act_..., LinkedIn numeric sponsoredAccount ID, Pinterest ad-account ID, X account ID) - every backing reach API is scoped to one ad account. Get it from GET /v1/ads/accounts.
+         * Required. The platform ad-account ID the reach call runs against (Meta act_..., LinkedIn numeric sponsoredAccount ID, Pinterest ad-account ID) - every backing reach API is scoped to one ad account. Get it from GET /v1/ads/accounts.
          */
         adAccountId: string;
         /**
@@ -84109,9 +89436,13 @@ export type EstimateAdReachResponse = ({
      * Meta only. False when Meta is still computing the estimate (the audience is too new); retry shortly.
      */
     estimateReady?: (boolean) | null;
+    /**
+     * Meta only. False when Meta returned a row but will never estimate this targeting, for example a geo_locations that lists a country together with a city or region inside it: stop polling and fix the targeting. Absent or true when the targeting can be estimated.
+     */
+    estimable?: boolean;
 });
 
-export type EstimateAdReachError = (unknown | ErrorResponse);
+export type EstimateAdReachError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetLinkedInBidPricingData = {
     body: {
@@ -84181,7 +89512,7 @@ export type GetLinkedInBidPricingResponse = ({
     } | null;
 });
 
-export type GetLinkedInBidPricingError = (unknown | ErrorResponse);
+export type GetLinkedInBidPricingError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetLinkedInSupplyForecastData = {
     body: {
@@ -84252,7 +89583,7 @@ export type GetLinkedInSupplyForecastResponse = ({
     }>;
 });
 
-export type GetLinkedInSupplyForecastError = (unknown | ErrorResponse);
+export type GetLinkedInSupplyForecastError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListAdCatalogsData = {
     query: {
@@ -84269,7 +89600,7 @@ export type ListAdCatalogsData = {
          */
         businessId?: string;
         /**
-         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token is used instead of the account's own (needed for WhatsApp connections, whose token cannot manage catalogs).
+         * A facebook, instagram or metaads account whose token is used instead of the account's own (needed for WhatsApp connections, whose token cannot manage catalogs). It works only when its Meta login carries catalog_management, and catalog_management is pending Meta App Review, so your connections do not hold it yet.
          */
         catalogAccountId?: string;
     };
@@ -84280,7 +89611,7 @@ export type ListAdCatalogsResponse = ({
     catalogs?: Array<MetaProductCatalog>;
 });
 
-export type ListAdCatalogsError = (ErrorResponse);
+export type ListAdCatalogsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateAdCatalogData = {
     body: {
@@ -84312,7 +89643,7 @@ export type CreateAdCatalogResponse = ({
     catalog?: MetaProductCatalog;
 });
 
-export type CreateAdCatalogError = (ErrorResponse);
+export type CreateAdCatalogError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetAdCatalogData = {
     path: {
@@ -84327,7 +89658,7 @@ export type GetAdCatalogData = {
          */
         accountId: string;
         /**
-         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own
+         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet
          */
         catalogAccountId?: string;
     };
@@ -84339,7 +89670,7 @@ export type GetAdCatalogResponse = ({
 
 export type GetAdCatalogError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteAdCatalogData = {
     path: {
@@ -84354,7 +89685,7 @@ export type DeleteAdCatalogData = {
          */
         accountId: string;
         /**
-         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own
+         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet
          */
         catalogAccountId?: string;
     };
@@ -84367,7 +89698,7 @@ export type DeleteAdCatalogResponse = ({
 
 export type DeleteAdCatalogError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListAdCatalogProductsData = {
     path: {
@@ -84386,7 +89717,7 @@ export type ListAdCatalogProductsData = {
          */
         after?: string;
         /**
-         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own
+         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet
          */
         catalogAccountId?: string;
         limit?: number;
@@ -84404,7 +89735,7 @@ export type ListAdCatalogProductsResponse = ({
 
 export type ListAdCatalogProductsError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateAdCatalogProductData = {
     body: {
@@ -84428,7 +89759,7 @@ export type CreateAdCatalogProductResponse = ({
 
 export type CreateAdCatalogProductError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type BatchAdCatalogProductsData = {
     body: {
@@ -84456,7 +89787,7 @@ export type BatchAdCatalogProductsResponse = ({
 
 export type BatchAdCatalogProductsError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetAdCatalogBatchData = {
     path: {
@@ -84475,7 +89806,7 @@ export type GetAdCatalogBatchData = {
          */
         accountId: string;
         /**
-         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own
+         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet
          */
         catalogAccountId?: string;
     };
@@ -84498,7 +89829,7 @@ export type GetAdCatalogBatchResponse = ({
 
 export type GetAdCatalogBatchError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetAdCatalogProductData = {
     path: {
@@ -84517,7 +89848,7 @@ export type GetAdCatalogProductData = {
          */
         accountId: string;
         /**
-         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own
+         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet
          */
         catalogAccountId?: string;
     };
@@ -84529,7 +89860,7 @@ export type GetAdCatalogProductResponse = ({
 
 export type GetAdCatalogProductError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateAdCatalogProductData = {
     body: {
@@ -84555,7 +89886,7 @@ export type UpdateAdCatalogProductResponse = ({
 
 export type UpdateAdCatalogProductError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteAdCatalogProductData = {
     path: {
@@ -84574,7 +89905,7 @@ export type DeleteAdCatalogProductData = {
          */
         accountId: string;
         /**
-         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own
+         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet
          */
         catalogAccountId?: string;
     };
@@ -84587,7 +89918,7 @@ export type DeleteAdCatalogProductResponse = ({
 
 export type DeleteAdCatalogProductError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListAdCatalogFeedsData = {
     path: {
@@ -84602,7 +89933,7 @@ export type ListAdCatalogFeedsData = {
          */
         accountId: string;
         /**
-         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own
+         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet
          */
         catalogAccountId?: string;
     };
@@ -84614,7 +89945,7 @@ export type ListAdCatalogFeedsResponse = ({
 
 export type ListAdCatalogFeedsError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateAdCatalogFeedData = {
     body: {
@@ -84642,7 +89973,7 @@ export type CreateAdCatalogFeedResponse = ({
 
 export type CreateAdCatalogFeedError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListAdCatalogFeedUploadsData = {
     path: {
@@ -84658,7 +89989,7 @@ export type ListAdCatalogFeedUploadsData = {
          */
         accountId: string;
         /**
-         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own
+         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet
          */
         catalogAccountId?: string;
     };
@@ -84670,7 +90001,7 @@ export type ListAdCatalogFeedUploadsResponse = ({
 
 export type ListAdCatalogFeedUploadsError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateAdCatalogFeedUploadData = {
     body: {
@@ -84695,7 +90026,7 @@ export type CreateAdCatalogFeedUploadResponse = ({
 
 export type CreateAdCatalogFeedUploadError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListAdCatalogProductSetsData = {
     path: {
@@ -84710,7 +90041,7 @@ export type ListAdCatalogProductSetsData = {
          */
         accountId: string;
         /**
-         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own
+         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet
          */
         catalogAccountId?: string;
     };
@@ -84726,7 +90057,7 @@ export type ListAdCatalogProductSetsResponse = ({
 
 export type ListAdCatalogProductSetsError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateAdCatalogProductSetData = {
     body: {
@@ -84754,7 +90085,7 @@ export type CreateAdCatalogProductSetResponse = ({
 
 export type CreateAdCatalogProductSetError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateAdCatalogProductSetData = {
     body: {
@@ -84780,7 +90111,7 @@ export type UpdateAdCatalogProductSetResponse = ({
 
 export type UpdateAdCatalogProductSetError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteAdCatalogProductSetData = {
     path: {
@@ -84796,7 +90127,7 @@ export type DeleteAdCatalogProductSetData = {
          */
         accountId: string;
         /**
-         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own
+         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet
          */
         catalogAccountId?: string;
     };
@@ -84809,7 +90140,7 @@ export type DeleteAdCatalogProductSetResponse = ({
 
 export type DeleteAdCatalogProductSetError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListAdAudiencesData = {
     query: {
@@ -84821,7 +90152,7 @@ export type ListAdAudiencesData = {
          * Platform ad account ID
          */
         adAccountId: string;
-        platform?: 'facebook' | 'instagram' | 'googleads' | 'tiktok' | 'tiktokads' | 'pinterest' | 'linkedin' | 'linkedinads' | 'twitter' | 'xads' | 'redditads' | 'snapchatads';
+        platform?: 'facebook' | 'instagram' | 'googleads' | 'tiktok' | 'tiktokads' | 'pinterest' | 'linkedin' | 'linkedinads' | 'twitter' | 'xads' | 'redditads' | 'snapchatads' | 'microsoftads';
         /**
          * Filter to one audience type. `saved_targeting` returns stored TargetingSpec audiences and needs no adAccountId; the other types keep only the platform audiences of that type (an empty list when the platform has none). Meta ENGAGEMENT audiences are `meta_engagement`.
          */
@@ -84864,7 +90195,7 @@ export type ListAdAudiencesResponse = ({
     truncated?: boolean;
 });
 
-export type ListAdAudiencesError = (ErrorResponse | unknown);
+export type ListAdAudiencesError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateAdAudienceData = {
     body: ({
@@ -85093,9 +90424,11 @@ export type CreateAdAudienceResponse = ({
         [key: string]: unknown;
     };
     message?: string;
+} | {
+    change: StagedAdChange;
 });
 
-export type CreateAdAudienceError = (unknown | ErrorResponse);
+export type CreateAdAudienceError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetAdAudienceData = {
     path: {
@@ -85118,9 +90451,9 @@ export type GetAdAudienceResponse = ({
     } | null;
 });
 
-export type GetAdAudienceError = (ErrorResponse | unknown | {
+export type GetAdAudienceError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateAdAudienceData = {
     body: {
@@ -85145,11 +90478,13 @@ export type UpdateAdAudienceResponse = ({
         [key: string]: unknown;
     };
     message?: string;
+} | {
+    change: StagedAdChange;
 });
 
-export type UpdateAdAudienceError = (unknown | ErrorResponse | {
+export type UpdateAdAudienceError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteAdAudienceData = {
     path: {
@@ -85165,11 +90500,13 @@ export type DeleteAdAudienceData = {
 
 export type DeleteAdAudienceResponse = ({
     message?: string;
+} | {
+    change: StagedAdChange;
 });
 
-export type DeleteAdAudienceError = (ErrorResponse | unknown | {
+export type DeleteAdAudienceError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type AddUsersToAdAudienceData = {
     body: {
@@ -85192,9 +90529,9 @@ export type AddUsersToAdAudienceResponse = ({
     numInvalid?: number;
 });
 
-export type AddUsersToAdAudienceError = (unknown | ErrorResponse | {
+export type AddUsersToAdAudienceError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RemoveUsersFromAdAudienceData = {
     body: {
@@ -85226,9 +90563,9 @@ export type RemoveUsersFromAdAudienceResponse = ({
     };
 });
 
-export type RemoveUsersFromAdAudienceError = (ErrorResponse | unknown | {
+export type RemoveUsersFromAdAudienceError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ReplaceAdAudienceCompaniesData = {
     body: {
@@ -85260,11 +90597,13 @@ export type ReplaceAdAudienceCompaniesResponse = ({
      * Rows sent to LinkedIn. Matching happens asynchronously, so this is not the matched company count.
      */
     numReceived?: number;
+} | {
+    change: StagedAdChange;
 });
 
-export type ReplaceAdAudienceCompaniesError = (unknown | ErrorResponse | {
+export type ReplaceAdAudienceCompaniesError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetConversionsQualityData = {
     query: {
@@ -85298,7 +90637,7 @@ export type GetConversionsQualityResponse = ({
     }>;
 });
 
-export type GetConversionsQualityError = (ErrorResponse | unknown);
+export type GetConversionsQualityError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SendConversionsData = {
     body: {
@@ -85343,7 +90682,7 @@ export type SendConversionsData = {
 };
 
 export type SendConversionsResponse = ({
-    platform?: 'metaads' | 'googleads' | 'linkedinads' | 'tiktokads' | 'openaiads' | 'pinterestads' | 'redditads' | 'applovinads' | 'microsoftads' | 'xads' | 'snapchatads' | 'taboolaads' | 'outbrainads' | 'googleanalytics' | 'klaviyo' | 'attentive' | 'impact' | 'awin' | 'campaignmanager360' | 'tradedeskads' | 'amazonads' | 'hubspot' | 'salesforce' | 'mailchimp';
+    platform?: 'metaads' | 'googleads' | 'linkedinads' | 'tiktokads' | 'openaiads' | 'pinterestads' | 'redditads' | 'applovinads' | 'microsoftads' | 'xads' | 'snapchatads' | 'taboolaads' | 'outbrainads' | 'criteoads' | 'spotifyads' | 'quoraads' | 'nextdoorads' | 'adrollads' | 'googleanalytics' | 'klaviyo' | 'attentive' | 'impact' | 'awin' | 'campaignmanager360' | 'tradedeskads' | 'amazonads' | 'hubspot' | 'salesforce' | 'mailchimp' | 'customendpoint';
     /**
      * Events accepted by the platform.
      */
@@ -85435,7 +90774,7 @@ export type SendConversionsResponse = ({
     testCode?: (string) | null;
 });
 
-export type SendConversionsError = (unknown | ErrorResponse);
+export type SendConversionsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type AdjustConversionsData = {
     body: {
@@ -85513,7 +90852,7 @@ export type AdjustConversionsResponse = ({
     traceId?: string;
 });
 
-export type AdjustConversionsError = (unknown | ErrorResponse);
+export type AdjustConversionsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListConversionActionsData = {
     query: {
@@ -85553,7 +90892,7 @@ export type ListConversionActionsResponse = ({
     stale?: boolean;
 });
 
-export type ListConversionActionsError = (ErrorResponse | unknown);
+export type ListConversionActionsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateConversionActionData = {
     body: {
@@ -85616,9 +90955,11 @@ export type CreateConversionActionData = {
 
 export type CreateConversionActionResponse = ({
     action?: ConversionAction;
+} | {
+    change: StagedAdChange;
 });
 
-export type CreateConversionActionError = (ErrorResponse | unknown);
+export type CreateConversionActionError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListAdConversionGoalsData = {
     query: {
@@ -85645,7 +90986,7 @@ export type ListAdConversionGoalsResponse = ({
     stale?: boolean;
 });
 
-export type ListAdConversionGoalsError = (ErrorResponse | unknown);
+export type ListAdConversionGoalsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateAdConversionGoalsData = {
     body: {
@@ -85673,9 +91014,11 @@ export type UpdateAdConversionGoalsData = {
 export type UpdateAdConversionGoalsResponse = ({
     customerId?: string;
     goals?: Array<GoogleCustomerConversionGoal>;
+} | {
+    change: StagedAdChange;
 });
 
-export type UpdateAdConversionGoalsError = (ErrorResponse | unknown);
+export type UpdateAdConversionGoalsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateConversionActionData = {
     body: {
@@ -85754,9 +91097,11 @@ export type UpdateConversionActionResponse = ({
         clickThroughLookbackWindowDays?: number;
         viewThroughLookbackWindowDays?: number;
     };
+} | {
+    change: StagedAdChange;
 });
 
-export type UpdateConversionActionError = (ErrorResponse | unknown);
+export type UpdateConversionActionError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListCustomConversionGoalsData = {
     query: {
@@ -85783,7 +91128,7 @@ export type ListCustomConversionGoalsResponse = ({
     stale?: boolean;
 });
 
-export type ListCustomConversionGoalsError = (ErrorResponse | unknown);
+export type ListCustomConversionGoalsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateCustomConversionGoalData = {
     body: {
@@ -85813,9 +91158,11 @@ export type CreateCustomConversionGoalResponse = ({
     customerId?: string;
     id?: string;
     resourceName?: string;
+} | {
+    change: StagedAdChange;
 });
 
-export type CreateCustomConversionGoalError = (ErrorResponse | unknown);
+export type CreateCustomConversionGoalError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateCustomConversionGoalData = {
     body: {
@@ -85853,9 +91200,11 @@ export type UpdateCustomConversionGoalData = {
 export type UpdateCustomConversionGoalResponse = ({
     customerId?: string;
     goal?: GoogleCustomConversionGoal;
+} | {
+    change: StagedAdChange;
 });
 
-export type UpdateCustomConversionGoalError = (ErrorResponse | unknown);
+export type UpdateCustomConversionGoalError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RemoveCustomConversionGoalData = {
     path: {
@@ -85892,9 +91241,11 @@ export type RemoveCustomConversionGoalResponse = ({
      * Always true on success
      */
     removed?: boolean;
+} | {
+    change: StagedAdChange;
 });
 
-export type RemoveCustomConversionGoalError = (ErrorResponse | unknown);
+export type RemoveCustomConversionGoalError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListEventsData = {
     query?: {
@@ -85966,7 +91317,7 @@ export type ListEventsResponse = ({
 
 export type ListEventsError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SendEventsData = {
     body: {
@@ -85996,13 +91347,17 @@ export type SendEventsData = {
          */
         consent?: (EventConsent);
         /**
-         * Forwarded as each platform test code (see POST /v1/ads/conversions). A root-level `test_event_code` is accepted as an alias. Test events are not stored.
+         * Forwarded as each platform test code (see POST /v1/ads/conversions). A root-level `test_event_code` is accepted as an alias. Test events are not stored. A destination whose platform has no test mode is sent nothing: its events are in `skipped` with code `TEST_MODE_UNSUPPORTED`, not in `failures`.
          */
         testCode?: string;
         /**
          * `sync` sends to every destination before answering (200, per-destination results). `async` stores and queues the sends, then answers 202 at once; each send is retried while the platform fails for now, and its outcome shows on GET /v1/events/{eventId}. Requests with `testCode` always send now.
          */
         mode?: 'sync' | 'async';
+        /**
+         * The integration sending the request, when it is one Zernio counts: `sgtm` for the Zernio Conversions tag in a server-side Google Tag Manager container. The events are stored with source `api` as any other request.
+         */
+        source?: 'sgtm';
     };
     headers?: {
         /**
@@ -86040,14 +91395,11 @@ export type SendEventsResponse = ({
      * - `no_destination`: no forwarding rule took the events, so they were stored but sent to no platform.
      * - `consent_missing`: events whose visitor is in the EEA, UK or Switzerland were not sent to some platforms because the request does not grant consent. Send `consent.adUserData` "GRANTED" (`consent.analyticsStorage` for Google Analytics), on the request or on each event, when the visitor agreed.
      */
-    warnings?: Array<{
-        code?: 'no_destination' | 'consent_missing';
-        message?: string;
-    }>;
+    warnings?: Array<EventSendWarning>;
     destinations?: Array<{
         accountId?: string;
         destinationId?: string;
-        platform?: 'metaads' | 'googleads' | 'linkedinads' | 'tiktokads' | 'openaiads' | 'pinterestads' | 'redditads' | 'applovinads' | 'microsoftads' | 'xads' | 'snapchatads' | 'taboolaads' | 'outbrainads' | 'googleanalytics' | 'klaviyo' | 'attentive' | 'impact' | 'awin' | 'campaignmanager360' | 'tradedeskads' | 'amazonads' | 'hubspot' | 'salesforce' | 'mailchimp';
+        platform?: 'metaads' | 'googleads' | 'linkedinads' | 'tiktokads' | 'openaiads' | 'pinterestads' | 'redditads' | 'applovinads' | 'microsoftads' | 'xads' | 'snapchatads' | 'taboolaads' | 'outbrainads' | 'criteoads' | 'spotifyads' | 'quoraads' | 'nextdoorads' | 'adrollads' | 'googleanalytics' | 'klaviyo' | 'attentive' | 'impact' | 'awin' | 'campaignmanager360' | 'tradedeskads' | 'amazonads' | 'hubspot' | 'salesforce' | 'mailchimp' | 'customendpoint';
         /**
          * Events the platform accepted.
          */
@@ -86059,7 +91411,7 @@ export type SendEventsResponse = ({
         eventsDropped?: number;
         drops?: Array<ConsentDrop>;
         /**
-         * Events not sent again because this destination already accepted them (same eventId and eventName within 48 hours), another request is sending them right now, or an earlier event in this request has the same eventId and eventName.
+         * Events not sent to this destination: already accepted (same eventId and eventName within 48 hours), being sent by another request, or repeated earlier in this request. With `testCode`, also those of a platform without a test mode (`TEST_MODE_UNSUPPORTED`).
          */
         eventsSkipped?: number;
         skipped?: Array<{
@@ -86068,6 +91420,14 @@ export type SendEventsResponse = ({
              */
             eventIndex?: number;
             eventId?: string;
+            /**
+             * Set when the skip has a reason of its own: `TEST_MODE_UNSUPPORTED` means the request carried `testCode` and the platform has no test mode, so Zernio sent nothing rather than record a real conversion. Absent for a repeat.
+             */
+            code?: string;
+            /**
+             * The reason in words, set with `code`.
+             */
+            message?: string;
         }>;
         failures?: Array<{
             /**
@@ -86092,6 +91452,27 @@ export type SendEventsResponse = ({
              * - `batch_rejected`: Google did not name this event, but its resend without the named events failed too. `message` is that resend's error.
              */
             scope?: 'event' | 'batch' | 'batch_rejected';
+            /**
+             * True when the platform refused the event only for now (busy, down, rate-limited); such an event is queued again when `retryingEventIds` names it.
+             */
+            transient?: boolean;
+            /**
+             * The platform's own error object, as it sent it (Meta).
+             */
+            platformError?: {
+                [key: string]: unknown;
+            };
+        }>;
+        /**
+         * Events refused only for now that were queued again on their own; their outcome shows on GET /v1/events/{eventId}.
+         */
+        retryingEventIds?: Array<(string)>;
+        /**
+         * Google Ads only: requests Google accepted to process later, with the events of each. Their final outcome shows on GET /v1/events/{eventId}.
+         */
+        processingRequests?: Array<{
+            requestId?: string;
+            eventIds?: Array<(string)>;
         }>;
         /**
          * Set when the destination could not be reached at all (account disconnected, unsupported platform, platform error).
@@ -86128,11 +91509,15 @@ export type SendEventsResponse = ({
      * Always `null`: requests with a test code send now and answer 200.
      */
     testCode?: (string) | null;
+    /**
+     * Left out when there is nothing to warn about; see the 200 answer.
+     */
+    warnings?: Array<EventSendWarning>;
 });
 
 export type SendEventsError = (ErrorResponse | {
     error?: string;
-} | unknown);
+} | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetConversionPathsData = {
     query: {
@@ -86173,7 +91558,9 @@ export type GetConversionPathsResponse = ({
     }>;
 });
 
-export type GetConversionPathsError = (ErrorResponse);
+export type GetConversionPathsError = (ErrorResponse | {
+    error?: string;
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetSurveyAnswersData = {
     query: {
@@ -86181,6 +91568,10 @@ export type GetSurveyAnswersData = {
          * First day an answer was given.
          */
         fromDate: string;
+        /**
+         * Name at most this many answers, most given first, and add up the rest in `other`. Omit for every answer.
+         */
+        limit?: number;
         /**
          * The profile to read. Omit for every profile you can access.
          */
@@ -86209,9 +91600,28 @@ export type GetSurveyAnswersResponse = ({
          */
         revenue: number;
     }>;
+    /**
+     * Only with `limit`. The answers past the `limit` most given, added up. Null when there are no more.
+     */
+    other?: {
+        /**
+         * How many different answers are added up here.
+         */
+        answers: number;
+        /**
+         * How many orders gave one of them.
+         */
+        orders: number;
+        /**
+         * What those orders are worth now, as sent.
+         */
+        revenue: number;
+    } | null;
 });
 
-export type GetSurveyAnswersError = (ErrorResponse);
+export type GetSurveyAnswersError = (ErrorResponse | {
+    error?: string;
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetLtvCohortsData = {
     query: {
@@ -86245,7 +91655,9 @@ export type GetLtvCohortsResponse = ({
     }>;
 });
 
-export type GetLtvCohortsError = (ErrorResponse);
+export type GetLtvCohortsError = (ErrorResponse | {
+    error?: string;
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetEventsAccuracyData = {
     query?: {
@@ -86344,7 +91756,9 @@ export type GetEventsAccuracyResponse = ({
     }>;
 });
 
-export type GetEventsAccuracyError = (ErrorResponse | unknown);
+export type GetEventsAccuracyError = (ErrorResponse | {
+    error?: string;
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetEventsOverviewData = {
     query?: {
@@ -86429,6 +91843,14 @@ export type GetEventsOverviewResponse = ({
              */
             consentMissing?: number;
             /**
+             * Google: the ad click is older than the conversion action's click-through window.
+             */
+            clickExpired?: number;
+            /**
+             * Google: a gbraid or wbraid was the only click id, and the action counts one conversion per click, which takes neither.
+             */
+            braidOnePerClick?: number;
+            /**
              * Refused before sending as invalid (also counted in `failedToday`).
              */
             invalid?: number;
@@ -86446,9 +91868,34 @@ export type GetEventsOverviewResponse = ({
          */
         lastError?: (string) | null;
         /**
-         * Where to fix a failing destination. Always `null` for now.
+         * Where to fix today's refusals (a Zernio dashboard page or the platform's settings), the most frequent refusal with a known fix first; `null` when none has one.
          */
         fixUrl?: (string) | null;
+        /**
+         * Why today's events did not reach this destination, with where to fix it: the warnings the dashboard shows. One entry for missing consent, and one per refusal reason today with its own count.
+         *
+         * - `consent_missing`: a visitor in the EEA, UK or Switzerland (or a country that could not be told) gave no consent.
+         * - `ad_account_not_selected`: the target ad account is no longer selected on the connection.
+         * - `invalid`: Zernio refused the event before sending, such as an event time the platform would not take.
+         * - `refused`: the platform refused it, and `message` says why. Meta's setup refusals come in English with the fix.
+         *
+         * Other drops (consent denied, an expired Google click) are counted in `droppedToday` only.
+         */
+        warnings?: Array<{
+            code?: 'consent_missing' | 'ad_account_not_selected' | 'invalid' | 'refused';
+            /**
+             * Events affected today.
+             */
+            events?: number;
+            /**
+             * What happened and how to fix it.
+             */
+            message?: string;
+            /**
+             * Where to fix it, or `null`.
+             */
+            fixUrl?: (string) | null;
+        }>;
     }>;
     /**
      * Each source that stored an event in the last 30 days, most recent first.
@@ -86569,7 +92016,7 @@ export type GetEventsOverviewResponse = ({
 
 export type GetEventsOverviewError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetEventsOverviewDailyData = {
     query?: {
@@ -86800,7 +92247,7 @@ export type GetEventsOverviewDailyResponse = ({
 
 export type GetEventsOverviewDailyError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListEventNamesData = {
     query?: {
@@ -86826,7 +92273,7 @@ export type ListEventNamesResponse = ({
 
 export type ListEventNamesError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetEventData = {
     path: {
@@ -86848,9 +92295,9 @@ export type GetEventResponse = ({
     deliveries?: Array<{
         accountId?: string;
         destinationId?: string;
-        platform?: ('metaads' | 'googleads' | 'linkedinads' | 'tiktokads' | 'openaiads' | 'pinterestads' | 'redditads' | 'applovinads' | 'microsoftads' | 'xads' | 'snapchatads' | 'taboolaads' | 'outbrainads' | 'googleanalytics' | 'klaviyo' | 'attentive' | 'impact' | 'awin' | 'campaignmanager360' | 'tradedeskads' | 'amazonads' | 'hubspot' | 'salesforce' | 'mailchimp') | null;
+        platform?: ('metaads' | 'googleads' | 'linkedinads' | 'tiktokads' | 'openaiads' | 'pinterestads' | 'redditads' | 'applovinads' | 'microsoftads' | 'xads' | 'snapchatads' | 'taboolaads' | 'outbrainads' | 'criteoads' | 'spotifyads' | 'quoraads' | 'nextdoorads' | 'adrollads' | 'googleanalytics' | 'klaviyo' | 'attentive' | 'impact' | 'awin' | 'campaignmanager360' | 'tradedeskads' | 'amazonads' | 'hubspot' | 'salesforce' | 'mailchimp' | 'customendpoint') | null;
         /**
-         * `dropped`: not sent because the visitor did not consent; `errorCode` says why (`consent_denied` or `consent_missing`).
+         * `dropped`: not sent; `errorCode` says why (`consent_denied` or `consent_missing`; Google also `click_expired` or `braid_one_per_click`).
          */
         status?: 'sent' | 'retrying' | 'failed' | 'dropped';
         /**
@@ -86937,7 +92384,7 @@ export type GetEventResponse = ({
 
 export type GetEventError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RestateEventData = {
     body: {
@@ -86970,7 +92417,7 @@ export type RestateEventResponse = ({
 
 export type RestateEventError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RetractEventData = {
     path: {
@@ -86995,7 +92442,7 @@ export type RetractEventResponse = ({
 
 export type RetractEventError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListEventDestinationsData = {
     query?: {
@@ -87009,7 +92456,7 @@ export type ListEventDestinationsResponse = ({
 
 export type ListEventDestinationsError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateEventDestinationData = {
     body: {
@@ -87029,7 +92476,7 @@ export type CreateEventDestinationResponse = ({
 
 export type CreateEventDestinationError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteEventDestinationData = {
     path: {
@@ -87043,7 +92490,7 @@ export type DeleteEventDestinationResponse = ({
 
 export type DeleteEventDestinationError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListForwardingRulesData = {
     query?: {
@@ -87057,7 +92504,7 @@ export type ListForwardingRulesResponse = ({
 
 export type ListForwardingRulesError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateForwardingRuleData = {
     body: {
@@ -87067,7 +92514,7 @@ export type CreateForwardingRuleData = {
          */
         accountId: string;
         /**
-         * The platform destination: a pixel, a conversion action, a conversion rule, a GA4 web stream measurement id (`G-…`), a HubSpot portal id, a Salesforce org id or a Mailchimp audience id.
+         * The platform destination: a pixel, a conversion action, a conversion rule, a GA4 web stream measurement id (`G-…`), a HubSpot portal id, a Salesforce org id, a Mailchimp audience id or a custom endpoint id (`ep_...`).
          */
         destinationId: string;
         eventNames?: Array<(string)>;
@@ -87092,7 +92539,7 @@ export type CreateForwardingRuleResponse = ({
 
 export type CreateForwardingRuleError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateForwardingRuleData = {
     body: {
@@ -87116,7 +92563,7 @@ export type UpdateForwardingRuleResponse = ({
 
 export type UpdateForwardingRuleError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteForwardingRuleData = {
     path: {
@@ -87133,7 +92580,7 @@ export type DeleteForwardingRuleResponse = ({
 
 export type DeleteForwardingRuleError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListTrackingSitesData = {
     query?: {
@@ -87156,7 +92603,14 @@ export type ListTrackingSitesResponse = ({
     };
 });
 
-export type ListTrackingSitesError = (ErrorResponse);
+export type ListTrackingSitesError = (ErrorResponse | {
+    error?: string;
+    code?: 'insufficient_permissions' | 'unclassified_resource';
+    /**
+     * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
+     */
+    required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateTrackingSiteData = {
     body: ({
@@ -87190,7 +92644,14 @@ export type CreateTrackingSiteResponse = ({
 
 export type CreateTrackingSiteError = (ErrorResponse | {
     error?: string;
-});
+    code?: 'insufficient_permissions' | 'unclassified_resource';
+    /**
+     * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
+     */
+    required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
+} | {
+    error?: string;
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetTrackingSiteData = {
     path: {
@@ -87202,7 +92663,14 @@ export type GetTrackingSiteResponse = ({
     site?: TrackingSite;
 });
 
-export type GetTrackingSiteError = (ErrorResponse);
+export type GetTrackingSiteError = (ErrorResponse | {
+    error?: string;
+    code?: 'insufficient_permissions' | 'unclassified_resource';
+    /**
+     * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
+     */
+    required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateTrackingSiteData = {
     body: {
@@ -87220,6 +92688,39 @@ export type UpdateTrackingSiteData = {
          */
         domains?: Array<(string)>;
         consentMode?: TrackingSiteConsentMode;
+        /**
+         * `auto`: the profile's ad accounts get a forwarding rule for the site's conversions when it is set up. `manual`: only the forwarding rules you create.
+         */
+        destinationsMode?: 'auto' | 'manual';
+        /**
+         * Which amount a purchase carries as its conversion value.
+         */
+        conversionValue?: 'revenue' | 'profit';
+        /**
+         * Up to 50, names unique ignoring case. `null` or `[]` removes them.
+         */
+        customEvents?: Array<{
+            /**
+             * The event name the site sends.
+             */
+            name: string;
+            /**
+             * The name it is recorded as, such as `Schedule`.
+             */
+            as: string;
+            /**
+             * Store and forward it as a conversion.
+             */
+            conversion: boolean;
+        }> | null;
+        /**
+         * Turn a submitted form with an email or phone into a lead, besides its Lead conversion.
+         */
+        captureLeads?: boolean;
+        /**
+         * Turn a booking or form submission in an embedded widget (Calendly, Cal.com, HubSpot, Typeform, Jotform) into a `Schedule` or `Lead`.
+         */
+        captureWidgets?: boolean;
         /**
          * A subdomain of one of the site's domains, never the domain itself. `null` removes it.
          */
@@ -87244,7 +92745,14 @@ export type UpdateTrackingSiteResponse = ({
 
 export type UpdateTrackingSiteError = (ErrorResponse | {
     error?: string;
-});
+    code?: 'insufficient_permissions' | 'unclassified_resource';
+    /**
+     * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
+     */
+    required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
+} | {
+    error?: string;
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteTrackingSiteData = {
     path: {
@@ -87256,7 +92764,14 @@ export type DeleteTrackingSiteResponse = (void);
 
 export type DeleteTrackingSiteError = (ErrorResponse | {
     error?: string;
-});
+    code?: 'insufficient_permissions' | 'unclassified_resource';
+    /**
+     * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
+     */
+    required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
+} | {
+    error?: string;
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RotateTrackingSiteKeyData = {
     headers: {
@@ -87276,7 +92791,14 @@ export type RotateTrackingSiteKeyResponse = ({
 
 export type RotateTrackingSiteKeyError = (ErrorResponse | {
     error?: string;
-});
+    code?: 'insufficient_permissions' | 'unclassified_resource';
+    /**
+     * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
+     */
+    required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
+} | {
+    error?: string;
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CheckTrackingSiteProxyData = {
     path: {
@@ -87290,7 +92812,14 @@ export type CheckTrackingSiteProxyResponse = ({
 
 export type CheckTrackingSiteProxyError = (ErrorResponse | {
     error?: string;
-});
+    code?: 'insufficient_permissions' | 'unclassified_resource';
+    /**
+     * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
+     */
+    required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
+} | {
+    error?: string;
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CheckTrackingSiteTagData = {
     path: {
@@ -87340,6 +92869,13 @@ export type CheckTrackingSiteTagResponse = ({
      */
     tagManagerIds: Array<(string)>;
     /**
+     * Only when `result` is `tag-manager`: up to three of those containers, with whether their published version holds this site's tag. `holdsTag` is null when the container could not be read. Unpublished changes are not visible.
+     */
+    publishedContainers?: Array<{
+        id: string;
+        holdsTag: (boolean) | null;
+    }>;
+    /**
      * What the site is built with (shopify, webflow, wix, squarespace, framer, highlevel, wordpress, nextjs, lovable, vite), when recognized.
      */
     platform: (string) | null;
@@ -87347,7 +92883,424 @@ export type CheckTrackingSiteTagResponse = ({
 
 export type CheckTrackingSiteTagError = (ErrorResponse | {
     error?: string;
+    code?: 'insufficient_permissions' | 'unclassified_resource';
+    /**
+     * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
+     */
+    required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
+} | {
+    error?: string;
+} | (ApiKeyRateLimitError | ErrorResponse));
+
+export type GetTrackingSiteDnsSetupData = {
+    path: {
+        siteId: string;
+    };
+};
+
+export type GetTrackingSiteDnsSetupResponse = (({
+    /**
+     * Always `true`.
+     */
+    supported: boolean;
+    /**
+     * The DNS provider's page that adds the record once the domain's owner approves it.
+     */
+    applyUrl: string;
+    /**
+     * The DNS provider, such as `Cloudflare`.
+     */
+    providerName: string;
+} | {
+    /**
+     * Always `false`.
+     */
+    supported: boolean;
+}));
+
+export type GetTrackingSiteDnsSetupError = (ErrorResponse | {
+    error?: string;
+    code?: 'insufficient_permissions' | 'unclassified_resource';
+    /**
+     * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
+     */
+    required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
+} | (ApiKeyRateLimitError | ErrorResponse));
+
+export type CheckTrackingSiteHostnameData = {
+    path: {
+        siteId: string;
+    };
+};
+
+export type CheckTrackingSiteHostnameResponse = ({
+    site?: TrackingSite;
 });
+
+export type CheckTrackingSiteHostnameError = (ErrorResponse | {
+    error?: string;
+    code?: 'insufficient_permissions' | 'unclassified_resource';
+    /**
+     * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
+     */
+    required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
+} | (ApiKeyRateLimitError | ErrorResponse));
+
+export type InstallTrackingSiteWithTagManagerData = {
+    body: {
+        /**
+         * A Google Tag Manager account connected to the site's profile.
+         */
+        storeAccountId: string;
+        /**
+         * The container, as `accounts/{accountId}/containers/{containerId}` (`path` from the containers list).
+         */
+        tagManagerContainer: string;
+    };
+    path: {
+        siteId: string;
+    };
+};
+
+export type InstallTrackingSiteWithTagManagerResponse = ({
+    site?: TrackingSite;
+});
+
+export type InstallTrackingSiteWithTagManagerError = (ErrorResponse | {
+    error?: string;
+    code?: 'insufficient_permissions' | 'unclassified_resource';
+    /**
+     * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
+     */
+    required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
+} | (ApiKeyRateLimitError | ErrorResponse));
+
+export type RetryTrackingSiteInstallData = {
+    path: {
+        siteId: string;
+    };
+};
+
+export type RetryTrackingSiteInstallResponse = ({
+    site?: TrackingSite;
+});
+
+export type RetryTrackingSiteInstallError = (ErrorResponse | {
+    error?: string;
+    code?: 'insufficient_permissions' | 'unclassified_resource';
+    /**
+     * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
+     */
+    required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
+} | (ApiKeyRateLimitError | ErrorResponse));
+
+export type SendTrackingSiteInstallEmailData = {
+    body: {
+        /**
+         * The address to send the install line to.
+         */
+        to: string;
+    };
+    path: {
+        siteId: string;
+    };
+};
+
+export type SendTrackingSiteInstallEmailResponse = ({
+    /**
+     * Always `true`.
+     */
+    sent: boolean;
+});
+
+export type SendTrackingSiteInstallEmailError = (ErrorResponse | {
+    error?: string;
+    code?: 'insufficient_permissions' | 'unclassified_resource';
+    /**
+     * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
+     */
+    required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
+} | (ErrorResponse | ApiKeyRateLimitError));
+
+export type ListTrackingSiteRecentHitsData = {
+    path: {
+        siteId: string;
+    };
+};
+
+export type ListTrackingSiteRecentHitsResponse = ({
+    hits: Array<{
+        /**
+         * The hit's event id.
+         */
+        id: string;
+        receivedAt: string;
+        /**
+         * Such as `PageView`, `Purchase`, or a name the site pushed.
+         */
+        eventName: string;
+        /**
+         * The page's path, without its query.
+         */
+        pagePath: string;
+        /**
+         * The ad pixels that fired for this hit.
+         */
+        pixels: Array<(string)>;
+        /**
+         * Whether the visitor allowed ad storage.
+         */
+        adStorage: boolean;
+        /**
+         * Whether the hit came from a bot.
+         */
+        bot: boolean;
+        /**
+         * An event name the site sent that neither its `customEvents` nor the standard names match. It is recorded but not stored as a conversion or forwarded.
+         */
+        unmapped: boolean;
+    }>;
+});
+
+export type ListTrackingSiteRecentHitsError = (ErrorResponse | {
+    error?: string;
+    code?: 'insufficient_permissions' | 'unclassified_resource';
+    /**
+     * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
+     */
+    required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
+} | (ApiKeyRateLimitError | ErrorResponse));
+
+export type ListTrackingSiteSeenEventsData = {
+    path: {
+        siteId: string;
+    };
+};
+
+export type ListTrackingSiteSeenEventsResponse = ({
+    events: Array<{
+        /**
+         * The event name as the site sent it.
+         */
+        name: string;
+        /**
+         * Distinct hits in the last 7 days.
+         */
+        hits: number;
+        lastSeenAt: string;
+    }>;
+});
+
+export type ListTrackingSiteSeenEventsError = (ErrorResponse | {
+    error?: string;
+    code?: 'insufficient_permissions' | 'unclassified_resource';
+    /**
+     * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
+     */
+    required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
+} | (ApiKeyRateLimitError | ErrorResponse));
+
+export type ListTrackingSiteAdClicksData = {
+    path: {
+        siteId: string;
+    };
+};
+
+export type ListTrackingSiteAdClicksResponse = ({
+    adClicks: Array<{
+        platform: string;
+        landings: number;
+    }>;
+});
+
+export type ListTrackingSiteAdClicksError = (ErrorResponse | {
+    error?: string;
+    code?: 'insufficient_permissions' | 'unclassified_resource';
+    /**
+     * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
+     */
+    required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
+} | (ApiKeyRateLimitError | ErrorResponse));
+
+export type ListTrackingSiteAdAccountsData = {
+    query: {
+        profileId: string;
+    };
+};
+
+export type ListTrackingSiteAdAccountsResponse = ({
+    adAccounts: Array<{
+        /**
+         * The connected account (connection) id.
+         */
+        accountId: string;
+        /**
+         * Such as `metaads`, `googleads` or `tiktokads`.
+         */
+        platform: string;
+        /**
+         * The ad account on the platform. Null for a connection with no ad account level.
+         */
+        adAccountId: (string) | null;
+        name: (string) | null;
+        destinations: Array<{
+            id: string;
+            name: string;
+            type?: string;
+            status?: 'active' | 'inactive';
+        }>;
+        /**
+         * Whether Zernio can create a purchase destination on this account (`newDestination` on link).
+         */
+        canCreate: boolean;
+        /**
+         * The ad account chosen for its connection, or the connection's only one.
+         */
+        picked: boolean;
+        /**
+         * Why its destinations could not be read. Reconnect the account, then retry.
+         */
+        error?: string;
+        /**
+         * The forwarding rules sending this account conversions, one per destination linked.
+         */
+        rules: Array<{
+            /**
+             * The forwarding rule id.
+             */
+            id: string;
+            destinationId: string;
+            /**
+             * Null forwards every event.
+             */
+            eventNames: Array<(string)> | null;
+            /**
+             * Null forwards events from every source.
+             */
+            sources: Array<(string)> | null;
+            /**
+             * Null forwards events from every website of the profile.
+             */
+            siteIds: Array<(string)> | null;
+            eventValues: (ForwardingRuleEventValues | null);
+        }>;
+    }>;
+});
+
+export type ListTrackingSiteAdAccountsError = (ErrorResponse | {
+    error?: string;
+    code?: 'insufficient_permissions' | 'unclassified_resource';
+    /**
+     * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
+     */
+    required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
+} | (ApiKeyRateLimitError | ErrorResponse));
+
+export type LinkTrackingSiteAdAccountData = {
+    body: {
+        profileId: string;
+        /**
+         * The connected ad platform account (`accountId` from the ad accounts list).
+         */
+        accountId: string;
+        /**
+         * `adAccountId` from the ad accounts list (null where it is null there).
+         */
+        adAccountId: (string) | null;
+        /**
+         * One of the ad account's `destinations`.
+         */
+        destinationId?: string;
+        /**
+         * Create a new purchase destination on the ad account instead of using one.
+         */
+        newDestination?: boolean;
+        /**
+         * A rule of this account to replace once the new one is written.
+         */
+        replaceRuleId?: string;
+        /**
+         * Event names to forward; null or left out forwards every event.
+         */
+        eventNames?: Array<(string)> | null;
+        /**
+         * Event sources to forward; null or left out forwards every source.
+         */
+        sources?: Array<('api' | 'relay' | 'hubspot' | 'meta_leads' | 'google_leads' | 'linkedin_leads' | 'tiktok_leads' | 'shopify' | 'woocommerce' | 'stripe' | 'paddle' | 'whop' | 'chargebee' | 'web' | 'salesforce' | 'gohighlevel' | 'postback' | 'form_leads')> | null;
+        /**
+         * Tracking sites of the profile whose events to forward; null or left out forwards every website.
+         */
+        siteIds?: Array<(string)> | null;
+        /**
+         * Page events from the website forwarded besides conversions, such as `PageView`. Left out keeps the rule's current ones (or the replaced rule's); null forwards none.
+         */
+        webEventNames?: Array<(string)> | null;
+        eventValues?: (ForwardingRuleEventValues | null);
+    };
+};
+
+export type LinkTrackingSiteAdAccountResponse = ({
+    /**
+     * The forwarding rule id.
+     */
+    ruleId: string;
+    destination: {
+        id: string;
+        name: string;
+        type?: string;
+        status?: 'active' | 'inactive';
+    };
+    /**
+     * Only when the destination needs a tracking tag Zernio could not set up. The rule is saved, but its events fail until the tag exists.
+     */
+    trackingTagProblem?: string;
+});
+
+export type LinkTrackingSiteAdAccountError = (ErrorResponse | {
+    error?: string;
+    code?: 'insufficient_permissions' | 'unclassified_resource';
+    /**
+     * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
+     */
+    required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
+} | (ApiKeyRateLimitError | ErrorResponse));
+
+export type ListTagManagerContainersData = {
+    query: {
+        /**
+         * A Google Tag Manager account connected to the profile.
+         */
+        accountId: string;
+        profileId: string;
+    };
+};
+
+export type ListTagManagerContainersResponse = ({
+    containers: Array<{
+        /**
+         * `accounts/{accountId}/containers/{containerId}`, the value `tagManagerContainer` takes.
+         */
+        path: string;
+        /**
+         * The Tag Manager account the container is in.
+         */
+        accountName: string;
+        name: string;
+        /**
+         * The `GTM-XXXX` id the site loads.
+         */
+        publicId: string;
+    }>;
+});
+
+export type ListTagManagerContainersError = (ErrorResponse | {
+    error?: string;
+    code?: 'insufficient_permissions' | 'unclassified_resource';
+    /**
+     * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
+     */
+    required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListTrackingLinksData = {
     query?: {
@@ -87373,7 +93326,14 @@ export type ListTrackingLinksResponse = ({
 
 export type ListTrackingLinksError = (ErrorResponse | {
     error?: string;
-});
+    code?: 'insufficient_permissions' | 'unclassified_resource';
+    /**
+     * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
+     */
+    required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
+} | {
+    error?: string;
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateTrackingLinkData = {
     body: {
@@ -87397,7 +93357,14 @@ export type CreateTrackingLinkResponse = ({
     link?: TrackingLink;
 });
 
-export type CreateTrackingLinkError = (ErrorResponse);
+export type CreateTrackingLinkError = (ErrorResponse | {
+    error?: string;
+    code?: 'insufficient_permissions' | 'unclassified_resource';
+    /**
+     * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
+     */
+    required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetTrackingLinkData = {
     path: {
@@ -87409,7 +93376,14 @@ export type GetTrackingLinkResponse = ({
     link?: TrackingLink;
 });
 
-export type GetTrackingLinkError = (ErrorResponse);
+export type GetTrackingLinkError = (ErrorResponse | {
+    error?: string;
+    code?: 'insufficient_permissions' | 'unclassified_resource';
+    /**
+     * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
+     */
+    required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateTrackingLinkData = {
     body: {
@@ -87429,7 +93403,14 @@ export type UpdateTrackingLinkResponse = ({
 
 export type UpdateTrackingLinkError = (ErrorResponse | {
     error?: string;
-});
+    code?: 'insufficient_permissions' | 'unclassified_resource';
+    /**
+     * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
+     */
+    required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
+} | {
+    error?: string;
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteTrackingLinkData = {
     path: {
@@ -87441,7 +93422,14 @@ export type DeleteTrackingLinkResponse = (void);
 
 export type DeleteTrackingLinkError = (ErrorResponse | {
     error?: string;
-});
+    code?: 'insufficient_permissions' | 'unclassified_resource';
+    /**
+     * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
+     */
+    required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
+} | {
+    error?: string;
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RotateTrackingLinkPostbackTokenData = {
     headers: {
@@ -87461,7 +93449,14 @@ export type RotateTrackingLinkPostbackTokenResponse = ({
 
 export type RotateTrackingLinkPostbackTokenError = (ErrorResponse | {
     error?: string;
-});
+    code?: 'insufficient_permissions' | 'unclassified_resource';
+    /**
+     * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
+     */
+    required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
+} | {
+    error?: string;
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetTrackingLinkStatsData = {
     path: {
@@ -87483,7 +93478,14 @@ export type GetTrackingLinkStatsResponse = (TrackingLinkStats);
 
 export type GetTrackingLinkStatsError = (ErrorResponse | {
     error?: string;
-});
+    code?: 'insufficient_permissions' | 'unclassified_resource';
+    /**
+     * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
+     */
+    required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
+} | {
+    error?: string;
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetCampaignConversionGoalsData = {
     path: {
@@ -87500,7 +93502,7 @@ export type GetCampaignConversionGoalsResponse = ((GoogleCampaignConversionGoals
     stale?: boolean;
 }));
 
-export type GetCampaignConversionGoalsError = (ErrorResponse | unknown);
+export type GetCampaignConversionGoalsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateCampaignConversionGoalsData = {
     body: {
@@ -87525,9 +93527,11 @@ export type UpdateCampaignConversionGoalsData = {
 
 export type UpdateCampaignConversionGoalsResponse = ((GoogleCampaignConversionGoals & {
     customerId?: string;
-}));
+}) | {
+    change: StagedAdChange;
+});
 
-export type UpdateCampaignConversionGoalsError = (ErrorResponse | unknown);
+export type UpdateCampaignConversionGoalsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListAdConversionDestinationsData = {
     query: {
@@ -87539,10 +93543,10 @@ export type ListAdConversionDestinationsData = {
 };
 
 export type ListAdConversionDestinationsResponse = ({
-    platform?: 'metaads' | 'googleads' | 'linkedinads' | 'tiktokads' | 'openaiads' | 'pinterestads' | 'redditads' | 'applovinads' | 'microsoftads' | 'xads' | 'snapchatads' | 'taboolaads' | 'outbrainads' | 'googleanalytics' | 'klaviyo' | 'attentive' | 'impact' | 'awin' | 'campaignmanager360' | 'tradedeskads' | 'amazonads' | 'hubspot' | 'salesforce' | 'mailchimp';
+    platform?: 'metaads' | 'googleads' | 'linkedinads' | 'tiktokads' | 'openaiads' | 'pinterestads' | 'redditads' | 'applovinads' | 'microsoftads' | 'xads' | 'snapchatads' | 'taboolaads' | 'outbrainads' | 'criteoads' | 'spotifyads' | 'quoraads' | 'nextdoorads' | 'adrollads' | 'googleanalytics' | 'klaviyo' | 'attentive' | 'impact' | 'awin' | 'campaignmanager360' | 'tradedeskads' | 'amazonads' | 'hubspot' | 'salesforce' | 'mailchimp' | 'customendpoint';
     destinations?: Array<{
         /**
-         * Destination identifier. Meta: pixel ID. Google:
+         * Identifier. Meta: pixel ID. Google:
          * conversion action resource name. LinkedIn:
          * numeric conversion rule ID. OpenAI Ads: pixel wire
          * id. Reddit: pixel id (`a2_...`). Microsoft
@@ -87550,7 +93554,16 @@ export type ListAdConversionDestinationsResponse = ({
          * or `accounts/{id}/uetTags/{id}`.
          * X Ads: pixel event id (`tw-...`). Snapchat:
          * Snap Pixel ID (a UUID). Taboola: numeric
-         * Account ID. Outbrain: marketer id.
+         * Account ID. Outbrain: marketer id. Criteo:
+         * partner ID.
+         *
+         * Spotify Ads: connection ID (a UUID).
+         *
+         * Quora Ads: numeric Account ID.
+         *
+         * Nextdoor Ads: pixel ID.
+         *
+         * AdRoll: Advertisable EID.
          *
          */
         id?: string;
@@ -87600,7 +93613,7 @@ export type ListAdConversionDestinationsResponse = ({
     }>;
 });
 
-export type ListAdConversionDestinationsError = (unknown | ErrorResponse);
+export type ListAdConversionDestinationsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type CreateAdConversionDestinationData = {
     body: {
@@ -87698,7 +93711,7 @@ export type CreateAdConversionDestinationResponse = ({
     destination?: ConversionDestination;
 });
 
-export type CreateAdConversionDestinationError = (unknown | ErrorResponse);
+export type CreateAdConversionDestinationError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetAdConversionDestinationData = {
     path: {
@@ -87721,7 +93734,7 @@ export type GetAdConversionDestinationResponse = ({
     destination?: ConversionDestination;
 });
 
-export type GetAdConversionDestinationError = (unknown | ErrorResponse);
+export type GetAdConversionDestinationError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type UpdateAdConversionDestinationData = {
     body: {
@@ -87775,7 +93788,7 @@ export type UpdateAdConversionDestinationResponse = ({
     destination?: ConversionDestination;
 });
 
-export type UpdateAdConversionDestinationError = (unknown | ErrorResponse);
+export type UpdateAdConversionDestinationError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type DeleteAdConversionDestinationData = {
     path: {
@@ -87795,7 +93808,7 @@ export type DeleteAdConversionDestinationData = {
 
 export type DeleteAdConversionDestinationResponse = (void);
 
-export type DeleteAdConversionDestinationError = (unknown | ErrorResponse);
+export type DeleteAdConversionDestinationError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListAdConversionAssociationsData = {
     path: {
@@ -87822,7 +93835,7 @@ export type ListAdConversionAssociationsResponse = ({
     }>;
 });
 
-export type ListAdConversionAssociationsError = (unknown | ErrorResponse);
+export type ListAdConversionAssociationsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type AddAdConversionAssociationsData = {
     body: {
@@ -87850,7 +93863,7 @@ export type AddAdConversionAssociationsResponse = ({
     }>;
 });
 
-export type AddAdConversionAssociationsError = (unknown | ErrorResponse);
+export type AddAdConversionAssociationsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type RemoveAdConversionAssociationsData = {
     path: {
@@ -87881,7 +93894,7 @@ export type RemoveAdConversionAssociationsResponse = ({
     }>;
 });
 
-export type RemoveAdConversionAssociationsError = (unknown | ErrorResponse);
+export type RemoveAdConversionAssociationsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetAdConversionMetricsData = {
     path: {
@@ -87917,7 +93930,7 @@ export type GetAdConversionMetricsResponse = ({
     }>;
 });
 
-export type GetAdConversionMetricsError = (unknown | ErrorResponse);
+export type GetAdConversionMetricsError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListAdCustomConversionsData = {
     query: {
@@ -87937,7 +93950,7 @@ export type ListAdCustomConversionsResponse = ({
     data?: Array<CustomConversion>;
 });
 
-export type ListAdCustomConversionsError = (unknown | ErrorResponse);
+export type ListAdCustomConversionsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateAdCustomConversionData = {
     body: {
@@ -87972,7 +93985,7 @@ export type CreateAdCustomConversionData = {
 
 export type CreateAdCustomConversionResponse = (CustomConversionResult);
 
-export type CreateAdCustomConversionError = (unknown | ErrorResponse);
+export type CreateAdCustomConversionError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListConversionDestinationsData = {
     path: {
@@ -87984,10 +93997,10 @@ export type ListConversionDestinationsData = {
 };
 
 export type ListConversionDestinationsResponse = ({
-    platform?: 'metaads' | 'googleads' | 'linkedinads' | 'tiktokads' | 'openaiads' | 'pinterestads' | 'redditads' | 'applovinads' | 'microsoftads' | 'xads' | 'snapchatads' | 'taboolaads' | 'outbrainads' | 'googleanalytics' | 'klaviyo' | 'attentive' | 'impact' | 'awin' | 'campaignmanager360' | 'tradedeskads' | 'amazonads' | 'hubspot' | 'salesforce' | 'mailchimp';
+    platform?: 'metaads' | 'googleads' | 'linkedinads' | 'tiktokads' | 'openaiads' | 'pinterestads' | 'redditads' | 'applovinads' | 'microsoftads' | 'xads' | 'snapchatads' | 'taboolaads' | 'outbrainads' | 'criteoads' | 'spotifyads' | 'quoraads' | 'nextdoorads' | 'adrollads' | 'googleanalytics' | 'klaviyo' | 'attentive' | 'impact' | 'awin' | 'campaignmanager360' | 'tradedeskads' | 'amazonads' | 'hubspot' | 'salesforce' | 'mailchimp' | 'customendpoint';
     destinations?: Array<{
         /**
-         * Destination identifier. Meta: pixel ID. Google:
+         * Identifier. Meta: pixel ID. Google:
          * conversion action resource name. LinkedIn:
          * numeric conversion rule ID. OpenAI Ads: pixel wire
          * id. Reddit: pixel id (`a2_...`). Microsoft
@@ -87995,7 +94008,16 @@ export type ListConversionDestinationsResponse = ({
          * or `accounts/{id}/uetTags/{id}`.
          * X Ads: pixel event id (`tw-...`). Snapchat:
          * Snap Pixel ID (a UUID). Taboola: numeric
-         * Account ID. Outbrain: marketer id.
+         * Account ID. Outbrain: marketer id. Criteo:
+         * partner ID.
+         *
+         * Spotify Ads: connection ID (a UUID).
+         *
+         * Quora Ads: numeric Account ID.
+         *
+         * Nextdoor Ads: pixel ID.
+         *
+         * AdRoll: Advertisable EID.
          *
          */
         id?: string;
@@ -88045,7 +94067,7 @@ export type ListConversionDestinationsResponse = ({
     }>;
 });
 
-export type ListConversionDestinationsError = (unknown | ErrorResponse);
+export type ListConversionDestinationsError = (unknown | ErrorResponse | ApiKeyRateLimitError);
 
 export type CreateConversionDestinationData = {
     body: {
@@ -88145,7 +94167,7 @@ export type CreateConversionDestinationResponse = ({
     destination?: ConversionDestination;
 });
 
-export type CreateConversionDestinationError = (unknown | ErrorResponse);
+export type CreateConversionDestinationError = (unknown | ErrorResponse | ApiKeyRateLimitError);
 
 export type GetConversionDestinationData = {
     path: {
@@ -88165,7 +94187,7 @@ export type GetConversionDestinationResponse = ({
     destination?: ConversionDestination;
 });
 
-export type GetConversionDestinationError = (unknown | ErrorResponse);
+export type GetConversionDestinationError = (unknown | ErrorResponse | ApiKeyRateLimitError);
 
 export type UpdateConversionDestinationData = {
     body: {
@@ -88216,7 +94238,7 @@ export type UpdateConversionDestinationResponse = ({
     destination?: ConversionDestination;
 });
 
-export type UpdateConversionDestinationError = (unknown | ErrorResponse);
+export type UpdateConversionDestinationError = (unknown | ErrorResponse | ApiKeyRateLimitError);
 
 export type DeleteConversionDestinationData = {
     path: {
@@ -88233,7 +94255,7 @@ export type DeleteConversionDestinationData = {
 
 export type DeleteConversionDestinationResponse = (void);
 
-export type DeleteConversionDestinationError = (unknown | ErrorResponse);
+export type DeleteConversionDestinationError = (unknown | ErrorResponse | ApiKeyRateLimitError);
 
 export type ListConversionAssociationsData = {
     path: {
@@ -88257,7 +94279,7 @@ export type ListConversionAssociationsResponse = ({
     }>;
 });
 
-export type ListConversionAssociationsError = (unknown | ErrorResponse);
+export type ListConversionAssociationsError = (unknown | ErrorResponse | ApiKeyRateLimitError);
 
 export type AddConversionAssociationsData = {
     body: {
@@ -88282,7 +94304,7 @@ export type AddConversionAssociationsResponse = ({
     }>;
 });
 
-export type AddConversionAssociationsError = (unknown | ErrorResponse);
+export type AddConversionAssociationsError = (unknown | ErrorResponse | ApiKeyRateLimitError);
 
 export type RemoveConversionAssociationsData = {
     path: {
@@ -88310,7 +94332,7 @@ export type RemoveConversionAssociationsResponse = ({
     }>;
 });
 
-export type RemoveConversionAssociationsError = (unknown | ErrorResponse);
+export type RemoveConversionAssociationsError = (unknown | ErrorResponse | ApiKeyRateLimitError);
 
 export type GetConversionMetricsData = {
     path: {
@@ -88343,7 +94365,7 @@ export type GetConversionMetricsResponse = ({
     }>;
 });
 
-export type GetConversionMetricsError = (unknown | ErrorResponse);
+export type GetConversionMetricsError = (unknown | ErrorResponse | ApiKeyRateLimitError);
 
 export type ListWhatsAppConversionsData = {
     query: {
@@ -88393,7 +94415,14 @@ export type ListWhatsAppConversionsResponse = ({
     }>;
 });
 
-export type ListWhatsAppConversionsError = (ErrorResponse | unknown);
+export type ListWhatsAppConversionsError = (ErrorResponse | {
+    error?: string;
+    code?: 'insufficient_permissions' | 'unclassified_resource';
+    /**
+     * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
+     */
+    required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
+} | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SendWhatsAppConversionData = {
     body: {
@@ -88564,7 +94593,14 @@ export type SendWhatsAppConversionResponse = ({
     testCode?: (string) | null;
 });
 
-export type SendWhatsAppConversionError = (unknown | ErrorResponse);
+export type SendWhatsAppConversionError = (unknown | ErrorResponse | {
+    error?: string;
+    code?: 'insufficient_permissions' | 'unclassified_resource';
+    /**
+     * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
+     */
+    required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateMessagingAdData = {
     body: (CtwaAdRequestBody & {
@@ -88582,6 +94618,13 @@ export type CreateMessagingAdData = {
      *
      */
     destinations?: Array<('whatsapp' | 'messenger' | 'instagram_direct')>;
+    /**
+     * Applies the Click-to-WhatsApp preset: `destination: whatsapp`, `CONVERSATIONS` optimization, the WhatsApp number linked to the Page (GET /v1/ads/presets shows which) and a default `welcomeMessage`. Fields you send win over the defaults.
+     *
+     * - A 400 with another `destination`, with `destinations`, with `optimizationGoal: LEAD_GENERATION` or with `adSetId`.
+     *
+     */
+    preset?: 'click_to_whatsapp';
     /**
      * What the ad set optimizes for. Defaults to `CONVERSATIONS`. Cannot be combined with `adSetId` (the existing ad set owns its goal).
      *
@@ -88640,20 +94683,7 @@ export type CreateMessagingAdData = {
     };
 };
 
-export type CreateMessagingAdResponse = ({
-    /**
-     * Always true.
-     */
-    validateOnly: boolean;
-    results: Array<{
-        node: 'campaign' | 'adSet' | 'creative' | 'ad';
-        status: 'validated' | 'skipped' | 'unverified';
-        /**
-         * On unverified: why Meta could not dry-run this node although the other nodes passed.
-         */
-        reason?: string;
-    }>;
-    message: string;
+export type CreateMessagingAdResponse = ((AdValidationResult & {
     /**
      * Request fields this endpoint does not accept, top level or per creative (as `creatives[1].bodies`). Nothing is applied from them.
      */
@@ -88662,9 +94692,56 @@ export type CreateMessagingAdResponse = ({
      * Present with `ignoredFields` and names the ignored fields.
      */
     warnings?: Array<(string)>;
-} | (CtwaSingleResponse | CtwaMultiResponse));
+}) | (CtwaSingleResponse | CtwaMultiResponse) | {
+    change: StagedAdChange;
+});
 
-export type CreateMessagingAdError = (unknown | ErrorResponse);
+export type CreateMessagingAdError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
+
+export type ListAdPresetsData = {
+    query: {
+        /**
+         * A Facebook, Instagram or Meta ads (business login) connection.
+         */
+        accountId: string;
+        /**
+         * Meta ad account id, with the act_ prefix.
+         */
+        adAccountId: string;
+        /**
+         * The Facebook Page when the connection was granted several. Defaults to the Page bound to the connection.
+         */
+        pageId?: string;
+    };
+};
+
+export type ListAdPresetsResponse = ({
+    presets: Array<{
+        preset: 'click_to_whatsapp';
+        destination: 'whatsapp';
+        optimizationGoal: 'CONVERSATIONS';
+        /**
+         * The connected WhatsApp number the ad opens, in E.164.
+         */
+        whatsappPhoneNumber: string;
+        /**
+         * `page`: the number is linked to the Page. `business`: its WhatsApp Business Account is in the Business Manager of the ad account or the Page.
+         */
+        linkedBy: 'page' | 'business';
+        welcomeMessage: {
+            /**
+             * The greeting shown when the chat opens.
+             */
+            text: string;
+            /**
+             * The first message, typed in for the person to send.
+             */
+            prefillText: string;
+        };
+    }>;
+});
+
+export type ListAdPresetsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateCallAdData = {
     body: (CtwaAdRequestBody & {
@@ -88694,9 +94771,11 @@ export type CreateCallAdData = {
     };
 };
 
-export type CreateCallAdResponse = ((CtwaSingleResponse | CtwaMultiResponse));
+export type CreateCallAdResponse = (AdValidationResult | (CtwaSingleResponse | CtwaMultiResponse) | {
+    change: StagedAdChange;
+});
 
-export type CreateCallAdError = (unknown | ErrorResponse);
+export type CreateCallAdError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type CreateCtwaAdData = {
     body: CtwaAdRequestBody;
@@ -88717,9 +94796,11 @@ export type CreateCtwaAdData = {
     };
 };
 
-export type CreateCtwaAdResponse = ((CtwaSingleResponse | CtwaMultiResponse));
+export type CreateCtwaAdResponse = (AdValidationResult | (CtwaSingleResponse | CtwaMultiResponse) | {
+    change: StagedAdChange;
+});
 
-export type CreateCtwaAdError = (unknown | ErrorResponse);
+export type CreateCtwaAdError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListCustomConversionsData = {
     path: {
@@ -88741,7 +94822,7 @@ export type ListCustomConversionsResponse = ({
     data?: Array<CustomConversion>;
 });
 
-export type ListCustomConversionsError = (unknown | ErrorResponse);
+export type ListCustomConversionsError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateCustomConversionData = {
     body: {
@@ -88778,7 +94859,7 @@ export type CreateCustomConversionData = {
 
 export type CreateCustomConversionResponse = (CustomConversionResult);
 
-export type CreateCustomConversionError = (unknown | ErrorResponse);
+export type CreateCustomConversionError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetBusinessAgentStatusData = {
     path: {
@@ -88791,7 +94872,7 @@ export type GetBusinessAgentStatusData = {
 
 export type GetBusinessAgentStatusResponse = (BusinessAgentStatus);
 
-export type GetBusinessAgentStatusError = (ErrorResponse);
+export type GetBusinessAgentStatusError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type OnboardBusinessAgentData = {
     path: {
@@ -88806,7 +94887,7 @@ export type OnboardBusinessAgentResponse = ({
     agentId: string;
 });
 
-export type OnboardBusinessAgentError = (ErrorResponse | unknown);
+export type OnboardBusinessAgentError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListBusinessAgentSettingsData = {
     path: {
@@ -88824,7 +94905,7 @@ export type ListBusinessAgentSettingsResponse = ({
     settings: Array<BusinessAgentSettings>;
 });
 
-export type ListBusinessAgentSettingsError = (ErrorResponse);
+export type ListBusinessAgentSettingsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateBusinessAgentSettingsData = {
     body: {
@@ -88860,7 +94941,7 @@ export type UpdateBusinessAgentSettingsData = {
 
 export type UpdateBusinessAgentSettingsResponse = (BusinessAgentSettings);
 
-export type UpdateBusinessAgentSettingsError = (ErrorResponse);
+export type UpdateBusinessAgentSettingsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListBusinessAgentAllowlistData = {
     path: {
@@ -88875,7 +94956,7 @@ export type ListBusinessAgentAllowlistResponse = ({
     entries: Array<BusinessAgentAllowlistEntry>;
 });
 
-export type ListBusinessAgentAllowlistError = (ErrorResponse);
+export type ListBusinessAgentAllowlistError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type AddBusinessAgentAllowlistEntryData = {
     body: {
@@ -88891,7 +94972,7 @@ export type AddBusinessAgentAllowlistEntryData = {
 
 export type AddBusinessAgentAllowlistEntryResponse = (BusinessAgentAllowlistEntry);
 
-export type AddBusinessAgentAllowlistEntryError = (ErrorResponse);
+export type AddBusinessAgentAllowlistEntryError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RemoveBusinessAgentAllowlistEntryData = {
     path: {
@@ -88907,7 +94988,7 @@ export type RemoveBusinessAgentAllowlistEntryResponse = ({
     success: boolean;
 });
 
-export type RemoveBusinessAgentAllowlistEntryError = (ErrorResponse);
+export type RemoveBusinessAgentAllowlistEntryError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetBusinessAgentBusinessInformationData = {
     path: {
@@ -88920,7 +95001,7 @@ export type GetBusinessAgentBusinessInformationData = {
 
 export type GetBusinessAgentBusinessInformationResponse = (BusinessAgentBusinessInformation);
 
-export type GetBusinessAgentBusinessInformationError = (ErrorResponse);
+export type GetBusinessAgentBusinessInformationError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ReplaceBusinessAgentBusinessInformationData = {
     body: BusinessAgentBusinessInformation;
@@ -88934,7 +95015,7 @@ export type ReplaceBusinessAgentBusinessInformationData = {
 
 export type ReplaceBusinessAgentBusinessInformationResponse = (BusinessAgentBusinessInformation);
 
-export type ReplaceBusinessAgentBusinessInformationError = (ErrorResponse);
+export type ReplaceBusinessAgentBusinessInformationError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ResetBusinessAgentBusinessInformationData = {
     path: {
@@ -88949,7 +95030,7 @@ export type ResetBusinessAgentBusinessInformationResponse = ({
     success: boolean;
 });
 
-export type ResetBusinessAgentBusinessInformationError = (ErrorResponse);
+export type ResetBusinessAgentBusinessInformationError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListBusinessAgentFaqsData = {
     path: {
@@ -88964,7 +95045,7 @@ export type ListBusinessAgentFaqsResponse = ({
     faqs: Array<BusinessAgentFaq>;
 });
 
-export type ListBusinessAgentFaqsError = (ErrorResponse);
+export type ListBusinessAgentFaqsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateBusinessAgentFaqData = {
     body: BusinessAgentFaqInput;
@@ -88978,7 +95059,7 @@ export type CreateBusinessAgentFaqData = {
 
 export type CreateBusinessAgentFaqResponse = (BusinessAgentFaq);
 
-export type CreateBusinessAgentFaqError = (ErrorResponse | unknown);
+export type CreateBusinessAgentFaqError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetBusinessAgentFaqData = {
     path: {
@@ -88992,7 +95073,7 @@ export type GetBusinessAgentFaqData = {
 
 export type GetBusinessAgentFaqResponse = (BusinessAgentFaq);
 
-export type GetBusinessAgentFaqError = (ErrorResponse);
+export type GetBusinessAgentFaqError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateBusinessAgentFaqData = {
     body: BusinessAgentFaqInput;
@@ -89007,7 +95088,7 @@ export type UpdateBusinessAgentFaqData = {
 
 export type UpdateBusinessAgentFaqResponse = (BusinessAgentFaq);
 
-export type UpdateBusinessAgentFaqError = (ErrorResponse);
+export type UpdateBusinessAgentFaqError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteBusinessAgentFaqData = {
     path: {
@@ -89023,7 +95104,7 @@ export type DeleteBusinessAgentFaqResponse = ({
     success: boolean;
 });
 
-export type DeleteBusinessAgentFaqError = (ErrorResponse);
+export type DeleteBusinessAgentFaqError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListBusinessAgentWebsitesData = {
     path: {
@@ -89038,7 +95119,7 @@ export type ListBusinessAgentWebsitesResponse = ({
     websites: Array<BusinessAgentWebsite>;
 });
 
-export type ListBusinessAgentWebsitesError = (ErrorResponse);
+export type ListBusinessAgentWebsitesError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type AddBusinessAgentWebsiteData = {
     body: BusinessAgentWebsiteInput;
@@ -89052,7 +95133,7 @@ export type AddBusinessAgentWebsiteData = {
 
 export type AddBusinessAgentWebsiteResponse = (BusinessAgentWebsite);
 
-export type AddBusinessAgentWebsiteError = (ErrorResponse);
+export type AddBusinessAgentWebsiteError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetBusinessAgentWebsiteData = {
     path: {
@@ -89066,7 +95147,7 @@ export type GetBusinessAgentWebsiteData = {
 
 export type GetBusinessAgentWebsiteResponse = (BusinessAgentWebsite);
 
-export type GetBusinessAgentWebsiteError = (ErrorResponse);
+export type GetBusinessAgentWebsiteError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateBusinessAgentWebsiteData = {
     body: BusinessAgentWebsiteInput;
@@ -89081,7 +95162,7 @@ export type UpdateBusinessAgentWebsiteData = {
 
 export type UpdateBusinessAgentWebsiteResponse = (BusinessAgentWebsite);
 
-export type UpdateBusinessAgentWebsiteError = (ErrorResponse);
+export type UpdateBusinessAgentWebsiteError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteBusinessAgentWebsiteData = {
     path: {
@@ -89097,7 +95178,7 @@ export type DeleteBusinessAgentWebsiteResponse = ({
     success: boolean;
 });
 
-export type DeleteBusinessAgentWebsiteError = (ErrorResponse);
+export type DeleteBusinessAgentWebsiteError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListBusinessAgentFilesData = {
     path: {
@@ -89112,7 +95193,7 @@ export type ListBusinessAgentFilesResponse = ({
     files: Array<BusinessAgentKnowledgeFile>;
 });
 
-export type ListBusinessAgentFilesError = (ErrorResponse);
+export type ListBusinessAgentFilesError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UploadBusinessAgentFileData = {
     body: {
@@ -89135,7 +95216,7 @@ export type UploadBusinessAgentFileData = {
 
 export type UploadBusinessAgentFileResponse = (BusinessAgentKnowledgeFile);
 
-export type UploadBusinessAgentFileError = (ErrorResponse | unknown);
+export type UploadBusinessAgentFileError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetBusinessAgentFileData = {
     path: {
@@ -89149,7 +95230,7 @@ export type GetBusinessAgentFileData = {
 
 export type GetBusinessAgentFileResponse = (BusinessAgentKnowledgeFile);
 
-export type GetBusinessAgentFileError = (ErrorResponse);
+export type GetBusinessAgentFileError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteBusinessAgentFileData = {
     path: {
@@ -89165,7 +95246,7 @@ export type DeleteBusinessAgentFileResponse = ({
     success: boolean;
 });
 
-export type DeleteBusinessAgentFileError = (ErrorResponse);
+export type DeleteBusinessAgentFileError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListBusinessAgentSkillsData = {
     path: {
@@ -89180,7 +95261,7 @@ export type ListBusinessAgentSkillsResponse = ({
     skills: Array<BusinessAgentSkill>;
 });
 
-export type ListBusinessAgentSkillsError = (ErrorResponse);
+export type ListBusinessAgentSkillsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateBusinessAgentSkillData = {
     body: BusinessAgentSkillInput;
@@ -89194,7 +95275,7 @@ export type CreateBusinessAgentSkillData = {
 
 export type CreateBusinessAgentSkillResponse = (BusinessAgentSkill);
 
-export type CreateBusinessAgentSkillError = (ErrorResponse);
+export type CreateBusinessAgentSkillError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetBusinessAgentSkillData = {
     path: {
@@ -89208,7 +95289,7 @@ export type GetBusinessAgentSkillData = {
 
 export type GetBusinessAgentSkillResponse = (BusinessAgentSkill);
 
-export type GetBusinessAgentSkillError = (ErrorResponse);
+export type GetBusinessAgentSkillError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateBusinessAgentSkillData = {
     body: BusinessAgentSkillInput;
@@ -89223,7 +95304,7 @@ export type UpdateBusinessAgentSkillData = {
 
 export type UpdateBusinessAgentSkillResponse = (BusinessAgentSkill);
 
-export type UpdateBusinessAgentSkillError = (ErrorResponse);
+export type UpdateBusinessAgentSkillError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteBusinessAgentSkillData = {
     path: {
@@ -89239,7 +95320,7 @@ export type DeleteBusinessAgentSkillResponse = ({
     success: boolean;
 });
 
-export type DeleteBusinessAgentSkillError = (ErrorResponse);
+export type DeleteBusinessAgentSkillError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListBusinessAgentUiSkillsData = {
     path: {
@@ -89262,7 +95343,7 @@ export type ListBusinessAgentUiSkillsResponse = ({
     };
 });
 
-export type ListBusinessAgentUiSkillsError = (ErrorResponse);
+export type ListBusinessAgentUiSkillsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateBusinessAgentUiSkillData = {
     body: BusinessAgentUiSkillInput;
@@ -89276,7 +95357,7 @@ export type CreateBusinessAgentUiSkillData = {
 
 export type CreateBusinessAgentUiSkillResponse = (BusinessAgentUiSkill);
 
-export type CreateBusinessAgentUiSkillError = (ErrorResponse);
+export type CreateBusinessAgentUiSkillError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetBusinessAgentUiSkillData = {
     path: {
@@ -89290,7 +95371,7 @@ export type GetBusinessAgentUiSkillData = {
 
 export type GetBusinessAgentUiSkillResponse = (BusinessAgentUiSkill);
 
-export type GetBusinessAgentUiSkillError = (ErrorResponse);
+export type GetBusinessAgentUiSkillError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateBusinessAgentUiSkillData = {
     body: BusinessAgentUiSkillInput;
@@ -89305,7 +95386,7 @@ export type UpdateBusinessAgentUiSkillData = {
 
 export type UpdateBusinessAgentUiSkillResponse = (BusinessAgentUiSkill);
 
-export type UpdateBusinessAgentUiSkillError = (ErrorResponse);
+export type UpdateBusinessAgentUiSkillError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteBusinessAgentUiSkillData = {
     path: {
@@ -89321,7 +95402,7 @@ export type DeleteBusinessAgentUiSkillResponse = ({
     success: boolean;
 });
 
-export type DeleteBusinessAgentUiSkillError = (ErrorResponse);
+export type DeleteBusinessAgentUiSkillError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListBusinessAgentConnectorsData = {
     path: {
@@ -89336,7 +95417,7 @@ export type ListBusinessAgentConnectorsResponse = ({
     connectors: Array<BusinessAgentConnector>;
 });
 
-export type ListBusinessAgentConnectorsError = (ErrorResponse);
+export type ListBusinessAgentConnectorsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateBusinessAgentConnectorData = {
     body: BusinessAgentConnectorInput;
@@ -89350,7 +95431,7 @@ export type CreateBusinessAgentConnectorData = {
 
 export type CreateBusinessAgentConnectorResponse = (BusinessAgentConnector);
 
-export type CreateBusinessAgentConnectorError = (ErrorResponse | unknown);
+export type CreateBusinessAgentConnectorError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetBusinessAgentConnectorData = {
     path: {
@@ -89364,7 +95445,7 @@ export type GetBusinessAgentConnectorData = {
 
 export type GetBusinessAgentConnectorResponse = (BusinessAgentConnector);
 
-export type GetBusinessAgentConnectorError = (ErrorResponse);
+export type GetBusinessAgentConnectorError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateBusinessAgentConnectorData = {
     body: BusinessAgentConnectorInput;
@@ -89379,7 +95460,7 @@ export type UpdateBusinessAgentConnectorData = {
 
 export type UpdateBusinessAgentConnectorResponse = (BusinessAgentConnector);
 
-export type UpdateBusinessAgentConnectorError = (ErrorResponse);
+export type UpdateBusinessAgentConnectorError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteBusinessAgentConnectorData = {
     path: {
@@ -89395,7 +95476,7 @@ export type DeleteBusinessAgentConnectorResponse = ({
     success: boolean;
 });
 
-export type DeleteBusinessAgentConnectorError = (ErrorResponse);
+export type DeleteBusinessAgentConnectorError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SetBusinessAgentConnectorCredentialsData = {
     body: ({
@@ -89430,7 +95511,7 @@ export type SetBusinessAgentConnectorCredentialsData = {
 
 export type SetBusinessAgentConnectorCredentialsResponse = (BusinessAgentConnector);
 
-export type SetBusinessAgentConnectorCredentialsError = (ErrorResponse);
+export type SetBusinessAgentConnectorCredentialsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RefreshBusinessAgentConnectorToolsData = {
     path: {
@@ -89444,7 +95525,7 @@ export type RefreshBusinessAgentConnectorToolsData = {
 
 export type RefreshBusinessAgentConnectorToolsResponse = (BusinessAgentConnector);
 
-export type RefreshBusinessAgentConnectorToolsError = (ErrorResponse);
+export type RefreshBusinessAgentConnectorToolsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetBusinessAgentConnectorLogsData = {
     path: {
@@ -89486,7 +95567,7 @@ export type GetBusinessAgentConnectorLogsResponse = ({
     };
 });
 
-export type GetBusinessAgentConnectorLogsError = (ErrorResponse);
+export type GetBusinessAgentConnectorLogsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListBusinessAgentConnectorToolsData = {
     path: {
@@ -89502,7 +95583,7 @@ export type ListBusinessAgentConnectorToolsResponse = ({
     tools: Array<BusinessAgentConnectorTool>;
 });
 
-export type ListBusinessAgentConnectorToolsError = (ErrorResponse);
+export type ListBusinessAgentConnectorToolsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateBusinessAgentConnectorToolData = {
     body: BusinessAgentConnectorToolInput;
@@ -89517,7 +95598,7 @@ export type CreateBusinessAgentConnectorToolData = {
 
 export type CreateBusinessAgentConnectorToolResponse = (BusinessAgentConnectorTool);
 
-export type CreateBusinessAgentConnectorToolError = (ErrorResponse);
+export type CreateBusinessAgentConnectorToolError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetBusinessAgentConnectorToolData = {
     path: {
@@ -89532,7 +95613,7 @@ export type GetBusinessAgentConnectorToolData = {
 
 export type GetBusinessAgentConnectorToolResponse = (BusinessAgentConnectorTool);
 
-export type GetBusinessAgentConnectorToolError = (ErrorResponse);
+export type GetBusinessAgentConnectorToolError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateBusinessAgentConnectorToolData = {
     body: BusinessAgentConnectorToolInput;
@@ -89548,7 +95629,7 @@ export type UpdateBusinessAgentConnectorToolData = {
 
 export type UpdateBusinessAgentConnectorToolResponse = (BusinessAgentConnectorTool);
 
-export type UpdateBusinessAgentConnectorToolError = (ErrorResponse);
+export type UpdateBusinessAgentConnectorToolError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteBusinessAgentConnectorToolData = {
     path: {
@@ -89565,7 +95646,7 @@ export type DeleteBusinessAgentConnectorToolResponse = ({
     success: boolean;
 });
 
-export type DeleteBusinessAgentConnectorToolError = (ErrorResponse);
+export type DeleteBusinessAgentConnectorToolError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RunBusinessAgentConnectorToolData = {
     body: {
@@ -89589,7 +95670,7 @@ export type RunBusinessAgentConnectorToolResponse = ({
     status?: string;
 });
 
-export type RunBusinessAgentConnectorToolError = (ErrorResponse);
+export type RunBusinessAgentConnectorToolError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetBusinessAgentBudgetData = {
     path: {
@@ -89604,7 +95685,7 @@ export type GetBusinessAgentBudgetResponse = ({
     budgets: Array<BusinessAgentBudget>;
 });
 
-export type GetBusinessAgentBudgetError = (ErrorResponse);
+export type GetBusinessAgentBudgetError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ReplaceBusinessAgentBudgetData = {
     body: {
@@ -89622,7 +95703,7 @@ export type ReplaceBusinessAgentBudgetResponse = ({
     budgets: Array<BusinessAgentBudget>;
 });
 
-export type ReplaceBusinessAgentBudgetError = (ErrorResponse);
+export type ReplaceBusinessAgentBudgetError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SendBusinessAgentTestMessageData = {
     body: {
@@ -89639,7 +95720,7 @@ export type SendBusinessAgentTestMessageData = {
 
 export type SendBusinessAgentTestMessageResponse = (BusinessAgentTestMessageResponse);
 
-export type SendBusinessAgentTestMessageError = (ErrorResponse | unknown);
+export type SendBusinessAgentTestMessageError = (ErrorResponse | ApiKeyRateLimitError);
 
 export type SendBusinessAgentEventData = {
     body: {
@@ -89667,7 +95748,7 @@ export type SendBusinessAgentEventResponse = ({
     agent_event_id?: string;
 });
 
-export type SendBusinessAgentEventError = (ErrorResponse);
+export type SendBusinessAgentEventError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetBusinessAgentEventData = {
     path: {
@@ -89681,7 +95762,7 @@ export type GetBusinessAgentEventData = {
 
 export type GetBusinessAgentEventResponse = (BusinessAgentEventStatus);
 
-export type GetBusinessAgentEventError = (ErrorResponse);
+export type GetBusinessAgentEventError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ReadBusinessAgentEvalsData = {
     path: {
@@ -89707,7 +95788,7 @@ export type ReadBusinessAgentEvalsResponse = ({
     [key: string]: unknown;
 });
 
-export type ReadBusinessAgentEvalsError = (ErrorResponse);
+export type ReadBusinessAgentEvalsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type StartBusinessAgentEvalRunData = {
     body: {
@@ -89726,7 +95807,7 @@ export type StartBusinessAgentEvalRunResponse = ({
     status: string;
 });
 
-export type StartBusinessAgentEvalRunError = (ErrorResponse);
+export type StartBusinessAgentEvalRunError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListTrackingTagsData = {
     path: {
@@ -89748,7 +95829,7 @@ export type ListTrackingTagsResponse = ({
     tags?: Array<TrackingTag>;
 });
 
-export type ListTrackingTagsError = (unknown | ErrorResponse);
+export type ListTrackingTagsError = (unknown | ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type CreateTrackingTagData = {
     body: {
@@ -89782,7 +95863,7 @@ export type CreateTrackingTagResponse = ({
     tag?: TrackingTag;
 });
 
-export type CreateTrackingTagError = (unknown | ErrorResponse);
+export type CreateTrackingTagError = (unknown | ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetTrackingTagData = {
     path: {
@@ -89805,7 +95886,7 @@ export type GetTrackingTagResponse = ({
     tag?: TrackingTag;
 });
 
-export type GetTrackingTagError = (ErrorResponse | unknown);
+export type GetTrackingTagError = (ErrorResponse | unknown | (ErrorResponse | ApiKeyRateLimitError));
 
 export type UpdateTrackingTagData = {
     body: {
@@ -89851,7 +95932,7 @@ export type UpdateTrackingTagResponse = ({
     tag?: TrackingTag;
 });
 
-export type UpdateTrackingTagError = (unknown | ErrorResponse);
+export type UpdateTrackingTagError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListTrackingTagSharedAccountsData = {
     path: {
@@ -89868,7 +95949,7 @@ export type ListTrackingTagSharedAccountsResponse = ({
     sharedAccounts?: Array<SharedAdAccount>;
 });
 
-export type ListTrackingTagSharedAccountsError = (ErrorResponse | unknown);
+export type ListTrackingTagSharedAccountsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type AddTrackingTagSharedAccountData = {
     body: {
@@ -89891,7 +95972,7 @@ export type AddTrackingTagSharedAccountResponse = ({
     ok?: boolean;
 });
 
-export type AddTrackingTagSharedAccountError = (unknown | ErrorResponse);
+export type AddTrackingTagSharedAccountError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RemoveTrackingTagSharedAccountData = {
     path: {
@@ -89911,7 +95992,7 @@ export type RemoveTrackingTagSharedAccountData = {
 
 export type RemoveTrackingTagSharedAccountResponse = (void);
 
-export type RemoveTrackingTagSharedAccountError = (unknown | ErrorResponse);
+export type RemoveTrackingTagSharedAccountError = (unknown | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type InstallTrackingTagOnStoreData = {
     body: {
@@ -89972,7 +96053,7 @@ export type InstallTrackingTagOnStoreError = (ErrorResponse | unknown | {
     details?: {
         reason?: TrackingTagInstallBlockedReason;
     };
-});
+} | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetTrackingTagStoreInstallData = {
     path: {
@@ -90020,7 +96101,7 @@ export type GetTrackingTagStoreInstallResponse = ({
 });
 });
 
-export type GetTrackingTagStoreInstallError = (ErrorResponse | unknown);
+export type GetTrackingTagStoreInstallError = (ErrorResponse | unknown | (ErrorResponse | ApiKeyRateLimitError));
 
 export type RemoveTrackingTagFromStoreData = {
     path: {
@@ -90052,7 +96133,7 @@ export type RemoveTrackingTagFromStoreResponse = ({
 });
 });
 
-export type RemoveTrackingTagFromStoreError = (ErrorResponse | unknown);
+export type RemoveTrackingTagFromStoreError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListTrackingTagEventsData = {
     path: {
@@ -90075,7 +96156,7 @@ export type ListTrackingTagEventsResponse = ({
     events?: Array<TrackingTagEvent>;
 });
 
-export type ListTrackingTagEventsError = (ErrorResponse | unknown);
+export type ListTrackingTagEventsError = (ErrorResponse | unknown | (ErrorResponse | ApiKeyRateLimitError));
 
 export type CreateTrackingTagEventData = {
     body: (TrackingTagEventInput & {
@@ -90095,7 +96176,7 @@ export type CreateTrackingTagEventResponse = ({
     event?: TrackingTagEvent;
 });
 
-export type CreateTrackingTagEventError = (ErrorResponse | unknown);
+export type CreateTrackingTagEventError = (ErrorResponse | unknown | (ErrorResponse | ApiKeyRateLimitError));
 
 export type UpdateTrackingTagEventData = {
     body: TrackingTagEventInput;
@@ -90114,7 +96195,7 @@ export type UpdateTrackingTagEventResponse = ({
     event?: TrackingTagEvent;
 });
 
-export type UpdateTrackingTagEventError = (ErrorResponse | unknown);
+export type UpdateTrackingTagEventError = (ErrorResponse | unknown | (ErrorResponse | ApiKeyRateLimitError));
 
 export type DeleteTrackingTagEventData = {
     path: {
@@ -90139,7 +96220,7 @@ export type DeleteTrackingTagEventResponse = ({
     state?: 'deleted' | 'archived' | 'disabled';
 });
 
-export type DeleteTrackingTagEventError = (ErrorResponse | unknown);
+export type DeleteTrackingTagEventError = (ErrorResponse | unknown | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListTrackingTagUsersData = {
     path: {
@@ -90156,7 +96237,7 @@ export type ListTrackingTagUsersResponse = ({
     users?: Array<TrackingTagUser>;
 });
 
-export type ListTrackingTagUsersError = (ErrorResponse | unknown);
+export type ListTrackingTagUsersError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type AssignTrackingTagUserData = {
     body: {
@@ -90178,7 +96259,7 @@ export type AssignTrackingTagUserResponse = ({
     tasks?: Array<(string)>;
 });
 
-export type AssignTrackingTagUserError = (ErrorResponse | unknown);
+export type AssignTrackingTagUserError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RemoveTrackingTagUserData = {
     path: {
@@ -90197,7 +96278,7 @@ export type RemoveTrackingTagUserResponse = ({
     removed?: boolean;
 });
 
-export type RemoveTrackingTagUserError = (ErrorResponse | unknown);
+export type RemoveTrackingTagUserError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListTrackingTagPartnersData = {
     path: {
@@ -90214,7 +96295,7 @@ export type ListTrackingTagPartnersResponse = ({
     partners?: Array<TrackingTagPartner>;
 });
 
-export type ListTrackingTagPartnersError = (ErrorResponse | unknown);
+export type ListTrackingTagPartnersError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetTrackingTagDiagnosticsData = {
     path: {
@@ -90231,7 +96312,7 @@ export type GetTrackingTagDiagnosticsResponse = ({
     checks?: Array<TrackingTagDiagnostic>;
 });
 
-export type GetTrackingTagDiagnosticsError = (ErrorResponse | unknown);
+export type GetTrackingTagDiagnosticsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetTrackingTagStatsData = {
     path: {
@@ -90273,7 +96354,7 @@ export type GetTrackingTagStatsResponse = ({
     };
 });
 
-export type GetTrackingTagStatsError = (unknown | ErrorResponse);
+export type GetTrackingTagStatsError = (unknown | ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListBlogsData = {
     path: {
@@ -90303,7 +96384,7 @@ export type ListBlogsResponse = ({
     nextCursor?: (string) | null;
 });
 
-export type ListBlogsError = (ErrorResponse | unknown);
+export type ListBlogsError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type CreateBlogData = {
     body: {
@@ -90326,7 +96407,7 @@ export type CreateBlogResponse = ({
     blog?: Blog;
 });
 
-export type CreateBlogError = (ErrorResponse | unknown);
+export type CreateBlogError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type GetBlogData = {
     path: {
@@ -90346,7 +96427,7 @@ export type GetBlogResponse = ({
     blog?: Blog;
 });
 
-export type GetBlogError = (ErrorResponse | unknown);
+export type GetBlogError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type UpdateBlogData = {
     body: {
@@ -90373,7 +96454,7 @@ export type UpdateBlogResponse = ({
     blog?: Blog;
 });
 
-export type UpdateBlogError = (ErrorResponse | unknown);
+export type UpdateBlogError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type DeleteBlogData = {
     path: {
@@ -90390,7 +96471,7 @@ export type DeleteBlogData = {
 
 export type DeleteBlogResponse = (void);
 
-export type DeleteBlogError = (ErrorResponse | unknown);
+export type DeleteBlogError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type ListBlogArticlesData = {
     path: {
@@ -90428,7 +96509,7 @@ export type ListBlogArticlesResponse = ({
     nextCursor?: (string) | null;
 });
 
-export type ListBlogArticlesError = (ErrorResponse | unknown);
+export type ListBlogArticlesError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type CreateBlogArticleData = {
     body: {
@@ -90516,7 +96597,7 @@ export type CreateBlogArticleResponse = ({
     article?: BlogArticle;
 });
 
-export type CreateBlogArticleError = (ErrorResponse | unknown);
+export type CreateBlogArticleError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type GetBlogArticleData = {
     path: {
@@ -90540,7 +96621,7 @@ export type GetBlogArticleResponse = ({
     article?: BlogArticle;
 });
 
-export type GetBlogArticleError = (ErrorResponse | unknown);
+export type GetBlogArticleError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type UpdateBlogArticleData = {
     body: {
@@ -90618,7 +96699,7 @@ export type UpdateBlogArticleResponse = ({
     article?: BlogArticle;
 });
 
-export type UpdateBlogArticleError = (ErrorResponse | unknown);
+export type UpdateBlogArticleError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type DeleteBlogArticleData = {
     path: {
@@ -90639,7 +96720,7 @@ export type DeleteBlogArticleData = {
 
 export type DeleteBlogArticleResponse = (void);
 
-export type DeleteBlogArticleError = (ErrorResponse | unknown);
+export type DeleteBlogArticleError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type ListProductsData = {
     path: {
@@ -90677,7 +96758,7 @@ export type ListProductsResponse = ({
     nextCursor?: (string) | null;
 });
 
-export type ListProductsError = (ErrorResponse | unknown);
+export type ListProductsError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type GetProductData = {
     path: {
@@ -90697,7 +96778,7 @@ export type GetProductResponse = ({
     product?: Product;
 });
 
-export type GetProductError = (ErrorResponse | unknown);
+export type GetProductError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type UpdateProductData = {
     body: {
@@ -90762,7 +96843,7 @@ export type UpdateProductResponse = ({
     product?: Product;
 });
 
-export type UpdateProductError = (ErrorResponse | unknown);
+export type UpdateProductError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type GetCommerceStoreData = {
     query: {
@@ -90777,7 +96858,7 @@ export type GetCommerceStoreResponse = ({
     store?: CommerceStore;
 });
 
-export type GetCommerceStoreError = (ErrorResponse | unknown);
+export type GetCommerceStoreError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type ListCommerceOrdersData = {
     query: {
@@ -90813,7 +96894,7 @@ export type ListCommerceOrdersResponse = ({
     nextCursor?: (string) | null;
 });
 
-export type ListCommerceOrdersError = (ErrorResponse | unknown);
+export type ListCommerceOrdersError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type GetCommerceOrderData = {
     path: {
@@ -90834,7 +96915,7 @@ export type GetCommerceOrderResponse = ({
     order?: CommerceOrder;
 });
 
-export type GetCommerceOrderError = (ErrorResponse | unknown);
+export type GetCommerceOrderError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type UpdateCommerceOrderData = {
     body: {
@@ -90873,7 +96954,7 @@ export type UpdateCommerceOrderResponse = ({
     order?: CommerceOrder;
 });
 
-export type UpdateCommerceOrderError = (ErrorResponse | unknown);
+export type UpdateCommerceOrderError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type CreateCommerceRefundData = {
     body: (CommerceRefundRequest & {
@@ -90912,7 +96993,7 @@ export type CreateCommerceRefundResponse = ({
     order?: CommerceOrder;
 });
 
-export type CreateCommerceRefundError = (ErrorResponse | unknown);
+export type CreateCommerceRefundError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type CreateCommerceOrderEditData = {
     body: {
@@ -90965,7 +97046,7 @@ export type CreateCommerceOrderEditResponse = ({
     edit?: CommerceOrderEditPreview;
 });
 
-export type CreateCommerceOrderEditError = (ErrorResponse | unknown);
+export type CreateCommerceOrderEditError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type CancelCommerceOrderData = {
     body: {
@@ -91007,7 +97088,7 @@ export type CancelCommerceOrderResponse = ({
     cancelled?: boolean;
 });
 
-export type CancelCommerceOrderError = (ErrorResponse | unknown);
+export type CancelCommerceOrderError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type CreateCommerceDraftOrderData = {
     body: {
@@ -91094,7 +97175,7 @@ export type CreateCommerceDraftOrderResponse = ({
     draftOrder?: CommerceDraftOrder;
 });
 
-export type CreateCommerceDraftOrderError = (ErrorResponse | unknown);
+export type CreateCommerceDraftOrderError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type GetCommerceDraftOrderData = {
     path: {
@@ -91115,7 +97196,7 @@ export type GetCommerceDraftOrderResponse = ({
     draftOrder?: CommerceDraftOrder;
 });
 
-export type GetCommerceDraftOrderError = (ErrorResponse | unknown);
+export type GetCommerceDraftOrderError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type SendCommerceDraftOrderInvoiceData = {
     body: {
@@ -91142,7 +97223,7 @@ export type SendCommerceDraftOrderInvoiceResponse = ({
     draftOrder?: CommerceDraftOrder;
 });
 
-export type SendCommerceDraftOrderInvoiceError = (ErrorResponse | unknown);
+export type SendCommerceDraftOrderInvoiceError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type ListCommerceCustomersData = {
     query: {
@@ -91166,7 +97247,7 @@ export type ListCommerceCustomersResponse = ({
     nextCursor?: (string) | null;
 });
 
-export type ListCommerceCustomersError = (ErrorResponse | unknown);
+export type ListCommerceCustomersError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type GetCommerceCustomerData = {
     path: {
@@ -91187,7 +97268,7 @@ export type GetCommerceCustomerResponse = ({
     customer?: CommerceCustomer;
 });
 
-export type GetCommerceCustomerError = (ErrorResponse | unknown);
+export type GetCommerceCustomerError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type ListCommerceProductsData = {
     query: {
@@ -91217,7 +97298,7 @@ export type ListCommerceProductsResponse = ({
     nextCursor?: (string) | null;
 });
 
-export type ListCommerceProductsError = (ErrorResponse | unknown);
+export type ListCommerceProductsError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type CreateCommerceProductData = {
     body: {
@@ -91263,7 +97344,7 @@ export type CreateCommerceProductResponse = ({
     product?: CommerceProduct;
 });
 
-export type CreateCommerceProductError = (ErrorResponse | unknown);
+export type CreateCommerceProductError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type ChangeCommerceProductStateData = {
     body: {
@@ -91282,7 +97363,7 @@ export type ChangeCommerceProductStateResponse = ({
     }>;
 });
 
-export type ChangeCommerceProductStateError = (ErrorResponse | unknown);
+export type ChangeCommerceProductStateError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type GetCommerceProductData = {
     path: {
@@ -91303,7 +97384,7 @@ export type GetCommerceProductResponse = ({
     product?: CommerceProduct;
 });
 
-export type GetCommerceProductError = (ErrorResponse | unknown);
+export type GetCommerceProductError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type UpdateCommerceProductData = {
     body: {
@@ -91331,7 +97412,7 @@ export type UpdateCommerceProductResponse = ({
     product?: CommerceProduct;
 });
 
-export type UpdateCommerceProductError = (ErrorResponse | unknown);
+export type UpdateCommerceProductError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type UpdateCommerceProductPricesData = {
     body: {
@@ -91357,7 +97438,7 @@ export type UpdateCommerceProductPricesResponse = ({
     product?: CommerceProduct;
 });
 
-export type UpdateCommerceProductPricesError = (ErrorResponse | unknown);
+export type UpdateCommerceProductPricesError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type ListCommerceCollectionsData = {
     query: {
@@ -91379,7 +97460,7 @@ export type ListCommerceCollectionsResponse = ({
     nextCursor?: (string) | null;
 });
 
-export type ListCommerceCollectionsError = (ErrorResponse | unknown);
+export type ListCommerceCollectionsError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type CreateCommerceCollectionData = {
     body: {
@@ -91404,7 +97485,7 @@ export type CreateCommerceCollectionResponse = ({
     collection?: CommerceCollection;
 });
 
-export type CreateCommerceCollectionError = (ErrorResponse | unknown);
+export type CreateCommerceCollectionError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type GetCommerceCollectionData = {
     path: {
@@ -91425,7 +97506,7 @@ export type GetCommerceCollectionResponse = ({
     collection?: CommerceCollection;
 });
 
-export type GetCommerceCollectionError = (ErrorResponse | unknown);
+export type GetCommerceCollectionError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type UpdateCommerceCollectionData = {
     body: {
@@ -91455,7 +97536,7 @@ export type UpdateCommerceCollectionResponse = ({
     collection?: CommerceCollection;
 });
 
-export type UpdateCommerceCollectionError = (ErrorResponse | unknown);
+export type UpdateCommerceCollectionError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type DeleteCommerceCollectionData = {
     path: {
@@ -91477,7 +97558,7 @@ export type DeleteCommerceCollectionResponse = ({
     collectionId?: string;
 });
 
-export type DeleteCommerceCollectionError = (ErrorResponse | unknown);
+export type DeleteCommerceCollectionError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type ChangeCommerceCollectionProductsData = {
     body: {
@@ -91498,7 +97579,7 @@ export type ChangeCommerceCollectionProductsResponse = ({
     pending?: boolean;
 });
 
-export type ChangeCommerceCollectionProductsError = (ErrorResponse | unknown);
+export type ChangeCommerceCollectionProductsError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type CreateCommerceProductVariantsData = {
     body: {
@@ -91525,7 +97606,7 @@ export type CreateCommerceProductVariantsResponse = ({
     product?: CommerceProduct;
 });
 
-export type CreateCommerceProductVariantsError = (ErrorResponse | unknown);
+export type CreateCommerceProductVariantsError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type DeleteCommerceProductVariantsData = {
     path: {
@@ -91550,7 +97631,7 @@ export type DeleteCommerceProductVariantsResponse = ({
     product?: CommerceProduct;
 });
 
-export type DeleteCommerceProductVariantsError = (ErrorResponse | unknown);
+export type DeleteCommerceProductVariantsError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type CreateCommerceProductOptionsData = {
     body: {
@@ -91573,7 +97654,7 @@ export type CreateCommerceProductOptionsResponse = ({
     product?: CommerceProduct;
 });
 
-export type CreateCommerceProductOptionsError = (ErrorResponse | unknown);
+export type CreateCommerceProductOptionsError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type DeleteCommerceProductOptionsData = {
     path: {
@@ -91598,7 +97679,7 @@ export type DeleteCommerceProductOptionsResponse = ({
     product?: CommerceProduct;
 });
 
-export type DeleteCommerceProductOptionsError = (ErrorResponse | unknown);
+export type DeleteCommerceProductOptionsError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type AddCommerceProductImagesData = {
     body: {
@@ -91620,7 +97701,7 @@ export type AddCommerceProductImagesResponse = ({
     product?: CommerceProduct;
 });
 
-export type AddCommerceProductImagesError = (ErrorResponse | unknown);
+export type AddCommerceProductImagesError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type RemoveCommerceProductImagesData = {
     path: {
@@ -91645,7 +97726,7 @@ export type RemoveCommerceProductImagesResponse = ({
     product?: CommerceProduct;
 });
 
-export type RemoveCommerceProductImagesError = (ErrorResponse | unknown);
+export type RemoveCommerceProductImagesError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type ReorderCommerceProductImagesData = {
     body: {
@@ -91664,7 +97745,7 @@ export type ReorderCommerceProductImagesResponse = ({
     pending?: boolean;
 });
 
-export type ReorderCommerceProductImagesError = (ErrorResponse | unknown);
+export type ReorderCommerceProductImagesError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type DuplicateCommerceProductData = {
     body: {
@@ -91685,7 +97766,7 @@ export type DuplicateCommerceProductResponse = ({
     product?: CommerceProduct;
 });
 
-export type DuplicateCommerceProductError = (ErrorResponse | unknown);
+export type DuplicateCommerceProductError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type ListCommerceProductMetafieldsData = {
     path: {
@@ -91706,7 +97787,7 @@ export type ListCommerceProductMetafieldsResponse = ({
     metafields?: Array<CommerceMetafield>;
 });
 
-export type ListCommerceProductMetafieldsError = (ErrorResponse | unknown);
+export type ListCommerceProductMetafieldsError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type SetCommerceProductMetafieldsData = {
     body: {
@@ -91725,7 +97806,7 @@ export type SetCommerceProductMetafieldsResponse = ({
     metafields?: Array<CommerceMetafield>;
 });
 
-export type SetCommerceProductMetafieldsError = (ErrorResponse | unknown);
+export type SetCommerceProductMetafieldsError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type DeleteCommerceProductMetafieldsData = {
     path: {
@@ -91750,7 +97831,7 @@ export type DeleteCommerceProductMetafieldsResponse = ({
     deleted?: number;
 });
 
-export type DeleteCommerceProductMetafieldsError = (ErrorResponse | unknown);
+export type DeleteCommerceProductMetafieldsError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type ChangeCommerceProductChannelsData = {
     body: {
@@ -91775,7 +97856,7 @@ export type ChangeCommerceProductChannelsResponse = ({
     unpublished?: Array<(string)>;
 });
 
-export type ChangeCommerceProductChannelsError = (ErrorResponse | unknown);
+export type ChangeCommerceProductChannelsError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type ListCommerceCollectionMetafieldsData = {
     path: {
@@ -91796,7 +97877,7 @@ export type ListCommerceCollectionMetafieldsResponse = ({
     metafields?: Array<CommerceMetafield>;
 });
 
-export type ListCommerceCollectionMetafieldsError = (ErrorResponse | unknown);
+export type ListCommerceCollectionMetafieldsError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type SetCommerceCollectionMetafieldsData = {
     body: {
@@ -91815,7 +97896,7 @@ export type SetCommerceCollectionMetafieldsResponse = ({
     metafields?: Array<CommerceMetafield>;
 });
 
-export type SetCommerceCollectionMetafieldsError = (ErrorResponse | unknown);
+export type SetCommerceCollectionMetafieldsError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type DeleteCommerceCollectionMetafieldsData = {
     path: {
@@ -91840,7 +97921,7 @@ export type DeleteCommerceCollectionMetafieldsResponse = ({
     deleted?: number;
 });
 
-export type DeleteCommerceCollectionMetafieldsError = (ErrorResponse | unknown);
+export type DeleteCommerceCollectionMetafieldsError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type ChangeCommerceCollectionChannelsData = {
     body: {
@@ -91865,7 +97946,7 @@ export type ChangeCommerceCollectionChannelsResponse = ({
     unpublished?: Array<(string)>;
 });
 
-export type ChangeCommerceCollectionChannelsError = (ErrorResponse | unknown);
+export type ChangeCommerceCollectionChannelsError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type ChangeCommerceProductTagsData = {
     body: {
@@ -91884,7 +97965,7 @@ export type ChangeCommerceProductTagsResponse = ({
     }>;
 });
 
-export type ChangeCommerceProductTagsError = (ErrorResponse | unknown);
+export type ChangeCommerceProductTagsError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type ReorderCommerceCollectionProductsData = {
     body: {
@@ -91906,7 +97987,7 @@ export type ReorderCommerceCollectionProductsResponse = ({
     pending?: boolean;
 });
 
-export type ReorderCommerceCollectionProductsError = (ErrorResponse | unknown);
+export type ReorderCommerceCollectionProductsError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type ListCommercePagesData = {
     query: {
@@ -91928,7 +98009,7 @@ export type ListCommercePagesResponse = ({
     nextCursor?: (string) | null;
 });
 
-export type ListCommercePagesError = (ErrorResponse | unknown);
+export type ListCommercePagesError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type CreateCommercePageData = {
     body: {
@@ -91944,7 +98025,7 @@ export type CreateCommercePageResponse = ({
     page?: CommercePage;
 });
 
-export type CreateCommercePageError = (ErrorResponse | unknown);
+export type CreateCommercePageError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type GetCommercePageData = {
     path: {
@@ -91965,7 +98046,7 @@ export type GetCommercePageResponse = ({
     page?: CommercePage;
 });
 
-export type GetCommercePageError = (ErrorResponse | unknown);
+export type GetCommercePageError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type UpdateCommercePageData = {
     body: {
@@ -91987,7 +98068,7 @@ export type UpdateCommercePageResponse = ({
     page?: CommercePage;
 });
 
-export type UpdateCommercePageError = (ErrorResponse | unknown);
+export type UpdateCommercePageError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type DeleteCommercePageData = {
     path: {
@@ -92009,7 +98090,7 @@ export type DeleteCommercePageResponse = ({
     pageId?: string;
 });
 
-export type DeleteCommercePageError = (ErrorResponse | unknown);
+export type DeleteCommercePageError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type ListCommerceLocationsData = {
     query: {
@@ -92024,7 +98105,7 @@ export type ListCommerceLocationsResponse = ({
     locations?: Array<CommerceLocation>;
 });
 
-export type ListCommerceLocationsError = (ErrorResponse | unknown);
+export type ListCommerceLocationsError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type ListCommerceInventoryData = {
     query: {
@@ -92040,7 +98121,7 @@ export type ListCommerceInventoryResponse = ({
     inventory?: Array<CommerceInventoryItem>;
 });
 
-export type ListCommerceInventoryError = (ErrorResponse | unknown);
+export type ListCommerceInventoryError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type ChangeCommerceInventoryData = {
     body: {
@@ -92064,7 +98145,7 @@ export type ChangeCommerceInventoryResponse = ({
     inventory?: Array<CommerceInventoryItem>;
 });
 
-export type ChangeCommerceInventoryError = (ErrorResponse | unknown);
+export type ChangeCommerceInventoryError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type ListCommerceChannelsData = {
     query: {
@@ -92079,7 +98160,7 @@ export type ListCommerceChannelsResponse = ({
     channels?: Array<CommerceChannel>;
 });
 
-export type ListCommerceChannelsError = (ErrorResponse | unknown);
+export type ListCommerceChannelsError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type ListCommerceDiscountsData = {
     query: {
@@ -92101,7 +98182,7 @@ export type ListCommerceDiscountsResponse = ({
     nextCursor?: (string) | null;
 });
 
-export type ListCommerceDiscountsError = (ErrorResponse | unknown);
+export type ListCommerceDiscountsError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type CreateCommerceDiscountData = {
     body: {
@@ -92156,7 +98237,7 @@ export type CreateCommerceDiscountResponse = ({
     discount?: CommerceDiscount;
 });
 
-export type CreateCommerceDiscountError = (ErrorResponse | unknown);
+export type CreateCommerceDiscountError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type GetCommerceDiscountData = {
     path: {
@@ -92177,7 +98258,7 @@ export type GetCommerceDiscountResponse = ({
     discount?: CommerceDiscount;
 });
 
-export type GetCommerceDiscountError = (ErrorResponse | unknown);
+export type GetCommerceDiscountError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type UpdateCommerceDiscountData = {
     body: {
@@ -92230,7 +98311,7 @@ export type UpdateCommerceDiscountResponse = ({
     discount?: CommerceDiscount;
 });
 
-export type UpdateCommerceDiscountError = (ErrorResponse | unknown);
+export type UpdateCommerceDiscountError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type DeleteCommerceDiscountData = {
     path: {
@@ -92252,7 +98333,7 @@ export type DeleteCommerceDiscountResponse = ({
     discountId?: string;
 });
 
-export type DeleteCommerceDiscountError = (ErrorResponse | unknown);
+export type DeleteCommerceDiscountError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type SetCommerceDiscountActiveData = {
     body: {
@@ -92271,7 +98352,7 @@ export type SetCommerceDiscountActiveResponse = ({
     discount?: CommerceDiscount;
 });
 
-export type SetCommerceDiscountActiveError = (ErrorResponse | unknown);
+export type SetCommerceDiscountActiveError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type AddCommerceDiscountCodesData = {
     body: {
@@ -92290,7 +98371,7 @@ export type AddCommerceDiscountCodesResponse = ({
     pending?: boolean;
 });
 
-export type AddCommerceDiscountCodesError = (ErrorResponse | unknown);
+export type AddCommerceDiscountCodesError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type ListCommerceRedirectsData = {
     query: {
@@ -92312,7 +98393,7 @@ export type ListCommerceRedirectsResponse = ({
     nextCursor?: (string) | null;
 });
 
-export type ListCommerceRedirectsError = (ErrorResponse | unknown);
+export type ListCommerceRedirectsError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type CreateCommerceRedirectData = {
     body: {
@@ -92332,7 +98413,7 @@ export type CreateCommerceRedirectResponse = ({
     redirect?: CommerceRedirect;
 });
 
-export type CreateCommerceRedirectError = (ErrorResponse | unknown);
+export type CreateCommerceRedirectError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type UpdateCommerceRedirectData = {
     body: {
@@ -92352,7 +98433,7 @@ export type UpdateCommerceRedirectResponse = ({
     redirect?: CommerceRedirect;
 });
 
-export type UpdateCommerceRedirectError = (ErrorResponse | unknown);
+export type UpdateCommerceRedirectError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type DeleteCommerceRedirectData = {
     path: {
@@ -92374,7 +98455,7 @@ export type DeleteCommerceRedirectResponse = ({
     redirectId?: string;
 });
 
-export type DeleteCommerceRedirectError = (ErrorResponse | unknown);
+export type DeleteCommerceRedirectError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type ListCommerceMenusData = {
     query: {
@@ -92389,7 +98470,7 @@ export type ListCommerceMenusResponse = ({
     menus?: Array<CommerceMenu>;
 });
 
-export type ListCommerceMenusError = (ErrorResponse | unknown);
+export type ListCommerceMenusError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type CreateCommerceMenuData = {
     body: {
@@ -92404,7 +98485,7 @@ export type CreateCommerceMenuResponse = ({
     menu?: CommerceMenu;
 });
 
-export type CreateCommerceMenuError = (ErrorResponse | unknown);
+export type CreateCommerceMenuError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type GetCommerceMenuData = {
     path: {
@@ -92425,7 +98506,7 @@ export type GetCommerceMenuResponse = ({
     menu?: CommerceMenu;
 });
 
-export type GetCommerceMenuError = (ErrorResponse | unknown);
+export type GetCommerceMenuError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type UpdateCommerceMenuData = {
     body: {
@@ -92446,7 +98527,7 @@ export type UpdateCommerceMenuResponse = ({
     menu?: CommerceMenu;
 });
 
-export type UpdateCommerceMenuError = (ErrorResponse | unknown);
+export type UpdateCommerceMenuError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type DeleteCommerceMenuData = {
     path: {
@@ -92468,7 +98549,7 @@ export type DeleteCommerceMenuResponse = ({
     menuId?: string;
 });
 
-export type DeleteCommerceMenuError = (ErrorResponse | unknown);
+export type DeleteCommerceMenuError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type ListCommerceMetaobjectDefinitionsData = {
     query: {
@@ -92483,7 +98564,7 @@ export type ListCommerceMetaobjectDefinitionsResponse = ({
     definitions?: Array<CommerceMetaobjectDefinition>;
 });
 
-export type ListCommerceMetaobjectDefinitionsError = (ErrorResponse | unknown);
+export type ListCommerceMetaobjectDefinitionsError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type ListCommerceMetaobjectsData = {
     query: {
@@ -92505,7 +98586,7 @@ export type ListCommerceMetaobjectsResponse = ({
     nextCursor?: (string) | null;
 });
 
-export type ListCommerceMetaobjectsError = (ErrorResponse | unknown);
+export type ListCommerceMetaobjectsError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type CreateCommerceMetaobjectData = {
     body: {
@@ -92523,7 +98604,7 @@ export type CreateCommerceMetaobjectResponse = ({
     metaobject?: CommerceMetaobject;
 });
 
-export type CreateCommerceMetaobjectError = (ErrorResponse | unknown);
+export type CreateCommerceMetaobjectError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type GetCommerceMetaobjectData = {
     path: {
@@ -92544,7 +98625,7 @@ export type GetCommerceMetaobjectResponse = ({
     metaobject?: CommerceMetaobject;
 });
 
-export type GetCommerceMetaobjectError = (ErrorResponse | unknown);
+export type GetCommerceMetaobjectError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type UpdateCommerceMetaobjectData = {
     body: {
@@ -92567,7 +98648,7 @@ export type UpdateCommerceMetaobjectResponse = ({
     metaobject?: CommerceMetaobject;
 });
 
-export type UpdateCommerceMetaobjectError = (ErrorResponse | unknown);
+export type UpdateCommerceMetaobjectError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type DeleteCommerceMetaobjectData = {
     path: {
@@ -92589,7 +98670,7 @@ export type DeleteCommerceMetaobjectResponse = ({
     metaobjectId?: string;
 });
 
-export type DeleteCommerceMetaobjectError = (ErrorResponse | unknown);
+export type DeleteCommerceMetaobjectError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type ListCommerceMarketsData = {
     query: {
@@ -92604,7 +98685,7 @@ export type ListCommerceMarketsResponse = ({
     markets?: Array<CommerceMarket>;
 });
 
-export type ListCommerceMarketsError = (ErrorResponse | unknown);
+export type ListCommerceMarketsError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type ListCommercePriceListsData = {
     query: {
@@ -92619,7 +98700,7 @@ export type ListCommercePriceListsResponse = ({
     priceLists?: Array<CommercePriceList>;
 });
 
-export type ListCommercePriceListsError = (ErrorResponse | unknown);
+export type ListCommercePriceListsError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type SetCommercePriceListPricesData = {
     body: {
@@ -92646,7 +98727,7 @@ export type SetCommercePriceListPricesResponse = ({
     updated?: number;
 });
 
-export type SetCommercePriceListPricesError = (ErrorResponse | unknown);
+export type SetCommercePriceListPricesError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type DeleteCommercePriceListPricesData = {
     path: {
@@ -92672,7 +98753,7 @@ export type DeleteCommercePriceListPricesResponse = ({
     deleted?: number;
 });
 
-export type DeleteCommercePriceListPricesError = (ErrorResponse | unknown);
+export type DeleteCommercePriceListPricesError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type UpsertCommerceMarketingActivityData = {
     body: {
@@ -92712,7 +98793,7 @@ export type UpsertCommerceMarketingActivityResponse = ({
     };
 });
 
-export type UpsertCommerceMarketingActivityError = (ErrorResponse | unknown);
+export type UpsertCommerceMarketingActivityError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type DeleteCommerceMarketingActivityData = {
     path: {
@@ -92734,7 +98815,7 @@ export type DeleteCommerceMarketingActivityResponse = ({
     remoteId?: string;
 });
 
-export type DeleteCommerceMarketingActivityError = (ErrorResponse | unknown);
+export type DeleteCommerceMarketingActivityError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type AddCommerceMarketingEngagementData = {
     body: {
@@ -92764,7 +98845,7 @@ export type AddCommerceMarketingEngagementResponse = ({
     recorded?: boolean;
 });
 
-export type AddCommerceMarketingEngagementError = (ErrorResponse | unknown);
+export type AddCommerceMarketingEngagementError = (ErrorResponse | unknown | ApiKeyRateLimitError);
 
 export type ListCommerceCatalogSyncsData = {
     query: {
@@ -92779,7 +98860,7 @@ export type ListCommerceCatalogSyncsResponse = ({
     catalogSyncs?: Array<CommerceCatalogSync>;
 });
 
-export type ListCommerceCatalogSyncsError = (ErrorResponse | unknown);
+export type ListCommerceCatalogSyncsError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateCommerceCatalogSyncData = {
     body: {
@@ -92799,7 +98880,7 @@ export type CreateCommerceCatalogSyncResponse = ({
     catalogSync?: CommerceCatalogSync;
 });
 
-export type CreateCommerceCatalogSyncError = (ErrorResponse | unknown);
+export type CreateCommerceCatalogSyncError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetCommerceCatalogSyncData = {
     path: {
@@ -92811,7 +98892,7 @@ export type GetCommerceCatalogSyncResponse = ({
     catalogSync?: CommerceCatalogSync;
 });
 
-export type GetCommerceCatalogSyncError = (ErrorResponse | unknown);
+export type GetCommerceCatalogSyncError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteCommerceCatalogSyncData = {
     path: {
@@ -92824,7 +98905,7 @@ export type DeleteCommerceCatalogSyncResponse = ({
     syncId?: string;
 });
 
-export type DeleteCommerceCatalogSyncError = (ErrorResponse | unknown);
+export type DeleteCommerceCatalogSyncError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RunCommerceCatalogSyncData = {
     path: {
@@ -92836,7 +98917,7 @@ export type RunCommerceCatalogSyncResponse = ({
     catalogSync?: CommerceCatalogSync;
 });
 
-export type RunCommerceCatalogSyncError = (ErrorResponse | unknown);
+export type RunCommerceCatalogSyncError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateVerificationData = {
     body: {
@@ -92860,7 +98941,7 @@ export type CreateVerificationData = {
 
 export type CreateVerificationResponse = (Verification);
 
-export type CreateVerificationError = (ErrorResponse | BalanceRequiredError | unknown);
+export type CreateVerificationError = (ErrorResponse | BalanceRequiredError | unknown | ApiKeyRateLimitError);
 
 export type GetVerificationData = {
     path: {
@@ -92870,7 +98951,7 @@ export type GetVerificationData = {
 
 export type GetVerificationResponse = (Verification);
 
-export type GetVerificationError = (ErrorResponse | unknown);
+export type GetVerificationError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CheckVerificationData = {
     body: {
@@ -92885,7 +98966,7 @@ export type CheckVerificationResponse = ((Verification & {
     valid?: boolean;
 }));
 
-export type CheckVerificationError = (ErrorResponse | unknown);
+export type CheckVerificationError = (ErrorResponse | unknown | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListTikTokAdPixelsData = {
     query: {
@@ -92924,7 +99005,7 @@ export type ListTikTokAdPixelsResponse = ({
     }>;
 });
 
-export type ListTikTokAdPixelsError = (ErrorResponse | unknown);
+export type ListTikTokAdPixelsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListPartnershipAdContentData = {
     query: {
@@ -92967,7 +99048,7 @@ export type ListPartnershipAdContentResponse = ({
     }>;
 });
 
-export type ListPartnershipAdContentError = (ErrorResponse | unknown);
+export type ListPartnershipAdContentError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListPartnershipAdPermissionsData = {
     query: {
@@ -92990,7 +99071,7 @@ export type ListPartnershipAdPermissionsResponse = ({
     }>;
 });
 
-export type ListPartnershipAdPermissionsError = (ErrorResponse | unknown);
+export type ListPartnershipAdPermissionsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SetPartnershipAdPermissionData = {
     body: {
@@ -93010,9 +99091,11 @@ export type SetPartnershipAdPermissionResponse = ({
         permissionType?: string;
         status?: string;
     };
+} | {
+    change: StagedAdChange;
 });
 
-export type SetPartnershipAdPermissionError = (ErrorResponse | unknown);
+export type SetPartnershipAdPermissionError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CheckPartnershipApprovedCreatorsData = {
     query: {
@@ -93038,7 +99121,7 @@ export type CheckPartnershipApprovedCreatorsResponse = ({
     }>;
 });
 
-export type CheckPartnershipApprovedCreatorsError = (ErrorResponse | unknown);
+export type CheckPartnershipApprovedCreatorsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ApprovePartnershipCreatorData = {
     body: {
@@ -93058,7 +99141,7 @@ export type ApprovePartnershipCreatorResponse = ({
     };
 });
 
-export type ApprovePartnershipCreatorError = (ErrorResponse | unknown);
+export type ApprovePartnershipCreatorError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RemovePartnershipApprovedCreatorData = {
     query: {
@@ -93084,7 +99167,7 @@ export type RemovePartnershipApprovedCreatorResponse = ({
     };
 });
 
-export type RemovePartnershipApprovedCreatorError = (ErrorResponse | unknown);
+export type RemovePartnershipApprovedCreatorError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListPartnershipCreatorPostsData = {
     query: {
@@ -93106,7 +99189,7 @@ export type ListPartnershipCreatorPostsResponse = ({
     }>;
 });
 
-export type ListPartnershipCreatorPostsError = (ErrorResponse | unknown);
+export type ListPartnershipCreatorPostsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreatePartnershipAdCodeData = {
     body: {
@@ -93123,7 +99206,7 @@ export type CreatePartnershipAdCodeResponse = ({
     adCode?: string;
 });
 
-export type CreatePartnershipAdCodeError = (ErrorResponse | unknown);
+export type CreatePartnershipAdCodeError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeletePartnershipAdCodeData = {
     query: {
@@ -93143,7 +99226,7 @@ export type DeletePartnershipAdCodeResponse = ({
     deleted?: boolean;
 });
 
-export type DeletePartnershipAdCodeError = (ErrorResponse | unknown);
+export type DeletePartnershipAdCodeError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListPartnershipBoostAccessData = {
     query: {
@@ -93163,7 +99246,7 @@ export type ListPartnershipBoostAccessResponse = ({
     sponsorIds?: Array<(string)>;
 });
 
-export type ListPartnershipBoostAccessError = (ErrorResponse | unknown);
+export type ListPartnershipBoostAccessError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SetPartnershipBoostAccessData = {
     body: {
@@ -93189,7 +99272,7 @@ export type SetPartnershipBoostAccessResponse = ({
     allowed?: boolean;
 });
 
-export type SetPartnershipBoostAccessError = (ErrorResponse | unknown);
+export type SetPartnershipBoostAccessError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type PrepareMediaData = {
     body: {
@@ -93232,7 +99315,7 @@ export type PrepareMediaError = (ErrorResponse | {
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
-} | unknown);
+} | unknown | (ErrorResponse | ApiKeyRateLimitError));
 
 export type AuditConversionTrackingData = {
     query: {
@@ -93245,7 +99328,7 @@ export type AuditConversionTrackingData = {
 
 export type AuditConversionTrackingResponse = (ConversionAuditAnswer);
 
-export type AuditConversionTrackingError = (ErrorResponse);
+export type AuditConversionTrackingError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetLatestConversionAuditData = {
     query: {
@@ -93265,7 +99348,7 @@ export type GetLatestConversionAuditResponse = ((ConversionAuditAnswer & {
 
 export type GetLatestConversionAuditError = (ErrorResponse | {
     error?: string;
-});
+} | (ErrorResponse | ApiKeyRateLimitError));
 
 export type GetMetaConversionAuditData = {
     query: {
@@ -93288,7 +99371,7 @@ export type GetMetaConversionAuditResponse = (MetaDatasetAudit);
 
 export type GetMetaConversionAuditError = (ErrorResponse | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListConversionAuditMonitorsResponse = ({
     monitors: Array<ConversionAuditMonitor>;
@@ -93301,7 +99384,7 @@ export type ListConversionAuditMonitorsError = (ErrorResponse | {
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateConversionAuditMonitorData = {
     body: {
@@ -93314,7 +99397,7 @@ export type CreateConversionAuditMonitorData = {
 
 export type CreateConversionAuditMonitorResponse = (ConversionAuditMonitorAnswer);
 
-export type CreateConversionAuditMonitorError = (ErrorResponse);
+export type CreateConversionAuditMonitorError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeleteConversionAuditMonitorData = {
     path: {
@@ -93341,7 +99424,7 @@ export type DeleteConversionAuditMonitorError = (ErrorResponse | {
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
 } | {
     error?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListChangelogData = {
     query?: {
@@ -93377,7 +99460,7 @@ export type ListChangelogResponse = ({
     nextCursor: (string) | null;
 });
 
-export type ListChangelogError = (ErrorResponse);
+export type ListChangelogError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type CreateCreatorCampaignData = {
     body: CreateCreatorCampaignRequest;
@@ -93402,7 +99485,7 @@ export type CreateCreatorCampaignResponse = ({
     campaign: CreatorCampaign;
 });
 
-export type CreateCreatorCampaignError = (ErrorResponse | unknown);
+export type CreateCreatorCampaignError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListCreatorCampaignsData = {
     query?: {
@@ -93425,7 +99508,7 @@ export type ListCreatorCampaignsResponse = ({
     total: number;
 });
 
-export type ListCreatorCampaignsError = (ErrorResponse);
+export type ListCreatorCampaignsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetCreatorCampaignData = {
     path: {
@@ -93440,7 +99523,7 @@ export type GetCreatorCampaignResponse = ({
     campaign: CreatorCampaign;
 });
 
-export type GetCreatorCampaignError = (ErrorResponse);
+export type GetCreatorCampaignError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type UpdateCreatorCampaignData = {
     body: UpdateCreatorCampaignRequest;
@@ -93456,7 +99539,7 @@ export type UpdateCreatorCampaignResponse = ({
     campaign: CreatorCampaign;
 });
 
-export type UpdateCreatorCampaignError = (ErrorResponse);
+export type UpdateCreatorCampaignError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RaiseCreatorCampaignBudgetData = {
     body: {
@@ -93492,7 +99575,7 @@ export type RaiseCreatorCampaignBudgetResponse = ({
     campaign: CreatorCampaign;
 });
 
-export type RaiseCreatorCampaignBudgetError = (ErrorResponse | unknown);
+export type RaiseCreatorCampaignBudgetError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ActivateCreatorCampaignData = {
     path: {
@@ -93507,7 +99590,7 @@ export type ActivateCreatorCampaignResponse = ({
     campaign: CreatorCampaign;
 });
 
-export type ActivateCreatorCampaignError = (ErrorResponse);
+export type ActivateCreatorCampaignError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type PauseCreatorCampaignData = {
     path: {
@@ -93522,7 +99605,7 @@ export type PauseCreatorCampaignResponse = ({
     campaign: CreatorCampaign;
 });
 
-export type PauseCreatorCampaignError = (ErrorResponse);
+export type PauseCreatorCampaignError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CloseCreatorCampaignData = {
     path: {
@@ -93537,7 +99620,7 @@ export type CloseCreatorCampaignResponse = ({
     campaign: CreatorCampaign;
 });
 
-export type CloseCreatorCampaignError = (ErrorResponse);
+export type CloseCreatorCampaignError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateCampaignParticipantData = {
     body: {
@@ -93575,7 +99658,7 @@ export type CreateCampaignParticipantResponse = ({
     inviteUrl: string;
 });
 
-export type CreateCampaignParticipantError = (ErrorResponse | unknown);
+export type CreateCampaignParticipantError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListCampaignParticipantsData = {
     path: {
@@ -93596,7 +99679,7 @@ export type ListCampaignParticipantsResponse = ({
     total: number;
 });
 
-export type ListCampaignParticipantsError = (ErrorResponse);
+export type ListCampaignParticipantsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetCampaignParticipantData = {
     path: {
@@ -93615,7 +99698,7 @@ export type GetCampaignParticipantResponse = ({
     participant: CampaignParticipant;
 });
 
-export type GetCampaignParticipantError = (ErrorResponse);
+export type GetCampaignParticipantError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ApproveCampaignParticipantData = {
     headers?: {
@@ -93649,7 +99732,7 @@ export type ApproveCampaignParticipantResponse = ({
     participant: CampaignParticipant;
 });
 
-export type ApproveCampaignParticipantError = (ErrorResponse);
+export type ApproveCampaignParticipantError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DenyCampaignParticipantData = {
     headers?: {
@@ -93683,7 +99766,7 @@ export type DenyCampaignParticipantResponse = ({
     participant: CampaignParticipant;
 });
 
-export type DenyCampaignParticipantError = (ErrorResponse);
+export type DenyCampaignParticipantError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SuspendCampaignParticipantData = {
     path: {
@@ -93702,7 +99785,7 @@ export type SuspendCampaignParticipantResponse = ({
     participant: CampaignParticipant;
 });
 
-export type SuspendCampaignParticipantError = (ErrorResponse);
+export type SuspendCampaignParticipantError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ReinstateCampaignParticipantData = {
     path: {
@@ -93721,7 +99804,7 @@ export type ReinstateCampaignParticipantResponse = ({
     participant: CampaignParticipant;
 });
 
-export type ReinstateCampaignParticipantError = (ErrorResponse);
+export type ReinstateCampaignParticipantError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RemoveCampaignParticipantData = {
     path: {
@@ -93740,7 +99823,7 @@ export type RemoveCampaignParticipantResponse = ({
     participant: CampaignParticipant;
 });
 
-export type RemoveCampaignParticipantError = (ErrorResponse);
+export type RemoveCampaignParticipantError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type MoveCampaignParticipantData = {
     body: {
@@ -93775,7 +99858,7 @@ export type MoveCampaignParticipantResponse = ({
     };
 });
 
-export type MoveCampaignParticipantError = (ErrorResponse);
+export type MoveCampaignParticipantError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ResendCampaignParticipantInviteData = {
     headers?: {
@@ -93809,7 +99892,7 @@ export type ResendCampaignParticipantInviteResponse = ({
     participant: CampaignParticipant;
 });
 
-export type ResendCampaignParticipantInviteError = (ErrorResponse);
+export type ResendCampaignParticipantInviteError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type SettleCampaignParticipantData = {
     body: {
@@ -93857,7 +99940,7 @@ export type SettleCampaignParticipantResponse = ({
     settlement: CampaignSettlement;
 });
 
-export type SettleCampaignParticipantError = (ErrorResponse | unknown);
+export type SettleCampaignParticipantError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateCampaignPayoutBatchData = {
     body?: {
@@ -93908,7 +99991,7 @@ export type CreateCampaignPayoutBatchResponse = ({
     };
 });
 
-export type CreateCampaignPayoutBatchError = (ErrorResponse);
+export type CreateCampaignPayoutBatchError = (ErrorResponse | (ErrorResponse | ApiKeyRateLimitError));
 
 export type ListCampaignPayoutBatchesData = {
     path: {
@@ -93928,7 +100011,7 @@ export type ListCampaignPayoutBatchesResponse = ({
     total: number;
 });
 
-export type ListCampaignPayoutBatchesError = (ErrorResponse);
+export type ListCampaignPayoutBatchesError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type PreviewCampaignPayoutBatchData = {
     body: {
@@ -93980,7 +100063,7 @@ export type PreviewCampaignPayoutBatchResponse = ({
     reverseCharge: boolean;
 });
 
-export type PreviewCampaignPayoutBatchError = (ErrorResponse);
+export type PreviewCampaignPayoutBatchError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateCampaignInviteLinkData = {
     path: {
@@ -93995,7 +100078,7 @@ export type CreateCampaignInviteLinkResponse = ({
     inviteUrl: string;
 });
 
-export type CreateCampaignInviteLinkError = (ErrorResponse);
+export type CreateCampaignInviteLinkError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListCampaignSubmissionsData = {
     path: {
@@ -94030,7 +100113,7 @@ export type ListCampaignSubmissionsResponse = ({
     total: number;
 });
 
-export type ListCampaignSubmissionsError = (ErrorResponse);
+export type ListCampaignSubmissionsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetCampaignSubmissionData = {
     path: {
@@ -94049,7 +100132,7 @@ export type GetCampaignSubmissionResponse = ({
     submission: CampaignSubmissionDetail;
 });
 
-export type GetCampaignSubmissionError = (ErrorResponse);
+export type GetCampaignSubmissionError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ApproveCampaignSubmissionData = {
     headers?: {
@@ -94083,7 +100166,7 @@ export type ApproveCampaignSubmissionResponse = ({
     submission: CampaignSubmission;
 });
 
-export type ApproveCampaignSubmissionError = (ErrorResponse | unknown);
+export type ApproveCampaignSubmissionError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RejectCampaignSubmissionData = {
     body: {
@@ -94120,7 +100203,7 @@ export type RejectCampaignSubmissionResponse = ({
     submission: CampaignSubmission;
 });
 
-export type RejectCampaignSubmissionError = (ErrorResponse | unknown);
+export type RejectCampaignSubmissionError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ReopenCampaignSubmissionData = {
     headers?: {
@@ -94154,7 +100237,7 @@ export type ReopenCampaignSubmissionResponse = ({
     submission: CampaignSubmission;
 });
 
-export type ReopenCampaignSubmissionError = (ErrorResponse | unknown);
+export type ReopenCampaignSubmissionError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListCampaignDraftsData = {
     path: {
@@ -94182,7 +100265,7 @@ export type ListCampaignDraftsResponse = ({
     total: number;
 });
 
-export type ListCampaignDraftsError = (ErrorResponse);
+export type ListCampaignDraftsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetCampaignDraftData = {
     path: {
@@ -94205,7 +100288,7 @@ export type GetCampaignDraftResponse = ({
     versions: Array<CampaignDraft>;
 });
 
-export type GetCampaignDraftError = (ErrorResponse);
+export type GetCampaignDraftError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ApproveCampaignDraftData = {
     headers?: {
@@ -94239,7 +100322,7 @@ export type ApproveCampaignDraftResponse = ({
     draft: CampaignDraft;
 });
 
-export type ApproveCampaignDraftError = (ErrorResponse | unknown);
+export type ApproveCampaignDraftError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RequestCampaignDraftRevisionData = {
     body: {
@@ -94286,7 +100369,7 @@ export type RequestCampaignDraftRevisionResponse = ({
     draft: CampaignDraft;
 });
 
-export type RequestCampaignDraftRevisionError = (ErrorResponse | unknown);
+export type RequestCampaignDraftRevisionError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type RejectCampaignDraftData = {
     body: {
@@ -94323,7 +100406,7 @@ export type RejectCampaignDraftResponse = ({
     draft: CampaignDraft;
 });
 
-export type RejectCampaignDraftError = (ErrorResponse | unknown);
+export type RejectCampaignDraftError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListCampaignSamplesData = {
     path: {
@@ -94351,7 +100434,7 @@ export type ListCampaignSamplesResponse = ({
     total: number;
 });
 
-export type ListCampaignSamplesError = (ErrorResponse);
+export type ListCampaignSamplesError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ApproveCampaignSampleData = {
     headers?: {
@@ -94385,7 +100468,7 @@ export type ApproveCampaignSampleResponse = ({
     sample: CampaignSample;
 });
 
-export type ApproveCampaignSampleError = (ErrorResponse | unknown);
+export type ApproveCampaignSampleError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type DeclineCampaignSampleData = {
     body: {
@@ -94425,7 +100508,7 @@ export type DeclineCampaignSampleResponse = ({
     sample: CampaignSample;
 });
 
-export type DeclineCampaignSampleError = (ErrorResponse | unknown);
+export type DeclineCampaignSampleError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ShipCampaignSampleData = {
     /**
@@ -94468,7 +100551,7 @@ export type ShipCampaignSampleResponse = ({
     sample: CampaignSample;
 });
 
-export type ShipCampaignSampleError = (ErrorResponse | unknown);
+export type ShipCampaignSampleError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListCampaignPayablesData = {
     path: {
@@ -94483,7 +100566,7 @@ export type ListCampaignPayablesResponse = ({
     payables: Array<CampaignPayable>;
 });
 
-export type ListCampaignPayablesError = (ErrorResponse);
+export type ListCampaignPayablesError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateCampaignAdjustmentData = {
     body: {
@@ -94521,7 +100604,7 @@ export type CreateCampaignAdjustmentResponse = ({
     entry: CampaignAdjustment;
 });
 
-export type CreateCampaignAdjustmentError = (ErrorResponse | unknown);
+export type CreateCampaignAdjustmentError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListCampaignLedgerData = {
     path: {
@@ -94550,7 +100633,7 @@ export type ListCampaignLedgerResponse = ({
     };
 });
 
-export type ListCampaignLedgerError = (ErrorResponse);
+export type ListCampaignLedgerError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type ListCampaignOrdersData = {
     path: {
@@ -94615,7 +100698,7 @@ export type ListCampaignOrdersResponse = ({
     }>;
 });
 
-export type ListCampaignOrdersError = (ErrorResponse);
+export type ListCampaignOrdersError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetCampaignReportData = {
     path: {
@@ -94630,7 +100713,7 @@ export type GetCampaignReportResponse = ({
     report: CampaignReport;
 });
 
-export type GetCampaignReportError = (ErrorResponse);
+export type GetCampaignReportError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type LaunchCampaignAdsData = {
     body: {
@@ -94726,7 +100809,7 @@ export type LaunchCampaignAdsResponse = ({
     }>;
 });
 
-export type LaunchCampaignAdsError = (ErrorResponse | unknown);
+export type LaunchCampaignAdsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetCampaignAdResultsData = {
     path: {
@@ -94755,4 +100838,4 @@ export type GetCampaignAdResultsResponse = ({
     adResults: CreatorCampaignAdResults;
 });
 
-export type GetCampaignAdResultsError = (ErrorResponse);
+export type GetCampaignAdResultsError = (ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));

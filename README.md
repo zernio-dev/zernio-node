@@ -245,6 +245,7 @@ try {
 | Method | Description |
 |--------|-------------|
 | `posts.listPosts()` | List posts |
+| `posts.bulkDeletePosts()` | Delete posts in bulk |
 | `posts.bulkUploadPosts()` | Bulk upload from CSV |
 | `posts.createPost()` | Create post |
 | `posts.getPost()` | Get post |
@@ -252,6 +253,7 @@ try {
 | `posts.updatePostMetadata()` | Update post metadata |
 | `posts.deletePost()` | Delete post |
 | `posts.editPost()` | Edit published post |
+| `posts.hidePost()` | Hide post |
 | `posts.pinPost()` | Pin post |
 | `posts.retryPost()` | Retry failed post |
 | `posts.reviewPost()` | Approve or reject a post |
@@ -334,8 +336,13 @@ try {
 | `analytics.getAnalytics()` | Get post analytics |
 | `analytics.getAnalyticsDashboard()` | Get an analytics dashboard |
 | `analytics.getAnalyticsDelta()` | Analytics changed since a cursor |
+| `analytics.getAnalyticsShareCard()` | Get a period's shareable stats |
+| `analytics.getAnalyticsShareCardImage()` | Get a period's share card image |
 | `analytics.getBestTimeToPost()` | Get best times to post |
+| `analytics.getCampaignManagerFloodlightReport()` | Get a Campaign Manager 360 Floodlight report |
+| `analytics.getCampaignManagerStandardReport()` | Get a Campaign Manager 360 standard report |
 | `analytics.getContentDecay()` | Get content performance decay |
+| `analytics.getContentFormatBreakdown()` | Get performance by content format |
 | `analytics.getDailyMetrics()` | Get daily aggregated metrics |
 | `analytics.getFacebookDemographics()` | Get Facebook Page demographics |
 | `analytics.getFacebookPageInsights()` | Get Facebook Page insights |
@@ -395,6 +402,9 @@ try {
 | Method | Description |
 |--------|-------------|
 | `webhooks.createWebhookSettings()` | Create webhook |
+| `webhooks.getWebhookDeliveryStats()` | Get delivery stats per webhook |
+| `webhooks.getWebhookLogFacets()` | Count webhook deliveries by status and event |
+| `webhooks.getWebhookLogHistogram()` | Count webhook deliveries over time |
 | `webhooks.getWebhookLogs()` | List webhook delivery logs |
 | `webhooks.getWebhookSettings()` | List webhooks |
 | `webhooks.updateWebhookSettings()` | Update webhook |
@@ -427,17 +437,26 @@ try {
 ### Usage
 | Method | Description |
 |--------|-------------|
+| `usage.getAdsAddonAccess()` | Check Ads add-on access |
+| `usage.getAnalyticsAddonAccess()` | Check Analytics add-on access |
 | `usage.getBilling()` | Account billing snapshot (plan, cycle, balance, caps, status) |
+| `usage.getBillingDetails()` | Get billing details |
 | `usage.getCallsUsage()` | Calling usage and cost |
+| `usage.getInboxAddonAccess()` | Check Inbox add-on access |
 | `usage.getSmsUsage()` | SMS usage (volumes) |
 | `usage.getUsage()` | Usage snapshot (default) or billed-spend metering (with params) |
 | `usage.getUsageStats()` | Get plan and usage snapshot (plan, limits, payment status) |
 | `usage.getXApiPricing()` | Get X API pricing table |
+| `usage.updateAutoUpgrade()` | Turn plan auto-upgrade on or off |
+| `usage.updateBillingDetails()` | Update billing details |
 
 ### Logs
 | Method | Description |
 |--------|-------------|
 | `logs.listLogs()` | List activity logs |
+| `logs.getLogFacets()` | Count activity logs by field value |
+| `logs.getLogHistogram()` | Count activity logs over time |
+| `logs.exportLogs()` | Export activity logs |
 
 ### Connect (OAuth)
 | Method | Description |
@@ -493,6 +512,7 @@ try {
 | `connect.getSubredditRules()` | Get subreddit rules |
 | `connect.getTelegramConnectStatus()` | Generate Telegram code |
 | `connect.getWebflowConnectUrl()` | Get Webflow OAuth URL |
+| `connect.getWechatConnectUrl()` | Get WeChat QR authorization URL |
 | `connect.getWechatIpWhitelist()` | Get WeChat IP whitelist |
 | `connect.getWhatsAppSdkConfig()` | Get Embedded Signup SDK config |
 | `connect.getWixConnectUrl()` | Get Wix site install URL |
@@ -518,23 +538,29 @@ try {
 | `connect.completeTelegramConnect()` | Check Telegram status |
 | `connect.completeWhatsAppPhoneSelection()` | Complete number selection |
 | `connect.configureTikTokAdsBrandIdentity()` | Set TikTok brand identity |
+| `connect.connectAdRollAdsCredentials()` | Connect AdRoll conversions |
 | `connect.connectAds()` | Connect ads for a platform |
 | `connect.connectAppLovinAdsCredentials()` | Connect an AppLovin account (not available yet) |
 | `connect.connectAttentiveCredentials()` | Connect an Attentive company |
 | `connect.connectAwinCredentials()` | Connect an Awin advertiser |
 | `connect.connectBlueskyCredentials()` | Connect Bluesky account |
 | `connect.connectChargebeeCredentials()` | Connect a Chargebee site |
+| `connect.connectCriteoAdsCredentials()` | Connect a Criteo partner |
+| `connect.connectCustomEndpointCredentials()` | Connect a custom endpoint |
 | `connect.connectDiscordChannel()` | Connect a Discord channel |
 | `connect.connectImpactCredentials()` | Connect an Impact program |
 | `connect.connectKlaviyoCredentials()` | Connect a Klaviyo account |
 | `connect.connectLineCredentials()` | Connect LINE Official Account |
 | `connect.connectMailchimpCredentials()` | Connect a Mailchimp account |
+| `connect.connectNextdoorAdsCredentials()` | Connect Nextdoor Ads conversions |
 | `connect.connectOpenAIAdsCredentials()` | Connect an OpenAI Ads account |
 | `connect.connectOutbrainAdsCredentials()` | Connect an Outbrain marketer |
 | `connect.connectPaddleCredentials()` | Connect a Paddle account |
+| `connect.connectQuoraAdsCredentials()` | Connect Quora Ads conversions |
 | `connect.connectShopifyWithToken()` | Connect a Shopify store with a custom-app Admin token |
 | `connect.connectSlackChannel()` | Connect a Slack channel |
 | `connect.connectSnapchatAdsCredentials()` | Connect a Snapchat Ads pixel |
+| `connect.connectSpotifyAdsCredentials()` | Connect Spotify Ads conversions |
 | `connect.connectTaboolaAdsCredentials()` | Connect a Taboola account |
 | `connect.connectTradeDeskAdsCredentials()` | Connect a Trade Desk tracking tag |
 | `connect.connectTradeDeskAdsPartner()` | Connect a Trade Desk partner for ads management |
@@ -622,6 +648,7 @@ try {
 | `adAccounts.listAdvertisableApplications()` | List advertisable apps |
 | `adAccounts.listCustomConversions()` | List custom conversions |
 | `adAccounts.listHighDemandPeriods()` | List high-demand periods |
+| `adAccounts.listManagedAdReviews()` | List the Zernio check of ads |
 | `adAccounts.listMetaBusinesses()` | Businesses list |
 | `adAccounts.listMetaBusinessUsers()` | Business users |
 | `adAccounts.listPageUsers()` | Page users of a business |
@@ -632,18 +659,29 @@ try {
 | `adAccounts.createAdNegativeKeywordList()` | Create a negative keyword list |
 | `adAccounts.createCustomConversion()` | Create custom conversion |
 | `adAccounts.createHighDemandPeriod()` | Schedule a budget increase |
+| `adAccounts.createManagedAdAccountPagePortfolio()` | Create a business portfolio for the Page |
+| `adAccounts.createManagedAdsDocumentUpload()` | Get an upload link for a verification document |
+| `adAccounts.createManagedAdsEnrollment()` | Apply for ad accounts by Zernio |
 | `adAccounts.createValueRuleSet()` | Create a value rule set |
+| `adAccounts.createZernioManagedAdAccount()` | Open an ad account by Zernio |
 | `adAccounts.getAdAccountBilling()` | Get ad account billing |
 | `adAccounts.getAdAccountFinance()` | Ad account finances |
 | `adAccounts.getAdAccountHealth()` | Check an ad account before creating ads |
 | `adAccounts.getAdAccountHierarchy()` | Get manager account hierarchy |
 | `adAccounts.getAdAccountLiveEntities()` | Read an ad account's campaigns and ad sets live |
+| `adAccounts.getAdBudget()` | Get the ad budget of ad accounts by Zernio |
 | `adAccounts.getAdComments()` | List comments on an ad |
 | `adAccounts.getAdNegativeKeywordList()` | Get a negative keyword list |
 | `adAccounts.getAdsActivityLog()` | Ad account change / audit log |
+| `adAccounts.getAdSpendStatement()` | Get the ad spend statement |
 | `adAccounts.getDsaDefaults()` | Get ad account DSA defaults |
 | `adAccounts.getDsaRecommendations()` | Get DSA recommendations |
 | `adAccounts.getIosFourteenCampaignLimits()` | Get iOS 14 campaign limits |
+| `adAccounts.getManagedAdAccountPage()` | Get the Page step of a Meta ad account by Zernio |
+| `adAccounts.getManagedAdsCapabilities()` | What ad accounts by Zernio cannot run |
+| `adAccounts.getManagedAdsEnrollment()` | Get the application for ad accounts by Zernio |
+| `adAccounts.getManagedAppAuthorization()` | Check a Meta app's authorization of an ad account by Zernio |
+| `adAccounts.getManagedMerchantCenter()` | Get the Merchant Center of a Google ad account by Zernio |
 | `adAccounts.getValueRuleSet()` | Read a value rule set |
 | `adAccounts.updateAccountCallAssets()` | Update account call assets |
 | `adAccounts.updateAccountCallouts()` | Update account callouts |
@@ -653,6 +691,7 @@ try {
 | `adAccounts.updateAdAccountManagerLink()` | Accept, decline, cancel or end a manager link |
 | `adAccounts.updateAdLabel()` | Update a Google Ads label |
 | `adAccounts.updateAdNegativeKeywordList()` | Rename a negative keyword list |
+| `adAccounts.updateManagedAdsEnrollment()` | Add verification details to the application |
 | `adAccounts.updateValueRuleSet()` | Replace a value rule set |
 | `adAccounts.deleteAdComment()` | Delete an ad comment |
 | `adAccounts.deleteAdNegativeKeywordList()` | Delete a negative keyword list |
@@ -661,14 +700,26 @@ try {
 | `adAccounts.addAccountCallouts()` | Add account callouts |
 | `adAccounts.addAccountSitelinks()` | Add account sitelinks |
 | `adAccounts.addAccountStructuredSnippets()` | Add account snippets |
+| `adAccounts.askManagedAdsOwner()` | Ask an owner to finish the application |
 | `adAccounts.assignAdAccountUser()` | Assign a user to an ad account |
 | `adAccounts.assignPageUser()` | Assign a user to a Page |
 | `adAccounts.attachAdLabel()` | Attach a Google Ads label |
+| `adAccounts.changeManagedAdsContactEmail()` | Change the application's contact email |
+| `adAccounts.checkManagedAdAccountPage()` | Re-check the Page step now |
+| `adAccounts.checkManagedMerchantCenter()` | Check the Merchant Center website now |
+| `adAccounts.closeManagedAdAccount()` | Close an ad account by Zernio |
+| `adAccounts.connectManagedAdAccountConversions()` | Connect conversion tracking to an ad account by Zernio |
+| `adAccounts.connectManagedAdAccountPage()` | Connect a Page to a Meta ad account by Zernio |
 | `adAccounts.detachAdLabel()` | Detach a Google Ads label |
+| `adAccounts.disputeManagedAdReview()` | Ask a person to review an ad |
 | `adAccounts.editAdNegativeKeywordListKeywords()` | Add or remove negative list keywords |
 | `adAccounts.hideAdComment()` | Hide or unhide an ad comment |
 | `adAccounts.inviteAdAccountToManager()` | Invite a client account to a manager |
 | `adAccounts.inviteAdAccountUser()` | Invite a user to an ad account by email |
+| `adAccounts.keepManagedAdAccount()` | Keep an unused ad account by Zernio |
+| `adAccounts.pauseManagedAdAccount()` | Pause an ad account by Zernio |
+| `adAccounts.prefillManagedAdsEnrollment()` | Look up the business in a public registry |
+| `adAccounts.recheckManagedAdReview()` | Ask for a recheck of a paused ad |
 | `adAccounts.removeAccountCallAsset()` | Remove account call asset |
 | `adAccounts.removeAccountCallout()` | Remove account callout |
 | `adAccounts.removeAccountSitelink()` | Remove account sitelink |
@@ -678,8 +729,14 @@ try {
 | `adAccounts.removePageUser()` | Remove a user from a Page |
 | `adAccounts.replaceAdNegativeKeywordListKeywords()` | Replace negative list keywords |
 | `adAccounts.replyToAdComment()` | Reply to an ad comment |
+| `adAccounts.resendManagedAdsVerification()` | Resend the contact email code |
+| `adAccounts.resumeManagedAdAccount()` | Resume an ad account by Zernio |
 | `adAccounts.revokeAdAccountUserInvitation()` | Revoke a user access invitation |
+| `adAccounts.setManagedAdAccountMonthlyCap()` | Set the monthly cap of an ad account by Zernio |
 | `adAccounts.setUpAdAccountBilling()` | Set up ad account billing (monthly invoicing) |
+| `adAccounts.startManagedMerchantCenter()` | Set up Merchant Center for a Google ad account by Zernio |
+| `adAccounts.stopManagedAdAccountSpend()` | Stop all ad spend on an ad account by Zernio |
+| `adAccounts.verifyManagedAdsContactEmail()` | Confirm the application's contact email |
 | `adAccounts.withdrawAdAccountUserInvitationApproval()` | Withdraw an invitation awaiting multi-party approval |
 
 ### Ad Audiences
@@ -880,6 +937,7 @@ try {
 ### Automations
 | Method | Description |
 |--------|-------------|
+| `automations.listAiProviderKeys()` | List AI provider keys |
 | `automations.listAutomationActions()` | List automation actions |
 | `automations.listAutomationApprovals()` | List an automation's approval requests |
 | `automations.listAutomationChecks()` | List an automation's checks |
@@ -897,10 +955,12 @@ try {
 | `automations.getAutomationTestSample()` | Get a sample test body for an automation |
 | `automations.getSharedAutomationTemplate()` | Get a shared automation template |
 | `automations.getZernioAutomationTemplate()` | Get a Zernio automation template |
+| `automations.updateAiProviderFallback()` | Let members use the workspace's AI keys |
 | `automations.updateAutomation()` | Edit an automation |
 | `automations.updateAutomationAdAccountControls()` | Update one ad account's controls |
 | `automations.updateAutomationControls()` | Turn every ad automation off or on |
 | `automations.updateAutomationTemplate()` | Update an automation template |
+| `automations.deleteAiProviderKey()` | Remove an AI provider key |
 | `automations.deleteAutomation()` | Delete an automation |
 | `automations.deleteAutomationTemplate()` | Delete an automation template |
 | `automations.activateAutomation()` | Turn an automation on |
@@ -914,6 +974,7 @@ try {
 | `automations.previewAutomation()` | Preview a saved automation |
 | `automations.previewAutomationDraft()` | Preview an unsaved automation |
 | `automations.rejectAutomationApproval()` | Reject an approval request |
+| `automations.setAiProviderKey()` | Set an AI provider key |
 | `automations.takeOverAutomation()` | Take over an automation |
 | `automations.testAutomation()` | Test an automation on a sample event |
 
@@ -1058,7 +1119,9 @@ try {
 | `commentAutomations.listCommentAutomations()` | List comment-to-DM automations |
 | `commentAutomations.createCommentAutomation()` | Create comment-to-DM automation |
 | `commentAutomations.getCommentAutomation()` | Get automation details |
+| `commentAutomations.getCommentLinkTracking()` | Get comment-to-DM link tracking |
 | `commentAutomations.updateCommentAutomation()` | Update automation settings |
+| `commentAutomations.updateCommentLinkTracking()` | Turn comment-to-DM link tracking on or off |
 | `commentAutomations.deleteCommentAutomation()` | Delete automation |
 
 ### Comments (Inbox)
@@ -1219,7 +1282,12 @@ try {
 | `conversions.listEventNames()` | List stored event names |
 | `conversions.listEvents()` | List stored events |
 | `conversions.listForwardingRules()` | List forwarding rules |
+| `conversions.listTagManagerContainers()` | List Google Tag Manager containers |
+| `conversions.listTrackingSiteAdAccounts()` | List a profile's ad accounts that can receive conversions |
+| `conversions.listTrackingSiteAdClicks()` | List a tracking site's ad clicks by platform |
+| `conversions.listTrackingSiteRecentHits()` | List a tracking site's latest hits |
 | `conversions.listTrackingSites()` | List tracking sites |
+| `conversions.listTrackingSiteSeenEvents()` | List unmapped events seen on a tracking site |
 | `conversions.createAdConversionDestination()` | Create a conversion destination |
 | `conversions.createAdCustomConversion()` | Create custom conversion |
 | `conversions.createConversionAction()` | Create conversion action |
@@ -1242,6 +1310,7 @@ try {
 | `conversions.getLtvCohorts()` | Get buyer cohorts by first purchase month and first channel |
 | `conversions.getSurveyAnswers()` | Get post-purchase survey answers |
 | `conversions.getTrackingSite()` | Get a tracking site |
+| `conversions.getTrackingSiteDnsSetup()` | Get a one-click DNS setup link for a tracking site |
 | `conversions.updateAdConversionDestination()` | Update a conversion destination |
 | `conversions.updateAdConversionGoals()` | Update account conversion goals |
 | `conversions.updateConversionAction()` | Update a conversion action's settings |
@@ -1257,16 +1326,22 @@ try {
 | `conversions.addAdConversionAssociations()` | Associate campaigns |
 | `conversions.addConversionAssociations()` | Associate campaigns |
 | `conversions.adjustConversions()` | Adjust uploaded conversions |
+| `conversions.checkTrackingSiteHostname()` | Check a tracking site's custom subdomain now |
 | `conversions.checkTrackingSiteProxy()` | Check a tracking site's own-domain path |
 | `conversions.checkTrackingSiteTag()` | Check the tag on a tracking site's homepage |
+| `conversions.installTrackingSiteWithTagManager()` | Install a tracking site's tag through Google Tag Manager |
+| `conversions.linkTrackingSiteAdAccount()` | Send a profile's conversions to an ad account |
 | `conversions.removeAdConversionAssociations()` | Remove associated campaigns |
 | `conversions.removeConversionAssociations()` | Remove associated campaigns |
 | `conversions.removeCustomConversionGoal()` | Remove a custom conversion goal |
 | `conversions.restateEvent()` | Change a stored event's value |
 | `conversions.retractEvent()` | Retract a stored event |
+| `conversions.retryTrackingSiteInstall()` | Retry a tracking site's tag install |
 | `conversions.rotateTrackingSiteKey()` | Rotate a tracking site's key |
 | `conversions.sendConversions()` | Send conversion events to one destination (legacy) |
 | `conversions.sendEvents()` | Send events to every destination |
+| `conversions.sendTrackingSiteInstallEmail()` | Email a tracking site's install line |
+| `conversions.testCustomEndpoint()` | Send a test event to a custom endpoint |
 
 ### Creator Campaigns
 | Method | Description |
@@ -1606,6 +1681,7 @@ try {
 ### Messaging Ads
 | Method | Description |
 |--------|-------------|
+| `messagingAds.listAdPresets()` | List ad presets |
 | `messagingAds.createCallAd()` | Create Click-to-Call ad |
 | `messagingAds.createCtwaAd()` | Create CTWA ad (deprecated) |
 | `messagingAds.createMessagingAd()` | Create messaging ad |
@@ -1626,6 +1702,15 @@ try {
 | `metrics.queryGoogleAnalytics()` | Run a GA4 standard or realtime report on one property |
 | `metrics.queryMetaAds()` | Run a Meta Marketing API insights query on one ad account |
 | `metrics.queryTikTokAds()` | Run a TikTok Marketing API report on one advertiser |
+
+### OAuth Server
+| Method | Description |
+|--------|-------------|
+| `oauthServer.getOAuthUserInfo()` | Get the signed-in user |
+| `oauthServer.deleteOAuthClient()` | Delete an OAuth client |
+| `oauthServer.exchangeOAuthToken()` | Exchange a code or refresh token |
+| `oauthServer.registerOAuthClient()` | Register an OAuth client |
+| `oauthServer.revokeOAuthToken()` | Revoke a token |
 
 ### Phone Numbers
 | Method | Description |
@@ -1819,13 +1904,17 @@ try {
 | Method | Description |
 |--------|-------------|
 | `treasury.listPayees()` | List payees |
+| `treasury.listPaymentMethods()` | List saved cards |
 | `treasury.listTopups()` | List top-ups |
 | `treasury.listTransfers()` | List transfers |
+| `treasury.createHostedTopup()` | Add funds on a hosted payment page |
 | `treasury.createPayeeOnboardingLink()` | Create a payee onboarding link |
+| `treasury.createPaymentMethodSetupLink()` | Get a link to add a card |
 | `treasury.createTopup()` | Add funds |
 | `treasury.createTransfer()` | Create a transfer (removed) |
 | `treasury.getAutoRecharge()` | Get auto top-up settings |
 | `treasury.getBalance()` | Get balance |
+| `treasury.getPaymentMethodSetupLink()` | Get where a card link stands |
 | `treasury.getPayoutBatch()` | Get a payout batch |
 | `treasury.getTopupInvoice()` | Get a top-up invoice |
 | `treasury.getTopupReceipt()` | Get a top-up receipt |

@@ -433,6 +433,16 @@ describe('Endpoint Methods', () => {
       expect(client.analytics.inspectGoogleSearchConsoleUrl).toBeTypeOf('function');
     });
 
+    it('should have getCampaignManagerStandardReport method', () => {
+      expect(client.analytics.getCampaignManagerStandardReport).toBeDefined();
+      expect(client.analytics.getCampaignManagerStandardReport).toBeTypeOf('function');
+    });
+
+    it('should have getCampaignManagerFloodlightReport method', () => {
+      expect(client.analytics.getCampaignManagerFloodlightReport).toBeDefined();
+      expect(client.analytics.getCampaignManagerFloodlightReport).toBeTypeOf('function');
+    });
+
     it('should have openTrackingWindow method', () => {
       expect(client.analytics.openTrackingWindow).toBeDefined();
       expect(client.analytics.openTrackingWindow).toBeTypeOf('function');
@@ -476,6 +486,21 @@ describe('Endpoint Methods', () => {
     it('should have getGoogleBusinessSearchKeywords method', () => {
       expect(client.analytics.getGoogleBusinessSearchKeywords).toBeDefined();
       expect(client.analytics.getGoogleBusinessSearchKeywords).toBeTypeOf('function');
+    });
+
+    it('should have getContentFormatBreakdown method', () => {
+      expect(client.analytics.getContentFormatBreakdown).toBeDefined();
+      expect(client.analytics.getContentFormatBreakdown).toBeTypeOf('function');
+    });
+
+    it('should have getAnalyticsShareCard method', () => {
+      expect(client.analytics.getAnalyticsShareCard).toBeDefined();
+      expect(client.analytics.getAnalyticsShareCard).toBeTypeOf('function');
+    });
+
+    it('should have getAnalyticsShareCardImage method', () => {
+      expect(client.analytics.getAnalyticsShareCardImage).toBeDefined();
+      expect(client.analytics.getAnalyticsShareCardImage).toBeTypeOf('function');
     });
 
     it('should have listExternalPosts method', () => {
@@ -814,6 +839,11 @@ describe('Endpoint Methods', () => {
       expect(client.connect.connectChargebeeCredentials).toBeTypeOf('function');
     });
 
+    it('should have connectCustomEndpointCredentials method', () => {
+      expect(client.connect.connectCustomEndpointCredentials).toBeDefined();
+      expect(client.connect.connectCustomEndpointCredentials).toBeTypeOf('function');
+    });
+
     it('should have connectAttentiveCredentials method', () => {
       expect(client.connect.connectAttentiveCredentials).toBeDefined();
       expect(client.connect.connectAttentiveCredentials).toBeTypeOf('function');
@@ -847,6 +877,31 @@ describe('Endpoint Methods', () => {
     it('should have connectOutbrainAdsCredentials method', () => {
       expect(client.connect.connectOutbrainAdsCredentials).toBeDefined();
       expect(client.connect.connectOutbrainAdsCredentials).toBeTypeOf('function');
+    });
+
+    it('should have connectCriteoAdsCredentials method', () => {
+      expect(client.connect.connectCriteoAdsCredentials).toBeDefined();
+      expect(client.connect.connectCriteoAdsCredentials).toBeTypeOf('function');
+    });
+
+    it('should have connectSpotifyAdsCredentials method', () => {
+      expect(client.connect.connectSpotifyAdsCredentials).toBeDefined();
+      expect(client.connect.connectSpotifyAdsCredentials).toBeTypeOf('function');
+    });
+
+    it('should have connectQuoraAdsCredentials method', () => {
+      expect(client.connect.connectQuoraAdsCredentials).toBeDefined();
+      expect(client.connect.connectQuoraAdsCredentials).toBeTypeOf('function');
+    });
+
+    it('should have connectNextdoorAdsCredentials method', () => {
+      expect(client.connect.connectNextdoorAdsCredentials).toBeDefined();
+      expect(client.connect.connectNextdoorAdsCredentials).toBeTypeOf('function');
+    });
+
+    it('should have connectAdRollAdsCredentials method', () => {
+      expect(client.connect.connectAdRollAdsCredentials).toBeDefined();
+      expect(client.connect.connectAdRollAdsCredentials).toBeTypeOf('function');
     });
 
     it('should have connectWhopAdsCredentials method', () => {
@@ -897,6 +952,11 @@ describe('Endpoint Methods', () => {
     it('should have connectLineCredentials method', () => {
       expect(client.connect.connectLineCredentials).toBeDefined();
       expect(client.connect.connectLineCredentials).toBeTypeOf('function');
+    });
+
+    it('should have getWechatConnectUrl method', () => {
+      expect(client.connect.getWechatConnectUrl).toBeDefined();
+      expect(client.connect.getWechatConnectUrl).toBeTypeOf('function');
     });
 
     it('should have connectWechatCredentials method', () => {
@@ -1181,6 +1241,21 @@ describe('Endpoint Methods', () => {
   });
 
   describe('logs', () => {
+    it('should have exportLogs method', () => {
+      expect(client.logs.exportLogs).toBeDefined();
+      expect(client.logs.exportLogs).toBeTypeOf('function');
+    });
+
+    it('should have getLogFacets method', () => {
+      expect(client.logs.getLogFacets).toBeDefined();
+      expect(client.logs.getLogFacets).toBeTypeOf('function');
+    });
+
+    it('should have getLogHistogram method', () => {
+      expect(client.logs.getLogHistogram).toBeDefined();
+      expect(client.logs.getLogHistogram).toBeTypeOf('function');
+    });
+
     it('should have listLogs method', () => {
       expect(client.logs.listLogs).toBeDefined();
       expect(client.logs.listLogs).toBeTypeOf('function');
@@ -1230,6 +1305,16 @@ describe('Endpoint Methods', () => {
     it('should have bulkUploadPosts method', () => {
       expect(client.posts.bulkUploadPosts).toBeDefined();
       expect(client.posts.bulkUploadPosts).toBeTypeOf('function');
+    });
+
+    it('should have bulkDeletePosts method', () => {
+      expect(client.posts.bulkDeletePosts).toBeDefined();
+      expect(client.posts.bulkDeletePosts).toBeTypeOf('function');
+    });
+
+    it('should have hidePost method', () => {
+      expect(client.posts.hidePost).toBeDefined();
+      expect(client.posts.hidePost).toBeTypeOf('function');
     });
 
     it('should have retryPost method', () => {
@@ -1364,6 +1449,16 @@ describe('Endpoint Methods', () => {
       expect(client.usage.getBilling).toBeTypeOf('function');
     });
 
+    it('should have getBillingDetails method', () => {
+      expect(client.usage.getBillingDetails).toBeDefined();
+      expect(client.usage.getBillingDetails).toBeTypeOf('function');
+    });
+
+    it('should have updateBillingDetails method', () => {
+      expect(client.usage.updateBillingDetails).toBeDefined();
+      expect(client.usage.updateBillingDetails).toBeTypeOf('function');
+    });
+
     it('should have getXApiPricing method', () => {
       expect(client.usage.getXApiPricing).toBeDefined();
       expect(client.usage.getXApiPricing).toBeTypeOf('function');
@@ -1387,6 +1482,26 @@ describe('Endpoint Methods', () => {
     it('should have getSmsUsage method', () => {
       expect(client.usage.getSmsUsage).toBeDefined();
       expect(client.usage.getSmsUsage).toBeTypeOf('function');
+    });
+
+    it('should have getAnalyticsAddonAccess method', () => {
+      expect(client.usage.getAnalyticsAddonAccess).toBeDefined();
+      expect(client.usage.getAnalyticsAddonAccess).toBeTypeOf('function');
+    });
+
+    it('should have getInboxAddonAccess method', () => {
+      expect(client.usage.getInboxAddonAccess).toBeDefined();
+      expect(client.usage.getInboxAddonAccess).toBeTypeOf('function');
+    });
+
+    it('should have getAdsAddonAccess method', () => {
+      expect(client.usage.getAdsAddonAccess).toBeDefined();
+      expect(client.usage.getAdsAddonAccess).toBeTypeOf('function');
+    });
+
+    it('should have updateAutoUpgrade method', () => {
+      expect(client.usage.updateAutoUpgrade).toBeDefined();
+      expect(client.usage.updateAutoUpgrade).toBeTypeOf('function');
     });
 
   });
@@ -1448,6 +1563,21 @@ describe('Endpoint Methods', () => {
     it('should have testWebhook method', () => {
       expect(client.webhooks.testWebhook).toBeDefined();
       expect(client.webhooks.testWebhook).toBeTypeOf('function');
+    });
+
+    it('should have getWebhookLogFacets method', () => {
+      expect(client.webhooks.getWebhookLogFacets).toBeDefined();
+      expect(client.webhooks.getWebhookLogFacets).toBeTypeOf('function');
+    });
+
+    it('should have getWebhookLogHistogram method', () => {
+      expect(client.webhooks.getWebhookLogHistogram).toBeDefined();
+      expect(client.webhooks.getWebhookLogHistogram).toBeTypeOf('function');
+    });
+
+    it('should have getWebhookDeliveryStats method', () => {
+      expect(client.webhooks.getWebhookDeliveryStats).toBeDefined();
+      expect(client.webhooks.getWebhookDeliveryStats).toBeTypeOf('function');
     });
 
   });
