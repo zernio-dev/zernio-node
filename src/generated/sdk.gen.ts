@@ -24085,7 +24085,7 @@ export const listEvents = <ThrowOnError extends boolean = false>(options?: Optio
 
 /**
  * Send events to every destination
- * The recommended way to send conversions. Sends conversion events once and forwards them to every ad platform destination saved for the profile (see `POST /v1/events/forwarding-rules`), or to the `destinations` given in the request.
+ * The recommended way to send conversions. Sends conversion events once and forwards them to every destination saved for the profile, ad platforms, CRMs and email, affiliate or custom endpoints alike (see `POST /v1/events/forwarding-rules`), or to the `destinations` given in the request.
  *
  * Ads access is included on usage-based plans; legacy plans need the Ads add-on.
  *
@@ -24100,7 +24100,7 @@ export const listEvents = <ThrowOnError extends boolean = false>(options?: Optio
  * Send each visitor's consent on the event (`events[].consent`) or for the whole request (`consent`), as Google Consent Mode's four signals. Zernio applies it per destination for visitors in the EEA, the UK and Switzerland, read from `user.country` (website events use the visitor's country):
  *
  * - A signal left out counts as `DENIED`. Zernio has no setting to change this.
- * - Meta, LinkedIn, TikTok, Pinterest, Reddit, X, Snapchat, Microsoft, OpenAI and AppLovin get the event only with `adUserData: GRANTED` and neither `adStorage` nor `adPersonalization` `DENIED`.
+ * - Every destination other than Google Ads and Google Analytics (Meta, LinkedIn, TikTok, Pinterest, Reddit, X, Snapchat, Microsoft, OpenAI, AppLovin, and the CRM, email, affiliate and custom-endpoint destinations such as HubSpot, Salesforce, Klaviyo and Mailchimp) gets the event only with `adUserData: GRANTED` and neither `adStorage` nor `adPersonalization` `DENIED`.
  * - Google Ads gets every event with `adUserData` and `adPersonalization` set, a missing one as `DENIED`. Google decides what it can use.
  * - Google Analytics gets the event only with `analyticsStorage: GRANTED`, with the same ad signals.
  * - An event left out is reported on its destination as `drops` (with `consent_denied` or `consent_missing`), as `dropped` on `GET /v1/events/{eventId}`, and counted in `GET /v1/events/overview`. It is still stored and counted in your results.
