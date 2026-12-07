@@ -12990,7 +12990,7 @@ export const getWhatsAppLibraryTemplate = <ThrowOnError extends boolean = false>
  * List the catalogs linked to a WhatsApp number
  * Lists the Meta Commerce catalogs connected to the number's WhatsApp Business Account.
  *
- * Pass `catalogAccountId`. The WhatsApp connection's own (embedded signup) token answers an empty list even when a catalog is linked; only a Meta login with catalog_management sees the link.
+ * Pass `catalogAccountId`. The WhatsApp connection's own (embedded signup) token answers an empty list even when a catalog is linked; only a Meta login with catalog_management sees the link, and catalog_management is pending Meta App Review, so your connections do not hold it yet.
  *
  * A linked catalog is what product, product_list and catalog_message interactive messages sell from (see POST /v1/inbox/conversations/{conversationId}/messages). It is also what customers browse in the WhatsApp app.
  *
@@ -13006,7 +13006,9 @@ export const listWhatsAppCatalogs = <ThrowOnError extends boolean = false>(optio
 
 /**
  * Link a catalog to a WhatsApp number
- * Connects a Meta Commerce catalog (owned by the same business portfolio as the WhatsApp Business Account) to the number's WABA. The WhatsApp connection's own token cannot do this, so pass `catalogAccountId` naming a facebook, instagram or metaads account whose Meta login carries catalog_management.
+ * Connects a Meta Commerce catalog (owned by the same business portfolio as the WhatsApp Business Account) to the number's WABA. The WhatsApp connection's own token cannot do this, so it needs `catalogAccountId` naming a facebook, instagram or metaads account whose Meta login carries catalog_management.
+ *
+ * catalog_management is pending Meta App Review, so your connections do not hold it yet.
  */
 export const linkWhatsAppCatalog = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<LinkWhatsAppCatalogData, ThrowOnError>) => {
     return (options?.client ?? client).post<LinkWhatsAppCatalogResponse, LinkWhatsAppCatalogError, ThrowOnError>({
@@ -15053,7 +15055,7 @@ export const sendWhatsAppFlowMessage = <ThrowOnError extends boolean = false>(op
  *
  * Scope to a single flow with `flowId`. It matches responses whose flow_token carries the `<flowId>:` prefix that Zernio stamps on auto-generated tokens at send time.
  *
- * Responses sent with a custom integrator-supplied flow_token are not attributed to a flow.
+ * A custom integrator-supplied flow_token is attributed only when it starts with the same `<flowId>:` prefix.
  *
  */
 export const listWhatsAppFlowResponses = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<ListWhatsAppFlowResponsesData, ThrowOnError>) => {
@@ -23116,9 +23118,9 @@ export const getLinkedInSupplyForecast = <ThrowOnError extends boolean = false>(
  *
  * ### Permission
  *
- * Listing catalogs needs catalog_management on the Meta login. The permission is pending Meta App Review and is not requested on connect yet.
+ * Listing catalogs needs catalog_management on the Meta login. The permission is pending Meta App Review: until it is approved, Meta grants it only to people with a role on Zernio's Meta app.
  *
- * So most logins get the 403 below (Meta's code 100 "This application has not been approved to use this api"). Pass catalogAccountId naming a facebook, instagram or metaads connection whose Meta login already holds it.
+ * So your connections get the 403 below (Meta's code 100 "This application has not been approved to use this api"), and neither reconnecting nor passing catalogAccountId changes that.
  *
  * Creating a catalog_sales ad from a known product set ID does not need it (see promotedObject.productSetId on POST /v1/ads/create).
  *
@@ -27232,7 +27234,7 @@ export const updateProduct = <ThrowOnError extends boolean = false>(options: Opt
 
 /**
  * Get a store
- * Returns the connected store with its currency, country and the `capabilities` it supports, so an integration can tell up front which Commerce operations the store serves.
+ * Returns the connected store with its currency, country, time zone and the `capabilities` it supports, so an integration can tell up front which Commerce operations the store serves.
  *
  * ### Shopify permissions
  *
@@ -28247,7 +28249,7 @@ export const listCommerceCatalogSyncs = <ThrowOnError extends boolean = false>(o
  *
  * ### Catalog account
  *
- * `catalogAccountId` is a connected facebook, instagram or metaads account whose Meta login can manage the catalog (the catalog_management permission). Find catalogs with `GET /v1/ads/catalogs`.
+ * `catalogAccountId` is a connected facebook, instagram or metaads account whose Meta login can manage the catalog (the catalog_management permission). catalog_management is pending Meta App Review, so your connections do not hold it yet. Find catalogs with `GET /v1/ads/catalogs`.
  *
  */
 export const createCommerceCatalogSync = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<CreateCommerceCatalogSyncData, ThrowOnError>) => {

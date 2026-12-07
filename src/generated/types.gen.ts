@@ -9947,6 +9947,10 @@ export type CommerceStore = {
      * ISO 3166-1 alpha-2 country of the store.
      */
     country: (string) | null;
+    /**
+     * IANA time zone of the store, e.g. America/New_York. WooCommerce: null when the site is set to a UTC offset instead of a city, or the connected user cannot read WordPress settings.
+     */
+    timezone: (string) | null;
     capabilities: Array<CommerceCapability>;
     /**
      * Capabilities the platform supports that this store has not granted yet.
@@ -21345,7 +21349,7 @@ export type ParameterCatalogId = string;
 export type ParameterCatalogProductId = string;
 
 /**
- * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own
+ * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet
  */
 export type ParameterCatalogTokenAccountId = string;
 
@@ -66166,7 +66170,7 @@ export type ListWhatsAppCatalogsData = {
          */
         accountId: string;
         /**
-         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own
+         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet
          */
         catalogAccountId?: string;
     };
@@ -66216,7 +66220,7 @@ export type UnlinkWhatsAppCatalogData = {
          */
         accountId: string;
         /**
-         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own
+         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet
          */
         catalogAccountId?: string;
         /**
@@ -66241,7 +66245,7 @@ export type GetWhatsAppCommerceSettingsData = {
          */
         accountId: string;
         /**
-         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own
+         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet
          */
         catalogAccountId?: string;
     };
@@ -85146,6 +85150,22 @@ export type GetAdBudgetResponse = ({
          */
         owedExplanation: (string) | null;
         /**
+         * The whole balance, as Billing shows it: balanceCents plus promo and bonus credit, less usage not posted yet. Absent before billing is set up.
+         */
+        totalBalanceCents?: number;
+        /**
+         * Promo and bonus credit in totalBalanceCents. Ad spend never uses it; only balanceCents pays ads. 0 when there is none.
+         */
+        creditCents?: number;
+        /**
+         * True for a Zernio internal-testing workspace, whose ads are not paid from the balance.
+         */
+        internalBilling?: boolean;
+        /**
+         * Whether these ad accounts by Zernio have spent anything yet. False for new accounts with no spend.
+         */
+        adsEverSpent?: boolean;
+        /**
          * Only while owedCents is above 0 (absent otherwise): how much of what is owed is ad spend and how much other usage. Counts the latest charges back to when the balance was last at or above $0. The two parts add up to owedCents.
          */
         negativeBreakdown?: {
@@ -89518,7 +89538,7 @@ export type ListAdCatalogsData = {
          */
         businessId?: string;
         /**
-         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token is used instead of the account's own (needed for WhatsApp connections, whose token cannot manage catalogs).
+         * A facebook, instagram or metaads account whose token is used instead of the account's own (needed for WhatsApp connections, whose token cannot manage catalogs). It works only when its Meta login carries catalog_management, and catalog_management is pending Meta App Review, so your connections do not hold it yet.
          */
         catalogAccountId?: string;
     };
@@ -89576,7 +89596,7 @@ export type GetAdCatalogData = {
          */
         accountId: string;
         /**
-         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own
+         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet
          */
         catalogAccountId?: string;
     };
@@ -89603,7 +89623,7 @@ export type DeleteAdCatalogData = {
          */
         accountId: string;
         /**
-         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own
+         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet
          */
         catalogAccountId?: string;
     };
@@ -89635,7 +89655,7 @@ export type ListAdCatalogProductsData = {
          */
         after?: string;
         /**
-         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own
+         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet
          */
         catalogAccountId?: string;
         limit?: number;
@@ -89724,7 +89744,7 @@ export type GetAdCatalogBatchData = {
          */
         accountId: string;
         /**
-         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own
+         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet
          */
         catalogAccountId?: string;
     };
@@ -89766,7 +89786,7 @@ export type GetAdCatalogProductData = {
          */
         accountId: string;
         /**
-         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own
+         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet
          */
         catalogAccountId?: string;
     };
@@ -89823,7 +89843,7 @@ export type DeleteAdCatalogProductData = {
          */
         accountId: string;
         /**
-         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own
+         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet
          */
         catalogAccountId?: string;
     };
@@ -89851,7 +89871,7 @@ export type ListAdCatalogFeedsData = {
          */
         accountId: string;
         /**
-         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own
+         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet
          */
         catalogAccountId?: string;
     };
@@ -89907,7 +89927,7 @@ export type ListAdCatalogFeedUploadsData = {
          */
         accountId: string;
         /**
-         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own
+         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet
          */
         catalogAccountId?: string;
     };
@@ -89959,7 +89979,7 @@ export type ListAdCatalogProductSetsData = {
          */
         accountId: string;
         /**
-         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own
+         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet
          */
         catalogAccountId?: string;
     };
@@ -90045,7 +90065,7 @@ export type DeleteAdCatalogProductSetData = {
          */
         accountId: string;
         /**
-         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own
+         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet
          */
         catalogAccountId?: string;
     };
