@@ -11560,6 +11560,12 @@ export type TeamWebhookDelivery = {
     webhookName: string | null;
 };
 
+export type LogBucket = {
+    startsAt: string;
+    logs: number;
+    failed: number;
+};
+
 export type VerifiedKey = {
     key: {
         id: string;
@@ -116999,8 +117005,6 @@ export type ListLogsData = {
         excludePlatform?: string;
         accountId?: string;
         profileId?: string;
-        postId?: string;
-        requestId?: string;
         apiKeyId?: string;
         errorMessage?: string;
         statusCode?: number;
@@ -117008,8 +117012,10 @@ export type ListLogsData = {
          * A route with its id segments as `{id}`, e.g. `GET /v1/inbox/conversations/{id}/messages`.
          */
         route?: string;
-        search?: string;
         includeReadReceipts?: boolean;
+        postId?: string;
+        requestId?: string;
+        search?: string;
         include?: string;
     };
     url: '/logs';
@@ -117283,6 +117289,146 @@ export type ListPostLogsResponses = {
 };
 
 export type ListPostLogsResponse = ListPostLogsResponses[keyof ListPostLogsResponses];
+
+export type GetLogTimeseriesData = {
+    body?: never;
+    path?: never;
+    query: {
+        /**
+         * Defaults to 24 hours before toDate.
+         */
+        fromDate?: string;
+        /**
+         * Exclusive. Defaults to now.
+         */
+        toDate?: string;
+        /**
+         * Bucket size in seconds, 60 to 86400.
+         */
+        bucketSeconds?: number;
+        /**
+         * One or more of publishing, connections, messaging, workflow_event, api_request, automation, comma separated.
+         */
+        type: string;
+        /**
+         * One or more statuses, comma separated.
+         */
+        status?: string;
+        /**
+         * One or more statuses to leave out; ignored when status is set, comma separated.
+         */
+        excludeStatus?: string;
+        /**
+         * One or more platforms, comma separated.
+         */
+        platform?: string;
+        /**
+         * One or more platforms to leave out; ignored when platform is set, comma separated.
+         */
+        excludePlatform?: string;
+        accountId?: string;
+        profileId?: string;
+        apiKeyId?: string;
+        errorMessage?: string;
+        statusCode?: number;
+        /**
+         * A route with its id segments as `{id}`, e.g. `GET /v1/inbox/conversations/{id}/messages`.
+         */
+        route?: string;
+        includeReadReceipts?: boolean;
+    };
+    url: '/metrics/logs/timeseries';
+};
+
+export type GetLogTimeseriesErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `platform_api_error`, `profile_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `platform_api_error`, `query_too_large`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type GetLogTimeseriesError = GetLogTimeseriesErrors[keyof GetLogTimeseriesErrors];
+
+export type GetLogTimeseriesResponses = {
+    /**
+     * Success
+     */
+    200: {
+        data: Array<LogBucket>;
+        meta: {
+            entity: 'logs';
+            fromDate: string;
+            toDate: string;
+            bucketSeconds: number;
+        };
+    };
+};
+
+export type GetLogTimeseriesResponse = GetLogTimeseriesResponses[keyof GetLogTimeseriesResponses];
 
 export type VerifyAuthData = {
     body?: never;
