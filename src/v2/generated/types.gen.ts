@@ -15742,6 +15742,26 @@ export type TrackingAdAccount = {
                 amount: number;
             };
         } | null;
+        /**
+         * Renames: the event name as received, mapped to the name the destination gets. Null renames nothing.
+         */
+        eventNameMap: {
+            [key: string]: string;
+        } | null;
+        /**
+         * Only events whose value as received meets it are sent; the others are not sent and get no delivery record. Null sends every value.
+         */
+        valueCondition: {
+            operator: 'gt' | 'lt' | 'eq';
+            amount: number;
+        } | null;
+        /**
+         * The value each event is sent with, unless `eventValues` sets one for its name. `original` keeps the event value.
+         */
+        valueOverride: {
+            mode: 'original' | 'fixed' | 'percent';
+            amount: number | null;
+        };
     }>;
 };
 
@@ -122398,6 +122418,10 @@ export type ListTrackingEventsResponses = {
             deliveries: Array<{
                 platform: string;
                 status: string;
+                /**
+                 * The event name the destination got when its forwarding rule renamed the event. Null when it got the name the event arrived with, and on deliveries logged before Zernio recorded it.
+                 */
+                eventNameSent: string | null;
             }>;
         }>;
         pagination: {
@@ -122991,6 +123015,10 @@ export type GetTrackingEventResponses = {
             sentAt: string;
             valueSent: number | null;
             currencySent: string | null;
+            /**
+             * The event name the destination got when its forwarding rule renamed the event. Null when it got the name the event arrived with, and on deliveries logged before Zernio recorded it.
+             */
+            eventNameSent: string | null;
         }>;
         touches: Array<{
             at: string;

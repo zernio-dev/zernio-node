@@ -91833,6 +91833,10 @@ export type ListEventsResponse = ({
          * `dropped`: not sent, the visitor did not consent.
          */
         status?: 'sent' | 'retrying' | 'failed' | 'dropped';
+        /**
+         * The event name this destination got when its forwarding rule's `eventNameMap` renamed the event. Null when it got the name the event arrived with, and on sends logged before Zernio recorded it.
+         */
+        eventNameSent?: (string) | null;
     }>;
 })>;
     /**
@@ -92863,6 +92867,10 @@ export type GetEventResponse = ({
          * The currency sent with `valueSent`.
          */
         currencySent?: (string) | null;
+        /**
+         * The event name this destination got when its forwarding rule's `eventNameMap` renamed the event. Null when it got the name the event arrived with, and on sends logged before Zernio recorded it.
+         */
+        eventNameSent?: (string) | null;
     }>;
     /**
      * The touches the event is split across, oldest first: website visits (an ad click, search, a tagged link), the first and latest visits HubSpot recorded for a deal, earlier lead forms or sales, and a Shopify buyer's post-purchase survey answer. Empty when the event counts whole for its own campaign.
@@ -93745,6 +93753,17 @@ export type ListTrackingSiteAdAccountsResponse = ({
              */
             siteIds: Array<(string)> | null;
             eventValues: (ForwardingRuleEventValues | null);
+            /**
+             * Renames: the event name as received, mapped to the name the destination gets. Null renames nothing.
+             */
+            eventNameMap?: {
+                [key: string]: (string);
+            } | null;
+            /**
+             * Only events whose value as received meets it are sent; the others are not sent and get no delivery record. Null sends every value.
+             */
+            valueCondition?: (ForwardingRuleValueCondition | null);
+            valueOverride?: ForwardingRuleValueOverride;
         }>;
     }>;
 });
