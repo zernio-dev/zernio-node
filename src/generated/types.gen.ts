@@ -85917,7 +85917,7 @@ export type GetAdSpendStatementResponse = ({
              */
             final: boolean;
             /**
-             * Google: cost Google served that day above what it bills (past twice the daily budget, or the month's limit). Google covers it, so it is never charged to your balance.
+             * Google: spend Google served above what can be billed so far. Cost above 2x the daily budget is never charged; other excess may be charged later in the month.
              */
             heldSpendCents?: number;
         }>;
