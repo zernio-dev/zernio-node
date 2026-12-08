@@ -15864,7 +15864,9 @@ export const listCommentAutomations = <ThrowOnError extends boolean = false>(opt
  *
  * Restrict the automation to followers or non-followers, and/or to accounts above a follower count.
  *
- * Instagram only reveals the follow relationship for people who have messaged the account, so `audience.whenUnknown` decides what happens for everyone else. That includes `verify`, which sends a one-tap confirmation DM (`followGate`) and then delivers the real DM automatically. People we already know follow you skip the tap entirely.
+ * Instagram only reveals the follow relationship for people who have messaged the account, so `audience.whenUnknown` decides what happens for everyone else. That includes `verify`, which sends a one-tap confirmation DM (`followGate`) and then delivers the real DM automatically.
+ *
+ * People we already know follow you skip the tap entirely, unless `audience.gateEveryone` is set.
  *
  * Set `audience.tapToUnlock: true` instead to send that button DM to every commenter and deliver the real DM on the tap with no follow check.
  *

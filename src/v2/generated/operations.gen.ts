@@ -918,6 +918,7 @@ export const operations = {
   getWebhook: { method: 'GET', path: '/webhooks/{webhookId}' },
   updateWebhook: { method: 'PATCH', path: '/webhooks/{webhookId}' },
   deleteWebhook: { method: 'DELETE', path: '/webhooks/{webhookId}' },
+  getWebhookCredentials: { method: 'GET', path: '/webhooks/{webhookId}/credentials' },
   createWebhookTest: { method: 'POST', path: '/webhooks/{webhookId}/tests' },
   listWebhookDeliveries: { method: 'GET', path: '/webhooks/{webhookId}/deliveries', cursor: 'query' },
   createWebhookRedelivery: { method: 'POST', path: '/webhooks/{webhookId}/deliveries/{deliveryId}/redeliveries', idempotencyRequired: true },

@@ -1247,6 +1247,7 @@ export function createNamespaces(transport: Transport<OperationId>) {
       getWebhook: (options: OperationInput<T.GetWebhookData>) => transport.send<T.GetWebhookResponse>('getWebhook', options),
       updateWebhook: (options: OperationInput<T.UpdateWebhookData>) => transport.send<T.UpdateWebhookResponse>('updateWebhook', options),
       deleteWebhook: (options: OperationInput<T.DeleteWebhookData>) => transport.send<T.DeleteWebhookResponse>('deleteWebhook', options),
+      getWebhookCredentials: (options: OperationInput<T.GetWebhookCredentialsData>) => transport.send<T.GetWebhookCredentialsResponse>('getWebhookCredentials', options),
       createWebhookTest: (options: OperationInput<T.CreateWebhookTestData>) => transport.send<T.CreateWebhookTestResponse>('createWebhookTest', options),
       listWebhookDeliveries: (options: OperationInput<T.ListWebhookDeliveriesData>) => transport.send<T.ListWebhookDeliveriesResponse>('listWebhookDeliveries', options),
       listWebhookDeliveriesAll: (options: OperationInput<T.ListWebhookDeliveriesData>) => transport.paginate<T.ListWebhookDeliveriesResponse>('listWebhookDeliveries', options),

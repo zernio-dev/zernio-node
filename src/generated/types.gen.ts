@@ -8756,6 +8756,15 @@ export type CommentAutomationAudience = {
      *
      */
     tapToUnlock?: boolean;
+    /**
+     * Instagram only. Send the follow gate DM (`followGate.message` with its confirm button) to commenters already known to follow too, instead of the real DM.
+     *
+     * The tap re-checks the follow relationship live, as it does for unknown commenters, and delivers the real DM to a follower. A known non-follower still gets `followGate.notFollowingMessage` when set, and nothing otherwise.
+     *
+     * Needs `followerStatus: follower` and `whenUnknown: verify`, and cannot be combined with `tapToUnlock` (400). A PATCH that sends `audience` without this field clears it.
+     *
+     */
+    gateEveryone?: boolean;
 };
 
 export type followerStatus = 'any' | 'follower' | 'non_follower';
@@ -8931,6 +8940,10 @@ export type CommentAutomationFollowGate = {
      *
      */
     notFollowingMessage?: string;
+    /**
+     * Optional. Labels the confirm button on the not-following messages (the one sent to a known non-follower and every one after a tap that does not unlock the DM), so it can read differently from the first gate DM's `buttonLabel`, e.g. "I followed". Omit to use `buttonLabel` on every message.
+     */
+    notFollowingButtonLabel?: string;
 };
 
 export type CommentAutomationLog = {
