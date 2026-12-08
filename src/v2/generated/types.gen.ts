@@ -15632,6 +15632,7 @@ export type TrackingSite = {
         id: string;
     }>;
     consentModeBridge: boolean;
+    linksOnly: boolean;
     checks: Array<{
         key: string;
         status: 'pending' | 'passed' | 'failed';
@@ -124427,6 +124428,7 @@ export type UpdateTrackingSiteData = {
             id: string;
         }> | null;
         consentModeBridge?: boolean;
+        linksOnly?: boolean;
     };
     path: {
         /**

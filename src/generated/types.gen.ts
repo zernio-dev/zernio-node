@@ -26009,6 +26009,10 @@ export type TrackingSite = {
      */
     captureWidgets?: boolean;
     /**
+     * The site only uses Zernio tracking links and needs no tag: its install is not checked and setup reminders stop.
+     */
+    linksOnly?: boolean;
+    /**
      * The ad pixels the tag loads itself. In the EEA, UK and Switzerland none loads before the visitor accepts on the site's consent banner; elsewhere `consentMode` decides.
      */
     pixels?: Array<TrackingSitePixel>;
@@ -93275,6 +93279,10 @@ export type UpdateTrackingSiteData = {
          * Turn a booking or form submission in an embedded widget (Calendly, Cal.com, HubSpot, Typeform, Jotform) into a `Schedule` or `Lead`.
          */
         captureWidgets?: boolean;
+        /**
+         * The site only uses Zernio tracking links and needs no tag: stops the install check and setup reminders. `false` waits for the tag again.
+         */
+        linksOnly?: boolean;
         /**
          * A subdomain of one of the site's domains, never the domain itself. `null` removes it.
          */
