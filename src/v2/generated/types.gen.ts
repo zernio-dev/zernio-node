@@ -78,7 +78,7 @@ export type _Error = {
         accepted?: Array<string>;
         details?: {
             /**
-             * Which limit refused the call: minute, second, team_group, account_route, in_flight, team_budget or concurrent_analytics_queries.
+             * Which limit refused the call: minute, second, team_group, account_route, platform_query_target, in_flight, team_budget, concurrent_analytics_queries or events_per_minute.
              */
             scope: string;
             limit: number;
@@ -782,7 +782,7 @@ export type EmailDraft = {
     object: 'draft';
     kind: 'new' | 'reply' | 'forward';
     /**
-     * Send it as If-Match on a change or a send: a newer save answers 409.
+     * Send it as If-Match on a change or a send: a newer save answers 412 `draft_conflict`.
      */
     version: string;
     /**
@@ -18320,7 +18320,7 @@ export type UpdateEmailDraftData = {
     };
     headers?: {
         /**
-         * The draft version (its ETag) the change was made from: a newer save answers 409 with the current version.
+         * The draft version (its ETag) the change was made from: a newer save answers 412 `draft_conflict` with the current version.
          */
         'if-match'?: string;
     };
@@ -18438,7 +18438,7 @@ export type SendEmailDraftData = {
     headers: {
         'idempotency-key': string;
         /**
-         * The draft version (its ETag) the change was made from: a newer save answers 409 with the current version.
+         * The draft version (its ETag) the change was made from: a newer save answers 412 `draft_conflict` with the current version.
          */
         'if-match'?: string;
     };
@@ -19428,7 +19428,7 @@ export type ScheduleEmailMessageData = {
     headers: {
         'idempotency-key': string;
         /**
-         * With draftId: the draft version it was scheduled from; a newer save answers 409.
+         * With draftId: the draft version it was scheduled from; a newer save answers 412 `draft_conflict`.
          */
         'if-match'?: string;
     };
