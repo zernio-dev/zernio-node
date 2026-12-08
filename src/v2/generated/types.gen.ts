@@ -15999,6 +15999,13 @@ export type EventsDaily = {
                 };
             };
         }>;
+        agents: Array<{
+            involvement: 'executed' | 'referred';
+            name: string;
+            protocol: string;
+            conversions: number;
+            value: number;
+        }>;
     };
     previous: {
         totals: {
@@ -125616,6 +125623,11 @@ export type CreateTrackingAdAccountLinkData = {
                 amount: number;
             };
         } | null;
+        /**
+         * What the rule does with conversions an AI agent made itself (agent.involvement executed): send them as any other (send, the default), send them under agentEventName (rename; refused for Google Ads, Campaign Manager 360, Microsoft Ads, LinkedIn and X, whose conversion action is the event), send only them (only), or leave them out (exclude). Conversions an assistant only referred always go as normal.
+         */
+        agentPolicy?: 'send' | 'rename' | 'only' | 'exclude';
+        agentEventName?: string | null;
         newDestination?: boolean;
     };
     headers: {
