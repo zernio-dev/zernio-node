@@ -15624,6 +15624,14 @@ export type ListedProfile = {
      * With includeOverLimit=true: true for a profile past the plan limit, which can be managed or deleted but not used.
      */
     isOverLimit?: boolean;
+    /**
+     * With include=accounts: the usernames of the connected accounts on the profile.
+     */
+    accountUsernames?: Array<string>;
+    /**
+     * With include=accounts: the accounts on the profile, disconnecting ones left out.
+     */
+    accountCount?: number;
 };
 
 export type Profile = {
@@ -121954,6 +121962,10 @@ export type ListProfilesData = {
          * Also list the profiles past the plan limit (the oldest fill the plan first), each with isOverLimit.
          */
         includeOverLimit?: boolean;
+        /**
+         * Comma-separated: accounts (accountUsernames and accountCount on each profile).
+         */
+        include?: string;
     };
     url: '/profiles';
 };
