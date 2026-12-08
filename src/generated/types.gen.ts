@@ -10556,7 +10556,7 @@ export type ConversionAuditReport = {
          */
         serverTool?: string;
         /**
-         * `good`: server-side. `warn`: browser-only (the leak). `missing`: not tracked. `not-firing`: installed but sent nothing during a full visit. `configured`: only in a Google Tag Manager container and not seen firing on a visit where silence proves nothing, so not counted as tracked.
+         * `good`: server-side. `warn`: browser-only (the gap). `missing`: not tracked. `not-firing`: installed but sent nothing during a full visit. `configured`: only in a Google Tag Manager container and not seen firing on a visit where silence proves nothing, so not counted as tracked.
          */
         status: 'good' | 'warn' | 'missing' | 'not-firing' | 'configured';
         /**
@@ -14239,7 +14239,7 @@ export type ErrorResponse = {
      * - `ad_account_policy_not_accepted`: a business admin has to accept Meta's non-discrimination policy (subcode 2859002, 2859024).
      * - `lead_ads_terms_not_accepted`: the Facebook Page has not accepted the Lead Ads terms (subcode 1815089).
      * - `custom_audience_terms_not_accepted`: the ad account has not accepted Meta's Custom Audience terms, needed for customer list audiences; `details.fix` links its terms page (subcode 1870090).
-     * - `verified_advertiser_required`: a targeted location needs a Meta Verified identity (regulated markets; EU countries on some ad accounts). Send `regionalRegulatedCategories` (`VOLUNTARY_VERIFICATION` outside regulated markets) with `regionalRegulationIdentities`, or remove that location. The EU DSA fields (`dsaBeneficiary`, `dsaPayor`) do not satisfy it (subcode 3858634, 3858636, 3858442, 3858548, 3858495).
+     * - `verified_advertiser_required`: Meta needs a verified advertiser for a targeted location (on some ad accounts, EU countries). Verify the advertiser (`details.fix`), then send `regionalRegulatedCategories` with `regionalRegulationIdentities`, or remove that location. The EU DSA fields (`dsaBeneficiary`, `dsaPayor`) do not satisfy it (subcode 3858634, 3858636, 3858442, 3858548, 3858495).
      * - `ad_account_unusable`: the ad account is not active, or the business is restricted from advertising (subcode 1885316, 2446325, and 2490592, 4841021 below).
      * - `meta_security_check_required`: the login behind the connection is held at a security check (code 31). When the connection records that login, `details.heldLogin` names it (`{ kind: "facebook_user", facebookUserId }` or `{ kind: "system_user", businessId }`) and `details.hint` says who clears it.
      * - `meta_action_blocked`: Meta temporarily blocked the Facebook user from this action (subcode 2859015).
