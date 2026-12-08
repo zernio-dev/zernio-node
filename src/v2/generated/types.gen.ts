@@ -397,7 +397,7 @@ export type _Error = {
              */
             accountCount?: number;
             /**
-             * On store_already_tracked: the tracking site the store already has.
+             * On store_already_tracked or site_already_tracked: the tracking site the store or website already has.
              */
             siteId?: string;
             /**
