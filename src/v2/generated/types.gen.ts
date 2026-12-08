@@ -396,6 +396,13 @@ export type _Error = {
                 name?: string;
             }>;
             /**
+             * On media_empty_or_corrupt: each media URL that is empty or corrupt, and why. Upload the file again and use the new URL.
+             */
+            files?: Array<{
+                url: string;
+                reason: 'empty' | 'too_small' | 'blank' | 'truncated' | 'no_video_track' | 'not_an_image';
+            }>;
+            /**
              * On oauth_app_already_exists: the app that has this client ID.
              */
             appId?: string;
@@ -452,6 +459,9 @@ export type _Error = {
                 code: string;
                 message: string;
                 name?: string;
+            }> | Array<{
+                url: string;
+                reason: 'empty' | 'too_small' | 'blank' | 'truncated' | 'no_video_track' | 'not_an_image';
             }> | number | 'template_lookup' | Array<string> | (string | null) | (string | null) | Array<{
                 code: string;
                 message: string;
@@ -120090,7 +120100,7 @@ export type UpdatePostErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `account_notification_only`, `invalid_billing_address`, `invalid_field_value`, `invalid_json_body`, `invalid_resource_state`, `linkedin_mentions_invalid`, `linkedin_mentions_limit_exceeded`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `account_notification_only`, `invalid_billing_address`, `invalid_field_value`, `invalid_json_body`, `invalid_resource_state`, `linkedin_mentions_invalid`, `linkedin_mentions_limit_exceeded`, `media_empty_or_corrupt`, `missing_required_field`, `platform_api_error`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -120849,7 +120859,7 @@ export type DeletePostRecyclingErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `account_notification_only`, `invalid_billing_address`, `invalid_field_value`, `invalid_resource_state`, `linkedin_mentions_invalid`, `linkedin_mentions_limit_exceeded`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `account_notification_only`, `invalid_billing_address`, `invalid_field_value`, `invalid_resource_state`, `linkedin_mentions_invalid`, `linkedin_mentions_limit_exceeded`, `media_empty_or_corrupt`, `missing_required_field`, `platform_api_error`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -120944,7 +120954,7 @@ export type UpdatePostRecyclingErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `account_notification_only`, `invalid_billing_address`, `invalid_field_value`, `invalid_json_body`, `invalid_resource_state`, `linkedin_mentions_invalid`, `linkedin_mentions_limit_exceeded`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `account_notification_only`, `invalid_billing_address`, `invalid_field_value`, `invalid_json_body`, `invalid_resource_state`, `linkedin_mentions_invalid`, `linkedin_mentions_limit_exceeded`, `media_empty_or_corrupt`, `missing_required_field`, `platform_api_error`, `unknown_field`.
      */
     400: _Error;
     /**
