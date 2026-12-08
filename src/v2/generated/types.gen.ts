@@ -116978,15 +116978,37 @@ export type ListLogsData = {
          */
         toDate?: string;
         /**
-         * One or more of publishing, connections, messaging, workflow_event, api_request, comma separated.
+         * One or more of publishing, connections, messaging, workflow_event, api_request, automation, comma separated.
          */
         type: string;
+        /**
+         * One or more statuses, comma separated.
+         */
         status?: string;
+        /**
+         * One or more statuses to leave out; ignored when status is set, comma separated.
+         */
+        excludeStatus?: string;
+        /**
+         * One or more platforms, comma separated.
+         */
         platform?: string;
+        /**
+         * One or more platforms to leave out; ignored when platform is set, comma separated.
+         */
+        excludePlatform?: string;
         accountId?: string;
         profileId?: string;
         postId?: string;
         requestId?: string;
+        apiKeyId?: string;
+        errorMessage?: string;
+        statusCode?: number;
+        /**
+         * A route with its id segments as `{id}`, e.g. `GET /v1/inbox/conversations/{id}/messages`.
+         */
+        route?: string;
+        search?: string;
         includeReadReceipts?: boolean;
         include?: string;
     };
@@ -117073,7 +117095,7 @@ export type ListLogsResponses = {
     200: {
         data: Array<{
             id: string;
-            type: 'publishing' | 'connections' | 'messaging' | 'workflow_event' | 'api_request';
+            type: 'publishing' | 'connections' | 'messaging' | 'workflow_event' | 'api_request' | 'automation';
             createdAt: string;
             status: string | null;
             action: string | null;
@@ -117091,6 +117113,16 @@ export type ListLogsResponses = {
             apiKeyId: string | null;
             method: string | null;
             path: string | null;
+            pathPattern: string | null;
+            operationId: string | null;
+            endpoint: string | null;
+            contentPreview: string | null;
+            mediaCount: number | null;
+            userAgent: string | null;
+            ipAddress: string | null;
+            connectionMethod: string | null;
+            connectedUsername: string | null;
+            username: string | null;
             statusCode: number | null;
             durationMs: number | null;
             errorCode: string | null;
@@ -117204,7 +117236,7 @@ export type ListPostLogsResponses = {
     200: {
         data: Array<{
             id: string;
-            type: 'publishing' | 'connections' | 'messaging' | 'workflow_event' | 'api_request';
+            type: 'publishing' | 'connections' | 'messaging' | 'workflow_event' | 'api_request' | 'automation';
             createdAt: string;
             status: string | null;
             action: string | null;
@@ -117222,6 +117254,16 @@ export type ListPostLogsResponses = {
             apiKeyId: string | null;
             method: string | null;
             path: string | null;
+            pathPattern: string | null;
+            operationId: string | null;
+            endpoint: string | null;
+            contentPreview: string | null;
+            mediaCount: number | null;
+            userAgent: string | null;
+            ipAddress: string | null;
+            connectionMethod: string | null;
+            connectedUsername: string | null;
+            username: string | null;
             statusCode: number | null;
             durationMs: number | null;
             errorCode: string | null;
