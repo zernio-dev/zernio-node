@@ -4841,6 +4841,10 @@ export type ManagedAdBudget = {
         legalName: string;
         feeAcceptedAt: string;
         review: ('automatic' | 'person') | null;
+        /**
+         * Rejected application only: what went back to the card, VAT included, from funds added from the ad accounts screen while it was pending. Absent when nothing did.
+         */
+        refundedCents?: number | null;
     } | null;
     /**
      * Only accounts in profiles the caller sees; the totals are the workspace's.
