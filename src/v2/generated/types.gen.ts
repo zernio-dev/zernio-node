@@ -11560,6 +11560,30 @@ export type TeamWebhookDelivery = {
     webhookName: string | null;
 };
 
+export type WebhookDeliveryStats = {
+    webhookId: string;
+    deliveries: number;
+    failed: number;
+    lastDeliveredAt: string | null;
+};
+
+export type WebhookDeliveryBucket = {
+    startsAt: string;
+    deliveries: number;
+    failed: number;
+};
+
+export type WebhookDeliveryBreakdown = {
+    byStatus: {
+        [key: string]: number;
+    };
+    byEvent: {
+        [key: string]: number;
+    };
+    latencyAvgMs: number;
+    latencyP95Ms: number;
+};
+
 export type LogBucket = {
     startsAt: string;
     logs: number;
@@ -116999,6 +117023,291 @@ export type CreateWebhookRedeliveryResponses = {
 };
 
 export type CreateWebhookRedeliveryResponse = CreateWebhookRedeliveryResponses[keyof CreateWebhookRedeliveryResponses];
+
+export type GetWebhookDeliveryStatsData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * The last N days, 1 to 30: deliveries are kept 30 days.
+         */
+        days?: number;
+    };
+    url: '/metrics/webhook-deliveries/per-webhook';
+};
+
+export type GetWebhookDeliveryStatsErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type GetWebhookDeliveryStatsError = GetWebhookDeliveryStatsErrors[keyof GetWebhookDeliveryStatsErrors];
+
+export type GetWebhookDeliveryStatsResponses = {
+    /**
+     * Success
+     */
+    200: {
+        data: Array<WebhookDeliveryStats>;
+        meta: {
+            entity: 'webhook-deliveries';
+            days: number;
+        };
+    };
+};
+
+export type GetWebhookDeliveryStatsResponse = GetWebhookDeliveryStatsResponses[keyof GetWebhookDeliveryStatsResponses];
+
+export type GetWebhookDeliveryTimeseriesData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * The last N days, 1 to 30: deliveries are kept 30 days.
+         */
+        days?: number;
+        /**
+         * Bucket size in seconds, 60 to 86400.
+         */
+        bucketSeconds?: number;
+        /**
+         * Only this webhook.
+         */
+        webhookId?: string;
+        /**
+         * Only deliveries with this outcome.
+         */
+        status?: 'success' | 'failed';
+        /**
+         * Only deliveries of this event.
+         */
+        event?: string;
+    };
+    url: '/metrics/webhook-deliveries/timeseries';
+};
+
+export type GetWebhookDeliveryTimeseriesErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type GetWebhookDeliveryTimeseriesError = GetWebhookDeliveryTimeseriesErrors[keyof GetWebhookDeliveryTimeseriesErrors];
+
+export type GetWebhookDeliveryTimeseriesResponses = {
+    /**
+     * Success
+     */
+    200: {
+        data: Array<WebhookDeliveryBucket>;
+        meta: {
+            entity: 'webhook-deliveries';
+            days: number;
+            bucketSeconds: number;
+        };
+    };
+};
+
+export type GetWebhookDeliveryTimeseriesResponse = GetWebhookDeliveryTimeseriesResponses[keyof GetWebhookDeliveryTimeseriesResponses];
+
+export type GetWebhookDeliveryBreakdownData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * The last N days, 1 to 30: deliveries are kept 30 days.
+         */
+        days?: number;
+        /**
+         * Only this webhook.
+         */
+        webhookId?: string;
+    };
+    url: '/metrics/webhook-deliveries/breakdown';
+};
+
+export type GetWebhookDeliveryBreakdownErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type GetWebhookDeliveryBreakdownError = GetWebhookDeliveryBreakdownErrors[keyof GetWebhookDeliveryBreakdownErrors];
+
+export type GetWebhookDeliveryBreakdownResponses = {
+    /**
+     * Success
+     */
+    200: {
+        data: WebhookDeliveryBreakdown;
+        meta: {
+            entity: 'webhook-deliveries';
+            days: number;
+        };
+    };
+};
+
+export type GetWebhookDeliveryBreakdownResponse = GetWebhookDeliveryBreakdownResponses[keyof GetWebhookDeliveryBreakdownResponses];
 
 export type ListLogsData = {
     body?: never;
