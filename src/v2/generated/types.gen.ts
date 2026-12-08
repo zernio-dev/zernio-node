@@ -16369,7 +16369,7 @@ export type CreateCustomEndpointTestErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -25740,7 +25740,7 @@ export type ListAccountPostsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `funding_bonus_changed`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `account_parked`, `funding_bonus_changed`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     409: _Error;
     /**
@@ -28362,7 +28362,7 @@ export type ListAccountStoriesErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -28539,7 +28539,7 @@ export type GetPublishingLimitsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -28644,7 +28644,7 @@ export type GetProfileLookupErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -28751,7 +28751,7 @@ export type ListSoundsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -28842,7 +28842,7 @@ export type GetSoundErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -28935,7 +28935,7 @@ export type SearchPlacesErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -29038,7 +29038,7 @@ export type ListAccountMentionsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -29141,7 +29141,7 @@ export type GetAccountMentionErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -34419,7 +34419,7 @@ export type GetPageInfoErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -34516,7 +34516,7 @@ export type UpdatePageInfoErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -34945,7 +34945,7 @@ export type ListPostCollaboratorsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -35044,7 +35044,7 @@ export type GetHashtagErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -35141,7 +35141,7 @@ export type ListAccountAlbumsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -35250,7 +35250,7 @@ export type UnblockAccountUserErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -35353,7 +35353,7 @@ export type ListAccountBlockedUsersErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -35462,7 +35462,7 @@ export type BlockAccountUserErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -41497,7 +41497,7 @@ export type UpdateAdUrlTagsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -42057,7 +42057,7 @@ export type CreateAdAccountAdErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -42274,7 +42274,7 @@ export type SearchAdAccountTargetingErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -42814,7 +42814,7 @@ export type BrowseAdAccountTargetingErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -42943,7 +42943,7 @@ export type GetAdPreviewsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -43079,7 +43079,7 @@ export type SearchAdLibraryErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -43305,7 +43305,7 @@ export type CreateAccountLeadFormErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -43428,7 +43428,7 @@ export type DeleteLeadFormErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -43970,7 +43970,7 @@ export type ListAdAccountCreativesErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -44085,7 +44085,7 @@ export type CreateAdAccountCreativeErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -44200,7 +44200,7 @@ export type DeleteCreativeErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -44303,7 +44303,7 @@ export type GetCreativeErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -44405,7 +44405,7 @@ export type UpdateCreativeErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -44511,7 +44511,7 @@ export type ValidateAdAccountCreativeErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -44653,7 +44653,7 @@ export type ListAdAccountSmartPlusMaterialsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -44781,7 +44781,7 @@ export type ListAdAccountSmartPlusReviewsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -45021,7 +45021,7 @@ export type CreateAdAccountReachEstimateErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -45166,7 +45166,7 @@ export type CreateAdAccountPreviewErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -45291,7 +45291,7 @@ export type ListAccountInstagramPostsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -45415,7 +45415,7 @@ export type ListAdAccountInstagramIdentitiesErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -45573,7 +45573,7 @@ export type ListAccountCatalogsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -45676,7 +45676,7 @@ export type GetCatalogErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -45786,7 +45786,7 @@ export type ListCatalogProductsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -45896,7 +45896,7 @@ export type GetCatalogProductErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -45994,7 +45994,7 @@ export type ListCatalogProductSetsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -46096,7 +46096,7 @@ export type ListCatalogFeedsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -46199,7 +46199,7 @@ export type GetCatalogBatchErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -46419,7 +46419,7 @@ export type CreateAdAccountImageErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -46669,7 +46669,7 @@ export type CreateAdAccountVideoErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -46773,7 +46773,7 @@ export type DeleteAdAccountVideoErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -46883,7 +46883,7 @@ export type GetAdAccountVideoErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -46995,7 +46995,7 @@ export type GetAdMediaErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -47495,7 +47495,7 @@ export type GetAdAccountAppAuthorizationErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -47723,7 +47723,7 @@ export type ListAdAccountHighDemandPeriodsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -47865,7 +47865,7 @@ export type CreateAdAccountHighDemandPeriodErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -47991,7 +47991,7 @@ export type ListAdAccountValueRuleSetsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -48129,7 +48129,7 @@ export type GetAdAccountValueRuleSetErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -48266,7 +48266,7 @@ export type ListAdAccountStudiesErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -48374,7 +48374,7 @@ export type ListAdAccountAdvertisableAppsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -48488,7 +48488,7 @@ export type GetAdAccountDsaDefaultsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -48596,7 +48596,7 @@ export type ListAdAccountDsaRecommendationsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -48815,7 +48815,7 @@ export type CreateAdAccountFinanceRefreshErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -49073,7 +49073,7 @@ export type CreateAdAccountKeywordsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -49193,7 +49193,7 @@ export type GenerateKeywordIdeasErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -49311,7 +49311,7 @@ export type ReadKeywordHistoricalMetricsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -49419,7 +49419,7 @@ export type DeleteKeywordErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -49534,7 +49534,7 @@ export type UpdateKeywordErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -49655,7 +49655,7 @@ export type ListAdAccountExtensionAssetsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -49821,7 +49821,7 @@ export type UpdateAdAccountExtensionAssetsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -49986,7 +49986,7 @@ export type CreateAdAccountExtensionAssetsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -50109,7 +50109,7 @@ export type DeleteAdAccountExtensionAssetErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -50226,7 +50226,7 @@ export type ListAdAccountLabelsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -50370,7 +50370,7 @@ export type CreateAdAccountLabelErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -50493,7 +50493,7 @@ export type DeleteAdAccountLabelErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -50623,7 +50623,7 @@ export type UpdateAdAccountLabelErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -50756,7 +50756,7 @@ export type DeleteAdAccountLabelAssignmentsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -50887,7 +50887,7 @@ export type CreateAdAccountLabelAssignmentsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -51013,7 +51013,7 @@ export type ListAdAccountNegativeKeywordListsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -51150,7 +51150,7 @@ export type CreateAdAccountNegativeKeywordListErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -51271,7 +51271,7 @@ export type DeleteAdAccountNegativeKeywordListErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -51384,7 +51384,7 @@ export type GetAdAccountNegativeKeywordListErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -51499,7 +51499,7 @@ export type UpdateAdAccountNegativeKeywordListErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -51621,7 +51621,7 @@ export type ListAdAccountUserInvitationsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -51756,7 +51756,7 @@ export type CreateAdAccountUserInvitationErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -51877,7 +51877,7 @@ export type DeleteAdAccountUserInvitationErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -51994,7 +51994,7 @@ export type ListAdAccountUserInvitationApprovalsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -52126,7 +52126,7 @@ export type DeleteAdAccountUserInvitationApprovalErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -52245,7 +52245,7 @@ export type CreateAdAccountManagerLinkErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -52370,7 +52370,7 @@ export type UpdateAdAccountManagerLinkErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -52616,7 +52616,7 @@ export type CreateAdAccountBoostErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -52715,7 +52715,7 @@ export type ValidateAdAccountBoostErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -52836,7 +52836,7 @@ export type CreateAdAccountMessagingAdErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -52935,7 +52935,7 @@ export type ValidateAdAccountMessagingAdErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -53063,7 +53063,7 @@ export type ListConnectionAdAccountsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -53204,7 +53204,7 @@ export type ListBusinessesErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -53329,7 +53329,7 @@ export type ListBusinessUsersErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -53446,7 +53446,7 @@ export type ListPageUsersErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -53559,7 +53559,7 @@ export type RemovePageUserErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -53676,7 +53676,7 @@ export type AssignPageUserErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -53786,7 +53786,7 @@ export type ListAdAccountUsersErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -53899,7 +53899,7 @@ export type RemoveAdAccountUserErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -54012,7 +54012,7 @@ export type AssignAdAccountUserErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -56720,7 +56720,7 @@ export type CreateAdAccountCampaignErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -56829,7 +56829,7 @@ export type ValidateAdAccountCampaignErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -57159,7 +57159,7 @@ export type ListFormLeadsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -58437,7 +58437,7 @@ export type QueryMetaAdsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -58549,7 +58549,7 @@ export type QueryGoogleAdsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -58693,7 +58693,7 @@ export type QueryTikTokAdsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -58899,7 +58899,7 @@ export type CreateAdCopyErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -59015,7 +59015,7 @@ export type CreateAdSetCopyErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -59112,7 +59112,7 @@ export type CreateCampaignStatusChangeErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -59220,7 +59220,7 @@ export type CreateCampaignCopyErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -59452,7 +59452,7 @@ export type CreateAdAccountAudienceErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `idempotency_conflict`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `idempotency_conflict`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -59561,7 +59561,7 @@ export type DeleteAudienceErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -59823,7 +59823,7 @@ export type UpdateAudienceErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -59939,7 +59939,7 @@ export type ReplaceAudienceCompaniesErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -60049,7 +60049,7 @@ export type ListAdAccountSavedAudiencesErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -61330,7 +61330,7 @@ export type UpdateAdChangeErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `change_not_staged`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `change_not_staged`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -61515,7 +61515,7 @@ export type RestageAdChangeErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -61608,7 +61608,7 @@ export type DeleteCampaignErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -61827,7 +61827,7 @@ export type UpdateCampaignErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -62078,7 +62078,7 @@ export type UpdateCampaignTargetingErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -62187,7 +62187,7 @@ export type DeleteAdSetErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -62538,7 +62538,7 @@ export type UpdateAdSetErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -62992,7 +62992,7 @@ export type UpdateAdSetAudiencesErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -63095,7 +63095,7 @@ export type DeleteAdErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -63418,7 +63418,7 @@ export type UpdateAdErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -65372,7 +65372,7 @@ export type CreateMetricReportErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -65472,7 +65472,7 @@ export type GetJobResultErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -76745,7 +76745,7 @@ export type GetWhatsAppCommerceSettingsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -76855,7 +76855,7 @@ export type UpdateWhatsAppCommerceSettingsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -76963,7 +76963,7 @@ export type ListWhatsAppCatalogsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -77071,7 +77071,7 @@ export type LinkWhatsAppCatalogErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -77179,7 +77179,7 @@ export type UnlinkWhatsAppCatalogErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -91250,7 +91250,7 @@ export type CreateCommentErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -91370,7 +91370,7 @@ export type CreateCommentReplyErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -91477,7 +91477,7 @@ export type CreateCommentPrivateReplyErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -91586,7 +91586,7 @@ export type DeleteCommentErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -91719,7 +91719,7 @@ export type UpdateCommentErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -91816,7 +91816,7 @@ export type UnlikePostErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `funding_bonus_changed`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `funding_bonus_changed`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -91917,7 +91917,7 @@ export type LikePostErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `funding_bonus_changed`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `funding_bonus_changed`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -92208,7 +92208,7 @@ export type CreateMentionReplyErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -92531,7 +92531,7 @@ export type DeleteReviewReplyErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -92627,7 +92627,7 @@ export type CreateReviewReplyErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -106564,7 +106564,7 @@ export type DeleteConversationErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -106649,7 +106649,7 @@ export type GetConversationErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -106739,7 +106739,7 @@ export type UpdateConversationErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -106824,7 +106824,7 @@ export type GetMessengerContactErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -107189,7 +107189,7 @@ export type CreateTypingIndicatorErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -107285,7 +107285,7 @@ export type CreateThreadControlChangeErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -107380,7 +107380,7 @@ export type DeleteMessageErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `funding_bonus_changed`, `invalid_resource_state`, `platform_api_error`, `unsend_window_expired`.
+     * Error codes: `account_parked`, `funding_bonus_changed`, `invalid_resource_state`, `platform_api_error`, `unsend_window_expired`.
      */
     409: _Error;
     /**
@@ -107485,7 +107485,7 @@ export type UpdateMessageErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `edit_window_expired`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `edit_window_expired`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -107580,7 +107580,7 @@ export type DeleteMessageReactionErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -107674,7 +107674,7 @@ export type CreateMessageReactionErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -107767,7 +107767,7 @@ export type GetMessageAttachmentErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -107852,7 +107852,7 @@ export type ListConversationLabelsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -107950,7 +107950,7 @@ export type CreateConversationLabelErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -108045,7 +108045,7 @@ export type DeleteConversationLabelErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -108139,7 +108139,7 @@ export type ListAccountConversationLabelsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -108237,7 +108237,7 @@ export type CreateAccountConversationLabelErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -108335,7 +108335,7 @@ export type DeleteAccountConversationLabelErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -108658,7 +108658,7 @@ export type SendMessageErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `funding_bonus_changed`, `idempotency_conflict`, `invalid_resource_state`, `not_thread_owner`, `platform_api_error`, `recipient_must_message_first`, `recipient_opted_out`.
+     * Error codes: `account_parked`, `funding_bonus_changed`, `idempotency_conflict`, `invalid_resource_state`, `not_thread_owner`, `platform_api_error`, `recipient_must_message_first`, `recipient_opted_out`.
      */
     409: _Error;
     /**
@@ -120120,7 +120120,7 @@ export type UpdatePostErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `funding_bonus_changed`, `invalid_resource_state`, `platform_api_error`, `queue_slot_conflict`, `workspace_deletion_scheduled`.
+     * Error codes: `account_parked`, `funding_bonus_changed`, `invalid_resource_state`, `platform_api_error`, `queue_slot_conflict`, `workspace_deletion_scheduled`.
      */
     409: _Error;
     /**
@@ -120691,7 +120691,7 @@ export type CreatePostRetryErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `duplicate_content`, `funding_bonus_changed`, `invalid_resource_state`, `platform_api_error`, `workspace_deletion_scheduled`.
+     * Error codes: `account_parked`, `duplicate_content`, `funding_bonus_changed`, `invalid_resource_state`, `platform_api_error`, `workspace_deletion_scheduled`.
      */
     409: _Error;
     /**
@@ -120879,7 +120879,7 @@ export type DeletePostRecyclingErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `funding_bonus_changed`, `invalid_resource_state`, `platform_api_error`, `queue_slot_conflict`, `workspace_deletion_scheduled`.
+     * Error codes: `account_parked`, `funding_bonus_changed`, `invalid_resource_state`, `platform_api_error`, `queue_slot_conflict`, `workspace_deletion_scheduled`.
      */
     409: _Error;
     /**
@@ -120974,7 +120974,7 @@ export type UpdatePostRecyclingErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `funding_bonus_changed`, `invalid_resource_state`, `platform_api_error`, `queue_slot_conflict`, `workspace_deletion_scheduled`.
+     * Error codes: `account_parked`, `funding_bonus_changed`, `invalid_resource_state`, `platform_api_error`, `queue_slot_conflict`, `workspace_deletion_scheduled`.
      */
     409: _Error;
     /**
@@ -123414,7 +123414,7 @@ export type CreateTrackingEventsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `account_parked`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     409: _Error;
     /**
@@ -123610,7 +123610,7 @@ export type DeleteTrackingEventErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -123892,7 +123892,7 @@ export type UpdateTrackingEventErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -124088,7 +124088,7 @@ export type CreateTrackingAgenticOrderErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `account_parked`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     409: _Error;
     /**
@@ -124419,7 +124419,7 @@ export type CreateForwardingRuleErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     409: _Error;
     /**
@@ -124751,7 +124751,7 @@ export type UpdateForwardingRuleErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -127316,7 +127316,7 @@ export type ListConversionsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -127769,7 +127769,7 @@ export type CreateConversionAdjustmentsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -127889,7 +127889,7 @@ export type ListTrackingDestinationsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -128047,7 +128047,7 @@ export type CreateTrackingDestinationErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -128216,7 +128216,7 @@ export type DeleteTrackingDestinationErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -128323,7 +128323,7 @@ export type GetTrackingDestinationErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -128461,7 +128461,7 @@ export type UpdateTrackingDestinationErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -128597,7 +128597,7 @@ export type UnlinkTrackingDestinationCampaignsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -128717,7 +128717,7 @@ export type ListTrackingDestinationCampaignsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -128845,7 +128845,7 @@ export type LinkTrackingDestinationCampaignsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -128986,7 +128986,7 @@ export type GetTrackingMetricsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -129990,7 +129990,7 @@ export type ListTrackingConversionActionsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -130142,7 +130142,7 @@ export type CreateTrackingConversionActionErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -130283,7 +130283,7 @@ export type DeleteTrackingConversionActionErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -130414,7 +130414,7 @@ export type UpdateTrackingConversionActionErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -130560,7 +130560,7 @@ export type ListTrackingGoalsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -130707,7 +130707,7 @@ export type UpdateTrackingGoalsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -130846,7 +130846,7 @@ export type ListTrackingCustomGoalsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -130978,7 +130978,7 @@ export type CreateTrackingCustomGoalErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -131107,7 +131107,7 @@ export type DeleteTrackingCustomGoalErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -131227,7 +131227,7 @@ export type UpdateTrackingCustomGoalErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -131970,7 +131970,7 @@ export type ListTrackingTagsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -132151,7 +132151,7 @@ export type CreateTrackingTagErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -132319,7 +132319,7 @@ export type GetTrackingTagErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -132495,7 +132495,7 @@ export type UpdateTrackingTagErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -132675,7 +132675,7 @@ export type GetTrackingTagStatsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -132795,7 +132795,7 @@ export type ListTrackingTagEventsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -132942,7 +132942,7 @@ export type CreateTrackingTagEventErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -133079,7 +133079,7 @@ export type DeleteTrackingTagEventErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -133208,7 +133208,7 @@ export type UpdateTrackingTagEventErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -133341,7 +133341,7 @@ export type GetTrackingTagDiagnosticsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -133461,7 +133461,7 @@ export type GetTrackingTagAuditErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -133570,7 +133570,7 @@ export type ListTrackingTagPartnersErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -133687,7 +133687,7 @@ export type ListTrackingTagUsersErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -133809,7 +133809,7 @@ export type RemoveTrackingTagUserErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -133927,7 +133927,7 @@ export type AssignTrackingTagUserErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -134039,7 +134039,7 @@ export type ListTrackingTagSharedAccountsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -134163,7 +134163,7 @@ export type ShareTrackingTagErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -134276,7 +134276,7 @@ export type UnshareTrackingTagErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -134397,7 +134397,7 @@ export type InstallTrackingTagErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     409: _Error;
     /**
@@ -134552,7 +134552,7 @@ export type RemoveTrackingTagInstallErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     409: _Error;
     /**
@@ -134707,7 +134707,7 @@ export type GetTrackingTagInstallErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     409: _Error;
     /**
