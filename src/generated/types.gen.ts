@@ -16228,7 +16228,7 @@ export type GoogleBusinessPlatformData = {
      */
     languageCode?: string;
     /**
-     * Post type. STANDARD is a regular update. EVENT requires the event object. OFFER requires the offer object. Defaults to STANDARD if omitted.
+     * Post type. STANDARD is a regular update. EVENT and OFFER both require the event object. OFFER also takes the optional offer object. Defaults to STANDARD if omitted.
      */
     topicType?: 'STANDARD' | 'EVENT' | 'OFFER';
     /**
@@ -16236,16 +16236,16 @@ export type GoogleBusinessPlatformData = {
      */
     callToAction?: {
         /**
-         * Button action type: LEARN_MORE, BOOK, ORDER, SHOP, SIGN_UP, CALL
+         * Button action type: LEARN_MORE, BOOK, ORDER, SHOP, SIGN_UP, CALL. CALL dials the phone number of the listing and ignores url.
          */
         type: 'LEARN_MORE' | 'BOOK' | 'ORDER' | 'SHOP' | 'SIGN_UP' | 'CALL';
         /**
-         * Destination URL for the CTA button (required when callToAction is provided)
+         * Destination URL for the CTA button. Ignored for CALL, which dials the phone number of the listing.
          */
         url: string;
     };
     /**
-     * Event details. Required when topicType is EVENT. Google returns 400 if omitted for EVENT posts.
+     * Name and dates of the event or offer. Required when topicType is EVENT or OFFER: Google rejects those posts without it, so the post fails to publish.
      */
     event?: {
         /**
@@ -16289,7 +16289,7 @@ export type GoogleBusinessPlatformData = {
         };
     };
     /**
-     * Offer details. Required when topicType is OFFER. All fields are optional per Google's API, but at least one is recommended.
+     * Offer details for OFFER posts. Optional, and so is each of its fields: only the fields you set are sent to Google. Ignored on other post types.
      */
     offer?: {
         /**
@@ -16308,12 +16308,12 @@ export type GoogleBusinessPlatformData = {
 };
 
 /**
- * Post type. STANDARD is a regular update. EVENT requires the event object. OFFER requires the offer object. Defaults to STANDARD if omitted.
+ * Post type. STANDARD is a regular update. EVENT and OFFER both require the event object. OFFER also takes the optional offer object. Defaults to STANDARD if omitted.
  */
 export type topicType = 'STANDARD' | 'EVENT' | 'OFFER';
 
 /**
- * Button action type: LEARN_MORE, BOOK, ORDER, SHOP, SIGN_UP, CALL
+ * Button action type: LEARN_MORE, BOOK, ORDER, SHOP, SIGN_UP, CALL. CALL dials the phone number of the listing and ignores url.
  */
 export type type25 = 'LEARN_MORE' | 'BOOK' | 'ORDER' | 'SHOP' | 'SIGN_UP' | 'CALL';
 
