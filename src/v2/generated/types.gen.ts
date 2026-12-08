@@ -59471,7 +59471,7 @@ export type GetAudienceErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `ads_connection_required`, `invalid_field_value`, `linked_account_required`, `platform_api_error`.
+     * Error codes: `ads_connection_required`, `feature_not_available`, `invalid_field_value`, `linked_account_required`, `platform_api_error`.
      */
     422: _Error;
     /**
@@ -59486,6 +59486,12 @@ export type GetAudienceErrors = {
      * Error codes: `internal_error`.
      */
     500: _Error;
+    /**
+     * Not implemented for this resource.
+     *
+     * Error codes: `feature_not_available`.
+     */
+    501: _Error;
     /**
      * Bad gateway: the platform behind this request answered with an error.
      *
@@ -59549,6 +59555,24 @@ export type UpdateAudienceData = {
     body: {
         name?: string;
         description?: string;
+        /**
+         * Google Ads website (rule-based) lists only: the full new set of URL rules. A visitor of a page whose URL contains any one of them joins. [] or null makes it all visitors. Omit it to keep the rules. A list whose rule has conditions this field cannot express answers 422.
+         */
+        urlContains?: (string | Array<string>) | null;
+        /**
+         * Google Ads website (rule-based) lists only: how many days a visitor stays in the list (1-540). Omit it to keep the window.
+         */
+        retentionDays?: number;
+        /**
+         * Google Ads combined (logical) lists only: the full new set of rules. A person who matches every rule is a member. To take a list out, send the rules without it.
+         */
+        combinedListRules?: Array<{
+            /**
+             * any: a member of at least one list; all: a member of every list; none: a member of none of them.
+             */
+            operator: 'any' | 'all' | 'none';
+            userListIds: Array<string>;
+        }>;
     };
     path: {
         /**

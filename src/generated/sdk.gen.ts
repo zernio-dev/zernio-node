@@ -23551,7 +23551,7 @@ export const getAdAudience = <ThrowOnError extends boolean = false>(options: Opt
 
 /**
  * Update an audience
- * Renames or redescribes an audience, or replaces a saved targeting audience's rules; platform audience rules cannot change.
+ * Renames or redescribes an audience, replaces a saved targeting audience's rules, or changes the rules of a Google Ads website or combined list.
  *
  * ### `saved_targeting` audiences
  *
@@ -23561,8 +23561,8 @@ export const getAdAudience = <ThrowOnError extends boolean = false>(options: Opt
  *
  * ### Platform audiences (uploaded/website/lookalike)
  *
- * - They accept `name` and `description` only, updated on the platform first and then mirrored locally.
- * - Their rules are immutable, so `spec` returns 400 for them.
+ * - They accept `name` and `description`, updated on the platform first and then mirrored locally.
+ * - `spec` returns 400 for them. Google Ads website and combined lists take their own rule fields (below).
  * - Meta and Google Ads update them; other platforms return 501.
  *
  * ### Google Ads user lists
@@ -23571,7 +23571,23 @@ export const getAdAudience = <ThrowOnError extends boolean = false>(options: Opt
  * - A name another list of the account already uses returns 400 on `name`.
  * - A list Google keeps read-only (a Google system list, a list another account shares with this one, a lookalike list) returns 422 `feature_not_available`.
  *
- * With `stage: true`, the staged change shows the audience's live name and description as the values the update replaces.
+ * ### Google Ads list rules
+ *
+ * GET /v1/ads/audiences/{audienceId} shows the current rules in `platformData.websiteRule` and `platformData.combinedListRules`. Each field below is the full new value: the list gets exactly what you send.
+ *
+ * - **Website (rule-based) list:** `urlContains` is the set of URL rules. A visitor of a page whose URL contains any one of them joins. `[]` or `null` makes it all visitors.
+ * - `retentionDays` (1-540) is how long a visitor stays. If you send only one of `urlContains` and `retentionDays`, the other stays as it is.
+ * - Example: `{ "urlContains": ["pricing", "signup"], "retentionDays": 90 }`.
+ * - A rule with conditions `urlContains` cannot express (custom events, several conditions in one rule, rules that must all match, exclusions) returns 422 on `urlContains`, so nothing is dropped. `retentionDays` alone still works: it keeps every condition and changes only the windows.
+ * - If the rules keep visitors for different numbers of days, send `retentionDays` with `urlContains`.
+ * - **Combined (logical) list:** `combinedListRules` is the set of rules. Each rule has an `operator` (`any`, `all` or `none`) and the Google list ids it applies to. A person must match every rule to be a member.
+ * - To take a list out of a combined list (for example, before you delete it), send the rules without it.
+ * - Lists Google does not have, or the list itself, return 400 on `combinedListRules`, with one entry per list in `details.errors`.
+ * - A rule field on Meta returns 422. A website field on a combined list, or `combinedListRules` on a website list, returns 400.
+ * - A field Google refuses returns 400 `invalid_field_value` on that field, with Google's reason.
+ * - Google does not document whether a list keeps its members after a rule change. It may count them again from the new rule.
+ *
+ * With `stage: true`, the staged change shows the audience's live name and description as the values the update replaces. For a Google list, it also shows the live `urlContains`, `retentionDays` or `combinedListRules`, and keeps Google's full rule in `googleRule`.
  *
  */
 export const updateAdAudience = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<UpdateAdAudienceData, ThrowOnError>) => {

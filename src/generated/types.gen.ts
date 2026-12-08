@@ -90980,7 +90980,9 @@ export type GetAdAudienceResponse = ({
         [key: string]: unknown;
     };
     /**
-     * Fresh data from the platform API
+     * Fresh data from the platform API.
+     *
+     * On a Google Ads user list it also holds `websiteRule` (a website list: `urlContains`, `includesAllVisitors`, `retentionDays`, and `editable`, false when `urlContains` cannot express its conditions), `combinedListRules` (a combined list: `operator` and `userListIds` per rule) and `googleRule` (Google's own rule). Each is null on other list types.
      */
     platformData?: {
         [key: string]: unknown;
@@ -91003,6 +91005,29 @@ export type UpdateAdAudienceData = {
          * Full replacement for the stored targeting spec.
          */
         spec?: (TargetingSpec);
+        /**
+         * Google Ads website (rule-based) lists only. The full new set of URL rules: a visitor of a page whose URL contains any one of them joins. [] or null makes it all visitors. Omit it to keep the rules.
+         */
+        urlContains?: (string | Array<(string)> | null);
+        /**
+         * Google Ads website (rule-based) lists only, 1 to 540. How many days a visitor stays in the list. Omit it or send null to keep the window.
+         *
+         * An audience read with GET can be sent back as the body: its stored value, sent with name or description, is ignored as before unless it is a new window of a Google website list.
+         */
+        retentionDays?: (number) | null;
+        /**
+         * Google Ads combined (logical) lists only. The full new set of rules; a person who matches every rule is a member. To take a list out, send the rules without it.
+         */
+        combinedListRules?: Array<{
+            /**
+             * any: a member of at least one list. all: a member of every list. none: a member of none of them.
+             */
+            operator: 'any' | 'all' | 'none';
+            /**
+             * Google Ads user list ids.
+             */
+            userListIds: Array<(string)>;
+        }>;
     };
     path: {
         /**
