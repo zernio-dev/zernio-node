@@ -639,6 +639,7 @@ export function createNamespaces(transport: Transport<OperationId>) {
       getCreatorCampaignMetrics: (options: OperationInput<T.GetCreatorCampaignMetricsData>) => transport.send<T.GetCreatorCampaignMetricsResponse>('getCreatorCampaignMetrics', options),
       getCreatorCampaignMetricsAll: (options: OperationInput<T.GetCreatorCampaignMetricsData>) => transport.paginate<T.GetCreatorCampaignMetricsResponse>('getCreatorCampaignMetrics', options),
       getLogTimeseries: (options: OperationInput<T.GetLogTimeseriesData>) => transport.send<T.GetLogTimeseriesResponse>('getLogTimeseries', options),
+      getLogBreakdown: (options: OperationInput<T.GetLogBreakdownData>) => transport.send<T.GetLogBreakdownResponse>('getLogBreakdown', options),
       getTrackingMetrics: (options: OperationInput<T.GetTrackingMetricsData>) => transport.send<T.GetTrackingMetricsResponse>('getTrackingMetrics', options),
       getEventsOverview: (options: OperationInput<T.GetEventsOverviewData>) => transport.send<T.GetEventsOverviewResponse>('getEventsOverview', options),
       getEventsDaily: (options: OperationInput<T.GetEventsDailyData>) => transport.send<T.GetEventsDailyResponse>('getEventsDaily', options),
