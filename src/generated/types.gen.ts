@@ -93732,6 +93732,10 @@ export type ListTrackingSiteAdAccountsResponse = ({
          */
         error?: string;
         /**
+         * Why the profile's own events (website, stores, CRM) cannot reach this connection: it was connected by someone outside the profile's team. Its rules that take those events fail, and new ones are refused, until it is reconnected from an account in the team.
+         */
+        deliveryProblem?: string;
+        /**
          * The forwarding rules sending this account conversions, one per destination linked.
          */
         rules: Array<{
