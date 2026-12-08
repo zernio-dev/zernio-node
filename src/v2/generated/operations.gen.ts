@@ -920,6 +920,7 @@ export const operations = {
   deleteWebhook: { method: 'DELETE', path: '/webhooks/{webhookId}' },
   getWebhookCredentials: { method: 'GET', path: '/webhooks/{webhookId}/credentials' },
   createWebhookTest: { method: 'POST', path: '/webhooks/{webhookId}/tests' },
+  listTeamWebhookDeliveries: { method: 'GET', path: '/webhook-deliveries', cursor: 'query' },
   listWebhookDeliveries: { method: 'GET', path: '/webhooks/{webhookId}/deliveries', cursor: 'query' },
   createWebhookRedelivery: { method: 'POST', path: '/webhooks/{webhookId}/deliveries/{deliveryId}/redeliveries', idempotencyRequired: true },
   listLogs: { method: 'GET', path: '/logs', cursor: 'query' },
