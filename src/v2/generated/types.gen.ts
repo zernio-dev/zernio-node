@@ -11577,6 +11577,10 @@ export type VerifiedKey = {
 export type TeamMember = {
     id: string;
     name: string | null;
+    /**
+     * Only for the Zernio dashboard. API keys and OAuth apps never receive member emails.
+     */
+    email?: string;
     image: string | null;
     role: 'owner' | 'admin' | 'billing_admin' | 'member' | 'viewer' | 'approver';
     isOwner: boolean;
