@@ -125157,6 +125157,10 @@ export type CreateTrackingSiteInstallRetryResponse = CreateTrackingSiteInstallRe
 export type CreateTrackingSiteInstallEmailData = {
     body: {
         to: string;
+        /**
+         * The site builder, so the email adds its steps.
+         */
+        platform?: 'shopify' | 'wix' | 'webflow' | 'squarespace' | 'framer' | 'highlevel' | 'nextjs' | 'wordpress' | 'lovable' | 'vite';
     };
     headers: {
         'idempotency-key': string;
