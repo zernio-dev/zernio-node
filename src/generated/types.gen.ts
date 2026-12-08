@@ -10383,7 +10383,7 @@ export type ConversionAuditAnswer = {
          */
         setup: 'verified' | 'likely' | 'possible' | 'not-visible' | 'not-firing' | 'configured' | 'missing';
         /**
-         * Deprecated: shown on no report, kept so existing integrations keep working. This network's share, 0-100, null without a working browser pixel, from fixed per-network constants with no cited source, the same for every site. Use `networks[].setup` instead.
+         * Deprecated, always null. It held a figure from fixed per-network constants with no cited source, the same for every site. Use `setup` instead.
          * @deprecated
          */
         leakPct: (number) | null;
@@ -10511,11 +10511,6 @@ export type ConversionAuditReport = {
         high: number;
     };
     /**
-     * Deprecated: shown on no report, kept so existing integrations keep working. The per-network shares averaged over the networks that fire, 0-100, from fixed per-network constants with no cited source, the same for every site. Use `networks[].setup` instead.
-     * @deprecated
-     */
-    estimatedSignalLossPct: number;
-    /**
      * One plain line naming what cost the grade points (networks with no verified server path, consent, tags not firing, matching). Absent when the score lost no points.
      */
     gradeReason?: string;
@@ -10559,11 +10554,6 @@ export type ConversionAuditReport = {
          * `good`: server-side. `warn`: browser-only (the gap). `missing`: not tracked. `not-firing`: installed but sent nothing during a full visit. `configured`: only in a Google Tag Manager container and not seen firing on a visit where silence proves nothing, so not counted as tracked.
          */
         status: 'good' | 'warn' | 'missing' | 'not-firing' | 'configured';
-        /**
-         * Deprecated: shown on no report, kept so existing integrations keep working. A per-network share, 0-1, from fixed per-network constants with no cited source, the same for every site. Use `networks[].setup` instead.
-         * @deprecated
-         */
-        estimatedLossBrowserOnly: number;
         /**
          * Short explanation of the finding.
          */
