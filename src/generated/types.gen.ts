@@ -77533,6 +77533,14 @@ export type GetCampaignTargetingResponse = ({
      */
     audienceExclude?: Array<(string)>;
     /**
+     * How the included user lists act: observation (bid only, the campaign keeps its reach) or targeting (the campaign shows only to people on them). Null when the campaign has no audience setting.
+     */
+    audienceMode?: ('observation' | 'targeting') | null;
+    /**
+     * Whether PUT accepts `audienceMode` for this campaign. False on Performance Max, Demand Gen, App, Smart, Local, Local Services, Hotel and Travel campaigns, which have no audience setting.
+     */
+    audienceModeEditable?: boolean;
+    /**
      * When this targeting was fetched from Google. Null when it was never served from cache.
      */
     cachedAt?: (string) | null;
@@ -77619,6 +77627,10 @@ export type UpdateCampaignTargetingData = {
              * Google Ads user list ids the campaign excludes. Replaces the excluded set; [] or null clears it.
              */
             audienceExclude?: Array<(string)> | null;
+            /**
+             * How every included list on the campaign acts: observation (bid only) or targeting (restricts the campaign to its lists). Left out with included lists: the campaign keeps its mode, or gets observation when it has none.
+             */
+            audienceMode?: 'observation' | 'targeting';
         };
     };
     path: {
@@ -77638,7 +77650,7 @@ export type UpdateCampaignTargetingResponse = ({
     /**
      * Which targeting fields were applied.
      */
-    updated?: Array<('devices' | 'locations' | 'excludedLocations' | 'languages' | 'locationTargetingType' | 'audienceInclude' | 'audienceExclude')>;
+    updated?: Array<('devices' | 'locations' | 'excludedLocations' | 'languages' | 'locationTargetingType' | 'audienceInclude' | 'audienceExclude' | 'audienceMode')>;
     /**
      * User list ids the campaign includes, read back from Google after the edit.
      */
@@ -77647,6 +77659,10 @@ export type UpdateCampaignTargetingResponse = ({
      * User list ids the campaign excludes, read back from Google after the edit.
      */
     audienceExclude?: Array<(string)>;
+    /**
+     * The audience mode read back from Google after the edit.
+     */
+    audienceMode?: ('observation' | 'targeting') | null;
     /**
      * The value read back from Google after the edit.
      */

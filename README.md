@@ -807,7 +807,7 @@ try {
 | `adCampaigns.getCampaignAdSchedule()` | Read a campaign's ad schedule (dayparting) |
 | `adCampaigns.getCampaignBidding()` | Read a campaign's current bidding |
 | `adCampaigns.getCampaignConversionGoals()` | Get campaign conversion goals |
-| `adCampaigns.getCampaignTargeting()` | Read a Google campaign's device, location, excluded location, and language targeting |
+| `adCampaigns.getCampaignTargeting()` | Read a Google campaign's device, location, excluded location, language, and user list targeting |
 | `adCampaigns.getGoogleAssetGroup()` | Get a Performance Max asset group |
 | `adCampaigns.getTikTokSmartPlusAdReview()` | Review status of each creative in a TikTok Smart+ ad |
 | `adCampaigns.updateAd()` | Update ad |
@@ -822,7 +822,7 @@ try {
 | `adCampaigns.updateCampaignAdSchedule()` | Replace a campaign's ad schedule (dayparting) |
 | `adCampaigns.updateCampaignAssets()` | Update campaign assets |
 | `adCampaigns.updateCampaignConversionGoals()` | Update campaign conversion goals |
-| `adCampaigns.updateCampaignTargeting()` | Edit a Google campaign's device, location, excluded location, language, or user list targeting |
+| `adCampaigns.updateCampaignTargeting()` | Edit a Google campaign's device, location, excluded location, language, user list, or audience mode targeting |
 | `adCampaigns.updateGoogleAssetGroup()` | Update a Performance Max asset group |
 | `adCampaigns.deleteAd()` | Cancel an ad |
 | `adCampaigns.deleteAdCampaign()` | Delete a campaign |

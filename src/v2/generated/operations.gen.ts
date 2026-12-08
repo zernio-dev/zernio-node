@@ -390,6 +390,8 @@ export const operations = {
   getCampaign: { method: 'GET', path: '/campaigns/{campaignId}' },
   updateCampaign: { method: 'PATCH', path: '/campaigns/{campaignId}' },
   deleteCampaign: { method: 'DELETE', path: '/campaigns/{campaignId}' },
+  getCampaignTargeting: { method: 'GET', path: '/campaigns/{campaignId}/targeting' },
+  updateCampaignTargeting: { method: 'PATCH', path: '/campaigns/{campaignId}/targeting' },
   getAdSet: { method: 'GET', path: '/ad-sets/{adSetId}' },
   updateAdSet: { method: 'PATCH', path: '/ad-sets/{adSetId}' },
   deleteAdSet: { method: 'DELETE', path: '/ad-sets/{adSetId}' },
