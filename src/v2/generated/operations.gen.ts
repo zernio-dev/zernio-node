@@ -91,6 +91,8 @@ export const operations = {
   createExternalPostsSync: { method: 'POST', path: '/accounts/{accountId}/external-posts/syncs', idempotencyRequired: true, job: true },
   createYouTubeVideoEdit: { method: 'POST', path: '/accounts/{accountId}/youtube-videos/{videoId}/edits', idempotencyRequired: true, job: true },
   getYouTubeVideoCaptions: { method: 'GET', path: '/accounts/{accountId}/youtube-videos/{videoId}/captions' },
+  parkAccounts: { method: 'POST', path: '/accounts/park', idempotencyRequired: true },
+  unparkAccounts: { method: 'POST', path: '/accounts/unpark', idempotencyRequired: true },
   createAccountProfileMove: { method: 'POST', path: '/accounts/{accountId}/profile-moves', idempotencyRequired: true, job: true },
   getAccountRelationship: { method: 'GET', path: '/accounts/{accountId}/relationships/{userId}' },
   getAccountAdminConsentUrl: { method: 'GET', path: '/accounts/{accountId}/admin-consent-url' },

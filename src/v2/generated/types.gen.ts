@@ -45,6 +45,13 @@ export type YouTubePostEditOptions = {
     defaultAudioLanguage?: string;
 };
 
+export type ParkAccountsRequest = {
+    /**
+     * Up to 500 account ids, answered in this order. Parking is free; parked accounts stay connected and their tokens keep refreshing, but nothing runs for them and every call on them answers 409 `account_parked`. Owners billed for more than 100 accounts can park accounts at least 30 days old while 100 stay billed; an unparked account can be parked again after 30 days.
+     */
+    accountIds: Array<string>;
+};
+
 export type CustomEndpointTest = {
     delivered: boolean;
     /**
@@ -1232,7 +1239,8 @@ export type Account = {
     displayName: string | null;
     profilePicture: string | null;
     profileUrl: string | null;
-    status: 'connected' | 'disconnected';
+    status: 'connected' | 'disconnected' | 'parked';
+    parkedAt: string | null;
     platformStatus: 'active' | 'restricted';
     parentAccountId: string | null;
     createdAt: string;
@@ -1684,6 +1692,22 @@ export type VideoTranscript = {
         language: string;
         trackKind: string;
         name: string;
+    }>;
+};
+
+export type ParkAccountsResponse = {
+    results: Array<{
+        accountId: string;
+        result: 'parked' | 'skipped';
+        reason?: 'not_found' | 'already_parked' | 'owner_not_eligible' | 'connected_under_30d' | 'reparked_too_soon' | 'would_leave_under_100' | 'parking_unavailable';
+    }>;
+};
+
+export type UnparkAccountsResponse = {
+    results: Array<{
+        accountId: string;
+        result: 'unparked' | 'skipped';
+        reason?: 'not_found' | 'not_parked';
     }>;
 };
 
@@ -24554,9 +24578,9 @@ export type ListAccountsData = {
         profileId?: string;
         platform?: string;
         /**
-         * Only with profileId.
+         * Only with profileId. `parked`: accounts the owner parked.
          */
-        status?: 'connected' | 'disconnected';
+        status?: 'connected' | 'disconnected' | 'parked';
         /**
          * Also list the accounts of profiles beyond the plan profile limit.
          */
@@ -26277,6 +26301,178 @@ export type GetYouTubeVideoCaptionsResponses = {
 };
 
 export type GetYouTubeVideoCaptionsResponse = GetYouTubeVideoCaptionsResponses[keyof GetYouTubeVideoCaptionsResponses];
+
+export type ParkAccountsData = {
+    body: ParkAccountsRequest;
+    headers: {
+        'idempotency-key': string;
+    };
+    path?: never;
+    query?: never;
+    url: '/accounts/park';
+};
+
+export type ParkAccountsErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `idempotency_key_reused`, `platform_api_error`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type ParkAccountsError = ParkAccountsErrors[keyof ParkAccountsErrors];
+
+export type ParkAccountsResponses = {
+    /**
+     * Success
+     */
+    200: ParkAccountsResponse;
+};
+
+export type ParkAccountsResponse2 = ParkAccountsResponses[keyof ParkAccountsResponses];
+
+export type UnparkAccountsData = {
+    body: ParkAccountsRequest;
+    headers: {
+        'idempotency-key': string;
+    };
+    path?: never;
+    query?: never;
+    url: '/accounts/unpark';
+};
+
+export type UnparkAccountsErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `idempotency_key_reused`, `platform_api_error`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type UnparkAccountsError = UnparkAccountsErrors[keyof UnparkAccountsErrors];
+
+export type UnparkAccountsResponses = {
+    /**
+     * Success
+     */
+    200: UnparkAccountsResponse;
+};
+
+export type UnparkAccountsResponse2 = UnparkAccountsResponses[keyof UnparkAccountsResponses];
 
 export type CreateAccountProfileMoveData = {
     body: {

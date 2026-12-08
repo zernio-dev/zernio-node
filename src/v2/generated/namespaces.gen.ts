@@ -206,6 +206,8 @@ export function createNamespaces(transport: Transport<OperationId>) {
       listPostReactions: (options: OperationInput<T.ListPostReactionsData>) => transport.send<T.ListPostReactionsResponse>('listPostReactions', options),
       listPostReactionsAll: (options: OperationInput<T.ListPostReactionsData>) => transport.paginate<T.ListPostReactionsResponse>('listPostReactions', options),
       getYouTubeVideoCaptions: (options: OperationInput<T.GetYouTubeVideoCaptionsData>) => transport.send<T.GetYouTubeVideoCaptionsResponse>('getYouTubeVideoCaptions', options),
+      parkAccounts: (options: OperationInput<T.ParkAccountsData>) => transport.send<T.ParkAccountsResponse>('parkAccounts', options),
+      unparkAccounts: (options: OperationInput<T.UnparkAccountsData>) => transport.send<T.UnparkAccountsResponse>('unparkAccounts', options),
       createAccountProfileMove: (options: OperationInput<T.CreateAccountProfileMoveData>) => transport.send<T.CreateAccountProfileMoveResponse>('createAccountProfileMove', options),
       getAccountRelationship: (options: OperationInput<T.GetAccountRelationshipData>) => transport.send<T.GetAccountRelationshipResponse>('getAccountRelationship', options),
       getAccountAdminConsentUrl: (options: OperationInput<T.GetAccountAdminConsentUrlData>) => transport.send<T.GetAccountAdminConsentUrlResponse>('getAccountAdminConsentUrl', options),
