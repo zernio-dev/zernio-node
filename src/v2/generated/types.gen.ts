@@ -41793,7 +41793,7 @@ export type ListAdAccountsData = {
         /**
          * facebook and instagram both list Meta ad accounts.
          */
-        platform?: 'facebook' | 'instagram' | 'google' | 'tiktok' | 'linkedin' | 'pinterest' | 'twitter' | 'openai' | 'reddit' | 'microsoft' | 'amazon' | 'tradedesk' | 'applovin' | 'snapchat' | 'taboola';
+        platform?: 'facebook' | 'instagram' | 'google' | 'tiktok' | 'linkedin' | 'pinterest' | 'twitter' | 'openai' | 'reddit' | 'microsoft' | 'amazon' | 'tradedesk' | 'applovin' | 'snapchat' | 'taboola' | 'apple';
         /**
          * Comma-separated platform ad account ids, such as act_123, up to 100.
          */
@@ -41950,7 +41950,7 @@ export type ListAdAccountAdsData = {
         /**
          * On Meta ad accounts: facebook or instagram.
          */
-        platform?: 'facebook' | 'instagram' | 'google' | 'tiktok' | 'linkedin' | 'pinterest' | 'twitter' | 'openai' | 'reddit' | 'microsoft' | 'amazon' | 'tradedesk' | 'applovin' | 'snapchat' | 'taboola';
+        platform?: 'facebook' | 'instagram' | 'google' | 'tiktok' | 'linkedin' | 'pinterest' | 'twitter' | 'openai' | 'reddit' | 'microsoft' | 'amazon' | 'tradedesk' | 'applovin' | 'snapchat' | 'taboola' | 'apple';
         /**
          * The platform campaign id.
          */
@@ -54329,7 +54329,7 @@ export type ListAdAccountCampaignsData = {
         /**
          * On Meta ad accounts: facebook or instagram.
          */
-        platform?: 'facebook' | 'instagram' | 'google' | 'tiktok' | 'linkedin' | 'pinterest' | 'twitter' | 'openai' | 'reddit' | 'microsoft' | 'amazon' | 'tradedesk' | 'applovin' | 'snapchat' | 'taboola';
+        platform?: 'facebook' | 'instagram' | 'google' | 'tiktok' | 'linkedin' | 'pinterest' | 'twitter' | 'openai' | 'reddit' | 'microsoft' | 'amazon' | 'tradedesk' | 'applovin' | 'snapchat' | 'taboola' | 'apple';
         /**
          * Comma-separated platform campaign ids, up to 100.
          */
