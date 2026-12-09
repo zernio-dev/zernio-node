@@ -528,6 +528,8 @@ export function createNamespaces(transport: Transport<OperationId>) {
       createAdAccountKeywords: (options: OperationInput<T.CreateAdAccountKeywordsData>) => transport.send<T.CreateAdAccountKeywordsResponse>('createAdAccountKeywords', options),
       generateKeywordIdeas: (options: OperationInput<T.GenerateKeywordIdeasData>) => transport.send<T.GenerateKeywordIdeasResponse>('generateKeywordIdeas', options),
       readKeywordHistoricalMetrics: (options: OperationInput<T.ReadKeywordHistoricalMetricsData>) => transport.send<T.ReadKeywordHistoricalMetricsResponse>('readKeywordHistoricalMetrics', options),
+      listAdAccountSearchTerms: (options: OperationInput<T.ListAdAccountSearchTermsData>) => transport.send<T.ListAdAccountSearchTermsResponse>('listAdAccountSearchTerms', options),
+      listAdAccountSearchTermsAll: (options: OperationInput<T.ListAdAccountSearchTermsData>) => transport.paginate<T.ListAdAccountSearchTermsResponse>('listAdAccountSearchTerms', options),
       updateKeyword: (options: OperationInput<T.UpdateKeywordData>) => transport.send<T.UpdateKeywordResponse>('updateKeyword', options),
       deleteKeyword: (options: OperationInput<T.DeleteKeywordData>) => transport.send<T.DeleteKeywordResponse>('deleteKeyword', options),
       listAdAccountExtensionAssets: (options: OperationInput<T.ListAdAccountExtensionAssetsData>) => transport.send<T.ListAdAccountExtensionAssetsResponse>('listAdAccountExtensionAssets', options),

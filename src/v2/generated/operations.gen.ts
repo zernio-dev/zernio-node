@@ -329,6 +329,7 @@ export const operations = {
   createAdAccountKeywords: { method: 'POST', path: '/ad-accounts/{adAccountId}/keywords', idempotencyRequired: true },
   generateKeywordIdeas: { method: 'POST', path: '/ad-accounts/{adAccountId}/keyword-ideas' },
   readKeywordHistoricalMetrics: { method: 'POST', path: '/ad-accounts/{adAccountId}/keyword-historical-metrics' },
+  listAdAccountSearchTerms: { method: 'GET', path: '/ad-accounts/{adAccountId}/search-terms', cursor: 'query' },
   updateKeyword: { method: 'PATCH', path: '/keywords/{keywordId}' },
   deleteKeyword: { method: 'DELETE', path: '/keywords/{keywordId}' },
   listAdAccountExtensionAssets: { method: 'GET', path: '/ad-accounts/{adAccountId}/extension-assets', cursor: 'query' },

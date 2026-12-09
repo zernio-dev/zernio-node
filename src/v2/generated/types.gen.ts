@@ -5842,6 +5842,34 @@ export type AdKeyword = {
     } | null;
 };
 
+export type AdSearchTerm = {
+    /**
+     * The query people typed.
+     */
+    searchTerm: string | null;
+    /**
+     * ADDED, EXCLUDED, ADDED_EXCLUDED or NONE: whether the term is already a keyword or a negative.
+     */
+    status: string | null;
+    matchType: string | null;
+    /**
+     * ADVERTISER_PROVIDED_KEYWORD, AI_MAX_BROAD_MATCH or AI_MAX_KEYWORDLESS: whether one of the account's keywords or AI Max matched the term.
+     */
+    matchSource: string | null;
+    platformCampaignId: string | null;
+    campaignName: string | null;
+    /**
+     * The platform ad group id.
+     */
+    platformAdSetId: string | null;
+    adSetName: string | null;
+    impressions: number;
+    clicks: number;
+    costMicros: number;
+    conversions: number;
+    conversionsValue: number;
+};
+
 export type GoogleAccountExtensionAsset = {
     assetId: string;
     status: string;
@@ -54723,6 +54751,144 @@ export type ReadKeywordHistoricalMetricsResponses = {
 };
 
 export type ReadKeywordHistoricalMetricsResponse = ReadKeywordHistoricalMetricsResponses[keyof ReadKeywordHistoricalMetricsResponses];
+
+export type ListAdAccountSearchTermsData = {
+    body?: never;
+    path: {
+        /**
+         * The Zernio ad account id.
+         */
+        adAccountId: string;
+    };
+    query?: {
+        /**
+         * Rows per page, 1 to 100. Defaults to 50.
+         */
+        limit?: number;
+        /**
+         * pagination.nextCursor of the previous page, sent with the same query.
+         */
+        cursor?: string;
+        /**
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted).
+         */
+        connectionId?: string;
+        /**
+         * First day of the range (YYYY-MM-DD, the ad account's days). Defaults to 30 days before today (UTC).
+         */
+        fromDate?: string;
+        /**
+         * Last day of the range (YYYY-MM-DD). Defaults to today (UTC).
+         */
+        toDate?: string;
+        /**
+         * Only the search terms of this platform campaign id.
+         */
+        campaignId?: string;
+        /**
+         * Only the search terms of this platform ad set id (Google or Apple ad group).
+         */
+        adSetId?: string;
+    };
+    url: '/ad-accounts/{adAccountId}/search-terms';
+};
+
+export type ListAdAccountSearchTermsErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `ads_connection_required`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type ListAdAccountSearchTermsError = ListAdAccountSearchTermsErrors[keyof ListAdAccountSearchTermsErrors];
+
+export type ListAdAccountSearchTermsResponses = {
+    /**
+     * Success
+     */
+    200: {
+        data: Array<AdSearchTerm>;
+        pagination: {
+            /**
+             * Send it as cursor, with the same query, to read the next page; null on the last page. To go back, send again a cursor received earlier: it reads from that point. Cursors do not expire, except where the list says so (changedSince) and where a list relays a platform cursor the platform expires.
+             */
+            nextCursor: string | null;
+            hasMore: boolean;
+        };
+    };
+};
+
+export type ListAdAccountSearchTermsResponse = ListAdAccountSearchTermsResponses[keyof ListAdAccountSearchTermsResponses];
 
 export type DeleteKeywordData = {
     body?: never;
