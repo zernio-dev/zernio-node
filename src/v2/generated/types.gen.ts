@@ -132,6 +132,294 @@ export type AccountDisconnectedWebhook = {
     dataTruncated?: true;
 };
 
+export type AccountRestrictedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'account.restricted';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        restriction: {
+            reason: 'restricted' | 'suspended' | 'verification_required' | 'auth_expired';
+            message: string;
+            /**
+             * Meta's error code and subcode on Instagram and Facebook.
+             */
+            platformError: {
+                code?: number;
+                subcode?: number;
+                message?: string;
+            } | null;
+            consecutiveFailures: number;
+            since: string;
+            /**
+             * The post whose failure restricted the account.
+             */
+            postId: string;
+        };
+        object: Account | {
+            id: string;
+            type: 'account';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the account was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type AccountRecoveredWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'account.recovered';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        recovery: {
+            reason: 'restricted' | 'suspended' | 'verification_required' | 'auth_expired';
+            restrictedSince: string;
+            recoveredAt: string;
+            /**
+             * The post that published.
+             */
+            postId: string;
+        };
+        object: Account | {
+            id: string;
+            type: 'account';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the account was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type AccountRateLimitedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'account.rate_limited';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        reason: 'recipient_burst' | 'provider_rejection' | 'bounces' | 'daily_cap';
+        cooldownMinutes: number;
+        resetsAt: string;
+        object: Account | {
+            id: string;
+            type: 'account';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the account was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type AccountPermissionsChangedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'account.permissions_changed';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        oauthAppId: string | null;
+        missingScopeAreas: Array<string>;
+        reason: string;
+        object: Account | {
+            id: string;
+            type: 'account';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the account was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type AccountPrivacyRequestWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'account.privacy_request';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        privacyRequest: {
+            type: 'customer_data_request' | 'customer_redact' | 'shop_redact';
+            shopDomain: string;
+            shopId: string | null;
+            /**
+             * Null for shop_redact, which covers the whole shop.
+             */
+            customer: {
+                id: string | null;
+                email: string | null;
+                phone: string | null;
+            } | null;
+            orderIds: Array<string>;
+            /**
+             * Shopify's id for a customer_data_request, to quote back to the merchant.
+             */
+            dataRequestId: string | null;
+        };
+        object: Account | {
+            id: string;
+            type: 'account';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the account was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type AccountAdsInitialSyncCompletedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'account.ads.initial_sync_completed';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        sync: {
+            status: 'success' | 'failure';
+            totalAds: number;
+            synced: number;
+            failed: number;
+            /**
+             * On a failure: what the platform answered, for display. Branch on errorCategory.
+             */
+            error?: string;
+            errorCode?: string;
+            errorSubcode?: string;
+            /**
+             * New values may be added.
+             */
+            errorCategory?: 'token_invalid' | 'permission_denied' | 'no_ad_accounts' | 'rate_limited' | 'discovery_failed' | 'unknown';
+        };
+        /**
+         * The ad account the connect request named, when it named one.
+         */
+        platformAdAccountId?: string;
+        /**
+         * Every ad account the connected token could see when the sync started.
+         */
+        platformAdAccountIds?: Array<string>;
+        object: Account | {
+            id: string;
+            type: 'account';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the account was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type AccountAdsSyncFailedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'account.ads.sync_failed';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        adAccount: {
+            platformAdAccountId: string;
+            name: string | null;
+        };
+        sync: {
+            lastSuccessfulSyncAt: string;
+            failureCount: number;
+            /**
+             * New values may be added.
+             */
+            errorCategory: 'ad_account_not_listed' | 'ad_account_inactive' | 'sync_error' | 'stale';
+            error: string;
+        };
+        object: Account | {
+            id: string;
+            type: 'account';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the account was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type AccountAdsSyncRecoveredWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'account.ads.sync_recovered';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        adAccount: {
+            platformAdAccountId: string;
+            name: string | null;
+        };
+        sync: {
+            lastSuccessfulSyncAt: string;
+            failingSince: string;
+        };
+        object: Account | {
+            id: string;
+            type: 'account';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the account was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
 export type AnalyticsSyncedWebhook = {
     /**
      * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
@@ -930,12 +1218,72 @@ export type _Error = {
                 value: string;
                 source?: 'regional_street';
             }>;
+            /**
+             * On 402 invalid_resource_state from a billing gate: which gate refused the request.
+             */
+            paymentReason?: 'free_tier_exceeded' | 'twitter_passthrough' | 'card_verification_required' | 'enterprise_required' | 'workspace_billing_required';
+            /**
+             * On 402 invalid_resource_state from a billing gate: the dashboard page that resolves it (add or verify a card, set up workspace billing, or the enterprise form).
+             */
+            dashboardUrl?: string;
+            /**
+             * On 402 invalid_resource_state from the connect gate: whether the caller may add the card in the dashboard.
+             */
+            canAddCard?: boolean;
+            /**
+             * What fixes it, on free_tier_exceeded, twitter_passthrough, card_verification_required and workspace_billing_required. create_setup_link: the setup-link answers this caller for this billing account: call it and give the person its url. open_dashboard: send the person to url (dashboardUrl). ask_billing_manager: only the workspace owner or a billing admin can fix it.
+             */
+            nextAction?: {
+                type: 'create_setup_link';
+                method: 'POST';
+                /**
+                 * The call that returns a link where a person adds a card, on the v1 API (https://zernio.com/api) with the same key.
+                 */
+                path: string;
+                hint: string;
+            } | {
+                type: 'open_dashboard';
+                /**
+                 * The same page as dashboardUrl.
+                 */
+                url: string;
+                hint: string;
+            } | {
+                type: 'ask_billing_manager';
+                /**
+                 * Who can fix it: the workspace owner or a billing admin.
+                 */
+                roles: Array<string>;
+                hint: string;
+            };
             [key: string]: unknown | string | {} | ({} | null) | number | boolean | Array<{
                 field: string;
                 label: string;
                 value: string;
                 source?: 'regional_street';
-            }> | undefined;
+            }> | ('free_tier_exceeded' | 'twitter_passthrough' | 'card_verification_required' | 'enterprise_required' | 'workspace_billing_required') | ({
+                type: 'create_setup_link';
+                method: 'POST';
+                /**
+                 * The call that returns a link where a person adds a card, on the v1 API (https://zernio.com/api) with the same key.
+                 */
+                path: string;
+                hint: string;
+            } | {
+                type: 'open_dashboard';
+                /**
+                 * The same page as dashboardUrl.
+                 */
+                url: string;
+                hint: string;
+            } | {
+                type: 'ask_billing_manager';
+                /**
+                 * Who can fix it: the workspace owner or a billing admin.
+                 */
+                roles: Array<string>;
+                hint: string;
+            }) | undefined;
         };
         requestId: string | null;
         retryable: boolean;
@@ -4989,6 +5337,30 @@ export type AdChangeFailedWebhook = {
     };
     /**
      * True when the ad_change was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type LeadReceivedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'lead.received';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        object: Lead | {
+            id: string;
+            type: 'lead';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the lead was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
      */
     dataTruncated?: true;
 };
@@ -9298,6 +9670,74 @@ export type CreatedAdAccountCampaign = {
     status: string;
 };
 
+export type Lead = {
+    /**
+     * The Zernio lead id. Null on a lead read live from the platform, which Zernio has not stored.
+     */
+    id: string | null;
+    /**
+     * meta, google, linkedin, tiktok or web.
+     */
+    platform: string | null;
+    /**
+     * On a Meta lead: whether it came through Facebook or Instagram, when Meta says.
+     */
+    publisherPlatform: ('facebook' | 'instagram') | null;
+    /**
+     * The id the platform gave the lead.
+     */
+    leadgenId: string;
+    formId: string | null;
+    formName: string | null;
+    accountId: string;
+    adId: string | null;
+    adsetId: string | null;
+    campaignId: string | null;
+    isOrganic: boolean;
+    createdTime: string | null;
+    fields: {} | null;
+    fieldData: Array<unknown> | null;
+    consents: unknown | null;
+    /**
+     * True when the owner keeps no lead content, so fields, fieldData and consents are null.
+     */
+    contentNotRetained: boolean;
+    status: string | null;
+    statusChangedAt: string | null;
+    value: number | null;
+    currency: string | null;
+    contactId: string | null;
+    firstContactedAt: string | null;
+    conversationId: string | null;
+    webhookDeliveredAt: string | null;
+    /**
+     * On a website-form lead: where the visitor came from.
+     */
+    attribution: {
+        /**
+         * Ad click ids the visitor arrived with, by name (gclid, fbclid, ttclid...).
+         */
+        clickIds?: {
+            [key: string]: string;
+        };
+        /**
+         * The utm_* parameters of the landing URL, by name.
+         */
+        utm?: {
+            [key: string]: string;
+        };
+        visitorId?: string;
+        /**
+         * The page the form was sent from.
+         */
+        sourceUrl?: string;
+        /**
+         * The tracking site the form belongs to.
+         */
+        siteId?: string;
+    } | null;
+};
+
 export type PlatformQueryPage = {
     /**
      * The rows as the platform returned them, with its own field names.
@@ -11050,6 +11490,11 @@ export type CampaignManagerFloodlightReport = {
          * The day, as CM360 writes it in the report (YYYY-MM-DD).
          */
         date: string;
+        /**
+         * The campaign the conversions are attributed to. A Floodlight configuration shared between advertisers can attribute them to another advertiser's campaigns.
+         */
+        campaignId: string;
+        campaignName: string;
         activityId: string;
         activityName: string;
         totalConversions: number;
@@ -11831,6 +12276,87 @@ export type AutomationRunOutput = {
     } | undefined;
 };
 
+export type BlogArticlePublishedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'blog.article.published';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        object: AnnouncedBlogArticle | {
+            id: string;
+            type: 'blog_article';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the blog_article was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type AnnouncedBlogArticle = {
+    /**
+     * The platform's article id, the one GET /blogs/{blogId}/articles/{articleId} takes.
+     */
+    id: string;
+    /**
+     * The blog id of GET /blogs.
+     */
+    blogId: string;
+    platform: 'shopify' | 'wordpress' | 'wix' | 'webflow';
+    title: string;
+    handle: string;
+    /**
+     * The live address, when the platform gives one.
+     */
+    url: string | null;
+    /**
+     * The time the article was scheduled for.
+     */
+    publishDate: string;
+    /**
+     * When the platform published it. Null on blog.article.failed.
+     */
+    publishedAt: string | null;
+};
+
+export type BlogArticleFailedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'blog.article.failed';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        failure: {
+            /**
+             * `not_published`: still scheduled an hour after its time. `not_found`: gone from the platform. `platform_error`: the platform answered errors for that hour. `account_unavailable`: the account was disconnected.
+             */
+            reason: 'not_published' | 'not_found' | 'platform_error' | 'account_unavailable';
+            message: string;
+        };
+        object: AnnouncedBlogArticle | {
+            id: string;
+            type: 'blog_article';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the blog_article was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
 export type Blog = {
     /**
      * Use it in every /v2/blogs/{blogId} path.
@@ -11870,6 +12396,53 @@ export type BlogArticle = {
     updatedAt: string | null;
     status?: 'publish' | 'future' | 'draft' | 'pending' | 'private';
     publishDate?: string | null;
+};
+
+export type UnscheduledBlogArticles = {
+    /**
+     * Article ids taken back to draft.
+     */
+    unscheduled: Array<string>;
+    /**
+     * Already published, unpublished or rescheduled on the platform: left as they are.
+     */
+    skipped: Array<string>;
+    failed: Array<{
+        articleId: string;
+        message: string;
+    }>;
+    /**
+     * More scheduled articles wait: call again.
+     */
+    hasMore: boolean;
+};
+
+export type BlogArticleResult = {
+    blogId: string;
+    /**
+     * The article created on this blog, or null when this blog refused or failed it.
+     */
+    article: BlogArticle | null;
+    /**
+     * Why this blog has no article, as its own create would answer.
+     */
+    error: {
+        code: string;
+        message: string;
+        /**
+         * The field at fault, as a path in this request body, for example `article.handle`.
+         */
+        param: string | null;
+        /**
+         * True when the same create may succeed later: retry this blog alone with POST /blogs/{blogId}/articles.
+         */
+        retryable: boolean;
+        retryAfterSeconds: number | null;
+        /**
+         * The platform did not answer: the article may exist. List the blog articles before creating it again.
+         */
+        writeMayHaveCompleted: boolean;
+    } | null;
 };
 
 export type DeletedBlogArticle = {
@@ -12144,6 +12717,34 @@ export type WhatsAppBusinessProfile = {
         username: string | null;
         status: string;
     };
+};
+
+export type WhatsAppPricingAnalytics = {
+    accountId: string;
+    /**
+     * The account's own number, digits only: the read covers only this number of the WhatsApp Business Account.
+     */
+    phoneNumber: string;
+    granularity: 'HALF_HOUR' | 'DAILY' | 'MONTHLY';
+    start: string;
+    end: string;
+    /**
+     * The WhatsApp Business Account's billing currency, in which cost is given.
+     */
+    currency: string | null;
+    dataPoints: Array<WhatsAppPricingDataPoint>;
+};
+
+export type WhatsAppPricingDataPoint = {
+    start: string;
+    end: string;
+    phoneNumber: string | null;
+    country: string | null;
+    tier: string | null;
+    pricingType: string | null;
+    pricingCategory: string | null;
+    volume: number | null;
+    cost: number | null;
 };
 
 export type WhatsAppFlowResponse = {
@@ -12588,6 +13189,128 @@ export type CommentReceivedWebhook = {
      * True when the comment was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
      */
     dataTruncated?: true;
+};
+
+export type ReviewNewWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'review.new';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        object: Review | {
+            id: string;
+            type: 'review';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the review was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type ReviewUpdatedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'review.updated';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        object: Review | {
+            id: string;
+            type: 'review';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the review was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type ReviewRestoredWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'review.restored';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        object: Review | {
+            id: string;
+            type: 'review';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the review was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type ReviewDeletedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'review.deleted';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        /**
+         * When Zernio last saw the review at its platform.
+         */
+        lastSeenAt: string;
+        object: DeletedReview | {
+            id: string;
+            type: 'review';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the review was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type DeletedReview = {
+    /**
+     * {accountId}:{reviewId}, the id GET /reviews/{reviewId} took.
+     */
+    id: string;
+    /**
+     * The id v1 answers.
+     */
+    name: string;
+    accountId: string;
+    platform: 'googlebusiness' | 'facebook';
+    /**
+     * The Google Business location, or the Facebook page.
+     */
+    locationId: string;
+    rating: number | null;
+    /**
+     * Null when Facebook reported the removal without the review.
+     */
+    createdAt: string | null;
 };
 
 export type CommentedPost = {
@@ -21271,6 +21994,12 @@ export type TrackingLinkStats = {
         clicks: number;
     }>;
     formerDestinationClicks: number;
+};
+
+export type FloodlightAdvertiser = {
+    id: string;
+    name: string;
+    floodlightConfigurationId: string;
 };
 
 export type EventsOverview = {
@@ -50617,6 +51346,411 @@ export type CreateAdAccountReachEstimateResponses = {
 
 export type CreateAdAccountReachEstimateResponse = CreateAdAccountReachEstimateResponses[keyof CreateAdAccountReachEstimateResponses];
 
+export type CreateAdAccountBidPricingEstimateData = {
+    body: {
+        spec: TargetingSpec;
+        campaignType?: 'TEXT_AD' | 'SPONSORED_UPDATES' | 'SPONSORED_INMAILS';
+        bidType?: 'CPM' | 'CPC' | 'CPV';
+        matchType?: 'EXACT' | 'AUDIENCE_EXPANDED';
+        currency?: string;
+        optimizationTargetType?: string;
+        objectiveType?: string;
+        dailyBudget?: number;
+    };
+    path: {
+        /**
+         * The Zernio ad account id.
+         */
+        adAccountId: string;
+    };
+    query?: {
+        /**
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted).
+         */
+        connectionId?: string;
+    };
+    url: '/ad-accounts/{adAccountId}/bid-pricing-estimates';
+};
+
+export type CreateAdAccountBidPricingEstimateErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `ads_connection_required`, `invalid_field_value`, `platform_api_error`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type CreateAdAccountBidPricingEstimateError = CreateAdAccountBidPricingEstimateErrors[keyof CreateAdAccountBidPricingEstimateErrors];
+
+export type CreateAdAccountBidPricingEstimateResponses = {
+    /**
+     * Success
+     */
+    200: {
+        /**
+         * The ad account is not on LinkedIn, the only platform with this planning read.
+         */
+        available: false;
+    } | {
+        available: true;
+        /**
+         * Null when LinkedIn has no pricing for this targeting.
+         */
+        pricing: {
+            bidLimits: {
+                min: {
+                    amount: string;
+                    currencyCode: string;
+                };
+                max: {
+                    amount: string;
+                    currencyCode: string;
+                };
+            };
+            suggestedBid: {
+                min: {
+                    amount: string;
+                    currencyCode: string;
+                };
+                default: {
+                    amount: string;
+                    currencyCode: string;
+                };
+                max: {
+                    amount: string;
+                    currencyCode: string;
+                };
+            };
+            dailyBudgetLimits: {
+                min: {
+                    amount: string;
+                    currencyCode: string;
+                };
+                default: {
+                    amount: string;
+                    currencyCode: string;
+                };
+                max: {
+                    amount: string;
+                    currencyCode: string;
+                };
+            };
+        } | null;
+    };
+};
+
+export type CreateAdAccountBidPricingEstimateResponse = CreateAdAccountBidPricingEstimateResponses[keyof CreateAdAccountBidPricingEstimateResponses];
+
+export type CreateAdAccountSupplyForecastData = {
+    body: {
+        spec: TargetingSpec;
+        campaignType?: 'SPONSORED_UPDATES' | 'SPONSORED_INMAILS' | 'DYNAMIC';
+        timeRangeStart: number;
+        timeRangeEnd: number;
+        objectiveType?: string;
+        optimizationTarget?: string;
+        dailyBudget?: number;
+        totalBudget?: number;
+        currency?: string;
+        competingBid?: {
+            bidType: 'CPM' | 'CPC' | 'CPV';
+            amount: number;
+        };
+        enableAudienceNetwork?: boolean;
+        enableAudienceExpansion?: boolean;
+        connectedTelevisionOnly?: boolean;
+    };
+    path: {
+        /**
+         * The Zernio ad account id.
+         */
+        adAccountId: string;
+    };
+    query?: {
+        /**
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted).
+         */
+        connectionId?: string;
+    };
+    url: '/ad-accounts/{adAccountId}/supply-forecasts';
+};
+
+export type CreateAdAccountSupplyForecastErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `ads_connection_required`, `invalid_field_value`, `platform_api_error`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type CreateAdAccountSupplyForecastError = CreateAdAccountSupplyForecastErrors[keyof CreateAdAccountSupplyForecastErrors];
+
+export type CreateAdAccountSupplyForecastResponses = {
+    /**
+     * Success
+     */
+    200: {
+        /**
+         * The ad account is not on LinkedIn, the only platform with this planning read.
+         */
+        available: false;
+    } | {
+        available: true;
+        forecast: Array<{
+            metricType: string;
+            granularity: 'DAILY' | 'SEVEN_DAY' | 'THIRTY_DAY' | 'CUSTOM';
+            timeSeries: Array<{
+                timestamp: number;
+                value: number;
+                adForecastRange?: {
+                    lowEnd: number;
+                    highEnd: number;
+                };
+            }>;
+        }>;
+    };
+};
+
+export type CreateAdAccountSupplyForecastResponse = CreateAdAccountSupplyForecastResponses[keyof CreateAdAccountSupplyForecastResponses];
+
+export type GetAdAccountIosFourteenCampaignLimitsData = {
+    body?: never;
+    path: {
+        /**
+         * The Zernio ad account id.
+         */
+        adAccountId: string;
+    };
+    query: {
+        /**
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted).
+         */
+        connectionId?: string;
+        /**
+         * The Meta application id of the app.
+         */
+        applicationId: string;
+    };
+    url: '/ad-accounts/{adAccountId}/ios-fourteen-campaign-limits';
+};
+
+export type GetAdAccountIosFourteenCampaignLimitsErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `ads_connection_required`, `invalid_field_value`, `linked_account_required`, `platform_api_error`, `query_too_large`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type GetAdAccountIosFourteenCampaignLimitsError = GetAdAccountIosFourteenCampaignLimitsErrors[keyof GetAdAccountIosFourteenCampaignLimitsErrors];
+
+export type GetAdAccountIosFourteenCampaignLimitsResponses = {
+    /**
+     * Success
+     */
+    200: {
+        /**
+         * Null when Meta has no limits for the app on this ad account.
+         */
+        limits: {
+            campaignGroupLimit: number | null;
+            campaignGroupLimitsDetails: Array<unknown>;
+            campaignLimit: number | null;
+        } | null;
+    };
+};
+
+export type GetAdAccountIosFourteenCampaignLimitsResponse = GetAdAccountIosFourteenCampaignLimitsResponses[keyof GetAdAccountIosFourteenCampaignLimitsResponses];
+
 export type CreateAdAccountPreviewData = {
     body: {
         /**
@@ -65900,73 +67034,7 @@ export type ListLeadsResponses = {
      * Success
      */
     200: {
-        data: Array<{
-            /**
-             * The Zernio lead id. Null on a lead read live from the platform, which Zernio has not stored.
-             */
-            id: string | null;
-            /**
-             * meta, google, linkedin, tiktok or web.
-             */
-            platform: string | null;
-            /**
-             * On a Meta lead: whether it came through Facebook or Instagram, when Meta says.
-             */
-            publisherPlatform: ('facebook' | 'instagram') | null;
-            /**
-             * The id the platform gave the lead.
-             */
-            leadgenId: string;
-            formId: string | null;
-            formName: string | null;
-            accountId: string;
-            adId: string | null;
-            adsetId: string | null;
-            campaignId: string | null;
-            isOrganic: boolean;
-            createdTime: string | null;
-            fields: {} | null;
-            fieldData: Array<unknown> | null;
-            consents: unknown | null;
-            /**
-             * True when the owner keeps no lead content, so fields, fieldData and consents are null.
-             */
-            contentNotRetained: boolean;
-            status: string | null;
-            statusChangedAt: string | null;
-            value: number | null;
-            currency: string | null;
-            contactId: string | null;
-            firstContactedAt: string | null;
-            conversationId: string | null;
-            webhookDeliveredAt: string | null;
-            /**
-             * On a website-form lead: where the visitor came from.
-             */
-            attribution: {
-                /**
-                 * Ad click ids the visitor arrived with, by name (gclid, fbclid, ttclid...).
-                 */
-                clickIds?: {
-                    [key: string]: string;
-                };
-                /**
-                 * The utm_* parameters of the landing URL, by name.
-                 */
-                utm?: {
-                    [key: string]: string;
-                };
-                visitorId?: string;
-                /**
-                 * The page the form was sent from.
-                 */
-                sourceUrl?: string;
-                /**
-                 * The tracking site the form belongs to.
-                 */
-                siteId?: string;
-            } | null;
-        }>;
+        data: Array<Lead>;
         pagination: {
             /**
              * Send it as cursor, with the same query, to read the next page; null on the last page. To go back, send again a cursor received earlier: it reads from that point. Cursors do not expire, except where the list says so (changedSince) and where a list relays a platform cursor the platform expires.
@@ -66095,73 +67163,7 @@ export type CreateLeadResponses = {
      * It already existed: the same resource, nothing created
      */
     200: {
-        lead: {
-            /**
-             * The Zernio lead id. Null on a lead read live from the platform, which Zernio has not stored.
-             */
-            id: string | null;
-            /**
-             * meta, google, linkedin, tiktok or web.
-             */
-            platform: string | null;
-            /**
-             * On a Meta lead: whether it came through Facebook or Instagram, when Meta says.
-             */
-            publisherPlatform: ('facebook' | 'instagram') | null;
-            /**
-             * The id the platform gave the lead.
-             */
-            leadgenId: string;
-            formId: string | null;
-            formName: string | null;
-            accountId: string;
-            adId: string | null;
-            adsetId: string | null;
-            campaignId: string | null;
-            isOrganic: boolean;
-            createdTime: string | null;
-            fields: {} | null;
-            fieldData: Array<unknown> | null;
-            consents: unknown | null;
-            /**
-             * True when the owner keeps no lead content, so fields, fieldData and consents are null.
-             */
-            contentNotRetained: boolean;
-            status: string | null;
-            statusChangedAt: string | null;
-            value: number | null;
-            currency: string | null;
-            contactId: string | null;
-            firstContactedAt: string | null;
-            conversationId: string | null;
-            webhookDeliveredAt: string | null;
-            /**
-             * On a website-form lead: where the visitor came from.
-             */
-            attribution: {
-                /**
-                 * Ad click ids the visitor arrived with, by name (gclid, fbclid, ttclid...).
-                 */
-                clickIds?: {
-                    [key: string]: string;
-                };
-                /**
-                 * The utm_* parameters of the landing URL, by name.
-                 */
-                utm?: {
-                    [key: string]: string;
-                };
-                visitorId?: string;
-                /**
-                 * The page the form was sent from.
-                 */
-                sourceUrl?: string;
-                /**
-                 * The tracking site the form belongs to.
-                 */
-                siteId?: string;
-            } | null;
-        };
+        lead: Lead;
         /**
          * False when a lead with this leadId already existed: that lead is returned and nothing is stored.
          */
@@ -66171,73 +67173,7 @@ export type CreateLeadResponses = {
      * Success
      */
     201: {
-        lead: {
-            /**
-             * The Zernio lead id. Null on a lead read live from the platform, which Zernio has not stored.
-             */
-            id: string | null;
-            /**
-             * meta, google, linkedin, tiktok or web.
-             */
-            platform: string | null;
-            /**
-             * On a Meta lead: whether it came through Facebook or Instagram, when Meta says.
-             */
-            publisherPlatform: ('facebook' | 'instagram') | null;
-            /**
-             * The id the platform gave the lead.
-             */
-            leadgenId: string;
-            formId: string | null;
-            formName: string | null;
-            accountId: string;
-            adId: string | null;
-            adsetId: string | null;
-            campaignId: string | null;
-            isOrganic: boolean;
-            createdTime: string | null;
-            fields: {} | null;
-            fieldData: Array<unknown> | null;
-            consents: unknown | null;
-            /**
-             * True when the owner keeps no lead content, so fields, fieldData and consents are null.
-             */
-            contentNotRetained: boolean;
-            status: string | null;
-            statusChangedAt: string | null;
-            value: number | null;
-            currency: string | null;
-            contactId: string | null;
-            firstContactedAt: string | null;
-            conversationId: string | null;
-            webhookDeliveredAt: string | null;
-            /**
-             * On a website-form lead: where the visitor came from.
-             */
-            attribution: {
-                /**
-                 * Ad click ids the visitor arrived with, by name (gclid, fbclid, ttclid...).
-                 */
-                clickIds?: {
-                    [key: string]: string;
-                };
-                /**
-                 * The utm_* parameters of the landing URL, by name.
-                 */
-                utm?: {
-                    [key: string]: string;
-                };
-                visitorId?: string;
-                /**
-                 * The page the form was sent from.
-                 */
-                sourceUrl?: string;
-                /**
-                 * The tracking site the form belongs to.
-                 */
-                siteId?: string;
-            } | null;
-        };
+        lead: Lead;
         /**
          * False when a lead with this leadId already existed: that lead is returned and nothing is stored.
          */
@@ -66442,73 +67378,7 @@ export type UpdateLeadResponses = {
     /**
      * Success
      */
-    200: {
-        /**
-         * The Zernio lead id. Null on a lead read live from the platform, which Zernio has not stored.
-         */
-        id: string | null;
-        /**
-         * meta, google, linkedin, tiktok or web.
-         */
-        platform: string | null;
-        /**
-         * On a Meta lead: whether it came through Facebook or Instagram, when Meta says.
-         */
-        publisherPlatform: ('facebook' | 'instagram') | null;
-        /**
-         * The id the platform gave the lead.
-         */
-        leadgenId: string;
-        formId: string | null;
-        formName: string | null;
-        accountId: string;
-        adId: string | null;
-        adsetId: string | null;
-        campaignId: string | null;
-        isOrganic: boolean;
-        createdTime: string | null;
-        fields: {} | null;
-        fieldData: Array<unknown> | null;
-        consents: unknown | null;
-        /**
-         * True when the owner keeps no lead content, so fields, fieldData and consents are null.
-         */
-        contentNotRetained: boolean;
-        status: string | null;
-        statusChangedAt: string | null;
-        value: number | null;
-        currency: string | null;
-        contactId: string | null;
-        firstContactedAt: string | null;
-        conversationId: string | null;
-        webhookDeliveredAt: string | null;
-        /**
-         * On a website-form lead: where the visitor came from.
-         */
-        attribution: {
-            /**
-             * Ad click ids the visitor arrived with, by name (gclid, fbclid, ttclid...).
-             */
-            clickIds?: {
-                [key: string]: string;
-            };
-            /**
-             * The utm_* parameters of the landing URL, by name.
-             */
-            utm?: {
-                [key: string]: string;
-            };
-            visitorId?: string;
-            /**
-             * The page the form was sent from.
-             */
-            sourceUrl?: string;
-            /**
-             * The tracking site the form belongs to.
-             */
-            siteId?: string;
-        } | null;
-    };
+    200: Lead;
 };
 
 export type UpdateLeadResponse = UpdateLeadResponses[keyof UpdateLeadResponses];
@@ -66625,73 +67495,7 @@ export type ListFormLeadsResponses = {
      * Success
      */
     200: {
-        data: Array<{
-            /**
-             * The Zernio lead id. Null on a lead read live from the platform, which Zernio has not stored.
-             */
-            id: string | null;
-            /**
-             * meta, google, linkedin, tiktok or web.
-             */
-            platform: string | null;
-            /**
-             * On a Meta lead: whether it came through Facebook or Instagram, when Meta says.
-             */
-            publisherPlatform: ('facebook' | 'instagram') | null;
-            /**
-             * The id the platform gave the lead.
-             */
-            leadgenId: string;
-            formId: string | null;
-            formName: string | null;
-            accountId: string;
-            adId: string | null;
-            adsetId: string | null;
-            campaignId: string | null;
-            isOrganic: boolean;
-            createdTime: string | null;
-            fields: {} | null;
-            fieldData: Array<unknown> | null;
-            consents: unknown | null;
-            /**
-             * True when the owner keeps no lead content, so fields, fieldData and consents are null.
-             */
-            contentNotRetained: boolean;
-            status: string | null;
-            statusChangedAt: string | null;
-            value: number | null;
-            currency: string | null;
-            contactId: string | null;
-            firstContactedAt: string | null;
-            conversationId: string | null;
-            webhookDeliveredAt: string | null;
-            /**
-             * On a website-form lead: where the visitor came from.
-             */
-            attribution: {
-                /**
-                 * Ad click ids the visitor arrived with, by name (gclid, fbclid, ttclid...).
-                 */
-                clickIds?: {
-                    [key: string]: string;
-                };
-                /**
-                 * The utm_* parameters of the landing URL, by name.
-                 */
-                utm?: {
-                    [key: string]: string;
-                };
-                visitorId?: string;
-                /**
-                 * The page the form was sent from.
-                 */
-                sourceUrl?: string;
-                /**
-                 * The tracking site the form belongs to.
-                 */
-                siteId?: string;
-            } | null;
-        }>;
+        data: Array<Lead>;
         pagination: {
             /**
              * Send it as cursor, with the same query, to read the next page; null on the last page. To go back, send again a cursor received earlier: it reads from that point. Cursors do not expire, except where the list says so (changedSince) and where a list relays a platform cursor the platform expires.
@@ -78061,7 +78865,7 @@ export type GetCampaignManagerFloodlightReportData = {
          */
         toDate?: string;
         /**
-         * Floodlight configuration ID: the part before the colon of a destination `id` from the conversion destinations list.
+         * Floodlight configuration ID: the `floodlightConfigurationId` of a tracking destination, or of an advertiser in `meta.advertisers` of the tracking destinations list with a Campaign Manager 360 connection as accountId (the only place it appears for an advertiser with no Floodlight activities).
          */
         floodlightConfigurationId: string;
     };
@@ -78406,6 +79210,242 @@ export type GetJobResultResponses = {
 };
 
 export type GetJobResultResponse = GetJobResultResponses[keyof GetJobResultResponses];
+
+export type GetShareCardData = {
+    body?: never;
+    path?: never;
+    query: {
+        profileId?: string;
+        accountId?: string;
+        platform?: string;
+        source?: 'all' | 'late' | 'external';
+        fromDate: string;
+        toDate?: string;
+    };
+    url: '/metrics/share-card';
+};
+
+export type GetShareCardErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_resource_state`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type GetShareCardError = GetShareCardErrors[keyof GetShareCardErrors];
+
+export type GetShareCardResponses = {
+    /**
+     * Success
+     */
+    200: {
+        subject: {
+            kind: 'account';
+            platform: string;
+            username: string;
+            displayName: string | null;
+        } | {
+            kind: 'workspace';
+            name: string | null;
+            accountCount: number;
+            /**
+             * Ranked by exposure, the best first, at most 6.
+             */
+            platforms: Array<{
+                platform: string;
+                exposure: {
+                    metric: 'views' | 'impressions';
+                    value: number;
+                };
+                followersGained: number;
+                postsPublished: number;
+                engagementRate: number;
+            }>;
+        };
+        /**
+         * Inclusive YYYY-MM-DD days.
+         */
+        period: {
+            fromDate: string;
+            toDate: string;
+        };
+        /**
+         * Views where a platform reports them, impressions otherwise; mixed when it adds both.
+         */
+        exposure: {
+            metric: 'views' | 'impressions' | 'mixed';
+            value: number;
+        };
+        followers: {
+            total: number;
+            gained: number;
+        };
+        /**
+         * Percent: 7.52 means 7.52%.
+         */
+        engagementRate: number;
+        interactions: {
+            reach: number;
+            likes: number;
+            comments: number;
+            shares: number;
+            saves: number;
+            clicks: number;
+        };
+        postsPublished: number;
+        topPost: {
+            platform: string;
+            thumbnailUrl: string | null;
+            views: number;
+            publishedAt: string;
+        } | null;
+        dataAsOf: string | null;
+    };
+};
+
+export type GetShareCardResponse = GetShareCardResponses[keyof GetShareCardResponses];
+
+export type GetShareCardImageData = {
+    body?: never;
+    path?: never;
+    query: {
+        profileId?: string;
+        accountId?: string;
+        platform?: string;
+        source?: 'all' | 'late' | 'external';
+        fromDate: string;
+        toDate?: string;
+        format?: 'square' | 'portrait' | 'story';
+        theme?: 'coral' | 'dark';
+        download?: boolean;
+        hero?: 'views' | 'followersGained' | 'followers' | 'engagementRate' | 'posts' | 'bestPlatform' | 'reach' | 'likes' | 'comments' | 'shares' | 'saves' | 'clicks';
+        stats?: string;
+        topPost?: boolean;
+    };
+    url: '/metrics/share-card/image';
+};
+
+export type GetShareCardImageErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_resource_state`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type GetShareCardImageError = GetShareCardImageErrors[keyof GetShareCardImageErrors];
+
+export type GetShareCardImageResponses = {
+    /**
+     * Success
+     */
+    200: Blob | File;
+};
+
+export type GetShareCardImageResponse = GetShareCardImageResponses[keyof GetShareCardImageResponses];
 
 export type ListAutomationTemplatesData = {
     body?: never;
@@ -83440,6 +84480,215 @@ export type ListBlogDraftsResponses = {
 };
 
 export type ListBlogDraftsResponse = ListBlogDraftsResponses[keyof ListBlogDraftsResponses];
+
+export type UnscheduleBlogArticlesData = {
+    body?: never;
+    path: {
+        /**
+         * The blog id from GET /v2/blogs.
+         */
+        blogId: string;
+    };
+    query?: never;
+    url: '/blogs/{blogId}/articles/unschedule';
+};
+
+export type UnscheduleBlogArticlesErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `platform_api_error`, `platform_not_supported`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type UnscheduleBlogArticlesError = UnscheduleBlogArticlesErrors[keyof UnscheduleBlogArticlesErrors];
+
+export type UnscheduleBlogArticlesResponses = {
+    /**
+     * Success
+     */
+    200: UnscheduledBlogArticles;
+};
+
+export type UnscheduleBlogArticlesResponse = UnscheduleBlogArticlesResponses[keyof UnscheduleBlogArticlesResponses];
+
+export type CreateBlogArticleOnBlogsData = {
+    body: {
+        blogIds: Array<string>;
+        article: {
+            title: string;
+            bodyHtml?: string;
+            handle?: string;
+            tags?: Array<string>;
+            author?: string;
+            excerpt?: string;
+            image?: {
+                url: string;
+                altText?: string;
+            };
+            seo?: {
+                title?: string;
+                description?: string;
+            };
+            isPublished?: boolean;
+            publishDate?: string;
+            fieldData?: {};
+        };
+    };
+    headers: {
+        'idempotency-key': string;
+    };
+    path?: never;
+    query?: never;
+    url: '/blog-articles';
+};
+
+export type CreateBlogArticleOnBlogsErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `platform_not_supported`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `idempotency_key_reused`, `platform_api_error`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type CreateBlogArticleOnBlogsError = CreateBlogArticleOnBlogsErrors[keyof CreateBlogArticleOnBlogsErrors];
+
+export type CreateBlogArticleOnBlogsResponses = {
+    /**
+     * Success
+     */
+    200: {
+        results: Array<BlogArticleResult>;
+    };
+};
+
+export type CreateBlogArticleOnBlogsResponse = CreateBlogArticleOnBlogsResponses[keyof CreateBlogArticleOnBlogsResponses];
 
 export type DeleteBlogArticleData = {
     body?: never;
@@ -89142,6 +90391,133 @@ export type UpdateWhatsAppBusinessProfileResponses = {
 };
 
 export type UpdateWhatsAppBusinessProfileResponse = UpdateWhatsAppBusinessProfileResponses[keyof UpdateWhatsAppBusinessProfileResponses];
+
+export type GetWhatsAppPricingAnalyticsData = {
+    body?: never;
+    path: {
+        /**
+         * A connected WhatsApp account.
+         */
+        accountId: string;
+    };
+    query: {
+        /**
+         * ISO 8601 date or date-time. With HALF_HOUR, at most 31 days before end.
+         */
+        start: string;
+        /**
+         * ISO 8601 date or date-time, after start.
+         */
+        end: string;
+        /**
+         * HALF_HOUR reads at most 31 days. MONTHLY needs a window Meta accepts: below it the answer is 400 with param granularity.
+         */
+        granularity: 'HALF_HOUR' | 'DAILY' | 'MONTHLY';
+        /**
+         * Comma-separated breakdown.
+         */
+        dimensions?: string;
+        /**
+         * Comma-separated: COST, VOLUME or both.
+         */
+        metricTypes?: string;
+        /**
+         * Comma-separated filter.
+         */
+        pricingTypes?: string;
+        /**
+         * Comma-separated Meta pricing categories, such as MARKETING,UTILITY.
+         */
+        pricingCategories?: string;
+        /**
+         * Comma-separated ISO 3166-1 alpha-2 codes.
+         */
+        countryCodes?: string;
+    };
+    url: '/channels/whatsapp/{accountId}/pricing-analytics';
+};
+
+export type GetWhatsAppPricingAnalyticsErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `account_not_found`, `platform_api_error`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `platform_api_error`, `query_too_large`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type GetWhatsAppPricingAnalyticsError = GetWhatsAppPricingAnalyticsErrors[keyof GetWhatsAppPricingAnalyticsErrors];
+
+export type GetWhatsAppPricingAnalyticsResponses = {
+    /**
+     * Success
+     */
+    200: WhatsAppPricingAnalytics;
+};
+
+export type GetWhatsAppPricingAnalyticsResponse = GetWhatsAppPricingAnalyticsResponses[keyof GetWhatsAppPricingAnalyticsResponses];
 
 export type ListWhatsAppFlowResponsesData = {
     body?: never;
@@ -129159,7 +130535,7 @@ export type CreateWebhookData = {
     body: {
         name: string;
         url: string;
-        events: Array<'post.scheduled' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved' | 'account.connected' | 'account.disconnected' | 'message.received' | 'message.sent' | 'message.delivered' | 'message.read' | 'message.failed' | 'message.edited' | 'message.deleted' | 'conversation.started' | 'conversation.control_changed' | 'comment.received' | 'reaction.received' | 'referral.received' | 'analytics.synced' | 'post.external.created' | 'post.external.updated' | 'post.external.deleted' | 'job.succeeded' | 'job.failed' | 'automation.run.completed' | 'automation.run.exited' | 'automation.run.failed' | 'automation.run.clicked' | 'ad_change.staged' | 'ad_change.confirmed' | 'ad_change.failed'>;
+        events: Array<'post.scheduled' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved' | 'account.connected' | 'account.disconnected' | 'account.recovered' | 'account.restricted' | 'account.rate_limited' | 'account.permissions_changed' | 'account.privacy_request' | 'account.ads.initial_sync_completed' | 'account.ads.sync_failed' | 'account.ads.sync_recovered' | 'message.received' | 'message.sent' | 'message.delivered' | 'message.read' | 'message.failed' | 'message.edited' | 'message.deleted' | 'conversation.started' | 'conversation.control_changed' | 'comment.received' | 'reaction.received' | 'referral.received' | 'analytics.synced' | 'post.external.created' | 'post.external.updated' | 'post.external.deleted' | 'review.new' | 'review.updated' | 'review.deleted' | 'review.restored' | 'lead.received' | 'blog.article.published' | 'blog.article.failed' | 'job.succeeded' | 'job.failed' | 'automation.run.completed' | 'automation.run.exited' | 'automation.run.failed' | 'automation.run.clicked' | 'ad_change.staged' | 'ad_change.confirmed' | 'ad_change.failed'>;
         isActive?: boolean;
         customHeaders?: {
             [key: string]: string;
@@ -129432,7 +130808,7 @@ export type UpdateWebhookData = {
     body: {
         name?: string;
         url?: string;
-        events?: Array<'post.scheduled' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved' | 'account.connected' | 'account.disconnected' | 'message.received' | 'message.sent' | 'message.delivered' | 'message.read' | 'message.failed' | 'message.edited' | 'message.deleted' | 'conversation.started' | 'conversation.control_changed' | 'comment.received' | 'reaction.received' | 'referral.received' | 'analytics.synced' | 'post.external.created' | 'post.external.updated' | 'post.external.deleted' | 'job.succeeded' | 'job.failed' | 'automation.run.completed' | 'automation.run.exited' | 'automation.run.failed' | 'automation.run.clicked' | 'ad_change.staged' | 'ad_change.confirmed' | 'ad_change.failed'>;
+        events?: Array<'post.scheduled' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved' | 'account.connected' | 'account.disconnected' | 'account.recovered' | 'account.restricted' | 'account.rate_limited' | 'account.permissions_changed' | 'account.privacy_request' | 'account.ads.initial_sync_completed' | 'account.ads.sync_failed' | 'account.ads.sync_recovered' | 'message.received' | 'message.sent' | 'message.delivered' | 'message.read' | 'message.failed' | 'message.edited' | 'message.deleted' | 'conversation.started' | 'conversation.control_changed' | 'comment.received' | 'reaction.received' | 'referral.received' | 'analytics.synced' | 'post.external.created' | 'post.external.updated' | 'post.external.deleted' | 'review.new' | 'review.updated' | 'review.deleted' | 'review.restored' | 'lead.received' | 'blog.article.published' | 'blog.article.failed' | 'job.succeeded' | 'job.failed' | 'automation.run.completed' | 'automation.run.exited' | 'automation.run.failed' | 'automation.run.clicked' | 'ad_change.staged' | 'ad_change.confirmed' | 'ad_change.failed'>;
         isActive?: boolean;
         customHeaders?: {
             [key: string]: string;
@@ -129611,7 +130987,7 @@ export type GetWebhookCredentialsResponse = GetWebhookCredentialsResponses[keyof
 
 export type CreateWebhookTestData = {
     body: {
-        event?: 'post.scheduled' | 'post.pending_approval' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.recycled' | 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved' | 'post.external.created' | 'post.external.updated' | 'post.external.deleted' | 'account.connected' | 'account.disconnected' | 'account.permissions_changed' | 'account.rate_limited' | 'account.restricted' | 'account.recovered' | 'account.privacy_request' | 'account.ads.initial_sync_completed' | 'account.ads.sync_failed' | 'account.ads.sync_recovered' | 'calendar.event.created' | 'calendar.event.updated' | 'calendar.event.deleted' | 'file.created' | 'file.updated' | 'file.deleted' | 'file.picked' | 'email.sent' | 'email.opened' | 'email.link_clicked' | 'email.thread_replied' | 'email.send_failed' | 'email.bounced' | 'email.updated' | 'email.deleted' | 'contact.updated' | 'contact.deleted' | 'analytics.synced' | 'post.tracking_completed' | 'post.authenticity_changed' | 'message.received' | 'message.sent' | 'message.edited' | 'message.deleted' | 'message.delivered' | 'message.read' | 'message.played' | 'message.held' | 'message.failed' | 'reaction.received' | 'referral.received' | 'conversation.started' | 'conversation.control_changed' | 'contact.tag_added' | 'contact.tag_removed' | 'contact.field_changed' | 'sequence.enrolled' | 'sequence.exited' | 'workflow.run.started' | 'workflow.run.completed' | 'workflow.run.failed' | 'automation.check.completed' | 'automation.action.applied' | 'automation.action.failed' | 'automation.action.unknown' | 'automation.alert.opened' | 'automation.alert.escalated' | 'automation.alert.resolved' | 'support.run.completed' | 'support.run.failed' | 'call.received' | 'call.ended' | 'call.failed' | 'call.permission_request' | 'call.transcript_segment' | 'call.recording_ready' | 'comment.received' | 'mention.received' | 'review.new' | 'review.updated' | 'review.deleted' | 'review.restored' | 'ad.status_changed' | 'ad.created' | 'ad.updated' | 'ad.review.approved' | 'ad.review.rejected' | 'ad.delivery_issue' | 'campaign.created' | 'campaign.updated' | 'ad_set.created' | 'ad_set.updated' | 'campaign.budget.depleted' | 'ad_account.status_changed' | 'campaign.status_changed' | 'ad.video.processed' | 'ad_rule.triggered' | 'lead.received' | 'conversion.received' | 'tracking_site.ready' | 'tracking_site.status_changed' | 'managed_ads.application.submitted' | 'managed_ads.application.needs_info' | 'managed_ads.application.approved' | 'managed_ads.application.rejected' | 'managed_ads.account.opened' | 'managed_ads.account.ready' | 'managed_ads.account.paused' | 'managed_ads.account.resumed' | 'managed_ads.verification.action_needed' | 'managed_ads.verification.verified' | 'managed_ads.balance.low' | 'managed_ads.ad.review' | 'whatsapp.template.status_updated' | 'whatsapp.template.category_updated' | 'whatsapp.account.name_status_updated' | 'whatsapp.account.quality_updated' | 'whatsapp.account.status_updated' | 'whatsapp.account.alert_received' | 'whatsapp.contact.identity_changed' | 'whatsapp.number.activated' | 'whatsapp.number.declined' | 'whatsapp.number.action_required' | 'whatsapp.automatic_event' | 'whatsapp.number.verification_required' | 'whatsapp.number.suspended' | 'whatsapp.number.reactivated' | 'whatsapp.number.released' | 'whatsapp.number.kyc_submitted' | 'phone_number.stock_available' | 'sms.registration.action_required' | 'sms.registration.status_updated' | 'branded_calling.identity.status_updated' | 'branded_calling.identity.action_required' | 'branded_calling.number.status_updated' | 'rcs.agent.status_updated' | 'verification.approved' | 'verification.failed' | 'commerce.product.created' | 'commerce.product.updated' | 'commerce.product.deleted' | 'commerce.order.created' | 'commerce.order.updated' | 'commerce.order.refunded' | 'campaign_submission.received' | 'campaign_submission.flagged' | 'campaign_submission.pending_review' | 'campaign_submission.approved' | 'campaign_submission.rejected' | 'creator_campaign.budget_exhausted' | 'creator_campaign.closed' | 'campaign_payout.payable' | 'campaign_payout.settled' | 'campaign_payout.failed' | 'campaign_participant.joined' | 'campaign_participant.pending' | 'campaign_participant.approved' | 'campaign_participant.denied' | 'campaign_participant.suspended' | 'campaign_participant.removed' | 'campaign_draft.submitted' | 'campaign_draft.approved' | 'campaign_draft.revision_requested' | 'campaign_draft.rejected' | 'campaign_sample.requested' | 'campaign_sample.approved' | 'campaign_sample.shipped' | 'campaign_sample.declined' | 'balance.low' | 'balance.empty' | 'balance.charged' | 'billing.publishing_blocked' | 'billing.publishing_unblocked' | 'notification.sent' | 'api.changelog.published';
+        event?: 'post.scheduled' | 'post.pending_approval' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.recycled' | 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved' | 'post.external.created' | 'post.external.updated' | 'post.external.deleted' | 'blog.article.published' | 'blog.article.failed' | 'account.connected' | 'account.disconnected' | 'account.permissions_changed' | 'account.rate_limited' | 'account.restricted' | 'account.recovered' | 'account.privacy_request' | 'account.ads.initial_sync_completed' | 'account.ads.sync_failed' | 'account.ads.sync_recovered' | 'calendar.event.created' | 'calendar.event.updated' | 'calendar.event.deleted' | 'file.created' | 'file.updated' | 'file.deleted' | 'file.picked' | 'email.sent' | 'email.opened' | 'email.link_clicked' | 'email.thread_replied' | 'email.send_failed' | 'email.bounced' | 'email.updated' | 'email.deleted' | 'contact.updated' | 'contact.deleted' | 'analytics.synced' | 'post.tracking_completed' | 'post.authenticity_changed' | 'message.received' | 'message.sent' | 'message.edited' | 'message.deleted' | 'message.delivered' | 'message.read' | 'message.played' | 'message.held' | 'message.failed' | 'reaction.received' | 'referral.received' | 'conversation.started' | 'conversation.control_changed' | 'contact.tag_added' | 'contact.tag_removed' | 'contact.field_changed' | 'sequence.enrolled' | 'sequence.exited' | 'workflow.run.started' | 'workflow.run.completed' | 'workflow.run.failed' | 'automation.check.completed' | 'automation.action.applied' | 'automation.action.failed' | 'automation.action.unknown' | 'automation.alert.opened' | 'automation.alert.escalated' | 'automation.alert.resolved' | 'support.run.completed' | 'support.run.failed' | 'call.received' | 'call.ended' | 'call.failed' | 'call.permission_request' | 'call.transcript_segment' | 'call.recording_ready' | 'comment.received' | 'mention.received' | 'review.new' | 'review.updated' | 'review.deleted' | 'review.restored' | 'ad.status_changed' | 'ad.created' | 'ad.updated' | 'ad.review.approved' | 'ad.review.rejected' | 'ad.delivery_issue' | 'campaign.created' | 'campaign.updated' | 'ad_set.created' | 'ad_set.updated' | 'campaign.budget.depleted' | 'ad_account.status_changed' | 'campaign.status_changed' | 'ad.video.processed' | 'ad_rule.triggered' | 'lead.received' | 'conversion.received' | 'tracking_site.ready' | 'tracking_site.status_changed' | 'managed_ads.application.submitted' | 'managed_ads.application.needs_info' | 'managed_ads.application.approved' | 'managed_ads.application.rejected' | 'managed_ads.account.opened' | 'managed_ads.account.ready' | 'managed_ads.account.paused' | 'managed_ads.account.resumed' | 'managed_ads.verification.action_needed' | 'managed_ads.verification.verified' | 'managed_ads.balance.low' | 'managed_ads.ad.review' | 'whatsapp.template.status_updated' | 'whatsapp.template.category_updated' | 'whatsapp.account.name_status_updated' | 'whatsapp.account.quality_updated' | 'whatsapp.account.status_updated' | 'whatsapp.account.alert_received' | 'whatsapp.contact.identity_changed' | 'whatsapp.number.activated' | 'whatsapp.number.declined' | 'whatsapp.number.action_required' | 'whatsapp.automatic_event' | 'whatsapp.number.verification_required' | 'whatsapp.number.suspended' | 'whatsapp.number.reactivated' | 'whatsapp.number.released' | 'whatsapp.number.kyc_submitted' | 'phone_number.stock_available' | 'sms.registration.action_required' | 'sms.registration.status_updated' | 'branded_calling.identity.status_updated' | 'branded_calling.identity.action_required' | 'branded_calling.number.status_updated' | 'rcs.agent.status_updated' | 'verification.approved' | 'verification.failed' | 'commerce.product.created' | 'commerce.product.updated' | 'commerce.product.deleted' | 'commerce.order.created' | 'commerce.order.updated' | 'commerce.order.refunded' | 'campaign_submission.received' | 'campaign_submission.flagged' | 'campaign_submission.pending_review' | 'campaign_submission.approved' | 'campaign_submission.rejected' | 'creator_campaign.budget_exhausted' | 'creator_campaign.closed' | 'campaign_payout.payable' | 'campaign_payout.settled' | 'campaign_payout.failed' | 'campaign_participant.joined' | 'campaign_participant.pending' | 'campaign_participant.approved' | 'campaign_participant.denied' | 'campaign_participant.suspended' | 'campaign_participant.removed' | 'campaign_draft.submitted' | 'campaign_draft.approved' | 'campaign_draft.revision_requested' | 'campaign_draft.rejected' | 'campaign_sample.requested' | 'campaign_sample.approved' | 'campaign_sample.shipped' | 'campaign_sample.declined' | 'balance.low' | 'balance.empty' | 'balance.charged' | 'billing.publishing_blocked' | 'billing.publishing_unblocked' | 'notification.sent' | 'api.changelog.published';
     };
     path: {
         webhookId: string;
@@ -142436,7 +143812,7 @@ export type ListTrackingDestinationsData = {
          */
         adAccountId?: string;
         /**
-         * A WhatsApp account: lists its Meta dataset, or nothing when it has none.
+         * A WhatsApp account: lists its Meta dataset, or nothing when it has none. A Campaign Manager 360 connection: lists the Floodlight activities of every advertiser it reaches, and the first page's meta.advertisers lists each advertiser's Floodlight configuration. Each page reads the connection from Campaign Manager 360 again: ask for limit=100.
          */
         accountId?: string;
         /**
@@ -142541,10 +143917,17 @@ export type ListTrackingDestinationsResponses = {
             status: ('active' | 'inactive') | null;
             platform: string;
             /**
-             * The Zernio ad account; null for a WhatsApp dataset.
+             * The Zernio ad account; null for a WhatsApp dataset and a Campaign Manager 360 Floodlight activity.
              */
             adAccountId: string | null;
+            /**
+             * The ad account on the platform. For a Campaign Manager 360 Floodlight activity, one advertiser of its Floodlight configuration: meta.advertisers lists every advertiser.
+             */
             platformAdAccountId: string | null;
+            /**
+             * Campaign Manager 360 only: the Floodlight configuration of the activity's advertiser (the first half of id); null elsewhere.
+             */
+            floodlightConfigurationId: string | null;
         }>;
         pagination: {
             /**
@@ -142552,6 +143935,15 @@ export type ListTrackingDestinationsResponses = {
              */
             nextCursor: string | null;
             hasMore: boolean;
+        };
+        /**
+         * Only on the first page (no cursor) when accountId is a Campaign Manager 360 connection.
+         */
+        meta?: {
+            /**
+             * Every advertiser the Campaign Manager 360 connection reaches, with its Floodlight configuration, also those whose configuration has no activities Zernio can read.
+             */
+            advertisers: Array<FloodlightAdvertiser>;
         };
     };
 };
@@ -142704,10 +144096,17 @@ export type CreateTrackingDestinationResponses = {
         status: ('active' | 'inactive') | null;
         platform: string;
         /**
-         * The Zernio ad account; null for a WhatsApp dataset.
+         * The Zernio ad account; null for a WhatsApp dataset and a Campaign Manager 360 Floodlight activity.
          */
         adAccountId: string | null;
+        /**
+         * The ad account on the platform. For a Campaign Manager 360 Floodlight activity, one advertiser of its Floodlight configuration: meta.advertisers lists every advertiser.
+         */
         platformAdAccountId: string | null;
+        /**
+         * Campaign Manager 360 only: the Floodlight configuration of the activity's advertiser (the first half of id); null elsewhere.
+         */
+        floodlightConfigurationId: string | null;
         /**
          * False when the WhatsApp account already had a dataset, which is answered as it is. Always true for an ad account. Always false for a Facebook Page or an Instagram account: Meta answers their dataset, made on the first call, without saying whether it existed.
          */
@@ -142732,10 +144131,17 @@ export type CreateTrackingDestinationResponses = {
         status: ('active' | 'inactive') | null;
         platform: string;
         /**
-         * The Zernio ad account; null for a WhatsApp dataset.
+         * The Zernio ad account; null for a WhatsApp dataset and a Campaign Manager 360 Floodlight activity.
          */
         adAccountId: string | null;
+        /**
+         * The ad account on the platform. For a Campaign Manager 360 Floodlight activity, one advertiser of its Floodlight configuration: meta.advertisers lists every advertiser.
+         */
         platformAdAccountId: string | null;
+        /**
+         * Campaign Manager 360 only: the Floodlight configuration of the activity's advertiser (the first half of id); null elsewhere.
+         */
+        floodlightConfigurationId: string | null;
         /**
          * False when the WhatsApp account already had a dataset, which is answered as it is. Always true for an ad account. Always false for a Facebook Page or an Instagram account: Meta answers their dataset, made on the first call, without saying whether it existed.
          */
@@ -142974,10 +144380,17 @@ export type GetTrackingDestinationResponses = {
         status: ('active' | 'inactive') | null;
         platform: string;
         /**
-         * The Zernio ad account; null for a WhatsApp dataset.
+         * The Zernio ad account; null for a WhatsApp dataset and a Campaign Manager 360 Floodlight activity.
          */
         adAccountId: string | null;
+        /**
+         * The ad account on the platform. For a Campaign Manager 360 Floodlight activity, one advertiser of its Floodlight configuration: meta.advertisers lists every advertiser.
+         */
         platformAdAccountId: string | null;
+        /**
+         * Campaign Manager 360 only: the Floodlight configuration of the activity's advertiser (the first half of id); null elsewhere.
+         */
+        floodlightConfigurationId: string | null;
     };
 };
 
@@ -143112,10 +144525,17 @@ export type UpdateTrackingDestinationResponses = {
         status: ('active' | 'inactive') | null;
         platform: string;
         /**
-         * The Zernio ad account; null for a WhatsApp dataset.
+         * The Zernio ad account; null for a WhatsApp dataset and a Campaign Manager 360 Floodlight activity.
          */
         adAccountId: string | null;
+        /**
+         * The ad account on the platform. For a Campaign Manager 360 Floodlight activity, one advertiser of its Floodlight configuration: meta.advertisers lists every advertiser.
+         */
         platformAdAccountId: string | null;
+        /**
+         * Campaign Manager 360 only: the Floodlight configuration of the activity's advertiser (the first half of id); null elsewhere.
+         */
+        floodlightConfigurationId: string | null;
     };
     /**
      * Staged, with stage true in the body or ?stage=true: the write is stored and not sent. It answers the change (object ad_change), found at the Location header until POST /v2/ads/changes/{changeId}/confirm sends it.

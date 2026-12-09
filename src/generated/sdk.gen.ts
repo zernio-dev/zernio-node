@@ -24946,6 +24946,11 @@ export const updateCampaignConversionGoals = <ThrowOnError extends boolean = fal
  * each destination identifies the parent ad account and is required for
  * subsequent CRUD calls (update, delete, associations, metrics).
  *
+ * For Campaign Manager 360, the Floodlight activities of every advertiser the connected
+ * profile reaches, each listed once with one advertiser of its Floodlight configuration as
+ * `adAccountId`. Each advertiser's `floodlightConfigurationId`, also for an advertiser with no
+ * activities Zernio can read, is in `GET /v2/tracking/destinations` with the connection as `accountId`.
+ *
  */
 export const listAdConversionDestinations = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<ListAdConversionDestinationsData, ThrowOnError>) => {
     return (options?.client ?? client).get<ListAdConversionDestinationsResponse, ListAdConversionDestinationsError, ThrowOnError>({
