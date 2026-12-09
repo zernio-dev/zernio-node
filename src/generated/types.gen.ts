@@ -81045,11 +81045,11 @@ export type GetAdCommentsData = {
          */
         placement?: 'facebook' | 'instagram';
         /**
-         * TikTok-only start date. Defaults to 30 days before until. Maximum window is 30 days.
+         * TikTok-only start date, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to 30 days before until. Maximum window is 30 days. Other ads ignore it.
          */
         since?: string;
         /**
-         * TikTok-only end date. Defaults to today in UTC.
+         * TikTok-only end date, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to today in UTC. Other ads ignore it.
          */
         until?: string;
     };
@@ -81152,11 +81152,11 @@ export type ReplyToAdCommentData = {
     };
     query?: {
         /**
-         * Start date of the comment lookup window. Defaults to 30 days before until.
+         * Start date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to 30 days before until.
          */
         since?: string;
         /**
-         * End date of the comment lookup window. Defaults to today in UTC.
+         * End date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to today in UTC.
          */
         until?: string;
     };
@@ -81191,11 +81191,11 @@ export type HideAdCommentData = {
     };
     query?: {
         /**
-         * Start date of the comment lookup window. Defaults to 30 days before until.
+         * Start date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to 30 days before until.
          */
         since?: string;
         /**
-         * End date of the comment lookup window. Defaults to today in UTC.
+         * End date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to today in UTC.
          */
         until?: string;
     };
@@ -81228,11 +81228,11 @@ export type DeleteAdCommentData = {
     };
     query?: {
         /**
-         * Start date of the comment lookup window. Defaults to 30 days before until.
+         * Start date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to 30 days before until.
          */
         since?: string;
         /**
-         * End date of the comment lookup window. Defaults to today in UTC.
+         * End date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to today in UTC.
          */
         until?: string;
     };

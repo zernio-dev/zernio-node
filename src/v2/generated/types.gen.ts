@@ -91345,11 +91345,11 @@ export type ListPostCommentsData = {
          */
         placement?: 'facebook' | 'instagram';
         /**
-         * With adId, a TikTok ad.
+         * With adId, a TikTok ad: the first day, as YYYY-MM-DD or a date-time whose UTC day is used. Other ads ignore it.
          */
         since?: string;
         /**
-         * With adId, a TikTok ad.
+         * With adId, a TikTok ad: the last day, as YYYY-MM-DD or a date-time whose UTC day is used. Other ads ignore it.
          */
         until?: string;
         /**
@@ -91599,11 +91599,11 @@ export type CreateCommentReplyData = {
     };
     query?: {
         /**
-         * A TikTok ad comment only: the first day to look for the comment in (30 days at most with until; the last 30 days by default).
+         * A TikTok ad comment only: the first day to look for the comment in, as YYYY-MM-DD or a date-time whose UTC day is used (30 days at most with until; the last 30 days by default).
          */
         since?: string;
         /**
-         * A TikTok ad comment only: the last day to look for the comment in.
+         * A TikTok ad comment only: the last day to look for the comment in, as YYYY-MM-DD or a date-time whose UTC day is used.
          */
         until?: string;
     };
@@ -91815,11 +91815,11 @@ export type DeleteCommentData = {
     };
     query?: {
         /**
-         * A TikTok ad comment only: the first day to look for the comment in (30 days at most with until; the last 30 days by default).
+         * A TikTok ad comment only: the first day to look for the comment in, as YYYY-MM-DD or a date-time whose UTC day is used (30 days at most with until; the last 30 days by default).
          */
         since?: string;
         /**
-         * A TikTok ad comment only: the last day to look for the comment in.
+         * A TikTok ad comment only: the last day to look for the comment in, as YYYY-MM-DD or a date-time whose UTC day is used.
          */
         until?: string;
     };
@@ -91948,11 +91948,11 @@ export type UpdateCommentData = {
     };
     query?: {
         /**
-         * A TikTok ad comment only: the first day to look for the comment in (30 days at most with until; the last 30 days by default).
+         * A TikTok ad comment only: the first day to look for the comment in, as YYYY-MM-DD or a date-time whose UTC day is used (30 days at most with until; the last 30 days by default).
          */
         since?: string;
         /**
-         * A TikTok ad comment only: the last day to look for the comment in.
+         * A TikTok ad comment only: the last day to look for the comment in, as YYYY-MM-DD or a date-time whose UTC day is used.
          */
         until?: string;
     };
