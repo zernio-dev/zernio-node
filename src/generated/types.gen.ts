@@ -40739,7 +40739,7 @@ export type GetCampaignManagerStandardReportData = {
          */
         advertiserId: string;
         /**
-         * First day, inclusive (YYYY-MM-DD). Defaults to 28 days before toDate.
+         * First day, inclusive (YYYY-MM-DD). Defaults to 27 days before toDate.
          */
         fromDate?: string;
         /**
@@ -40793,7 +40793,7 @@ export type GetCampaignManagerFloodlightReportData = {
          */
         floodlightConfigurationId: string;
         /**
-         * First day, inclusive (YYYY-MM-DD). Defaults to 28 days before toDate.
+         * First day, inclusive (YYYY-MM-DD). Defaults to 27 days before toDate.
          */
         fromDate?: string;
         /**
@@ -46927,7 +46927,7 @@ export type GetConnectUrlData = {
          *
          * `ads_read` (facebook, linkedin, pinterest) connects ads read-only:
          *
-         * - It asks for the ads read scopes and the platform's always-requested scopes (table above): facebook `ads_read`, `pages_show_list` and `pages_read_engagement`; linkedin `r_ads` and `r_ads_reporting`; pinterest `ads:read` and `pins:read`. Nothing that can change ads or audiences, or read leads, is requested.
+         * - It asks for the ads read scopes and the platform's always-requested scopes (table above): facebook `ads_read`, `pages_show_list` and `pages_read_engagement`; linkedin `r_ads` and `r_ads_reporting`; pinterest `ads:read` and `pins:read`. Nothing that can change ads or audiences, or read leads, is requested. LinkedIn also leaves out `rw_organization_admin`, so no Company Page picker opens.
          * - Ad reads and insights work. Every ad write through a connection made with `ads_read` and without `ads` answers 403 `ads_connection_read_only`.
          * - Reconnect with `ads` to give it write access.
          * - To connect a Meta ad account read-only, use `GET /v1/connect/facebook/ads?scopes=ads_read`.
