@@ -90271,6 +90271,10 @@ export type ListPhoneNumbersResponses = {
                 releaseOn: string;
             } | null;
             createdAt: string;
+            /**
+             * The last change to the number.
+             */
+            updatedAt: string;
             provisionedAt: string | null;
             activatedAt: string | null;
         }>;
@@ -95894,6 +95898,10 @@ export type GetPhoneNumberResponses = {
             releaseOn: string;
         } | null;
         createdAt: string;
+        /**
+         * The last change to the number.
+         */
+        updatedAt: string;
         provisionedAt: string | null;
         activatedAt: string | null;
     };
@@ -96096,6 +96104,10 @@ export type UpdatePhoneNumberResponses = {
             releaseOn: string;
         } | null;
         createdAt: string;
+        /**
+         * The last change to the number.
+         */
+        updatedAt: string;
         provisionedAt: string | null;
         activatedAt: string | null;
     };
