@@ -18732,6 +18732,7 @@ export type Post = {
     status: string;
     title: string | null;
     content: string | null;
+    contentNotRetained: boolean;
     profileId: string | null;
     createdBy: string;
     queueId: string | null;
