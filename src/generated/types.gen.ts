@@ -33916,7 +33916,10 @@ export type event83 = 'referral.received';
  * - If the review comes back, review.restored fires. A review Google hides and later restores produces review.deleted and then review.restored.
  * - A review.updated can arrive for a review reported by review.deleted. The next check restores it.
  * - It may arrive for a review id you never received review.new for. Ignore ids you do not know.
- * - On Facebook Pages it fires when Meta reports a removed recommendation with its review id. Best effort: Meta does not document the id on removals, so some removals produce no event.
+ * - On Facebook Pages it fires when Meta reports a removed recommendation with its review id.
+ * - When Meta does not, a 6-hourly check of the Page catches it: a review missing from two complete listings in a row. It covers Pages under a webhook subscribed to review.deleted or review.restored.
+ * - Pages with more than 1,000 reviews are not listed completely and rely on Meta's notice only.
+ * - A removal Meta reported can be delivered again by the check, with another event id. Treat a second review.deleted for the same review id as a no-op.
  *
  */
 export type WebhookPayloadReviewDeleted = {
@@ -34009,7 +34012,7 @@ export type event85 = 'review.new';
 /**
  * Webhook payload for the review.restored event. Same shape as review.new.
  *
- * A review reported by review.deleted is returned by Google again.
+ * A review reported by review.deleted is returned by Google or Facebook again.
  *
  */
 export type WebhookPayloadReviewRestored = {
