@@ -12134,6 +12134,71 @@ export type CampaignManagerFloodlightReport = {
     };
 };
 
+export type CampaignManagerCampaign = {
+    id: string;
+    name: string;
+    advertiserId: string;
+    /**
+     * Worked out by Zernio, since CM360 campaigns have no status: `archived` when archived, else `scheduled` before startDate, `ended` after endDate and `running` in between, by the UTC day.
+     */
+    status: 'archived' | 'scheduled' | 'running' | 'ended';
+    archived: boolean;
+    /**
+     * First day the campaign runs (YYYY-MM-DD), as CM360 gives it.
+     */
+    startDate: string | null;
+    /**
+     * Last day the campaign runs (YYYY-MM-DD), as CM360 gives it.
+     */
+    endDate: string | null;
+};
+
+export type CampaignManagerAd = {
+    id: string;
+    name: string;
+    campaignId: string | null;
+    active: boolean;
+    archived: boolean;
+    /**
+     * CM360 serving type: `AD_SERVING_STANDARD_AD`, `AD_SERVING_DEFAULT_AD`, `AD_SERVING_CLICK_TRACKER`, `AD_SERVING_TRACKING` or `AD_SERVING_BRAND_SAFE_AD`.
+     */
+    type: string | null;
+    /**
+     * The URL a click goes to, as CM360 computes it from the campaign default landing page, the landing page or the custom URL. Null when CM360 gives none, such as on a tracking ad.
+     */
+    clickThroughUrl: string | null;
+    /**
+     * The saved advertiser landing page the click goes to; null for a custom URL or the campaign default landing page.
+     */
+    landingPage: {
+        id: string;
+        /**
+         * Null when CM360 no longer lists the landing page.
+         */
+        url: string | null;
+    } | null;
+    /**
+     * The creatives the ad rotates, each with its own click-through URL, which overrides the ad one for that creative.
+     */
+    creatives: Array<{
+        creativeId: string;
+        /**
+         * The URL a click goes to, as CM360 computes it from the campaign default landing page, the landing page or the custom URL. Null when CM360 gives none, such as on a tracking ad.
+         */
+        clickThroughUrl: string | null;
+        /**
+         * The saved advertiser landing page the click goes to; null for a custom URL or the campaign default landing page.
+         */
+        landingPage: {
+            id: string;
+            /**
+             * Null when CM360 no longer lists the landing page.
+             */
+            url: string | null;
+        } | null;
+    }>;
+};
+
 export type MetricReportJob = {
     id: string;
     status: 'queued' | 'running' | 'succeeded' | 'failed';
@@ -17951,6 +18016,22 @@ export type ChangedTeamMemberRole = {
     changed: boolean;
 };
 
+export type PendingInvitation = {
+    id: string;
+    token: string;
+    role: string;
+    scope: 'all' | 'profiles';
+    invitedProfileIds: Array<string>;
+    disabledResourceGroups: Array<string>;
+    /**
+     * Absent for a link invite.
+     */
+    inviteeEmail?: string;
+    expiresAt: string;
+    createdAt: string;
+    inviteUrl: string;
+};
+
 export type LinkInvitation = {
     id: string;
     token: string;
@@ -18005,6 +18086,29 @@ export type TeamAuditEntry = {
     } | null;
     payload: {};
     createdAt: string;
+};
+
+export type CancelledInvitation = {
+    id: string;
+    revoked: true;
+    alreadyRevoked: boolean;
+};
+
+export type JoinRequest = {
+    id: string;
+    userId: string;
+    name: string;
+    /**
+     * Only for the Zernio dashboard. API keys and OAuth apps never receive the email of the person asking.
+     */
+    email?: string;
+    message: string | null;
+    createdAt: string;
+};
+
+export type DecidedJoinRequest = {
+    id: string;
+    status: 'approved' | 'declined';
 };
 
 export type ApiKey = {
@@ -80759,6 +80863,232 @@ export type GetCampaignManagerFloodlightReportResponses = {
 
 export type GetCampaignManagerFloodlightReportResponse = GetCampaignManagerFloodlightReportResponses[keyof GetCampaignManagerFloodlightReportResponses];
 
+export type ListCampaignManagerCampaignsData = {
+    body?: never;
+    path?: never;
+    query: {
+        /**
+         * Rows per page, 1 to 100. Defaults to 50.
+         */
+        limit?: number;
+        /**
+         * pagination.nextCursor of the previous page, sent with the same query.
+         */
+        cursor?: string;
+        /**
+         * Zernio account ID of the Campaign Manager 360 connection.
+         */
+        accountId: string;
+        /**
+         * CM360 advertiser ID: the `adAccountId` of a destination from the conversion destinations list.
+         */
+        advertiserId: string;
+        /**
+         * true for archived campaigns only, false for unarchived ones only. Both when omitted.
+         */
+        archived?: boolean;
+    };
+    url: '/metrics/platform-queries/campaign-manager-360/campaigns';
+};
+
+export type ListCampaignManagerCampaignsErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type ListCampaignManagerCampaignsError = ListCampaignManagerCampaignsErrors[keyof ListCampaignManagerCampaignsErrors];
+
+export type ListCampaignManagerCampaignsResponses = {
+    /**
+     * Success
+     */
+    200: {
+        data: Array<CampaignManagerCampaign>;
+        pagination: {
+            /**
+             * Send it as cursor, with the same query, to read the next page; null on the last page. To go back, send again a cursor received earlier: it reads from that point. Cursors do not expire, except where the list says so (changedSince) and where a list relays a platform cursor the platform expires.
+             */
+            nextCursor: string | null;
+            hasMore: boolean;
+        };
+    };
+};
+
+export type ListCampaignManagerCampaignsResponse = ListCampaignManagerCampaignsResponses[keyof ListCampaignManagerCampaignsResponses];
+
+export type ListCampaignManagerAdsData = {
+    body?: never;
+    path?: never;
+    query: {
+        /**
+         * Rows per page, 1 to 100. Defaults to 50.
+         */
+        limit?: number;
+        /**
+         * pagination.nextCursor of the previous page, sent with the same query.
+         */
+        cursor?: string;
+        /**
+         * Zernio account ID of the Campaign Manager 360 connection.
+         */
+        accountId: string;
+        /**
+         * CM360 advertiser ID: the `adAccountId` of a destination from the conversion destinations list.
+         */
+        advertiserId: string;
+        /**
+         * CM360 campaign ID: the `id` of a campaign from the campaigns list.
+         */
+        campaignId?: string;
+    };
+    url: '/metrics/platform-queries/campaign-manager-360/ads';
+};
+
+export type ListCampaignManagerAdsErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type ListCampaignManagerAdsError = ListCampaignManagerAdsErrors[keyof ListCampaignManagerAdsErrors];
+
+export type ListCampaignManagerAdsResponses = {
+    /**
+     * Success
+     */
+    200: {
+        data: Array<CampaignManagerAd>;
+        pagination: {
+            /**
+             * Send it as cursor, with the same query, to read the next page; null on the last page. To go back, send again a cursor received earlier: it reads from that point. Cursors do not expire, except where the list says so (changedSince) and where a list relays a platform cursor the platform expires.
+             */
+            nextCursor: string | null;
+            hasMore: boolean;
+        };
+    };
+};
+
+export type ListCampaignManagerAdsResponse = ListCampaignManagerAdsResponses[keyof ListCampaignManagerAdsResponses];
+
 export type CreateMetricReportData = {
     body: {
         /**
@@ -134180,6 +134510,10 @@ export type ListTeamMembersData = {
          * pagination.nextCursor of the previous page, sent with the same query.
          */
         cursor?: string;
+        /**
+         * The workspace to act in. Defaults to the workspace of the API key; a key acts only in its own workspace, so naming another answers 403.
+         */
+        workspaceId?: string;
     };
     url: '/team/members';
 };
@@ -134448,6 +134782,111 @@ export type ChangeTeamMemberRoleResponses = {
 
 export type ChangeTeamMemberRoleResponse = ChangeTeamMemberRoleResponses[keyof ChangeTeamMemberRoleResponses];
 
+export type ListTeamInvitationsData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Rows per page, 1 to 100. Defaults to 50.
+         */
+        limit?: number;
+        /**
+         * pagination.nextCursor of the previous page, sent with the same query.
+         */
+        cursor?: string;
+        /**
+         * The workspace to act in. Defaults to the workspace of the API key; a key acts only in its own workspace, so naming another answers 403.
+         */
+        workspaceId?: string;
+    };
+    url: '/team/invitations';
+};
+
+export type ListTeamInvitationsErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type ListTeamInvitationsError = ListTeamInvitationsErrors[keyof ListTeamInvitationsErrors];
+
+export type ListTeamInvitationsResponses = {
+    /**
+     * Success
+     */
+    200: {
+        data: Array<PendingInvitation>;
+        pagination: {
+            /**
+             * Send it as cursor, with the same query, to read the next page; null on the last page. To go back, send again a cursor received earlier: it reads from that point. Cursors do not expire, except where the list says so (changedSince) and where a list relays a platform cursor the platform expires.
+             */
+            nextCursor: string | null;
+            hasMore: boolean;
+        };
+    };
+};
+
+export type ListTeamInvitationsResponse = ListTeamInvitationsResponses[keyof ListTeamInvitationsResponses];
+
 export type CreateTeamInvitationsData = {
     body: {
         scope: 'all' | 'profiles';
@@ -134455,6 +134894,10 @@ export type CreateTeamInvitationsData = {
         role?: 'admin' | 'member' | 'billing_admin' | 'viewer' | 'approver';
         disabledResourceGroups?: Array<'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'calendar' | 'files' | 'creator_campaigns' | 'money'>;
         emails?: Array<string>;
+        /**
+         * The workspace to act in. Defaults to the workspace of the API key; a key acts only in its own workspace, so naming another answers 403.
+         */
+        workspaceId?: string;
     };
     headers: {
         'idempotency-key': string;
@@ -134498,7 +134941,7 @@ export type CreateTeamInvitationsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `idempotency_conflict`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `idempotency_conflict`, `invalid_resource_state`, `personal_workspace`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -134740,6 +135183,403 @@ export type ListTeamAuditLogResponses = {
 };
 
 export type ListTeamAuditLogResponse = ListTeamAuditLogResponses[keyof ListTeamAuditLogResponses];
+
+export type CancelTeamInvitationData = {
+    body?: never;
+    path: {
+        invitationId: string;
+    };
+    query?: {
+        /**
+         * The workspace to act in. Defaults to the workspace of the API key; a key acts only in its own workspace, so naming another answers 403.
+         */
+        workspaceId?: string;
+    };
+    url: '/team/invitations/{invitationId}';
+};
+
+export type CancelTeamInvitationErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type CancelTeamInvitationError = CancelTeamInvitationErrors[keyof CancelTeamInvitationErrors];
+
+export type CancelTeamInvitationResponses = {
+    /**
+     * Success
+     */
+    200: CancelledInvitation;
+};
+
+export type CancelTeamInvitationResponse = CancelTeamInvitationResponses[keyof CancelTeamInvitationResponses];
+
+export type ListTeamJoinRequestsData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Rows per page, 1 to 100. Defaults to 50.
+         */
+        limit?: number;
+        /**
+         * pagination.nextCursor of the previous page, sent with the same query.
+         */
+        cursor?: string;
+        /**
+         * The workspace to act in. Defaults to the workspace of the API key; a key acts only in its own workspace, so naming another answers 403.
+         */
+        workspaceId?: string;
+    };
+    url: '/team/join-requests';
+};
+
+export type ListTeamJoinRequestsErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type ListTeamJoinRequestsError = ListTeamJoinRequestsErrors[keyof ListTeamJoinRequestsErrors];
+
+export type ListTeamJoinRequestsResponses = {
+    /**
+     * Success
+     */
+    200: {
+        data: Array<JoinRequest>;
+        pagination: {
+            /**
+             * Send it as cursor, with the same query, to read the next page; null on the last page. To go back, send again a cursor received earlier: it reads from that point. Cursors do not expire, except where the list says so (changedSince) and where a list relays a platform cursor the platform expires.
+             */
+            nextCursor: string | null;
+            hasMore: boolean;
+        };
+    };
+};
+
+export type ListTeamJoinRequestsResponse = ListTeamJoinRequestsResponses[keyof ListTeamJoinRequestsResponses];
+
+export type ApproveTeamJoinRequestData = {
+    body: {
+        scope: 'all' | 'profiles';
+        profileIds?: Array<string>;
+        role?: 'admin' | 'member' | 'billing_admin' | 'viewer' | 'approver';
+        disabledResourceGroups?: Array<'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'calendar' | 'files' | 'creator_campaigns' | 'money'>;
+        /**
+         * The workspace to act in. Defaults to the workspace of the API key; a key acts only in its own workspace, so naming another answers 403.
+         */
+        workspaceId?: string;
+    };
+    headers: {
+        'idempotency-key': string;
+    };
+    path: {
+        requestId: string;
+    };
+    query?: never;
+    url: '/team/join-requests/{requestId}/approve';
+};
+
+export type ApproveTeamJoinRequestErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `already_member`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`, `team_has_members`.
+     */
+    409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `idempotency_key_reused`, `platform_api_error`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type ApproveTeamJoinRequestError = ApproveTeamJoinRequestErrors[keyof ApproveTeamJoinRequestErrors];
+
+export type ApproveTeamJoinRequestResponses = {
+    /**
+     * Success
+     */
+    200: DecidedJoinRequest;
+};
+
+export type ApproveTeamJoinRequestResponse = ApproveTeamJoinRequestResponses[keyof ApproveTeamJoinRequestResponses];
+
+export type DeclineTeamJoinRequestData = {
+    body?: never;
+    headers: {
+        'idempotency-key': string;
+    };
+    path: {
+        requestId: string;
+    };
+    query?: {
+        /**
+         * The workspace to act in. Defaults to the workspace of the API key; a key acts only in its own workspace, so naming another answers 403.
+         */
+        workspaceId?: string;
+    };
+    url: '/team/join-requests/{requestId}/decline';
+};
+
+export type DeclineTeamJoinRequestErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `idempotency_key_reused`, `platform_api_error`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type DeclineTeamJoinRequestError = DeclineTeamJoinRequestErrors[keyof DeclineTeamJoinRequestErrors];
+
+export type DeclineTeamJoinRequestResponses = {
+    /**
+     * Success
+     */
+    200: DecidedJoinRequest;
+};
+
+export type DeclineTeamJoinRequestResponse = DeclineTeamJoinRequestResponses[keyof DeclineTeamJoinRequestResponses];
 
 export type ListApiKeysData = {
     body?: never;
