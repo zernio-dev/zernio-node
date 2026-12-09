@@ -939,6 +939,7 @@ export const operations = {
   listTeamAuditLog: { method: 'GET', path: '/team/audit-log', cursor: 'query' },
   listApiKeys: { method: 'GET', path: '/api-keys', cursor: 'query' },
   createApiKey: { method: 'POST', path: '/api-keys' },
+  getApiKey: { method: 'GET', path: '/api-keys/{keyId}' },
   deleteApiKey: { method: 'DELETE', path: '/api-keys/{keyId}' },
   getUsage: { method: 'GET', path: '/usage' },
   getCallUsage: { method: 'GET', path: '/usage/calls' },

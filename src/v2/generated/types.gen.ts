@@ -342,13 +342,66 @@ export type _Error = {
              */
             disconnectReason?: string | null;
             /**
-             * On account_restricted: when the last publish failed.
+             * On account_disconnected: intentional when the user or Zernio disconnected it, unintentional when its token refresh or a publish login failed; null when unknown.
              */
-            lastFailedAt?: string;
+            disconnectionType?: ('intentional' | 'unintentional') | null;
             /**
-             * Why it was refused: the restriction (account_restricted), the Meta business problem (insufficient_permissions, invalid_field_value), the ad account write guard (rate_limited: ad_account_busy or ad_account_write_cap), the reconnect cause (account_reconnect_required) or the template state (template_rejected).
+             * On account_disconnected: when it was disconnected (intentional) or when its first current failure happened (unintentional); null when unknown.
+             */
+            unhealthySince?: string | null;
+            /**
+             * Why it was refused: the Meta business problem (insufficient_permissions, invalid_field_value), the ad account write guard (rate_limited: ad_account_busy or ad_account_write_cap), the reconnect cause (account_reconnect_required), the template state (template_rejected), the business of ad accounts by Zernio (invalid_resource_state: enrollment_exists; missing_required_field: enrollment_required) or another short reason on invalid_resource_state.
              */
             reason?: string | null;
+            /**
+             * On insufficient_permissions from a restricted key or member: the resource group the call needs and the credential lacks.
+             */
+            requiredGroup?: string;
+            /**
+             * On ad_account_not_selected: the ad accounts selected on the connection named in accountId. Add adAccountId to them to act on it.
+             */
+            selectedAdAccountIds?: Array<string>;
+            /**
+             * On platform_api_error for a Meta regional identity refusal or an unavailable LEAD_GENERATION goal: Meta's error code.
+             */
+            metaCode?: number;
+            /**
+             * On platform_api_error for a Meta regional identity refusal (where it names the regulated category) or an unavailable LEAD_GENERATION goal (2490408): Meta's error_subcode.
+             */
+            metaSubcode?: number;
+            /**
+             * On platform_api_error for a Meta regional identity refusal or an unavailable LEAD_GENERATION goal: the fbtrace_id to quote to Meta support.
+             */
+            fbtraceId?: string;
+            /**
+             * On invalid_resource_state with reason enrollment_exists: the business of the workspace that already applied or is approved.
+             */
+            enrollmentId?: string;
+            /**
+             * On missing_required_field with reason enrollment_required: the businesses of the workspace to pick from, sent back as enrollmentId.
+             */
+            enrollments?: Array<{
+                id: string;
+                legalName: string;
+                status: string;
+                [key: string]: unknown | string;
+            }>;
+            /**
+             * On insufficient_balance, usage_limit_reached or account_deletion_scheduled: where the balance is funded.
+             */
+            fundingUrl?: string;
+            /**
+             * On insufficient_balance for a call or an item paid later: what the balance must hold, in cents.
+             */
+            requiredCents?: number;
+            /**
+             * On usage_limit_reached for profiles: the plan whose limit was hit.
+             */
+            planName?: string;
+            /**
+             * On usage_limit_reached for profiles: how many profiles the workspace has. The plan allowance is in limit, a number on this code.
+             */
+            current?: number;
             /**
              * On account_read_only: the area the account must be reconnected with (posting, comments or messaging).
              */
@@ -419,7 +472,7 @@ export type _Error = {
              */
             phase?: 'template_lookup';
             /**
-             * On template_rejected: the template state in Meta.
+             * On template_rejected: the template state in Meta. On invalid_resource_state with reason enrollment_exists: the state of the business that already applied.
              */
             status?: string;
             /**
@@ -450,7 +503,33 @@ export type _Error = {
                 message: string;
                 fields?: Array<string>;
             }>;
-            [key: string]: unknown | string | (string | null) | (string | null) | Array<{
+            /**
+             * On an automation template install where every target failed, under the first target's code: each target's result, in target order.
+             */
+            installations?: Array<{
+                target: number;
+                status: 'failed';
+                error: {
+                    code: string;
+                    message: string;
+                    param?: string;
+                    details?: {};
+                    [key: string]: unknown | string | {} | undefined;
+                };
+                [key: string]: unknown | number | 'failed' | {
+                    code: string;
+                    message: string;
+                    param?: string;
+                    details?: {};
+                    [key: string]: unknown | string | {} | undefined;
+                };
+            }>;
+            [key: string]: unknown | string | (string | null) | (('intentional' | 'unintentional') | null) | (string | null) | (string | null) | Array<string> | number | Array<{
+                id: string;
+                legalName: string;
+                status: string;
+                [key: string]: unknown | string;
+            }> | Array<{
                 id: string;
                 code: string;
                 message: string;
@@ -462,10 +541,27 @@ export type _Error = {
             }> | Array<{
                 url: string;
                 reason: 'empty' | 'too_small' | 'blank' | 'truncated' | 'no_video_track' | 'not_an_image';
-            }> | number | 'template_lookup' | Array<string> | (string | null) | (string | null) | Array<{
+            }> | 'template_lookup' | Array<string> | (string | null) | (string | null) | Array<{
                 code: string;
                 message: string;
                 fields?: Array<string>;
+            }> | Array<{
+                target: number;
+                status: 'failed';
+                error: {
+                    code: string;
+                    message: string;
+                    param?: string;
+                    details?: {};
+                    [key: string]: unknown | string | {} | undefined;
+                };
+                [key: string]: unknown | number | 'failed' | {
+                    code: string;
+                    message: string;
+                    param?: string;
+                    details?: {};
+                    [key: string]: unknown | string | {} | undefined;
+                };
             }> | undefined;
         } | {
             title?: string;
@@ -11674,13 +11770,27 @@ export type LogBreakdown = {
 };
 
 export type VerifiedKey = {
+    /**
+     * The id of the API key the request is sent with, to read at GET /api-keys/{keyId}. null for an OAuth access token.
+     */
+    apiKeyId: string | null;
+    /**
+     * The API key the request is sent with. null for an OAuth access token.
+     */
     key: {
         id: string;
         permission: 'read-write' | 'read';
         scope: 'full' | 'profiles';
         profileIds: Array<string>;
         disabledResourceGroups: Array<string>;
-    };
+    } | null;
+    /**
+     * The OAuth access token the request is sent with: the app it was issued to and the scopes granted. null for an API key.
+     */
+    oauthToken: {
+        clientId: string;
+        scopes: Array<string>;
+    } | null;
     user: {
         id: string;
         name: string | null;
@@ -11691,7 +11801,7 @@ export type VerifiedKey = {
         plan: string | null;
     };
     /**
-     * The workspace the key acts in, as GET /v1/users/me names it. null while the account has no workspace yet, or when it cannot be read.
+     * The workspace the credential acts in, as GET /v1/users/me names it. null while the account has no workspace yet, or when it cannot be read.
      */
     workspace: {
         id: string;
@@ -11809,6 +11919,10 @@ export type TeamAuditEntry = {
 export type ApiKey = {
     id: string;
     userId: string;
+    /**
+     * The workspace the key belongs to. null for an older key stored without one.
+     */
+    workspaceId: string | null;
     name: string;
     keyPreview: string | null;
     isActive: boolean;
@@ -11824,6 +11938,10 @@ export type ApiKey = {
 export type CreatedApiKey = {
     id: string;
     userId: string;
+    /**
+     * The workspace the key belongs to. null for an older key stored without one.
+     */
+    workspaceId: string | null;
     name: string;
     keyPreview: string | null;
     isActive: boolean;
@@ -88850,7 +88968,7 @@ export type LookupSmsNumberErrors = {
     /**
      * Bad gateway: the platform behind this request answered with an error.
      *
-     * Error codes: `invalid_field_value`.
+     * Error codes: `platform_api_error`.
      */
     502: _Error;
     /**
@@ -109322,7 +109440,7 @@ export type SendMessageErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `account_read_only`, `account_suspended`, `insufficient_permissions`, `platform_api_error`, `profile_over_limit`.
+     * Error codes: `account_read_only`, `account_suspended`, `insufficient_permissions`, `metered_billing_required`, `platform_api_error`, `profile_over_limit`.
      */
     403: _Error;
     /**
@@ -119019,6 +119137,10 @@ export type ListApiKeysData = {
          * pagination.nextCursor of the previous page, sent with the same query.
          */
         cursor?: string;
+        /**
+         * Only the keys of this user. A user whose keys the caller cannot list answers 404 user_not_found.
+         */
+        userId?: string;
     };
     url: '/api-keys';
 };
@@ -119048,6 +119170,12 @@ export type ListApiKeysErrors = {
      * Error codes: `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `platform_api_error`, `user_not_found`.
+     */
+    404: _Error;
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
@@ -119110,6 +119238,10 @@ export type CreateApiKeyData = {
         profileIds?: Array<string>;
         permission?: 'read-write' | 'read';
         disabledResourceGroups?: Array<'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'calendar' | 'files' | 'creator_campaigns' | 'money'>;
+        /**
+         * The workspace the key acts in. Without it, the workspace the calling key acts in. A key created in a named workspace covers the whole workspace, so it takes no scope profiles and no profileIds.
+         */
+        workspaceId?: string;
     };
     path?: never;
     query?: never;
@@ -119138,9 +119270,15 @@ export type CreateApiKeyErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `workspace_forbidden`.
      */
     403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `workspace_not_found`.
+     */
+    404: _Error;
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
@@ -119270,6 +119408,91 @@ export type DeleteApiKeyResponses = {
 };
 
 export type DeleteApiKeyResponse = DeleteApiKeyResponses[keyof DeleteApiKeyResponses];
+
+export type GetApiKeyData = {
+    body?: never;
+    path: {
+        keyId: string;
+    };
+    query?: never;
+    url: '/api-keys/{keyId}';
+};
+
+export type GetApiKeyErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `api_key_not_found`, `platform_api_error`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type GetApiKeyError = GetApiKeyErrors[keyof GetApiKeyErrors];
+
+export type GetApiKeyResponses = {
+    /**
+     * Success
+     */
+    200: ApiKey;
+};
+
+export type GetApiKeyResponse = GetApiKeyResponses[keyof GetApiKeyResponses];
 
 export type GetUsageData = {
     body?: never;
@@ -120466,7 +120689,7 @@ export type CreateVerificationErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `account_read_only`, `account_suspended`, `feature_not_available`, `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `account_read_only`, `account_suspended`, `feature_not_available`, `insufficient_permissions`, `metered_billing_required`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -120942,13 +121165,13 @@ export type DeleteWorkspaceErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `workspace_forbidden`.
      */
     403: _Error;
     /**
      * Not found: the resource does not exist, or the caller cannot see it.
      *
-     * Error codes: `endpoint_not_found`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `endpoint_not_found`, `invalid_resource_state`, `platform_api_error`, `workspace_not_found`.
      */
     404: _Error;
     /**
@@ -121033,13 +121256,13 @@ export type GetWorkspaceErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `workspace_forbidden`.
      */
     403: _Error;
     /**
      * Not found: the resource does not exist, or the caller cannot see it.
      *
-     * Error codes: `endpoint_not_found`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `endpoint_not_found`, `invalid_resource_state`, `platform_api_error`, `workspace_not_found`.
      */
     404: _Error;
     /**
@@ -121120,13 +121343,13 @@ export type UpdateWorkspaceErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `workspace_forbidden`.
      */
     403: _Error;
     /**
      * Not found: the resource does not exist, or the caller cannot see it.
      *
-     * Error codes: `endpoint_not_found`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `endpoint_not_found`, `invalid_resource_state`, `platform_api_error`, `workspace_not_found`.
      */
     404: _Error;
     /**
@@ -121210,13 +121433,13 @@ export type CreateWorkspaceApiKeyErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `workspace_forbidden`.
      */
     403: _Error;
     /**
      * Not found: the resource does not exist, or the caller cannot see it.
      *
-     * Error codes: `endpoint_not_found`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `endpoint_not_found`, `invalid_resource_state`, `platform_api_error`, `workspace_not_found`.
      */
     404: _Error;
     /**

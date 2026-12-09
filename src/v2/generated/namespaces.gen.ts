@@ -1283,6 +1283,7 @@ export function createNamespaces(transport: Transport<OperationId>) {
       listApiKeys: (options?: OperationInput<T.ListApiKeysData>) => transport.send<T.ListApiKeysResponse>('listApiKeys', options),
       listApiKeysAll: (options?: OperationInput<T.ListApiKeysData>) => transport.paginate<T.ListApiKeysResponse>('listApiKeys', options),
       createApiKey: (options: OperationInput<T.CreateApiKeyData>) => transport.send<T.CreateApiKeyResponse>('createApiKey', options),
+      getApiKey: (options: OperationInput<T.GetApiKeyData>) => transport.send<T.GetApiKeyResponse>('getApiKey', options),
       deleteApiKey: (options: OperationInput<T.DeleteApiKeyData>) => transport.send<T.DeleteApiKeyResponse>('deleteApiKey', options),
     },
     usageAndBilling: {
