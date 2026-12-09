@@ -43181,7 +43181,7 @@ export type CreatePostError = ({
     code?: 'account_not_found';
 } | {
     error?: string;
-    code?: 'duplicate_content' | 'idempotency_conflict';
+    code?: 'duplicate_content' | 'idempotency_conflict' | 'account_parked';
     details?: {
         accountId?: string;
         platform?: string;
@@ -57702,7 +57702,7 @@ export type GetYoutubePlaylistsError = (unknown | {
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
-} | (ApiKeyRateLimitError | ErrorResponse));
+} | ErrorResponse | (ApiKeyRateLimitError | ErrorResponse));
 
 export type CreateYoutubePlaylistData = {
     body: {
@@ -65346,7 +65346,7 @@ export type CreateInboxConversationError = (({
     code?: 'account_not_found' | 'PARTICIPANT_NOT_FOUND';
 } | WhatsAppTemplateLookupError) | {
     error?: string;
-    code?: 'recipient_opted_out' | 'recipient_must_message_first';
+    code?: 'recipient_opted_out' | 'recipient_must_message_first' | 'account_parked';
 } | ({
     error?: string;
     code?: 'DM_NOT_ALLOWED';
@@ -69981,7 +69981,7 @@ export type GetWhatsAppTemplateError = (ErrorResponse | {
 } | unknown | {
     error?: string;
     type?: 'invalid_request_error';
-    code?: 'ambiguous_template';
+    code?: 'ambiguous_template' | 'account_parked';
     param?: 'language';
     details?: {
         languages?: Array<(string)>;
@@ -70056,7 +70056,7 @@ export type UpdateWhatsAppTemplateError = (ErrorResponse | {
 } | unknown | {
     error?: string;
     type?: 'invalid_request_error';
-    code?: 'ambiguous_template';
+    code?: 'ambiguous_template' | 'account_parked';
     param?: 'language';
     details?: {
         languages?: Array<(string)>;
@@ -70108,7 +70108,7 @@ export type DeleteWhatsAppTemplateError = (ErrorResponse | {
 } | unknown | {
     error?: string;
     type?: 'invalid_request_error';
-    code?: 'ambiguous_template';
+    code?: 'ambiguous_template' | 'account_parked';
     param?: 'language';
     details?: {
         languages?: Array<(string)>;
