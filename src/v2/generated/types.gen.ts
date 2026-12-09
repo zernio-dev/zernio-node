@@ -12104,6 +12104,52 @@ export type ImessageAudienceContact = {
     } | null;
 };
 
+export type CommentReceivedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'comment.received';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        post: {
+            /**
+             * Our post id, null for a post not published through Zernio.
+             */
+            id: string | null;
+            platformPostId: string;
+            permalink: string | null;
+        };
+        /**
+         * Instagram: the comment was made on a live broadcast.
+         */
+        isLive?: true;
+        /**
+         * Set when the comment is on paid content.
+         */
+        ad?: {
+            id?: string;
+            title?: string;
+            originalMediaId?: string;
+            promotionStatus?: string;
+            isDarkPost?: boolean;
+        };
+        object: Comment | {
+            id: string;
+            type: 'comment';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the comment was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
 export type CommentedPost = {
     /**
      * The post id on the platform. On an ad row, {adId}:{placement}.
@@ -14062,6 +14108,80 @@ export type ConversationControlChangedWebhook = {
             ownerAppId?: string;
             metadata?: string;
         };
+        object: Conversation | {
+            id: string;
+            type: 'conversation';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the conversation was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type ReactionReceivedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'reaction.received';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        object: Reaction | {
+            id: string;
+            type: 'reaction';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the reaction was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type Reaction = {
+    /**
+     * The reacted message id on the platform and the sender id, each URL-encoded, joined by a colon. On Slack and Telegram one sender can add several emojis to a message: tell them apart by emoji.
+     */
+    id: string;
+    /**
+     * The reacted message id on the platform, as the Message id.
+     */
+    messageId: string;
+    conversationId: string;
+    accountId: string;
+    platform: string;
+    /**
+     * Empty on a removal where the platform does not say which emoji went away (WhatsApp, Facebook, Instagram).
+     */
+    emoji: string;
+    action: 'added' | 'removed';
+    senderId: string;
+    senderName: string | null;
+    reactedAt: string;
+};
+
+export type ReferralReceivedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'referral.received';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        /**
+         * The referral as Meta sent it: ref, source, type, ad_id and the ad context.
+         */
+        referral: {};
         object: Conversation | {
             id: string;
             type: 'conversation';
@@ -73901,6 +74021,31 @@ export type UpdateAdData = {
             videoId?: string;
             existingCreativeId?: string;
             leadGenFormId?: string;
+            placementAssets?: {
+                defaultImageUrl?: '' | string;
+                defaultVideoUrl?: '' | string;
+                defaultVideoId?: string;
+                defaultThumbnailUrl?: '' | string;
+                rules: Array<{
+                    imageUrl?: '' | string;
+                    videoUrl?: '' | string;
+                    videoId?: string;
+                    thumbnailUrl?: '' | string;
+                    headline?: string;
+                    body?: string;
+                    description?: string;
+                    placements: {
+                        publisherPlatforms?: Array<'facebook' | 'instagram' | 'threads' | 'messenger' | 'audience_network' | 'whatsapp'>;
+                        facebookPositions?: Array<'feed' | 'right_hand_column' | 'marketplace' | 'story' | 'search' | 'instream_video' | 'facebook_reels' | 'facebook_reels_overlay' | 'profile_feed' | 'notification'>;
+                        instagramPositions?: Array<'stream' | 'story' | 'explore' | 'explore_home' | 'reels' | 'profile_feed' | 'ig_search' | 'profile_reels'>;
+                        messengerPositions?: Array<'messenger_home' | 'sponsored_messages' | 'story'>;
+                        audienceNetworkPositions?: Array<'classic' | 'rewarded_video'>;
+                        threadsPositions?: Array<'threads_stream'>;
+                        whatsappPositions?: Array<'status'>;
+                        devicePlatforms?: Array<'mobile' | 'desktop'>;
+                    };
+                }>;
+            };
             caption?: string;
             platformPostId?: string;
             sparkAuthCode?: string;
@@ -74137,6 +74282,31 @@ export type ValidateAdUpdateData = {
             videoId?: string;
             existingCreativeId?: string;
             leadGenFormId?: string;
+            placementAssets?: {
+                defaultImageUrl?: '' | string;
+                defaultVideoUrl?: '' | string;
+                defaultVideoId?: string;
+                defaultThumbnailUrl?: '' | string;
+                rules: Array<{
+                    imageUrl?: '' | string;
+                    videoUrl?: '' | string;
+                    videoId?: string;
+                    thumbnailUrl?: '' | string;
+                    headline?: string;
+                    body?: string;
+                    description?: string;
+                    placements: {
+                        publisherPlatforms?: Array<'facebook' | 'instagram' | 'threads' | 'messenger' | 'audience_network' | 'whatsapp'>;
+                        facebookPositions?: Array<'feed' | 'right_hand_column' | 'marketplace' | 'story' | 'search' | 'instream_video' | 'facebook_reels' | 'facebook_reels_overlay' | 'profile_feed' | 'notification'>;
+                        instagramPositions?: Array<'stream' | 'story' | 'explore' | 'explore_home' | 'reels' | 'profile_feed' | 'ig_search' | 'profile_reels'>;
+                        messengerPositions?: Array<'messenger_home' | 'sponsored_messages' | 'story'>;
+                        audienceNetworkPositions?: Array<'classic' | 'rewarded_video'>;
+                        threadsPositions?: Array<'threads_stream'>;
+                        whatsappPositions?: Array<'status'>;
+                        devicePlatforms?: Array<'mobile' | 'desktop'>;
+                    };
+                }>;
+            };
             caption?: string;
             platformPostId?: string;
             sparkAuthCode?: string;
@@ -126816,7 +126986,7 @@ export type CreateWebhookData = {
     body: {
         name: string;
         url: string;
-        events: Array<'post.scheduled' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved' | 'account.connected' | 'account.disconnected' | 'message.received' | 'message.sent' | 'message.delivered' | 'message.read' | 'message.failed' | 'message.edited' | 'message.deleted' | 'conversation.started' | 'conversation.control_changed' | 'job.succeeded' | 'job.failed' | 'automation.run.completed' | 'automation.run.exited' | 'automation.run.failed' | 'automation.run.clicked' | 'ad_change.staged' | 'ad_change.confirmed' | 'ad_change.failed'>;
+        events: Array<'post.scheduled' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved' | 'account.connected' | 'account.disconnected' | 'message.received' | 'message.sent' | 'message.delivered' | 'message.read' | 'message.failed' | 'message.edited' | 'message.deleted' | 'conversation.started' | 'conversation.control_changed' | 'comment.received' | 'reaction.received' | 'referral.received' | 'job.succeeded' | 'job.failed' | 'automation.run.completed' | 'automation.run.exited' | 'automation.run.failed' | 'automation.run.clicked' | 'ad_change.staged' | 'ad_change.confirmed' | 'ad_change.failed'>;
         isActive?: boolean;
         customHeaders?: {
             [key: string]: string;
@@ -127089,7 +127259,7 @@ export type UpdateWebhookData = {
     body: {
         name?: string;
         url?: string;
-        events?: Array<'post.scheduled' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved' | 'account.connected' | 'account.disconnected' | 'message.received' | 'message.sent' | 'message.delivered' | 'message.read' | 'message.failed' | 'message.edited' | 'message.deleted' | 'conversation.started' | 'conversation.control_changed' | 'job.succeeded' | 'job.failed' | 'automation.run.completed' | 'automation.run.exited' | 'automation.run.failed' | 'automation.run.clicked' | 'ad_change.staged' | 'ad_change.confirmed' | 'ad_change.failed'>;
+        events?: Array<'post.scheduled' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved' | 'account.connected' | 'account.disconnected' | 'message.received' | 'message.sent' | 'message.delivered' | 'message.read' | 'message.failed' | 'message.edited' | 'message.deleted' | 'conversation.started' | 'conversation.control_changed' | 'comment.received' | 'reaction.received' | 'referral.received' | 'job.succeeded' | 'job.failed' | 'automation.run.completed' | 'automation.run.exited' | 'automation.run.failed' | 'automation.run.clicked' | 'ad_change.staged' | 'ad_change.confirmed' | 'ad_change.failed'>;
         isActive?: boolean;
         customHeaders?: {
             [key: string]: string;

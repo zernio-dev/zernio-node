@@ -90163,7 +90163,7 @@ export type UpdateAdData = {
          * - Partial patching reads the live `object_story_spec`, which Meta strips on SHARE / page-post / dark post creatives; those return 422 asking for the full set. A `videoUrl`/`videoId` on an image creative is a type change and also needs the full set.
          * - Creatives with an `asset_feed_spec` (several text options, placement or language rules) take text, link, tracking and enhancement edits in place. The new creative is built from the live asset feed with the edited text, and every video, image, label and rule is kept.
          * - On those, `body`, `headline` and `description` replace the one option of that kind. When the feed has several, send `bodies`, `headlines` or `descriptions` with one text per option, in order. `linkUrl` replaces the feed's only destination link.
-         * - Image, video and call-to-action changes on asset_feed creatives apply to the story spec (Multiple Text Options creatives). They return 422 when the feed itself holds the images, videos or call-to-action options.
+         * - Image, video and call-to-action changes on asset_feed creatives apply to the story spec (Multiple Text Options creatives). They return 422 when the feed itself holds the images, videos or call-to-action options. Send `placementAssets` to replace a placement feed's media.
          * - The live creative's deprecated `standard_enhancements` setting (Meta subcode 3858504) is never sent back; every other enhancement setting is kept.
          * - `existingCreativeId` repoints the ad at a creative from GET /v1/ads/creatives and ignores every other field.
          * - `leadGenFormId` moves a lead ad to another instant form. `caption` sets the display link of a link ad.
@@ -90265,6 +90265,19 @@ export type UpdateAdData = {
              * Meta only. The display link shown on link (image) ads, Meta link_data.caption. Returns 422 on video creatives and on asset feeds without a link.
              */
             caption?: string;
+            /**
+             * Meta only. Replaces the ad's media with a placement asset feed (`optimization_type: PLACEMENT`), in the shape POST /v1/ads/create takes, and repoints the ad at the new creative. Works on an ad that already runs a placement feed and on a single image or video ad.
+             *
+             * - The live creative's copy, link, call to action, instant form, Page, Instagram account, `url_tags` and enhancement settings are carried over. Its display link (`caption`) is not: a placement feed has no slot for it.
+             * - `headline`, `headlines`, `body`, `bodies`, `description`, `callToAction`, `linkUrl` and `leadGenFormId` sent beside it replace the carried values, as on create. Copy pinned to an old rule is not carried: pin it on the new rules.
+             * - The stored ad shows the default media as `imageUrl`, `videoUrl` or `videoId`.
+             * - 400 with `imageUrl`, `videoUrl`, `videoId`, `existingCreativeId`, `catalogFormat`, `descriptions`, `caption`, `callToActionLink` or `callToAction: GET_DIRECTIONS`, on the same block errors as create, and on other networks.
+             * - 422 on catalog, carousel, language, dynamic creative, click-to-message and call creatives, and in a dynamic creative ad set.
+             * - 422 when the live creative has several descriptions (send `description`), a `GET_DIRECTIONS` button (send `callToAction`), rules linking to different URLs (send `linkUrl`), or lacks copy create requires.
+             * - `validateOnly` returns 400, as for any rebuilt creative.
+             *
+             */
+            placementAssets?: (MetaPlacementAssets);
             /**
              * Meta only. The map location the `GET_DIRECTIONS` button opens, while the ad link stays as it is. Send it with `callToAction: GET_DIRECTIONS`.
              *
