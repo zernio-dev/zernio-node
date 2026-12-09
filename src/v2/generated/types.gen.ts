@@ -5068,6 +5068,31 @@ export type ManagedBusiness = {
     registrationDocumentUploaded: boolean;
     representativeIdUploaded: boolean;
     /**
+     * The brand the ads run under, when it is not the legal name.
+     */
+    brandName: string | null;
+    /**
+     * own: the business advertises itself. client: an agency applies for its client.
+     */
+    applyingFor: ('own' | 'client') | null;
+    /**
+     * With applyingFor client: how the applicant works with that client.
+     */
+    clientNote: string | null;
+    /**
+     * While pending: what the review asked for, and the answer once sent (answerManagedBusinessInfoRequest). Null when nothing was asked.
+     */
+    infoRequest: {
+        /**
+         * The requestId to send with the answer.
+         */
+        id: string | null;
+        request: string;
+        requestedAt: string | null;
+        answer: string | null;
+        answeredAt: string | null;
+    } | null;
+    /**
      * The Zernio fee on media spend, in basis points (500 = 5%).
      */
     feeBps: number;
