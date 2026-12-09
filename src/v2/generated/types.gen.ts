@@ -102387,7 +102387,7 @@ export type CreateCommentErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `account_read_only`, `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `account_read_only`, `creator_account_read_only`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -102507,7 +102507,7 @@ export type CreateCommentReplyErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `account_read_only`, `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `account_read_only`, `creator_account_read_only`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -102614,7 +102614,7 @@ export type CreateCommentPrivateReplyErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `account_read_only`, `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `account_read_only`, `creator_account_read_only`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -102723,7 +102723,7 @@ export type DeleteCommentErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `account_read_only`, `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `account_read_only`, `creator_account_read_only`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -102856,7 +102856,7 @@ export type UpdateCommentErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `account_read_only`, `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `account_read_only`, `creator_account_read_only`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -102953,7 +102953,7 @@ export type UnlikePostErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `account_read_only`, `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `account_read_only`, `creator_account_read_only`, `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -103054,7 +103054,7 @@ export type LikePostErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `account_read_only`, `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `account_read_only`, `creator_account_read_only`, `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -103352,7 +103352,7 @@ export type CreateMentionReplyErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `account_read_only`, `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `account_read_only`, `creator_account_read_only`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -103675,7 +103675,7 @@ export type DeleteReviewReplyErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `account_read_only`, `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `account_read_only`, `creator_account_read_only`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -103771,7 +103771,7 @@ export type CreateReviewReplyErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `account_read_only`, `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `account_read_only`, `creator_account_read_only`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -118466,7 +118466,7 @@ export type DeleteMessageErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `account_read_only`, `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `account_read_only`, `creator_account_read_only`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -118571,7 +118571,7 @@ export type UpdateMessageErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `account_read_only`, `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `account_read_only`, `creator_account_read_only`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -118666,7 +118666,7 @@ export type DeleteMessageReactionErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `account_read_only`, `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `account_read_only`, `creator_account_read_only`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -118760,7 +118760,7 @@ export type CreateMessageReactionErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `account_read_only`, `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `account_read_only`, `creator_account_read_only`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -119744,7 +119744,7 @@ export type SendMessageErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `account_read_only`, `account_suspended`, `insufficient_permissions`, `metered_billing_required`, `platform_api_error`, `profile_over_limit`.
+     * Error codes: `account_read_only`, `account_suspended`, `creator_account_read_only`, `insufficient_permissions`, `metered_billing_required`, `platform_api_error`, `profile_over_limit`.
      */
     403: _Error;
     /**
@@ -131080,7 +131080,7 @@ export type CreateVerificationErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `account_read_only`, `account_suspended`, `feature_not_available`, `insufficient_permissions`, `metered_billing_required`, `platform_api_error`.
+     * Error codes: `account_read_only`, `account_suspended`, `creator_account_read_only`, `feature_not_available`, `insufficient_permissions`, `metered_billing_required`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -132087,7 +132087,7 @@ export type CreatePostErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `account_not_enabled_for_posting`, `account_read_only`, `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `account_not_enabled_for_posting`, `account_read_only`, `creator_account_read_only`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -132559,7 +132559,7 @@ export type UpdatePostErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `account_not_enabled_for_posting`, `account_read_only`, `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `account_not_enabled_for_posting`, `account_read_only`, `creator_account_read_only`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -133130,7 +133130,7 @@ export type CreatePostRetryErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `account_not_enabled_for_posting`, `account_read_only`, `insufficient_permissions`, `platform_api_error`, `profile_over_limit`.
+     * Error codes: `account_not_enabled_for_posting`, `account_read_only`, `creator_account_read_only`, `insufficient_permissions`, `platform_api_error`, `profile_over_limit`.
      */
     403: _Error;
     /**
@@ -133318,7 +133318,7 @@ export type DeletePostRecyclingErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `account_not_enabled_for_posting`, `account_read_only`, `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `account_not_enabled_for_posting`, `account_read_only`, `creator_account_read_only`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -133413,7 +133413,7 @@ export type UpdatePostRecyclingErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `account_not_enabled_for_posting`, `account_read_only`, `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `account_not_enabled_for_posting`, `account_read_only`, `creator_account_read_only`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
