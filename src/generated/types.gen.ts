@@ -8840,9 +8840,13 @@ export type CommentAutomationDefinition = {
          */
         accountId: string;
         /**
-         * The platform post or story it answers. Null answers every one. One active automation per post.
+         * The platform post or story it answers, or the Meta ad id when targetType is ad. Null answers every one. One active automation per post.
          */
         platformPostId?: (string) | null;
+        /**
+         * ad: platformPostId is a Meta ad id, an ad of the profile ad accounts running on this account, and a comment on any post of that ad answers: its placement and dynamic creative variants, its story and its Instagram media. comment.keyword on Instagram and Facebook only.
+         */
+        targetType?: 'post' | 'ad';
         /**
          * A Zernio post. A scheduled one is answered once it publishes.
          */
@@ -8908,6 +8912,11 @@ export type CommentAutomationDefinition = {
  * `comment.keyword` for a comment on a post or reel. The `comment.received` event starts an event automation, not comment to DM.
  */
 export type type11 = 'comment.keyword' | 'comment.live' | 'story.reply' | 'story.mention';
+
+/**
+ * ad: platformPostId is a Meta ad id, an ad of the profile ad accounts running on this account, and a comment on any post of that ad answers: its placement and dynamic creative variants, its story and its Instagram media. comment.keyword on Instagram and Facebook only.
+ */
+export type targetType = 'post' | 'ad';
 
 /**
  * Once per person, or on every comment.
@@ -82571,6 +82580,10 @@ export type ListCommentAutomationsResponse = ({
         trigger?: 'comment' | 'live_comment' | 'story_reply' | 'story_mention';
         accountId?: string;
         platformPostId?: string;
+        /**
+         * ad: platformPostId is the Meta ad id the automation answers every post of.
+         */
+        targetType?: 'post' | 'ad';
         postTitle?: string;
         postId?: string;
         keywords?: Array<(string)>;
@@ -82679,9 +82692,15 @@ export type CreateCommentAutomationData = {
          */
         trigger?: 'comment' | 'live_comment' | 'story_reply' | 'story_mention';
         /**
-         * Platform media/post ID (or story media id when trigger=story_reply). Omit for an account-wide (any-post / any-story) automation.
+         * Platform media/post ID (or story media id when trigger=story_reply, or the Meta ad id when targetType is ad: pass the ad id itself, since a post id that several ads share binds just one of them). Omit for an account-wide (any-post / any-story) automation.
          */
         platformPostId?: string;
+        /**
+         * ad: platformPostId is a Meta ad id (platformAdId from GET /v1/ads) of the profile's ad accounts, running on this account.
+         *
+         * A comment on any post of that ad fires the automation: its placement and dynamic creative variants, its story and its Instagram media. Comment trigger on Instagram and Facebook only. postTitle defaults to the ad's name.
+         */
+        targetType?: 'post' | 'ad';
         /**
          * Zernio post ID (24 hexadecimal characters); platform IDs return 400. Optional and never required.
          *
@@ -82898,6 +82917,10 @@ export type GetCommentAutomationResponse = ({
         trigger?: 'comment' | 'live_comment' | 'story_reply' | 'story_mention';
         accountId?: string;
         platformPostId?: string;
+        /**
+         * ad: platformPostId is the Meta ad id the automation answers every post of.
+         */
+        targetType?: 'post' | 'ad';
         postId?: string;
         postTitle?: string;
         keywords?: Array<(string)>;
@@ -83007,15 +83030,23 @@ export type UpdateCommentAutomationData = {
          */
         typoTolerance?: boolean;
         /**
-         * Re-binds the automation to another post: the platform media/post ID (or story media id when trigger=story_reply). 409 when another active automation already owns the new post.
+         * Re-binds the automation to another post: the platform media/post ID (or story media id when trigger=story_reply, or the Meta ad id when targetType is ad). 409 when another active automation already owns the new post.
          *
-         * postId, platformPostId and postTitle move as a unit:
+         * With targetType ad, pass the ad id itself: a post id that several ads share binds just one of them.
          *
-         * - Sending any of them replaces all three; an omitted one is cleared.
-         * - All three null (or empty): account-wide (any post / any story).
-         * - All three omitted: keeps the current binding.
+         * postId, platformPostId, targetType and postTitle move as a unit:
+         *
+         * - Sending any of them replaces all four; an omitted one is cleared.
+         * - All four null (or empty): account-wide (any post / any story).
+         * - All four omitted: keeps the current binding.
          */
         platformPostId?: (string) | null;
+        /**
+         * ad: platformPostId is a Meta ad id (platformAdId from GET /v1/ads), and a comment on any post of that ad fires the automation (placement and dynamic creative variants, its story and Instagram media).
+         *
+         * Moves as a unit with platformPostId: a binding sent without it binds a post, except when platformPostId is the ad id the automation already holds.
+         */
+        targetType?: ('post' | 'ad') | null;
         /**
          * Zernio post ID (24 hexadecimal characters); platform IDs return 400. Use it INSTEAD of platformPostId to bind to a not-yet-published Zernio post: the automation stays pending and arms itself when that post publishes. Moves as a unit with platformPostId and postTitle (see platformPostId).
          */

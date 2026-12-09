@@ -8879,7 +8879,7 @@ export type CampaignListItem = {
 
 export type CreatedAdAccountCampaign = {
     /**
-     * The campaign's Zernio id, which /v2/campaigns/{campaignId} takes (campaign copies take platformCampaignId). Null when Zernio has no stored campaign for it.
+     * The campaign's Zernio id, which /v2/campaigns/{campaignId} takes (campaign copies take platformCampaignId). The create stores the row and answers its id, which the ads sync keeps; it is null only if Zernio could not store the row.
      */
     campaignId: string | null;
     /**
@@ -9231,7 +9231,7 @@ export type CampaignTargeting = {
 
 export type AssetGroup = {
     /**
-     * The Zernio id of the asset group, null when Zernio stores no ad set for it, such as a group created with POST /asset-groups or in Google Ads. A group with a null id cannot be read or edited by id.
+     * The Zernio id of the asset group, null until Zernio stores an ad set for it: the create stores it at once, the ads sync at the next Google ad set refresh of its account (about once a day, or right away on connect or a manual sync with POST /v1/ads/sync) for a group created in Google Ads. A group with a null id cannot be read or edited by id.
      */
     id: string | null;
     /**
@@ -9274,6 +9274,10 @@ export type AssetGroup = {
 };
 
 export type AssetGroupCreated = {
+    /**
+     * The Zernio id of the asset group: the create stores an ad set for it and answers its id, null only if Zernio could not store the row.
+     */
+    id: string | null;
     /**
      * The Google Ads asset group id.
      */
@@ -9391,7 +9395,7 @@ export type AssetGroupListingGroupFiltersReplaced = {
 
 export type CreatedAdSet = {
     /**
-     * The new ad set's Zernio id, which /v2/ad-sets/{adSetId} takes. The create stores the ad set under the calling user; null only when Zernio could not store it.
+     * The new ad set's Zernio id, which /v2/ad-sets/{adSetId} takes. The create stores the row and answers its id, which the ads sync keeps; it is null only if Zernio could not store the row.
      */
     adSetId: string | null;
     /**
@@ -28254,7 +28258,7 @@ export type CreateConnectionErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `org_grant_incomplete`, `platform_api_error`, `profile_platform_conflict`, `reconnect_required`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `org_grant_incomplete`, `platform_api_error`, `profile_platform_conflict`, `reconnect_required`.
      */
     409: _Error;
     /**
@@ -75101,7 +75105,7 @@ export type GetGoogleAnalyticsMetadataErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -75189,7 +75193,7 @@ export type ListSearchConsoleSitemapsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -101227,7 +101231,7 @@ export type ListCommentedPostsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `funding_bonus_changed`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `funding_bonus_changed`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -102968,7 +102972,7 @@ export type GetStoreErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -110206,7 +110210,7 @@ export type RunStoreCatalogSyncErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -110518,7 +110522,7 @@ export type UpdateStoreOrderErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -110739,7 +110743,7 @@ export type CreateStoreOrderRefundErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -116618,7 +116622,7 @@ export type ListConversationsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -125344,7 +125348,7 @@ export type CreateCreatorPortalSubmissionErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -130166,7 +130170,7 @@ export type CreateVerificationErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `funding_bonus_changed`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`, `recipient_must_message_first`, `recipient_opted_out`.
+     * Error codes: `account_parked`, `funding_bonus_changed`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`, `recipient_must_message_first`, `recipient_opted_out`.
      */
     409: _Error;
     /**
@@ -136500,7 +136504,7 @@ export type CreateTrackingSiteErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `account_parked`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     409: _Error;
     /**
@@ -137462,7 +137466,7 @@ export type CreateTrackingSiteInstallRetryErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     409: _Error;
     /**
@@ -138085,7 +138089,7 @@ export type ListTrackingTagManagerContainersErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
