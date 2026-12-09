@@ -3247,6 +3247,30 @@ export type PublishingLimits = {
     commercialContentTypes?: Array<unknown> | null;
 };
 
+export type AccountDailyPostUsage = {
+    accountId: string;
+    /**
+     * The UTC day counted.
+     */
+    date: string;
+    /**
+     * Posts a day allowed on this account: the lower of the plan's cap and the platform's own daily cap (TikTok Business 15, X 50 or 2,400 when verified).
+     */
+    limit: number;
+    /**
+     * Posts published or scheduled that day on the account.
+     */
+    used: number;
+    /**
+     * How many more posts that day fit under the cap.
+     */
+    remaining: number;
+    /**
+     * When the day ends (midnight UTC).
+     */
+    resetsAt: string;
+};
+
 export type ProfileLookup = {
     platform: 'instagram';
     profile: {
@@ -23006,6 +23030,30 @@ export type ListedProfile = {
      * With include=accounts: the accounts on the profile, disconnecting ones left out.
      */
     accountCount?: number;
+    /**
+     * With include=queues: every queue of the profile, the default first, with its next slots.
+     */
+    queues?: Array<ListedProfileQueue>;
+};
+
+export type ListedProfileQueue = {
+    id: string;
+    profileId: string;
+    name: string;
+    description: string | null;
+    timezone: string;
+    slots: Array<{
+        dayOfWeek: number;
+        time: string;
+    }>;
+    active: boolean;
+    isDefault: boolean;
+    createdAt: string;
+    updatedAt: string;
+    /**
+     * The next 20 slot times of the queue (ISO 8601, UTC), taken or not; empty for a paused queue.
+     */
+    nextSlots: Array<string>;
 };
 
 export type Profile = {
@@ -23022,6 +23070,93 @@ export type Profile = {
     maxForwardedMinutesPerDay: number | null;
     createdAt: string;
     updatedAt: string;
+};
+
+export type ProfileMoveOptions = {
+    profile: {
+        id: string;
+        name: string;
+    };
+    /**
+     * The workspace the profile is in now: the one the key acts in.
+     */
+    source: {
+        id: string;
+        name: string;
+    };
+    /**
+     * What goes with the profile.
+     */
+    moving: {
+        accounts: number;
+        scheduledPosts: number;
+        phoneNumbers: number;
+        adAccounts: number;
+    };
+    /**
+     * What the source workspace loses.
+     */
+    dropping: {
+        invites: number;
+        /**
+         * Names of the keys of the source workspace that lose this profile.
+         */
+        apiKeys: Array<string>;
+        /**
+         * Names of the webhooks of the source workspace that stop listening to this profile.
+         */
+        webhooks: Array<string>;
+    };
+    /**
+     * Why the profile cannot leave its workspace right now, whatever the destination; null when it can.
+     */
+    refusal: ProfileMoveRefusal | null;
+    /**
+     * Every other workspace where the caller is an owner or admin.
+     */
+    destinations: Array<{
+        id: string;
+        name: string;
+        logo: string | null;
+        personal: boolean;
+        /**
+         * Why the profile cannot move to this workspace; null when it can.
+         */
+        refusal: ProfileMoveRefusal | null;
+        /**
+         * Members of the source who see this profile today and are not full members of the destination.
+         */
+        membersLosingAccess: number;
+        /**
+         * Whether the profile and its accounts start billing to another billing account.
+         */
+        changesPayer: boolean;
+    }>;
+};
+
+export type ProfileMoveRefusal = {
+    /**
+     * publish_in_flight, posts_span_profiles, member_sees_only_this_profile, invite_covers_only_this_profile, webhook_listens_only_to_this_profile, destination_deleting, destination_without_billing or destination_profile_limit.
+     */
+    code: string;
+    /**
+     * What to change first, in the words the dashboard shows.
+     */
+    message: string;
+};
+
+export type ProfileMove = {
+    profile: {
+        id: string;
+        name: string;
+    };
+    /**
+     * The workspace the profile is in now.
+     */
+    workspace: {
+        id: string;
+        name: string;
+    };
 };
 
 export type Queue = {
@@ -36078,6 +36213,96 @@ export type GetPublishingLimitsResponses = {
 };
 
 export type GetPublishingLimitsResponse = GetPublishingLimitsResponses[keyof GetPublishingLimitsResponses];
+
+export type GetAccountDailyPostUsageData = {
+    body?: never;
+    path: {
+        accountId: string;
+    };
+    query?: {
+        /**
+         * The UTC day to count (YYYY-MM-DD), to check room for a post scheduled ahead. Defaults to today.
+         */
+        date?: string;
+    };
+    url: '/accounts/{accountId}/daily-post-usage';
+};
+
+export type GetAccountDailyPostUsageErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `account_not_found`, `platform_api_error`, `user_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type GetAccountDailyPostUsageError = GetAccountDailyPostUsageErrors[keyof GetAccountDailyPostUsageErrors];
+
+export type GetAccountDailyPostUsageResponses = {
+    /**
+     * Success
+     */
+    200: AccountDailyPostUsage;
+};
+
+export type GetAccountDailyPostUsageResponse = GetAccountDailyPostUsageResponses[keyof GetAccountDailyPostUsageResponses];
 
 export type GetProfileLookupData = {
     body?: never;
@@ -141027,7 +141252,7 @@ export type ListProfilesData = {
          */
         includeOverLimit?: boolean;
         /**
-         * Comma-separated: accounts (accountUsernames and accountCount on each profile).
+         * Comma-separated: accounts (accountUsernames and accountCount on each profile), queues (every queue of each profile with its next slots; needs the queue permission).
          */
         include?: string;
     };
@@ -141489,6 +141714,190 @@ export type UpdateProfileResponses = {
 };
 
 export type UpdateProfileResponse = UpdateProfileResponses[keyof UpdateProfileResponses];
+
+export type GetProfileWorkspaceMoveOptionsData = {
+    body?: never;
+    path: {
+        profileId: string;
+    };
+    query?: never;
+    url: '/profiles/{profileId}/workspace-move-options';
+};
+
+export type GetProfileWorkspaceMoveOptionsErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `endpoint_not_found`, `invalid_resource_state`, `platform_api_error`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type GetProfileWorkspaceMoveOptionsError = GetProfileWorkspaceMoveOptionsErrors[keyof GetProfileWorkspaceMoveOptionsErrors];
+
+export type GetProfileWorkspaceMoveOptionsResponses = {
+    /**
+     * Success
+     */
+    200: ProfileMoveOptions;
+};
+
+export type GetProfileWorkspaceMoveOptionsResponse = GetProfileWorkspaceMoveOptionsResponses[keyof GetProfileWorkspaceMoveOptionsResponses];
+
+export type CreateProfileWorkspaceMoveData = {
+    body: {
+        /**
+         * The workspace to move the profile to. The caller must be its owner or an admin.
+         */
+        workspaceId: string;
+    };
+    headers: {
+        'idempotency-key': string;
+    };
+    path: {
+        profileId: string;
+    };
+    query?: never;
+    url: '/profiles/{profileId}/workspace-moves';
+};
+
+export type CreateProfileWorkspaceMoveErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `endpoint_not_found`, `invalid_resource_state`, `platform_api_error`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `idempotency_key_reused`, `platform_api_error`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type CreateProfileWorkspaceMoveError = CreateProfileWorkspaceMoveErrors[keyof CreateProfileWorkspaceMoveErrors];
+
+export type CreateProfileWorkspaceMoveResponses = {
+    /**
+     * Success
+     */
+    200: ProfileMove;
+};
+
+export type CreateProfileWorkspaceMoveResponse = CreateProfileWorkspaceMoveResponses[keyof CreateProfileWorkspaceMoveResponses];
 
 export type DeleteQueuesData = {
     body?: never;

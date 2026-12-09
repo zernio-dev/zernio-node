@@ -221,6 +221,7 @@ export function createNamespaces(transport: Transport<OperationId>) {
       listAccountStories: (options: OperationInput<T.ListAccountStoriesData>) => transport.send<T.ListAccountStoriesResponse>('listAccountStories', options),
       getAccountCapabilities: (options: OperationInput<T.GetAccountCapabilitiesData>) => transport.send<T.GetAccountCapabilitiesResponse>('getAccountCapabilities', options),
       getPublishingLimits: (options: OperationInput<T.GetPublishingLimitsData>) => transport.send<T.GetPublishingLimitsResponse>('getPublishingLimits', options),
+      getAccountDailyPostUsage: (options: OperationInput<T.GetAccountDailyPostUsageData>) => transport.send<T.GetAccountDailyPostUsageResponse>('getAccountDailyPostUsage', options),
       getProfileLookup: (options: OperationInput<T.GetProfileLookupData>) => transport.send<T.GetProfileLookupResponse>('getProfileLookup', options),
       listSounds: (options: OperationInput<T.ListSoundsData>) => transport.send<T.ListSoundsResponse>('listSounds', options),
       getSound: (options: OperationInput<T.GetSoundData>) => transport.send<T.GetSoundResponse>('getSound', options),
@@ -1472,6 +1473,8 @@ export function createNamespaces(transport: Transport<OperationId>) {
       getProfile: (options: OperationInput<T.GetProfileData>) => transport.send<T.GetProfileResponse>('getProfile', options),
       updateProfile: (options: OperationInput<T.UpdateProfileData>) => transport.send<T.UpdateProfileResponse>('updateProfile', options),
       deleteProfile: (options: OperationInput<T.DeleteProfileData>) => transport.send<T.DeleteProfileResponse>('deleteProfile', options),
+      getProfileWorkspaceMoveOptions: (options: OperationInput<T.GetProfileWorkspaceMoveOptionsData>) => transport.send<T.GetProfileWorkspaceMoveOptionsResponse>('getProfileWorkspaceMoveOptions', options),
+      createProfileWorkspaceMove: (options: OperationInput<T.CreateProfileWorkspaceMoveData>) => transport.send<T.CreateProfileWorkspaceMoveResponse>('createProfileWorkspaceMove', options),
     },
     queues: {
       listQueues: (options: OperationInput<T.ListQueuesData>) => transport.send<T.ListQueuesResponse>('listQueues', options),
