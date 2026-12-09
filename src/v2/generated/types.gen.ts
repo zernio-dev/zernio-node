@@ -545,6 +545,146 @@ export type ExternalPostDeletedWebhook = {
     dataTruncated?: true;
 };
 
+export type WhatsAppAccountStatusUpdatedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'whatsapp.account.status_updated';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        status: {
+            status: 'restricted' | 'active';
+            /**
+             * The account_update event Meta sent: ACCOUNT_RESTRICTION, ACCOUNT_VIOLATION, ACCOUNT_DELETED or DISABLED_UPDATE.
+             */
+            metaEvent: string;
+            reason: string | null;
+            violationType: string | null;
+            restrictions: Array<{
+                type: string;
+                expiresAt: string | null;
+            }>;
+            banState: string | null;
+            banDate: string | null;
+        };
+        object: Account | {
+            id: string;
+            type: 'account';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the account was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type WhatsAppAccountQualityUpdatedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'whatsapp.account.quality_updated';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        quality: {
+            source: 'phone_number_quality_update' | 'business_capability_update';
+            /**
+             * Meta's event on phone_number_quality_update (FLAGGED, UNFLAGGED, UPGRADE, ...), null on business_capability_update.
+             */
+            metaEvent: string | null;
+            qualityRating: string | null;
+            previousQualityRating: string | null;
+            messagingLimitTier: string | null;
+            previousMessagingLimitTier: string | null;
+            displayPhoneNumber: string | null;
+        };
+        object: Account | {
+            id: string;
+            type: 'account';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the account was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type WhatsAppAccountAlertReceivedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'whatsapp.account.alert_received';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        alert: {
+            entityType: string | null;
+            entityId: string | null;
+            severity: string | null;
+            status: string | null;
+            type: string | null;
+            description: string | null;
+        };
+        object: Account | {
+            id: string;
+            type: 'account';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the account was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type WhatsAppAccountNameStatusUpdatedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'whatsapp.account.name_status_updated';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        name: {
+            /**
+             * PENDING_REVIEW when Meta deferred its decision.
+             */
+            status: 'APPROVED' | 'DECLINED' | 'PENDING_REVIEW';
+            requestedName: string | null;
+            rejectionReason: string | null;
+            displayPhoneNumber: string | null;
+        };
+        object: Account | {
+            id: string;
+            type: 'account';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the account was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
 export type CustomEndpointTest = {
     delivered: boolean;
     /**
@@ -9983,6 +10123,42 @@ export type Lead = {
     } | null;
 };
 
+export type ConversionGoalDay = {
+    /**
+     * The day, YYYY-MM-DD, in the ad account's days.
+     */
+    date: string;
+    /**
+     * The platform campaign id.
+     */
+    campaignId: string;
+    /**
+     * The Microsoft Ads conversion goal id.
+     */
+    goalId: string;
+    goalName: string;
+    /**
+     * The goal type as Microsoft names it, for example Url, Event or OfflineConversion.
+     */
+    goalType: string;
+    /**
+     * Conversions of the goal, counted only when the goal has Include in Conversions on (0 otherwise).
+     */
+    conversions: number;
+    /**
+     * Revenue of those conversions, in the ad account currency.
+     */
+    revenue: number;
+    /**
+     * Every conversion of the goal, whether Include in Conversions is on or off.
+     */
+    allConversions: number;
+    /**
+     * Revenue of allConversions, in the ad account currency.
+     */
+    allRevenue: number;
+};
+
 export type PlatformQueryPage = {
     /**
      * The rows as the platform returned them, with its own field names.
@@ -11679,10 +11855,14 @@ export type CampaignManagerStandardReport = {
         impressions: number;
         clicks: number;
         /**
-         * In the advertiser's currency.
+         * In the currency `meta.currency` names.
          */
         mediaCost: number;
         totalConversions: number;
+        /**
+         * Total conversion revenue (CM360 `totalConversionsRevenue`), in the currency `meta.currency` names.
+         */
+        revenue: number;
     }>;
     meta: {
         accountId: string;
@@ -11701,6 +11881,10 @@ export type CampaignManagerStandardReport = {
         floodlightConfigurationId?: string;
         fromDate: string;
         toDate: string;
+        /**
+         * ISO 4217 code of the CM360 account's currency, which `mediaCost` and `revenue` are in. Null when Zernio cannot read it.
+         */
+        currency: string | null;
     };
 } | {
     status: 'processing';
@@ -11746,7 +11930,7 @@ export type CampaignManagerFloodlightReport = {
         clickThroughConversions: number;
         viewThroughConversions: number;
         /**
-         * Total Floodlight revenue, in the advertiser's currency.
+         * Total Floodlight revenue, as CM360 reports it.
          */
         revenue: number;
     }>;
@@ -12704,6 +12888,35 @@ export type OperationSummary = {
     costClass: string;
     pagination: string;
     idempotency: string;
+};
+
+export type WhatsAppTemplateStatusUpdatedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'whatsapp.template.status_updated';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        accountId: string;
+        /**
+         * Meta's reason for the status, NONE when it gave none.
+         */
+        reason: string;
+        object: WhatsAppTemplate | {
+            id: string;
+            type: 'whatsapp_template';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the whatsapp_template was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
 };
 
 /**
@@ -69324,6 +69537,145 @@ export type GetAdAccountMetricsResponses = {
 };
 
 export type GetAdAccountMetricsResponse = GetAdAccountMetricsResponses[keyof GetAdAccountMetricsResponses];
+
+export type ListConversionGoalDaysData = {
+    body?: never;
+    path?: never;
+    query: {
+        /**
+         * Rows per page, 1 to 100. Defaults to 50.
+         */
+        limit?: number;
+        /**
+         * pagination.nextCursor of the previous page, sent with the same query.
+         */
+        cursor?: string;
+        /**
+         * The Zernio id of a Microsoft Ads ad account.
+         */
+        adAccountId: string;
+        /**
+         * First day, inclusive, in the ad account's days.
+         */
+        fromDate: string;
+        /**
+         * Last day, inclusive. The range is at most 92 days, inclusive.
+         */
+        toDate: string;
+        /**
+         * Comma-separated platform campaign ids, up to 100. Defaults to every campaign.
+         */
+        campaignId?: string;
+    };
+    url: '/metrics/ad-accounts/conversion-goals';
+};
+
+export type ListConversionGoalDaysErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `platform_api_error`, `platform_not_supported`, `query_too_large`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type ListConversionGoalDaysError = ListConversionGoalDaysErrors[keyof ListConversionGoalDaysErrors];
+
+export type ListConversionGoalDaysResponses = {
+    /**
+     * Success
+     */
+    200: {
+        data: Array<ConversionGoalDay>;
+        pagination: {
+            /**
+             * Send it as cursor, with the same query, to read the next page; null on the last page. To go back, send again a cursor received earlier: it reads from that point. Cursors do not expire, except where the list says so (changedSince) and where a list relays a platform cursor the platform expires.
+             */
+            nextCursor: string | null;
+            hasMore: boolean;
+        };
+        meta: {
+            fromDate: string;
+            toDate: string;
+            /**
+             * The ad account currency revenue and allRevenue are in.
+             */
+            currency: string | null;
+            /**
+             * True when the analytics backend was over capacity and part of this answer came from a stored copy instead of a live read.
+             */
+            stale: boolean;
+            /**
+             * With stale=true: when the oldest stored copy used stopped being fresh.
+             */
+            staleSince: string | null;
+        };
+    };
+};
+
+export type ListConversionGoalDaysResponse = ListConversionGoalDaysResponses[keyof ListConversionGoalDaysResponses];
 
 export type QueryMetaAdsData = {
     body: {
@@ -131281,7 +131633,7 @@ export type CreateWebhookData = {
     body: {
         name: string;
         url: string;
-        events: Array<'post.scheduled' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved' | 'account.connected' | 'account.disconnected' | 'account.recovered' | 'account.restricted' | 'account.rate_limited' | 'account.permissions_changed' | 'account.privacy_request' | 'account.ads.initial_sync_completed' | 'account.ads.sync_failed' | 'account.ads.sync_recovered' | 'message.received' | 'message.sent' | 'message.delivered' | 'message.read' | 'message.failed' | 'message.edited' | 'message.deleted' | 'conversation.started' | 'conversation.control_changed' | 'comment.received' | 'reaction.received' | 'referral.received' | 'analytics.synced' | 'post.external.created' | 'post.external.updated' | 'post.external.deleted' | 'review.new' | 'review.updated' | 'review.deleted' | 'review.restored' | 'lead.received' | 'blog.article.published' | 'blog.article.failed' | 'campaign.created' | 'campaign.updated' | 'campaign.status_changed' | 'ad_set.created' | 'ad_set.updated' | 'ad.created' | 'ad.updated' | 'job.succeeded' | 'job.failed' | 'automation.run.completed' | 'automation.run.exited' | 'automation.run.failed' | 'automation.run.clicked' | 'ad_change.staged' | 'ad_change.confirmed' | 'ad_change.failed'>;
+        events: Array<'post.scheduled' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved' | 'account.connected' | 'account.disconnected' | 'account.recovered' | 'account.restricted' | 'account.rate_limited' | 'account.permissions_changed' | 'account.privacy_request' | 'account.ads.initial_sync_completed' | 'account.ads.sync_failed' | 'account.ads.sync_recovered' | 'message.received' | 'message.sent' | 'message.delivered' | 'message.read' | 'message.failed' | 'message.edited' | 'message.deleted' | 'conversation.started' | 'conversation.control_changed' | 'comment.received' | 'reaction.received' | 'referral.received' | 'analytics.synced' | 'post.external.created' | 'post.external.updated' | 'post.external.deleted' | 'review.new' | 'review.updated' | 'review.deleted' | 'review.restored' | 'lead.received' | 'blog.article.published' | 'blog.article.failed' | 'campaign.created' | 'campaign.updated' | 'campaign.status_changed' | 'ad_set.created' | 'ad_set.updated' | 'ad.created' | 'ad.updated' | 'whatsapp.template.status_updated' | 'whatsapp.account.status_updated' | 'whatsapp.account.quality_updated' | 'whatsapp.account.alert_received' | 'whatsapp.account.name_status_updated' | 'job.succeeded' | 'job.failed' | 'automation.run.completed' | 'automation.run.exited' | 'automation.run.failed' | 'automation.run.clicked' | 'ad_change.staged' | 'ad_change.confirmed' | 'ad_change.failed'>;
         isActive?: boolean;
         customHeaders?: {
             [key: string]: string;
@@ -131554,7 +131906,7 @@ export type UpdateWebhookData = {
     body: {
         name?: string;
         url?: string;
-        events?: Array<'post.scheduled' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved' | 'account.connected' | 'account.disconnected' | 'account.recovered' | 'account.restricted' | 'account.rate_limited' | 'account.permissions_changed' | 'account.privacy_request' | 'account.ads.initial_sync_completed' | 'account.ads.sync_failed' | 'account.ads.sync_recovered' | 'message.received' | 'message.sent' | 'message.delivered' | 'message.read' | 'message.failed' | 'message.edited' | 'message.deleted' | 'conversation.started' | 'conversation.control_changed' | 'comment.received' | 'reaction.received' | 'referral.received' | 'analytics.synced' | 'post.external.created' | 'post.external.updated' | 'post.external.deleted' | 'review.new' | 'review.updated' | 'review.deleted' | 'review.restored' | 'lead.received' | 'blog.article.published' | 'blog.article.failed' | 'campaign.created' | 'campaign.updated' | 'campaign.status_changed' | 'ad_set.created' | 'ad_set.updated' | 'ad.created' | 'ad.updated' | 'job.succeeded' | 'job.failed' | 'automation.run.completed' | 'automation.run.exited' | 'automation.run.failed' | 'automation.run.clicked' | 'ad_change.staged' | 'ad_change.confirmed' | 'ad_change.failed'>;
+        events?: Array<'post.scheduled' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved' | 'account.connected' | 'account.disconnected' | 'account.recovered' | 'account.restricted' | 'account.rate_limited' | 'account.permissions_changed' | 'account.privacy_request' | 'account.ads.initial_sync_completed' | 'account.ads.sync_failed' | 'account.ads.sync_recovered' | 'message.received' | 'message.sent' | 'message.delivered' | 'message.read' | 'message.failed' | 'message.edited' | 'message.deleted' | 'conversation.started' | 'conversation.control_changed' | 'comment.received' | 'reaction.received' | 'referral.received' | 'analytics.synced' | 'post.external.created' | 'post.external.updated' | 'post.external.deleted' | 'review.new' | 'review.updated' | 'review.deleted' | 'review.restored' | 'lead.received' | 'blog.article.published' | 'blog.article.failed' | 'campaign.created' | 'campaign.updated' | 'campaign.status_changed' | 'ad_set.created' | 'ad_set.updated' | 'ad.created' | 'ad.updated' | 'whatsapp.template.status_updated' | 'whatsapp.account.status_updated' | 'whatsapp.account.quality_updated' | 'whatsapp.account.alert_received' | 'whatsapp.account.name_status_updated' | 'job.succeeded' | 'job.failed' | 'automation.run.completed' | 'automation.run.exited' | 'automation.run.failed' | 'automation.run.clicked' | 'ad_change.staged' | 'ad_change.confirmed' | 'ad_change.failed'>;
         isActive?: boolean;
         customHeaders?: {
             [key: string]: string;
