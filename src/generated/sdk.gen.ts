@@ -21521,6 +21521,7 @@ export const getManagedAdsEnrollment = <ThrowOnError extends boolean = false>(op
  * - 400 `invalid_field_value` on `registrationDocumentKey`: sent with `entityType: individual`, or not an upload of this workspace that is in place (a PDF, JPEG or PNG of at most 10 MB).
  * - 402 `payment_method_required`: `switchBilling` needs a card first. Nothing changed; `details.switch` and `details.pricing` say so.
  * - 409 `invalid_resource_state` (`details.reason: enrollment_exists`, with `details.enrollmentId`): the same business (same tax id, else same legal name and country) already applied or is approved.
+ * - 409 `invalid_resource_state` (`details.reason: application_not_approved`, with `details.enrollmentId`): the latest application of this workspace, or of the caller in any workspace, was rejected. A new application goes through support.
  * - 409 `usage_billing_required`: the workspace pays per seat and `switchBilling` was not sent. `details.pricing` compares the plan with usage-based billing.
  *
  * Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session.
