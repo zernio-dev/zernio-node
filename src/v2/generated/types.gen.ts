@@ -24474,7 +24474,7 @@ export type ProfileMoveOptions = {
 
 export type ProfileMoveRefusal = {
     /**
-     * publish_in_flight, posts_span_profiles, member_sees_only_this_profile, invite_covers_only_this_profile, webhook_listens_only_to_this_profile, destination_deleting, destination_without_billing or destination_profile_limit.
+     * publish_in_flight, posts_span_profiles, member_sees_only_this_profile, invite_covers_only_this_profile, webhook_listens_only_to_this_profile, destination_deleting, destination_without_billing, destination_profile_limit, account_owner_not_in_destination (names who connected the accounts, "A former member" for a deleted user) or workspace_without_owner.
      */
     code: string;
     /**
