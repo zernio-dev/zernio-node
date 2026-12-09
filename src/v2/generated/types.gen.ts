@@ -12347,6 +12347,58 @@ export type AutomationRunClickedWebhook = {
     dataTruncated?: true;
 };
 
+export type SequenceEnrolledWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'sequence.enrolled';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        object: AutomationRun | {
+            id: string;
+            type: 'automation_run';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the automation_run was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type SequenceExitedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'sequence.exited';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        /**
+         * Why the enrollment ended: completed after its last step, replied or unsubscribed when the sequence exits on them, manual when it was taken out, failed when a step could not be sent.
+         */
+        exitReason: 'replied' | 'unsubscribed' | 'manual' | 'failed' | 'completed';
+        object: AutomationRun | {
+            id: string;
+            type: 'automation_run';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the automation_run was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
 /**
  * A template without its automations: GET /automations/templates/{templateId} answers them.
  */
@@ -14918,6 +14970,160 @@ export type StoreDraftOrder = {
     createdAt: string;
     updatedAt: string;
     completedAt: string | null;
+};
+
+export type ContactUpdatedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'contact.updated';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        /**
+         * The connected account whose address book changed the contact.
+         */
+        accountId: string;
+        object: Contact | {
+            id: string;
+            type: 'contact';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the contact was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type ContactDeletedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'contact.deleted';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        /**
+         * The connected account whose address book changed the contact.
+         */
+        accountId: string;
+        object: Contact | {
+            id: string;
+            type: 'contact';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the contact was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type ContactTagAddedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'contact.tag_added';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        tag: string;
+        /**
+         * Who wrote the change: api is the API or the dashboard, workflow a workflow step, automation any other automation.
+         */
+        source: 'api' | 'workflow' | 'automation';
+        object: Contact | {
+            id: string;
+            type: 'contact';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the contact was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type ContactTagRemovedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'contact.tag_removed';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        tag: string;
+        /**
+         * Who wrote the change: api is the API or the dashboard, workflow a workflow step, automation any other automation.
+         */
+        source: 'api' | 'workflow' | 'automation';
+        object: Contact | {
+            id: string;
+            type: 'contact';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the contact was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type ContactFieldChangedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'contact.field_changed';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        /**
+         * The slug of the custom field.
+         */
+        field: string;
+        /**
+         * Null when the field had no value.
+         */
+        previousValue: unknown;
+        /**
+         * Null when the value was cleared.
+         */
+        value: unknown;
+        /**
+         * Who wrote the change: api is the API or the dashboard, workflow a workflow step, automation any other automation.
+         */
+        source: 'api' | 'workflow' | 'automation';
+        object: Contact | {
+            id: string;
+            type: 'contact';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the contact was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
 };
 
 export type ListedContact = {
@@ -21284,6 +21490,10 @@ export type Post = {
     createdAt: string;
     updatedAt: string;
     metadata?: {};
+    /**
+     * On create and update only: why the post may publish later than asked, such as a TikTok Business account whose day already holds TikTok's 15 posts.
+     */
+    warnings?: Array<string>;
 };
 
 export type PostMediaItem = {
@@ -21315,6 +21525,23 @@ export type TiktokPostLeg = {
         category: string | null;
         source: string | null;
     } | null;
+    /**
+     * Set while the leg waits on a platform posting limit: it stays pending and publishes on its own, with no time limit. Null otherwise.
+     */
+    deferral: {
+        /**
+         * tiktok_daily_cap: TikTok's Business API takes 15 video and 15 photo posts per account a day, and this one waits its turn. tiktok_minute_cap: 6 per minute.
+         */
+        reason: 'tiktok_daily_cap' | 'tiktok_minute_cap';
+        /**
+         * When it should publish, from its place in the account's queue at 15 a day. Null until the leg is next re-checked.
+         */
+        estimatedPublishAt: string | null;
+        /**
+         * Its place in the account's queue of posts of the same kind, 1 first.
+         */
+        queuePosition: number | null;
+    } | null;
     platform: 'tiktok';
     platformOptions?: TikTokPlatformOptions;
 };
@@ -21333,6 +21560,23 @@ export type InstagramPostLeg = {
         message: string;
         category: string | null;
         source: string | null;
+    } | null;
+    /**
+     * Set while the leg waits on a platform posting limit: it stays pending and publishes on its own, with no time limit. Null otherwise.
+     */
+    deferral: {
+        /**
+         * tiktok_daily_cap: TikTok's Business API takes 15 video and 15 photo posts per account a day, and this one waits its turn. tiktok_minute_cap: 6 per minute.
+         */
+        reason: 'tiktok_daily_cap' | 'tiktok_minute_cap';
+        /**
+         * When it should publish, from its place in the account's queue at 15 a day. Null until the leg is next re-checked.
+         */
+        estimatedPublishAt: string | null;
+        /**
+         * Its place in the account's queue of posts of the same kind, 1 first.
+         */
+        queuePosition: number | null;
     } | null;
     platform: 'instagram';
     platformOptions?: InstagramPlatformOptions;
@@ -21353,6 +21597,23 @@ export type FacebookPostLeg = {
         category: string | null;
         source: string | null;
     } | null;
+    /**
+     * Set while the leg waits on a platform posting limit: it stays pending and publishes on its own, with no time limit. Null otherwise.
+     */
+    deferral: {
+        /**
+         * tiktok_daily_cap: TikTok's Business API takes 15 video and 15 photo posts per account a day, and this one waits its turn. tiktok_minute_cap: 6 per minute.
+         */
+        reason: 'tiktok_daily_cap' | 'tiktok_minute_cap';
+        /**
+         * When it should publish, from its place in the account's queue at 15 a day. Null until the leg is next re-checked.
+         */
+        estimatedPublishAt: string | null;
+        /**
+         * Its place in the account's queue of posts of the same kind, 1 first.
+         */
+        queuePosition: number | null;
+    } | null;
     platform: 'facebook';
     platformOptions?: FacebookPlatformOptions;
 };
@@ -21371,6 +21632,23 @@ export type YoutubePostLeg = {
         message: string;
         category: string | null;
         source: string | null;
+    } | null;
+    /**
+     * Set while the leg waits on a platform posting limit: it stays pending and publishes on its own, with no time limit. Null otherwise.
+     */
+    deferral: {
+        /**
+         * tiktok_daily_cap: TikTok's Business API takes 15 video and 15 photo posts per account a day, and this one waits its turn. tiktok_minute_cap: 6 per minute.
+         */
+        reason: 'tiktok_daily_cap' | 'tiktok_minute_cap';
+        /**
+         * When it should publish, from its place in the account's queue at 15 a day. Null until the leg is next re-checked.
+         */
+        estimatedPublishAt: string | null;
+        /**
+         * Its place in the account's queue of posts of the same kind, 1 first.
+         */
+        queuePosition: number | null;
     } | null;
     platform: 'youtube';
     platformOptions?: YouTubePlatformOptions;
@@ -21391,6 +21669,23 @@ export type LinkedinPostLeg = {
         category: string | null;
         source: string | null;
     } | null;
+    /**
+     * Set while the leg waits on a platform posting limit: it stays pending and publishes on its own, with no time limit. Null otherwise.
+     */
+    deferral: {
+        /**
+         * tiktok_daily_cap: TikTok's Business API takes 15 video and 15 photo posts per account a day, and this one waits its turn. tiktok_minute_cap: 6 per minute.
+         */
+        reason: 'tiktok_daily_cap' | 'tiktok_minute_cap';
+        /**
+         * When it should publish, from its place in the account's queue at 15 a day. Null until the leg is next re-checked.
+         */
+        estimatedPublishAt: string | null;
+        /**
+         * Its place in the account's queue of posts of the same kind, 1 first.
+         */
+        queuePosition: number | null;
+    } | null;
     platform: 'linkedin';
     platformOptions?: LinkedInPlatformOptions;
 };
@@ -21409,6 +21704,23 @@ export type TwitterPostLeg = {
         message: string;
         category: string | null;
         source: string | null;
+    } | null;
+    /**
+     * Set while the leg waits on a platform posting limit: it stays pending and publishes on its own, with no time limit. Null otherwise.
+     */
+    deferral: {
+        /**
+         * tiktok_daily_cap: TikTok's Business API takes 15 video and 15 photo posts per account a day, and this one waits its turn. tiktok_minute_cap: 6 per minute.
+         */
+        reason: 'tiktok_daily_cap' | 'tiktok_minute_cap';
+        /**
+         * When it should publish, from its place in the account's queue at 15 a day. Null until the leg is next re-checked.
+         */
+        estimatedPublishAt: string | null;
+        /**
+         * Its place in the account's queue of posts of the same kind, 1 first.
+         */
+        queuePosition: number | null;
     } | null;
     platform: 'twitter';
     platformOptions?: TwitterPlatformOptions;
@@ -21429,6 +21741,23 @@ export type ThreadsPostLeg = {
         category: string | null;
         source: string | null;
     } | null;
+    /**
+     * Set while the leg waits on a platform posting limit: it stays pending and publishes on its own, with no time limit. Null otherwise.
+     */
+    deferral: {
+        /**
+         * tiktok_daily_cap: TikTok's Business API takes 15 video and 15 photo posts per account a day, and this one waits its turn. tiktok_minute_cap: 6 per minute.
+         */
+        reason: 'tiktok_daily_cap' | 'tiktok_minute_cap';
+        /**
+         * When it should publish, from its place in the account's queue at 15 a day. Null until the leg is next re-checked.
+         */
+        estimatedPublishAt: string | null;
+        /**
+         * Its place in the account's queue of posts of the same kind, 1 first.
+         */
+        queuePosition: number | null;
+    } | null;
     platform: 'threads';
     platformOptions?: ThreadsPlatformOptions;
 };
@@ -21448,6 +21777,23 @@ export type PinterestPostLeg = {
         category: string | null;
         source: string | null;
     } | null;
+    /**
+     * Set while the leg waits on a platform posting limit: it stays pending and publishes on its own, with no time limit. Null otherwise.
+     */
+    deferral: {
+        /**
+         * tiktok_daily_cap: TikTok's Business API takes 15 video and 15 photo posts per account a day, and this one waits its turn. tiktok_minute_cap: 6 per minute.
+         */
+        reason: 'tiktok_daily_cap' | 'tiktok_minute_cap';
+        /**
+         * When it should publish, from its place in the account's queue at 15 a day. Null until the leg is next re-checked.
+         */
+        estimatedPublishAt: string | null;
+        /**
+         * Its place in the account's queue of posts of the same kind, 1 first.
+         */
+        queuePosition: number | null;
+    } | null;
     platform: 'pinterest';
     platformOptions?: PinterestPlatformOptions;
 };
@@ -21466,6 +21812,23 @@ export type RedditPostLeg = {
         message: string;
         category: string | null;
         source: string | null;
+    } | null;
+    /**
+     * Set while the leg waits on a platform posting limit: it stays pending and publishes on its own, with no time limit. Null otherwise.
+     */
+    deferral: {
+        /**
+         * tiktok_daily_cap: TikTok's Business API takes 15 video and 15 photo posts per account a day, and this one waits its turn. tiktok_minute_cap: 6 per minute.
+         */
+        reason: 'tiktok_daily_cap' | 'tiktok_minute_cap';
+        /**
+         * When it should publish, from its place in the account's queue at 15 a day. Null until the leg is next re-checked.
+         */
+        estimatedPublishAt: string | null;
+        /**
+         * Its place in the account's queue of posts of the same kind, 1 first.
+         */
+        queuePosition: number | null;
     } | null;
     platform: 'reddit';
     platformOptions?: RedditPlatformOptions;
@@ -21540,6 +21903,23 @@ export type BlueskyPostLeg = {
         category: string | null;
         source: string | null;
     } | null;
+    /**
+     * Set while the leg waits on a platform posting limit: it stays pending and publishes on its own, with no time limit. Null otherwise.
+     */
+    deferral: {
+        /**
+         * tiktok_daily_cap: TikTok's Business API takes 15 video and 15 photo posts per account a day, and this one waits its turn. tiktok_minute_cap: 6 per minute.
+         */
+        reason: 'tiktok_daily_cap' | 'tiktok_minute_cap';
+        /**
+         * When it should publish, from its place in the account's queue at 15 a day. Null until the leg is next re-checked.
+         */
+        estimatedPublishAt: string | null;
+        /**
+         * Its place in the account's queue of posts of the same kind, 1 first.
+         */
+        queuePosition: number | null;
+    } | null;
     platform: 'bluesky';
     platformOptions?: BlueskyPlatformOptions;
 };
@@ -21558,6 +21938,23 @@ export type GooglebusinessPostLeg = {
         message: string;
         category: string | null;
         source: string | null;
+    } | null;
+    /**
+     * Set while the leg waits on a platform posting limit: it stays pending and publishes on its own, with no time limit. Null otherwise.
+     */
+    deferral: {
+        /**
+         * tiktok_daily_cap: TikTok's Business API takes 15 video and 15 photo posts per account a day, and this one waits its turn. tiktok_minute_cap: 6 per minute.
+         */
+        reason: 'tiktok_daily_cap' | 'tiktok_minute_cap';
+        /**
+         * When it should publish, from its place in the account's queue at 15 a day. Null until the leg is next re-checked.
+         */
+        estimatedPublishAt: string | null;
+        /**
+         * Its place in the account's queue of posts of the same kind, 1 first.
+         */
+        queuePosition: number | null;
     } | null;
     platform: 'googlebusiness';
     platformOptions?: GoogleBusinessPlatformOptions;
@@ -21578,6 +21975,23 @@ export type TelegramPostLeg = {
         category: string | null;
         source: string | null;
     } | null;
+    /**
+     * Set while the leg waits on a platform posting limit: it stays pending and publishes on its own, with no time limit. Null otherwise.
+     */
+    deferral: {
+        /**
+         * tiktok_daily_cap: TikTok's Business API takes 15 video and 15 photo posts per account a day, and this one waits its turn. tiktok_minute_cap: 6 per minute.
+         */
+        reason: 'tiktok_daily_cap' | 'tiktok_minute_cap';
+        /**
+         * When it should publish, from its place in the account's queue at 15 a day. Null until the leg is next re-checked.
+         */
+        estimatedPublishAt: string | null;
+        /**
+         * Its place in the account's queue of posts of the same kind, 1 first.
+         */
+        queuePosition: number | null;
+    } | null;
     platform: 'telegram';
     platformOptions?: TelegramPlatformOptions;
 };
@@ -21596,6 +22010,23 @@ export type SnapchatPostLeg = {
         message: string;
         category: string | null;
         source: string | null;
+    } | null;
+    /**
+     * Set while the leg waits on a platform posting limit: it stays pending and publishes on its own, with no time limit. Null otherwise.
+     */
+    deferral: {
+        /**
+         * tiktok_daily_cap: TikTok's Business API takes 15 video and 15 photo posts per account a day, and this one waits its turn. tiktok_minute_cap: 6 per minute.
+         */
+        reason: 'tiktok_daily_cap' | 'tiktok_minute_cap';
+        /**
+         * When it should publish, from its place in the account's queue at 15 a day. Null until the leg is next re-checked.
+         */
+        estimatedPublishAt: string | null;
+        /**
+         * Its place in the account's queue of posts of the same kind, 1 first.
+         */
+        queuePosition: number | null;
     } | null;
     platform: 'snapchat';
     platformOptions?: SnapchatPlatformOptions;
@@ -21616,6 +22047,23 @@ export type WhatsappPostLeg = {
         category: string | null;
         source: string | null;
     } | null;
+    /**
+     * Set while the leg waits on a platform posting limit: it stays pending and publishes on its own, with no time limit. Null otherwise.
+     */
+    deferral: {
+        /**
+         * tiktok_daily_cap: TikTok's Business API takes 15 video and 15 photo posts per account a day, and this one waits its turn. tiktok_minute_cap: 6 per minute.
+         */
+        reason: 'tiktok_daily_cap' | 'tiktok_minute_cap';
+        /**
+         * When it should publish, from its place in the account's queue at 15 a day. Null until the leg is next re-checked.
+         */
+        estimatedPublishAt: string | null;
+        /**
+         * Its place in the account's queue of posts of the same kind, 1 first.
+         */
+        queuePosition: number | null;
+    } | null;
     platform: 'whatsapp';
     platformOptions?: WhatsAppPlatformOptions;
 };
@@ -21635,6 +22083,23 @@ export type DiscordPostLeg = {
         category: string | null;
         source: string | null;
     } | null;
+    /**
+     * Set while the leg waits on a platform posting limit: it stays pending and publishes on its own, with no time limit. Null otherwise.
+     */
+    deferral: {
+        /**
+         * tiktok_daily_cap: TikTok's Business API takes 15 video and 15 photo posts per account a day, and this one waits its turn. tiktok_minute_cap: 6 per minute.
+         */
+        reason: 'tiktok_daily_cap' | 'tiktok_minute_cap';
+        /**
+         * When it should publish, from its place in the account's queue at 15 a day. Null until the leg is next re-checked.
+         */
+        estimatedPublishAt: string | null;
+        /**
+         * Its place in the account's queue of posts of the same kind, 1 first.
+         */
+        queuePosition: number | null;
+    } | null;
     platform: 'discord';
     platformOptions?: DiscordPlatformOptions;
 };
@@ -21653,6 +22118,23 @@ export type SlackPostLeg = {
         message: string;
         category: string | null;
         source: string | null;
+    } | null;
+    /**
+     * Set while the leg waits on a platform posting limit: it stays pending and publishes on its own, with no time limit. Null otherwise.
+     */
+    deferral: {
+        /**
+         * tiktok_daily_cap: TikTok's Business API takes 15 video and 15 photo posts per account a day, and this one waits its turn. tiktok_minute_cap: 6 per minute.
+         */
+        reason: 'tiktok_daily_cap' | 'tiktok_minute_cap';
+        /**
+         * When it should publish, from its place in the account's queue at 15 a day. Null until the leg is next re-checked.
+         */
+        estimatedPublishAt: string | null;
+        /**
+         * Its place in the account's queue of posts of the same kind, 1 first.
+         */
+        queuePosition: number | null;
     } | null;
     platform: 'slack';
     platformOptions?: SlackPlatformOptions;
@@ -120008,7 +120490,7 @@ export type CreateCallErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `funding_bonus_changed`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `funding_bonus_changed`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -120304,7 +120786,7 @@ export type DialFromBrowserSessionErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `funding_bonus_changed`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `funding_bonus_changed`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -131854,7 +132336,7 @@ export type CreateWebhookData = {
     body: {
         name: string;
         url: string;
-        events: Array<'post.scheduled' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved' | 'account.connected' | 'account.disconnected' | 'account.recovered' | 'account.restricted' | 'account.rate_limited' | 'account.permissions_changed' | 'account.privacy_request' | 'account.ads.initial_sync_completed' | 'account.ads.sync_failed' | 'account.ads.sync_recovered' | 'message.received' | 'message.sent' | 'message.delivered' | 'message.read' | 'message.failed' | 'message.edited' | 'message.deleted' | 'conversation.started' | 'conversation.control_changed' | 'comment.received' | 'reaction.received' | 'referral.received' | 'analytics.synced' | 'post.external.created' | 'post.external.updated' | 'post.external.deleted' | 'review.new' | 'review.updated' | 'review.deleted' | 'review.restored' | 'lead.received' | 'blog.article.published' | 'blog.article.failed' | 'campaign.created' | 'campaign.updated' | 'campaign.status_changed' | 'ad_set.created' | 'ad_set.updated' | 'ad.created' | 'ad.updated' | 'whatsapp.template.status_updated' | 'whatsapp.account.status_updated' | 'whatsapp.account.quality_updated' | 'whatsapp.account.alert_received' | 'whatsapp.account.name_status_updated' | 'file.created' | 'file.updated' | 'file.deleted' | 'calendar.event.created' | 'calendar.event.updated' | 'calendar.event.deleted' | 'job.succeeded' | 'job.failed' | 'automation.run.completed' | 'automation.run.exited' | 'automation.run.failed' | 'automation.run.clicked' | 'ad_change.staged' | 'ad_change.confirmed' | 'ad_change.failed'>;
+        events: Array<'post.scheduled' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved' | 'account.connected' | 'account.disconnected' | 'account.recovered' | 'account.restricted' | 'account.rate_limited' | 'account.permissions_changed' | 'account.privacy_request' | 'account.ads.initial_sync_completed' | 'account.ads.sync_failed' | 'account.ads.sync_recovered' | 'message.received' | 'message.sent' | 'message.delivered' | 'message.read' | 'message.failed' | 'message.edited' | 'message.deleted' | 'conversation.started' | 'conversation.control_changed' | 'comment.received' | 'reaction.received' | 'referral.received' | 'analytics.synced' | 'post.external.created' | 'post.external.updated' | 'post.external.deleted' | 'review.new' | 'review.updated' | 'review.deleted' | 'review.restored' | 'lead.received' | 'blog.article.published' | 'blog.article.failed' | 'campaign.created' | 'campaign.updated' | 'campaign.status_changed' | 'ad_set.created' | 'ad_set.updated' | 'ad.created' | 'ad.updated' | 'whatsapp.template.status_updated' | 'whatsapp.account.status_updated' | 'whatsapp.account.quality_updated' | 'whatsapp.account.alert_received' | 'whatsapp.account.name_status_updated' | 'file.created' | 'file.updated' | 'file.deleted' | 'calendar.event.created' | 'calendar.event.updated' | 'calendar.event.deleted' | 'contact.updated' | 'contact.deleted' | 'contact.tag_added' | 'contact.tag_removed' | 'contact.field_changed' | 'sequence.enrolled' | 'sequence.exited' | 'job.succeeded' | 'job.failed' | 'automation.run.completed' | 'automation.run.exited' | 'automation.run.failed' | 'automation.run.clicked' | 'ad_change.staged' | 'ad_change.confirmed' | 'ad_change.failed'>;
         isActive?: boolean;
         customHeaders?: {
             [key: string]: string;
@@ -132127,7 +132609,7 @@ export type UpdateWebhookData = {
     body: {
         name?: string;
         url?: string;
-        events?: Array<'post.scheduled' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved' | 'account.connected' | 'account.disconnected' | 'account.recovered' | 'account.restricted' | 'account.rate_limited' | 'account.permissions_changed' | 'account.privacy_request' | 'account.ads.initial_sync_completed' | 'account.ads.sync_failed' | 'account.ads.sync_recovered' | 'message.received' | 'message.sent' | 'message.delivered' | 'message.read' | 'message.failed' | 'message.edited' | 'message.deleted' | 'conversation.started' | 'conversation.control_changed' | 'comment.received' | 'reaction.received' | 'referral.received' | 'analytics.synced' | 'post.external.created' | 'post.external.updated' | 'post.external.deleted' | 'review.new' | 'review.updated' | 'review.deleted' | 'review.restored' | 'lead.received' | 'blog.article.published' | 'blog.article.failed' | 'campaign.created' | 'campaign.updated' | 'campaign.status_changed' | 'ad_set.created' | 'ad_set.updated' | 'ad.created' | 'ad.updated' | 'whatsapp.template.status_updated' | 'whatsapp.account.status_updated' | 'whatsapp.account.quality_updated' | 'whatsapp.account.alert_received' | 'whatsapp.account.name_status_updated' | 'file.created' | 'file.updated' | 'file.deleted' | 'calendar.event.created' | 'calendar.event.updated' | 'calendar.event.deleted' | 'job.succeeded' | 'job.failed' | 'automation.run.completed' | 'automation.run.exited' | 'automation.run.failed' | 'automation.run.clicked' | 'ad_change.staged' | 'ad_change.confirmed' | 'ad_change.failed'>;
+        events?: Array<'post.scheduled' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved' | 'account.connected' | 'account.disconnected' | 'account.recovered' | 'account.restricted' | 'account.rate_limited' | 'account.permissions_changed' | 'account.privacy_request' | 'account.ads.initial_sync_completed' | 'account.ads.sync_failed' | 'account.ads.sync_recovered' | 'message.received' | 'message.sent' | 'message.delivered' | 'message.read' | 'message.failed' | 'message.edited' | 'message.deleted' | 'conversation.started' | 'conversation.control_changed' | 'comment.received' | 'reaction.received' | 'referral.received' | 'analytics.synced' | 'post.external.created' | 'post.external.updated' | 'post.external.deleted' | 'review.new' | 'review.updated' | 'review.deleted' | 'review.restored' | 'lead.received' | 'blog.article.published' | 'blog.article.failed' | 'campaign.created' | 'campaign.updated' | 'campaign.status_changed' | 'ad_set.created' | 'ad_set.updated' | 'ad.created' | 'ad.updated' | 'whatsapp.template.status_updated' | 'whatsapp.account.status_updated' | 'whatsapp.account.quality_updated' | 'whatsapp.account.alert_received' | 'whatsapp.account.name_status_updated' | 'file.created' | 'file.updated' | 'file.deleted' | 'calendar.event.created' | 'calendar.event.updated' | 'calendar.event.deleted' | 'contact.updated' | 'contact.deleted' | 'contact.tag_added' | 'contact.tag_removed' | 'contact.field_changed' | 'sequence.enrolled' | 'sequence.exited' | 'job.succeeded' | 'job.failed' | 'automation.run.completed' | 'automation.run.exited' | 'automation.run.failed' | 'automation.run.clicked' | 'ad_change.staged' | 'ad_change.confirmed' | 'ad_change.failed'>;
         isActive?: boolean;
         customHeaders?: {
             [key: string]: string;

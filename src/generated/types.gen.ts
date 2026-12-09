@@ -22014,7 +22014,9 @@ export type PlatformTarget = {
      *
      * The limits are the hourly posting velocity limit and, on a TikTok account connected through the TikTok for Business app, the daily cap of 15 videos and 15 photo posts.
      *
-     * A held post keeps status pending and its scheduledFor moves to that timestamp. It is not failed.
+     * The TikTok daily cap also gives the post's place in the account's queue, and the timestamp is its estimated publish time at 15 a day: "This post is queued (#<n> in this account's queue) and will publish automatically after <timestamp> (estimated)." It waits with no time limit.
+     *
+     * A held post keeps status pending and its scheduledFor moves to its next re-check. It is not failed.
      *
      * A failed payment that paused publishing also holds the post (pending, not failed), with a notice that it publishes once the payment method is updated:
      *
@@ -28162,7 +28164,7 @@ export type event7 = 'account.privacy_request';
 export type type36 = 'customer_data_request' | 'customer_redact' | 'shop_redact';
 
 /**
- * Webhook payload for account.rate_limited: a mailbox entered a sending cooldown.
+ * Webhook payload for account.rate_limited: a mailbox entered a sending cooldown, or (reason daily_cap on a TikTok account) the posts TikTok's daily cap queues run more than 2 days out and the last should publish by resetsAt.
  */
 export type WebhookPayloadAccountRateLimited = {
     id: string;
