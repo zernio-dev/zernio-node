@@ -5341,6 +5341,218 @@ export type AdChangeFailedWebhook = {
     dataTruncated?: true;
 };
 
+export type CampaignCreatedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'campaign.created';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        /**
+         * zernio: made through Zernio. platform: made outside it and found by the sync.
+         */
+        source: 'zernio' | 'platform';
+        object: Campaign | {
+            id: string;
+            type: 'campaign';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the campaign was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type CampaignUpdatedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'campaign.updated';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        /**
+         * zernio: made through Zernio. platform: made outside it and found by the sync.
+         */
+        source: 'zernio' | 'platform';
+        /**
+         * The fields that changed, never their values. Ignore values you do not know. A change found by the sync lists only name and status.
+         */
+        changes: Array<'name' | 'status' | 'budget' | 'bid' | 'schedule' | 'targeting' | 'creative' | 'settings'>;
+        object: Campaign | {
+            id: string;
+            type: 'campaign';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the campaign was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type CampaignStatusChangedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'campaign.status_changed';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        status: {
+            previous: string;
+            current: string;
+        };
+        reasons: {
+            previous: Array<string>;
+            current: Array<string>;
+        };
+        object: Campaign | {
+            id: string;
+            type: 'campaign';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the campaign was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type AdSetCreatedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'ad_set.created';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        /**
+         * zernio: made through Zernio. platform: made outside it and found by the sync.
+         */
+        source: 'zernio' | 'platform';
+        object: AdSet | {
+            id: string;
+            type: 'ad_set';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the ad_set was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type AdSetUpdatedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'ad_set.updated';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        /**
+         * zernio: made through Zernio. platform: made outside it and found by the sync.
+         */
+        source: 'zernio' | 'platform';
+        /**
+         * The fields that changed, never their values. Ignore values you do not know. A change found by the sync lists only name and status.
+         */
+        changes: Array<'name' | 'status' | 'budget' | 'bid' | 'schedule' | 'targeting' | 'creative' | 'settings'>;
+        object: AdSet | {
+            id: string;
+            type: 'ad_set';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the ad_set was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type AdCreatedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'ad.created';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        /**
+         * zernio: made through Zernio. platform: made outside it and found by the sync.
+         */
+        source: 'zernio' | 'platform';
+        object: Ad | {
+            id: string;
+            type: 'ad';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the ad was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type AdUpdatedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'ad.updated';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        /**
+         * zernio: made through Zernio. platform: made outside it and found by the sync.
+         */
+        source: 'zernio' | 'platform';
+        /**
+         * The fields that changed, never their values. Ignore values you do not know. A change found by the sync lists only name and status.
+         */
+        changes: Array<'name' | 'status' | 'budget' | 'bid' | 'schedule' | 'targeting' | 'creative' | 'settings'>;
+        object: Ad | {
+            id: string;
+            type: 'ad';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the ad was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
 export type LeadReceivedWebhook = {
     /**
      * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
@@ -48055,7 +48267,7 @@ export type ListAdAccountAdsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -66576,7 +66788,7 @@ export type ListAdAccountCampaignsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -67583,7 +67795,7 @@ export type GetAdMetricsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -68157,7 +68369,7 @@ export type GetAdSetMetricsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -68436,7 +68648,7 @@ export type GetAdAccountMetricsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -70627,7 +70839,7 @@ export type CreateTargetingPresetErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -70727,7 +70939,7 @@ export type DeleteTargetingPresetErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `audience_in_use`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `audience_in_use`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -70919,7 +71131,7 @@ export type UpdateTargetingPresetErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -77317,7 +77529,7 @@ export type ListAdAccountAlertsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -77432,7 +77644,7 @@ export type DismissAdAccountAlertErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -80663,7 +80875,7 @@ export type UpdateAdAccountAutomationControlsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -130535,7 +130747,7 @@ export type CreateWebhookData = {
     body: {
         name: string;
         url: string;
-        events: Array<'post.scheduled' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved' | 'account.connected' | 'account.disconnected' | 'account.recovered' | 'account.restricted' | 'account.rate_limited' | 'account.permissions_changed' | 'account.privacy_request' | 'account.ads.initial_sync_completed' | 'account.ads.sync_failed' | 'account.ads.sync_recovered' | 'message.received' | 'message.sent' | 'message.delivered' | 'message.read' | 'message.failed' | 'message.edited' | 'message.deleted' | 'conversation.started' | 'conversation.control_changed' | 'comment.received' | 'reaction.received' | 'referral.received' | 'analytics.synced' | 'post.external.created' | 'post.external.updated' | 'post.external.deleted' | 'review.new' | 'review.updated' | 'review.deleted' | 'review.restored' | 'lead.received' | 'blog.article.published' | 'blog.article.failed' | 'job.succeeded' | 'job.failed' | 'automation.run.completed' | 'automation.run.exited' | 'automation.run.failed' | 'automation.run.clicked' | 'ad_change.staged' | 'ad_change.confirmed' | 'ad_change.failed'>;
+        events: Array<'post.scheduled' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved' | 'account.connected' | 'account.disconnected' | 'account.recovered' | 'account.restricted' | 'account.rate_limited' | 'account.permissions_changed' | 'account.privacy_request' | 'account.ads.initial_sync_completed' | 'account.ads.sync_failed' | 'account.ads.sync_recovered' | 'message.received' | 'message.sent' | 'message.delivered' | 'message.read' | 'message.failed' | 'message.edited' | 'message.deleted' | 'conversation.started' | 'conversation.control_changed' | 'comment.received' | 'reaction.received' | 'referral.received' | 'analytics.synced' | 'post.external.created' | 'post.external.updated' | 'post.external.deleted' | 'review.new' | 'review.updated' | 'review.deleted' | 'review.restored' | 'lead.received' | 'blog.article.published' | 'blog.article.failed' | 'campaign.created' | 'campaign.updated' | 'campaign.status_changed' | 'ad_set.created' | 'ad_set.updated' | 'ad.created' | 'ad.updated' | 'job.succeeded' | 'job.failed' | 'automation.run.completed' | 'automation.run.exited' | 'automation.run.failed' | 'automation.run.clicked' | 'ad_change.staged' | 'ad_change.confirmed' | 'ad_change.failed'>;
         isActive?: boolean;
         customHeaders?: {
             [key: string]: string;
@@ -130808,7 +131020,7 @@ export type UpdateWebhookData = {
     body: {
         name?: string;
         url?: string;
-        events?: Array<'post.scheduled' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved' | 'account.connected' | 'account.disconnected' | 'account.recovered' | 'account.restricted' | 'account.rate_limited' | 'account.permissions_changed' | 'account.privacy_request' | 'account.ads.initial_sync_completed' | 'account.ads.sync_failed' | 'account.ads.sync_recovered' | 'message.received' | 'message.sent' | 'message.delivered' | 'message.read' | 'message.failed' | 'message.edited' | 'message.deleted' | 'conversation.started' | 'conversation.control_changed' | 'comment.received' | 'reaction.received' | 'referral.received' | 'analytics.synced' | 'post.external.created' | 'post.external.updated' | 'post.external.deleted' | 'review.new' | 'review.updated' | 'review.deleted' | 'review.restored' | 'lead.received' | 'blog.article.published' | 'blog.article.failed' | 'job.succeeded' | 'job.failed' | 'automation.run.completed' | 'automation.run.exited' | 'automation.run.failed' | 'automation.run.clicked' | 'ad_change.staged' | 'ad_change.confirmed' | 'ad_change.failed'>;
+        events?: Array<'post.scheduled' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved' | 'account.connected' | 'account.disconnected' | 'account.recovered' | 'account.restricted' | 'account.rate_limited' | 'account.permissions_changed' | 'account.privacy_request' | 'account.ads.initial_sync_completed' | 'account.ads.sync_failed' | 'account.ads.sync_recovered' | 'message.received' | 'message.sent' | 'message.delivered' | 'message.read' | 'message.failed' | 'message.edited' | 'message.deleted' | 'conversation.started' | 'conversation.control_changed' | 'comment.received' | 'reaction.received' | 'referral.received' | 'analytics.synced' | 'post.external.created' | 'post.external.updated' | 'post.external.deleted' | 'review.new' | 'review.updated' | 'review.deleted' | 'review.restored' | 'lead.received' | 'blog.article.published' | 'blog.article.failed' | 'campaign.created' | 'campaign.updated' | 'campaign.status_changed' | 'ad_set.created' | 'ad_set.updated' | 'ad.created' | 'ad.updated' | 'job.succeeded' | 'job.failed' | 'automation.run.completed' | 'automation.run.exited' | 'automation.run.failed' | 'automation.run.clicked' | 'ad_change.staged' | 'ad_change.confirmed' | 'ad_change.failed'>;
         isActive?: boolean;
         customHeaders?: {
             [key: string]: string;
@@ -140401,7 +140613,7 @@ export type DeleteForwardingRuleErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     409: _Error;
     /**
@@ -140960,7 +141172,7 @@ export type DeleteTrackingSiteErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     409: _Error;
     /**
@@ -141066,7 +141278,7 @@ export type GetTrackingSiteErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     409: _Error;
     /**
@@ -141194,7 +141406,7 @@ export type UpdateTrackingSiteErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     409: _Error;
     /**
@@ -141303,7 +141515,7 @@ export type RotateTrackingSiteKeyErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `account_parked`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     409: _Error;
     /**
@@ -141409,7 +141621,7 @@ export type GetTrackingSiteDnsSetupErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     409: _Error;
     /**
@@ -141515,7 +141727,7 @@ export type ListTrackingSiteRecentHitsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     409: _Error;
     /**
@@ -142027,7 +142239,7 @@ export type ListTrackingSiteSeenEventsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     409: _Error;
     /**
@@ -142135,7 +142347,7 @@ export type ListTrackingSiteAdClicksErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     409: _Error;
     /**
@@ -145180,7 +145392,7 @@ export type GetEventsOverviewErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     409: _Error;
     /**
@@ -145308,7 +145520,7 @@ export type GetEventsDailyErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     409: _Error;
     /**
@@ -147786,7 +147998,7 @@ export type ListTrackingCustomConversionsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -147925,7 +148137,7 @@ export type CreateTrackingCustomConversionErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -148050,7 +148262,7 @@ export type DeleteTrackingCustomConversionErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -148153,7 +148365,7 @@ export type GetTrackingCustomConversionErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -148277,7 +148489,7 @@ export type UpdateTrackingCustomConversionErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
