@@ -920,7 +920,9 @@ export type AdFields = {
          */
         videoUrl?: (string) | null;
         /**
-         * Meta ad creative id backing this ad, refreshed from Meta on every sync. Reusable via existingCreativeId on POST /v1/ads/create, and readable raw through GET /v1/ads/creatives/{creativeId}. Ads synced from Meta also carry it as the legacy `id` key.
+         * Meta ad creative id backing this ad. Set on create (POST /v1/ads/create and POST /v1/ads/boost) and refreshed from Meta on every sync.
+         *
+         * Reusable via existingCreativeId on POST /v1/ads/create, and readable raw through GET /v1/ads/creatives/{creativeId}. Ads synced from Meta also carry it as the legacy `id` key.
          */
         creativeId?: (string) | null;
         /**
