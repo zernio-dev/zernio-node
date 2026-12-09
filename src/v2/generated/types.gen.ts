@@ -17383,6 +17383,418 @@ export type MessageOutput = {
     metadata?: {};
 };
 
+export type CreatorCampaignBudgetExhaustedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'creator_campaign.budget_exhausted';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        object: CreatorCampaign | {
+            id: string;
+            type: 'creator_campaign';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the creator_campaign was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type CreatorCampaignClosedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'creator_campaign.closed';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        object: CreatorCampaign | {
+            id: string;
+            type: 'creator_campaign';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the creator_campaign was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type CampaignParticipantJoinedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'campaign_participant.joined';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        object: CreatorCampaignParticipant | {
+            id: string;
+            type: 'campaign_participant';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the campaign_participant was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type CampaignParticipantPendingWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'campaign_participant.pending';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        object: CreatorCampaignParticipant | {
+            id: string;
+            type: 'campaign_participant';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the campaign_participant was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type CampaignParticipantApprovedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'campaign_participant.approved';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        object: CreatorCampaignParticipant | {
+            id: string;
+            type: 'campaign_participant';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the campaign_participant was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type CampaignParticipantDeniedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'campaign_participant.denied';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        object: CreatorCampaignParticipant | {
+            id: string;
+            type: 'campaign_participant';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the campaign_participant was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type CampaignParticipantSuspendedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'campaign_participant.suspended';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        object: CreatorCampaignParticipant | {
+            id: string;
+            type: 'campaign_participant';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the campaign_participant was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type CampaignParticipantRemovedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'campaign_participant.removed';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        /**
+         * Only on the removal a move sends: the campaign the participant moved to. data.object is the participant there, with its status in that campaign.
+         */
+        movedToCampaignId?: string;
+        object: CreatorCampaignParticipant | {
+            id: string;
+            type: 'campaign_participant';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the campaign_participant was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type CampaignSubmissionReceivedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'campaign_submission.received';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        object: CreatorCampaignSubmission | {
+            id: string;
+            type: 'campaign_submission';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the campaign_submission was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type CampaignSubmissionFlaggedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'campaign_submission.flagged';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        object: CreatorCampaignSubmission | {
+            id: string;
+            type: 'campaign_submission';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the campaign_submission was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type CampaignSubmissionPendingReviewWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'campaign_submission.pending_review';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        object: CreatorCampaignSubmission | {
+            id: string;
+            type: 'campaign_submission';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the campaign_submission was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type CampaignSubmissionApprovedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'campaign_submission.approved';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        object: CreatorCampaignSubmission | {
+            id: string;
+            type: 'campaign_submission';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the campaign_submission was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type CampaignSubmissionRejectedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'campaign_submission.rejected';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        object: CreatorCampaignSubmission | {
+            id: string;
+            type: 'campaign_submission';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the campaign_submission was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type CampaignDraftSubmittedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'campaign_draft.submitted';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        object: CreatorCampaignDraft | {
+            id: string;
+            type: 'campaign_draft';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the campaign_draft was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type CampaignDraftApprovedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'campaign_draft.approved';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        object: CreatorCampaignDraft | {
+            id: string;
+            type: 'campaign_draft';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the campaign_draft was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type CampaignDraftRevisionRequestedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'campaign_draft.revision_requested';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        object: CreatorCampaignDraft | {
+            id: string;
+            type: 'campaign_draft';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the campaign_draft was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type CampaignDraftRejectedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'campaign_draft.rejected';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        object: CreatorCampaignDraft | {
+            id: string;
+            type: 'campaign_draft';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the campaign_draft was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
 export type CreatorCampaign = {
     id: string;
     profileId: string;
@@ -133935,7 +134347,7 @@ export type CreateWebhookData = {
     body: {
         name: string;
         url: string;
-        events: Array<'post.scheduled' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.pending_approval' | 'post.recycled' | 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved' | 'account.connected' | 'account.disconnected' | 'account.recovered' | 'account.restricted' | 'account.rate_limited' | 'account.permissions_changed' | 'account.privacy_request' | 'account.ads.initial_sync_completed' | 'account.ads.sync_failed' | 'account.ads.sync_recovered' | 'message.received' | 'message.sent' | 'message.delivered' | 'message.read' | 'message.failed' | 'message.edited' | 'message.deleted' | 'message.played' | 'message.held' | 'conversation.started' | 'conversation.control_changed' | 'comment.received' | 'reaction.received' | 'referral.received' | 'mention.received' | 'analytics.synced' | 'post.external.created' | 'post.external.updated' | 'post.external.deleted' | 'review.new' | 'review.updated' | 'review.deleted' | 'review.restored' | 'lead.received' | 'blog.article.published' | 'blog.article.failed' | 'campaign.created' | 'campaign.updated' | 'campaign.status_changed' | 'ad_set.created' | 'ad_set.updated' | 'ad.created' | 'ad.updated' | 'ad.review.approved' | 'ad.review.rejected' | 'ad.delivery_issue' | 'campaign.budget.depleted' | 'ad.video.processed' | 'whatsapp.template.status_updated' | 'whatsapp.account.status_updated' | 'whatsapp.account.quality_updated' | 'whatsapp.account.alert_received' | 'whatsapp.account.name_status_updated' | 'file.created' | 'file.updated' | 'file.deleted' | 'calendar.event.created' | 'calendar.event.updated' | 'calendar.event.deleted' | 'contact.updated' | 'contact.deleted' | 'contact.tag_added' | 'contact.tag_removed' | 'contact.field_changed' | 'sequence.enrolled' | 'sequence.exited' | 'call.received' | 'call.ended' | 'call.failed' | 'call.transcript_segment' | 'call.recording_ready' | 'email.sent' | 'email.updated' | 'email.deleted' | 'email.send_failed' | 'workflow.run.started' | 'workflow.run.completed' | 'workflow.run.failed' | 'automation.alert.opened' | 'automation.alert.escalated' | 'automation.alert.resolved' | 'job.succeeded' | 'job.failed' | 'automation.run.completed' | 'automation.run.exited' | 'automation.run.failed' | 'automation.run.clicked' | 'ad_change.staged' | 'ad_change.confirmed' | 'ad_change.failed'>;
+        events: Array<'post.scheduled' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.pending_approval' | 'post.recycled' | 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved' | 'account.connected' | 'account.disconnected' | 'account.recovered' | 'account.restricted' | 'account.rate_limited' | 'account.permissions_changed' | 'account.privacy_request' | 'account.ads.initial_sync_completed' | 'account.ads.sync_failed' | 'account.ads.sync_recovered' | 'message.received' | 'message.sent' | 'message.delivered' | 'message.read' | 'message.failed' | 'message.edited' | 'message.deleted' | 'message.played' | 'message.held' | 'conversation.started' | 'conversation.control_changed' | 'comment.received' | 'reaction.received' | 'referral.received' | 'mention.received' | 'analytics.synced' | 'post.external.created' | 'post.external.updated' | 'post.external.deleted' | 'review.new' | 'review.updated' | 'review.deleted' | 'review.restored' | 'lead.received' | 'blog.article.published' | 'blog.article.failed' | 'campaign.created' | 'campaign.updated' | 'campaign.status_changed' | 'ad_set.created' | 'ad_set.updated' | 'ad.created' | 'ad.updated' | 'ad.review.approved' | 'ad.review.rejected' | 'ad.delivery_issue' | 'campaign.budget.depleted' | 'ad.video.processed' | 'whatsapp.template.status_updated' | 'whatsapp.account.status_updated' | 'whatsapp.account.quality_updated' | 'whatsapp.account.alert_received' | 'whatsapp.account.name_status_updated' | 'file.created' | 'file.updated' | 'file.deleted' | 'calendar.event.created' | 'calendar.event.updated' | 'calendar.event.deleted' | 'contact.updated' | 'contact.deleted' | 'contact.tag_added' | 'contact.tag_removed' | 'contact.field_changed' | 'sequence.enrolled' | 'sequence.exited' | 'call.received' | 'call.ended' | 'call.failed' | 'call.transcript_segment' | 'call.recording_ready' | 'email.sent' | 'email.updated' | 'email.deleted' | 'email.send_failed' | 'workflow.run.started' | 'workflow.run.completed' | 'workflow.run.failed' | 'automation.alert.opened' | 'automation.alert.escalated' | 'automation.alert.resolved' | 'creator_campaign.budget_exhausted' | 'creator_campaign.closed' | 'campaign_participant.joined' | 'campaign_participant.pending' | 'campaign_participant.approved' | 'campaign_participant.denied' | 'campaign_participant.suspended' | 'campaign_participant.removed' | 'campaign_submission.received' | 'campaign_submission.flagged' | 'campaign_submission.pending_review' | 'campaign_submission.approved' | 'campaign_submission.rejected' | 'campaign_draft.submitted' | 'campaign_draft.approved' | 'campaign_draft.revision_requested' | 'campaign_draft.rejected' | 'job.succeeded' | 'job.failed' | 'automation.run.completed' | 'automation.run.exited' | 'automation.run.failed' | 'automation.run.clicked' | 'ad_change.staged' | 'ad_change.confirmed' | 'ad_change.failed'>;
         isActive?: boolean;
         customHeaders?: {
             [key: string]: string;
@@ -134208,7 +134620,7 @@ export type UpdateWebhookData = {
     body: {
         name?: string;
         url?: string;
-        events?: Array<'post.scheduled' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.pending_approval' | 'post.recycled' | 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved' | 'account.connected' | 'account.disconnected' | 'account.recovered' | 'account.restricted' | 'account.rate_limited' | 'account.permissions_changed' | 'account.privacy_request' | 'account.ads.initial_sync_completed' | 'account.ads.sync_failed' | 'account.ads.sync_recovered' | 'message.received' | 'message.sent' | 'message.delivered' | 'message.read' | 'message.failed' | 'message.edited' | 'message.deleted' | 'message.played' | 'message.held' | 'conversation.started' | 'conversation.control_changed' | 'comment.received' | 'reaction.received' | 'referral.received' | 'mention.received' | 'analytics.synced' | 'post.external.created' | 'post.external.updated' | 'post.external.deleted' | 'review.new' | 'review.updated' | 'review.deleted' | 'review.restored' | 'lead.received' | 'blog.article.published' | 'blog.article.failed' | 'campaign.created' | 'campaign.updated' | 'campaign.status_changed' | 'ad_set.created' | 'ad_set.updated' | 'ad.created' | 'ad.updated' | 'ad.review.approved' | 'ad.review.rejected' | 'ad.delivery_issue' | 'campaign.budget.depleted' | 'ad.video.processed' | 'whatsapp.template.status_updated' | 'whatsapp.account.status_updated' | 'whatsapp.account.quality_updated' | 'whatsapp.account.alert_received' | 'whatsapp.account.name_status_updated' | 'file.created' | 'file.updated' | 'file.deleted' | 'calendar.event.created' | 'calendar.event.updated' | 'calendar.event.deleted' | 'contact.updated' | 'contact.deleted' | 'contact.tag_added' | 'contact.tag_removed' | 'contact.field_changed' | 'sequence.enrolled' | 'sequence.exited' | 'call.received' | 'call.ended' | 'call.failed' | 'call.transcript_segment' | 'call.recording_ready' | 'email.sent' | 'email.updated' | 'email.deleted' | 'email.send_failed' | 'workflow.run.started' | 'workflow.run.completed' | 'workflow.run.failed' | 'automation.alert.opened' | 'automation.alert.escalated' | 'automation.alert.resolved' | 'job.succeeded' | 'job.failed' | 'automation.run.completed' | 'automation.run.exited' | 'automation.run.failed' | 'automation.run.clicked' | 'ad_change.staged' | 'ad_change.confirmed' | 'ad_change.failed'>;
+        events?: Array<'post.scheduled' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.pending_approval' | 'post.recycled' | 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved' | 'account.connected' | 'account.disconnected' | 'account.recovered' | 'account.restricted' | 'account.rate_limited' | 'account.permissions_changed' | 'account.privacy_request' | 'account.ads.initial_sync_completed' | 'account.ads.sync_failed' | 'account.ads.sync_recovered' | 'message.received' | 'message.sent' | 'message.delivered' | 'message.read' | 'message.failed' | 'message.edited' | 'message.deleted' | 'message.played' | 'message.held' | 'conversation.started' | 'conversation.control_changed' | 'comment.received' | 'reaction.received' | 'referral.received' | 'mention.received' | 'analytics.synced' | 'post.external.created' | 'post.external.updated' | 'post.external.deleted' | 'review.new' | 'review.updated' | 'review.deleted' | 'review.restored' | 'lead.received' | 'blog.article.published' | 'blog.article.failed' | 'campaign.created' | 'campaign.updated' | 'campaign.status_changed' | 'ad_set.created' | 'ad_set.updated' | 'ad.created' | 'ad.updated' | 'ad.review.approved' | 'ad.review.rejected' | 'ad.delivery_issue' | 'campaign.budget.depleted' | 'ad.video.processed' | 'whatsapp.template.status_updated' | 'whatsapp.account.status_updated' | 'whatsapp.account.quality_updated' | 'whatsapp.account.alert_received' | 'whatsapp.account.name_status_updated' | 'file.created' | 'file.updated' | 'file.deleted' | 'calendar.event.created' | 'calendar.event.updated' | 'calendar.event.deleted' | 'contact.updated' | 'contact.deleted' | 'contact.tag_added' | 'contact.tag_removed' | 'contact.field_changed' | 'sequence.enrolled' | 'sequence.exited' | 'call.received' | 'call.ended' | 'call.failed' | 'call.transcript_segment' | 'call.recording_ready' | 'email.sent' | 'email.updated' | 'email.deleted' | 'email.send_failed' | 'workflow.run.started' | 'workflow.run.completed' | 'workflow.run.failed' | 'automation.alert.opened' | 'automation.alert.escalated' | 'automation.alert.resolved' | 'creator_campaign.budget_exhausted' | 'creator_campaign.closed' | 'campaign_participant.joined' | 'campaign_participant.pending' | 'campaign_participant.approved' | 'campaign_participant.denied' | 'campaign_participant.suspended' | 'campaign_participant.removed' | 'campaign_submission.received' | 'campaign_submission.flagged' | 'campaign_submission.pending_review' | 'campaign_submission.approved' | 'campaign_submission.rejected' | 'campaign_draft.submitted' | 'campaign_draft.approved' | 'campaign_draft.revision_requested' | 'campaign_draft.rejected' | 'job.succeeded' | 'job.failed' | 'automation.run.completed' | 'automation.run.exited' | 'automation.run.failed' | 'automation.run.clicked' | 'ad_change.staged' | 'ad_change.confirmed' | 'ad_change.failed'>;
         isActive?: boolean;
         customHeaders?: {
             [key: string]: string;
