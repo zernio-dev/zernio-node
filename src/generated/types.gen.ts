@@ -21137,11 +21137,11 @@ export type OAuthClientRegistration = {
      */
     logo_uri?: string;
     /**
-     * Shown once. Authenticates DELETE on registration_client_uri (RFC 7592).
+     * Shown once. Authenticates DELETE on registration_client_uri (RFC 7592). Absent on a shared client.
      */
     registration_access_token?: string;
     /**
-     * https://zernio.com/api/oauth/register/{client_id}.
+     * https://zernio.com/api/oauth/register/{client_id}. Absent on a shared client.
      */
     registration_client_uri?: string;
 };
