@@ -5902,6 +5902,2395 @@ export type AdMessagingJob = {
     }>;
 };
 
+export type CampaignListItem = {
+    /**
+     * The Zernio campaign id that GET /campaigns/{campaignId} takes.
+     */
+    id: string;
+    platformCampaignId: string;
+    platform: string;
+    campaignName: string;
+    status: string;
+    adCount: number;
+    adSetCount: number;
+    currency?: string | null;
+    /**
+     * Meta only: the special ad categories the campaign declares (for example ["HOUSING"]), as the sync last read them from Meta, or from the ad that created it before the first sync. Absent when none is declared.
+     */
+    specialAdCategories?: Array<string>;
+    /**
+     * Spend and delivery over fromDate to toDate, money in the ad account currency. Absent with includeMetrics=false.
+     */
+    metrics?: {
+        spend: number;
+        impressions: number;
+        /**
+         * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+         */
+        reach: number;
+        clicks: number;
+        engagement: number;
+        ctr: number;
+        cpc: number;
+        cpm: number;
+        conversions: number;
+        allConversions: number;
+        costPerConversion: number;
+        actions: {
+            [key: string]: number;
+        };
+        actionValues: {
+            [key: string]: number;
+        };
+        purchaseValue: number;
+        roas: number;
+        costPerAction: {
+            [key: string]: number;
+        };
+        outboundClicks: number;
+        outboundClicksCtr: number;
+        inlineLinkClicks: number;
+        inlineLinkClickCtr: number;
+        uniqueClicks: number;
+        uniqueCtr: number;
+        funnel: {
+            [key: string]: number;
+        };
+        engagementBreakdown: {
+            [key: string]: number;
+        };
+        videoPlayActions: number;
+        video30SecWatchedActions: number;
+        videoThruplayWatchedActions: number;
+        videoP25WatchedActions: number;
+        videoP50WatchedActions: number;
+        videoP75WatchedActions: number;
+        videoP95WatchedActions: number;
+        videoP100WatchedActions: number;
+        videoAvgTimeWatchedActions: number;
+        video2SecWatchedActions: number;
+        video6SecWatchedActions: number;
+        video6SecFocusedViews: number;
+        costPerThruplay: number;
+    };
+    /**
+     * Spend and delivery over fromDate to toDate, money in the ad account currency.
+     */
+    previousMetrics?: {
+        spend: number;
+        impressions: number;
+        /**
+         * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+         */
+        reach: number;
+        clicks: number;
+        engagement: number;
+        ctr: number;
+        cpc: number;
+        cpm: number;
+        conversions: number;
+        allConversions: number;
+        costPerConversion: number;
+        actions: {
+            [key: string]: number;
+        };
+        actionValues: {
+            [key: string]: number;
+        };
+        purchaseValue: number;
+        roas: number;
+        costPerAction: {
+            [key: string]: number;
+        };
+        outboundClicks: number;
+        outboundClicksCtr: number;
+        inlineLinkClicks: number;
+        inlineLinkClickCtr: number;
+        uniqueClicks: number;
+        uniqueCtr: number;
+        funnel: {
+            [key: string]: number;
+        };
+        engagementBreakdown: {
+            [key: string]: number;
+        };
+        videoPlayActions: number;
+        video30SecWatchedActions: number;
+        videoThruplayWatchedActions: number;
+        videoP25WatchedActions: number;
+        videoP50WatchedActions: number;
+        videoP75WatchedActions: number;
+        videoP95WatchedActions: number;
+        videoP100WatchedActions: number;
+        videoAvgTimeWatchedActions: number;
+        video2SecWatchedActions: number;
+        video6SecWatchedActions: number;
+        video6SecFocusedViews: number;
+        costPerThruplay: number;
+    };
+    /**
+     * With granularity=day: one point per day.
+     */
+    daily?: Array<{
+        spend: number;
+        impressions: number;
+        /**
+         * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+         */
+        reach: number;
+        clicks: number;
+        engagement: number;
+        ctr: number;
+        cpc: number;
+        cpm: number;
+        conversions: number;
+        allConversions: number;
+        costPerConversion: number;
+        actions: {
+            [key: string]: number;
+        };
+        actionValues: {
+            [key: string]: number;
+        };
+        purchaseValue: number;
+        roas: number;
+        costPerAction: {
+            [key: string]: number;
+        };
+        outboundClicks: number;
+        outboundClicksCtr?: number;
+        inlineLinkClicks: number;
+        inlineLinkClickCtr?: number;
+        uniqueClicks: number;
+        uniqueCtr?: number;
+        funnel: {
+            [key: string]: number;
+        };
+        engagementBreakdown: {
+            [key: string]: number;
+        };
+        videoPlayActions: number;
+        video30SecWatchedActions: number;
+        videoThruplayWatchedActions: number;
+        videoP25WatchedActions: number;
+        videoP50WatchedActions: number;
+        videoP75WatchedActions: number;
+        videoP95WatchedActions: number;
+        videoP100WatchedActions: number;
+        videoAvgTimeWatchedActions?: number;
+        video2SecWatchedActions: number;
+        video6SecWatchedActions: number;
+        video6SecFocusedViews: number;
+        costPerThruplay: number;
+        date: string;
+        qualityRanking?: string;
+        engagementRateRanking?: string;
+        conversionRateRanking?: string;
+    }>;
+    /**
+     * With include=adSets or include=ads.
+     */
+    adSets?: Array<{
+        /**
+         * The Zernio ad set id that GET /ad-sets/{adSetId} takes. Null when Zernio stores the ads of this ad set but no ad set row for them.
+         */
+        id: string | null;
+        platformAdSetId: string;
+        adSetName: string;
+        status: string;
+        adCount: number;
+        /**
+         * Spend and delivery over fromDate to toDate, money in the ad account currency.
+         */
+        metrics: {
+            spend: number;
+            impressions: number;
+            /**
+             * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+             */
+            reach: number;
+            clicks: number;
+            engagement: number;
+            ctr: number;
+            cpc: number;
+            cpm: number;
+            conversions: number;
+            allConversions: number;
+            costPerConversion: number;
+            actions: {
+                [key: string]: number;
+            };
+            actionValues: {
+                [key: string]: number;
+            };
+            purchaseValue: number;
+            roas: number;
+            costPerAction: {
+                [key: string]: number;
+            };
+            outboundClicks: number;
+            outboundClicksCtr: number;
+            inlineLinkClicks: number;
+            inlineLinkClickCtr: number;
+            uniqueClicks: number;
+            uniqueCtr: number;
+            funnel: {
+                [key: string]: number;
+            };
+            engagementBreakdown: {
+                [key: string]: number;
+            };
+            videoPlayActions: number;
+            video30SecWatchedActions: number;
+            videoThruplayWatchedActions: number;
+            videoP25WatchedActions: number;
+            videoP50WatchedActions: number;
+            videoP75WatchedActions: number;
+            videoP95WatchedActions: number;
+            videoP100WatchedActions: number;
+            videoAvgTimeWatchedActions: number;
+            video2SecWatchedActions: number;
+            video6SecWatchedActions: number;
+            video6SecFocusedViews: number;
+            costPerThruplay: number;
+        };
+        /**
+         * Spend and delivery over fromDate to toDate, money in the ad account currency.
+         */
+        previousMetrics?: {
+            spend: number;
+            impressions: number;
+            /**
+             * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+             */
+            reach: number;
+            clicks: number;
+            engagement: number;
+            ctr: number;
+            cpc: number;
+            cpm: number;
+            conversions: number;
+            allConversions: number;
+            costPerConversion: number;
+            actions: {
+                [key: string]: number;
+            };
+            actionValues: {
+                [key: string]: number;
+            };
+            purchaseValue: number;
+            roas: number;
+            costPerAction: {
+                [key: string]: number;
+            };
+            outboundClicks: number;
+            outboundClicksCtr: number;
+            inlineLinkClicks: number;
+            inlineLinkClickCtr: number;
+            uniqueClicks: number;
+            uniqueCtr: number;
+            funnel: {
+                [key: string]: number;
+            };
+            engagementBreakdown: {
+                [key: string]: number;
+            };
+            videoPlayActions: number;
+            video30SecWatchedActions: number;
+            videoThruplayWatchedActions: number;
+            videoP25WatchedActions: number;
+            videoP50WatchedActions: number;
+            videoP75WatchedActions: number;
+            videoP95WatchedActions: number;
+            videoP100WatchedActions: number;
+            videoAvgTimeWatchedActions: number;
+            video2SecWatchedActions: number;
+            video6SecWatchedActions: number;
+            video6SecFocusedViews: number;
+            costPerThruplay: number;
+        };
+        /**
+         * With granularity=day: one point per day.
+         */
+        daily?: Array<{
+            spend: number;
+            impressions: number;
+            /**
+             * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+             */
+            reach: number;
+            clicks: number;
+            engagement: number;
+            ctr: number;
+            cpc: number;
+            cpm: number;
+            conversions: number;
+            allConversions: number;
+            costPerConversion: number;
+            actions: {
+                [key: string]: number;
+            };
+            actionValues: {
+                [key: string]: number;
+            };
+            purchaseValue: number;
+            roas: number;
+            costPerAction: {
+                [key: string]: number;
+            };
+            outboundClicks: number;
+            outboundClicksCtr?: number;
+            inlineLinkClicks: number;
+            inlineLinkClickCtr?: number;
+            uniqueClicks: number;
+            uniqueCtr?: number;
+            funnel: {
+                [key: string]: number;
+            };
+            engagementBreakdown: {
+                [key: string]: number;
+            };
+            videoPlayActions: number;
+            video30SecWatchedActions: number;
+            videoThruplayWatchedActions: number;
+            videoP25WatchedActions: number;
+            videoP50WatchedActions: number;
+            videoP75WatchedActions: number;
+            videoP95WatchedActions: number;
+            videoP100WatchedActions: number;
+            videoAvgTimeWatchedActions?: number;
+            video2SecWatchedActions: number;
+            video6SecWatchedActions: number;
+            video6SecFocusedViews: number;
+            costPerThruplay: number;
+            date: string;
+            qualityRanking?: string;
+            engagementRateRanking?: string;
+            conversionRateRanking?: string;
+        }>;
+        /**
+         * With include=ads: up to 100 ads per ad set, highest spend first.
+         */
+        ads?: Array<{
+            id: string;
+            name: string;
+            platform: string;
+            status: string;
+            platformAdId?: string | null;
+            thumbnailUrl: string | null;
+            creativeType: string | null;
+            platformCreativeType?: string;
+            /**
+             * With include=creative: the whole stored creative.
+             */
+            creative?: {};
+            /**
+             * Spend and delivery over fromDate to toDate, money in the ad account currency.
+             */
+            metrics: {
+                spend: number;
+                impressions: number;
+                /**
+                 * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+                 */
+                reach: number;
+                clicks: number;
+                engagement: number;
+                ctr: number;
+                cpc: number;
+                cpm: number;
+                conversions: number;
+                allConversions: number;
+                costPerConversion: number;
+                actions: {
+                    [key: string]: number;
+                };
+                actionValues: {
+                    [key: string]: number;
+                };
+                purchaseValue: number;
+                roas: number;
+                costPerAction: {
+                    [key: string]: number;
+                };
+                outboundClicks: number;
+                outboundClicksCtr: number;
+                inlineLinkClicks: number;
+                inlineLinkClickCtr: number;
+                uniqueClicks: number;
+                uniqueCtr: number;
+                funnel: {
+                    [key: string]: number;
+                };
+                engagementBreakdown: {
+                    [key: string]: number;
+                };
+                videoPlayActions: number;
+                video30SecWatchedActions: number;
+                videoThruplayWatchedActions: number;
+                videoP25WatchedActions: number;
+                videoP50WatchedActions: number;
+                videoP75WatchedActions: number;
+                videoP95WatchedActions: number;
+                videoP100WatchedActions: number;
+                videoAvgTimeWatchedActions: number;
+                video2SecWatchedActions: number;
+                video6SecWatchedActions: number;
+                video6SecFocusedViews: number;
+                costPerThruplay: number;
+            };
+            /**
+             * Spend and delivery over fromDate to toDate, money in the ad account currency.
+             */
+            previousMetrics?: {
+                spend: number;
+                impressions: number;
+                /**
+                 * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+                 */
+                reach: number;
+                clicks: number;
+                engagement: number;
+                ctr: number;
+                cpc: number;
+                cpm: number;
+                conversions: number;
+                allConversions: number;
+                costPerConversion: number;
+                actions: {
+                    [key: string]: number;
+                };
+                actionValues: {
+                    [key: string]: number;
+                };
+                purchaseValue: number;
+                roas: number;
+                costPerAction: {
+                    [key: string]: number;
+                };
+                outboundClicks: number;
+                outboundClicksCtr: number;
+                inlineLinkClicks: number;
+                inlineLinkClickCtr: number;
+                uniqueClicks: number;
+                uniqueCtr: number;
+                funnel: {
+                    [key: string]: number;
+                };
+                engagementBreakdown: {
+                    [key: string]: number;
+                };
+                videoPlayActions: number;
+                video30SecWatchedActions: number;
+                videoThruplayWatchedActions: number;
+                videoP25WatchedActions: number;
+                videoP50WatchedActions: number;
+                videoP75WatchedActions: number;
+                videoP95WatchedActions: number;
+                videoP100WatchedActions: number;
+                videoAvgTimeWatchedActions: number;
+                video2SecWatchedActions: number;
+                video6SecWatchedActions: number;
+                video6SecFocusedViews: number;
+                costPerThruplay: number;
+            };
+            /**
+             * With granularity=day: one point per day.
+             */
+            daily?: Array<{
+                spend: number;
+                impressions: number;
+                /**
+                 * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+                 */
+                reach: number;
+                clicks: number;
+                engagement: number;
+                ctr: number;
+                cpc: number;
+                cpm: number;
+                conversions: number;
+                allConversions: number;
+                costPerConversion: number;
+                actions: {
+                    [key: string]: number;
+                };
+                actionValues: {
+                    [key: string]: number;
+                };
+                purchaseValue: number;
+                roas: number;
+                costPerAction: {
+                    [key: string]: number;
+                };
+                outboundClicks: number;
+                outboundClicksCtr?: number;
+                inlineLinkClicks: number;
+                inlineLinkClickCtr?: number;
+                uniqueClicks: number;
+                uniqueCtr?: number;
+                funnel: {
+                    [key: string]: number;
+                };
+                engagementBreakdown: {
+                    [key: string]: number;
+                };
+                videoPlayActions: number;
+                video30SecWatchedActions: number;
+                videoThruplayWatchedActions: number;
+                videoP25WatchedActions: number;
+                videoP50WatchedActions: number;
+                videoP75WatchedActions: number;
+                videoP95WatchedActions: number;
+                videoP100WatchedActions: number;
+                videoAvgTimeWatchedActions?: number;
+                video2SecWatchedActions: number;
+                video6SecWatchedActions: number;
+                video6SecFocusedViews: number;
+                costPerThruplay: number;
+                date: string;
+                qualityRanking?: string;
+                engagementRateRanking?: string;
+                conversionRateRanking?: string;
+            }>;
+            [key: string]: unknown | string | (string | null) | (string | null) | (string | null) | {} | {
+                spend: number;
+                impressions: number;
+                /**
+                 * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+                 */
+                reach: number;
+                clicks: number;
+                engagement: number;
+                ctr: number;
+                cpc: number;
+                cpm: number;
+                conversions: number;
+                allConversions: number;
+                costPerConversion: number;
+                actions: {
+                    [key: string]: number;
+                };
+                actionValues: {
+                    [key: string]: number;
+                };
+                purchaseValue: number;
+                roas: number;
+                costPerAction: {
+                    [key: string]: number;
+                };
+                outboundClicks: number;
+                outboundClicksCtr: number;
+                inlineLinkClicks: number;
+                inlineLinkClickCtr: number;
+                uniqueClicks: number;
+                uniqueCtr: number;
+                funnel: {
+                    [key: string]: number;
+                };
+                engagementBreakdown: {
+                    [key: string]: number;
+                };
+                videoPlayActions: number;
+                video30SecWatchedActions: number;
+                videoThruplayWatchedActions: number;
+                videoP25WatchedActions: number;
+                videoP50WatchedActions: number;
+                videoP75WatchedActions: number;
+                videoP95WatchedActions: number;
+                videoP100WatchedActions: number;
+                videoAvgTimeWatchedActions: number;
+                video2SecWatchedActions: number;
+                video6SecWatchedActions: number;
+                video6SecFocusedViews: number;
+                costPerThruplay: number;
+            } | {
+                spend: number;
+                impressions: number;
+                /**
+                 * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+                 */
+                reach: number;
+                clicks: number;
+                engagement: number;
+                ctr: number;
+                cpc: number;
+                cpm: number;
+                conversions: number;
+                allConversions: number;
+                costPerConversion: number;
+                actions: {
+                    [key: string]: number;
+                };
+                actionValues: {
+                    [key: string]: number;
+                };
+                purchaseValue: number;
+                roas: number;
+                costPerAction: {
+                    [key: string]: number;
+                };
+                outboundClicks: number;
+                outboundClicksCtr: number;
+                inlineLinkClicks: number;
+                inlineLinkClickCtr: number;
+                uniqueClicks: number;
+                uniqueCtr: number;
+                funnel: {
+                    [key: string]: number;
+                };
+                engagementBreakdown: {
+                    [key: string]: number;
+                };
+                videoPlayActions: number;
+                video30SecWatchedActions: number;
+                videoThruplayWatchedActions: number;
+                videoP25WatchedActions: number;
+                videoP50WatchedActions: number;
+                videoP75WatchedActions: number;
+                videoP95WatchedActions: number;
+                videoP100WatchedActions: number;
+                videoAvgTimeWatchedActions: number;
+                video2SecWatchedActions: number;
+                video6SecWatchedActions: number;
+                video6SecFocusedViews: number;
+                costPerThruplay: number;
+            } | Array<{
+                spend: number;
+                impressions: number;
+                /**
+                 * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+                 */
+                reach: number;
+                clicks: number;
+                engagement: number;
+                ctr: number;
+                cpc: number;
+                cpm: number;
+                conversions: number;
+                allConversions: number;
+                costPerConversion: number;
+                actions: {
+                    [key: string]: number;
+                };
+                actionValues: {
+                    [key: string]: number;
+                };
+                purchaseValue: number;
+                roas: number;
+                costPerAction: {
+                    [key: string]: number;
+                };
+                outboundClicks: number;
+                outboundClicksCtr?: number;
+                inlineLinkClicks: number;
+                inlineLinkClickCtr?: number;
+                uniqueClicks: number;
+                uniqueCtr?: number;
+                funnel: {
+                    [key: string]: number;
+                };
+                engagementBreakdown: {
+                    [key: string]: number;
+                };
+                videoPlayActions: number;
+                video30SecWatchedActions: number;
+                videoThruplayWatchedActions: number;
+                videoP25WatchedActions: number;
+                videoP50WatchedActions: number;
+                videoP75WatchedActions: number;
+                videoP95WatchedActions: number;
+                videoP100WatchedActions: number;
+                videoAvgTimeWatchedActions?: number;
+                video2SecWatchedActions: number;
+                video6SecWatchedActions: number;
+                video6SecFocusedViews: number;
+                costPerThruplay: number;
+                date: string;
+                qualityRanking?: string;
+                engagementRateRanking?: string;
+                conversionRateRanking?: string;
+            }> | undefined;
+        }>;
+        [key: string]: unknown | (string | null) | string | number | {
+            spend: number;
+            impressions: number;
+            /**
+             * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+             */
+            reach: number;
+            clicks: number;
+            engagement: number;
+            ctr: number;
+            cpc: number;
+            cpm: number;
+            conversions: number;
+            allConversions: number;
+            costPerConversion: number;
+            actions: {
+                [key: string]: number;
+            };
+            actionValues: {
+                [key: string]: number;
+            };
+            purchaseValue: number;
+            roas: number;
+            costPerAction: {
+                [key: string]: number;
+            };
+            outboundClicks: number;
+            outboundClicksCtr: number;
+            inlineLinkClicks: number;
+            inlineLinkClickCtr: number;
+            uniqueClicks: number;
+            uniqueCtr: number;
+            funnel: {
+                [key: string]: number;
+            };
+            engagementBreakdown: {
+                [key: string]: number;
+            };
+            videoPlayActions: number;
+            video30SecWatchedActions: number;
+            videoThruplayWatchedActions: number;
+            videoP25WatchedActions: number;
+            videoP50WatchedActions: number;
+            videoP75WatchedActions: number;
+            videoP95WatchedActions: number;
+            videoP100WatchedActions: number;
+            videoAvgTimeWatchedActions: number;
+            video2SecWatchedActions: number;
+            video6SecWatchedActions: number;
+            video6SecFocusedViews: number;
+            costPerThruplay: number;
+        } | {
+            spend: number;
+            impressions: number;
+            /**
+             * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+             */
+            reach: number;
+            clicks: number;
+            engagement: number;
+            ctr: number;
+            cpc: number;
+            cpm: number;
+            conversions: number;
+            allConversions: number;
+            costPerConversion: number;
+            actions: {
+                [key: string]: number;
+            };
+            actionValues: {
+                [key: string]: number;
+            };
+            purchaseValue: number;
+            roas: number;
+            costPerAction: {
+                [key: string]: number;
+            };
+            outboundClicks: number;
+            outboundClicksCtr: number;
+            inlineLinkClicks: number;
+            inlineLinkClickCtr: number;
+            uniqueClicks: number;
+            uniqueCtr: number;
+            funnel: {
+                [key: string]: number;
+            };
+            engagementBreakdown: {
+                [key: string]: number;
+            };
+            videoPlayActions: number;
+            video30SecWatchedActions: number;
+            videoThruplayWatchedActions: number;
+            videoP25WatchedActions: number;
+            videoP50WatchedActions: number;
+            videoP75WatchedActions: number;
+            videoP95WatchedActions: number;
+            videoP100WatchedActions: number;
+            videoAvgTimeWatchedActions: number;
+            video2SecWatchedActions: number;
+            video6SecWatchedActions: number;
+            video6SecFocusedViews: number;
+            costPerThruplay: number;
+        } | Array<{
+            spend: number;
+            impressions: number;
+            /**
+             * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+             */
+            reach: number;
+            clicks: number;
+            engagement: number;
+            ctr: number;
+            cpc: number;
+            cpm: number;
+            conversions: number;
+            allConversions: number;
+            costPerConversion: number;
+            actions: {
+                [key: string]: number;
+            };
+            actionValues: {
+                [key: string]: number;
+            };
+            purchaseValue: number;
+            roas: number;
+            costPerAction: {
+                [key: string]: number;
+            };
+            outboundClicks: number;
+            outboundClicksCtr?: number;
+            inlineLinkClicks: number;
+            inlineLinkClickCtr?: number;
+            uniqueClicks: number;
+            uniqueCtr?: number;
+            funnel: {
+                [key: string]: number;
+            };
+            engagementBreakdown: {
+                [key: string]: number;
+            };
+            videoPlayActions: number;
+            video30SecWatchedActions: number;
+            videoThruplayWatchedActions: number;
+            videoP25WatchedActions: number;
+            videoP50WatchedActions: number;
+            videoP75WatchedActions: number;
+            videoP95WatchedActions: number;
+            videoP100WatchedActions: number;
+            videoAvgTimeWatchedActions?: number;
+            video2SecWatchedActions: number;
+            video6SecWatchedActions: number;
+            video6SecFocusedViews: number;
+            costPerThruplay: number;
+            date: string;
+            qualityRanking?: string;
+            engagementRateRanking?: string;
+            conversionRateRanking?: string;
+        }> | Array<{
+            id: string;
+            name: string;
+            platform: string;
+            status: string;
+            platformAdId?: string | null;
+            thumbnailUrl: string | null;
+            creativeType: string | null;
+            platformCreativeType?: string;
+            /**
+             * With include=creative: the whole stored creative.
+             */
+            creative?: {};
+            /**
+             * Spend and delivery over fromDate to toDate, money in the ad account currency.
+             */
+            metrics: {
+                spend: number;
+                impressions: number;
+                /**
+                 * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+                 */
+                reach: number;
+                clicks: number;
+                engagement: number;
+                ctr: number;
+                cpc: number;
+                cpm: number;
+                conversions: number;
+                allConversions: number;
+                costPerConversion: number;
+                actions: {
+                    [key: string]: number;
+                };
+                actionValues: {
+                    [key: string]: number;
+                };
+                purchaseValue: number;
+                roas: number;
+                costPerAction: {
+                    [key: string]: number;
+                };
+                outboundClicks: number;
+                outboundClicksCtr: number;
+                inlineLinkClicks: number;
+                inlineLinkClickCtr: number;
+                uniqueClicks: number;
+                uniqueCtr: number;
+                funnel: {
+                    [key: string]: number;
+                };
+                engagementBreakdown: {
+                    [key: string]: number;
+                };
+                videoPlayActions: number;
+                video30SecWatchedActions: number;
+                videoThruplayWatchedActions: number;
+                videoP25WatchedActions: number;
+                videoP50WatchedActions: number;
+                videoP75WatchedActions: number;
+                videoP95WatchedActions: number;
+                videoP100WatchedActions: number;
+                videoAvgTimeWatchedActions: number;
+                video2SecWatchedActions: number;
+                video6SecWatchedActions: number;
+                video6SecFocusedViews: number;
+                costPerThruplay: number;
+            };
+            /**
+             * Spend and delivery over fromDate to toDate, money in the ad account currency.
+             */
+            previousMetrics?: {
+                spend: number;
+                impressions: number;
+                /**
+                 * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+                 */
+                reach: number;
+                clicks: number;
+                engagement: number;
+                ctr: number;
+                cpc: number;
+                cpm: number;
+                conversions: number;
+                allConversions: number;
+                costPerConversion: number;
+                actions: {
+                    [key: string]: number;
+                };
+                actionValues: {
+                    [key: string]: number;
+                };
+                purchaseValue: number;
+                roas: number;
+                costPerAction: {
+                    [key: string]: number;
+                };
+                outboundClicks: number;
+                outboundClicksCtr: number;
+                inlineLinkClicks: number;
+                inlineLinkClickCtr: number;
+                uniqueClicks: number;
+                uniqueCtr: number;
+                funnel: {
+                    [key: string]: number;
+                };
+                engagementBreakdown: {
+                    [key: string]: number;
+                };
+                videoPlayActions: number;
+                video30SecWatchedActions: number;
+                videoThruplayWatchedActions: number;
+                videoP25WatchedActions: number;
+                videoP50WatchedActions: number;
+                videoP75WatchedActions: number;
+                videoP95WatchedActions: number;
+                videoP100WatchedActions: number;
+                videoAvgTimeWatchedActions: number;
+                video2SecWatchedActions: number;
+                video6SecWatchedActions: number;
+                video6SecFocusedViews: number;
+                costPerThruplay: number;
+            };
+            /**
+             * With granularity=day: one point per day.
+             */
+            daily?: Array<{
+                spend: number;
+                impressions: number;
+                /**
+                 * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+                 */
+                reach: number;
+                clicks: number;
+                engagement: number;
+                ctr: number;
+                cpc: number;
+                cpm: number;
+                conversions: number;
+                allConversions: number;
+                costPerConversion: number;
+                actions: {
+                    [key: string]: number;
+                };
+                actionValues: {
+                    [key: string]: number;
+                };
+                purchaseValue: number;
+                roas: number;
+                costPerAction: {
+                    [key: string]: number;
+                };
+                outboundClicks: number;
+                outboundClicksCtr?: number;
+                inlineLinkClicks: number;
+                inlineLinkClickCtr?: number;
+                uniqueClicks: number;
+                uniqueCtr?: number;
+                funnel: {
+                    [key: string]: number;
+                };
+                engagementBreakdown: {
+                    [key: string]: number;
+                };
+                videoPlayActions: number;
+                video30SecWatchedActions: number;
+                videoThruplayWatchedActions: number;
+                videoP25WatchedActions: number;
+                videoP50WatchedActions: number;
+                videoP75WatchedActions: number;
+                videoP95WatchedActions: number;
+                videoP100WatchedActions: number;
+                videoAvgTimeWatchedActions?: number;
+                video2SecWatchedActions: number;
+                video6SecWatchedActions: number;
+                video6SecFocusedViews: number;
+                costPerThruplay: number;
+                date: string;
+                qualityRanking?: string;
+                engagementRateRanking?: string;
+                conversionRateRanking?: string;
+            }>;
+            [key: string]: unknown | string | (string | null) | (string | null) | (string | null) | {} | {
+                spend: number;
+                impressions: number;
+                /**
+                 * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+                 */
+                reach: number;
+                clicks: number;
+                engagement: number;
+                ctr: number;
+                cpc: number;
+                cpm: number;
+                conversions: number;
+                allConversions: number;
+                costPerConversion: number;
+                actions: {
+                    [key: string]: number;
+                };
+                actionValues: {
+                    [key: string]: number;
+                };
+                purchaseValue: number;
+                roas: number;
+                costPerAction: {
+                    [key: string]: number;
+                };
+                outboundClicks: number;
+                outboundClicksCtr: number;
+                inlineLinkClicks: number;
+                inlineLinkClickCtr: number;
+                uniqueClicks: number;
+                uniqueCtr: number;
+                funnel: {
+                    [key: string]: number;
+                };
+                engagementBreakdown: {
+                    [key: string]: number;
+                };
+                videoPlayActions: number;
+                video30SecWatchedActions: number;
+                videoThruplayWatchedActions: number;
+                videoP25WatchedActions: number;
+                videoP50WatchedActions: number;
+                videoP75WatchedActions: number;
+                videoP95WatchedActions: number;
+                videoP100WatchedActions: number;
+                videoAvgTimeWatchedActions: number;
+                video2SecWatchedActions: number;
+                video6SecWatchedActions: number;
+                video6SecFocusedViews: number;
+                costPerThruplay: number;
+            } | {
+                spend: number;
+                impressions: number;
+                /**
+                 * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+                 */
+                reach: number;
+                clicks: number;
+                engagement: number;
+                ctr: number;
+                cpc: number;
+                cpm: number;
+                conversions: number;
+                allConversions: number;
+                costPerConversion: number;
+                actions: {
+                    [key: string]: number;
+                };
+                actionValues: {
+                    [key: string]: number;
+                };
+                purchaseValue: number;
+                roas: number;
+                costPerAction: {
+                    [key: string]: number;
+                };
+                outboundClicks: number;
+                outboundClicksCtr: number;
+                inlineLinkClicks: number;
+                inlineLinkClickCtr: number;
+                uniqueClicks: number;
+                uniqueCtr: number;
+                funnel: {
+                    [key: string]: number;
+                };
+                engagementBreakdown: {
+                    [key: string]: number;
+                };
+                videoPlayActions: number;
+                video30SecWatchedActions: number;
+                videoThruplayWatchedActions: number;
+                videoP25WatchedActions: number;
+                videoP50WatchedActions: number;
+                videoP75WatchedActions: number;
+                videoP95WatchedActions: number;
+                videoP100WatchedActions: number;
+                videoAvgTimeWatchedActions: number;
+                video2SecWatchedActions: number;
+                video6SecWatchedActions: number;
+                video6SecFocusedViews: number;
+                costPerThruplay: number;
+            } | Array<{
+                spend: number;
+                impressions: number;
+                /**
+                 * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+                 */
+                reach: number;
+                clicks: number;
+                engagement: number;
+                ctr: number;
+                cpc: number;
+                cpm: number;
+                conversions: number;
+                allConversions: number;
+                costPerConversion: number;
+                actions: {
+                    [key: string]: number;
+                };
+                actionValues: {
+                    [key: string]: number;
+                };
+                purchaseValue: number;
+                roas: number;
+                costPerAction: {
+                    [key: string]: number;
+                };
+                outboundClicks: number;
+                outboundClicksCtr?: number;
+                inlineLinkClicks: number;
+                inlineLinkClickCtr?: number;
+                uniqueClicks: number;
+                uniqueCtr?: number;
+                funnel: {
+                    [key: string]: number;
+                };
+                engagementBreakdown: {
+                    [key: string]: number;
+                };
+                videoPlayActions: number;
+                video30SecWatchedActions: number;
+                videoThruplayWatchedActions: number;
+                videoP25WatchedActions: number;
+                videoP50WatchedActions: number;
+                videoP75WatchedActions: number;
+                videoP95WatchedActions: number;
+                videoP100WatchedActions: number;
+                videoAvgTimeWatchedActions?: number;
+                video2SecWatchedActions: number;
+                video6SecWatchedActions: number;
+                video6SecFocusedViews: number;
+                costPerThruplay: number;
+                date: string;
+                qualityRanking?: string;
+                engagementRateRanking?: string;
+                conversionRateRanking?: string;
+            }> | undefined;
+        }> | undefined;
+    }>;
+    [key: string]: unknown | string | number | (string | null) | Array<string> | {
+        spend: number;
+        impressions: number;
+        /**
+         * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+         */
+        reach: number;
+        clicks: number;
+        engagement: number;
+        ctr: number;
+        cpc: number;
+        cpm: number;
+        conversions: number;
+        allConversions: number;
+        costPerConversion: number;
+        actions: {
+            [key: string]: number;
+        };
+        actionValues: {
+            [key: string]: number;
+        };
+        purchaseValue: number;
+        roas: number;
+        costPerAction: {
+            [key: string]: number;
+        };
+        outboundClicks: number;
+        outboundClicksCtr: number;
+        inlineLinkClicks: number;
+        inlineLinkClickCtr: number;
+        uniqueClicks: number;
+        uniqueCtr: number;
+        funnel: {
+            [key: string]: number;
+        };
+        engagementBreakdown: {
+            [key: string]: number;
+        };
+        videoPlayActions: number;
+        video30SecWatchedActions: number;
+        videoThruplayWatchedActions: number;
+        videoP25WatchedActions: number;
+        videoP50WatchedActions: number;
+        videoP75WatchedActions: number;
+        videoP95WatchedActions: number;
+        videoP100WatchedActions: number;
+        videoAvgTimeWatchedActions: number;
+        video2SecWatchedActions: number;
+        video6SecWatchedActions: number;
+        video6SecFocusedViews: number;
+        costPerThruplay: number;
+    } | {
+        spend: number;
+        impressions: number;
+        /**
+         * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+         */
+        reach: number;
+        clicks: number;
+        engagement: number;
+        ctr: number;
+        cpc: number;
+        cpm: number;
+        conversions: number;
+        allConversions: number;
+        costPerConversion: number;
+        actions: {
+            [key: string]: number;
+        };
+        actionValues: {
+            [key: string]: number;
+        };
+        purchaseValue: number;
+        roas: number;
+        costPerAction: {
+            [key: string]: number;
+        };
+        outboundClicks: number;
+        outboundClicksCtr: number;
+        inlineLinkClicks: number;
+        inlineLinkClickCtr: number;
+        uniqueClicks: number;
+        uniqueCtr: number;
+        funnel: {
+            [key: string]: number;
+        };
+        engagementBreakdown: {
+            [key: string]: number;
+        };
+        videoPlayActions: number;
+        video30SecWatchedActions: number;
+        videoThruplayWatchedActions: number;
+        videoP25WatchedActions: number;
+        videoP50WatchedActions: number;
+        videoP75WatchedActions: number;
+        videoP95WatchedActions: number;
+        videoP100WatchedActions: number;
+        videoAvgTimeWatchedActions: number;
+        video2SecWatchedActions: number;
+        video6SecWatchedActions: number;
+        video6SecFocusedViews: number;
+        costPerThruplay: number;
+    } | Array<{
+        spend: number;
+        impressions: number;
+        /**
+         * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+         */
+        reach: number;
+        clicks: number;
+        engagement: number;
+        ctr: number;
+        cpc: number;
+        cpm: number;
+        conversions: number;
+        allConversions: number;
+        costPerConversion: number;
+        actions: {
+            [key: string]: number;
+        };
+        actionValues: {
+            [key: string]: number;
+        };
+        purchaseValue: number;
+        roas: number;
+        costPerAction: {
+            [key: string]: number;
+        };
+        outboundClicks: number;
+        outboundClicksCtr?: number;
+        inlineLinkClicks: number;
+        inlineLinkClickCtr?: number;
+        uniqueClicks: number;
+        uniqueCtr?: number;
+        funnel: {
+            [key: string]: number;
+        };
+        engagementBreakdown: {
+            [key: string]: number;
+        };
+        videoPlayActions: number;
+        video30SecWatchedActions: number;
+        videoThruplayWatchedActions: number;
+        videoP25WatchedActions: number;
+        videoP50WatchedActions: number;
+        videoP75WatchedActions: number;
+        videoP95WatchedActions: number;
+        videoP100WatchedActions: number;
+        videoAvgTimeWatchedActions?: number;
+        video2SecWatchedActions: number;
+        video6SecWatchedActions: number;
+        video6SecFocusedViews: number;
+        costPerThruplay: number;
+        date: string;
+        qualityRanking?: string;
+        engagementRateRanking?: string;
+        conversionRateRanking?: string;
+    }> | Array<{
+        /**
+         * The Zernio ad set id that GET /ad-sets/{adSetId} takes. Null when Zernio stores the ads of this ad set but no ad set row for them.
+         */
+        id: string | null;
+        platformAdSetId: string;
+        adSetName: string;
+        status: string;
+        adCount: number;
+        /**
+         * Spend and delivery over fromDate to toDate, money in the ad account currency.
+         */
+        metrics: {
+            spend: number;
+            impressions: number;
+            /**
+             * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+             */
+            reach: number;
+            clicks: number;
+            engagement: number;
+            ctr: number;
+            cpc: number;
+            cpm: number;
+            conversions: number;
+            allConversions: number;
+            costPerConversion: number;
+            actions: {
+                [key: string]: number;
+            };
+            actionValues: {
+                [key: string]: number;
+            };
+            purchaseValue: number;
+            roas: number;
+            costPerAction: {
+                [key: string]: number;
+            };
+            outboundClicks: number;
+            outboundClicksCtr: number;
+            inlineLinkClicks: number;
+            inlineLinkClickCtr: number;
+            uniqueClicks: number;
+            uniqueCtr: number;
+            funnel: {
+                [key: string]: number;
+            };
+            engagementBreakdown: {
+                [key: string]: number;
+            };
+            videoPlayActions: number;
+            video30SecWatchedActions: number;
+            videoThruplayWatchedActions: number;
+            videoP25WatchedActions: number;
+            videoP50WatchedActions: number;
+            videoP75WatchedActions: number;
+            videoP95WatchedActions: number;
+            videoP100WatchedActions: number;
+            videoAvgTimeWatchedActions: number;
+            video2SecWatchedActions: number;
+            video6SecWatchedActions: number;
+            video6SecFocusedViews: number;
+            costPerThruplay: number;
+        };
+        /**
+         * Spend and delivery over fromDate to toDate, money in the ad account currency.
+         */
+        previousMetrics?: {
+            spend: number;
+            impressions: number;
+            /**
+             * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+             */
+            reach: number;
+            clicks: number;
+            engagement: number;
+            ctr: number;
+            cpc: number;
+            cpm: number;
+            conversions: number;
+            allConversions: number;
+            costPerConversion: number;
+            actions: {
+                [key: string]: number;
+            };
+            actionValues: {
+                [key: string]: number;
+            };
+            purchaseValue: number;
+            roas: number;
+            costPerAction: {
+                [key: string]: number;
+            };
+            outboundClicks: number;
+            outboundClicksCtr: number;
+            inlineLinkClicks: number;
+            inlineLinkClickCtr: number;
+            uniqueClicks: number;
+            uniqueCtr: number;
+            funnel: {
+                [key: string]: number;
+            };
+            engagementBreakdown: {
+                [key: string]: number;
+            };
+            videoPlayActions: number;
+            video30SecWatchedActions: number;
+            videoThruplayWatchedActions: number;
+            videoP25WatchedActions: number;
+            videoP50WatchedActions: number;
+            videoP75WatchedActions: number;
+            videoP95WatchedActions: number;
+            videoP100WatchedActions: number;
+            videoAvgTimeWatchedActions: number;
+            video2SecWatchedActions: number;
+            video6SecWatchedActions: number;
+            video6SecFocusedViews: number;
+            costPerThruplay: number;
+        };
+        /**
+         * With granularity=day: one point per day.
+         */
+        daily?: Array<{
+            spend: number;
+            impressions: number;
+            /**
+             * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+             */
+            reach: number;
+            clicks: number;
+            engagement: number;
+            ctr: number;
+            cpc: number;
+            cpm: number;
+            conversions: number;
+            allConversions: number;
+            costPerConversion: number;
+            actions: {
+                [key: string]: number;
+            };
+            actionValues: {
+                [key: string]: number;
+            };
+            purchaseValue: number;
+            roas: number;
+            costPerAction: {
+                [key: string]: number;
+            };
+            outboundClicks: number;
+            outboundClicksCtr?: number;
+            inlineLinkClicks: number;
+            inlineLinkClickCtr?: number;
+            uniqueClicks: number;
+            uniqueCtr?: number;
+            funnel: {
+                [key: string]: number;
+            };
+            engagementBreakdown: {
+                [key: string]: number;
+            };
+            videoPlayActions: number;
+            video30SecWatchedActions: number;
+            videoThruplayWatchedActions: number;
+            videoP25WatchedActions: number;
+            videoP50WatchedActions: number;
+            videoP75WatchedActions: number;
+            videoP95WatchedActions: number;
+            videoP100WatchedActions: number;
+            videoAvgTimeWatchedActions?: number;
+            video2SecWatchedActions: number;
+            video6SecWatchedActions: number;
+            video6SecFocusedViews: number;
+            costPerThruplay: number;
+            date: string;
+            qualityRanking?: string;
+            engagementRateRanking?: string;
+            conversionRateRanking?: string;
+        }>;
+        /**
+         * With include=ads: up to 100 ads per ad set, highest spend first.
+         */
+        ads?: Array<{
+            id: string;
+            name: string;
+            platform: string;
+            status: string;
+            platformAdId?: string | null;
+            thumbnailUrl: string | null;
+            creativeType: string | null;
+            platformCreativeType?: string;
+            /**
+             * With include=creative: the whole stored creative.
+             */
+            creative?: {};
+            /**
+             * Spend and delivery over fromDate to toDate, money in the ad account currency.
+             */
+            metrics: {
+                spend: number;
+                impressions: number;
+                /**
+                 * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+                 */
+                reach: number;
+                clicks: number;
+                engagement: number;
+                ctr: number;
+                cpc: number;
+                cpm: number;
+                conversions: number;
+                allConversions: number;
+                costPerConversion: number;
+                actions: {
+                    [key: string]: number;
+                };
+                actionValues: {
+                    [key: string]: number;
+                };
+                purchaseValue: number;
+                roas: number;
+                costPerAction: {
+                    [key: string]: number;
+                };
+                outboundClicks: number;
+                outboundClicksCtr: number;
+                inlineLinkClicks: number;
+                inlineLinkClickCtr: number;
+                uniqueClicks: number;
+                uniqueCtr: number;
+                funnel: {
+                    [key: string]: number;
+                };
+                engagementBreakdown: {
+                    [key: string]: number;
+                };
+                videoPlayActions: number;
+                video30SecWatchedActions: number;
+                videoThruplayWatchedActions: number;
+                videoP25WatchedActions: number;
+                videoP50WatchedActions: number;
+                videoP75WatchedActions: number;
+                videoP95WatchedActions: number;
+                videoP100WatchedActions: number;
+                videoAvgTimeWatchedActions: number;
+                video2SecWatchedActions: number;
+                video6SecWatchedActions: number;
+                video6SecFocusedViews: number;
+                costPerThruplay: number;
+            };
+            /**
+             * Spend and delivery over fromDate to toDate, money in the ad account currency.
+             */
+            previousMetrics?: {
+                spend: number;
+                impressions: number;
+                /**
+                 * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+                 */
+                reach: number;
+                clicks: number;
+                engagement: number;
+                ctr: number;
+                cpc: number;
+                cpm: number;
+                conversions: number;
+                allConversions: number;
+                costPerConversion: number;
+                actions: {
+                    [key: string]: number;
+                };
+                actionValues: {
+                    [key: string]: number;
+                };
+                purchaseValue: number;
+                roas: number;
+                costPerAction: {
+                    [key: string]: number;
+                };
+                outboundClicks: number;
+                outboundClicksCtr: number;
+                inlineLinkClicks: number;
+                inlineLinkClickCtr: number;
+                uniqueClicks: number;
+                uniqueCtr: number;
+                funnel: {
+                    [key: string]: number;
+                };
+                engagementBreakdown: {
+                    [key: string]: number;
+                };
+                videoPlayActions: number;
+                video30SecWatchedActions: number;
+                videoThruplayWatchedActions: number;
+                videoP25WatchedActions: number;
+                videoP50WatchedActions: number;
+                videoP75WatchedActions: number;
+                videoP95WatchedActions: number;
+                videoP100WatchedActions: number;
+                videoAvgTimeWatchedActions: number;
+                video2SecWatchedActions: number;
+                video6SecWatchedActions: number;
+                video6SecFocusedViews: number;
+                costPerThruplay: number;
+            };
+            /**
+             * With granularity=day: one point per day.
+             */
+            daily?: Array<{
+                spend: number;
+                impressions: number;
+                /**
+                 * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+                 */
+                reach: number;
+                clicks: number;
+                engagement: number;
+                ctr: number;
+                cpc: number;
+                cpm: number;
+                conversions: number;
+                allConversions: number;
+                costPerConversion: number;
+                actions: {
+                    [key: string]: number;
+                };
+                actionValues: {
+                    [key: string]: number;
+                };
+                purchaseValue: number;
+                roas: number;
+                costPerAction: {
+                    [key: string]: number;
+                };
+                outboundClicks: number;
+                outboundClicksCtr?: number;
+                inlineLinkClicks: number;
+                inlineLinkClickCtr?: number;
+                uniqueClicks: number;
+                uniqueCtr?: number;
+                funnel: {
+                    [key: string]: number;
+                };
+                engagementBreakdown: {
+                    [key: string]: number;
+                };
+                videoPlayActions: number;
+                video30SecWatchedActions: number;
+                videoThruplayWatchedActions: number;
+                videoP25WatchedActions: number;
+                videoP50WatchedActions: number;
+                videoP75WatchedActions: number;
+                videoP95WatchedActions: number;
+                videoP100WatchedActions: number;
+                videoAvgTimeWatchedActions?: number;
+                video2SecWatchedActions: number;
+                video6SecWatchedActions: number;
+                video6SecFocusedViews: number;
+                costPerThruplay: number;
+                date: string;
+                qualityRanking?: string;
+                engagementRateRanking?: string;
+                conversionRateRanking?: string;
+            }>;
+            [key: string]: unknown | string | (string | null) | (string | null) | (string | null) | {} | {
+                spend: number;
+                impressions: number;
+                /**
+                 * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+                 */
+                reach: number;
+                clicks: number;
+                engagement: number;
+                ctr: number;
+                cpc: number;
+                cpm: number;
+                conversions: number;
+                allConversions: number;
+                costPerConversion: number;
+                actions: {
+                    [key: string]: number;
+                };
+                actionValues: {
+                    [key: string]: number;
+                };
+                purchaseValue: number;
+                roas: number;
+                costPerAction: {
+                    [key: string]: number;
+                };
+                outboundClicks: number;
+                outboundClicksCtr: number;
+                inlineLinkClicks: number;
+                inlineLinkClickCtr: number;
+                uniqueClicks: number;
+                uniqueCtr: number;
+                funnel: {
+                    [key: string]: number;
+                };
+                engagementBreakdown: {
+                    [key: string]: number;
+                };
+                videoPlayActions: number;
+                video30SecWatchedActions: number;
+                videoThruplayWatchedActions: number;
+                videoP25WatchedActions: number;
+                videoP50WatchedActions: number;
+                videoP75WatchedActions: number;
+                videoP95WatchedActions: number;
+                videoP100WatchedActions: number;
+                videoAvgTimeWatchedActions: number;
+                video2SecWatchedActions: number;
+                video6SecWatchedActions: number;
+                video6SecFocusedViews: number;
+                costPerThruplay: number;
+            } | {
+                spend: number;
+                impressions: number;
+                /**
+                 * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+                 */
+                reach: number;
+                clicks: number;
+                engagement: number;
+                ctr: number;
+                cpc: number;
+                cpm: number;
+                conversions: number;
+                allConversions: number;
+                costPerConversion: number;
+                actions: {
+                    [key: string]: number;
+                };
+                actionValues: {
+                    [key: string]: number;
+                };
+                purchaseValue: number;
+                roas: number;
+                costPerAction: {
+                    [key: string]: number;
+                };
+                outboundClicks: number;
+                outboundClicksCtr: number;
+                inlineLinkClicks: number;
+                inlineLinkClickCtr: number;
+                uniqueClicks: number;
+                uniqueCtr: number;
+                funnel: {
+                    [key: string]: number;
+                };
+                engagementBreakdown: {
+                    [key: string]: number;
+                };
+                videoPlayActions: number;
+                video30SecWatchedActions: number;
+                videoThruplayWatchedActions: number;
+                videoP25WatchedActions: number;
+                videoP50WatchedActions: number;
+                videoP75WatchedActions: number;
+                videoP95WatchedActions: number;
+                videoP100WatchedActions: number;
+                videoAvgTimeWatchedActions: number;
+                video2SecWatchedActions: number;
+                video6SecWatchedActions: number;
+                video6SecFocusedViews: number;
+                costPerThruplay: number;
+            } | Array<{
+                spend: number;
+                impressions: number;
+                /**
+                 * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+                 */
+                reach: number;
+                clicks: number;
+                engagement: number;
+                ctr: number;
+                cpc: number;
+                cpm: number;
+                conversions: number;
+                allConversions: number;
+                costPerConversion: number;
+                actions: {
+                    [key: string]: number;
+                };
+                actionValues: {
+                    [key: string]: number;
+                };
+                purchaseValue: number;
+                roas: number;
+                costPerAction: {
+                    [key: string]: number;
+                };
+                outboundClicks: number;
+                outboundClicksCtr?: number;
+                inlineLinkClicks: number;
+                inlineLinkClickCtr?: number;
+                uniqueClicks: number;
+                uniqueCtr?: number;
+                funnel: {
+                    [key: string]: number;
+                };
+                engagementBreakdown: {
+                    [key: string]: number;
+                };
+                videoPlayActions: number;
+                video30SecWatchedActions: number;
+                videoThruplayWatchedActions: number;
+                videoP25WatchedActions: number;
+                videoP50WatchedActions: number;
+                videoP75WatchedActions: number;
+                videoP95WatchedActions: number;
+                videoP100WatchedActions: number;
+                videoAvgTimeWatchedActions?: number;
+                video2SecWatchedActions: number;
+                video6SecWatchedActions: number;
+                video6SecFocusedViews: number;
+                costPerThruplay: number;
+                date: string;
+                qualityRanking?: string;
+                engagementRateRanking?: string;
+                conversionRateRanking?: string;
+            }> | undefined;
+        }>;
+        [key: string]: unknown | (string | null) | string | number | {
+            spend: number;
+            impressions: number;
+            /**
+             * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+             */
+            reach: number;
+            clicks: number;
+            engagement: number;
+            ctr: number;
+            cpc: number;
+            cpm: number;
+            conversions: number;
+            allConversions: number;
+            costPerConversion: number;
+            actions: {
+                [key: string]: number;
+            };
+            actionValues: {
+                [key: string]: number;
+            };
+            purchaseValue: number;
+            roas: number;
+            costPerAction: {
+                [key: string]: number;
+            };
+            outboundClicks: number;
+            outboundClicksCtr: number;
+            inlineLinkClicks: number;
+            inlineLinkClickCtr: number;
+            uniqueClicks: number;
+            uniqueCtr: number;
+            funnel: {
+                [key: string]: number;
+            };
+            engagementBreakdown: {
+                [key: string]: number;
+            };
+            videoPlayActions: number;
+            video30SecWatchedActions: number;
+            videoThruplayWatchedActions: number;
+            videoP25WatchedActions: number;
+            videoP50WatchedActions: number;
+            videoP75WatchedActions: number;
+            videoP95WatchedActions: number;
+            videoP100WatchedActions: number;
+            videoAvgTimeWatchedActions: number;
+            video2SecWatchedActions: number;
+            video6SecWatchedActions: number;
+            video6SecFocusedViews: number;
+            costPerThruplay: number;
+        } | {
+            spend: number;
+            impressions: number;
+            /**
+             * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+             */
+            reach: number;
+            clicks: number;
+            engagement: number;
+            ctr: number;
+            cpc: number;
+            cpm: number;
+            conversions: number;
+            allConversions: number;
+            costPerConversion: number;
+            actions: {
+                [key: string]: number;
+            };
+            actionValues: {
+                [key: string]: number;
+            };
+            purchaseValue: number;
+            roas: number;
+            costPerAction: {
+                [key: string]: number;
+            };
+            outboundClicks: number;
+            outboundClicksCtr: number;
+            inlineLinkClicks: number;
+            inlineLinkClickCtr: number;
+            uniqueClicks: number;
+            uniqueCtr: number;
+            funnel: {
+                [key: string]: number;
+            };
+            engagementBreakdown: {
+                [key: string]: number;
+            };
+            videoPlayActions: number;
+            video30SecWatchedActions: number;
+            videoThruplayWatchedActions: number;
+            videoP25WatchedActions: number;
+            videoP50WatchedActions: number;
+            videoP75WatchedActions: number;
+            videoP95WatchedActions: number;
+            videoP100WatchedActions: number;
+            videoAvgTimeWatchedActions: number;
+            video2SecWatchedActions: number;
+            video6SecWatchedActions: number;
+            video6SecFocusedViews: number;
+            costPerThruplay: number;
+        } | Array<{
+            spend: number;
+            impressions: number;
+            /**
+             * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+             */
+            reach: number;
+            clicks: number;
+            engagement: number;
+            ctr: number;
+            cpc: number;
+            cpm: number;
+            conversions: number;
+            allConversions: number;
+            costPerConversion: number;
+            actions: {
+                [key: string]: number;
+            };
+            actionValues: {
+                [key: string]: number;
+            };
+            purchaseValue: number;
+            roas: number;
+            costPerAction: {
+                [key: string]: number;
+            };
+            outboundClicks: number;
+            outboundClicksCtr?: number;
+            inlineLinkClicks: number;
+            inlineLinkClickCtr?: number;
+            uniqueClicks: number;
+            uniqueCtr?: number;
+            funnel: {
+                [key: string]: number;
+            };
+            engagementBreakdown: {
+                [key: string]: number;
+            };
+            videoPlayActions: number;
+            video30SecWatchedActions: number;
+            videoThruplayWatchedActions: number;
+            videoP25WatchedActions: number;
+            videoP50WatchedActions: number;
+            videoP75WatchedActions: number;
+            videoP95WatchedActions: number;
+            videoP100WatchedActions: number;
+            videoAvgTimeWatchedActions?: number;
+            video2SecWatchedActions: number;
+            video6SecWatchedActions: number;
+            video6SecFocusedViews: number;
+            costPerThruplay: number;
+            date: string;
+            qualityRanking?: string;
+            engagementRateRanking?: string;
+            conversionRateRanking?: string;
+        }> | Array<{
+            id: string;
+            name: string;
+            platform: string;
+            status: string;
+            platformAdId?: string | null;
+            thumbnailUrl: string | null;
+            creativeType: string | null;
+            platformCreativeType?: string;
+            /**
+             * With include=creative: the whole stored creative.
+             */
+            creative?: {};
+            /**
+             * Spend and delivery over fromDate to toDate, money in the ad account currency.
+             */
+            metrics: {
+                spend: number;
+                impressions: number;
+                /**
+                 * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+                 */
+                reach: number;
+                clicks: number;
+                engagement: number;
+                ctr: number;
+                cpc: number;
+                cpm: number;
+                conversions: number;
+                allConversions: number;
+                costPerConversion: number;
+                actions: {
+                    [key: string]: number;
+                };
+                actionValues: {
+                    [key: string]: number;
+                };
+                purchaseValue: number;
+                roas: number;
+                costPerAction: {
+                    [key: string]: number;
+                };
+                outboundClicks: number;
+                outboundClicksCtr: number;
+                inlineLinkClicks: number;
+                inlineLinkClickCtr: number;
+                uniqueClicks: number;
+                uniqueCtr: number;
+                funnel: {
+                    [key: string]: number;
+                };
+                engagementBreakdown: {
+                    [key: string]: number;
+                };
+                videoPlayActions: number;
+                video30SecWatchedActions: number;
+                videoThruplayWatchedActions: number;
+                videoP25WatchedActions: number;
+                videoP50WatchedActions: number;
+                videoP75WatchedActions: number;
+                videoP95WatchedActions: number;
+                videoP100WatchedActions: number;
+                videoAvgTimeWatchedActions: number;
+                video2SecWatchedActions: number;
+                video6SecWatchedActions: number;
+                video6SecFocusedViews: number;
+                costPerThruplay: number;
+            };
+            /**
+             * Spend and delivery over fromDate to toDate, money in the ad account currency.
+             */
+            previousMetrics?: {
+                spend: number;
+                impressions: number;
+                /**
+                 * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+                 */
+                reach: number;
+                clicks: number;
+                engagement: number;
+                ctr: number;
+                cpc: number;
+                cpm: number;
+                conversions: number;
+                allConversions: number;
+                costPerConversion: number;
+                actions: {
+                    [key: string]: number;
+                };
+                actionValues: {
+                    [key: string]: number;
+                };
+                purchaseValue: number;
+                roas: number;
+                costPerAction: {
+                    [key: string]: number;
+                };
+                outboundClicks: number;
+                outboundClicksCtr: number;
+                inlineLinkClicks: number;
+                inlineLinkClickCtr: number;
+                uniqueClicks: number;
+                uniqueCtr: number;
+                funnel: {
+                    [key: string]: number;
+                };
+                engagementBreakdown: {
+                    [key: string]: number;
+                };
+                videoPlayActions: number;
+                video30SecWatchedActions: number;
+                videoThruplayWatchedActions: number;
+                videoP25WatchedActions: number;
+                videoP50WatchedActions: number;
+                videoP75WatchedActions: number;
+                videoP95WatchedActions: number;
+                videoP100WatchedActions: number;
+                videoAvgTimeWatchedActions: number;
+                video2SecWatchedActions: number;
+                video6SecWatchedActions: number;
+                video6SecFocusedViews: number;
+                costPerThruplay: number;
+            };
+            /**
+             * With granularity=day: one point per day.
+             */
+            daily?: Array<{
+                spend: number;
+                impressions: number;
+                /**
+                 * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+                 */
+                reach: number;
+                clicks: number;
+                engagement: number;
+                ctr: number;
+                cpc: number;
+                cpm: number;
+                conversions: number;
+                allConversions: number;
+                costPerConversion: number;
+                actions: {
+                    [key: string]: number;
+                };
+                actionValues: {
+                    [key: string]: number;
+                };
+                purchaseValue: number;
+                roas: number;
+                costPerAction: {
+                    [key: string]: number;
+                };
+                outboundClicks: number;
+                outboundClicksCtr?: number;
+                inlineLinkClicks: number;
+                inlineLinkClickCtr?: number;
+                uniqueClicks: number;
+                uniqueCtr?: number;
+                funnel: {
+                    [key: string]: number;
+                };
+                engagementBreakdown: {
+                    [key: string]: number;
+                };
+                videoPlayActions: number;
+                video30SecWatchedActions: number;
+                videoThruplayWatchedActions: number;
+                videoP25WatchedActions: number;
+                videoP50WatchedActions: number;
+                videoP75WatchedActions: number;
+                videoP95WatchedActions: number;
+                videoP100WatchedActions: number;
+                videoAvgTimeWatchedActions?: number;
+                video2SecWatchedActions: number;
+                video6SecWatchedActions: number;
+                video6SecFocusedViews: number;
+                costPerThruplay: number;
+                date: string;
+                qualityRanking?: string;
+                engagementRateRanking?: string;
+                conversionRateRanking?: string;
+            }>;
+            [key: string]: unknown | string | (string | null) | (string | null) | (string | null) | {} | {
+                spend: number;
+                impressions: number;
+                /**
+                 * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+                 */
+                reach: number;
+                clicks: number;
+                engagement: number;
+                ctr: number;
+                cpc: number;
+                cpm: number;
+                conversions: number;
+                allConversions: number;
+                costPerConversion: number;
+                actions: {
+                    [key: string]: number;
+                };
+                actionValues: {
+                    [key: string]: number;
+                };
+                purchaseValue: number;
+                roas: number;
+                costPerAction: {
+                    [key: string]: number;
+                };
+                outboundClicks: number;
+                outboundClicksCtr: number;
+                inlineLinkClicks: number;
+                inlineLinkClickCtr: number;
+                uniqueClicks: number;
+                uniqueCtr: number;
+                funnel: {
+                    [key: string]: number;
+                };
+                engagementBreakdown: {
+                    [key: string]: number;
+                };
+                videoPlayActions: number;
+                video30SecWatchedActions: number;
+                videoThruplayWatchedActions: number;
+                videoP25WatchedActions: number;
+                videoP50WatchedActions: number;
+                videoP75WatchedActions: number;
+                videoP95WatchedActions: number;
+                videoP100WatchedActions: number;
+                videoAvgTimeWatchedActions: number;
+                video2SecWatchedActions: number;
+                video6SecWatchedActions: number;
+                video6SecFocusedViews: number;
+                costPerThruplay: number;
+            } | {
+                spend: number;
+                impressions: number;
+                /**
+                 * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+                 */
+                reach: number;
+                clicks: number;
+                engagement: number;
+                ctr: number;
+                cpc: number;
+                cpm: number;
+                conversions: number;
+                allConversions: number;
+                costPerConversion: number;
+                actions: {
+                    [key: string]: number;
+                };
+                actionValues: {
+                    [key: string]: number;
+                };
+                purchaseValue: number;
+                roas: number;
+                costPerAction: {
+                    [key: string]: number;
+                };
+                outboundClicks: number;
+                outboundClicksCtr: number;
+                inlineLinkClicks: number;
+                inlineLinkClickCtr: number;
+                uniqueClicks: number;
+                uniqueCtr: number;
+                funnel: {
+                    [key: string]: number;
+                };
+                engagementBreakdown: {
+                    [key: string]: number;
+                };
+                videoPlayActions: number;
+                video30SecWatchedActions: number;
+                videoThruplayWatchedActions: number;
+                videoP25WatchedActions: number;
+                videoP50WatchedActions: number;
+                videoP75WatchedActions: number;
+                videoP95WatchedActions: number;
+                videoP100WatchedActions: number;
+                videoAvgTimeWatchedActions: number;
+                video2SecWatchedActions: number;
+                video6SecWatchedActions: number;
+                video6SecFocusedViews: number;
+                costPerThruplay: number;
+            } | Array<{
+                spend: number;
+                impressions: number;
+                /**
+                 * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+                 */
+                reach: number;
+                clicks: number;
+                engagement: number;
+                ctr: number;
+                cpc: number;
+                cpm: number;
+                conversions: number;
+                allConversions: number;
+                costPerConversion: number;
+                actions: {
+                    [key: string]: number;
+                };
+                actionValues: {
+                    [key: string]: number;
+                };
+                purchaseValue: number;
+                roas: number;
+                costPerAction: {
+                    [key: string]: number;
+                };
+                outboundClicks: number;
+                outboundClicksCtr?: number;
+                inlineLinkClicks: number;
+                inlineLinkClickCtr?: number;
+                uniqueClicks: number;
+                uniqueCtr?: number;
+                funnel: {
+                    [key: string]: number;
+                };
+                engagementBreakdown: {
+                    [key: string]: number;
+                };
+                videoPlayActions: number;
+                video30SecWatchedActions: number;
+                videoThruplayWatchedActions: number;
+                videoP25WatchedActions: number;
+                videoP50WatchedActions: number;
+                videoP75WatchedActions: number;
+                videoP95WatchedActions: number;
+                videoP100WatchedActions: number;
+                videoAvgTimeWatchedActions?: number;
+                video2SecWatchedActions: number;
+                video6SecWatchedActions: number;
+                video6SecFocusedViews: number;
+                costPerThruplay: number;
+                date: string;
+                qualityRanking?: string;
+                engagementRateRanking?: string;
+                conversionRateRanking?: string;
+            }> | undefined;
+        }> | undefined;
+    }> | undefined;
+};
+
 export type CreatedAdAccountCampaign = {
     /**
      * The campaign's Zernio id, which /v2/campaigns/{campaignId} takes (campaign copies take platformCampaignId). Null when Zernio has no stored campaign for it.
@@ -54862,2382 +57251,7 @@ export type ListAdAccountCampaignsResponses = {
      * Success
      */
     200: {
-        data: Array<{
-            platformCampaignId: string;
-            platform: string;
-            campaignName: string;
-            status: string;
-            adCount: number;
-            adSetCount: number;
-            currency?: string | null;
-            /**
-             * Meta only: the special ad categories the campaign declares (for example ["HOUSING"]), as the sync last read them from Meta, or from the ad that created it before the first sync. Absent when none is declared.
-             */
-            specialAdCategories?: Array<string>;
-            /**
-             * Spend and delivery over fromDate to toDate, money in the ad account currency. Absent with includeMetrics=false.
-             */
-            metrics?: {
-                spend: number;
-                impressions: number;
-                /**
-                 * Deduplicated across days for Meta ads when the platform returns it, as in v1.
-                 */
-                reach: number;
-                clicks: number;
-                engagement: number;
-                ctr: number;
-                cpc: number;
-                cpm: number;
-                conversions: number;
-                allConversions: number;
-                costPerConversion: number;
-                actions: {
-                    [key: string]: number;
-                };
-                actionValues: {
-                    [key: string]: number;
-                };
-                purchaseValue: number;
-                roas: number;
-                costPerAction: {
-                    [key: string]: number;
-                };
-                outboundClicks: number;
-                outboundClicksCtr: number;
-                inlineLinkClicks: number;
-                inlineLinkClickCtr: number;
-                uniqueClicks: number;
-                uniqueCtr: number;
-                funnel: {
-                    [key: string]: number;
-                };
-                engagementBreakdown: {
-                    [key: string]: number;
-                };
-                videoPlayActions: number;
-                video30SecWatchedActions: number;
-                videoThruplayWatchedActions: number;
-                videoP25WatchedActions: number;
-                videoP50WatchedActions: number;
-                videoP75WatchedActions: number;
-                videoP95WatchedActions: number;
-                videoP100WatchedActions: number;
-                videoAvgTimeWatchedActions: number;
-                video2SecWatchedActions: number;
-                video6SecWatchedActions: number;
-                video6SecFocusedViews: number;
-                costPerThruplay: number;
-            };
-            /**
-             * Spend and delivery over fromDate to toDate, money in the ad account currency.
-             */
-            previousMetrics?: {
-                spend: number;
-                impressions: number;
-                /**
-                 * Deduplicated across days for Meta ads when the platform returns it, as in v1.
-                 */
-                reach: number;
-                clicks: number;
-                engagement: number;
-                ctr: number;
-                cpc: number;
-                cpm: number;
-                conversions: number;
-                allConversions: number;
-                costPerConversion: number;
-                actions: {
-                    [key: string]: number;
-                };
-                actionValues: {
-                    [key: string]: number;
-                };
-                purchaseValue: number;
-                roas: number;
-                costPerAction: {
-                    [key: string]: number;
-                };
-                outboundClicks: number;
-                outboundClicksCtr: number;
-                inlineLinkClicks: number;
-                inlineLinkClickCtr: number;
-                uniqueClicks: number;
-                uniqueCtr: number;
-                funnel: {
-                    [key: string]: number;
-                };
-                engagementBreakdown: {
-                    [key: string]: number;
-                };
-                videoPlayActions: number;
-                video30SecWatchedActions: number;
-                videoThruplayWatchedActions: number;
-                videoP25WatchedActions: number;
-                videoP50WatchedActions: number;
-                videoP75WatchedActions: number;
-                videoP95WatchedActions: number;
-                videoP100WatchedActions: number;
-                videoAvgTimeWatchedActions: number;
-                video2SecWatchedActions: number;
-                video6SecWatchedActions: number;
-                video6SecFocusedViews: number;
-                costPerThruplay: number;
-            };
-            /**
-             * With granularity=day: one point per day.
-             */
-            daily?: Array<{
-                spend: number;
-                impressions: number;
-                /**
-                 * Deduplicated across days for Meta ads when the platform returns it, as in v1.
-                 */
-                reach: number;
-                clicks: number;
-                engagement: number;
-                ctr: number;
-                cpc: number;
-                cpm: number;
-                conversions: number;
-                allConversions: number;
-                costPerConversion: number;
-                actions: {
-                    [key: string]: number;
-                };
-                actionValues: {
-                    [key: string]: number;
-                };
-                purchaseValue: number;
-                roas: number;
-                costPerAction: {
-                    [key: string]: number;
-                };
-                outboundClicks: number;
-                outboundClicksCtr?: number;
-                inlineLinkClicks: number;
-                inlineLinkClickCtr?: number;
-                uniqueClicks: number;
-                uniqueCtr?: number;
-                funnel: {
-                    [key: string]: number;
-                };
-                engagementBreakdown: {
-                    [key: string]: number;
-                };
-                videoPlayActions: number;
-                video30SecWatchedActions: number;
-                videoThruplayWatchedActions: number;
-                videoP25WatchedActions: number;
-                videoP50WatchedActions: number;
-                videoP75WatchedActions: number;
-                videoP95WatchedActions: number;
-                videoP100WatchedActions: number;
-                videoAvgTimeWatchedActions?: number;
-                video2SecWatchedActions: number;
-                video6SecWatchedActions: number;
-                video6SecFocusedViews: number;
-                costPerThruplay: number;
-                date: string;
-                qualityRanking?: string;
-                engagementRateRanking?: string;
-                conversionRateRanking?: string;
-            }>;
-            /**
-             * With include=adSets or include=ads.
-             */
-            adSets?: Array<{
-                platformAdSetId: string;
-                adSetName: string;
-                status: string;
-                adCount: number;
-                /**
-                 * Spend and delivery over fromDate to toDate, money in the ad account currency.
-                 */
-                metrics: {
-                    spend: number;
-                    impressions: number;
-                    /**
-                     * Deduplicated across days for Meta ads when the platform returns it, as in v1.
-                     */
-                    reach: number;
-                    clicks: number;
-                    engagement: number;
-                    ctr: number;
-                    cpc: number;
-                    cpm: number;
-                    conversions: number;
-                    allConversions: number;
-                    costPerConversion: number;
-                    actions: {
-                        [key: string]: number;
-                    };
-                    actionValues: {
-                        [key: string]: number;
-                    };
-                    purchaseValue: number;
-                    roas: number;
-                    costPerAction: {
-                        [key: string]: number;
-                    };
-                    outboundClicks: number;
-                    outboundClicksCtr: number;
-                    inlineLinkClicks: number;
-                    inlineLinkClickCtr: number;
-                    uniqueClicks: number;
-                    uniqueCtr: number;
-                    funnel: {
-                        [key: string]: number;
-                    };
-                    engagementBreakdown: {
-                        [key: string]: number;
-                    };
-                    videoPlayActions: number;
-                    video30SecWatchedActions: number;
-                    videoThruplayWatchedActions: number;
-                    videoP25WatchedActions: number;
-                    videoP50WatchedActions: number;
-                    videoP75WatchedActions: number;
-                    videoP95WatchedActions: number;
-                    videoP100WatchedActions: number;
-                    videoAvgTimeWatchedActions: number;
-                    video2SecWatchedActions: number;
-                    video6SecWatchedActions: number;
-                    video6SecFocusedViews: number;
-                    costPerThruplay: number;
-                };
-                /**
-                 * Spend and delivery over fromDate to toDate, money in the ad account currency.
-                 */
-                previousMetrics?: {
-                    spend: number;
-                    impressions: number;
-                    /**
-                     * Deduplicated across days for Meta ads when the platform returns it, as in v1.
-                     */
-                    reach: number;
-                    clicks: number;
-                    engagement: number;
-                    ctr: number;
-                    cpc: number;
-                    cpm: number;
-                    conversions: number;
-                    allConversions: number;
-                    costPerConversion: number;
-                    actions: {
-                        [key: string]: number;
-                    };
-                    actionValues: {
-                        [key: string]: number;
-                    };
-                    purchaseValue: number;
-                    roas: number;
-                    costPerAction: {
-                        [key: string]: number;
-                    };
-                    outboundClicks: number;
-                    outboundClicksCtr: number;
-                    inlineLinkClicks: number;
-                    inlineLinkClickCtr: number;
-                    uniqueClicks: number;
-                    uniqueCtr: number;
-                    funnel: {
-                        [key: string]: number;
-                    };
-                    engagementBreakdown: {
-                        [key: string]: number;
-                    };
-                    videoPlayActions: number;
-                    video30SecWatchedActions: number;
-                    videoThruplayWatchedActions: number;
-                    videoP25WatchedActions: number;
-                    videoP50WatchedActions: number;
-                    videoP75WatchedActions: number;
-                    videoP95WatchedActions: number;
-                    videoP100WatchedActions: number;
-                    videoAvgTimeWatchedActions: number;
-                    video2SecWatchedActions: number;
-                    video6SecWatchedActions: number;
-                    video6SecFocusedViews: number;
-                    costPerThruplay: number;
-                };
-                /**
-                 * With granularity=day: one point per day.
-                 */
-                daily?: Array<{
-                    spend: number;
-                    impressions: number;
-                    /**
-                     * Deduplicated across days for Meta ads when the platform returns it, as in v1.
-                     */
-                    reach: number;
-                    clicks: number;
-                    engagement: number;
-                    ctr: number;
-                    cpc: number;
-                    cpm: number;
-                    conversions: number;
-                    allConversions: number;
-                    costPerConversion: number;
-                    actions: {
-                        [key: string]: number;
-                    };
-                    actionValues: {
-                        [key: string]: number;
-                    };
-                    purchaseValue: number;
-                    roas: number;
-                    costPerAction: {
-                        [key: string]: number;
-                    };
-                    outboundClicks: number;
-                    outboundClicksCtr?: number;
-                    inlineLinkClicks: number;
-                    inlineLinkClickCtr?: number;
-                    uniqueClicks: number;
-                    uniqueCtr?: number;
-                    funnel: {
-                        [key: string]: number;
-                    };
-                    engagementBreakdown: {
-                        [key: string]: number;
-                    };
-                    videoPlayActions: number;
-                    video30SecWatchedActions: number;
-                    videoThruplayWatchedActions: number;
-                    videoP25WatchedActions: number;
-                    videoP50WatchedActions: number;
-                    videoP75WatchedActions: number;
-                    videoP95WatchedActions: number;
-                    videoP100WatchedActions: number;
-                    videoAvgTimeWatchedActions?: number;
-                    video2SecWatchedActions: number;
-                    video6SecWatchedActions: number;
-                    video6SecFocusedViews: number;
-                    costPerThruplay: number;
-                    date: string;
-                    qualityRanking?: string;
-                    engagementRateRanking?: string;
-                    conversionRateRanking?: string;
-                }>;
-                /**
-                 * With include=ads: up to 100 ads per ad set, highest spend first.
-                 */
-                ads?: Array<{
-                    id: string;
-                    name: string;
-                    platform: string;
-                    status: string;
-                    platformAdId?: string | null;
-                    thumbnailUrl: string | null;
-                    creativeType: string | null;
-                    platformCreativeType?: string;
-                    /**
-                     * With include=creative: the whole stored creative.
-                     */
-                    creative?: {};
-                    /**
-                     * Spend and delivery over fromDate to toDate, money in the ad account currency.
-                     */
-                    metrics: {
-                        spend: number;
-                        impressions: number;
-                        /**
-                         * Deduplicated across days for Meta ads when the platform returns it, as in v1.
-                         */
-                        reach: number;
-                        clicks: number;
-                        engagement: number;
-                        ctr: number;
-                        cpc: number;
-                        cpm: number;
-                        conversions: number;
-                        allConversions: number;
-                        costPerConversion: number;
-                        actions: {
-                            [key: string]: number;
-                        };
-                        actionValues: {
-                            [key: string]: number;
-                        };
-                        purchaseValue: number;
-                        roas: number;
-                        costPerAction: {
-                            [key: string]: number;
-                        };
-                        outboundClicks: number;
-                        outboundClicksCtr: number;
-                        inlineLinkClicks: number;
-                        inlineLinkClickCtr: number;
-                        uniqueClicks: number;
-                        uniqueCtr: number;
-                        funnel: {
-                            [key: string]: number;
-                        };
-                        engagementBreakdown: {
-                            [key: string]: number;
-                        };
-                        videoPlayActions: number;
-                        video30SecWatchedActions: number;
-                        videoThruplayWatchedActions: number;
-                        videoP25WatchedActions: number;
-                        videoP50WatchedActions: number;
-                        videoP75WatchedActions: number;
-                        videoP95WatchedActions: number;
-                        videoP100WatchedActions: number;
-                        videoAvgTimeWatchedActions: number;
-                        video2SecWatchedActions: number;
-                        video6SecWatchedActions: number;
-                        video6SecFocusedViews: number;
-                        costPerThruplay: number;
-                    };
-                    /**
-                     * Spend and delivery over fromDate to toDate, money in the ad account currency.
-                     */
-                    previousMetrics?: {
-                        spend: number;
-                        impressions: number;
-                        /**
-                         * Deduplicated across days for Meta ads when the platform returns it, as in v1.
-                         */
-                        reach: number;
-                        clicks: number;
-                        engagement: number;
-                        ctr: number;
-                        cpc: number;
-                        cpm: number;
-                        conversions: number;
-                        allConversions: number;
-                        costPerConversion: number;
-                        actions: {
-                            [key: string]: number;
-                        };
-                        actionValues: {
-                            [key: string]: number;
-                        };
-                        purchaseValue: number;
-                        roas: number;
-                        costPerAction: {
-                            [key: string]: number;
-                        };
-                        outboundClicks: number;
-                        outboundClicksCtr: number;
-                        inlineLinkClicks: number;
-                        inlineLinkClickCtr: number;
-                        uniqueClicks: number;
-                        uniqueCtr: number;
-                        funnel: {
-                            [key: string]: number;
-                        };
-                        engagementBreakdown: {
-                            [key: string]: number;
-                        };
-                        videoPlayActions: number;
-                        video30SecWatchedActions: number;
-                        videoThruplayWatchedActions: number;
-                        videoP25WatchedActions: number;
-                        videoP50WatchedActions: number;
-                        videoP75WatchedActions: number;
-                        videoP95WatchedActions: number;
-                        videoP100WatchedActions: number;
-                        videoAvgTimeWatchedActions: number;
-                        video2SecWatchedActions: number;
-                        video6SecWatchedActions: number;
-                        video6SecFocusedViews: number;
-                        costPerThruplay: number;
-                    };
-                    /**
-                     * With granularity=day: one point per day.
-                     */
-                    daily?: Array<{
-                        spend: number;
-                        impressions: number;
-                        /**
-                         * Deduplicated across days for Meta ads when the platform returns it, as in v1.
-                         */
-                        reach: number;
-                        clicks: number;
-                        engagement: number;
-                        ctr: number;
-                        cpc: number;
-                        cpm: number;
-                        conversions: number;
-                        allConversions: number;
-                        costPerConversion: number;
-                        actions: {
-                            [key: string]: number;
-                        };
-                        actionValues: {
-                            [key: string]: number;
-                        };
-                        purchaseValue: number;
-                        roas: number;
-                        costPerAction: {
-                            [key: string]: number;
-                        };
-                        outboundClicks: number;
-                        outboundClicksCtr?: number;
-                        inlineLinkClicks: number;
-                        inlineLinkClickCtr?: number;
-                        uniqueClicks: number;
-                        uniqueCtr?: number;
-                        funnel: {
-                            [key: string]: number;
-                        };
-                        engagementBreakdown: {
-                            [key: string]: number;
-                        };
-                        videoPlayActions: number;
-                        video30SecWatchedActions: number;
-                        videoThruplayWatchedActions: number;
-                        videoP25WatchedActions: number;
-                        videoP50WatchedActions: number;
-                        videoP75WatchedActions: number;
-                        videoP95WatchedActions: number;
-                        videoP100WatchedActions: number;
-                        videoAvgTimeWatchedActions?: number;
-                        video2SecWatchedActions: number;
-                        video6SecWatchedActions: number;
-                        video6SecFocusedViews: number;
-                        costPerThruplay: number;
-                        date: string;
-                        qualityRanking?: string;
-                        engagementRateRanking?: string;
-                        conversionRateRanking?: string;
-                    }>;
-                    [key: string]: unknown | string | (string | null) | (string | null) | (string | null) | {} | {
-                        spend: number;
-                        impressions: number;
-                        /**
-                         * Deduplicated across days for Meta ads when the platform returns it, as in v1.
-                         */
-                        reach: number;
-                        clicks: number;
-                        engagement: number;
-                        ctr: number;
-                        cpc: number;
-                        cpm: number;
-                        conversions: number;
-                        allConversions: number;
-                        costPerConversion: number;
-                        actions: {
-                            [key: string]: number;
-                        };
-                        actionValues: {
-                            [key: string]: number;
-                        };
-                        purchaseValue: number;
-                        roas: number;
-                        costPerAction: {
-                            [key: string]: number;
-                        };
-                        outboundClicks: number;
-                        outboundClicksCtr: number;
-                        inlineLinkClicks: number;
-                        inlineLinkClickCtr: number;
-                        uniqueClicks: number;
-                        uniqueCtr: number;
-                        funnel: {
-                            [key: string]: number;
-                        };
-                        engagementBreakdown: {
-                            [key: string]: number;
-                        };
-                        videoPlayActions: number;
-                        video30SecWatchedActions: number;
-                        videoThruplayWatchedActions: number;
-                        videoP25WatchedActions: number;
-                        videoP50WatchedActions: number;
-                        videoP75WatchedActions: number;
-                        videoP95WatchedActions: number;
-                        videoP100WatchedActions: number;
-                        videoAvgTimeWatchedActions: number;
-                        video2SecWatchedActions: number;
-                        video6SecWatchedActions: number;
-                        video6SecFocusedViews: number;
-                        costPerThruplay: number;
-                    } | {
-                        spend: number;
-                        impressions: number;
-                        /**
-                         * Deduplicated across days for Meta ads when the platform returns it, as in v1.
-                         */
-                        reach: number;
-                        clicks: number;
-                        engagement: number;
-                        ctr: number;
-                        cpc: number;
-                        cpm: number;
-                        conversions: number;
-                        allConversions: number;
-                        costPerConversion: number;
-                        actions: {
-                            [key: string]: number;
-                        };
-                        actionValues: {
-                            [key: string]: number;
-                        };
-                        purchaseValue: number;
-                        roas: number;
-                        costPerAction: {
-                            [key: string]: number;
-                        };
-                        outboundClicks: number;
-                        outboundClicksCtr: number;
-                        inlineLinkClicks: number;
-                        inlineLinkClickCtr: number;
-                        uniqueClicks: number;
-                        uniqueCtr: number;
-                        funnel: {
-                            [key: string]: number;
-                        };
-                        engagementBreakdown: {
-                            [key: string]: number;
-                        };
-                        videoPlayActions: number;
-                        video30SecWatchedActions: number;
-                        videoThruplayWatchedActions: number;
-                        videoP25WatchedActions: number;
-                        videoP50WatchedActions: number;
-                        videoP75WatchedActions: number;
-                        videoP95WatchedActions: number;
-                        videoP100WatchedActions: number;
-                        videoAvgTimeWatchedActions: number;
-                        video2SecWatchedActions: number;
-                        video6SecWatchedActions: number;
-                        video6SecFocusedViews: number;
-                        costPerThruplay: number;
-                    } | Array<{
-                        spend: number;
-                        impressions: number;
-                        /**
-                         * Deduplicated across days for Meta ads when the platform returns it, as in v1.
-                         */
-                        reach: number;
-                        clicks: number;
-                        engagement: number;
-                        ctr: number;
-                        cpc: number;
-                        cpm: number;
-                        conversions: number;
-                        allConversions: number;
-                        costPerConversion: number;
-                        actions: {
-                            [key: string]: number;
-                        };
-                        actionValues: {
-                            [key: string]: number;
-                        };
-                        purchaseValue: number;
-                        roas: number;
-                        costPerAction: {
-                            [key: string]: number;
-                        };
-                        outboundClicks: number;
-                        outboundClicksCtr?: number;
-                        inlineLinkClicks: number;
-                        inlineLinkClickCtr?: number;
-                        uniqueClicks: number;
-                        uniqueCtr?: number;
-                        funnel: {
-                            [key: string]: number;
-                        };
-                        engagementBreakdown: {
-                            [key: string]: number;
-                        };
-                        videoPlayActions: number;
-                        video30SecWatchedActions: number;
-                        videoThruplayWatchedActions: number;
-                        videoP25WatchedActions: number;
-                        videoP50WatchedActions: number;
-                        videoP75WatchedActions: number;
-                        videoP95WatchedActions: number;
-                        videoP100WatchedActions: number;
-                        videoAvgTimeWatchedActions?: number;
-                        video2SecWatchedActions: number;
-                        video6SecWatchedActions: number;
-                        video6SecFocusedViews: number;
-                        costPerThruplay: number;
-                        date: string;
-                        qualityRanking?: string;
-                        engagementRateRanking?: string;
-                        conversionRateRanking?: string;
-                    }> | undefined;
-                }>;
-                [key: string]: unknown | string | number | {
-                    spend: number;
-                    impressions: number;
-                    /**
-                     * Deduplicated across days for Meta ads when the platform returns it, as in v1.
-                     */
-                    reach: number;
-                    clicks: number;
-                    engagement: number;
-                    ctr: number;
-                    cpc: number;
-                    cpm: number;
-                    conversions: number;
-                    allConversions: number;
-                    costPerConversion: number;
-                    actions: {
-                        [key: string]: number;
-                    };
-                    actionValues: {
-                        [key: string]: number;
-                    };
-                    purchaseValue: number;
-                    roas: number;
-                    costPerAction: {
-                        [key: string]: number;
-                    };
-                    outboundClicks: number;
-                    outboundClicksCtr: number;
-                    inlineLinkClicks: number;
-                    inlineLinkClickCtr: number;
-                    uniqueClicks: number;
-                    uniqueCtr: number;
-                    funnel: {
-                        [key: string]: number;
-                    };
-                    engagementBreakdown: {
-                        [key: string]: number;
-                    };
-                    videoPlayActions: number;
-                    video30SecWatchedActions: number;
-                    videoThruplayWatchedActions: number;
-                    videoP25WatchedActions: number;
-                    videoP50WatchedActions: number;
-                    videoP75WatchedActions: number;
-                    videoP95WatchedActions: number;
-                    videoP100WatchedActions: number;
-                    videoAvgTimeWatchedActions: number;
-                    video2SecWatchedActions: number;
-                    video6SecWatchedActions: number;
-                    video6SecFocusedViews: number;
-                    costPerThruplay: number;
-                } | {
-                    spend: number;
-                    impressions: number;
-                    /**
-                     * Deduplicated across days for Meta ads when the platform returns it, as in v1.
-                     */
-                    reach: number;
-                    clicks: number;
-                    engagement: number;
-                    ctr: number;
-                    cpc: number;
-                    cpm: number;
-                    conversions: number;
-                    allConversions: number;
-                    costPerConversion: number;
-                    actions: {
-                        [key: string]: number;
-                    };
-                    actionValues: {
-                        [key: string]: number;
-                    };
-                    purchaseValue: number;
-                    roas: number;
-                    costPerAction: {
-                        [key: string]: number;
-                    };
-                    outboundClicks: number;
-                    outboundClicksCtr: number;
-                    inlineLinkClicks: number;
-                    inlineLinkClickCtr: number;
-                    uniqueClicks: number;
-                    uniqueCtr: number;
-                    funnel: {
-                        [key: string]: number;
-                    };
-                    engagementBreakdown: {
-                        [key: string]: number;
-                    };
-                    videoPlayActions: number;
-                    video30SecWatchedActions: number;
-                    videoThruplayWatchedActions: number;
-                    videoP25WatchedActions: number;
-                    videoP50WatchedActions: number;
-                    videoP75WatchedActions: number;
-                    videoP95WatchedActions: number;
-                    videoP100WatchedActions: number;
-                    videoAvgTimeWatchedActions: number;
-                    video2SecWatchedActions: number;
-                    video6SecWatchedActions: number;
-                    video6SecFocusedViews: number;
-                    costPerThruplay: number;
-                } | Array<{
-                    spend: number;
-                    impressions: number;
-                    /**
-                     * Deduplicated across days for Meta ads when the platform returns it, as in v1.
-                     */
-                    reach: number;
-                    clicks: number;
-                    engagement: number;
-                    ctr: number;
-                    cpc: number;
-                    cpm: number;
-                    conversions: number;
-                    allConversions: number;
-                    costPerConversion: number;
-                    actions: {
-                        [key: string]: number;
-                    };
-                    actionValues: {
-                        [key: string]: number;
-                    };
-                    purchaseValue: number;
-                    roas: number;
-                    costPerAction: {
-                        [key: string]: number;
-                    };
-                    outboundClicks: number;
-                    outboundClicksCtr?: number;
-                    inlineLinkClicks: number;
-                    inlineLinkClickCtr?: number;
-                    uniqueClicks: number;
-                    uniqueCtr?: number;
-                    funnel: {
-                        [key: string]: number;
-                    };
-                    engagementBreakdown: {
-                        [key: string]: number;
-                    };
-                    videoPlayActions: number;
-                    video30SecWatchedActions: number;
-                    videoThruplayWatchedActions: number;
-                    videoP25WatchedActions: number;
-                    videoP50WatchedActions: number;
-                    videoP75WatchedActions: number;
-                    videoP95WatchedActions: number;
-                    videoP100WatchedActions: number;
-                    videoAvgTimeWatchedActions?: number;
-                    video2SecWatchedActions: number;
-                    video6SecWatchedActions: number;
-                    video6SecFocusedViews: number;
-                    costPerThruplay: number;
-                    date: string;
-                    qualityRanking?: string;
-                    engagementRateRanking?: string;
-                    conversionRateRanking?: string;
-                }> | Array<{
-                    id: string;
-                    name: string;
-                    platform: string;
-                    status: string;
-                    platformAdId?: string | null;
-                    thumbnailUrl: string | null;
-                    creativeType: string | null;
-                    platformCreativeType?: string;
-                    /**
-                     * With include=creative: the whole stored creative.
-                     */
-                    creative?: {};
-                    /**
-                     * Spend and delivery over fromDate to toDate, money in the ad account currency.
-                     */
-                    metrics: {
-                        spend: number;
-                        impressions: number;
-                        /**
-                         * Deduplicated across days for Meta ads when the platform returns it, as in v1.
-                         */
-                        reach: number;
-                        clicks: number;
-                        engagement: number;
-                        ctr: number;
-                        cpc: number;
-                        cpm: number;
-                        conversions: number;
-                        allConversions: number;
-                        costPerConversion: number;
-                        actions: {
-                            [key: string]: number;
-                        };
-                        actionValues: {
-                            [key: string]: number;
-                        };
-                        purchaseValue: number;
-                        roas: number;
-                        costPerAction: {
-                            [key: string]: number;
-                        };
-                        outboundClicks: number;
-                        outboundClicksCtr: number;
-                        inlineLinkClicks: number;
-                        inlineLinkClickCtr: number;
-                        uniqueClicks: number;
-                        uniqueCtr: number;
-                        funnel: {
-                            [key: string]: number;
-                        };
-                        engagementBreakdown: {
-                            [key: string]: number;
-                        };
-                        videoPlayActions: number;
-                        video30SecWatchedActions: number;
-                        videoThruplayWatchedActions: number;
-                        videoP25WatchedActions: number;
-                        videoP50WatchedActions: number;
-                        videoP75WatchedActions: number;
-                        videoP95WatchedActions: number;
-                        videoP100WatchedActions: number;
-                        videoAvgTimeWatchedActions: number;
-                        video2SecWatchedActions: number;
-                        video6SecWatchedActions: number;
-                        video6SecFocusedViews: number;
-                        costPerThruplay: number;
-                    };
-                    /**
-                     * Spend and delivery over fromDate to toDate, money in the ad account currency.
-                     */
-                    previousMetrics?: {
-                        spend: number;
-                        impressions: number;
-                        /**
-                         * Deduplicated across days for Meta ads when the platform returns it, as in v1.
-                         */
-                        reach: number;
-                        clicks: number;
-                        engagement: number;
-                        ctr: number;
-                        cpc: number;
-                        cpm: number;
-                        conversions: number;
-                        allConversions: number;
-                        costPerConversion: number;
-                        actions: {
-                            [key: string]: number;
-                        };
-                        actionValues: {
-                            [key: string]: number;
-                        };
-                        purchaseValue: number;
-                        roas: number;
-                        costPerAction: {
-                            [key: string]: number;
-                        };
-                        outboundClicks: number;
-                        outboundClicksCtr: number;
-                        inlineLinkClicks: number;
-                        inlineLinkClickCtr: number;
-                        uniqueClicks: number;
-                        uniqueCtr: number;
-                        funnel: {
-                            [key: string]: number;
-                        };
-                        engagementBreakdown: {
-                            [key: string]: number;
-                        };
-                        videoPlayActions: number;
-                        video30SecWatchedActions: number;
-                        videoThruplayWatchedActions: number;
-                        videoP25WatchedActions: number;
-                        videoP50WatchedActions: number;
-                        videoP75WatchedActions: number;
-                        videoP95WatchedActions: number;
-                        videoP100WatchedActions: number;
-                        videoAvgTimeWatchedActions: number;
-                        video2SecWatchedActions: number;
-                        video6SecWatchedActions: number;
-                        video6SecFocusedViews: number;
-                        costPerThruplay: number;
-                    };
-                    /**
-                     * With granularity=day: one point per day.
-                     */
-                    daily?: Array<{
-                        spend: number;
-                        impressions: number;
-                        /**
-                         * Deduplicated across days for Meta ads when the platform returns it, as in v1.
-                         */
-                        reach: number;
-                        clicks: number;
-                        engagement: number;
-                        ctr: number;
-                        cpc: number;
-                        cpm: number;
-                        conversions: number;
-                        allConversions: number;
-                        costPerConversion: number;
-                        actions: {
-                            [key: string]: number;
-                        };
-                        actionValues: {
-                            [key: string]: number;
-                        };
-                        purchaseValue: number;
-                        roas: number;
-                        costPerAction: {
-                            [key: string]: number;
-                        };
-                        outboundClicks: number;
-                        outboundClicksCtr?: number;
-                        inlineLinkClicks: number;
-                        inlineLinkClickCtr?: number;
-                        uniqueClicks: number;
-                        uniqueCtr?: number;
-                        funnel: {
-                            [key: string]: number;
-                        };
-                        engagementBreakdown: {
-                            [key: string]: number;
-                        };
-                        videoPlayActions: number;
-                        video30SecWatchedActions: number;
-                        videoThruplayWatchedActions: number;
-                        videoP25WatchedActions: number;
-                        videoP50WatchedActions: number;
-                        videoP75WatchedActions: number;
-                        videoP95WatchedActions: number;
-                        videoP100WatchedActions: number;
-                        videoAvgTimeWatchedActions?: number;
-                        video2SecWatchedActions: number;
-                        video6SecWatchedActions: number;
-                        video6SecFocusedViews: number;
-                        costPerThruplay: number;
-                        date: string;
-                        qualityRanking?: string;
-                        engagementRateRanking?: string;
-                        conversionRateRanking?: string;
-                    }>;
-                    [key: string]: unknown | string | (string | null) | (string | null) | (string | null) | {} | {
-                        spend: number;
-                        impressions: number;
-                        /**
-                         * Deduplicated across days for Meta ads when the platform returns it, as in v1.
-                         */
-                        reach: number;
-                        clicks: number;
-                        engagement: number;
-                        ctr: number;
-                        cpc: number;
-                        cpm: number;
-                        conversions: number;
-                        allConversions: number;
-                        costPerConversion: number;
-                        actions: {
-                            [key: string]: number;
-                        };
-                        actionValues: {
-                            [key: string]: number;
-                        };
-                        purchaseValue: number;
-                        roas: number;
-                        costPerAction: {
-                            [key: string]: number;
-                        };
-                        outboundClicks: number;
-                        outboundClicksCtr: number;
-                        inlineLinkClicks: number;
-                        inlineLinkClickCtr: number;
-                        uniqueClicks: number;
-                        uniqueCtr: number;
-                        funnel: {
-                            [key: string]: number;
-                        };
-                        engagementBreakdown: {
-                            [key: string]: number;
-                        };
-                        videoPlayActions: number;
-                        video30SecWatchedActions: number;
-                        videoThruplayWatchedActions: number;
-                        videoP25WatchedActions: number;
-                        videoP50WatchedActions: number;
-                        videoP75WatchedActions: number;
-                        videoP95WatchedActions: number;
-                        videoP100WatchedActions: number;
-                        videoAvgTimeWatchedActions: number;
-                        video2SecWatchedActions: number;
-                        video6SecWatchedActions: number;
-                        video6SecFocusedViews: number;
-                        costPerThruplay: number;
-                    } | {
-                        spend: number;
-                        impressions: number;
-                        /**
-                         * Deduplicated across days for Meta ads when the platform returns it, as in v1.
-                         */
-                        reach: number;
-                        clicks: number;
-                        engagement: number;
-                        ctr: number;
-                        cpc: number;
-                        cpm: number;
-                        conversions: number;
-                        allConversions: number;
-                        costPerConversion: number;
-                        actions: {
-                            [key: string]: number;
-                        };
-                        actionValues: {
-                            [key: string]: number;
-                        };
-                        purchaseValue: number;
-                        roas: number;
-                        costPerAction: {
-                            [key: string]: number;
-                        };
-                        outboundClicks: number;
-                        outboundClicksCtr: number;
-                        inlineLinkClicks: number;
-                        inlineLinkClickCtr: number;
-                        uniqueClicks: number;
-                        uniqueCtr: number;
-                        funnel: {
-                            [key: string]: number;
-                        };
-                        engagementBreakdown: {
-                            [key: string]: number;
-                        };
-                        videoPlayActions: number;
-                        video30SecWatchedActions: number;
-                        videoThruplayWatchedActions: number;
-                        videoP25WatchedActions: number;
-                        videoP50WatchedActions: number;
-                        videoP75WatchedActions: number;
-                        videoP95WatchedActions: number;
-                        videoP100WatchedActions: number;
-                        videoAvgTimeWatchedActions: number;
-                        video2SecWatchedActions: number;
-                        video6SecWatchedActions: number;
-                        video6SecFocusedViews: number;
-                        costPerThruplay: number;
-                    } | Array<{
-                        spend: number;
-                        impressions: number;
-                        /**
-                         * Deduplicated across days for Meta ads when the platform returns it, as in v1.
-                         */
-                        reach: number;
-                        clicks: number;
-                        engagement: number;
-                        ctr: number;
-                        cpc: number;
-                        cpm: number;
-                        conversions: number;
-                        allConversions: number;
-                        costPerConversion: number;
-                        actions: {
-                            [key: string]: number;
-                        };
-                        actionValues: {
-                            [key: string]: number;
-                        };
-                        purchaseValue: number;
-                        roas: number;
-                        costPerAction: {
-                            [key: string]: number;
-                        };
-                        outboundClicks: number;
-                        outboundClicksCtr?: number;
-                        inlineLinkClicks: number;
-                        inlineLinkClickCtr?: number;
-                        uniqueClicks: number;
-                        uniqueCtr?: number;
-                        funnel: {
-                            [key: string]: number;
-                        };
-                        engagementBreakdown: {
-                            [key: string]: number;
-                        };
-                        videoPlayActions: number;
-                        video30SecWatchedActions: number;
-                        videoThruplayWatchedActions: number;
-                        videoP25WatchedActions: number;
-                        videoP50WatchedActions: number;
-                        videoP75WatchedActions: number;
-                        videoP95WatchedActions: number;
-                        videoP100WatchedActions: number;
-                        videoAvgTimeWatchedActions?: number;
-                        video2SecWatchedActions: number;
-                        video6SecWatchedActions: number;
-                        video6SecFocusedViews: number;
-                        costPerThruplay: number;
-                        date: string;
-                        qualityRanking?: string;
-                        engagementRateRanking?: string;
-                        conversionRateRanking?: string;
-                    }> | undefined;
-                }> | undefined;
-            }>;
-            [key: string]: unknown | string | number | (string | null) | Array<string> | {
-                spend: number;
-                impressions: number;
-                /**
-                 * Deduplicated across days for Meta ads when the platform returns it, as in v1.
-                 */
-                reach: number;
-                clicks: number;
-                engagement: number;
-                ctr: number;
-                cpc: number;
-                cpm: number;
-                conversions: number;
-                allConversions: number;
-                costPerConversion: number;
-                actions: {
-                    [key: string]: number;
-                };
-                actionValues: {
-                    [key: string]: number;
-                };
-                purchaseValue: number;
-                roas: number;
-                costPerAction: {
-                    [key: string]: number;
-                };
-                outboundClicks: number;
-                outboundClicksCtr: number;
-                inlineLinkClicks: number;
-                inlineLinkClickCtr: number;
-                uniqueClicks: number;
-                uniqueCtr: number;
-                funnel: {
-                    [key: string]: number;
-                };
-                engagementBreakdown: {
-                    [key: string]: number;
-                };
-                videoPlayActions: number;
-                video30SecWatchedActions: number;
-                videoThruplayWatchedActions: number;
-                videoP25WatchedActions: number;
-                videoP50WatchedActions: number;
-                videoP75WatchedActions: number;
-                videoP95WatchedActions: number;
-                videoP100WatchedActions: number;
-                videoAvgTimeWatchedActions: number;
-                video2SecWatchedActions: number;
-                video6SecWatchedActions: number;
-                video6SecFocusedViews: number;
-                costPerThruplay: number;
-            } | {
-                spend: number;
-                impressions: number;
-                /**
-                 * Deduplicated across days for Meta ads when the platform returns it, as in v1.
-                 */
-                reach: number;
-                clicks: number;
-                engagement: number;
-                ctr: number;
-                cpc: number;
-                cpm: number;
-                conversions: number;
-                allConversions: number;
-                costPerConversion: number;
-                actions: {
-                    [key: string]: number;
-                };
-                actionValues: {
-                    [key: string]: number;
-                };
-                purchaseValue: number;
-                roas: number;
-                costPerAction: {
-                    [key: string]: number;
-                };
-                outboundClicks: number;
-                outboundClicksCtr: number;
-                inlineLinkClicks: number;
-                inlineLinkClickCtr: number;
-                uniqueClicks: number;
-                uniqueCtr: number;
-                funnel: {
-                    [key: string]: number;
-                };
-                engagementBreakdown: {
-                    [key: string]: number;
-                };
-                videoPlayActions: number;
-                video30SecWatchedActions: number;
-                videoThruplayWatchedActions: number;
-                videoP25WatchedActions: number;
-                videoP50WatchedActions: number;
-                videoP75WatchedActions: number;
-                videoP95WatchedActions: number;
-                videoP100WatchedActions: number;
-                videoAvgTimeWatchedActions: number;
-                video2SecWatchedActions: number;
-                video6SecWatchedActions: number;
-                video6SecFocusedViews: number;
-                costPerThruplay: number;
-            } | Array<{
-                spend: number;
-                impressions: number;
-                /**
-                 * Deduplicated across days for Meta ads when the platform returns it, as in v1.
-                 */
-                reach: number;
-                clicks: number;
-                engagement: number;
-                ctr: number;
-                cpc: number;
-                cpm: number;
-                conversions: number;
-                allConversions: number;
-                costPerConversion: number;
-                actions: {
-                    [key: string]: number;
-                };
-                actionValues: {
-                    [key: string]: number;
-                };
-                purchaseValue: number;
-                roas: number;
-                costPerAction: {
-                    [key: string]: number;
-                };
-                outboundClicks: number;
-                outboundClicksCtr?: number;
-                inlineLinkClicks: number;
-                inlineLinkClickCtr?: number;
-                uniqueClicks: number;
-                uniqueCtr?: number;
-                funnel: {
-                    [key: string]: number;
-                };
-                engagementBreakdown: {
-                    [key: string]: number;
-                };
-                videoPlayActions: number;
-                video30SecWatchedActions: number;
-                videoThruplayWatchedActions: number;
-                videoP25WatchedActions: number;
-                videoP50WatchedActions: number;
-                videoP75WatchedActions: number;
-                videoP95WatchedActions: number;
-                videoP100WatchedActions: number;
-                videoAvgTimeWatchedActions?: number;
-                video2SecWatchedActions: number;
-                video6SecWatchedActions: number;
-                video6SecFocusedViews: number;
-                costPerThruplay: number;
-                date: string;
-                qualityRanking?: string;
-                engagementRateRanking?: string;
-                conversionRateRanking?: string;
-            }> | Array<{
-                platformAdSetId: string;
-                adSetName: string;
-                status: string;
-                adCount: number;
-                /**
-                 * Spend and delivery over fromDate to toDate, money in the ad account currency.
-                 */
-                metrics: {
-                    spend: number;
-                    impressions: number;
-                    /**
-                     * Deduplicated across days for Meta ads when the platform returns it, as in v1.
-                     */
-                    reach: number;
-                    clicks: number;
-                    engagement: number;
-                    ctr: number;
-                    cpc: number;
-                    cpm: number;
-                    conversions: number;
-                    allConversions: number;
-                    costPerConversion: number;
-                    actions: {
-                        [key: string]: number;
-                    };
-                    actionValues: {
-                        [key: string]: number;
-                    };
-                    purchaseValue: number;
-                    roas: number;
-                    costPerAction: {
-                        [key: string]: number;
-                    };
-                    outboundClicks: number;
-                    outboundClicksCtr: number;
-                    inlineLinkClicks: number;
-                    inlineLinkClickCtr: number;
-                    uniqueClicks: number;
-                    uniqueCtr: number;
-                    funnel: {
-                        [key: string]: number;
-                    };
-                    engagementBreakdown: {
-                        [key: string]: number;
-                    };
-                    videoPlayActions: number;
-                    video30SecWatchedActions: number;
-                    videoThruplayWatchedActions: number;
-                    videoP25WatchedActions: number;
-                    videoP50WatchedActions: number;
-                    videoP75WatchedActions: number;
-                    videoP95WatchedActions: number;
-                    videoP100WatchedActions: number;
-                    videoAvgTimeWatchedActions: number;
-                    video2SecWatchedActions: number;
-                    video6SecWatchedActions: number;
-                    video6SecFocusedViews: number;
-                    costPerThruplay: number;
-                };
-                /**
-                 * Spend and delivery over fromDate to toDate, money in the ad account currency.
-                 */
-                previousMetrics?: {
-                    spend: number;
-                    impressions: number;
-                    /**
-                     * Deduplicated across days for Meta ads when the platform returns it, as in v1.
-                     */
-                    reach: number;
-                    clicks: number;
-                    engagement: number;
-                    ctr: number;
-                    cpc: number;
-                    cpm: number;
-                    conversions: number;
-                    allConversions: number;
-                    costPerConversion: number;
-                    actions: {
-                        [key: string]: number;
-                    };
-                    actionValues: {
-                        [key: string]: number;
-                    };
-                    purchaseValue: number;
-                    roas: number;
-                    costPerAction: {
-                        [key: string]: number;
-                    };
-                    outboundClicks: number;
-                    outboundClicksCtr: number;
-                    inlineLinkClicks: number;
-                    inlineLinkClickCtr: number;
-                    uniqueClicks: number;
-                    uniqueCtr: number;
-                    funnel: {
-                        [key: string]: number;
-                    };
-                    engagementBreakdown: {
-                        [key: string]: number;
-                    };
-                    videoPlayActions: number;
-                    video30SecWatchedActions: number;
-                    videoThruplayWatchedActions: number;
-                    videoP25WatchedActions: number;
-                    videoP50WatchedActions: number;
-                    videoP75WatchedActions: number;
-                    videoP95WatchedActions: number;
-                    videoP100WatchedActions: number;
-                    videoAvgTimeWatchedActions: number;
-                    video2SecWatchedActions: number;
-                    video6SecWatchedActions: number;
-                    video6SecFocusedViews: number;
-                    costPerThruplay: number;
-                };
-                /**
-                 * With granularity=day: one point per day.
-                 */
-                daily?: Array<{
-                    spend: number;
-                    impressions: number;
-                    /**
-                     * Deduplicated across days for Meta ads when the platform returns it, as in v1.
-                     */
-                    reach: number;
-                    clicks: number;
-                    engagement: number;
-                    ctr: number;
-                    cpc: number;
-                    cpm: number;
-                    conversions: number;
-                    allConversions: number;
-                    costPerConversion: number;
-                    actions: {
-                        [key: string]: number;
-                    };
-                    actionValues: {
-                        [key: string]: number;
-                    };
-                    purchaseValue: number;
-                    roas: number;
-                    costPerAction: {
-                        [key: string]: number;
-                    };
-                    outboundClicks: number;
-                    outboundClicksCtr?: number;
-                    inlineLinkClicks: number;
-                    inlineLinkClickCtr?: number;
-                    uniqueClicks: number;
-                    uniqueCtr?: number;
-                    funnel: {
-                        [key: string]: number;
-                    };
-                    engagementBreakdown: {
-                        [key: string]: number;
-                    };
-                    videoPlayActions: number;
-                    video30SecWatchedActions: number;
-                    videoThruplayWatchedActions: number;
-                    videoP25WatchedActions: number;
-                    videoP50WatchedActions: number;
-                    videoP75WatchedActions: number;
-                    videoP95WatchedActions: number;
-                    videoP100WatchedActions: number;
-                    videoAvgTimeWatchedActions?: number;
-                    video2SecWatchedActions: number;
-                    video6SecWatchedActions: number;
-                    video6SecFocusedViews: number;
-                    costPerThruplay: number;
-                    date: string;
-                    qualityRanking?: string;
-                    engagementRateRanking?: string;
-                    conversionRateRanking?: string;
-                }>;
-                /**
-                 * With include=ads: up to 100 ads per ad set, highest spend first.
-                 */
-                ads?: Array<{
-                    id: string;
-                    name: string;
-                    platform: string;
-                    status: string;
-                    platformAdId?: string | null;
-                    thumbnailUrl: string | null;
-                    creativeType: string | null;
-                    platformCreativeType?: string;
-                    /**
-                     * With include=creative: the whole stored creative.
-                     */
-                    creative?: {};
-                    /**
-                     * Spend and delivery over fromDate to toDate, money in the ad account currency.
-                     */
-                    metrics: {
-                        spend: number;
-                        impressions: number;
-                        /**
-                         * Deduplicated across days for Meta ads when the platform returns it, as in v1.
-                         */
-                        reach: number;
-                        clicks: number;
-                        engagement: number;
-                        ctr: number;
-                        cpc: number;
-                        cpm: number;
-                        conversions: number;
-                        allConversions: number;
-                        costPerConversion: number;
-                        actions: {
-                            [key: string]: number;
-                        };
-                        actionValues: {
-                            [key: string]: number;
-                        };
-                        purchaseValue: number;
-                        roas: number;
-                        costPerAction: {
-                            [key: string]: number;
-                        };
-                        outboundClicks: number;
-                        outboundClicksCtr: number;
-                        inlineLinkClicks: number;
-                        inlineLinkClickCtr: number;
-                        uniqueClicks: number;
-                        uniqueCtr: number;
-                        funnel: {
-                            [key: string]: number;
-                        };
-                        engagementBreakdown: {
-                            [key: string]: number;
-                        };
-                        videoPlayActions: number;
-                        video30SecWatchedActions: number;
-                        videoThruplayWatchedActions: number;
-                        videoP25WatchedActions: number;
-                        videoP50WatchedActions: number;
-                        videoP75WatchedActions: number;
-                        videoP95WatchedActions: number;
-                        videoP100WatchedActions: number;
-                        videoAvgTimeWatchedActions: number;
-                        video2SecWatchedActions: number;
-                        video6SecWatchedActions: number;
-                        video6SecFocusedViews: number;
-                        costPerThruplay: number;
-                    };
-                    /**
-                     * Spend and delivery over fromDate to toDate, money in the ad account currency.
-                     */
-                    previousMetrics?: {
-                        spend: number;
-                        impressions: number;
-                        /**
-                         * Deduplicated across days for Meta ads when the platform returns it, as in v1.
-                         */
-                        reach: number;
-                        clicks: number;
-                        engagement: number;
-                        ctr: number;
-                        cpc: number;
-                        cpm: number;
-                        conversions: number;
-                        allConversions: number;
-                        costPerConversion: number;
-                        actions: {
-                            [key: string]: number;
-                        };
-                        actionValues: {
-                            [key: string]: number;
-                        };
-                        purchaseValue: number;
-                        roas: number;
-                        costPerAction: {
-                            [key: string]: number;
-                        };
-                        outboundClicks: number;
-                        outboundClicksCtr: number;
-                        inlineLinkClicks: number;
-                        inlineLinkClickCtr: number;
-                        uniqueClicks: number;
-                        uniqueCtr: number;
-                        funnel: {
-                            [key: string]: number;
-                        };
-                        engagementBreakdown: {
-                            [key: string]: number;
-                        };
-                        videoPlayActions: number;
-                        video30SecWatchedActions: number;
-                        videoThruplayWatchedActions: number;
-                        videoP25WatchedActions: number;
-                        videoP50WatchedActions: number;
-                        videoP75WatchedActions: number;
-                        videoP95WatchedActions: number;
-                        videoP100WatchedActions: number;
-                        videoAvgTimeWatchedActions: number;
-                        video2SecWatchedActions: number;
-                        video6SecWatchedActions: number;
-                        video6SecFocusedViews: number;
-                        costPerThruplay: number;
-                    };
-                    /**
-                     * With granularity=day: one point per day.
-                     */
-                    daily?: Array<{
-                        spend: number;
-                        impressions: number;
-                        /**
-                         * Deduplicated across days for Meta ads when the platform returns it, as in v1.
-                         */
-                        reach: number;
-                        clicks: number;
-                        engagement: number;
-                        ctr: number;
-                        cpc: number;
-                        cpm: number;
-                        conversions: number;
-                        allConversions: number;
-                        costPerConversion: number;
-                        actions: {
-                            [key: string]: number;
-                        };
-                        actionValues: {
-                            [key: string]: number;
-                        };
-                        purchaseValue: number;
-                        roas: number;
-                        costPerAction: {
-                            [key: string]: number;
-                        };
-                        outboundClicks: number;
-                        outboundClicksCtr?: number;
-                        inlineLinkClicks: number;
-                        inlineLinkClickCtr?: number;
-                        uniqueClicks: number;
-                        uniqueCtr?: number;
-                        funnel: {
-                            [key: string]: number;
-                        };
-                        engagementBreakdown: {
-                            [key: string]: number;
-                        };
-                        videoPlayActions: number;
-                        video30SecWatchedActions: number;
-                        videoThruplayWatchedActions: number;
-                        videoP25WatchedActions: number;
-                        videoP50WatchedActions: number;
-                        videoP75WatchedActions: number;
-                        videoP95WatchedActions: number;
-                        videoP100WatchedActions: number;
-                        videoAvgTimeWatchedActions?: number;
-                        video2SecWatchedActions: number;
-                        video6SecWatchedActions: number;
-                        video6SecFocusedViews: number;
-                        costPerThruplay: number;
-                        date: string;
-                        qualityRanking?: string;
-                        engagementRateRanking?: string;
-                        conversionRateRanking?: string;
-                    }>;
-                    [key: string]: unknown | string | (string | null) | (string | null) | (string | null) | {} | {
-                        spend: number;
-                        impressions: number;
-                        /**
-                         * Deduplicated across days for Meta ads when the platform returns it, as in v1.
-                         */
-                        reach: number;
-                        clicks: number;
-                        engagement: number;
-                        ctr: number;
-                        cpc: number;
-                        cpm: number;
-                        conversions: number;
-                        allConversions: number;
-                        costPerConversion: number;
-                        actions: {
-                            [key: string]: number;
-                        };
-                        actionValues: {
-                            [key: string]: number;
-                        };
-                        purchaseValue: number;
-                        roas: number;
-                        costPerAction: {
-                            [key: string]: number;
-                        };
-                        outboundClicks: number;
-                        outboundClicksCtr: number;
-                        inlineLinkClicks: number;
-                        inlineLinkClickCtr: number;
-                        uniqueClicks: number;
-                        uniqueCtr: number;
-                        funnel: {
-                            [key: string]: number;
-                        };
-                        engagementBreakdown: {
-                            [key: string]: number;
-                        };
-                        videoPlayActions: number;
-                        video30SecWatchedActions: number;
-                        videoThruplayWatchedActions: number;
-                        videoP25WatchedActions: number;
-                        videoP50WatchedActions: number;
-                        videoP75WatchedActions: number;
-                        videoP95WatchedActions: number;
-                        videoP100WatchedActions: number;
-                        videoAvgTimeWatchedActions: number;
-                        video2SecWatchedActions: number;
-                        video6SecWatchedActions: number;
-                        video6SecFocusedViews: number;
-                        costPerThruplay: number;
-                    } | {
-                        spend: number;
-                        impressions: number;
-                        /**
-                         * Deduplicated across days for Meta ads when the platform returns it, as in v1.
-                         */
-                        reach: number;
-                        clicks: number;
-                        engagement: number;
-                        ctr: number;
-                        cpc: number;
-                        cpm: number;
-                        conversions: number;
-                        allConversions: number;
-                        costPerConversion: number;
-                        actions: {
-                            [key: string]: number;
-                        };
-                        actionValues: {
-                            [key: string]: number;
-                        };
-                        purchaseValue: number;
-                        roas: number;
-                        costPerAction: {
-                            [key: string]: number;
-                        };
-                        outboundClicks: number;
-                        outboundClicksCtr: number;
-                        inlineLinkClicks: number;
-                        inlineLinkClickCtr: number;
-                        uniqueClicks: number;
-                        uniqueCtr: number;
-                        funnel: {
-                            [key: string]: number;
-                        };
-                        engagementBreakdown: {
-                            [key: string]: number;
-                        };
-                        videoPlayActions: number;
-                        video30SecWatchedActions: number;
-                        videoThruplayWatchedActions: number;
-                        videoP25WatchedActions: number;
-                        videoP50WatchedActions: number;
-                        videoP75WatchedActions: number;
-                        videoP95WatchedActions: number;
-                        videoP100WatchedActions: number;
-                        videoAvgTimeWatchedActions: number;
-                        video2SecWatchedActions: number;
-                        video6SecWatchedActions: number;
-                        video6SecFocusedViews: number;
-                        costPerThruplay: number;
-                    } | Array<{
-                        spend: number;
-                        impressions: number;
-                        /**
-                         * Deduplicated across days for Meta ads when the platform returns it, as in v1.
-                         */
-                        reach: number;
-                        clicks: number;
-                        engagement: number;
-                        ctr: number;
-                        cpc: number;
-                        cpm: number;
-                        conversions: number;
-                        allConversions: number;
-                        costPerConversion: number;
-                        actions: {
-                            [key: string]: number;
-                        };
-                        actionValues: {
-                            [key: string]: number;
-                        };
-                        purchaseValue: number;
-                        roas: number;
-                        costPerAction: {
-                            [key: string]: number;
-                        };
-                        outboundClicks: number;
-                        outboundClicksCtr?: number;
-                        inlineLinkClicks: number;
-                        inlineLinkClickCtr?: number;
-                        uniqueClicks: number;
-                        uniqueCtr?: number;
-                        funnel: {
-                            [key: string]: number;
-                        };
-                        engagementBreakdown: {
-                            [key: string]: number;
-                        };
-                        videoPlayActions: number;
-                        video30SecWatchedActions: number;
-                        videoThruplayWatchedActions: number;
-                        videoP25WatchedActions: number;
-                        videoP50WatchedActions: number;
-                        videoP75WatchedActions: number;
-                        videoP95WatchedActions: number;
-                        videoP100WatchedActions: number;
-                        videoAvgTimeWatchedActions?: number;
-                        video2SecWatchedActions: number;
-                        video6SecWatchedActions: number;
-                        video6SecFocusedViews: number;
-                        costPerThruplay: number;
-                        date: string;
-                        qualityRanking?: string;
-                        engagementRateRanking?: string;
-                        conversionRateRanking?: string;
-                    }> | undefined;
-                }>;
-                [key: string]: unknown | string | number | {
-                    spend: number;
-                    impressions: number;
-                    /**
-                     * Deduplicated across days for Meta ads when the platform returns it, as in v1.
-                     */
-                    reach: number;
-                    clicks: number;
-                    engagement: number;
-                    ctr: number;
-                    cpc: number;
-                    cpm: number;
-                    conversions: number;
-                    allConversions: number;
-                    costPerConversion: number;
-                    actions: {
-                        [key: string]: number;
-                    };
-                    actionValues: {
-                        [key: string]: number;
-                    };
-                    purchaseValue: number;
-                    roas: number;
-                    costPerAction: {
-                        [key: string]: number;
-                    };
-                    outboundClicks: number;
-                    outboundClicksCtr: number;
-                    inlineLinkClicks: number;
-                    inlineLinkClickCtr: number;
-                    uniqueClicks: number;
-                    uniqueCtr: number;
-                    funnel: {
-                        [key: string]: number;
-                    };
-                    engagementBreakdown: {
-                        [key: string]: number;
-                    };
-                    videoPlayActions: number;
-                    video30SecWatchedActions: number;
-                    videoThruplayWatchedActions: number;
-                    videoP25WatchedActions: number;
-                    videoP50WatchedActions: number;
-                    videoP75WatchedActions: number;
-                    videoP95WatchedActions: number;
-                    videoP100WatchedActions: number;
-                    videoAvgTimeWatchedActions: number;
-                    video2SecWatchedActions: number;
-                    video6SecWatchedActions: number;
-                    video6SecFocusedViews: number;
-                    costPerThruplay: number;
-                } | {
-                    spend: number;
-                    impressions: number;
-                    /**
-                     * Deduplicated across days for Meta ads when the platform returns it, as in v1.
-                     */
-                    reach: number;
-                    clicks: number;
-                    engagement: number;
-                    ctr: number;
-                    cpc: number;
-                    cpm: number;
-                    conversions: number;
-                    allConversions: number;
-                    costPerConversion: number;
-                    actions: {
-                        [key: string]: number;
-                    };
-                    actionValues: {
-                        [key: string]: number;
-                    };
-                    purchaseValue: number;
-                    roas: number;
-                    costPerAction: {
-                        [key: string]: number;
-                    };
-                    outboundClicks: number;
-                    outboundClicksCtr: number;
-                    inlineLinkClicks: number;
-                    inlineLinkClickCtr: number;
-                    uniqueClicks: number;
-                    uniqueCtr: number;
-                    funnel: {
-                        [key: string]: number;
-                    };
-                    engagementBreakdown: {
-                        [key: string]: number;
-                    };
-                    videoPlayActions: number;
-                    video30SecWatchedActions: number;
-                    videoThruplayWatchedActions: number;
-                    videoP25WatchedActions: number;
-                    videoP50WatchedActions: number;
-                    videoP75WatchedActions: number;
-                    videoP95WatchedActions: number;
-                    videoP100WatchedActions: number;
-                    videoAvgTimeWatchedActions: number;
-                    video2SecWatchedActions: number;
-                    video6SecWatchedActions: number;
-                    video6SecFocusedViews: number;
-                    costPerThruplay: number;
-                } | Array<{
-                    spend: number;
-                    impressions: number;
-                    /**
-                     * Deduplicated across days for Meta ads when the platform returns it, as in v1.
-                     */
-                    reach: number;
-                    clicks: number;
-                    engagement: number;
-                    ctr: number;
-                    cpc: number;
-                    cpm: number;
-                    conversions: number;
-                    allConversions: number;
-                    costPerConversion: number;
-                    actions: {
-                        [key: string]: number;
-                    };
-                    actionValues: {
-                        [key: string]: number;
-                    };
-                    purchaseValue: number;
-                    roas: number;
-                    costPerAction: {
-                        [key: string]: number;
-                    };
-                    outboundClicks: number;
-                    outboundClicksCtr?: number;
-                    inlineLinkClicks: number;
-                    inlineLinkClickCtr?: number;
-                    uniqueClicks: number;
-                    uniqueCtr?: number;
-                    funnel: {
-                        [key: string]: number;
-                    };
-                    engagementBreakdown: {
-                        [key: string]: number;
-                    };
-                    videoPlayActions: number;
-                    video30SecWatchedActions: number;
-                    videoThruplayWatchedActions: number;
-                    videoP25WatchedActions: number;
-                    videoP50WatchedActions: number;
-                    videoP75WatchedActions: number;
-                    videoP95WatchedActions: number;
-                    videoP100WatchedActions: number;
-                    videoAvgTimeWatchedActions?: number;
-                    video2SecWatchedActions: number;
-                    video6SecWatchedActions: number;
-                    video6SecFocusedViews: number;
-                    costPerThruplay: number;
-                    date: string;
-                    qualityRanking?: string;
-                    engagementRateRanking?: string;
-                    conversionRateRanking?: string;
-                }> | Array<{
-                    id: string;
-                    name: string;
-                    platform: string;
-                    status: string;
-                    platformAdId?: string | null;
-                    thumbnailUrl: string | null;
-                    creativeType: string | null;
-                    platformCreativeType?: string;
-                    /**
-                     * With include=creative: the whole stored creative.
-                     */
-                    creative?: {};
-                    /**
-                     * Spend and delivery over fromDate to toDate, money in the ad account currency.
-                     */
-                    metrics: {
-                        spend: number;
-                        impressions: number;
-                        /**
-                         * Deduplicated across days for Meta ads when the platform returns it, as in v1.
-                         */
-                        reach: number;
-                        clicks: number;
-                        engagement: number;
-                        ctr: number;
-                        cpc: number;
-                        cpm: number;
-                        conversions: number;
-                        allConversions: number;
-                        costPerConversion: number;
-                        actions: {
-                            [key: string]: number;
-                        };
-                        actionValues: {
-                            [key: string]: number;
-                        };
-                        purchaseValue: number;
-                        roas: number;
-                        costPerAction: {
-                            [key: string]: number;
-                        };
-                        outboundClicks: number;
-                        outboundClicksCtr: number;
-                        inlineLinkClicks: number;
-                        inlineLinkClickCtr: number;
-                        uniqueClicks: number;
-                        uniqueCtr: number;
-                        funnel: {
-                            [key: string]: number;
-                        };
-                        engagementBreakdown: {
-                            [key: string]: number;
-                        };
-                        videoPlayActions: number;
-                        video30SecWatchedActions: number;
-                        videoThruplayWatchedActions: number;
-                        videoP25WatchedActions: number;
-                        videoP50WatchedActions: number;
-                        videoP75WatchedActions: number;
-                        videoP95WatchedActions: number;
-                        videoP100WatchedActions: number;
-                        videoAvgTimeWatchedActions: number;
-                        video2SecWatchedActions: number;
-                        video6SecWatchedActions: number;
-                        video6SecFocusedViews: number;
-                        costPerThruplay: number;
-                    };
-                    /**
-                     * Spend and delivery over fromDate to toDate, money in the ad account currency.
-                     */
-                    previousMetrics?: {
-                        spend: number;
-                        impressions: number;
-                        /**
-                         * Deduplicated across days for Meta ads when the platform returns it, as in v1.
-                         */
-                        reach: number;
-                        clicks: number;
-                        engagement: number;
-                        ctr: number;
-                        cpc: number;
-                        cpm: number;
-                        conversions: number;
-                        allConversions: number;
-                        costPerConversion: number;
-                        actions: {
-                            [key: string]: number;
-                        };
-                        actionValues: {
-                            [key: string]: number;
-                        };
-                        purchaseValue: number;
-                        roas: number;
-                        costPerAction: {
-                            [key: string]: number;
-                        };
-                        outboundClicks: number;
-                        outboundClicksCtr: number;
-                        inlineLinkClicks: number;
-                        inlineLinkClickCtr: number;
-                        uniqueClicks: number;
-                        uniqueCtr: number;
-                        funnel: {
-                            [key: string]: number;
-                        };
-                        engagementBreakdown: {
-                            [key: string]: number;
-                        };
-                        videoPlayActions: number;
-                        video30SecWatchedActions: number;
-                        videoThruplayWatchedActions: number;
-                        videoP25WatchedActions: number;
-                        videoP50WatchedActions: number;
-                        videoP75WatchedActions: number;
-                        videoP95WatchedActions: number;
-                        videoP100WatchedActions: number;
-                        videoAvgTimeWatchedActions: number;
-                        video2SecWatchedActions: number;
-                        video6SecWatchedActions: number;
-                        video6SecFocusedViews: number;
-                        costPerThruplay: number;
-                    };
-                    /**
-                     * With granularity=day: one point per day.
-                     */
-                    daily?: Array<{
-                        spend: number;
-                        impressions: number;
-                        /**
-                         * Deduplicated across days for Meta ads when the platform returns it, as in v1.
-                         */
-                        reach: number;
-                        clicks: number;
-                        engagement: number;
-                        ctr: number;
-                        cpc: number;
-                        cpm: number;
-                        conversions: number;
-                        allConversions: number;
-                        costPerConversion: number;
-                        actions: {
-                            [key: string]: number;
-                        };
-                        actionValues: {
-                            [key: string]: number;
-                        };
-                        purchaseValue: number;
-                        roas: number;
-                        costPerAction: {
-                            [key: string]: number;
-                        };
-                        outboundClicks: number;
-                        outboundClicksCtr?: number;
-                        inlineLinkClicks: number;
-                        inlineLinkClickCtr?: number;
-                        uniqueClicks: number;
-                        uniqueCtr?: number;
-                        funnel: {
-                            [key: string]: number;
-                        };
-                        engagementBreakdown: {
-                            [key: string]: number;
-                        };
-                        videoPlayActions: number;
-                        video30SecWatchedActions: number;
-                        videoThruplayWatchedActions: number;
-                        videoP25WatchedActions: number;
-                        videoP50WatchedActions: number;
-                        videoP75WatchedActions: number;
-                        videoP95WatchedActions: number;
-                        videoP100WatchedActions: number;
-                        videoAvgTimeWatchedActions?: number;
-                        video2SecWatchedActions: number;
-                        video6SecWatchedActions: number;
-                        video6SecFocusedViews: number;
-                        costPerThruplay: number;
-                        date: string;
-                        qualityRanking?: string;
-                        engagementRateRanking?: string;
-                        conversionRateRanking?: string;
-                    }>;
-                    [key: string]: unknown | string | (string | null) | (string | null) | (string | null) | {} | {
-                        spend: number;
-                        impressions: number;
-                        /**
-                         * Deduplicated across days for Meta ads when the platform returns it, as in v1.
-                         */
-                        reach: number;
-                        clicks: number;
-                        engagement: number;
-                        ctr: number;
-                        cpc: number;
-                        cpm: number;
-                        conversions: number;
-                        allConversions: number;
-                        costPerConversion: number;
-                        actions: {
-                            [key: string]: number;
-                        };
-                        actionValues: {
-                            [key: string]: number;
-                        };
-                        purchaseValue: number;
-                        roas: number;
-                        costPerAction: {
-                            [key: string]: number;
-                        };
-                        outboundClicks: number;
-                        outboundClicksCtr: number;
-                        inlineLinkClicks: number;
-                        inlineLinkClickCtr: number;
-                        uniqueClicks: number;
-                        uniqueCtr: number;
-                        funnel: {
-                            [key: string]: number;
-                        };
-                        engagementBreakdown: {
-                            [key: string]: number;
-                        };
-                        videoPlayActions: number;
-                        video30SecWatchedActions: number;
-                        videoThruplayWatchedActions: number;
-                        videoP25WatchedActions: number;
-                        videoP50WatchedActions: number;
-                        videoP75WatchedActions: number;
-                        videoP95WatchedActions: number;
-                        videoP100WatchedActions: number;
-                        videoAvgTimeWatchedActions: number;
-                        video2SecWatchedActions: number;
-                        video6SecWatchedActions: number;
-                        video6SecFocusedViews: number;
-                        costPerThruplay: number;
-                    } | {
-                        spend: number;
-                        impressions: number;
-                        /**
-                         * Deduplicated across days for Meta ads when the platform returns it, as in v1.
-                         */
-                        reach: number;
-                        clicks: number;
-                        engagement: number;
-                        ctr: number;
-                        cpc: number;
-                        cpm: number;
-                        conversions: number;
-                        allConversions: number;
-                        costPerConversion: number;
-                        actions: {
-                            [key: string]: number;
-                        };
-                        actionValues: {
-                            [key: string]: number;
-                        };
-                        purchaseValue: number;
-                        roas: number;
-                        costPerAction: {
-                            [key: string]: number;
-                        };
-                        outboundClicks: number;
-                        outboundClicksCtr: number;
-                        inlineLinkClicks: number;
-                        inlineLinkClickCtr: number;
-                        uniqueClicks: number;
-                        uniqueCtr: number;
-                        funnel: {
-                            [key: string]: number;
-                        };
-                        engagementBreakdown: {
-                            [key: string]: number;
-                        };
-                        videoPlayActions: number;
-                        video30SecWatchedActions: number;
-                        videoThruplayWatchedActions: number;
-                        videoP25WatchedActions: number;
-                        videoP50WatchedActions: number;
-                        videoP75WatchedActions: number;
-                        videoP95WatchedActions: number;
-                        videoP100WatchedActions: number;
-                        videoAvgTimeWatchedActions: number;
-                        video2SecWatchedActions: number;
-                        video6SecWatchedActions: number;
-                        video6SecFocusedViews: number;
-                        costPerThruplay: number;
-                    } | Array<{
-                        spend: number;
-                        impressions: number;
-                        /**
-                         * Deduplicated across days for Meta ads when the platform returns it, as in v1.
-                         */
-                        reach: number;
-                        clicks: number;
-                        engagement: number;
-                        ctr: number;
-                        cpc: number;
-                        cpm: number;
-                        conversions: number;
-                        allConversions: number;
-                        costPerConversion: number;
-                        actions: {
-                            [key: string]: number;
-                        };
-                        actionValues: {
-                            [key: string]: number;
-                        };
-                        purchaseValue: number;
-                        roas: number;
-                        costPerAction: {
-                            [key: string]: number;
-                        };
-                        outboundClicks: number;
-                        outboundClicksCtr?: number;
-                        inlineLinkClicks: number;
-                        inlineLinkClickCtr?: number;
-                        uniqueClicks: number;
-                        uniqueCtr?: number;
-                        funnel: {
-                            [key: string]: number;
-                        };
-                        engagementBreakdown: {
-                            [key: string]: number;
-                        };
-                        videoPlayActions: number;
-                        video30SecWatchedActions: number;
-                        videoThruplayWatchedActions: number;
-                        videoP25WatchedActions: number;
-                        videoP50WatchedActions: number;
-                        videoP75WatchedActions: number;
-                        videoP95WatchedActions: number;
-                        videoP100WatchedActions: number;
-                        videoAvgTimeWatchedActions?: number;
-                        video2SecWatchedActions: number;
-                        video6SecWatchedActions: number;
-                        video6SecFocusedViews: number;
-                        costPerThruplay: number;
-                        date: string;
-                        qualityRanking?: string;
-                        engagementRateRanking?: string;
-                        conversionRateRanking?: string;
-                    }> | undefined;
-                }> | undefined;
-            }> | undefined;
-        }>;
+        data: Array<CampaignListItem>;
         pagination: {
             /**
              * Send it as cursor, with the same query, to read the next page; null on the last page. To go back, send again a cursor received earlier: it reads from that point. Cursors do not expire, except where the list says so (changedSince) and where a list relays a platform cursor the platform expires.
