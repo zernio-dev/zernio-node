@@ -57247,9 +57247,13 @@ export type ListLeadsResponses = {
              */
             id: string | null;
             /**
-             * meta, google or linkedin.
+             * meta, google, linkedin, tiktok or web.
              */
             platform: string | null;
+            /**
+             * On a Meta lead: whether it came through Facebook or Instagram, when Meta says.
+             */
+            publisherPlatform: ('facebook' | 'instagram') | null;
             /**
              * The id the platform gave the lead.
              */
@@ -57277,6 +57281,32 @@ export type ListLeadsResponses = {
             firstContactedAt: string | null;
             conversationId: string | null;
             webhookDeliveredAt: string | null;
+            /**
+             * On a website-form lead: where the visitor came from.
+             */
+            attribution: {
+                /**
+                 * Ad click ids the visitor arrived with, by name (gclid, fbclid, ttclid...).
+                 */
+                clickIds?: {
+                    [key: string]: string;
+                };
+                /**
+                 * The utm_* parameters of the landing URL, by name.
+                 */
+                utm?: {
+                    [key: string]: string;
+                };
+                visitorId?: string;
+                /**
+                 * The page the form was sent from.
+                 */
+                sourceUrl?: string;
+                /**
+                 * The tracking site the form belongs to.
+                 */
+                siteId?: string;
+            } | null;
         }>;
         pagination: {
             /**
@@ -57423,9 +57453,13 @@ export type ListFormLeadsResponses = {
              */
             id: string | null;
             /**
-             * meta, google or linkedin.
+             * meta, google, linkedin, tiktok or web.
              */
             platform: string | null;
+            /**
+             * On a Meta lead: whether it came through Facebook or Instagram, when Meta says.
+             */
+            publisherPlatform: ('facebook' | 'instagram') | null;
             /**
              * The id the platform gave the lead.
              */
@@ -57453,6 +57487,32 @@ export type ListFormLeadsResponses = {
             firstContactedAt: string | null;
             conversationId: string | null;
             webhookDeliveredAt: string | null;
+            /**
+             * On a website-form lead: where the visitor came from.
+             */
+            attribution: {
+                /**
+                 * Ad click ids the visitor arrived with, by name (gclid, fbclid, ttclid...).
+                 */
+                clickIds?: {
+                    [key: string]: string;
+                };
+                /**
+                 * The utm_* parameters of the landing URL, by name.
+                 */
+                utm?: {
+                    [key: string]: string;
+                };
+                visitorId?: string;
+                /**
+                 * The page the form was sent from.
+                 */
+                sourceUrl?: string;
+                /**
+                 * The tracking site the form belongs to.
+                 */
+                siteId?: string;
+            } | null;
         }>;
         pagination: {
             /**
