@@ -28895,6 +28895,9 @@ export const listChangelog = <ThrowOnError extends boolean = false>(options?: Op
  * submit: Zernio tracks each post through a tracking window, scores its authenticity and records
  * every earning in a ledger. Activate the campaign to start accepting submissions.
  *
+ * On `per_post` and `retainer` economics a budget above zero must cover at least one payout
+ * (`perApprovedPostCents` or `amountCents`), otherwise 400 `invalid_field_value`.
+ *
  * Creator campaigns run on usage-based billing; a workspace not on it gets 403
  * `feature_not_available`. `profileId` must be a profile this key can reach, otherwise 404.
  *
@@ -28979,6 +28982,9 @@ export const raiseCreatorCampaignBudget = <ThrowOnError extends boolean = false>
  * Moves a `draft` or `paused` campaign to `active`, where creators can join and submit posts and
  * tracked views accrue earnings. Needs at least one platform and a budget above zero; any other
  * starting state answers 409.
+ *
+ * On `per_post` and `retainer` campaigns the budget must cover at least one payout
+ * (`perApprovedPostCents` or `amountCents`), otherwise 409.
  *
  */
 export const activateCreatorCampaign = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<ActivateCreatorCampaignData, ThrowOnError>) => {

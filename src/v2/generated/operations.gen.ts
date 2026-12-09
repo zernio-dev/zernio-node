@@ -999,6 +999,7 @@ export const operations = {
   verifyAuth: { method: 'GET', path: '/auth/verify' },
   listTeamMembers: { method: 'GET', path: '/team/members', cursor: 'query' },
   removeTeamMember: { method: 'DELETE', path: '/team/members/{userId}', idempotencyRequired: true, job: true },
+  changeTeamMemberRole: { method: 'PATCH', path: '/team/members/{userId}/role' },
   createTeamInvitations: { method: 'POST', path: '/team/invitations', idempotencyRequired: true },
   resendTeamInvitation: { method: 'POST', path: '/team/invitations/{invitationId}/resend', idempotencyRequired: true },
   listTeamAuditLog: { method: 'GET', path: '/team/audit-log', cursor: 'query' },
