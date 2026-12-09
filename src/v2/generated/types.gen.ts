@@ -12610,6 +12610,174 @@ export type SequenceExitedWebhook = {
     dataTruncated?: true;
 };
 
+export type WorkflowRunStartedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'workflow.run.started';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        /**
+         * The contact the run is for, null when the run has none.
+         */
+        contactId: string | null;
+        object: AutomationRun | {
+            id: string;
+            type: 'automation_run';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the automation_run was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type WorkflowRunCompletedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'workflow.run.completed';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        /**
+         * The contact the run is for, null when the run has none.
+         */
+        contactId: string | null;
+        object: AutomationRun | {
+            id: string;
+            type: 'automation_run';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the automation_run was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type WorkflowRunFailedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'workflow.run.failed';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        /**
+         * The contact the run is for, null when the run has none.
+         */
+        contactId: string | null;
+        object: AutomationRun | {
+            id: string;
+            type: 'automation_run';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the automation_run was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type AutomationAlertOpenedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'automation.alert.opened';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        /**
+         * The check that moved the alert: for an alert resolved outside a check (the rule turned off, lost its alert settings, or was not evaluated for 7 days), the check that opened it.
+         */
+        checkId: string;
+        object: AutomationAlert | {
+            id: string;
+            type: 'automation_alert';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the automation_alert was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type AutomationAlertEscalatedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'automation.alert.escalated';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        /**
+         * The check that moved the alert: for an alert resolved outside a check (the rule turned off, lost its alert settings, or was not evaluated for 7 days), the check that opened it.
+         */
+        checkId: string;
+        object: AutomationAlert | {
+            id: string;
+            type: 'automation_alert';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the automation_alert was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type AutomationAlertResolvedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'automation.alert.resolved';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        /**
+         * The check that moved the alert: for an alert resolved outside a check (the rule turned off, lost its alert settings, or was not evaluated for 7 days), the check that opened it.
+         */
+        checkId: string;
+        object: AutomationAlert | {
+            id: string;
+            type: 'automation_alert';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the automation_alert was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
 /**
  * A template without its automations: GET /automations/templates/{templateId} answers them.
  */
@@ -12751,6 +12919,16 @@ export type Automation = {
     version: string;
     createdAt: string;
     updatedAt: string;
+    contactGate?: {
+        /**
+         * What the DM asks for. Phone numbers need their country code.
+         */
+        field: 'email' | 'phone' | 'either';
+        /**
+         * The question the DM asks before the reward.
+         */
+        message: string;
+    } | null;
     /**
      * Comment automations only, with include=keywordMisses: comments that reached the automation and matched no keyword, by day.
      */
@@ -12768,7 +12946,16 @@ export type Automation = {
      * On create and update only: settings that were saved but will not take effect, such as liking Instagram comments.
      */
     warnings?: Array<string>;
-    [key: string]: unknown | string | ('ad_rule' | 'event' | 'scheduled' | 'sequence' | 'comment' | 'workflow') | {
+    [key: string]: unknown | string | ('ad_rule' | 'event' | 'scheduled' | 'sequence' | 'comment' | 'workflow') | ({
+        /**
+         * What the DM asks for. Phone numbers need their country code.
+         */
+        field: 'email' | 'phone' | 'either';
+        /**
+         * The question the DM asks before the reward.
+         */
+        message: string;
+    } | null) | {
         total: number;
         retentionDays: number;
         samples: Array<{
@@ -48298,6 +48485,10 @@ export type CreateManagedBusinessData = {
         clientNote?: string;
         acceptFee: true;
         profileId?: string;
+        /**
+         * The `documentKey` of the tax certificate uploaded through `createManagedAdsDocumentUpload`. Required of a US business (`entityType: business`, `country: US`): its IRS EIN letter (CP 575 or 147C). Optional elsewhere.
+         */
+        taxCertificateKey?: string;
     };
     headers: {
         'idempotency-key': string;
@@ -83610,6 +83801,10 @@ export type PreviewAutomationDraftData = {
         steps?: unknown;
         limits?: unknown;
         graph?: unknown;
+        /**
+         * Comment automations on Instagram and Facebook only: `{ field: email | phone | either, message }` asks for an email or phone number before the DM and sends the DM once a valid one comes back. null turns it off.
+         */
+        contactGate?: unknown;
     };
     path?: never;
     query?: {
@@ -83711,6 +83906,10 @@ export type BacktestAutomationDraftData = {
         steps?: unknown;
         limits?: unknown;
         graph?: unknown;
+        /**
+         * Comment automations on Instagram and Facebook only: `{ field: email | phone | either, message }` asks for an email or phone number before the DM and sends the DM once a valid one comes back. null turns it off.
+         */
+        contactGate?: unknown;
     };
     path?: never;
     query?: {
@@ -83922,6 +84121,10 @@ export type CreateAutomationData = {
         steps?: unknown;
         limits?: unknown;
         graph?: unknown;
+        /**
+         * Comment automations on Instagram and Facebook only: `{ field: email | phone | either, message }` asks for an email or phone number before the DM and sends the DM once a valid one comes back. null turns it off.
+         */
+        contactGate?: unknown;
     };
     headers: {
         'idempotency-key': string;
@@ -84202,6 +84405,10 @@ export type UpdateAutomationData = {
         steps?: unknown;
         limits?: unknown;
         graph?: unknown;
+        /**
+         * Comment automations on Instagram and Facebook only: `{ field: email | phone | either, message }` asks for an email or phone number before the DM and sends the DM once a valid one comes back. null turns it off.
+         */
+        contactGate?: unknown;
     };
     headers?: {
         /**
@@ -133221,7 +133428,7 @@ export type CreateWebhookData = {
     body: {
         name: string;
         url: string;
-        events: Array<'post.scheduled' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved' | 'account.connected' | 'account.disconnected' | 'account.recovered' | 'account.restricted' | 'account.rate_limited' | 'account.permissions_changed' | 'account.privacy_request' | 'account.ads.initial_sync_completed' | 'account.ads.sync_failed' | 'account.ads.sync_recovered' | 'message.received' | 'message.sent' | 'message.delivered' | 'message.read' | 'message.failed' | 'message.edited' | 'message.deleted' | 'conversation.started' | 'conversation.control_changed' | 'comment.received' | 'reaction.received' | 'referral.received' | 'analytics.synced' | 'post.external.created' | 'post.external.updated' | 'post.external.deleted' | 'review.new' | 'review.updated' | 'review.deleted' | 'review.restored' | 'lead.received' | 'blog.article.published' | 'blog.article.failed' | 'campaign.created' | 'campaign.updated' | 'campaign.status_changed' | 'ad_set.created' | 'ad_set.updated' | 'ad.created' | 'ad.updated' | 'whatsapp.template.status_updated' | 'whatsapp.account.status_updated' | 'whatsapp.account.quality_updated' | 'whatsapp.account.alert_received' | 'whatsapp.account.name_status_updated' | 'file.created' | 'file.updated' | 'file.deleted' | 'calendar.event.created' | 'calendar.event.updated' | 'calendar.event.deleted' | 'contact.updated' | 'contact.deleted' | 'contact.tag_added' | 'contact.tag_removed' | 'contact.field_changed' | 'sequence.enrolled' | 'sequence.exited' | 'call.received' | 'call.ended' | 'call.failed' | 'call.transcript_segment' | 'call.recording_ready' | 'email.sent' | 'email.updated' | 'email.deleted' | 'email.send_failed' | 'job.succeeded' | 'job.failed' | 'automation.run.completed' | 'automation.run.exited' | 'automation.run.failed' | 'automation.run.clicked' | 'ad_change.staged' | 'ad_change.confirmed' | 'ad_change.failed'>;
+        events: Array<'post.scheduled' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved' | 'account.connected' | 'account.disconnected' | 'account.recovered' | 'account.restricted' | 'account.rate_limited' | 'account.permissions_changed' | 'account.privacy_request' | 'account.ads.initial_sync_completed' | 'account.ads.sync_failed' | 'account.ads.sync_recovered' | 'message.received' | 'message.sent' | 'message.delivered' | 'message.read' | 'message.failed' | 'message.edited' | 'message.deleted' | 'conversation.started' | 'conversation.control_changed' | 'comment.received' | 'reaction.received' | 'referral.received' | 'analytics.synced' | 'post.external.created' | 'post.external.updated' | 'post.external.deleted' | 'review.new' | 'review.updated' | 'review.deleted' | 'review.restored' | 'lead.received' | 'blog.article.published' | 'blog.article.failed' | 'campaign.created' | 'campaign.updated' | 'campaign.status_changed' | 'ad_set.created' | 'ad_set.updated' | 'ad.created' | 'ad.updated' | 'whatsapp.template.status_updated' | 'whatsapp.account.status_updated' | 'whatsapp.account.quality_updated' | 'whatsapp.account.alert_received' | 'whatsapp.account.name_status_updated' | 'file.created' | 'file.updated' | 'file.deleted' | 'calendar.event.created' | 'calendar.event.updated' | 'calendar.event.deleted' | 'contact.updated' | 'contact.deleted' | 'contact.tag_added' | 'contact.tag_removed' | 'contact.field_changed' | 'sequence.enrolled' | 'sequence.exited' | 'call.received' | 'call.ended' | 'call.failed' | 'call.transcript_segment' | 'call.recording_ready' | 'email.sent' | 'email.updated' | 'email.deleted' | 'email.send_failed' | 'workflow.run.started' | 'workflow.run.completed' | 'workflow.run.failed' | 'automation.alert.opened' | 'automation.alert.escalated' | 'automation.alert.resolved' | 'job.succeeded' | 'job.failed' | 'automation.run.completed' | 'automation.run.exited' | 'automation.run.failed' | 'automation.run.clicked' | 'ad_change.staged' | 'ad_change.confirmed' | 'ad_change.failed'>;
         isActive?: boolean;
         customHeaders?: {
             [key: string]: string;
@@ -133494,7 +133701,7 @@ export type UpdateWebhookData = {
     body: {
         name?: string;
         url?: string;
-        events?: Array<'post.scheduled' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved' | 'account.connected' | 'account.disconnected' | 'account.recovered' | 'account.restricted' | 'account.rate_limited' | 'account.permissions_changed' | 'account.privacy_request' | 'account.ads.initial_sync_completed' | 'account.ads.sync_failed' | 'account.ads.sync_recovered' | 'message.received' | 'message.sent' | 'message.delivered' | 'message.read' | 'message.failed' | 'message.edited' | 'message.deleted' | 'conversation.started' | 'conversation.control_changed' | 'comment.received' | 'reaction.received' | 'referral.received' | 'analytics.synced' | 'post.external.created' | 'post.external.updated' | 'post.external.deleted' | 'review.new' | 'review.updated' | 'review.deleted' | 'review.restored' | 'lead.received' | 'blog.article.published' | 'blog.article.failed' | 'campaign.created' | 'campaign.updated' | 'campaign.status_changed' | 'ad_set.created' | 'ad_set.updated' | 'ad.created' | 'ad.updated' | 'whatsapp.template.status_updated' | 'whatsapp.account.status_updated' | 'whatsapp.account.quality_updated' | 'whatsapp.account.alert_received' | 'whatsapp.account.name_status_updated' | 'file.created' | 'file.updated' | 'file.deleted' | 'calendar.event.created' | 'calendar.event.updated' | 'calendar.event.deleted' | 'contact.updated' | 'contact.deleted' | 'contact.tag_added' | 'contact.tag_removed' | 'contact.field_changed' | 'sequence.enrolled' | 'sequence.exited' | 'call.received' | 'call.ended' | 'call.failed' | 'call.transcript_segment' | 'call.recording_ready' | 'email.sent' | 'email.updated' | 'email.deleted' | 'email.send_failed' | 'job.succeeded' | 'job.failed' | 'automation.run.completed' | 'automation.run.exited' | 'automation.run.failed' | 'automation.run.clicked' | 'ad_change.staged' | 'ad_change.confirmed' | 'ad_change.failed'>;
+        events?: Array<'post.scheduled' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved' | 'account.connected' | 'account.disconnected' | 'account.recovered' | 'account.restricted' | 'account.rate_limited' | 'account.permissions_changed' | 'account.privacy_request' | 'account.ads.initial_sync_completed' | 'account.ads.sync_failed' | 'account.ads.sync_recovered' | 'message.received' | 'message.sent' | 'message.delivered' | 'message.read' | 'message.failed' | 'message.edited' | 'message.deleted' | 'conversation.started' | 'conversation.control_changed' | 'comment.received' | 'reaction.received' | 'referral.received' | 'analytics.synced' | 'post.external.created' | 'post.external.updated' | 'post.external.deleted' | 'review.new' | 'review.updated' | 'review.deleted' | 'review.restored' | 'lead.received' | 'blog.article.published' | 'blog.article.failed' | 'campaign.created' | 'campaign.updated' | 'campaign.status_changed' | 'ad_set.created' | 'ad_set.updated' | 'ad.created' | 'ad.updated' | 'whatsapp.template.status_updated' | 'whatsapp.account.status_updated' | 'whatsapp.account.quality_updated' | 'whatsapp.account.alert_received' | 'whatsapp.account.name_status_updated' | 'file.created' | 'file.updated' | 'file.deleted' | 'calendar.event.created' | 'calendar.event.updated' | 'calendar.event.deleted' | 'contact.updated' | 'contact.deleted' | 'contact.tag_added' | 'contact.tag_removed' | 'contact.field_changed' | 'sequence.enrolled' | 'sequence.exited' | 'call.received' | 'call.ended' | 'call.failed' | 'call.transcript_segment' | 'call.recording_ready' | 'email.sent' | 'email.updated' | 'email.deleted' | 'email.send_failed' | 'workflow.run.started' | 'workflow.run.completed' | 'workflow.run.failed' | 'automation.alert.opened' | 'automation.alert.escalated' | 'automation.alert.resolved' | 'job.succeeded' | 'job.failed' | 'automation.run.completed' | 'automation.run.exited' | 'automation.run.failed' | 'automation.run.clicked' | 'ad_change.staged' | 'ad_change.confirmed' | 'ad_change.failed'>;
         isActive?: boolean;
         customHeaders?: {
             [key: string]: string;
