@@ -23469,7 +23469,7 @@ export type RecyclingConfig = {
      */
     gapFreq?: 'week' | 'month';
     /**
-     * When to start the recycling cycle. Defaults to the post's scheduledFor date.
+     * The first copy is scheduled one `gap` after the later of this date and the post's publish time.
      */
     startDate?: string;
     /**
