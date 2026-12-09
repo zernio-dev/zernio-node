@@ -3288,6 +3288,39 @@ export type FacebookPageInfo = {
     };
 };
 
+export type FacebookPageImages = {
+    pictureUrl: string | null;
+    /**
+     * True while the Page shows the default silhouette.
+     */
+    isDefaultPicture: boolean;
+    coverPhotoId: string | null;
+    coverUrl: string | null;
+};
+
+export type InstagramCollaborationInvite = {
+    mediaId: string;
+    mediaOwnerUsername: string | null;
+    caption: string | null;
+    mediaUrl: string | null;
+};
+
+export type InstagramCollaborationInviteResponse = {
+    mediaId: string;
+    action: 'accept' | 'decline';
+};
+
+export type GoogleLocationSearch = {
+    googleLocations: Array<{
+        name: string;
+        location: {};
+        /**
+         * Set when the location is already managed by someone else: where to ask its owner for access.
+         */
+        requestAdminRightsUri?: string;
+    }>;
+};
+
 export type InstagramCollaborator = {
     id: string;
     username: string | null;
@@ -29837,7 +29870,7 @@ export type ListConnectionOrganizationUsersResponse = ListConnectionOrganization
 
 export type CreateConnectionData = {
     /**
-     * The platform and what it needs: a site URL, username and Application Password for WordPress, a site token for Webflow, a store domain and Admin API access token for Shopify (or its store domain and a redirectUrl to open the Shopify login), an API key for OpenAI Ads and Whop Ads (which need ads access), a handle and app password for Bluesky, a token, WABA id and phone number id for WhatsApp, and the keys each conversion destination asks for (Awin, Klaviyo, Impact, Attentive, Snapchat Ads, The Trade Desk, Outbrain, Criteo, Taboola, AppLovin; ads access required), a Conversions API token and connection ID for Spotify Ads (spotifyads, ads access required), an account ID and Conversion API token for Quora Ads (quoraads, ads access required), a pixel ID and Conversions API access token for Nextdoor Ads (nextdoorads, ads access required), an Advertisable EID, Pixel EID and Server Access Token for AdRoll (adrollads, ads access required), a partner ID and API token for a Trade Desk partner (tradedeskdsp, ads access required), an API key for Paddle, a site and API key for Chargebee, a Channel ID and secret for LINE, an App ID and secret for WeChat, the chat id of a Telegram channel or group where the Zernio bot is an admin. Each of those connects at once. Instagram, TikTok, YouTube, X, Threads, Google, Microsoft, Google Business, LinkedIn, Facebook, Snapchat, Pinterest, Slack, Discord, WhatsApp, Google Analytics, Search Console, Campaign Manager 360, Tag Manager, Amazon Ads (with region and access), HubSpot, Stripe, Wix, WordPress.com, Webflow (by login: WordPress and Webflow also take their pasted credentials), Salesforce (with environment) and LeadConnector (gohighlevel) take a redirectUrl and answer awaiting_authorization with the authUrl to send the user to; GET /v2/connections/{connectionId} reads how it ended. A LeadConnector agency install ends connected with no accountIds: its locations connect after the response, each sending an account.connected webhook. A Google Business, LinkedIn, Facebook, Snapchat, Pinterest, WhatsApp, Google Analytics, Search Console or Campaign Manager 360 login that can reach several accounts, numbers, properties, sites or profiles, and every Slack or Discord install, ends awaiting_selection, with its options, and POST /v2/connections/{connectionId}/complete connects the ones picked. An Instagram connection with loginMethod facebook_login opens the Facebook login instead and ends awaiting_selection with the Instagram professional accounts linked to its Pages. An email connection answers awaiting_authorization with the authUrl of a Zernio page where the user enters any mailbox: Gmail and Microsoft addresses go on to their sign-in, every other address to IMAP with the provider's app password steps. A Google or Microsoft connection with fromOrgConnectionId and email adds a mailbox of an active organization connection (see /v2/connections/organizations) at once, with no login. A Slack connection with fromAccountId reuses the workspace install of that Slack account, with no redirect, and answers awaiting_selection with the channels the bot can post in. WhatsApp also connects at once from the code the Meta JavaScript SDK hands back after Embedded Signup on your own page (see GET /v2/connections/whatsapp/sdk-config). A Google Business location that a Google login of the team already manages connects at once, with no redirect, from fromAccountId and locationId. Meta Ads (metaads), LinkedIn Ads (linkedinads) and Pinterest Ads (pinterestads) connect at once from the login of the profile's Facebook or Instagram, LinkedIn or Pinterest account (ads access required), reusing the profile's ads account when it has one; when that login cannot reach ads the answer is 409 reconnect_required, naming the account to reconnect through this same operation. TikTok Ads (tiktokads), X Ads (xads, with the accountId of the X account), Meta Ads with loginMode business, Google Ads (googleads), Reddit Ads (redditads), Microsoft Ads (microsoftads, with identityProvider) and Snapchat Ads (snapchatads, which also connects at once with its accessToken and pixelId) take a redirectUrl and answer awaiting_authorization with the authUrl (ads access required). A successful login makes the connection connected, with no selection step.
+     * The platform and what it needs: a site URL, username and Application Password for WordPress, a site token for Webflow, a store domain and Admin API access token for Shopify (or its store domain and a redirectUrl to open the Shopify login), an API key for OpenAI Ads and Whop Ads (which need ads access), a handle and app password for Bluesky, a token, WABA id and phone number id for WhatsApp, and the keys each conversion destination asks for (Awin, Klaviyo, Impact, Attentive, Snapchat Ads, The Trade Desk, Outbrain, Criteo, Taboola, AppLovin; ads access required), a Conversions API token and connection ID for Spotify Ads (spotifyads, ads access required), an account ID and Conversion API token for Quora Ads (quoraads, ads access required), a pixel ID and Conversions API access token for Nextdoor Ads (nextdoorads, ads access required), an Advertisable EID, Pixel EID and Server Access Token for AdRoll (adrollads, ads access required), a partner ID and API token for a Trade Desk partner (tradedeskdsp, ads access required), an API key for Paddle, a site and API key for Chargebee, a Channel ID and secret for LINE, an App ID and secret for WeChat, the chat id of a Telegram channel or group where the Zernio bot is an admin. Each of those connects at once. Instagram, TikTok, YouTube, X, Threads, Google, Microsoft, Google Business, LinkedIn, Facebook, Snapchat, Pinterest, Slack, Discord, WhatsApp, Google Analytics, Search Console, Campaign Manager 360, Tag Manager, Amazon Ads (with region and access), HubSpot, Stripe, Wix, WordPress.com, Webflow (by login: WordPress and Webflow also take their pasted credentials), Salesforce (with environment) and LeadConnector (gohighlevel) take a redirectUrl and answer awaiting_authorization with the authUrl to send the user to; GET /v2/connections/{connectionId} reads how it ended. A LeadConnector agency install ends connected with no accountIds: its locations connect after the response, each sending an account.connected webhook. A Google Business, LinkedIn, Facebook, Snapchat, Pinterest, WhatsApp, Google Analytics, Search Console or Campaign Manager 360 login that can reach several accounts, numbers, properties, sites or profiles, and every Slack or Discord install, ends awaiting_selection, with its options, and POST /v2/connections/{connectionId}/complete connects the ones picked. An Instagram connection with loginMethod facebook_login opens the Facebook login instead and ends awaiting_selection with the Instagram professional accounts linked to its Pages. An email connection answers awaiting_authorization with the authUrl of a Zernio page where the user enters any mailbox: Gmail and Microsoft addresses go on to their sign-in, every other address to IMAP with the provider's app password steps. A Google or Microsoft connection with fromOrgConnectionId and email adds a mailbox of an active organization connection (see /v2/connections/organizations) at once, with no login. A Slack connection with fromAccountId reuses the workspace install of that Slack account, with no redirect, and answers awaiting_selection with the channels the bot can post in. WhatsApp also connects at once from the code the Meta JavaScript SDK hands back after Embedded Signup on your own page (see GET /v2/connections/whatsapp/sdk-config). WeChat with loginMethod qr_code takes a redirectUrl and answers awaiting_authorization with the authUrl of a Zernio page that opens the WeChat QR code authorization (open only to some accounts for now; the others get 403 platform_not_available_yet). A Google Business location that a Google login of the team already manages connects at once, with no redirect, from fromAccountId and locationId. Meta Ads (metaads), LinkedIn Ads (linkedinads) and Pinterest Ads (pinterestads) connect at once from the login of the profile's Facebook or Instagram, LinkedIn or Pinterest account (ads access required), reusing the profile's ads account when it has one; when that login cannot reach ads the answer is 409 reconnect_required, naming the account to reconnect through this same operation. TikTok Ads (tiktokads), X Ads (xads, with the accountId of the X account), Meta Ads with loginMode business, Google Ads (googleads), Reddit Ads (redditads), Microsoft Ads (microsoftads, with identityProvider) and Snapchat Ads (snapchatads, which also connects at once with its accessToken and pixelId) take a redirectUrl and answer awaiting_authorization with the authUrl (ads access required). A successful login makes the connection connected, with no selection step.
      */
     body: {
         platform: 'openaiads';
@@ -29959,12 +29992,6 @@ export type CreateConnectionData = {
         profileId: string;
         channelId: string;
         channelSecret: string;
-    } | {
-        platform: 'wechat';
-        profileId: string;
-        appId: string;
-        appSecret: string;
-        displayName?: string;
     } | {
         platform: 'telegram';
         profileId: string;
@@ -30186,6 +30213,21 @@ export type CreateConnectionData = {
          */
         redirectUrl?: string;
     } | {
+        platform: 'wechat';
+        profileId: string;
+        reconnectAccountId?: string;
+        /**
+         * qr_code opens the WeChat QR code authorization and answers awaiting_authorization with the authUrl; it takes a redirectUrl and no appId or appSecret. Without it, appId and appSecret connect at once.
+         */
+        loginMethod?: 'qr_code';
+        /**
+         * Where the user lands after the platform login, with `connected`, `accountId` and `username`, or `error` and `error_message`, added to it.
+         */
+        redirectUrl?: string;
+        appId?: string;
+        appSecret?: string;
+        displayName?: string;
+    } | {
         platform: 'email';
         profileId: string;
         /**
@@ -30375,7 +30417,7 @@ export type CreateConnectionErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `ads_addon_required`, `byok_addon_required`, `feature_not_available`, `insufficient_permissions`, `platform_api_error`, `platform_beta_restricted`, `profile_over_limit`.
+     * Error codes: `ads_addon_required`, `byok_addon_required`, `feature_not_available`, `insufficient_permissions`, `platform_api_error`, `platform_beta_restricted`, `platform_not_available_yet`, `profile_over_limit`.
      */
     403: _Error;
     /**
@@ -40854,6 +40896,498 @@ export type UpdatePageInfoResponses = {
 };
 
 export type UpdatePageInfoResponse = UpdatePageInfoResponses[keyof UpdatePageInfoResponses];
+
+export type GetPageImagesData = {
+    body?: never;
+    path: {
+        /**
+         * A connected Facebook Page.
+         */
+        accountId: string;
+    };
+    query?: never;
+    url: '/accounts/{accountId}/page-images';
+};
+
+export type GetPageImagesErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `platform_api_error`, `platform_not_supported`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `account_not_found`, `platform_api_error`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type GetPageImagesError = GetPageImagesErrors[keyof GetPageImagesErrors];
+
+export type GetPageImagesResponses = {
+    /**
+     * Success
+     */
+    200: FacebookPageImages;
+};
+
+export type GetPageImagesResponse = GetPageImagesResponses[keyof GetPageImagesResponses];
+
+export type UpdatePageImagesData = {
+    body: {
+        /**
+         * A public http(s) URL of the new profile picture. Meta downloads it.
+         */
+        pictureUrl?: string;
+        /**
+         * A public http(s) URL of the new cover photo. Meta downloads it.
+         */
+        coverUrl?: string;
+    };
+    path: {
+        /**
+         * A connected Facebook Page.
+         */
+        accountId: string;
+    };
+    query?: never;
+    url: '/accounts/{accountId}/page-images';
+};
+
+export type UpdatePageImagesErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `platform_not_supported`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `account_not_found`, `platform_api_error`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type UpdatePageImagesError = UpdatePageImagesErrors[keyof UpdatePageImagesErrors];
+
+export type UpdatePageImagesResponses = {
+    /**
+     * Success
+     */
+    200: FacebookPageImages;
+};
+
+export type UpdatePageImagesResponse = UpdatePageImagesResponses[keyof UpdatePageImagesResponses];
+
+export type ListCollaborationInvitesData = {
+    body?: never;
+    path: {
+        /**
+         * An Instagram account connected with Facebook Login.
+         */
+        accountId: string;
+    };
+    query?: {
+        /**
+         * Invites per page, 1 to 50. Defaults to 25.
+         */
+        limit?: number;
+        /**
+         * pagination.nextCursor of the previous page, sent with the same query.
+         */
+        cursor?: string;
+    };
+    url: '/accounts/{accountId}/collaboration-invites';
+};
+
+export type ListCollaborationInvitesErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `instagram_business_account_unresolved`, `invalid_field_value`, `platform_api_error`, `platform_not_supported`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `account_not_found`, `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type ListCollaborationInvitesError = ListCollaborationInvitesErrors[keyof ListCollaborationInvitesErrors];
+
+export type ListCollaborationInvitesResponses = {
+    /**
+     * Success
+     */
+    200: {
+        data: Array<InstagramCollaborationInvite>;
+        pagination: {
+            /**
+             * Send it as cursor, with the same query, to read the next page; null on the last page. To go back, send again a cursor received earlier: it reads from that point. Cursors do not expire, except where the list says so (changedSince) and where a list relays a platform cursor the platform expires.
+             */
+            nextCursor: string | null;
+            hasMore: boolean;
+        };
+    };
+};
+
+export type ListCollaborationInvitesResponse = ListCollaborationInvitesResponses[keyof ListCollaborationInvitesResponses];
+
+export type CreateCollaborationInviteResponseData = {
+    body: {
+        action: 'accept' | 'decline';
+    };
+    path: {
+        /**
+         * An Instagram account connected with Facebook Login.
+         */
+        accountId: string;
+        /**
+         * The mediaId of a pending invite, from listCollaborationInvites.
+         */
+        mediaId: string;
+    };
+    query?: never;
+    url: '/accounts/{accountId}/collaboration-invites/{mediaId}/responses';
+};
+
+export type CreateCollaborationInviteResponseErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `instagram_business_account_unresolved`, `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `platform_not_supported`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `account_not_found`, `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type CreateCollaborationInviteResponseError = CreateCollaborationInviteResponseErrors[keyof CreateCollaborationInviteResponseErrors];
+
+export type CreateCollaborationInviteResponseResponses = {
+    /**
+     * Success
+     */
+    200: InstagramCollaborationInviteResponse;
+};
+
+export type CreateCollaborationInviteResponseResponse = CreateCollaborationInviteResponseResponses[keyof CreateCollaborationInviteResponseResponses];
+
+export type CreateLocationSearchData = {
+    body: {
+        /**
+         * Free text to match, such as a business name and city. Send query or location, not both.
+         */
+        query?: string;
+        /**
+         * A partial Google Business location to match, shaped as a Google Location, with at least its title. Send query or location, not both.
+         */
+        location?: {};
+        /**
+         * Matches to answer, 1 to 10.
+         */
+        pageSize?: number;
+    };
+    path: {
+        /**
+         * A connected Google Business account.
+         */
+        accountId: string;
+    };
+    query?: never;
+    url: '/accounts/{accountId}/location-searches';
+};
+
+export type CreateLocationSearchErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type CreateLocationSearchError = CreateLocationSearchErrors[keyof CreateLocationSearchErrors];
+
+export type CreateLocationSearchResponses = {
+    /**
+     * Success
+     */
+    200: GoogleLocationSearch;
+};
+
+export type CreateLocationSearchResponse = CreateLocationSearchResponses[keyof CreateLocationSearchResponses];
 
 export type ListBusinessPartnersData = {
     body?: never;
