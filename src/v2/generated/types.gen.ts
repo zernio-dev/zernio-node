@@ -5590,6 +5590,123 @@ export type ManagedAdAccount = {
     canResume: boolean;
 };
 
+export type AdPreset = {
+    preset: 'click_to_whatsapp';
+    destination: 'whatsapp';
+    optimizationGoal: 'CONVERSATIONS';
+    /**
+     * The WhatsApp number the ads send people to.
+     */
+    whatsappPhoneNumber: string;
+    /**
+     * page: the Page's linked WhatsApp number is one of the workspace's. business: the number's WhatsApp Business Account belongs to the Business Manager of the ad account or the Page.
+     */
+    linkedBy: 'page' | 'business';
+    welcomeMessage: {
+        text: string;
+        prefillText: string;
+    };
+};
+
+export type GoogleAdsRecommendation = {
+    resourceName: string;
+    id: string;
+    /**
+     * The Google RecommendationType, such as CAMPAIGN_BUDGET or KEYWORD.
+     */
+    type: string;
+    dismissed: boolean;
+    /**
+     * The Google campaign id the recommendation targets.
+     */
+    campaignId: string | null;
+    campaignIds: Array<string>;
+    adGroupId: string | null;
+    campaignBudgetId: string | null;
+    impact: {
+        base: {
+            impressions: number;
+            clicks: number;
+            /**
+             * In the ad account currency.
+             */
+            cost: number;
+            conversions: number;
+            conversionsValue: number;
+            videoViews: number;
+        };
+        potential: {
+            impressions: number;
+            clicks: number;
+            /**
+             * In the ad account currency.
+             */
+            cost: number;
+            conversions: number;
+            conversionsValue: number;
+            videoViews: number;
+        };
+    } | null;
+    /**
+     * The type-specific payload, in Google's own shape (amounts in micros).
+     */
+    details: {} | null;
+};
+
+export type GoogleAdsRecommendationResult = {
+    resourceName: string;
+    status: 'applied' | 'dismissed' | 'failed';
+    error?: string;
+};
+
+export type GoogleAdsBidStrategy = {
+    id: string;
+    name: string;
+    type: string;
+    status: string;
+    campaignCount: number;
+    clicks: number;
+    cost: number;
+    costPerConversion: number;
+    impressions: number;
+    averageCpc: number;
+    conversions: number;
+    /**
+     * In the ad account currency; null on a type without a CPA target.
+     */
+    targetCpa: number | null;
+    /**
+     * As a multiplier (2.0 is 2.0x); null on a type without a ROAS target.
+     */
+    targetRoas: number | null;
+    targetImpressionShare: {
+        location: string;
+        percent: number;
+        maxCpc?: number;
+    } | null;
+};
+
+export type GoogleAdsSharedBudget = {
+    id: string;
+    name: string;
+    /**
+     * In the ad account currency.
+     */
+    amount: number | null;
+    type: ('daily' | 'lifetime') | null;
+    deliveryMethod: string | null;
+    status: string | null;
+    campaignCount: number;
+};
+
+export type GoogleAdsConversionActionName = {
+    /**
+     * The Google Ads conversion action id, the one in the google_*_<id> keys a result formula reads.
+     */
+    id: string;
+    name: string;
+};
+
 export type AdAccountFinance = {
     currency: string;
     /**
@@ -51944,6 +52061,1271 @@ export type ListAdAccountDsaRecommendationsResponses = {
 
 export type ListAdAccountDsaRecommendationsResponse = ListAdAccountDsaRecommendationsResponses[keyof ListAdAccountDsaRecommendationsResponses];
 
+export type ListAdAccountPresetsData = {
+    body?: never;
+    path: {
+        /**
+         * The Zernio ad account id.
+         */
+        adAccountId: string;
+    };
+    query?: {
+        /**
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted).
+         */
+        connectionId?: string;
+        /**
+         * The Facebook Page when the connection was granted several. Defaults to the Page bound to the connection.
+         */
+        pageId?: string;
+    };
+    url: '/ad-accounts/{adAccountId}/presets';
+};
+
+export type ListAdAccountPresetsErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `ads_connection_required`, `invalid_field_value`, `linked_account_required`, `platform_api_error`, `platform_not_supported`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type ListAdAccountPresetsError = ListAdAccountPresetsErrors[keyof ListAdAccountPresetsErrors];
+
+export type ListAdAccountPresetsResponses = {
+    /**
+     * Success
+     */
+    200: {
+        data: Array<AdPreset>;
+    };
+};
+
+export type ListAdAccountPresetsResponse = ListAdAccountPresetsResponses[keyof ListAdAccountPresetsResponses];
+
+export type ListAdAccountRecommendationsData = {
+    body?: never;
+    path: {
+        /**
+         * The Zernio ad account id.
+         */
+        adAccountId: string;
+    };
+    query?: {
+        /**
+         * Rows per page, 1 to 100. Defaults to 50.
+         */
+        limit?: number;
+        /**
+         * pagination.nextCursor of the previous page, sent with the same query.
+         */
+        cursor?: string;
+        /**
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted).
+         */
+        connectionId?: string;
+        /**
+         * Only the recommendations for this Zernio campaign of the ad account.
+         */
+        campaignId?: string;
+        /**
+         * Comma-separated Google RecommendationType values, such as CAMPAIGN_BUDGET,KEYWORD.
+         */
+        types?: string;
+    };
+    url: '/ad-accounts/{adAccountId}/recommendations';
+};
+
+export type ListAdAccountRecommendationsErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `ads_connection_required`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Not implemented for this resource.
+     *
+     * Error codes: `feature_not_available`.
+     */
+    501: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type ListAdAccountRecommendationsError = ListAdAccountRecommendationsErrors[keyof ListAdAccountRecommendationsErrors];
+
+export type ListAdAccountRecommendationsResponses = {
+    /**
+     * Success
+     */
+    200: {
+        data: Array<GoogleAdsRecommendation>;
+        pagination: {
+            /**
+             * Send it as cursor, with the same query, to read the next page; null on the last page. To go back, send again a cursor received earlier: it reads from that point. Cursors do not expire, except where the list says so (changedSince) and where a list relays a platform cursor the platform expires.
+             */
+            nextCursor: string | null;
+            hasMore: boolean;
+        };
+        meta: {
+            /**
+             * When the list was read from Google; null when it was read for this request.
+             */
+            cachedAt: string | null;
+            /**
+             * True when Google failed and the list is the last one read.
+             */
+            platformStale: boolean;
+        };
+    };
+};
+
+export type ListAdAccountRecommendationsResponse = ListAdAccountRecommendationsResponses[keyof ListAdAccountRecommendationsResponses];
+
+export type ApplyAdAccountRecommendationsData = {
+    body: {
+        recommendations: Array<{
+            resourceName: string;
+            parameters?: {
+                [key: string]: {};
+            };
+        }>;
+    };
+    headers: {
+        'idempotency-key': string;
+    };
+    path: {
+        /**
+         * The Zernio ad account id.
+         */
+        adAccountId: string;
+    };
+    query?: {
+        /**
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted).
+         */
+        connectionId?: string;
+        /**
+         * true stores the write as a staged change instead of sending it. A write with a body can send stage: true in the body instead.
+         */
+        stage?: 'true' | 'false';
+    };
+    url: '/ad-accounts/{adAccountId}/recommendations/applications';
+};
+
+export type ApplyAdAccountRecommendationsErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Not implemented for this resource.
+     *
+     * Error codes: `feature_not_available`.
+     */
+    501: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type ApplyAdAccountRecommendationsError = ApplyAdAccountRecommendationsErrors[keyof ApplyAdAccountRecommendationsErrors];
+
+export type ApplyAdAccountRecommendationsResponses = {
+    /**
+     * Success
+     */
+    200: {
+        data: Array<GoogleAdsRecommendationResult>;
+    };
+    /**
+     * Staged, with stage true in the body or ?stage=true: the write is stored and not sent. It answers the change (object ad_change), found at the Location header until POST /v2/ads/changes/{changeId}/confirm sends it.
+     */
+    202: AdChange;
+};
+
+export type ApplyAdAccountRecommendationsResponse = ApplyAdAccountRecommendationsResponses[keyof ApplyAdAccountRecommendationsResponses];
+
+export type DismissAdAccountRecommendationsData = {
+    body: {
+        resourceNames: Array<string>;
+    };
+    headers: {
+        'idempotency-key': string;
+    };
+    path: {
+        /**
+         * The Zernio ad account id.
+         */
+        adAccountId: string;
+    };
+    query?: {
+        /**
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted).
+         */
+        connectionId?: string;
+        /**
+         * true stores the write as a staged change instead of sending it. A write with a body can send stage: true in the body instead.
+         */
+        stage?: 'true' | 'false';
+    };
+    url: '/ad-accounts/{adAccountId}/recommendations/dismissals';
+};
+
+export type DismissAdAccountRecommendationsErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Not implemented for this resource.
+     *
+     * Error codes: `feature_not_available`.
+     */
+    501: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type DismissAdAccountRecommendationsError = DismissAdAccountRecommendationsErrors[keyof DismissAdAccountRecommendationsErrors];
+
+export type DismissAdAccountRecommendationsResponses = {
+    /**
+     * Success
+     */
+    200: {
+        data: Array<GoogleAdsRecommendationResult>;
+    };
+    /**
+     * Staged, with stage true in the body or ?stage=true: the write is stored and not sent. It answers the change (object ad_change), found at the Location header until POST /v2/ads/changes/{changeId}/confirm sends it.
+     */
+    202: AdChange;
+};
+
+export type DismissAdAccountRecommendationsResponse = DismissAdAccountRecommendationsResponses[keyof DismissAdAccountRecommendationsResponses];
+
+export type ListAdAccountBidStrategiesData = {
+    body?: never;
+    path: {
+        /**
+         * The Zernio ad account id.
+         */
+        adAccountId: string;
+    };
+    query?: {
+        /**
+         * Rows per page, 1 to 100. Defaults to 50.
+         */
+        limit?: number;
+        /**
+         * pagination.nextCursor of the previous page, sent with the same query.
+         */
+        cursor?: string;
+        /**
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted).
+         */
+        connectionId?: string;
+        /**
+         * First day of the delivery figures, YYYY-MM-DD.
+         */
+        fromDate?: string;
+        /**
+         * Last day of the delivery figures, YYYY-MM-DD.
+         */
+        toDate?: string;
+    };
+    url: '/ad-accounts/{adAccountId}/bid-strategies';
+};
+
+export type ListAdAccountBidStrategiesErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `ads_connection_required`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Not implemented for this resource.
+     *
+     * Error codes: `feature_not_available`.
+     */
+    501: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type ListAdAccountBidStrategiesError = ListAdAccountBidStrategiesErrors[keyof ListAdAccountBidStrategiesErrors];
+
+export type ListAdAccountBidStrategiesResponses = {
+    /**
+     * Success
+     */
+    200: {
+        data: Array<GoogleAdsBidStrategy>;
+        pagination: {
+            /**
+             * Send it as cursor, with the same query, to read the next page; null on the last page. To go back, send again a cursor received earlier: it reads from that point. Cursors do not expire, except where the list says so (changedSince) and where a list relays a platform cursor the platform expires.
+             */
+            nextCursor: string | null;
+            hasMore: boolean;
+        };
+        meta: {
+            /**
+             * When the list was read from Google; null when it was read for this request.
+             */
+            cachedAt: string | null;
+            /**
+             * True when Google failed and the list is the last one read.
+             */
+            platformStale: boolean;
+            /**
+             * The currency of cost, averageCpc, costPerConversion and targetCpa.
+             */
+            currency: string;
+        };
+    };
+};
+
+export type ListAdAccountBidStrategiesResponse = ListAdAccountBidStrategiesResponses[keyof ListAdAccountBidStrategiesResponses];
+
+export type CreateAdAccountBidStrategyData = {
+    body: {
+        name: string;
+        type: 'TARGET_CPA' | 'TARGET_ROAS' | 'MAXIMIZE_CONVERSIONS' | 'MAXIMIZE_CONVERSION_VALUE' | 'TARGET_IMPRESSION_SHARE';
+        targetCpa?: number;
+        targetRoas?: number;
+        targetImpressionShare?: {
+            location: 'ANYWHERE_ON_PAGE' | 'TOP_OF_PAGE' | 'ABSOLUTE_TOP_OF_PAGE';
+            percent: number;
+            maxCpc: number;
+        };
+    };
+    headers: {
+        'idempotency-key': string;
+    };
+    path: {
+        /**
+         * The Zernio ad account id.
+         */
+        adAccountId: string;
+    };
+    query?: {
+        /**
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted).
+         */
+        connectionId?: string;
+        /**
+         * true stores the write as a staged change instead of sending it. A write with a body can send stage: true in the body instead.
+         */
+        stage?: 'true' | 'false';
+    };
+    url: '/ad-accounts/{adAccountId}/bid-strategies';
+};
+
+export type CreateAdAccountBidStrategyErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Not implemented for this resource.
+     *
+     * Error codes: `feature_not_available`.
+     */
+    501: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type CreateAdAccountBidStrategyError = CreateAdAccountBidStrategyErrors[keyof CreateAdAccountBidStrategyErrors];
+
+export type CreateAdAccountBidStrategyResponses = {
+    /**
+     * Success
+     */
+    201: {
+        /**
+         * The Google Ads id.
+         */
+        id: string;
+        resourceName: string;
+    };
+    /**
+     * Staged, with stage true in the body or ?stage=true: the write is stored and not sent. It answers the change (object ad_change), found at the Location header until POST /v2/ads/changes/{changeId}/confirm sends it.
+     */
+    202: AdChange;
+};
+
+export type CreateAdAccountBidStrategyResponse = CreateAdAccountBidStrategyResponses[keyof CreateAdAccountBidStrategyResponses];
+
+export type UpdateAdAccountBidStrategyData = {
+    body: {
+        name?: string;
+        type?: 'TARGET_CPA' | 'TARGET_ROAS' | 'MAXIMIZE_CONVERSIONS' | 'MAXIMIZE_CONVERSION_VALUE' | 'TARGET_IMPRESSION_SHARE';
+        targetCpa?: number;
+        targetRoas?: number;
+        targetImpressionShare?: {
+            location: 'ANYWHERE_ON_PAGE' | 'TOP_OF_PAGE' | 'ABSOLUTE_TOP_OF_PAGE';
+            percent: number;
+            maxCpc: number;
+        };
+    };
+    headers: {
+        'idempotency-key': string;
+    };
+    path: {
+        /**
+         * The Zernio ad account id.
+         */
+        adAccountId: string;
+        /**
+         * The Google Ads bid strategy id.
+         */
+        strategyId: string;
+    };
+    query?: {
+        /**
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted).
+         */
+        connectionId?: string;
+        /**
+         * true stores the write as a staged change instead of sending it. A write with a body can send stage: true in the body instead.
+         */
+        stage?: 'true' | 'false';
+    };
+    url: '/ad-accounts/{adAccountId}/bid-strategies/{strategyId}';
+};
+
+export type UpdateAdAccountBidStrategyErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Not implemented for this resource.
+     *
+     * Error codes: `feature_not_available`.
+     */
+    501: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type UpdateAdAccountBidStrategyError = UpdateAdAccountBidStrategyErrors[keyof UpdateAdAccountBidStrategyErrors];
+
+export type UpdateAdAccountBidStrategyResponses = {
+    /**
+     * Success
+     */
+    200: {
+        /**
+         * The Google Ads bid strategy id.
+         */
+        id: string;
+    };
+    /**
+     * Staged, with stage true in the body or ?stage=true: the write is stored and not sent. It answers the change (object ad_change), found at the Location header until POST /v2/ads/changes/{changeId}/confirm sends it.
+     */
+    202: AdChange;
+};
+
+export type UpdateAdAccountBidStrategyResponse = UpdateAdAccountBidStrategyResponses[keyof UpdateAdAccountBidStrategyResponses];
+
+export type ListAdAccountSharedBudgetsData = {
+    body?: never;
+    path: {
+        /**
+         * The Zernio ad account id.
+         */
+        adAccountId: string;
+    };
+    query?: {
+        /**
+         * Rows per page, 1 to 100. Defaults to 50.
+         */
+        limit?: number;
+        /**
+         * pagination.nextCursor of the previous page, sent with the same query.
+         */
+        cursor?: string;
+        /**
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted).
+         */
+        connectionId?: string;
+    };
+    url: '/ad-accounts/{adAccountId}/shared-budgets';
+};
+
+export type ListAdAccountSharedBudgetsErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `ads_connection_required`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Not implemented for this resource.
+     *
+     * Error codes: `feature_not_available`.
+     */
+    501: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type ListAdAccountSharedBudgetsError = ListAdAccountSharedBudgetsErrors[keyof ListAdAccountSharedBudgetsErrors];
+
+export type ListAdAccountSharedBudgetsResponses = {
+    /**
+     * Success
+     */
+    200: {
+        data: Array<GoogleAdsSharedBudget>;
+        pagination: {
+            /**
+             * Send it as cursor, with the same query, to read the next page; null on the last page. To go back, send again a cursor received earlier: it reads from that point. Cursors do not expire, except where the list says so (changedSince) and where a list relays a platform cursor the platform expires.
+             */
+            nextCursor: string | null;
+            hasMore: boolean;
+        };
+    };
+};
+
+export type ListAdAccountSharedBudgetsResponse = ListAdAccountSharedBudgetsResponses[keyof ListAdAccountSharedBudgetsResponses];
+
+export type CreateAdAccountSharedBudgetData = {
+    body: {
+        name: string;
+        amount: number;
+        type?: 'daily' | 'lifetime';
+    };
+    headers: {
+        'idempotency-key': string;
+    };
+    path: {
+        /**
+         * The Zernio ad account id.
+         */
+        adAccountId: string;
+    };
+    query?: {
+        /**
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted).
+         */
+        connectionId?: string;
+        /**
+         * true stores the write as a staged change instead of sending it. A write with a body can send stage: true in the body instead.
+         */
+        stage?: 'true' | 'false';
+    };
+    url: '/ad-accounts/{adAccountId}/shared-budgets';
+};
+
+export type CreateAdAccountSharedBudgetErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Not implemented for this resource.
+     *
+     * Error codes: `feature_not_available`.
+     */
+    501: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type CreateAdAccountSharedBudgetError = CreateAdAccountSharedBudgetErrors[keyof CreateAdAccountSharedBudgetErrors];
+
+export type CreateAdAccountSharedBudgetResponses = {
+    /**
+     * Success
+     */
+    201: {
+        /**
+         * The Google Ads id.
+         */
+        id: string;
+        resourceName: string;
+    };
+    /**
+     * Staged, with stage true in the body or ?stage=true: the write is stored and not sent. It answers the change (object ad_change), found at the Location header until POST /v2/ads/changes/{changeId}/confirm sends it.
+     */
+    202: AdChange;
+};
+
+export type CreateAdAccountSharedBudgetResponse = CreateAdAccountSharedBudgetResponses[keyof CreateAdAccountSharedBudgetResponses];
+
+export type ListAdAccountConversionActionsData = {
+    body?: never;
+    path: {
+        /**
+         * The Zernio ad account id.
+         */
+        adAccountId: string;
+    };
+    query?: {
+        /**
+         * Rows per page, 1 to 100. Defaults to 50.
+         */
+        limit?: number;
+        /**
+         * pagination.nextCursor of the previous page, sent with the same query.
+         */
+        cursor?: string;
+        /**
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted).
+         */
+        connectionId?: string;
+    };
+    url: '/ad-accounts/{adAccountId}/conversion-actions';
+};
+
+export type ListAdAccountConversionActionsErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `ads_connection_required`, `invalid_field_value`, `platform_api_error`, `platform_not_supported`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type ListAdAccountConversionActionsError = ListAdAccountConversionActionsErrors[keyof ListAdAccountConversionActionsErrors];
+
+export type ListAdAccountConversionActionsResponses = {
+    /**
+     * Success
+     */
+    200: {
+        data: Array<GoogleAdsConversionActionName>;
+        pagination: {
+            /**
+             * Send it as cursor, with the same query, to read the next page; null on the last page. To go back, send again a cursor received earlier: it reads from that point. Cursors do not expire, except where the list says so (changedSince) and where a list relays a platform cursor the platform expires.
+             */
+            nextCursor: string | null;
+            hasMore: boolean;
+        };
+    };
+};
+
+export type ListAdAccountConversionActionsResponse = ListAdAccountConversionActionsResponses[keyof ListAdAccountConversionActionsResponses];
+
 export type GetAdAccountData = {
     body?: never;
     path: {
@@ -62005,6 +63387,109 @@ export type ListAdAccountSavedAudiencesResponses = {
 };
 
 export type ListAdAccountSavedAudiencesResponse = ListAdAccountSavedAudiencesResponses[keyof ListAdAccountSavedAudiencesResponses];
+
+export type GetAdAccountSavedAudienceData = {
+    body?: never;
+    path: {
+        /**
+         * The Zernio ad account id.
+         */
+        adAccountId: string;
+        /**
+         * The Meta saved audience id.
+         */
+        savedAudienceId: string;
+    };
+    query?: {
+        /**
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted).
+         */
+        connectionId?: string;
+    };
+    url: '/ad-accounts/{adAccountId}/saved-audiences/{savedAudienceId}';
+};
+
+export type GetAdAccountSavedAudienceErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `ads_connection_required`, `invalid_field_value`, `linked_account_required`, `platform_api_error`, `platform_not_supported`, `query_too_large`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type GetAdAccountSavedAudienceError = GetAdAccountSavedAudienceErrors[keyof GetAdAccountSavedAudienceErrors];
+
+export type GetAdAccountSavedAudienceResponses = {
+    /**
+     * Success
+     */
+    200: MetaSavedAudience;
+};
+
+export type GetAdAccountSavedAudienceResponse = GetAdAccountSavedAudienceResponses[keyof GetAdAccountSavedAudienceResponses];
 
 export type ListTargetingPresetsData = {
     body?: never;
