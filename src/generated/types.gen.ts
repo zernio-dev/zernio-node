@@ -26119,6 +26119,28 @@ export type destinationsMode = 'auto' | 'manual';
 export type conversionValue = 'revenue' | 'profit';
 
 /**
+ * The ad accounts the new site sends its conversions to, named as `POST /v1/tracking-sites/ad-accounts/link` names them (from the ad accounts list). Each one is linked to this site only; each ad account and destination may appear once.
+ */
+export type TrackingSiteAdAccounts = Array<{
+    /**
+     * The connected ad platform account (`accountId` from the ad accounts list).
+     */
+    accountId: string;
+    /**
+     * `adAccountId` from the ad accounts list (null where it is null there).
+     */
+    adAccountId: (string) | null;
+    /**
+     * One of the ad account's `destinations`. Left out: its purchase destination, else one Zernio creates.
+     */
+    destinationId?: string;
+    /**
+     * Event names to forward; null or left out forwards every event.
+     */
+    eventNames?: Array<(string)> | null;
+}>;
+
+/**
  * How a visitor with no consent signal is treated. `eu_opt_in` (default): no consent in the EU, UK and other countries that require it, consent elsewhere. `opt_in`: no consent anywhere. `opt_out`: consent everywhere.
  */
 export type TrackingSiteConsentMode = 'eu_opt_in' | 'opt_in' | 'opt_out';
@@ -106029,19 +106051,25 @@ export type CreateTrackingSiteData = {
     body: ({
     profileId: string;
     /**
-     * A Shopify, WordPress, Wix or Webflow account connected to the profile.
+     * A Shopify, WordPress, Wix, Webflow or Google Tag Manager account connected to the profile.
      */
     storeAccountId: string;
     /**
-     * The store's public address, when it differs from the one the store reports.
+     * The store's public address, when it differs from the one the store reports. Required with a Google Tag Manager connection.
      */
     url?: string;
+    /**
+     * With a Google Tag Manager connection (required there, refused with any other store): the container the tag is published in, as `accounts/{accountId}/containers/{containerId}` (`path` from the containers list).
+     */
+    tagManagerContainer?: string;
+    adAccounts?: TrackingSiteAdAccounts;
 } | {
     profileId: string;
     /**
      * The website, such as `https://brand.com`. A bare domain also allows its `www.` host.
      */
     url: string;
+    adAccounts?: TrackingSiteAdAccounts;
 });
     headers: {
         /**
@@ -106515,6 +106543,10 @@ export type SendTrackingSiteInstallEmailData = {
          * The address to send the install line to.
          */
         to: string;
+        /**
+         * The site builder, so the email adds its install steps.
+         */
+        platform?: 'shopify' | 'wix' | 'webflow' | 'squarespace' | 'framer' | 'highlevel' | 'nextjs' | 'wordpress' | 'lovable' | 'vite';
     };
     path: {
         siteId: string;

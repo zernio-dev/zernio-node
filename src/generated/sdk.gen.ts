@@ -24549,7 +24549,14 @@ export const listTrackingSites = <ThrowOnError extends boolean = false>(options?
  * Turn on server-side tracking for a website
  * Creates a tracking site. With `storeAccountId`, Zernio installs its tag on the connected Shopify, WordPress (WooCommerce), Wix or Webflow store. With only `url`, paste the returned `install.snippet` into the site. Adding a `url` the profile already tracks returns that site and its snippet instead of creating a second one.
  *
- * The ad accounts you picked for each connection get a forwarding rule, so website conversions reach them at once. `checks` shows each step; `setup.status` turns `ready` when all have passed.
+ * Without `adAccounts`, the ad accounts you picked for each connection get a forwarding rule, so website conversions reach them at once. With `adAccounts`, the site sends its conversions to those ad accounts only:
+ *
+ * - Each one is checked before the site is created, so a refused one creates nothing.
+ * - The site's `destinationsMode` is `manual`, so no other ad account is linked to it.
+ * - A destination the profile already sends to keeps its rule and filters, and the new site joins it.
+ * - Adding a `url` the profile already tracks links the ad accounts to that site.
+ *
+ * `checks` shows each step; `setup.status` turns `ready` when all have passed.
  *
  */
 export const createTrackingSite = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<CreateTrackingSiteData, ThrowOnError>) => {

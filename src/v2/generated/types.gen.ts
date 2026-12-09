@@ -134643,9 +134643,27 @@ export type CreateTrackingSiteData = {
         storeAccountId: string;
         url?: string;
         tagManagerContainer?: string;
+        /**
+         * The ad accounts the new site sends its conversions to, named as the ad account link names them. Each is checked before the site is created and linked to this site only.
+         */
+        adAccounts?: Array<{
+            accountId: string;
+            adAccountId: string | null;
+            destinationId?: string;
+            eventNames?: Array<string> | null;
+        }>;
     } | {
         profileId: string;
         url: string;
+        /**
+         * The ad accounts the new site sends its conversions to, named as the ad account link names them. Each is checked before the site is created and linked to this site only.
+         */
+        adAccounts?: Array<{
+            accountId: string;
+            adAccountId: string | null;
+            destinationId?: string;
+            eventNames?: Array<string> | null;
+        }>;
     };
     headers: {
         'idempotency-key': string;
