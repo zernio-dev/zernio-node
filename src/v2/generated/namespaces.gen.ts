@@ -781,6 +781,7 @@ export function createNamespaces(transport: Transport<OperationId>) {
       listAutomationAlerts: (options?: OperationInput<T.ListAutomationAlertsData>) => transport.send<T.ListAutomationAlertsResponse>('listAutomationAlerts', options),
       listAutomationAlertsAll: (options?: OperationInput<T.ListAutomationAlertsData>) => transport.paginate<T.ListAutomationAlertsResponse>('listAutomationAlerts', options),
       getAutomationCatalog: (options?: OperationInput<T.GetAutomationCatalogData>) => transport.send<T.GetAutomationCatalogResponse>('getAutomationCatalog', options),
+      exportCollectedContacts: (options?: OperationInput<T.ExportCollectedContactsData>) => transport.send<T.ExportCollectedContactsResponse>('exportCollectedContacts', options),
       previewAutomationDraft: (options: OperationInput<T.PreviewAutomationDraftData>) => transport.send<T.PreviewAutomationDraftResponse>('previewAutomationDraft', options),
       backtestAutomationDraft: (options: OperationInput<T.BacktestAutomationDraftData>) => transport.send<T.BacktestAutomationDraftResponse>('backtestAutomationDraft', options),
       listAutomations: (options: OperationInput<T.ListAutomationsData>) => transport.send<T.ListAutomationsResponse>('listAutomations', options),

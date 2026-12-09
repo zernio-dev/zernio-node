@@ -528,6 +528,7 @@ export const operations = {
   updateAdAccountAutomationControls: { method: 'PATCH', path: '/automations/controls/ad-accounts/{adAccountId}' },
   listAutomationAlerts: { method: 'GET', path: '/automations/alerts', cursor: 'query' },
   getAutomationCatalog: { method: 'GET', path: '/automations/catalog' },
+  exportCollectedContacts: { method: 'GET', path: '/automations/collected-contacts/export' },
   previewAutomationDraft: { method: 'POST', path: '/automations/previews' },
   backtestAutomationDraft: { method: 'POST', path: '/automations/backtests' },
   listAutomations: { method: 'GET', path: '/automations', cursor: 'query' },
