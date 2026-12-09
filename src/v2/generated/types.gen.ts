@@ -8540,6 +8540,27 @@ export type StoredMention = {
     [key: string]: unknown | string | ('linkedin' | 'instagram' | 'facebook') | (('caption' | 'post' | 'comment') | null) | (string | null) | (string | null) | (string | null) | (string | null) | true | (string | null) | (string | null) | (string | null) | (string | null) | (string | null) | undefined;
 };
 
+export type MentionsSyncJob = {
+    id: string;
+    status: 'queued' | 'running' | 'succeeded' | 'failed';
+    progress: {
+        done: number;
+        total: number;
+    };
+    type: 'mentions_sync';
+    /**
+     * The scope that was pulled. What the pull found shows in GET /v2/mentions.
+     */
+    result: {
+        accountId: string | null;
+        profileId: string | null;
+    } | null;
+    errors: Array<{
+        code: string;
+        message: string;
+    }>;
+};
+
 export type Review = {
     /**
      * {accountId}:{reviewId}, the id GET /reviews/{reviewId} takes.
@@ -14859,6 +14880,150 @@ export type FinishedJob = {
     resultSummary: {
         [key: string]: boolean;
     } | null;
+} | {
+    id: string;
+    status: 'succeeded' | 'failed';
+    progress: {
+        done: number;
+        total: number;
+    };
+    type: 'mentions_sync';
+    /**
+     * The scope that was pulled. What the pull found shows in GET /v2/mentions.
+     */
+    result: {
+        accountId: string | null;
+        profileId: string | null;
+    } | null;
+    errors: Array<{
+        code: string;
+        message: string;
+    }>;
+    /**
+     * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
+     */
+    resultTruncated: boolean;
+    resultSummary: {
+        [key: string]: boolean;
+    } | null;
+} | {
+    id: string;
+    status: 'succeeded' | 'failed';
+    progress: {
+        done: number;
+        total: number;
+    };
+    type: 'conversions_send';
+    result: {
+        /**
+         * The platform the events were sent to: metaads for a WhatsApp account, whose events go to its Meta dataset.
+         */
+        platform: string;
+        eventsReceived: number;
+        eventsFailed: number;
+        failures: Array<{
+            /**
+             * The index of the event in the request.
+             */
+            eventIndex: number;
+            eventId: string;
+            message: string;
+            /**
+             * The platform's code, or Zernio's when the event was refused before it was sent.
+             */
+            code?: number;
+            /**
+             * The event field the refusal names, when it names one.
+             */
+            field?: string;
+            scope?: string;
+            /**
+             * The platform was busy or down for this event: sending it again later can succeed.
+             */
+            transient?: boolean;
+        }>;
+        /**
+         * The events the platform refused only for now (rate limit, quota, an outage), queued and sent again by Zernio. Do not resend them.
+         */
+        eventsQueued?: number;
+        queued?: Array<{
+            eventIndex: number;
+            eventId: string;
+            message: string;
+            code?: number;
+        }>;
+        /**
+         * The events left unsent: for lack of consent where it is required, or (Google) for a click the conversion action would refuse. `drops` says why.
+         */
+        eventsDropped: number;
+        drops: Array<{
+            eventIndex: number;
+            eventId: string;
+            /**
+             * - consent_denied / consent_missing: consent the platform needs is denied or was never given.
+             * - click_expired (Google): the ad click is older than the conversion action's click-through window.
+             * - braid_one_per_click (Google): a gbraid or wbraid was the only click id, and the action counts one conversion per click, which takes neither.
+             */
+            reason: 'consent_denied' | 'consent_missing' | 'click_expired' | 'braid_one_per_click';
+        }>;
+        traceId?: string;
+        platformMessages?: Array<string>;
+        /**
+         * Nothing was accepted because the platform was busy or down: the whole request can be sent again later.
+         */
+        retryable?: boolean;
+        /**
+         * Left out when there is nothing to warn about. consent_missing: events of a visitor in the EEA, UK or Switzerland were not sent because the request does not grant consent; no_destination: no forwarding rule took the events.
+         */
+        warnings?: Array<{
+            code: string;
+            message: string;
+        }>;
+        testCode: string | null;
+    } | null;
+    errors: Array<{
+        code: string;
+        message: string;
+    }>;
+    /**
+     * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
+     */
+    resultTruncated: boolean;
+    resultSummary: {
+        [key: string]: boolean;
+    } | null;
+} | {
+    id: string;
+    status: 'succeeded' | 'failed';
+    progress: {
+        done: number;
+        total: number;
+    };
+    type: 'post_bulk_validation';
+    result: PostJobValidation | null;
+    errors: Array<{
+        code: string;
+        message: string;
+    }>;
+    /**
+     * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
+     */
+    resultTruncated: boolean;
+    resultSummary: {
+        [key: string]: boolean;
+    } | null;
+};
+
+export type PostJobValidation = {
+    total: number;
+    valid: number;
+    invalid: number;
+    results: Array<{
+        rowIndex: number;
+        ok: boolean;
+        errors?: Array<string>;
+    }>;
+    warnings: Array<string>;
 };
 
 export type JobFailedWebhook = {
@@ -15490,7 +15655,13 @@ export type Job = ({
     type?: 'conversion_audit_scan';
 } & ConversionAuditScanJob) | ({
     type?: 'automation_approval';
-} & AutomationApprovalJob);
+} & AutomationApprovalJob) | ({
+    type?: 'mentions_sync';
+} & MentionsSyncJob) | ({
+    type?: 'conversions_send';
+} & ConversionsSendJob) | ({
+    type?: 'post_bulk_validation';
+} & PostBulkValidationJob);
 
 export type MediaPreparationJob = {
     id: string;
@@ -15720,16 +15891,100 @@ export type ConversionAuditScanJob = {
     }>;
 };
 
-export type PostJobValidation = {
-    total: number;
-    valid: number;
-    invalid: number;
-    results: Array<{
-        rowIndex: number;
-        ok: boolean;
-        errors?: Array<string>;
+export type ConversionsSendJob = {
+    id: string;
+    status: 'queued' | 'running' | 'succeeded' | 'failed';
+    progress: {
+        done: number;
+        total: number;
+    };
+    type: 'conversions_send';
+    result: {
+        /**
+         * The platform the events were sent to: metaads for a WhatsApp account, whose events go to its Meta dataset.
+         */
+        platform: string;
+        eventsReceived: number;
+        eventsFailed: number;
+        failures: Array<{
+            /**
+             * The index of the event in the request.
+             */
+            eventIndex: number;
+            eventId: string;
+            message: string;
+            /**
+             * The platform's code, or Zernio's when the event was refused before it was sent.
+             */
+            code?: number;
+            /**
+             * The event field the refusal names, when it names one.
+             */
+            field?: string;
+            scope?: string;
+            /**
+             * The platform was busy or down for this event: sending it again later can succeed.
+             */
+            transient?: boolean;
+        }>;
+        /**
+         * The events the platform refused only for now (rate limit, quota, an outage), queued and sent again by Zernio. Do not resend them.
+         */
+        eventsQueued?: number;
+        queued?: Array<{
+            eventIndex: number;
+            eventId: string;
+            message: string;
+            code?: number;
+        }>;
+        /**
+         * The events left unsent: for lack of consent where it is required, or (Google) for a click the conversion action would refuse. `drops` says why.
+         */
+        eventsDropped: number;
+        drops: Array<{
+            eventIndex: number;
+            eventId: string;
+            /**
+             * - consent_denied / consent_missing: consent the platform needs is denied or was never given.
+             * - click_expired (Google): the ad click is older than the conversion action's click-through window.
+             * - braid_one_per_click (Google): a gbraid or wbraid was the only click id, and the action counts one conversion per click, which takes neither.
+             */
+            reason: 'consent_denied' | 'consent_missing' | 'click_expired' | 'braid_one_per_click';
+        }>;
+        traceId?: string;
+        platformMessages?: Array<string>;
+        /**
+         * Nothing was accepted because the platform was busy or down: the whole request can be sent again later.
+         */
+        retryable?: boolean;
+        /**
+         * Left out when there is nothing to warn about. consent_missing: events of a visitor in the EEA, UK or Switzerland were not sent because the request does not grant consent; no_destination: no forwarding rule took the events.
+         */
+        warnings?: Array<{
+            code: string;
+            message: string;
+        }>;
+        testCode: string | null;
+    } | null;
+    errors: Array<{
+        code: string;
+        message: string;
     }>;
-    warnings: Array<string>;
+};
+
+export type PostBulkValidationJob = {
+    id: string;
+    status: 'queued' | 'running' | 'succeeded' | 'failed';
+    progress: {
+        done: number;
+        total: number;
+    };
+    type: 'post_bulk_validation';
+    result: PostJobValidationOutput | null;
+    errors: Array<{
+        code: string;
+        message: string;
+    }>;
 };
 
 export type MediaValidation = {
@@ -15855,6 +16110,18 @@ export type NextQueueSlot = {
     queueId: string;
     timezone: string;
     slot: string;
+};
+
+export type PostJobValidationOutput = {
+    total: number;
+    valid: number;
+    invalid: number;
+    results: Array<{
+        rowIndex: number;
+        ok: boolean;
+        errors?: Array<string>;
+    }>;
+    warnings: Array<string>;
 };
 
 export type AgenticOrder = {
@@ -92351,6 +92618,9 @@ export type SyncMentionsData = {
         accountId?: string;
         profileId?: string;
     };
+    headers: {
+        'idempotency-key': string;
+    };
     path?: never;
     query?: never;
     url: '/mentions/syncs';
@@ -92390,9 +92660,15 @@ export type SyncMentionsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `idempotency_key_reused`, `platform_api_error`.
+     */
+    422: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -92425,11 +92701,9 @@ export type SyncMentionsError = SyncMentionsErrors[keyof SyncMentionsErrors];
 
 export type SyncMentionsResponses = {
     /**
-     * The pull runs after the answer; what it finds shows in GET /v2/mentions once it ends. Each account is pulled at most once every 15 minutes.
+     * What the pull finds shows in GET /v2/mentions once the job ends. Each account is pulled at most once every 15 minutes.
      */
-    202: {
-        accepted: true;
-    };
+    202: MentionsSyncJob;
 };
 
 export type SyncMentionsResponse = SyncMentionsResponses[keyof SyncMentionsResponses];
@@ -122555,6 +122829,9 @@ export type ValidatePostJobData = {
     body: {
         csv: string;
     };
+    headers: {
+        'idempotency-key': string;
+    };
     path?: never;
     query?: never;
     url: '/post-jobs/validations';
@@ -122564,7 +122841,7 @@ export type ValidatePostJobErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `account_notification_only`, `invalid_billing_address`, `invalid_field_value`, `invalid_json_body`, `linkedin_mentions_invalid`, `linkedin_mentions_limit_exceeded`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -122576,37 +122853,31 @@ export type ValidatePostJobErrors = {
     /**
      * Payment required: the account is paused, or this action needs a payment that did not go through.
      *
-     * Error codes: `card_declined`, `invalid_resource_state`, `payment_method_required`, `payment_required`, `platform_api_error`.
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
      */
     402: _Error;
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `account_not_enabled_for_posting`, `account_read_only`, `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
-     * Not found: the resource does not exist, or the caller cannot see it.
-     *
-     * Error codes: `account_not_found`, `payment_method_not_found`, `platform_api_error`, `user_not_found`.
-     */
-    404: _Error;
-    /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `duplicate_content`, `funding_bonus_changed`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`, `workspace_deletion_scheduled`.
+     * Error codes: `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `account_restricted`, `platform_api_error`.
+     * Error codes: `idempotency_key_reused`, `platform_api_error`.
      */
     422: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
-     * Error codes: `invalid_resource_state`, `payment_attempts_limited`, `platform_api_error`, `rate_limited`.
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
      */
     429: _Error;
     /**
@@ -122615,10 +122886,6 @@ export type ValidatePostJobErrors = {
      * Error codes: `internal_error`.
      */
     500: _Error;
-    /**
-     * Bad gateway: the platform behind this request answered with an error.
-     */
-    502: _Error;
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
@@ -122641,7 +122908,7 @@ export type ValidatePostJobResponses = {
     /**
      * Success
      */
-    200: PostJobValidation;
+    202: PostBulkValidationJob;
 };
 
 export type ValidatePostJobResponse = ValidatePostJobResponses[keyof ValidatePostJobResponses];
@@ -129134,7 +129401,77 @@ export type CreateConversionsResponses = {
             message: string;
         }>;
         testCode: string | null;
-    };
+    } | ConversionsSendJob;
+    /**
+     * Accepted: follow the job in the Location header
+     */
+    202: {
+        /**
+         * The platform the events were sent to: metaads for a WhatsApp account, whose events go to its Meta dataset.
+         */
+        platform: string;
+        eventsReceived: number;
+        eventsFailed: number;
+        failures: Array<{
+            /**
+             * The index of the event in the request.
+             */
+            eventIndex: number;
+            eventId: string;
+            message: string;
+            /**
+             * The platform's code, or Zernio's when the event was refused before it was sent.
+             */
+            code?: number;
+            /**
+             * The event field the refusal names, when it names one.
+             */
+            field?: string;
+            scope?: string;
+            /**
+             * The platform was busy or down for this event: sending it again later can succeed.
+             */
+            transient?: boolean;
+        }>;
+        /**
+         * The events the platform refused only for now (rate limit, quota, an outage), queued and sent again by Zernio. Do not resend them.
+         */
+        eventsQueued?: number;
+        queued?: Array<{
+            eventIndex: number;
+            eventId: string;
+            message: string;
+            code?: number;
+        }>;
+        /**
+         * The events left unsent: for lack of consent where it is required, or (Google) for a click the conversion action would refuse. `drops` says why.
+         */
+        eventsDropped: number;
+        drops: Array<{
+            eventIndex: number;
+            eventId: string;
+            /**
+             * - consent_denied / consent_missing: consent the platform needs is denied or was never given.
+             * - click_expired (Google): the ad click is older than the conversion action's click-through window.
+             * - braid_one_per_click (Google): a gbraid or wbraid was the only click id, and the action counts one conversion per click, which takes neither.
+             */
+            reason: 'consent_denied' | 'consent_missing' | 'click_expired' | 'braid_one_per_click';
+        }>;
+        traceId?: string;
+        platformMessages?: Array<string>;
+        /**
+         * Nothing was accepted because the platform was busy or down: the whole request can be sent again later.
+         */
+        retryable?: boolean;
+        /**
+         * Left out when there is nothing to warn about. consent_missing: events of a visitor in the EEA, UK or Switzerland were not sent because the request does not grant consent; no_destination: no forwarding rule took the events.
+         */
+        warnings?: Array<{
+            code: string;
+            message: string;
+        }>;
+        testCode: string | null;
+    } | ConversionsSendJob;
 };
 
 export type CreateConversionsResponse = CreateConversionsResponses[keyof CreateConversionsResponses];
