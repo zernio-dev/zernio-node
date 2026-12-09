@@ -324,6 +324,8 @@ export const operations = {
   getAdAccount: { method: 'GET', path: '/ad-accounts/{adAccountId}' },
   updateAdAccount: { method: 'PATCH', path: '/ad-accounts/{adAccountId}' },
   createAdAccountFinanceRefresh: { method: 'POST', path: '/ad-accounts/{adAccountId}/finance-refreshes' },
+  getAdAccountHealth: { method: 'GET', path: '/ad-accounts/{adAccountId}/health' },
+  createAdAccountHealthCheck: { method: 'POST', path: '/ad-accounts/{adAccountId}/health-checks' },
   listAdAccountTikTokIdentities: { method: 'GET', path: '/ad-accounts/{adAccountId}/tiktok-identities', cursor: 'query' },
   listAdAccountKeywords: { method: 'GET', path: '/ad-accounts/{adAccountId}/keywords', cursor: 'query' },
   createAdAccountKeywords: { method: 'POST', path: '/ad-accounts/{adAccountId}/keywords', idempotencyRequired: true },

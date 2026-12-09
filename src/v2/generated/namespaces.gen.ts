@@ -521,6 +521,8 @@ export function createNamespaces(transport: Transport<OperationId>) {
       getAdAccount: (options: OperationInput<T.GetAdAccountData>) => transport.send<T.GetAdAccountResponse>('getAdAccount', options),
       updateAdAccount: (options: OperationInput<T.UpdateAdAccountData>) => transport.send<T.UpdateAdAccountResponse>('updateAdAccount', options),
       createAdAccountFinanceRefresh: (options: OperationInput<T.CreateAdAccountFinanceRefreshData>) => transport.send<T.CreateAdAccountFinanceRefreshResponse>('createAdAccountFinanceRefresh', options),
+      getAdAccountHealth: (options: OperationInput<T.GetAdAccountHealthData>) => transport.send<T.GetAdAccountHealthResponse>('getAdAccountHealth', options),
+      createAdAccountHealthCheck: (options: OperationInput<T.CreateAdAccountHealthCheckData>) => transport.send<T.CreateAdAccountHealthCheckResponse>('createAdAccountHealthCheck', options),
       listAdAccountTikTokIdentities: (options: OperationInput<T.ListAdAccountTikTokIdentitiesData>) => transport.send<T.ListAdAccountTikTokIdentitiesResponse>('listAdAccountTikTokIdentities', options),
       listAdAccountTikTokIdentitiesAll: (options: OperationInput<T.ListAdAccountTikTokIdentitiesData>) => transport.paginate<T.ListAdAccountTikTokIdentitiesResponse>('listAdAccountTikTokIdentities', options),
       listAdAccountKeywords: (options: OperationInput<T.ListAdAccountKeywordsData>) => transport.send<T.ListAdAccountKeywordsResponse>('listAdAccountKeywords', options),
