@@ -1,6 +1,6 @@
 {
   "name": "@zernio/node",
-  "version": "0.3.65",
+  "version": "0.3.66",
   "description": "The official Node.js library for the Zernio API: marketing infrastructure for agents (posting, inbox, ads, analytics, SMS/WhatsApp/calls, conversions)",
   "main": "dist/index.js",
   "module": "dist/index.mjs",

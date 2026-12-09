@@ -120993,7 +120993,7 @@ export type CreatePostErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_billing_address`, `invalid_field_value`, `invalid_json_body`, `linkedin_mentions_invalid`, `linkedin_mentions_limit_exceeded`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `account_notification_only`, `invalid_billing_address`, `invalid_field_value`, `invalid_json_body`, `linkedin_mentions_invalid`, `linkedin_mentions_limit_exceeded`, `missing_required_field`, `platform_api_error`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -121011,19 +121011,19 @@ export type CreatePostErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `account_not_enabled_for_posting`, `account_read_only`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
      * Not found: the resource does not exist, or the caller cannot see it.
      *
-     * Error codes: `payment_method_not_found`, `platform_api_error`, `user_not_found`.
+     * Error codes: `account_not_found`, `payment_method_not_found`, `platform_api_error`, `user_not_found`.
      */
     404: _Error;
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `duplicate_content`, `funding_bonus_changed`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`, `workspace_deletion_scheduled`.
+     * Error codes: `account_parked`, `duplicate_content`, `funding_bonus_changed`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`, `workspace_deletion_scheduled`.
      */
     409: _Error;
     /**
@@ -121613,7 +121613,7 @@ export type CreatePostEditErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -121707,7 +121707,7 @@ export type DeletePostPinErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -121795,7 +121795,7 @@ export type CreatePostPinErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -121884,7 +121884,7 @@ export type UpdatePostCommentSettingsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -122499,7 +122499,7 @@ export type ValidatePostJobErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_billing_address`, `invalid_field_value`, `invalid_json_body`, `linkedin_mentions_invalid`, `linkedin_mentions_limit_exceeded`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `account_notification_only`, `invalid_billing_address`, `invalid_field_value`, `invalid_json_body`, `linkedin_mentions_invalid`, `linkedin_mentions_limit_exceeded`, `missing_required_field`, `platform_api_error`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -122517,19 +122517,19 @@ export type ValidatePostJobErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `account_not_enabled_for_posting`, `account_read_only`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
      * Not found: the resource does not exist, or the caller cannot see it.
      *
-     * Error codes: `payment_method_not_found`, `platform_api_error`, `user_not_found`.
+     * Error codes: `account_not_found`, `payment_method_not_found`, `platform_api_error`, `user_not_found`.
      */
     404: _Error;
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `duplicate_content`, `funding_bonus_changed`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`, `workspace_deletion_scheduled`.
+     * Error codes: `account_parked`, `duplicate_content`, `funding_bonus_changed`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`, `workspace_deletion_scheduled`.
      */
     409: _Error;
     /**
