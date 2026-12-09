@@ -131899,9 +131899,13 @@ export type ListPostsData = {
         fromDate?: string;
         toDate?: string;
         /**
-         * Takes status, fromDate and toDate with the scheduled sorts, and no accountId or profileId.
+         * Takes status, platform, fromDate and toDate with the scheduled sorts, and no accountId or profileId.
          */
         externalId?: string;
+        /**
+         * Comma-separated platforms. A post matches when one of its platforms is listed. Takes accountId, profileId or externalId.
+         */
+        platform?: string;
         /**
          * created-desc and created-asc list every post of the team and take no other filter. Filters use the scheduled sorts.
          */
