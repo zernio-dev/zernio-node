@@ -52,6 +52,86 @@ export type ParkAccountsRequest = {
     accountIds: Array<string>;
 };
 
+export type AccountConnectedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'account.connected';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        /**
+         * True when a reconnect restored an existing account (same id).
+         */
+        reconnected: boolean;
+        /**
+         * The account this connection replaces: an email mailbox whose domain moved to Google or Microsoft.
+         */
+        replacedAccountId?: string;
+        object: Account | {
+            id: string;
+            type: 'account';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the account was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type AccountDisconnectedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'account.disconnected';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        reason: {
+            /**
+             * intentional: someone disconnected the account. unintentional: the platform refused its token, removed the number or uninstalled the app.
+             */
+            type: 'intentional' | 'unintentional';
+            message: string;
+            /**
+             * A stable cause to branch on, where one is known (email mailboxes, a mailbox replaced by its Google or Microsoft connection, an uninstalled app).
+             */
+            code?: 'auth_failed' | 'imap_disabled' | 'tls_error' | 'unreachable' | 'replaced' | 'app_uninstalled';
+            /**
+             * Email mailboxes: a link that reconnects the same account in place.
+             */
+            reconnectUrl?: string;
+            /**
+             * Google and Microsoft: what the token endpoint answered when it refused the refresh.
+             */
+            providerError?: {
+                code: string;
+                error: string;
+                message: string | null;
+                errorCodes?: Array<number>;
+            };
+        };
+        object: Account | {
+            id: string;
+            type: 'account';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the account was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
 export type CustomEndpointTest = {
     delivered: boolean;
     /**
@@ -126403,7 +126483,7 @@ export type CreateWebhookData = {
     body: {
         name: string;
         url: string;
-        events: Array<'post.scheduled' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved' | 'job.succeeded' | 'job.failed' | 'automation.run.completed' | 'automation.run.exited' | 'automation.run.failed' | 'automation.run.clicked' | 'ad_change.staged' | 'ad_change.confirmed' | 'ad_change.failed'>;
+        events: Array<'post.scheduled' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved' | 'account.connected' | 'account.disconnected' | 'job.succeeded' | 'job.failed' | 'automation.run.completed' | 'automation.run.exited' | 'automation.run.failed' | 'automation.run.clicked' | 'ad_change.staged' | 'ad_change.confirmed' | 'ad_change.failed'>;
         isActive?: boolean;
         customHeaders?: {
             [key: string]: string;
@@ -126676,7 +126756,7 @@ export type UpdateWebhookData = {
     body: {
         name?: string;
         url?: string;
-        events?: Array<'post.scheduled' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved' | 'job.succeeded' | 'job.failed' | 'automation.run.completed' | 'automation.run.exited' | 'automation.run.failed' | 'automation.run.clicked' | 'ad_change.staged' | 'ad_change.confirmed' | 'ad_change.failed'>;
+        events?: Array<'post.scheduled' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved' | 'account.connected' | 'account.disconnected' | 'job.succeeded' | 'job.failed' | 'automation.run.completed' | 'automation.run.exited' | 'automation.run.failed' | 'automation.run.clicked' | 'ad_change.staged' | 'ad_change.confirmed' | 'ad_change.failed'>;
         isActive?: boolean;
         customHeaders?: {
             [key: string]: string;
