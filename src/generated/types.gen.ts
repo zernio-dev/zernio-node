@@ -23819,6 +23819,15 @@ export type ReviewWebhookReview = {
      * Same link as reviewUrl in GET /v1/inbox/reviews. Facebook: the review itself. Google Business Profile: a Google Maps search for the location's name, the same for every review of the location, because Google gives no link to one review. Absent when Google Business Profile has no location name.
      */
     reviewUrl?: string;
+    /**
+     * Google Business Profile only, absent on Facebook. Photos the reviewer attached (videos are left out), the same list as photos in GET /v1/inbox/reviews. Empty when there are none.
+     */
+    photos?: Array<{
+        /**
+         * Google's thumbnail URL for the photo.
+         */
+        url: string;
+    }>;
 };
 
 /**
