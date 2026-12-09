@@ -36131,7 +36131,7 @@ export type CreateAccountDestinationErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `creator_account_read_only`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
