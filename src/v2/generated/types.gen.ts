@@ -132,6 +132,131 @@ export type AccountDisconnectedWebhook = {
     dataTruncated?: true;
 };
 
+export type AnalyticsSyncedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'analytics.synced';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        object: AccountSync | {
+            id: string;
+            type: 'account_sync';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the account_sync was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type AccountSync = {
+    /**
+     * The account id.
+     */
+    id: string;
+    accountId: string;
+    syncedAt: string;
+    /**
+     * Posts whose metrics this sync stored.
+     */
+    postsUpdated: number;
+};
+
+export type ExternalPostCreatedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'post.external.created';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        accountId: string;
+        /**
+         * YouTube: start of an upcoming Premiere or scheduled live, until it airs.
+         */
+        upcomingStartAt?: string;
+        object: ExternalPost | {
+            id: string;
+            type: 'external_post';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the external_post was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type ExternalPostUpdatedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'post.external.updated';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        accountId: string;
+        /**
+         * YouTube: start of an upcoming Premiere or scheduled live, until it airs.
+         */
+        upcomingStartAt?: string;
+        object: ExternalPost | {
+            id: string;
+            type: 'external_post';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the external_post was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type ExternalPostDeletedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'post.external.deleted';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        accountId: string;
+        /**
+         * YouTube: start of an upcoming Premiere or scheduled live, until it airs.
+         */
+        upcomingStartAt?: string;
+        deletedAt: string | null;
+        object: ExternalPost | {
+            id: string;
+            type: 'external_post';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the external_post was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
 export type CustomEndpointTest = {
     delivered: boolean;
     /**
@@ -126986,7 +127111,7 @@ export type CreateWebhookData = {
     body: {
         name: string;
         url: string;
-        events: Array<'post.scheduled' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved' | 'account.connected' | 'account.disconnected' | 'message.received' | 'message.sent' | 'message.delivered' | 'message.read' | 'message.failed' | 'message.edited' | 'message.deleted' | 'conversation.started' | 'conversation.control_changed' | 'comment.received' | 'reaction.received' | 'referral.received' | 'job.succeeded' | 'job.failed' | 'automation.run.completed' | 'automation.run.exited' | 'automation.run.failed' | 'automation.run.clicked' | 'ad_change.staged' | 'ad_change.confirmed' | 'ad_change.failed'>;
+        events: Array<'post.scheduled' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved' | 'account.connected' | 'account.disconnected' | 'message.received' | 'message.sent' | 'message.delivered' | 'message.read' | 'message.failed' | 'message.edited' | 'message.deleted' | 'conversation.started' | 'conversation.control_changed' | 'comment.received' | 'reaction.received' | 'referral.received' | 'analytics.synced' | 'post.external.created' | 'post.external.updated' | 'post.external.deleted' | 'job.succeeded' | 'job.failed' | 'automation.run.completed' | 'automation.run.exited' | 'automation.run.failed' | 'automation.run.clicked' | 'ad_change.staged' | 'ad_change.confirmed' | 'ad_change.failed'>;
         isActive?: boolean;
         customHeaders?: {
             [key: string]: string;
@@ -127259,7 +127384,7 @@ export type UpdateWebhookData = {
     body: {
         name?: string;
         url?: string;
-        events?: Array<'post.scheduled' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved' | 'account.connected' | 'account.disconnected' | 'message.received' | 'message.sent' | 'message.delivered' | 'message.read' | 'message.failed' | 'message.edited' | 'message.deleted' | 'conversation.started' | 'conversation.control_changed' | 'comment.received' | 'reaction.received' | 'referral.received' | 'job.succeeded' | 'job.failed' | 'automation.run.completed' | 'automation.run.exited' | 'automation.run.failed' | 'automation.run.clicked' | 'ad_change.staged' | 'ad_change.confirmed' | 'ad_change.failed'>;
+        events?: Array<'post.scheduled' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved' | 'account.connected' | 'account.disconnected' | 'message.received' | 'message.sent' | 'message.delivered' | 'message.read' | 'message.failed' | 'message.edited' | 'message.deleted' | 'conversation.started' | 'conversation.control_changed' | 'comment.received' | 'reaction.received' | 'referral.received' | 'analytics.synced' | 'post.external.created' | 'post.external.updated' | 'post.external.deleted' | 'job.succeeded' | 'job.failed' | 'automation.run.completed' | 'automation.run.exited' | 'automation.run.failed' | 'automation.run.clicked' | 'ad_change.staged' | 'ad_change.confirmed' | 'ad_change.failed'>;
         isActive?: boolean;
         customHeaders?: {
             [key: string]: string;
