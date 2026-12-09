@@ -31506,7 +31506,7 @@ export type CreateYouTubeVideoEditErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `creator_account_read_only`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -134729,7 +134729,7 @@ export type CreatePostEditErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `creator_account_read_only`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -134823,7 +134823,7 @@ export type DeletePostPinErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `creator_account_read_only`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -134911,7 +134911,7 @@ export type CreatePostPinErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `creator_account_read_only`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -135000,7 +135000,7 @@ export type UpdatePostCommentSettingsErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `creator_account_read_only`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -135279,7 +135279,7 @@ export type CreatePostPlatformDeletionErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `creator_account_read_only`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
