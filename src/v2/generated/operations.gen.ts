@@ -934,6 +934,8 @@ export const operations = {
   listTeamMembers: { method: 'GET', path: '/team/members', cursor: 'query' },
   removeTeamMember: { method: 'DELETE', path: '/team/members/{userId}', idempotencyRequired: true, job: true },
   createTeamInvitations: { method: 'POST', path: '/team/invitations', idempotencyRequired: true },
+  resendTeamInvitation: { method: 'POST', path: '/team/invitations/{invitationId}/resend', idempotencyRequired: true },
+  listTeamAuditLog: { method: 'GET', path: '/team/audit-log', cursor: 'query' },
   listApiKeys: { method: 'GET', path: '/api-keys', cursor: 'query' },
   createApiKey: { method: 'POST', path: '/api-keys' },
   deleteApiKey: { method: 'DELETE', path: '/api-keys/{keyId}' },
