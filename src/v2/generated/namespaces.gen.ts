@@ -490,6 +490,8 @@ export function createNamespaces(transport: Transport<OperationId>) {
       listAdAccountHighDemandPeriods: (options: OperationInput<T.ListAdAccountHighDemandPeriodsData>) => transport.send<T.ListAdAccountHighDemandPeriodsResponse>('listAdAccountHighDemandPeriods', options),
       listAdAccountHighDemandPeriodsAll: (options: OperationInput<T.ListAdAccountHighDemandPeriodsData>) => transport.paginate<T.ListAdAccountHighDemandPeriodsResponse>('listAdAccountHighDemandPeriods', options),
       createAdAccountHighDemandPeriod: (options: OperationInput<T.CreateAdAccountHighDemandPeriodData>) => transport.send<T.CreateAdAccountHighDemandPeriodResponse>('createAdAccountHighDemandPeriod', options),
+      listAdAccountActivity: (options: OperationInput<T.ListAdAccountActivityData>) => transport.send<T.ListAdAccountActivityResponse>('listAdAccountActivity', options),
+      listAdAccountActivityAll: (options: OperationInput<T.ListAdAccountActivityData>) => transport.paginate<T.ListAdAccountActivityResponse>('listAdAccountActivity', options),
       listAdAccountValueRuleSets: (options: OperationInput<T.ListAdAccountValueRuleSetsData>) => transport.send<T.ListAdAccountValueRuleSetsResponse>('listAdAccountValueRuleSets', options),
       listAdAccountValueRuleSetsAll: (options: OperationInput<T.ListAdAccountValueRuleSetsData>) => transport.paginate<T.ListAdAccountValueRuleSetsResponse>('listAdAccountValueRuleSets', options),
       getAdAccountValueRuleSet: (options: OperationInput<T.GetAdAccountValueRuleSetData>) => transport.send<T.GetAdAccountValueRuleSetResponse>('getAdAccountValueRuleSet', options),

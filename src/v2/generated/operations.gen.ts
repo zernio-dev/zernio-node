@@ -302,6 +302,7 @@ export const operations = {
   setAdAccountMonthlyCap: { method: 'PATCH', path: '/ad-accounts/{adAccountId}/monthly-cap', idempotencyRequired: true },
   listAdAccountHighDemandPeriods: { method: 'GET', path: '/ad-accounts/{adAccountId}/high-demand-periods', cursor: 'query' },
   createAdAccountHighDemandPeriod: { method: 'POST', path: '/ad-accounts/{adAccountId}/high-demand-periods', idempotencyRequired: true },
+  listAdAccountActivity: { method: 'GET', path: '/ad-accounts/{adAccountId}/activity', cursor: 'query' },
   listAdAccountValueRuleSets: { method: 'GET', path: '/ad-accounts/{adAccountId}/value-rule-sets', cursor: 'query' },
   getAdAccountValueRuleSet: { method: 'GET', path: '/ad-accounts/{adAccountId}/value-rule-sets/{valueRuleSetId}' },
   listAdAccountStudies: { method: 'GET', path: '/ad-accounts/{adAccountId}/studies', cursor: 'query' },
