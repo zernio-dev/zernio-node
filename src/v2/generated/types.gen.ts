@@ -12548,6 +12548,17 @@ export type MetricReportJob = {
     }>;
 };
 
+export type AutomationRewind = {
+    /**
+     * Also answer the comments left before this activation.
+     */
+    enabled: boolean;
+    /**
+     * How far back, in hours: 24 by default, at most 168 (the 7 days Meta keeps a private reply open). The automation's DM delay and an hour of margin come off the 7 days.
+     */
+    windowHours?: number;
+};
+
 export type AutomationRunCompletedWebhook = {
     /**
      * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
@@ -13146,6 +13157,84 @@ export type Automation = {
             at?: string;
         }>;
     } | Array<string> | undefined;
+};
+
+export type ActivatedAutomation = {
+    id: string;
+    kind: 'ad_rule' | 'event' | 'scheduled' | 'sequence' | 'comment' | 'workflow';
+    name: string;
+    /**
+     * active, paused or draft.
+     */
+    status: string;
+    /**
+     * Send it back as If-Match on PATCH so two editors never overwrite each other.
+     */
+    version: string;
+    createdAt: string;
+    updatedAt: string;
+    contactGate?: {
+        /**
+         * What the DM asks for. Phone numbers need their country code.
+         */
+        field: 'email' | 'phone' | 'either';
+        /**
+         * The question the DM asks before the reward.
+         */
+        message: string;
+    } | null;
+    /**
+     * Comment automations only, with include=keywordMisses: comments that reached the automation and matched no keyword, by day.
+     */
+    keywordMisses?: {
+        total: number;
+        retentionDays: number;
+        samples: Array<{
+            commentText?: string | null;
+            commenterName?: string | null;
+            excludedBy?: string;
+            at?: string;
+        }>;
+    };
+    /**
+     * On create and update only: settings that were saved but will not take effect, such as liking Instagram comments.
+     */
+    warnings?: Array<string>;
+    /**
+     * Comment automations activated with rewind.enabled only.
+     */
+    rewind?: {
+        /**
+         * Read it with GET /jobs/{jobId}: its result counts the DMs it queued.
+         */
+        jobId: string;
+        windowHours: number;
+    };
+    [key: string]: unknown | string | ('ad_rule' | 'event' | 'scheduled' | 'sequence' | 'comment' | 'workflow') | ({
+        /**
+         * What the DM asks for. Phone numbers need their country code.
+         */
+        field: 'email' | 'phone' | 'either';
+        /**
+         * The question the DM asks before the reward.
+         */
+        message: string;
+    } | null) | {
+        total: number;
+        retentionDays: number;
+        samples: Array<{
+            commentText?: string | null;
+            commenterName?: string | null;
+            excludedBy?: string;
+            at?: string;
+        }>;
+    } | Array<string> | {
+        /**
+         * Read it with GET /jobs/{jobId}: its result counts the DMs it queued.
+         */
+        jobId: string;
+        windowHours: number;
+    } | undefined;
 };
 
 /**
@@ -22217,6 +22306,65 @@ export type FinishedJob = {
     resultSummary: {
         [key: string]: boolean;
     } | null;
+} | {
+    id: string;
+    status: 'succeeded' | 'failed';
+    progress: {
+        done: number;
+        total: number;
+    };
+    type: 'comment_automation_rewind';
+    result: {
+        automationId: string;
+        /**
+         * The activation it answered for. A later activation runs again; a comment is still answered once.
+         */
+        activatedAt: string | null;
+        /**
+         * Why nothing was read: not_active, unsupported, post_not_published, account_inactive, rate_limit_cooldown, no_token or not_found.
+         */
+        skipped: string | null;
+        /**
+         * Comments left after this time were read: the asked window, shortened by the DM delay so every DM lands inside the 7-day private reply window.
+         */
+        windowStart: string | null;
+        postsRead: number;
+        /**
+         * Posts whose comments could not be read, such as a deleted post. Logged; they answer nothing.
+         */
+        readFailures: number;
+        commentsRead: number;
+        alreadyAnswered: number;
+        /**
+         * People DMed: the DM went out, or waits for the automation's delay. Counts toward the 100 per activation.
+         */
+        dmsQueued: number;
+        keywordMisses: number;
+        /**
+         * Matching comments not DMed, such as a person already DMed by this automation.
+         */
+        otherSkips: number;
+        /**
+         * It stopped at 100 people DMed, with comments left.
+         */
+        capped: boolean;
+        complete: boolean;
+        /**
+         * This activation was rewound before, so nothing was read again.
+         */
+        alreadyRewound?: true;
+    } | null;
+    errors: Array<{
+        code: string;
+        message: string;
+    }>;
+    /**
+     * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
+     */
+    resultTruncated: boolean;
+    resultSummary: {
+        [key: string]: boolean;
+    } | null;
 };
 
 export type PostJobValidation = {
@@ -23151,7 +23299,9 @@ export type Job = ({
     type?: 'managed_ad_account_stop_delivery';
 } & ManagedAdAccountStopDeliveryJob) | ({
     type?: 'managed_ad_review_recheck';
-} & ManagedAdReviewRecheckJob);
+} & ManagedAdReviewRecheckJob) | ({
+    type?: 'comment_automation_rewind';
+} & CommentAutomationRewindJob);
 
 export type MediaPreparationJob = {
     id: string;
@@ -23495,6 +23645,60 @@ export type ManagedAdAccountStopDeliveryJob = {
          * How many running campaigns the job paused at the network.
          */
         pausedCampaigns: number;
+    } | null;
+    errors: Array<{
+        code: string;
+        message: string;
+    }>;
+};
+
+export type CommentAutomationRewindJob = {
+    id: string;
+    status: 'queued' | 'running' | 'succeeded' | 'failed';
+    progress: {
+        done: number;
+        total: number;
+    };
+    type: 'comment_automation_rewind';
+    result: {
+        automationId: string;
+        /**
+         * The activation it answered for. A later activation runs again; a comment is still answered once.
+         */
+        activatedAt: string | null;
+        /**
+         * Why nothing was read: not_active, unsupported, post_not_published, account_inactive, rate_limit_cooldown, no_token or not_found.
+         */
+        skipped: string | null;
+        /**
+         * Comments left after this time were read: the asked window, shortened by the DM delay so every DM lands inside the 7-day private reply window.
+         */
+        windowStart: string | null;
+        postsRead: number;
+        /**
+         * Posts whose comments could not be read, such as a deleted post. Logged; they answer nothing.
+         */
+        readFailures: number;
+        commentsRead: number;
+        alreadyAnswered: number;
+        /**
+         * People DMed: the DM went out, or waits for the automation's delay. Counts toward the 100 per activation.
+         */
+        dmsQueued: number;
+        keywordMisses: number;
+        /**
+         * Matching comments not DMed, such as a person already DMed by this automation.
+         */
+        otherSkips: number;
+        /**
+         * It stopped at 100 people DMed, with comments left.
+         */
+        capped: boolean;
+        complete: boolean;
+        /**
+         * This activation was rewound before, so nothing was read again.
+         */
+        alreadyRewound?: true;
     } | null;
     errors: Array<{
         code: string;
@@ -84668,7 +84872,12 @@ export type UpdateAutomationResponses = {
 export type UpdateAutomationResponse = UpdateAutomationResponses[keyof UpdateAutomationResponses];
 
 export type ActivateAutomationData = {
-    body?: never;
+    /**
+     * Optional: send no body to only activate.
+     */
+    body: {
+        rewind?: AutomationRewind;
+    };
     path: {
         automationId: string;
     };
@@ -84680,7 +84889,7 @@ export type ActivateAutomationErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -84747,7 +84956,7 @@ export type ActivateAutomationResponses = {
     /**
      * Success
      */
-    200: Automation;
+    200: ActivatedAutomation;
 };
 
 export type ActivateAutomationResponse = ActivateAutomationResponses[keyof ActivateAutomationResponses];
