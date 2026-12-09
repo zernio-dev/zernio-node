@@ -13746,6 +13746,337 @@ export type RcsCard = {
     suggestions?: Array<RcsSuggestion>;
 };
 
+export type MessageReceivedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'message.received';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        /**
+         * What the platform sent beside the message: quick reply and postback payloads, an ad referral, a WhatsApp order or location.
+         */
+        metadata?: {};
+        object: Message | {
+            id: string;
+            type: 'message';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the message was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type Message = {
+    /**
+     * The message id on the platform.
+     */
+    id: string;
+    conversationId: string;
+    accountId: string;
+    platform: string;
+    direction: 'incoming' | 'outgoing';
+    /**
+     * null when the team keeps no message content (contentNotRetained).
+     */
+    message: string | null;
+    senderId?: string;
+    senderName?: string | null;
+    contentNotRetained?: true;
+    createdAt?: string;
+    sentVia: ('human' | 'api' | 'broadcast' | 'sequence' | 'workflow' | 'comment_automation' | 'bulk-api') | null;
+    attachments?: Array<{
+        id?: string;
+        type: string;
+        url?: string;
+        /**
+         * Instagram and Facebook: the path of GET /conversations/{conversationId}/messages/{messageId}/attachments/{index}, which answers a URL that works now. url expires; store this instead.
+         */
+        refreshUrl?: string;
+        name?: string;
+        mimeType?: string;
+        previewUrl?: string;
+        requiresExternalView?: boolean;
+        payload?: unknown;
+    }>;
+    storyReply?: {
+        storyId?: string;
+        storyUrl?: string;
+    };
+    isStoryMention?: boolean;
+    noRenderableContent?: boolean;
+    subject?: string;
+    senderPhoneNumber?: string;
+    deliveryError?: {
+        code?: number;
+        title?: string;
+        message?: string;
+    };
+    isEdited?: boolean;
+    editedAt?: string;
+    editCount?: number;
+    /**
+     * Only with include=editHistory.
+     */
+    editHistory?: Array<{
+        text: string | null;
+        attachments: Array<unknown>;
+        editedAt: unknown;
+    }>;
+    isDeleted?: boolean;
+    deletedAt?: string;
+    deliveryStatus?: ('pending' | 'sent' | 'queued' | 'delivered' | 'read' | 'played' | 'failed' | 'deleted') | null;
+    deliveredAt?: string;
+    readAt?: string;
+    sentAt?: string;
+    reactions?: Array<unknown>;
+    /**
+     * Only with include=metadata.
+     */
+    metadata?: {};
+};
+
+export type MessageSentWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'message.sent';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        /**
+         * The sent content that is not text: the reply it quotes, a location, contact cards, interactive buttons or a WhatsApp template.
+         */
+        metadata?: {};
+        /**
+         * WhatsApp: how Meta prices this message, as its status webhook reports it.
+         */
+        pricing?: unknown;
+        /**
+         * WhatsApp: the billing conversation this message opened or belongs to.
+         */
+        billingConversation?: unknown;
+        object: Message | {
+            id: string;
+            type: 'message';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the message was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type MessageDeliveredWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'message.delivered';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        /**
+         * WhatsApp: how Meta prices this message, as its status webhook reports it.
+         */
+        pricing?: unknown;
+        /**
+         * WhatsApp: the billing conversation this message opened or belongs to.
+         */
+        billingConversation?: unknown;
+        object: Message | {
+            id: string;
+            type: 'message';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the message was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type MessageReadWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'message.read';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        /**
+         * WhatsApp: how Meta prices this message, as its status webhook reports it.
+         */
+        pricing?: unknown;
+        /**
+         * WhatsApp: the billing conversation this message opened or belongs to.
+         */
+        billingConversation?: unknown;
+        object: Message | {
+            id: string;
+            type: 'message';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the message was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type MessageFailedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'message.failed';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        /**
+         * WhatsApp: how Meta prices this message, as its status webhook reports it.
+         */
+        pricing?: unknown;
+        /**
+         * WhatsApp: the billing conversation this message opened or belongs to.
+         */
+        billingConversation?: unknown;
+        object: Message | {
+            id: string;
+            type: 'message';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the message was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type MessageEditedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'message.edited';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        object: Message | {
+            id: string;
+            type: 'message';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the message was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type MessageDeletedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'message.deleted';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        object: Message | {
+            id: string;
+            type: 'message';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the message was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type ConversationStartedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'conversation.started';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        object: Conversation | {
+            id: string;
+            type: 'conversation';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the conversation was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type ConversationControlChangedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'conversation.control_changed';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        control: {
+            owner: 'app' | 'ai_agent' | 'other';
+            previousOwner: ('app' | 'ai_agent' | 'other') | null;
+            ownerAppId?: string;
+            metadata?: string;
+        };
+        object: Conversation | {
+            id: string;
+            type: 'conversation';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the conversation was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
 export type Conversation = {
     /**
      * Our conversation id, the one /conversations/{conversationId}/messages takes. null for a Facebook or Instagram message request not stored yet.
@@ -13989,6 +14320,75 @@ export type SentMessage = {
         url: string;
         [key: string]: unknown | string;
     }> | Array<unknown> | undefined;
+};
+
+export type MessageOutput = {
+    /**
+     * The message id on the platform.
+     */
+    id: string;
+    conversationId: string;
+    accountId: string;
+    platform: string;
+    direction: 'incoming' | 'outgoing';
+    /**
+     * null when the team keeps no message content (contentNotRetained).
+     */
+    message: string | null;
+    senderId?: string;
+    senderName?: string | null;
+    contentNotRetained?: true;
+    createdAt?: string;
+    sentVia: ('human' | 'api' | 'broadcast' | 'sequence' | 'workflow' | 'comment_automation' | 'bulk-api') | null;
+    attachments?: Array<{
+        id?: string;
+        type: string;
+        url?: string;
+        /**
+         * Instagram and Facebook: the path of GET /conversations/{conversationId}/messages/{messageId}/attachments/{index}, which answers a URL that works now. url expires; store this instead.
+         */
+        refreshUrl?: string;
+        name?: string;
+        mimeType?: string;
+        previewUrl?: string;
+        requiresExternalView?: boolean;
+        payload?: unknown;
+    }>;
+    storyReply?: {
+        storyId?: string;
+        storyUrl?: string;
+    };
+    isStoryMention?: boolean;
+    noRenderableContent?: boolean;
+    subject?: string;
+    senderPhoneNumber?: string;
+    deliveryError?: {
+        code?: number;
+        title?: string;
+        message?: string;
+    };
+    isEdited?: boolean;
+    editedAt?: string;
+    editCount?: number;
+    /**
+     * Only with include=editHistory.
+     */
+    editHistory?: Array<{
+        text: string | null;
+        attachments: Array<unknown>;
+        editedAt: unknown;
+    }>;
+    isDeleted?: boolean;
+    deletedAt?: string;
+    deliveryStatus?: ('pending' | 'sent' | 'queued' | 'delivered' | 'read' | 'played' | 'failed' | 'deleted') | null;
+    deliveredAt?: string;
+    readAt?: string;
+    sentAt?: string;
+    reactions?: Array<unknown>;
+    /**
+     * Only with include=metadata.
+     */
+    metadata?: {};
 };
 
 export type CreatorCampaign = {
@@ -117443,74 +117843,7 @@ export type ListConversationMessagesResponses = {
      * Success
      */
     200: {
-        data: Array<{
-            /**
-             * The message id on the platform.
-             */
-            id: string;
-            conversationId: string;
-            accountId: string;
-            platform: string;
-            direction: 'incoming' | 'outgoing';
-            /**
-             * null when the team keeps no message content (contentNotRetained).
-             */
-            message: string | null;
-            senderId?: string;
-            senderName?: string | null;
-            contentNotRetained?: true;
-            createdAt?: string;
-            sentVia: ('human' | 'api' | 'broadcast' | 'sequence' | 'workflow' | 'comment_automation' | 'bulk-api') | null;
-            attachments?: Array<{
-                id?: string;
-                type: string;
-                url?: string;
-                /**
-                 * Instagram and Facebook: the path of GET /conversations/{conversationId}/messages/{messageId}/attachments/{index}, which answers a URL that works now. url expires; store this instead.
-                 */
-                refreshUrl?: string;
-                name?: string;
-                mimeType?: string;
-                previewUrl?: string;
-                requiresExternalView?: boolean;
-                payload?: unknown;
-            }>;
-            storyReply?: {
-                storyId?: string;
-                storyUrl?: string;
-            };
-            isStoryMention?: boolean;
-            noRenderableContent?: boolean;
-            subject?: string;
-            senderPhoneNumber?: string;
-            deliveryError?: {
-                code?: number;
-                title?: string;
-                message?: string;
-            };
-            isEdited?: boolean;
-            editedAt?: string;
-            editCount?: number;
-            /**
-             * Only with include=editHistory.
-             */
-            editHistory?: Array<{
-                text: string | null;
-                attachments: Array<unknown>;
-                editedAt: unknown;
-            }>;
-            isDeleted?: boolean;
-            deletedAt?: string;
-            deliveryStatus?: ('pending' | 'sent' | 'queued' | 'delivered' | 'read' | 'played' | 'failed' | 'deleted') | null;
-            deliveredAt?: string;
-            readAt?: string;
-            sentAt?: string;
-            reactions?: Array<unknown>;
-            /**
-             * Only with include=metadata.
-             */
-            metadata?: {};
-        }>;
+        data: Array<MessageOutput>;
         pagination: {
             /**
              * Send it as cursor, with the same query, to read the next page; null on the last page. To go back, send again a cursor received earlier: it reads from that point. Cursors do not expire, except where the list says so (changedSince) and where a list relays a platform cursor the platform expires.
@@ -126483,7 +126816,7 @@ export type CreateWebhookData = {
     body: {
         name: string;
         url: string;
-        events: Array<'post.scheduled' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved' | 'account.connected' | 'account.disconnected' | 'job.succeeded' | 'job.failed' | 'automation.run.completed' | 'automation.run.exited' | 'automation.run.failed' | 'automation.run.clicked' | 'ad_change.staged' | 'ad_change.confirmed' | 'ad_change.failed'>;
+        events: Array<'post.scheduled' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved' | 'account.connected' | 'account.disconnected' | 'message.received' | 'message.sent' | 'message.delivered' | 'message.read' | 'message.failed' | 'message.edited' | 'message.deleted' | 'conversation.started' | 'conversation.control_changed' | 'job.succeeded' | 'job.failed' | 'automation.run.completed' | 'automation.run.exited' | 'automation.run.failed' | 'automation.run.clicked' | 'ad_change.staged' | 'ad_change.confirmed' | 'ad_change.failed'>;
         isActive?: boolean;
         customHeaders?: {
             [key: string]: string;
@@ -126756,7 +127089,7 @@ export type UpdateWebhookData = {
     body: {
         name?: string;
         url?: string;
-        events?: Array<'post.scheduled' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved' | 'account.connected' | 'account.disconnected' | 'job.succeeded' | 'job.failed' | 'automation.run.completed' | 'automation.run.exited' | 'automation.run.failed' | 'automation.run.clicked' | 'ad_change.staged' | 'ad_change.confirmed' | 'ad_change.failed'>;
+        events?: Array<'post.scheduled' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved' | 'account.connected' | 'account.disconnected' | 'message.received' | 'message.sent' | 'message.delivered' | 'message.read' | 'message.failed' | 'message.edited' | 'message.deleted' | 'conversation.started' | 'conversation.control_changed' | 'job.succeeded' | 'job.failed' | 'automation.run.completed' | 'automation.run.exited' | 'automation.run.failed' | 'automation.run.clicked' | 'ad_change.staged' | 'ad_change.confirmed' | 'ad_change.failed'>;
         isActive?: boolean;
         customHeaders?: {
             [key: string]: string;
