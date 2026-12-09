@@ -88942,7 +88942,7 @@ export type UpdateAdSetData = {
          */
         status?: 'active' | 'paused';
         /**
-         * Rename the ad set. At least one of budget/status/bidStrategy/name is required.
+         * Rename the ad set.
          *
          * Supported on Meta, Google (the ad group), TikTok, LinkedIn (the campaign), Pinterest, X (the line item `name`), OpenAI, Reddit and Apple Ads (the ad group). Platforms without a rename return 501.
          *
@@ -89165,8 +89165,13 @@ export type UpdateAdSetData = {
             startDate?: string;
             /**
              * Ad set end_time (ISO 8601). A value without an offset (`YYYY-MM-DD`, `YYYY-MM-DD HH:MM:SS` or `YYYY-MM-DDTHH:MM:SS`) is read in the ad account timezone.
+             *
+             * `null` removes the end date, so the ad set runs until it is paused. Meta allows that only on a daily budget.
+             *
+             * A lifetime budget needs an end date: the ad set's own, its campaign's under Advantage campaign budget, or one sent in the same request. `null` with one returns 400 with `param: platformSpecificData.endDate` and nothing is written.
+             *
              */
-            endDate?: string;
+            endDate?: (string) | null;
             /**
              * Meta `daily_min_spend_target`: the least this ad set should spend per day, in whole currency units of the ad account.
              *

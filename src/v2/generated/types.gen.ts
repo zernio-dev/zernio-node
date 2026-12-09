@@ -76534,7 +76534,7 @@ export type UndoAutomationActionErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -80512,6 +80512,112 @@ export type CreateBlogArticleResponses = {
 
 export type CreateBlogArticleResponse = CreateBlogArticleResponses[keyof CreateBlogArticleResponses];
 
+export type ListBlogDraftsData = {
+    body?: never;
+    path: {
+        /**
+         * The blog id from GET /v2/blogs.
+         */
+        blogId: string;
+    };
+    query?: {
+        /**
+         * Rows per page, 1 to 50. Defaults to 20.
+         */
+        limit?: number;
+        /**
+         * pagination.nextCursor of the previous page, sent with the same query.
+         */
+        cursor?: string;
+    };
+    url: '/blogs/{blogId}/drafts';
+};
+
+export type ListBlogDraftsErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `platform_api_error`, `platform_not_supported`, `unknown_field`, `unsupported_filter_combination`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type ListBlogDraftsError = ListBlogDraftsErrors[keyof ListBlogDraftsErrors];
+
+export type ListBlogDraftsResponses = {
+    /**
+     * Success
+     */
+    200: {
+        data: Array<BlogArticle>;
+        pagination: {
+            /**
+             * Send it as cursor, with the same query, to read the next page; null on the last page. To go back, send again a cursor received earlier: it reads from that point. Cursors do not expire, except where the list says so (changedSince) and where a list relays a platform cursor the platform expires.
+             */
+            nextCursor: string | null;
+            hasMore: boolean;
+        };
+    };
+};
+
+export type ListBlogDraftsResponse = ListBlogDraftsResponses[keyof ListBlogDraftsResponses];
+
 export type DeleteBlogArticleData = {
     body?: never;
     path: {
@@ -80553,7 +80659,7 @@ export type DeleteBlogArticleErrors = {
     /**
      * Not found: the resource does not exist, or the caller cannot see it.
      *
-     * Error codes: `platform_api_error`.
+     * Error codes: `blog_article_not_found`, `platform_api_error`.
      */
     404: _Error;
     /**
@@ -80648,7 +80754,7 @@ export type GetBlogArticleErrors = {
     /**
      * Not found: the resource does not exist, or the caller cannot see it.
      *
-     * Error codes: `platform_api_error`.
+     * Error codes: `blog_article_not_found`, `platform_api_error`.
      */
     404: _Error;
     /**
@@ -80761,7 +80867,7 @@ export type UpdateBlogArticleErrors = {
     /**
      * Not found: the resource does not exist, or the caller cannot see it.
      *
-     * Error codes: `platform_api_error`.
+     * Error codes: `blog_article_not_found`, `platform_api_error`.
      */
     404: _Error;
     /**

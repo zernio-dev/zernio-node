@@ -787,6 +787,8 @@ export function createNamespaces(transport: Transport<OperationId>) {
       listBlogArticles: (options: OperationInput<T.ListBlogArticlesData>) => transport.send<T.ListBlogArticlesResponse>('listBlogArticles', options),
       listBlogArticlesAll: (options: OperationInput<T.ListBlogArticlesData>) => transport.paginate<T.ListBlogArticlesResponse>('listBlogArticles', options),
       createBlogArticle: (options: OperationInput<T.CreateBlogArticleData>) => transport.send<T.CreateBlogArticleResponse>('createBlogArticle', options),
+      listBlogDrafts: (options: OperationInput<T.ListBlogDraftsData>) => transport.send<T.ListBlogDraftsResponse>('listBlogDrafts', options),
+      listBlogDraftsAll: (options: OperationInput<T.ListBlogDraftsData>) => transport.paginate<T.ListBlogDraftsResponse>('listBlogDrafts', options),
       getBlogArticle: (options: OperationInput<T.GetBlogArticleData>) => transport.send<T.GetBlogArticleResponse>('getBlogArticle', options),
       updateBlogArticle: (options: OperationInput<T.UpdateBlogArticleData>) => transport.send<T.UpdateBlogArticleResponse>('updateBlogArticle', options),
       deleteBlogArticle: (options: OperationInput<T.DeleteBlogArticleData>) => transport.send<T.DeleteBlogArticleResponse>('deleteBlogArticle', options),

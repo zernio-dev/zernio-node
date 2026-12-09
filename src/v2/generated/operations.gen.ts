@@ -535,6 +535,7 @@ export const operations = {
   deleteBlog: { method: 'DELETE', path: '/blogs/{blogId}' },
   listBlogArticles: { method: 'GET', path: '/blogs/{blogId}/articles', cursor: 'query' },
   createBlogArticle: { method: 'POST', path: '/blogs/{blogId}/articles', idempotencyRequired: true },
+  listBlogDrafts: { method: 'GET', path: '/blogs/{blogId}/drafts', cursor: 'query' },
   getBlogArticle: { method: 'GET', path: '/blogs/{blogId}/articles/{articleId}' },
   updateBlogArticle: { method: 'PATCH', path: '/blogs/{blogId}/articles/{articleId}' },
   deleteBlogArticle: { method: 'DELETE', path: '/blogs/{blogId}/articles/{articleId}' },
