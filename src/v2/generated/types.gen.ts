@@ -18733,6 +18733,8 @@ export type Post = {
     title: string | null;
     content: string | null;
     profileId: string | null;
+    createdBy: string;
+    queueId: string | null;
     externalId: string | null;
     scheduledFor: string;
     timezone: string | null;
