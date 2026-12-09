@@ -80028,6 +80028,14 @@ export type GetInsightsMetricsResponses = {
              * An Instagram story: live from Meta while the story is up; archived from Zernio's last snapshot once it ended (no navigation, taps or exits unless Meta's end-of-story webhook arrived, no swipes, reposts or total interactions); cached from that webhook alone (views, reach, comments, navigation, taps and exits); unavailable when there is none, every metric null.
              */
             source?: 'live' | 'archived' | 'cached' | 'unavailable';
+            /**
+             * True when the platform refused the read for its quota and the answer is Zernio's last good copy of the same report. stale is true too.
+             */
+            cached: boolean;
+            /**
+             * With cached: when that copy was read from the platform; null otherwise, or when the time is unknown.
+             */
+            staleSince: string | null;
         };
     };
 };
