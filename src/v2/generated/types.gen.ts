@@ -4502,6 +4502,150 @@ export type AdAudienceRequest = {
     pinIds?: Array<string>;
 };
 
+export type AdSetCreateRequest = {
+    name: string;
+    status?: 'ACTIVE' | 'PAUSED';
+    maxCpc?: number;
+    budgetAmount?: number;
+    budgetType?: 'daily' | 'lifetime';
+    startDate?: string;
+    endDate?: string;
+    targeting?: {
+        countries?: Array<string>;
+        countryGroups?: Array<'africa' | 'asia' | 'europe' | 'north_america' | 'south_america' | 'oceania' | 'central_america' | 'caribbean' | 'eea' | 'euro_area' | 'nafta' | 'mercosur' | 'afta' | 'apec' | 'gcc' | 'cisfta' | 'emerging_markets' | 'itunes_app_store' | 'android_free_store' | 'android_paid_store'>;
+        regions?: Array<{
+            key: string;
+            name?: string;
+        }>;
+        cities?: Array<{
+            key: string;
+            name?: string;
+            radius?: number;
+            distanceUnit?: 'mile' | 'kilometer';
+        }>;
+        zips?: Array<{
+            key: string;
+            name?: string;
+        }>;
+        metros?: Array<{
+            key: string;
+            name?: string;
+        }>;
+        customLocations?: Array<{
+            latitude: number;
+            longitude: number;
+            radius: number;
+            distanceUnit: 'mile' | 'kilometer';
+            name?: string;
+            address?: string;
+        }>;
+        places?: Array<{
+            key: string;
+            name?: string;
+        }>;
+        neighborhoods?: Array<{
+            key: string;
+            name?: string;
+        }>;
+        excludedLocations?: {
+            countries?: Array<string>;
+            countryGroups?: Array<'africa' | 'asia' | 'europe' | 'north_america' | 'south_america' | 'oceania' | 'central_america' | 'caribbean' | 'eea' | 'euro_area' | 'nafta' | 'mercosur' | 'afta' | 'apec' | 'gcc' | 'cisfta' | 'emerging_markets' | 'itunes_app_store' | 'android_free_store' | 'android_paid_store'>;
+            regions?: Array<{
+                key: string;
+                name?: string;
+            }>;
+            cities?: Array<{
+                key: string;
+                name?: string;
+                radius?: number;
+                distanceUnit?: 'mile' | 'kilometer';
+            }>;
+            zips?: Array<{
+                key: string;
+                name?: string;
+            }>;
+            places?: Array<{
+                key: string;
+                name?: string;
+            }>;
+            neighborhoods?: Array<{
+                key: string;
+                name?: string;
+            }>;
+            customLocations?: Array<{
+                latitude: number;
+                longitude: number;
+                radius: number;
+                distanceUnit: 'mile' | 'kilometer';
+                name?: string;
+                address?: string;
+            }>;
+        };
+        ageMin?: number;
+        ageMax?: number;
+        gender?: 'all' | 'male' | 'female';
+        incomeTier?: 'top_5' | 'top_10' | 'top_10_25' | 'top_25_50';
+        languages?: Array<string>;
+        userOs?: Array<string>;
+        userDevice?: Array<string>;
+        interests?: Array<{
+            id: string;
+            name?: string;
+        }>;
+        behaviors?: Array<{
+            id: string;
+            name?: string;
+        }>;
+        workPositions?: Array<{
+            id: string;
+            name?: string;
+        }>;
+        workEmployers?: Array<{
+            id: string;
+            name?: string;
+        }>;
+        workIndustries?: Array<{
+            id: string;
+            name?: string;
+        }>;
+        industries?: Array<string>;
+        companySizes?: Array<string>;
+        seniorities?: Array<string>;
+        jobFunctions?: Array<string>;
+        jobTitles?: Array<string>;
+        skills?: Array<string>;
+        audienceInclude?: Array<string>;
+        audienceExclude?: Array<string>;
+        devices?: Array<'MOBILE' | 'DESKTOP' | 'TABLET' | 'CONNECTED_TV'>;
+        placements?: {
+            publisherPlatforms?: Array<'facebook' | 'instagram' | 'threads' | 'messenger' | 'audience_network' | 'whatsapp'>;
+            facebookPositions?: Array<'feed' | 'right_hand_column' | 'marketplace' | 'story' | 'search' | 'instream_video' | 'facebook_reels' | 'facebook_reels_overlay' | 'profile_feed' | 'notification'>;
+            instagramPositions?: Array<'stream' | 'story' | 'explore' | 'explore_home' | 'reels' | 'profile_feed' | 'ig_search' | 'profile_reels'>;
+            messengerPositions?: Array<'messenger_home' | 'sponsored_messages' | 'story'>;
+            audienceNetworkPositions?: Array<'classic' | 'rewarded_video'>;
+            threadsPositions?: Array<'threads_stream'>;
+            whatsappPositions?: Array<'status'>;
+            devicePlatforms?: Array<'mobile' | 'desktop'>;
+        };
+        communities?: Array<string>;
+        excludedCommunities?: Array<string>;
+        conversationKeywords?: Array<string>;
+        excludedConversationKeywords?: Array<string>;
+    };
+    promotedObject?: {
+        pixelId?: string;
+        customEventType?: string;
+    };
+    optimizationGoal?: string;
+    bidStrategy?: 'LOWEST_COST_WITHOUT_CAP' | 'LOWEST_COST_WITH_BID_CAP' | 'COST_CAP' | 'LOWEST_COST_WITH_MIN_ROAS';
+    bidAmount?: number;
+    roasAverageFloor?: number;
+    /**
+     * The Zernio id of the campaign the ad set is created in. Its connection, network and ad account are the ad set's.
+     */
+    campaignId: string;
+};
+
 export type AdChangeStagedWebhook = {
     /**
      * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
@@ -4642,6 +4786,43 @@ export type AdChangeFailedWebhook = {
      * True when the ad_change was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
      */
     dataTruncated?: true;
+};
+
+export type Schema0 = {
+    dimension: {
+        productBrand: {
+            value?: string;
+        };
+    } | {
+        productCategory: {
+            categoryId?: string;
+            level: 'LEVEL1' | 'LEVEL2' | 'LEVEL3' | 'LEVEL4' | 'LEVEL5';
+        };
+    } | {
+        productType: {
+            value?: string;
+            level: 'LEVEL1' | 'LEVEL2' | 'LEVEL3' | 'LEVEL4' | 'LEVEL5';
+        };
+    } | {
+        productItemId: {
+            value?: string;
+        };
+    } | {
+        productCondition: {
+            condition?: 'NEW' | 'REFURBISHED' | 'USED';
+        };
+    } | {
+        productChannel: {
+            channel?: 'ONLINE' | 'LOCAL';
+        };
+    } | {
+        productCustomAttribute: {
+            value?: string;
+            index: 'INDEX0' | 'INDEX1' | 'INDEX2' | 'INDEX3' | 'INDEX4';
+        };
+    };
+    excluded?: boolean;
+    children?: Array<Schema0>;
 };
 
 export type ManagedBusiness = {
@@ -8917,6 +9098,259 @@ export type CampaignTargeting = {
     audienceModeEditable: boolean;
     cachedAt: string | null;
     stale: boolean;
+};
+
+export type AssetGroup = {
+    /**
+     * The Zernio id of the asset group, null when Zernio stores no ad set for it, such as a group created with POST /asset-groups or in Google Ads. A group with a null id cannot be read or edited by id.
+     */
+    id: string | null;
+    /**
+     * The Zernio campaign id.
+     */
+    campaignId: string;
+    /**
+     * The Google Ads asset group id.
+     */
+    platformAssetGroupId: string;
+    resourceName: string;
+    name: string;
+    status: string;
+    finalUrls: Array<string>;
+    finalMobileUrls: Array<string>;
+    path1: string | null;
+    path2: string | null;
+    adStrength: string | null;
+    primaryStatus: string | null;
+    primaryStatusReasons: Array<string>;
+    assets: Array<{
+        resourceName: string;
+        fieldType: string;
+        status: string;
+        source: string;
+        policySummary: {
+            approvalStatus: string | null;
+            reviewStatus: string | null;
+            policyTopics: Array<{
+                topic: string | null;
+                type: string | null;
+                evidences: Array<{}>;
+                constraints: Array<{}>;
+            }>;
+        };
+        text?: string;
+        imageUrl?: string;
+        youtubeVideoId?: string;
+    }>;
+};
+
+export type AssetGroupCreated = {
+    /**
+     * The Google Ads asset group id.
+     */
+    platformAssetGroupId: string;
+    resourceName: string;
+    /**
+     * The Zernio campaign id.
+     */
+    campaignId: string;
+} | {
+    validateOnly: true;
+    message: string;
+};
+
+export type AssetGroupDetail = {
+    /**
+     * The Zernio id of the asset group, the id of the ad set Zernio stores for it.
+     */
+    id: string;
+    /**
+     * The Zernio campaign id, null when Zernio has not stored the campaign.
+     */
+    campaignId: string | null;
+    /**
+     * The Google Ads asset group id.
+     */
+    platformAssetGroupId: string;
+    resourceName: string;
+    name: string;
+    status: string;
+    finalUrls: Array<string>;
+    finalMobileUrls: Array<string>;
+    path1: string | null;
+    path2: string | null;
+    adStrength: string | null;
+    primaryStatus: string | null;
+    primaryStatusReasons: Array<string>;
+    assets: Array<{
+        resourceName: string;
+        fieldType: string;
+        status: string;
+        source: string;
+        policySummary: {
+            approvalStatus: string | null;
+            reviewStatus: string | null;
+            policyTopics: Array<{
+                topic: string | null;
+                type: string | null;
+                evidences: Array<{}>;
+                constraints: Array<{}>;
+            }>;
+        };
+        text?: string;
+        imageUrl?: string;
+        youtubeVideoId?: string;
+    }>;
+    listingGroupFilters: Array<{
+        id: string;
+        resourceName: string;
+        parentResourceName: string | null;
+        type: string;
+        listingSource: string;
+        dimension: {} | null;
+    }>;
+    /**
+     * When Zernio read and stored the answer, null when it could not store it. A stored copy is reused up to 10 minutes and dropped after every asset group write through Zernio.
+     */
+    cachedAt: string | null;
+    /**
+     * True when Google refused the read for its quota and the last stored copy is answered instead.
+     */
+    stale: boolean;
+};
+
+export type AssetGroupUpdated = {
+    /**
+     * The Zernio id of the asset group, the id of the ad set Zernio stores for it.
+     */
+    assetGroupId: string;
+    /**
+     * The fields sent.
+     */
+    updated: Array<string>;
+    /**
+     * True when Google only checked the change and wrote nothing.
+     */
+    validateOnly: boolean;
+};
+
+export type AssetGroupAssetsEdited = {
+    /**
+     * The Zernio id of the asset group, the id of the ad set Zernio stores for it.
+     */
+    assetGroupId: string;
+    linked: number;
+    unlinked: number;
+    /**
+     * True when Google only checked the change and wrote nothing.
+     */
+    validateOnly: boolean;
+};
+
+export type AssetGroupListingGroupFiltersReplaced = {
+    /**
+     * The Zernio id of the asset group, the id of the ad set Zernio stores for it.
+     */
+    assetGroupId: string;
+    removed: number;
+    created: number;
+    /**
+     * True when Google only checked the change and wrote nothing.
+     */
+    validateOnly: boolean;
+};
+
+export type CreatedAdSet = {
+    /**
+     * The new ad set's Zernio id, which /v2/ad-sets/{adSetId} takes. The create stores the ad set under the calling user; null only when Zernio could not store it.
+     */
+    adSetId: string | null;
+    /**
+     * The new ad set's id on its network (the ad group id on Google).
+     */
+    platformAdSetId: string;
+    /**
+     * The Zernio id of the campaign.
+     */
+    campaignId: string;
+};
+
+export type AdSetAssets = {
+    /**
+     * The Zernio ad set id.
+     */
+    adSetId: string;
+    sitelinks: Array<{
+        assetResourceName: string;
+        adGroupAssetResourceName: string;
+        text: string;
+        linkUrl: string;
+        description1: string;
+        description2: string;
+    }>;
+    callouts: Array<{
+        assetResourceName: string;
+        adGroupAssetResourceName: string;
+        calloutText: string;
+    }>;
+    structuredSnippets: Array<{
+        assetResourceName: string;
+        adGroupAssetResourceName: string;
+        header: string;
+        values: Array<string>;
+    }>;
+    callAssets: Array<{
+        assetResourceName: string;
+        adGroupAssetResourceName: string;
+        countryCode: string;
+        phoneNumber: string;
+        conversionReportingState: string;
+        conversionAction: string;
+        adSchedule: Array<{
+            dayOfWeek: string;
+            startHour: number;
+            startMinute: number;
+            endHour: number;
+            endMinute: number;
+        }>;
+    }>;
+    images: Array<{
+        assetResourceName: string;
+        adGroupAssetResourceName: string;
+        imageUrl: string;
+        width: number;
+        height: number;
+    }>;
+    otherAssets: Array<{
+        assetResourceName: string;
+        adGroupAssetResourceName: string;
+        assetId: string;
+        fieldType: string;
+        assetType: string | null;
+        name: string | null;
+        text: string | null;
+        imageUrl: string | null;
+    }>;
+    /**
+     * When Zernio read and stored the answer, null when it could not store it. A stored copy is reused up to 10 minutes and dropped after every asset write through Zernio.
+     */
+    cachedAt: string | null;
+    /**
+     * True when Google refused the read for its quota and the last stored copy is answered instead.
+     */
+    stale: boolean;
+};
+
+export type AdSetAssetsAttached = {
+    /**
+     * The Zernio ad set id.
+     */
+    adSetId: string;
+    sitelinkAssetResourceNames: Array<string>;
+    calloutAssetResourceNames: Array<string>;
+    structuredSnippetAssetResourceNames: Array<string>;
+    callAssetResourceNames: Array<string>;
+    imageAssetResourceNames: Array<string>;
 };
 
 export type CampaignAdSchedule = {
@@ -66823,6 +67257,1428 @@ export type UpdateCampaignTargetingResponses = {
 };
 
 export type UpdateCampaignTargetingResponse = UpdateCampaignTargetingResponses[keyof UpdateCampaignTargetingResponses];
+
+export type ListAssetGroupsData = {
+    body?: never;
+    path?: never;
+    query: {
+        /**
+         * The Zernio id of the Performance Max campaign.
+         */
+        campaignId: string;
+    };
+    url: '/asset-groups';
+};
+
+export type ListAssetGroupsErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `ads_connection_required`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Not implemented for this resource.
+     *
+     * Error codes: `feature_not_available`.
+     */
+    501: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type ListAssetGroupsError = ListAssetGroupsErrors[keyof ListAssetGroupsErrors];
+
+export type ListAssetGroupsResponses = {
+    /**
+     * Success
+     */
+    200: {
+        data: Array<AssetGroup>;
+        meta: {
+            /**
+             * When Zernio read and stored the list, null when it could not store it. A stored copy is reused up to 10 minutes and dropped after every asset group write through Zernio.
+             */
+            cachedAt: string | null;
+            /**
+             * True when Google refused the read for its quota and the last stored copy is answered instead.
+             */
+            platformStale: boolean;
+        };
+    };
+};
+
+export type ListAssetGroupsResponse = ListAssetGroupsResponses[keyof ListAssetGroupsResponses];
+
+export type CreateAssetGroupData = {
+    body: {
+        /**
+         * The Zernio id of the Performance Max campaign.
+         */
+        campaignId: string;
+        name: string;
+        finalUrls: Array<string>;
+        finalMobileUrls?: Array<string>;
+        path1?: string;
+        path2?: string;
+        status?: 'ENABLED' | 'PAUSED';
+        assets?: Array<{
+            fieldType: string;
+            asset?: string;
+            text?: string;
+            imageUrl?: string;
+            youtubeVideoId?: string;
+        }>;
+        listingGroupFilter?: {
+            children?: Array<Schema0>;
+        };
+        validateOnly?: boolean;
+    };
+    headers: {
+        'idempotency-key': string;
+    };
+    path?: never;
+    query?: {
+        /**
+         * true stores the write as a staged change instead of sending it. A write with a body can send stage: true in the body instead.
+         */
+        stage?: 'true' | 'false';
+    };
+    url: '/asset-groups';
+};
+
+export type CreateAssetGroupErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Not implemented for this resource.
+     *
+     * Error codes: `feature_not_available`.
+     */
+    501: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type CreateAssetGroupError = CreateAssetGroupErrors[keyof CreateAssetGroupErrors];
+
+export type CreateAssetGroupResponses = {
+    /**
+     * validateOnly: checked, nothing created
+     */
+    200: AssetGroupCreated;
+    /**
+     * Success
+     */
+    201: AssetGroupCreated;
+    /**
+     * Staged, with stage true in the body or ?stage=true: the write is stored and not sent. It answers the change (object ad_change), found at the Location header until POST /v2/ads/changes/{changeId}/confirm sends it.
+     */
+    202: AdChange;
+};
+
+export type CreateAssetGroupResponse = CreateAssetGroupResponses[keyof CreateAssetGroupResponses];
+
+export type DeleteAssetGroupData = {
+    body?: never;
+    path: {
+        /**
+         * The Zernio id of the asset group: the id of the ad set Zernio stores for it, as GET /asset-groups lists it.
+         */
+        assetGroupId: string;
+    };
+    query?: {
+        validateOnly?: boolean;
+        /**
+         * true stores the write as a staged change instead of sending it. A write with a body can send stage: true in the body instead.
+         */
+        stage?: 'true' | 'false';
+    };
+    url: '/asset-groups/{assetGroupId}';
+};
+
+export type DeleteAssetGroupErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `ads_connection_required`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Not implemented for this resource.
+     *
+     * Error codes: `feature_not_available`.
+     */
+    501: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type DeleteAssetGroupError = DeleteAssetGroupErrors[keyof DeleteAssetGroupErrors];
+
+export type DeleteAssetGroupResponses = {
+    /**
+     * Staged, with stage true in the body or ?stage=true: the write is stored and not sent. It answers the change (object ad_change), found at the Location header until POST /v2/ads/changes/{changeId}/confirm sends it.
+     */
+    202: AdChange;
+    /**
+     * No content
+     */
+    204: void;
+};
+
+export type DeleteAssetGroupResponse = DeleteAssetGroupResponses[keyof DeleteAssetGroupResponses];
+
+export type GetAssetGroupData = {
+    body?: never;
+    path: {
+        /**
+         * The Zernio id of the asset group: the id of the ad set Zernio stores for it, as GET /asset-groups lists it.
+         */
+        assetGroupId: string;
+    };
+    query?: never;
+    url: '/asset-groups/{assetGroupId}';
+};
+
+export type GetAssetGroupErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `ads_connection_required`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Not implemented for this resource.
+     *
+     * Error codes: `feature_not_available`.
+     */
+    501: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type GetAssetGroupError = GetAssetGroupErrors[keyof GetAssetGroupErrors];
+
+export type GetAssetGroupResponses = {
+    /**
+     * Success
+     */
+    200: AssetGroupDetail;
+};
+
+export type GetAssetGroupResponse = GetAssetGroupResponses[keyof GetAssetGroupResponses];
+
+export type UpdateAssetGroupData = {
+    body: {
+        name?: string;
+        status?: 'ENABLED' | 'PAUSED';
+        finalUrls?: Array<string>;
+        finalMobileUrls?: Array<string>;
+        path1?: string | null;
+        path2?: string | null;
+        validateOnly?: boolean;
+    };
+    path: {
+        /**
+         * The Zernio id of the asset group: the id of the ad set Zernio stores for it, as GET /asset-groups lists it.
+         */
+        assetGroupId: string;
+    };
+    query?: {
+        /**
+         * true stores the write as a staged change instead of sending it. A write with a body can send stage: true in the body instead.
+         */
+        stage?: 'true' | 'false';
+    };
+    url: '/asset-groups/{assetGroupId}';
+};
+
+export type UpdateAssetGroupErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `ads_connection_required`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Not implemented for this resource.
+     *
+     * Error codes: `feature_not_available`.
+     */
+    501: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type UpdateAssetGroupError = UpdateAssetGroupErrors[keyof UpdateAssetGroupErrors];
+
+export type UpdateAssetGroupResponses = {
+    /**
+     * Success
+     */
+    200: AssetGroupUpdated;
+    /**
+     * Staged, with stage true in the body or ?stage=true: the write is stored and not sent. It answers the change (object ad_change), found at the Location header until POST /v2/ads/changes/{changeId}/confirm sends it.
+     */
+    202: AdChange;
+};
+
+export type UpdateAssetGroupResponse = UpdateAssetGroupResponses[keyof UpdateAssetGroupResponses];
+
+export type CreateAssetGroupAssetsData = {
+    body: {
+        link?: Array<{
+            fieldType: string;
+            asset?: string;
+            text?: string;
+            imageUrl?: string;
+            youtubeVideoId?: string;
+        }>;
+        unlink?: Array<{
+            fieldType: string;
+            asset: string;
+        }>;
+        validateOnly?: boolean;
+    };
+    headers: {
+        'idempotency-key': string;
+    };
+    path: {
+        /**
+         * The Zernio id of the asset group: the id of the ad set Zernio stores for it, as GET /asset-groups lists it.
+         */
+        assetGroupId: string;
+    };
+    query?: {
+        /**
+         * true stores the write as a staged change instead of sending it. A write with a body can send stage: true in the body instead.
+         */
+        stage?: 'true' | 'false';
+    };
+    url: '/asset-groups/{assetGroupId}/assets';
+};
+
+export type CreateAssetGroupAssetsErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Not implemented for this resource.
+     *
+     * Error codes: `feature_not_available`.
+     */
+    501: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type CreateAssetGroupAssetsError = CreateAssetGroupAssetsErrors[keyof CreateAssetGroupAssetsErrors];
+
+export type CreateAssetGroupAssetsResponses = {
+    /**
+     * Success
+     */
+    200: AssetGroupAssetsEdited;
+    /**
+     * Staged, with stage true in the body or ?stage=true: the write is stored and not sent. It answers the change (object ad_change), found at the Location header until POST /v2/ads/changes/{changeId}/confirm sends it.
+     */
+    202: AdChange;
+};
+
+export type CreateAssetGroupAssetsResponse = CreateAssetGroupAssetsResponses[keyof CreateAssetGroupAssetsResponses];
+
+export type UpdateAssetGroupListingGroupFiltersData = {
+    body: {
+        tree: {
+            children?: Array<Schema0>;
+        };
+        validateOnly?: boolean;
+    };
+    path: {
+        /**
+         * The Zernio id of the asset group: the id of the ad set Zernio stores for it, as GET /asset-groups lists it.
+         */
+        assetGroupId: string;
+    };
+    query?: {
+        /**
+         * true stores the write as a staged change instead of sending it. A write with a body can send stage: true in the body instead.
+         */
+        stage?: 'true' | 'false';
+    };
+    url: '/asset-groups/{assetGroupId}/listing-group-filters';
+};
+
+export type UpdateAssetGroupListingGroupFiltersErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `ads_connection_required`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Not implemented for this resource.
+     *
+     * Error codes: `feature_not_available`.
+     */
+    501: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type UpdateAssetGroupListingGroupFiltersError = UpdateAssetGroupListingGroupFiltersErrors[keyof UpdateAssetGroupListingGroupFiltersErrors];
+
+export type UpdateAssetGroupListingGroupFiltersResponses = {
+    /**
+     * Success
+     */
+    200: AssetGroupListingGroupFiltersReplaced;
+    /**
+     * Staged, with stage true in the body or ?stage=true: the write is stored and not sent. It answers the change (object ad_change), found at the Location header until POST /v2/ads/changes/{changeId}/confirm sends it.
+     */
+    202: AdChange;
+};
+
+export type UpdateAssetGroupListingGroupFiltersResponse = UpdateAssetGroupListingGroupFiltersResponses[keyof UpdateAssetGroupListingGroupFiltersResponses];
+
+export type CreateAdSetData = {
+    body: AdSetCreateRequest;
+    headers: {
+        'idempotency-key': string;
+    };
+    path?: never;
+    query?: {
+        /**
+         * true stores the write as a staged change instead of sending it. A write with a body can send stage: true in the body instead.
+         */
+        stage?: 'true' | 'false';
+    };
+    url: '/ad-sets';
+};
+
+export type CreateAdSetErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `account_not_found`, `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `platform_api_error`, `platform_not_supported`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Not implemented for this resource.
+     *
+     * Error codes: `feature_not_available`.
+     */
+    501: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type CreateAdSetError = CreateAdSetErrors[keyof CreateAdSetErrors];
+
+export type CreateAdSetResponses = {
+    /**
+     * Success
+     */
+    201: CreatedAdSet;
+    /**
+     * Staged, with stage true in the body or ?stage=true: the write is stored and not sent. It answers the change (object ad_change), found at the Location header until POST /v2/ads/changes/{changeId}/confirm sends it.
+     */
+    202: AdChange;
+};
+
+export type CreateAdSetResponse = CreateAdSetResponses[keyof CreateAdSetResponses];
+
+export type DeleteAdSetAssetsData = {
+    body: {
+        /**
+         * The assets to detach, as GET /ad-sets/{adSetId}/assets lists them in assetResourceName.
+         */
+        assetResourceNames: Array<string>;
+        /**
+         * The links of those assets to this ad set, as GET /ad-sets/{adSetId}/assets lists them in adGroupAssetResourceName.
+         */
+        adGroupAssetResourceNames: Array<string>;
+    };
+    path: {
+        /**
+         * The Zernio ad set id.
+         */
+        adSetId: string;
+    };
+    query?: {
+        /**
+         * true stores the write as a staged change instead of sending it. A write with a body can send stage: true in the body instead.
+         */
+        stage?: 'true' | 'false';
+    };
+    url: '/ad-sets/{adSetId}/assets';
+};
+
+export type DeleteAdSetAssetsErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `ads_connection_required`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Not implemented for this resource.
+     *
+     * Error codes: `feature_not_available`.
+     */
+    501: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type DeleteAdSetAssetsError = DeleteAdSetAssetsErrors[keyof DeleteAdSetAssetsErrors];
+
+export type DeleteAdSetAssetsResponses = {
+    /**
+     * Staged, with stage true in the body or ?stage=true: the write is stored and not sent. It answers the change (object ad_change), found at the Location header until POST /v2/ads/changes/{changeId}/confirm sends it.
+     */
+    202: AdChange;
+    /**
+     * No content
+     */
+    204: void;
+};
+
+export type DeleteAdSetAssetsResponse = DeleteAdSetAssetsResponses[keyof DeleteAdSetAssetsResponses];
+
+export type ListAdSetAssetsData = {
+    body?: never;
+    path: {
+        /**
+         * The Zernio ad set id.
+         */
+        adSetId: string;
+    };
+    query?: never;
+    url: '/ad-sets/{adSetId}/assets';
+};
+
+export type ListAdSetAssetsErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `ads_connection_required`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Not implemented for this resource.
+     *
+     * Error codes: `feature_not_available`.
+     */
+    501: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type ListAdSetAssetsError = ListAdSetAssetsErrors[keyof ListAdSetAssetsErrors];
+
+export type ListAdSetAssetsResponses = {
+    /**
+     * Success
+     */
+    200: AdSetAssets;
+};
+
+export type ListAdSetAssetsResponse = ListAdSetAssetsResponses[keyof ListAdSetAssetsResponses];
+
+export type UpdateAdSetAssetsData = {
+    body: {
+        /**
+         * Up to 20 edits, each to one asset by its assetResourceName.
+         */
+        updates: Array<{
+            assetResourceName: string;
+            sitelinkAsset?: {
+                linkText?: string;
+                description1?: string;
+                description2?: string;
+                linkUrl?: string;
+            };
+            finalUrls?: Array<string>;
+            calloutAsset?: {
+                calloutText: string;
+            };
+            structuredSnippetAsset?: {
+                header: 'Amenities' | 'Brands' | 'Courses' | 'Degree programs' | 'Destinations' | 'Featured hotels' | 'Insurance coverage' | 'Models' | 'Neighborhoods' | 'Service catalog' | 'Shows' | 'Styles' | 'Types';
+                values: Array<string>;
+            };
+            callAsset?: {
+                countryCode: string;
+                phoneNumber: string;
+                conversionReportingState?: 'USE_ACCOUNT_LEVEL_CALL_CONVERSION_ACTION' | 'USE_RESOURCE_LEVEL_CALL_CONVERSION_ACTION' | 'DISABLED';
+                conversionAction?: string;
+                adSchedule?: Array<{
+                    dayOfWeek: 'MONDAY' | 'TUESDAY' | 'WEDNESDAY' | 'THURSDAY' | 'FRIDAY' | 'SATURDAY' | 'SUNDAY';
+                    startHour: number;
+                    startMinute?: 0 | 15 | 30 | 45;
+                    endHour: number;
+                    endMinute?: 0 | 15 | 30 | 45;
+                }>;
+            };
+        }>;
+    };
+    path: {
+        /**
+         * The Zernio ad set id.
+         */
+        adSetId: string;
+    };
+    query?: {
+        /**
+         * true stores the write as a staged change instead of sending it. A write with a body can send stage: true in the body instead.
+         */
+        stage?: 'true' | 'false';
+    };
+    url: '/ad-sets/{adSetId}/assets';
+};
+
+export type UpdateAdSetAssetsErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `ads_connection_required`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Not implemented for this resource.
+     *
+     * Error codes: `feature_not_available`.
+     */
+    501: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type UpdateAdSetAssetsError = UpdateAdSetAssetsErrors[keyof UpdateAdSetAssetsErrors];
+
+export type UpdateAdSetAssetsResponses = {
+    /**
+     * Success
+     */
+    200: {
+        /**
+         * The assets Google edited.
+         */
+        updated: number;
+    };
+    /**
+     * Staged, with stage true in the body or ?stage=true: the write is stored and not sent. It answers the change (object ad_change), found at the Location header until POST /v2/ads/changes/{changeId}/confirm sends it.
+     */
+    202: AdChange;
+};
+
+export type UpdateAdSetAssetsResponse = UpdateAdSetAssetsResponses[keyof UpdateAdSetAssetsResponses];
+
+export type CreateAdSetAssetsData = {
+    body: {
+        sitelinks?: Array<{
+            text: string;
+            linkUrl: string;
+            description1?: string;
+            description2?: string;
+        }>;
+        callouts?: Array<string>;
+        structuredSnippets?: Array<{
+            header: 'Amenities' | 'Brands' | 'Courses' | 'Degree programs' | 'Destinations' | 'Featured hotels' | 'Insurance coverage' | 'Models' | 'Neighborhoods' | 'Service catalog' | 'Shows' | 'Styles' | 'Types';
+            values: Array<string>;
+        }>;
+        callAssets?: Array<{
+            countryCode: string;
+            phoneNumber: string;
+            conversionReportingState?: 'USE_ACCOUNT_LEVEL_CALL_CONVERSION_ACTION' | 'USE_RESOURCE_LEVEL_CALL_CONVERSION_ACTION' | 'DISABLED';
+            conversionAction?: string;
+            adSchedule?: Array<{
+                dayOfWeek: 'MONDAY' | 'TUESDAY' | 'WEDNESDAY' | 'THURSDAY' | 'FRIDAY' | 'SATURDAY' | 'SUNDAY';
+                startHour: number;
+                startMinute?: 0 | 15 | 30 | 45;
+                endHour: number;
+                endMinute?: 0 | 15 | 30 | 45;
+            }>;
+        }>;
+        images?: Array<string>;
+    };
+    headers: {
+        'idempotency-key': string;
+    };
+    path: {
+        /**
+         * The Zernio ad set id.
+         */
+        adSetId: string;
+    };
+    query?: {
+        /**
+         * true stores the write as a staged change instead of sending it. A write with a body can send stage: true in the body instead.
+         */
+        stage?: 'true' | 'false';
+    };
+    url: '/ad-sets/{adSetId}/assets';
+};
+
+export type CreateAdSetAssetsErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Not implemented for this resource.
+     *
+     * Error codes: `feature_not_available`.
+     */
+    501: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type CreateAdSetAssetsError = CreateAdSetAssetsErrors[keyof CreateAdSetAssetsErrors];
+
+export type CreateAdSetAssetsResponses = {
+    /**
+     * Success
+     */
+    201: AdSetAssetsAttached;
+    /**
+     * Staged, with stage true in the body or ?stage=true: the write is stored and not sent. It answers the change (object ad_change), found at the Location header until POST /v2/ads/changes/{changeId}/confirm sends it.
+     */
+    202: AdChange;
+};
+
+export type CreateAdSetAssetsResponse = CreateAdSetAssetsResponses[keyof CreateAdSetAssetsResponses];
 
 export type GetCampaignAdScheduleData = {
     body?: never;
