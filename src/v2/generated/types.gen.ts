@@ -11933,6 +11933,76 @@ export type XPricing = {
     }>;
 };
 
+export type BillingInvoice = {
+    id: string;
+    number: string | null;
+    /**
+     * bill: the monthly plan and usage invoice. usage: a charge made when usage crossed its threshold. topup: a balance top-up. auto_recharge: a top-up the auto top-up rule made. payout: the charge that paid a payout batch.
+     */
+    kind: 'bill' | 'usage' | 'topup' | 'auto_recharge' | 'payout' | 'other';
+    /**
+     * The month billed, or what the invoice charged for.
+     */
+    label: string;
+    status: 'paid' | 'open' | 'uncollectible';
+    /**
+     * Still open after the card was tried: a decline, not an invoice waiting for its first attempt.
+     */
+    failed: boolean;
+    /**
+     * The invoice total, tax included.
+     */
+    amountCents: number;
+    /**
+     * What the connected accounts line charged, null when the invoice has none.
+     */
+    accountsCents: number | null;
+    createdAt: string;
+    /**
+     * The balance top-up the invoice charged, for kind topup, auto_recharge and payout.
+     */
+    topupId: string | null;
+    /**
+     * Bonus credit granted with that top-up.
+     */
+    bonusCents: number | null;
+    /**
+     * The card that paid it: a card brand or link. Null while unpaid.
+     */
+    card: {
+        brand: string;
+        last4: string | null;
+    } | null;
+    pdfUrl: string | null;
+    /**
+     * Stripe's page for the invoice, where an open one can be paid.
+     */
+    pageUrl: string | null;
+    /**
+     * A card paid part of it, so the receipt operation answers.
+     */
+    hasReceipt: boolean;
+};
+
+export type BillingInvoiceReceipt = {
+    /**
+     * The invoice PDF when there is one, else the Stripe receipt page.
+     */
+    url: string;
+    format: 'pdf' | 'page';
+    invoiceUrl: string | null;
+    receiptUrl: string | null;
+    /**
+     * The invoice total, tax included.
+     */
+    amountCents: number;
+    taxCents: number;
+    /**
+     * What the card paid; less than amountCents when the credit balance covered part.
+     */
+    chargedCents: number;
+};
+
 export type Feedback = {
     id: string;
     status: 'received';
@@ -17274,7 +17344,7 @@ export type AddEmailSharedMailboxErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -17362,7 +17432,7 @@ export type ListEmailSignaturesErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -17459,7 +17529,7 @@ export type CreateEmailSignatureErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -19421,7 +19491,7 @@ export type ListScheduledEmailMessagesErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -19719,7 +19789,7 @@ export type CancelScheduledEmailMessageErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_field_value`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -19815,7 +19885,7 @@ export type GetScheduledEmailMessageErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -20994,7 +21064,7 @@ export type DownloadEmailAttachmentErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -25428,7 +25498,7 @@ export type DeleteAccountErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -25521,7 +25591,7 @@ export type GetAccountErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -25620,7 +25690,7 @@ export type UpdateAccountErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -25705,7 +25775,7 @@ export type GetAccountHealthErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -25790,7 +25860,7 @@ export type CreateAccountHealthCheckErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -25988,7 +26058,7 @@ export type ListExternalPostsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -26096,7 +26166,7 @@ export type ListPostReactionsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -26408,7 +26478,7 @@ export type GetYouTubeVideoCaptionsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -26773,7 +26843,7 @@ export type GetAccountRelationshipErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -26863,7 +26933,7 @@ export type GetAccountAdminConsentUrlErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -27189,7 +27259,7 @@ export type GetWebhookSubscriptionErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_disconnected`, `feature_not_available`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_disconnected`, `account_parked`, `feature_not_available`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -27274,7 +27344,7 @@ export type CreateWebhookSubscriptionRepairErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_disconnected`, `feature_not_available`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_disconnected`, `account_parked`, `feature_not_available`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -28181,7 +28251,7 @@ export type GetHubSpotContactPropertiesErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -28266,7 +28336,7 @@ export type GetMessagingProfileErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -28408,7 +28478,7 @@ export type UpdateMessagingProfileErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -29379,7 +29449,7 @@ export type ListSlackWorkspaceMembersErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -29597,7 +29667,7 @@ export type ListAccountDestinationsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -29835,7 +29905,7 @@ export type UpdateDefaultAccountDestinationErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -34475,7 +34545,7 @@ export type UpdateAdIdentityErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -34748,7 +34818,7 @@ export type ListBusinessPartnersErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -34869,7 +34939,7 @@ export type CreateBusinessPartnerErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -34997,7 +35067,7 @@ export type DeleteBusinessPartnerErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -69938,7 +70008,7 @@ export type ListBlogsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -70222,7 +70292,7 @@ export type GetBlogErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -70420,7 +70490,7 @@ export type ListBlogArticlesErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -70544,7 +70614,7 @@ export type CreateBlogArticleErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -70645,7 +70715,7 @@ export type DeleteBlogArticleErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -70740,7 +70810,7 @@ export type GetBlogArticleErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -70853,7 +70923,7 @@ export type UpdateBlogArticleErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -73126,7 +73196,7 @@ export type SearchXTweetsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `funding_bonus_changed`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `funding_bonus_changed`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -73232,7 +73302,7 @@ export type GetXTweetErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `funding_bonus_changed`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `funding_bonus_changed`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -73325,7 +73395,7 @@ export type RetweetXTweetErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `funding_bonus_changed`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `funding_bonus_changed`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -73417,7 +73487,7 @@ export type UndoXRetweetErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `funding_bonus_changed`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `funding_bonus_changed`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -73510,7 +73580,7 @@ export type BookmarkXTweetErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `funding_bonus_changed`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `funding_bonus_changed`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -73602,7 +73672,7 @@ export type RemoveXBookmarkErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `funding_bonus_changed`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `funding_bonus_changed`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -73695,7 +73765,7 @@ export type FollowXuserErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `funding_bonus_changed`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `funding_bonus_changed`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -73787,7 +73857,7 @@ export type UnfollowXuserErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `funding_bonus_changed`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `funding_bonus_changed`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -78719,7 +78789,7 @@ export type RegisterWhatsAppNumberErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -78826,7 +78896,7 @@ export type RequestWhatsAppVerificationCodeErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`, `whatsapp_number_already_verified`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`, `whatsapp_number_already_verified`.
      */
     409: _Error;
     /**
@@ -78933,7 +79003,7 @@ export type VerifyWhatsAppVerificationCodeErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -91264,7 +91334,7 @@ export type ListPostCommentsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     409: _Error;
     /**
@@ -92162,7 +92232,7 @@ export type ListMentionsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -92260,7 +92330,7 @@ export type SyncMentionsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -92476,7 +92546,7 @@ export type ListReviewsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -92584,7 +92654,7 @@ export type GetReviewErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -104726,7 +104796,7 @@ export type GetCallPermissionsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -119167,6 +119237,192 @@ export type GetXPricingResponses = {
 
 export type GetXPricingResponse = GetXPricingResponses[keyof GetXPricingResponses];
 
+export type ListBillingInvoicesData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Rows per page, 1 to 100. Defaults to 50.
+         */
+        limit?: number;
+        /**
+         * pagination.nextCursor of the previous page, sent with the same query.
+         */
+        cursor?: string;
+    };
+    url: '/billing/invoices';
+};
+
+export type ListBillingInvoicesErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type ListBillingInvoicesError = ListBillingInvoicesErrors[keyof ListBillingInvoicesErrors];
+
+export type ListBillingInvoicesResponses = {
+    /**
+     * Success
+     */
+    200: {
+        data: Array<BillingInvoice>;
+        pagination: {
+            /**
+             * Send it as cursor, with the same query, to read the next page; null on the last page. To go back, send again a cursor received earlier: it reads from that point. Cursors do not expire, except where the list says so (changedSince) and where a list relays a platform cursor the platform expires.
+             */
+            nextCursor: string | null;
+            hasMore: boolean;
+        };
+    };
+};
+
+export type ListBillingInvoicesResponse = ListBillingInvoicesResponses[keyof ListBillingInvoicesResponses];
+
+export type GetBillingInvoiceReceiptData = {
+    body?: never;
+    path: {
+        invoiceId: string;
+    };
+    query?: never;
+    url: '/billing/invoices/{invoiceId}/receipt';
+};
+
+export type GetBillingInvoiceReceiptErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type GetBillingInvoiceReceiptError = GetBillingInvoiceReceiptErrors[keyof GetBillingInvoiceReceiptErrors];
+
+export type GetBillingInvoiceReceiptResponses = {
+    /**
+     * Success
+     */
+    200: BillingInvoiceReceipt;
+};
+
+export type GetBillingInvoiceReceiptResponse = GetBillingInvoiceReceiptResponses[keyof GetBillingInvoiceReceiptResponses];
+
 export type CreateFeedbackData = {
     body: {
         type: 'bug' | 'missing_feature' | 'docs' | 'other';
@@ -128704,7 +128960,7 @@ export type CreateConversionsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**

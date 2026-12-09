@@ -944,6 +944,8 @@ export const operations = {
   getMessageUsage: { method: 'GET', path: '/usage/messages' },
   getBilling: { method: 'GET', path: '/billing' },
   getXPricing: { method: 'GET', path: '/billing/x-pricing' },
+  listBillingInvoices: { method: 'GET', path: '/billing/invoices', cursor: 'query' },
+  getBillingInvoiceReceipt: { method: 'GET', path: '/billing/invoices/{invoiceId}/receipt' },
   createFeedback: { method: 'POST', path: '/feedback' },
   listConnectedApps: { method: 'GET', path: '/connected-apps' },
   deleteConnectedApp: { method: 'DELETE', path: '/connected-apps/{clientId}' },

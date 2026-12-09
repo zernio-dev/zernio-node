@@ -1290,6 +1290,9 @@ export function createNamespaces(transport: Transport<OperationId>) {
       getMessageUsage: (options: OperationInput<T.GetMessageUsageData>) => transport.send<T.GetMessageUsageResponse>('getMessageUsage', options),
       getBilling: (options?: OperationInput<T.GetBillingData>) => transport.send<T.GetBillingResponse>('getBilling', options),
       getXPricing: (options?: OperationInput<T.GetXPricingData>) => transport.send<T.GetXPricingResponse>('getXPricing', options),
+      listBillingInvoices: (options?: OperationInput<T.ListBillingInvoicesData>) => transport.send<T.ListBillingInvoicesResponse>('listBillingInvoices', options),
+      listBillingInvoicesAll: (options?: OperationInput<T.ListBillingInvoicesData>) => transport.paginate<T.ListBillingInvoicesResponse>('listBillingInvoices', options),
+      getBillingInvoiceReceipt: (options: OperationInput<T.GetBillingInvoiceReceiptData>) => transport.send<T.GetBillingInvoiceReceiptResponse>('getBillingInvoiceReceipt', options),
     },
     feedback: {
       createFeedback: (options: OperationInput<T.CreateFeedbackData>) => transport.send<T.CreateFeedbackResponse>('createFeedback', options),
