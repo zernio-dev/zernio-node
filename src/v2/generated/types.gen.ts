@@ -1705,7 +1705,7 @@ export type VideoTranscript = {
     }>;
 };
 
-export type ParkAccountsResponse = {
+export type ParkAccountsResult = {
     results: Array<{
         accountId: string;
         result: 'parked' | 'skipped';
@@ -1713,7 +1713,7 @@ export type ParkAccountsResponse = {
     }>;
 };
 
-export type UnparkAccountsResponse = {
+export type UnparkAccountsResult = {
     results: Array<{
         accountId: string;
         result: 'unparked' | 'skipped';
@@ -26601,10 +26601,10 @@ export type ParkAccountsResponses = {
     /**
      * Success
      */
-    200: ParkAccountsResponse;
+    200: ParkAccountsResult;
 };
 
-export type ParkAccountsResponse2 = ParkAccountsResponses[keyof ParkAccountsResponses];
+export type ParkAccountsResponse = ParkAccountsResponses[keyof ParkAccountsResponses];
 
 export type UnparkAccountsData = {
     body: ParkAccountsRequest;
@@ -26687,10 +26687,10 @@ export type UnparkAccountsResponses = {
     /**
      * Success
      */
-    200: UnparkAccountsResponse;
+    200: UnparkAccountsResult;
 };
 
-export type UnparkAccountsResponse2 = UnparkAccountsResponses[keyof UnparkAccountsResponses];
+export type UnparkAccountsResponse = UnparkAccountsResponses[keyof UnparkAccountsResponses];
 
 export type CreateAccountProfileMoveData = {
     body: {
