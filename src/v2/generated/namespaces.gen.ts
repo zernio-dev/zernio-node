@@ -739,6 +739,10 @@ export function createNamespaces(transport: Transport<OperationId>) {
       getEventsOverview: (options: OperationInput<T.GetEventsOverviewData>) => transport.send<T.GetEventsOverviewResponse>('getEventsOverview', options),
       getEventsDaily: (options: OperationInput<T.GetEventsDailyData>) => transport.send<T.GetEventsDailyResponse>('getEventsDaily', options),
       getEventsDeliveryAccuracy: (options: OperationInput<T.GetEventsDeliveryAccuracyData>) => transport.send<T.GetEventsDeliveryAccuracyResponse>('getEventsDeliveryAccuracy', options),
+      getEventsConversionPaths: (options: OperationInput<T.GetEventsConversionPathsData>) => transport.send<T.GetEventsConversionPathsResponse>('getEventsConversionPaths', options),
+      getEventsSurveyAnswers: (options: OperationInput<T.GetEventsSurveyAnswersData>) => transport.send<T.GetEventsSurveyAnswersResponse>('getEventsSurveyAnswers', options),
+      getEventsLtvCohorts: (options: OperationInput<T.GetEventsLtvCohortsData>) => transport.send<T.GetEventsLtvCohortsResponse>('getEventsLtvCohorts', options),
+      listEventNames: (options?: OperationInput<T.ListEventNamesData>) => transport.send<T.ListEventNamesResponse>('listEventNames', options),
     },
     automations: {
       listAutomationTemplates: (options?: OperationInput<T.ListAutomationTemplatesData>) => transport.send<T.ListAutomationTemplatesResponse>('listAutomationTemplates', options),

@@ -21483,6 +21483,60 @@ export type EventsDaily = {
     } | null;
 };
 
+export type EventsConversionPath = {
+    /**
+     * Each touch in order, as `kind` or `kind:platform` (an ad click on Meta reads `ad_click:facebook`), an assistant's referral as `ai_assistant:chatgpt`.
+     */
+    steps: Array<string>;
+    conversions: number;
+    sales: number;
+    revenue: number;
+    /**
+     * Average days from the first touch to the event.
+     */
+    avgDays: number;
+};
+
+export type EventsSurveyAnswer = {
+    answer: string;
+    /**
+     * How many orders gave this answer.
+     */
+    orders: number;
+    /**
+     * What those orders are worth now, in each order's own currency, summed.
+     */
+    revenue: number;
+};
+
+export type EventsLtvCohort = {
+    /**
+     * The month of the buyers' first purchase, `YYYY-MM`.
+     */
+    cohort: string;
+    /**
+     * The platform that first brought them, or `none` when no ad did.
+     */
+    channel: string;
+    currency: string;
+    customers: number;
+    /**
+     * Revenue from the cohort's buyers up to N months after their first purchase month, cumulative.
+     */
+    revenue: {
+        m0: number;
+        m1: number;
+        m3: number;
+        m6: number;
+        m12: number;
+    };
+};
+
+export type EventsStoredName = {
+    name: string;
+    events: number;
+};
+
 export type ConversionAudit = {
     host: string;
     report: {
@@ -144033,6 +144087,425 @@ export type GetEventsDeliveryAccuracyResponses = {
 };
 
 export type GetEventsDeliveryAccuracyResponse = GetEventsDeliveryAccuracyResponses[keyof GetEventsDeliveryAccuracyResponses];
+
+export type GetEventsConversionPathsData = {
+    body?: never;
+    path?: never;
+    query: {
+        /**
+         * The profile whose events to read. Leave it out to read every profile the key reaches.
+         */
+        profileId?: string;
+        fromDate: string;
+        toDate: string;
+        /**
+         * Paths to answer, 1 to 50. Defaults to 10.
+         */
+        limit?: number;
+    };
+    url: '/metrics/events/conversion-paths';
+};
+
+export type GetEventsConversionPathsErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_resource_state`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `platform_api_error`, `profile_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type GetEventsConversionPathsError = GetEventsConversionPathsErrors[keyof GetEventsConversionPathsErrors];
+
+export type GetEventsConversionPathsResponses = {
+    /**
+     * Success
+     */
+    200: {
+        data: Array<EventsConversionPath>;
+        meta: {
+            entity: 'events';
+            /**
+             * The profile read, or null for every profile the key reaches.
+             */
+            profileId: string | null;
+            fromDate: string;
+            toDate: string;
+        };
+    };
+};
+
+export type GetEventsConversionPathsResponse = GetEventsConversionPathsResponses[keyof GetEventsConversionPathsResponses];
+
+export type GetEventsSurveyAnswersData = {
+    body?: never;
+    path?: never;
+    query: {
+        /**
+         * The profile whose events to read. Leave it out to read every profile the key reaches.
+         */
+        profileId?: string;
+        fromDate: string;
+        toDate: string;
+        /**
+         * Answer only the top answers, 1 to 1000, and add up the rest under meta.other. By default every answer is in data.
+         */
+        limit?: number;
+    };
+    url: '/metrics/events/survey-answers';
+};
+
+export type GetEventsSurveyAnswersErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_resource_state`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `platform_api_error`, `profile_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type GetEventsSurveyAnswersError = GetEventsSurveyAnswersErrors[keyof GetEventsSurveyAnswersErrors];
+
+export type GetEventsSurveyAnswersResponses = {
+    /**
+     * Success
+     */
+    200: {
+        data: Array<EventsSurveyAnswer>;
+        meta: {
+            entity: 'events';
+            /**
+             * The profile read, or null for every profile the key reaches.
+             */
+            profileId: string | null;
+            fromDate: string;
+            toDate: string;
+            /**
+             * The answers past limit, added up; null without limit or when there are no more.
+             */
+            other: {
+                /**
+                 * How many different answers are folded together.
+                 */
+                answers: number;
+                orders: number;
+                revenue: number;
+            } | null;
+        };
+    };
+};
+
+export type GetEventsSurveyAnswersResponse = GetEventsSurveyAnswersResponses[keyof GetEventsSurveyAnswersResponses];
+
+export type GetEventsLtvCohortsData = {
+    body?: never;
+    path?: never;
+    query: {
+        /**
+         * The profile whose events to read. Leave it out to read every profile the key reaches.
+         */
+        profileId?: string;
+        fromMonth: string;
+        toMonth: string;
+    };
+    url: '/metrics/events/ltv-cohorts';
+};
+
+export type GetEventsLtvCohortsErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_resource_state`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `platform_api_error`, `profile_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type GetEventsLtvCohortsError = GetEventsLtvCohortsErrors[keyof GetEventsLtvCohortsErrors];
+
+export type GetEventsLtvCohortsResponses = {
+    /**
+     * Success
+     */
+    200: {
+        data: Array<EventsLtvCohort>;
+        meta: {
+            entity: 'events';
+            /**
+             * The profile read, or null for every profile the key reaches.
+             */
+            profileId: string | null;
+            fromMonth: string;
+            toMonth: string;
+        };
+    };
+};
+
+export type GetEventsLtvCohortsResponse = GetEventsLtvCohortsResponses[keyof GetEventsLtvCohortsResponses];
+
+export type ListEventNamesData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * The profile whose events to read. Leave it out to read every profile the key reaches.
+         */
+        profileId?: string;
+    };
+    url: '/metrics/events/names';
+};
+
+export type ListEventNamesErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `platform_api_error`, `profile_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type ListEventNamesError = ListEventNamesErrors[keyof ListEventNamesErrors];
+
+export type ListEventNamesResponses = {
+    /**
+     * Success
+     */
+    200: {
+        data: Array<EventsStoredName>;
+        meta: {
+            entity: 'events';
+            /**
+             * The profile read, or null for every profile the key reaches.
+             */
+            profileId: string | null;
+        };
+    };
+};
+
+export type ListEventNamesResponse = ListEventNamesResponses[keyof ListEventNamesResponses];
 
 export type CreateConversionAuditData = {
     body: {
