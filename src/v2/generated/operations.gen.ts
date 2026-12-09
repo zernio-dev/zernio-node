@@ -332,6 +332,8 @@ export const operations = {
   generateKeywordIdeas: { method: 'POST', path: '/ad-accounts/{adAccountId}/keyword-ideas' },
   readKeywordHistoricalMetrics: { method: 'POST', path: '/ad-accounts/{adAccountId}/keyword-historical-metrics' },
   listAdAccountSearchTerms: { method: 'GET', path: '/ad-accounts/{adAccountId}/search-terms', cursor: 'query' },
+  listAdAccountLocalServicesLeads: { method: 'GET', path: '/ad-accounts/{adAccountId}/local-services-leads', cursor: 'query' },
+  listAdAccountLocalServicesLeadConversations: { method: 'GET', path: '/ad-accounts/{adAccountId}/local-services-leads/{leadId}/conversations' },
   updateKeyword: { method: 'PATCH', path: '/keywords/{keywordId}' },
   deleteKeyword: { method: 'DELETE', path: '/keywords/{keywordId}' },
   listAdAccountExtensionAssets: { method: 'GET', path: '/ad-accounts/{adAccountId}/extension-assets', cursor: 'query' },
