@@ -90194,13 +90194,75 @@ export type ListPhoneNumbersResponses = {
                 lastAt: string;
                 count: number;
             } | null;
+            smsRegistration: {
+                /**
+                 * A 10DLC registration covering this number is in review.
+                 */
+                pending: boolean;
+                /**
+                 * Outbound texts are allowed: an approved 10DLC registration covers the number, or it is outside the US. Receiving needs neither.
+                 */
+                sendingAllowed: boolean;
+                /**
+                 * The brand of the registration that covers the number, approved ones first.
+                 */
+                brandName: string | null;
+            };
             voice: {
                 /**
                  * Regular phone calls on this number.
                  */
                 pstnEnabled: boolean;
                 whatsAppCallingEnabled: boolean;
+                /**
+                 * Where inbound calls are forwarded (tel:, sip: or wss:), if anywhere.
+                 */
+                forwardTo: string | null;
+                /**
+                 * Inbound calls ring the open dashboard first.
+                 */
+                ringInBrowser: boolean;
+                recordingEnabled: boolean;
+                transcriptionEnabled: boolean;
+                transcriptionLanguage: ('auto' | 'en' | 'es') | null;
             };
+            whatsApp: {
+                /**
+                 * WhatsApp was asked for at purchase. False for a number bought for calls and texts only.
+                 */
+                requested: boolean;
+                /**
+                 * Meta's verification of the number for WhatsApp.
+                 */
+                verificationStatus: ('pending' | 'code_requested' | 'verified' | 'expired') | null;
+                /**
+                 * Set when Meta refused the number because another WhatsApp account holds it.
+                 */
+                poolAddRejectedAt: string | null;
+                /**
+                 * The last error Meta's WhatsApp signup showed for this number, in Meta's words.
+                 */
+                signupError: {
+                    message: string;
+                    step: string | null;
+                    at: string | null;
+                } | null;
+            };
+            /**
+             * The reviewer's last comment and the reason of a decline, for a number under regulatory review.
+             */
+            regulatory: {
+                reviewComment: string | null;
+                declineReason: string | null;
+            };
+            /**
+             * The phone account that owns calls and texts on this number.
+             */
+            phoneAccountId: string | null;
+            /**
+             * False for a WhatsApp number on your own carrier: calls and texts cannot be turned on for it.
+             */
+            hostedByZernio: boolean;
             /**
              * Set while a fee could not be paid from the balance. The number keeps working until releaseOn.
              */
@@ -95755,13 +95817,75 @@ export type GetPhoneNumberResponses = {
             lastAt: string;
             count: number;
         } | null;
+        smsRegistration: {
+            /**
+             * A 10DLC registration covering this number is in review.
+             */
+            pending: boolean;
+            /**
+             * Outbound texts are allowed: an approved 10DLC registration covers the number, or it is outside the US. Receiving needs neither.
+             */
+            sendingAllowed: boolean;
+            /**
+             * The brand of the registration that covers the number, approved ones first.
+             */
+            brandName: string | null;
+        };
         voice: {
             /**
              * Regular phone calls on this number.
              */
             pstnEnabled: boolean;
             whatsAppCallingEnabled: boolean;
+            /**
+             * Where inbound calls are forwarded (tel:, sip: or wss:), if anywhere.
+             */
+            forwardTo: string | null;
+            /**
+             * Inbound calls ring the open dashboard first.
+             */
+            ringInBrowser: boolean;
+            recordingEnabled: boolean;
+            transcriptionEnabled: boolean;
+            transcriptionLanguage: ('auto' | 'en' | 'es') | null;
         };
+        whatsApp: {
+            /**
+             * WhatsApp was asked for at purchase. False for a number bought for calls and texts only.
+             */
+            requested: boolean;
+            /**
+             * Meta's verification of the number for WhatsApp.
+             */
+            verificationStatus: ('pending' | 'code_requested' | 'verified' | 'expired') | null;
+            /**
+             * Set when Meta refused the number because another WhatsApp account holds it.
+             */
+            poolAddRejectedAt: string | null;
+            /**
+             * The last error Meta's WhatsApp signup showed for this number, in Meta's words.
+             */
+            signupError: {
+                message: string;
+                step: string | null;
+                at: string | null;
+            } | null;
+        };
+        /**
+         * The reviewer's last comment and the reason of a decline, for a number under regulatory review.
+         */
+        regulatory: {
+            reviewComment: string | null;
+            declineReason: string | null;
+        };
+        /**
+         * The phone account that owns calls and texts on this number.
+         */
+        phoneAccountId: string | null;
+        /**
+         * False for a WhatsApp number on your own carrier: calls and texts cannot be turned on for it.
+         */
+        hostedByZernio: boolean;
         /**
          * Set while a fee could not be paid from the balance. The number keeps working until releaseOn.
          */
@@ -95895,13 +96019,75 @@ export type UpdatePhoneNumberResponses = {
             lastAt: string;
             count: number;
         } | null;
+        smsRegistration: {
+            /**
+             * A 10DLC registration covering this number is in review.
+             */
+            pending: boolean;
+            /**
+             * Outbound texts are allowed: an approved 10DLC registration covers the number, or it is outside the US. Receiving needs neither.
+             */
+            sendingAllowed: boolean;
+            /**
+             * The brand of the registration that covers the number, approved ones first.
+             */
+            brandName: string | null;
+        };
         voice: {
             /**
              * Regular phone calls on this number.
              */
             pstnEnabled: boolean;
             whatsAppCallingEnabled: boolean;
+            /**
+             * Where inbound calls are forwarded (tel:, sip: or wss:), if anywhere.
+             */
+            forwardTo: string | null;
+            /**
+             * Inbound calls ring the open dashboard first.
+             */
+            ringInBrowser: boolean;
+            recordingEnabled: boolean;
+            transcriptionEnabled: boolean;
+            transcriptionLanguage: ('auto' | 'en' | 'es') | null;
         };
+        whatsApp: {
+            /**
+             * WhatsApp was asked for at purchase. False for a number bought for calls and texts only.
+             */
+            requested: boolean;
+            /**
+             * Meta's verification of the number for WhatsApp.
+             */
+            verificationStatus: ('pending' | 'code_requested' | 'verified' | 'expired') | null;
+            /**
+             * Set when Meta refused the number because another WhatsApp account holds it.
+             */
+            poolAddRejectedAt: string | null;
+            /**
+             * The last error Meta's WhatsApp signup showed for this number, in Meta's words.
+             */
+            signupError: {
+                message: string;
+                step: string | null;
+                at: string | null;
+            } | null;
+        };
+        /**
+         * The reviewer's last comment and the reason of a decline, for a number under regulatory review.
+         */
+        regulatory: {
+            reviewComment: string | null;
+            declineReason: string | null;
+        };
+        /**
+         * The phone account that owns calls and texts on this number.
+         */
+        phoneAccountId: string | null;
+        /**
+         * False for a WhatsApp number on your own carrier: calls and texts cannot be turned on for it.
+         */
+        hostedByZernio: boolean;
         /**
          * Set while a fee could not be paid from the balance. The number keeps working until releaseOn.
          */
