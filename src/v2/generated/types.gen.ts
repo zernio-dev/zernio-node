@@ -103051,6 +103051,10 @@ export type ListBroadcastsData = {
          * Broadcasts sent from accounts of this platform, those of accounts disconnected since included.
          */
         platform?: 'instagram' | 'facebook' | 'telegram' | 'twitter' | 'bluesky' | 'reddit' | 'whatsapp' | 'sms' | 'slack' | 'imessage' | 'line';
+        /**
+         * total for pagination.total.
+         */
+        include?: string;
     };
     url: '/broadcasts';
 };
@@ -103128,6 +103132,7 @@ export type ListBroadcastsResponses = {
              */
             nextCursor: string | null;
             hasMore: boolean;
+            total?: ListTotal;
         };
     };
 };
