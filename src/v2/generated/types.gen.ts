@@ -90257,6 +90257,10 @@ export type ListPhoneNumbersResponses = {
                  */
                 verificationStatus: ('pending' | 'code_requested' | 'verified' | 'expired') | null;
                 /**
+                 * Meta's id for the pre-verified number. While verificationStatus is verified, Embedded Signup takes it to attach the number without a code.
+                 */
+                preverifiedId: string | null;
+                /**
                  * Set when Meta refused the number because another WhatsApp account holds it.
                  */
                 poolAddRejectedAt: string | null;
@@ -95884,6 +95888,10 @@ export type GetPhoneNumberResponses = {
              */
             verificationStatus: ('pending' | 'code_requested' | 'verified' | 'expired') | null;
             /**
+             * Meta's id for the pre-verified number. While verificationStatus is verified, Embedded Signup takes it to attach the number without a code.
+             */
+            preverifiedId: string | null;
+            /**
              * Set when Meta refused the number because another WhatsApp account holds it.
              */
             poolAddRejectedAt: string | null;
@@ -96089,6 +96097,10 @@ export type UpdatePhoneNumberResponses = {
              * Meta's verification of the number for WhatsApp.
              */
             verificationStatus: ('pending' | 'code_requested' | 'verified' | 'expired') | null;
+            /**
+             * Meta's id for the pre-verified number. While verificationStatus is verified, Embedded Signup takes it to attach the number without a code.
+             */
+            preverifiedId: string | null;
             /**
              * Set when Meta refused the number because another WhatsApp account holds it.
              */
