@@ -17598,6 +17598,7 @@ export const updateCampaignAdSchedule = <ThrowOnError extends boolean = false>(o
  * - `LOWEST_COST_WITHOUT_CAP`: Maximize Conversions, no target
  * - `COST_CAP` + `bidAmount`: Target CPA
  * - `LOWEST_COST_WITH_MIN_ROAS` + `roasAverageFloor`: Target ROAS
+ * - `LOWEST_COST_WITH_MIN_ROAS` without `roasAverageFloor`: Maximize Conversion Value with no target ROAS
  * - `LOWEST_COST_WITH_BID_CAP` + `bidAmount`: Maximize Clicks with a CPC ceiling
  * - `LOWEST_COST_WITH_BID_CAP` without `bidAmount`: Maximize Clicks with no CPC ceiling
  *
@@ -17666,6 +17667,7 @@ export const getAdCampaignDetails = <ThrowOnError extends boolean = false>(optio
  * - `LOWEST_COST_WITHOUT_CAP` = Maximize Conversions
  * - `COST_CAP` + `bidAmount` = Target CPA
  * - `LOWEST_COST_WITH_MIN_ROAS` + `roasAverageFloor` = Target ROAS
+ * - `LOWEST_COST_WITH_MIN_ROAS` without `roasAverageFloor` = Maximize Conversion Value with no target ROAS (on a campaign that had one, the target is removed; 400 on Demand Gen)
  * - `LOWEST_COST_WITH_BID_CAP` + `bidAmount` = Maximize Clicks with a CPC ceiling
  * - `LOWEST_COST_WITH_BID_CAP` without `bidAmount` = Maximize Clicks with no CPC ceiling (on a campaign that had one, the ceiling is removed)
  * - `portfolioBidStrategyId` attaches a portfolio strategy instead (exclusive with `bidStrategy`)
@@ -23591,7 +23593,7 @@ export const getAdAudience = <ThrowOnError extends boolean = false>(options: Opt
  *
  * ### Platform audiences (uploaded/website/lookalike)
  *
- * - They accept `name` and `description`, updated on the platform first and then mirrored locally.
+ * - They accept `name` and `description` (and `membershipStatus` on Google Ads user lists, below), updated on the platform first and then mirrored locally.
  * - `spec` returns 400 for them. Google Ads website and combined lists take their own rule fields (below).
  * - Meta and Google Ads update them; other platforms return 501.
  *
@@ -23600,6 +23602,9 @@ export const getAdAudience = <ThrowOnError extends boolean = false>(options: Opt
  * - A list made in Google Ads is updated the same way: list its ad account (GET /v1/ads/audiences) and send its `id` or its Google list id.
  * - A name another list of the account already uses returns 400 on `name`.
  * - A list Google keeps read-only (a Google system list, a list another account shares with this one, a lookalike list) returns 422 `feature_not_available`.
+ * - `membershipStatus` closes (`closed`) or reopens (`open`) the list. A closed list gains no new members and cannot be used for targeting, and it can be reopened, unlike a delete.
+ * - Google says campaigns and ad groups that target a closed list may stop serving.
+ * - Other platforms return 422 `feature_not_available` on `membershipStatus`, and a `saved_targeting` audience 400.
  *
  * ### Google Ads list rules
  *
@@ -23617,7 +23622,7 @@ export const getAdAudience = <ThrowOnError extends boolean = false>(options: Opt
  * - A field Google refuses returns 400 `invalid_field_value` on that field, with Google's reason.
  * - Google does not document whether a list keeps its members after a rule change. It may count them again from the new rule.
  *
- * With `stage: true`, the staged change shows the audience's live name and description as the values the update replaces. For a Google list, it also shows the live `urlContains`, `retentionDays` or `combinedListRules`, and keeps Google's full rule in `googleRule`.
+ * With `stage: true`, the staged change shows the audience's live name and description as the values the update replaces. For a Google list, it also shows the live `membershipStatus` and the live `urlContains`, `retentionDays` or `combinedListRules`, and keeps Google's full rule in `googleRule`.
  *
  */
 export const updateAdAudience = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<UpdateAdAudienceData, ThrowOnError>) => {
@@ -23644,6 +23649,15 @@ export const updateAdAudience = <ThrowOnError extends boolean = false>(options: 
  * A Google list made in Google Ads is deleted the same way: list its ad account (GET /v1/ads/audiences) and send its `id` or its Google list id.
  *
  * With `stage: true`, the staged change shows the audience's live name, so the person who confirms sees which list goes.
+ *
+ * ### Google lists still in use
+ *
+ * Google cannot bring a removed user list back through its API, so a Google list that is still used is not removed. A use is a campaign or ad group that includes or excludes the list, an Audience that includes or excludes it, or a combined list built from it.
+ *
+ * - Such a list returns 409 `audience_in_use`, at staging and again when a staged delete is confirmed.
+ * - `details.uses` lists each use (at most 100): `kind` (`campaign`, `ad_group`, `audience` or `combined_list`), `id`, `name`, `mode` (`include` or `exclude`), and for an ad group its `campaign`. `details.useCount` counts them all.
+ * - Remove the list from those first, or close it instead (PUT /v1/ads/audiences/{audienceId} with `membershipStatus: closed`), which can be undone.
+ * - If the check fails, nothing is removed: 502 `platform_api_error` (or Google's 503) when Google does not answer, 429 on a Google rate limit, and Google's own refusal (for example a permission error) as Google gave it.
  *
  * ### Failures and retries
  *

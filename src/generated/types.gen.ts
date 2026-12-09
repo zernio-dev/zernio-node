@@ -87345,7 +87345,7 @@ export type UpdateAdCampaignData = {
          * **Meta, Google and AppLovin.**
          *
          * - Meta: the campaign default that ad sets inherit unless they override it.
-         * - Google: the campaign's own bidding strategy. LOWEST_COST_WITHOUT_CAP = Maximize Conversions, COST_CAP + bidAmount = Target CPA, LOWEST_COST_WITH_MIN_ROAS + roasAverageFloor = Target ROAS, LOWEST_COST_WITH_BID_CAP + bidAmount = Maximize Clicks with a CPC ceiling, and without bidAmount Maximize Clicks with no ceiling.
+         * - Google: the campaign's own bidding strategy. LOWEST_COST_WITHOUT_CAP = Maximize Conversions, COST_CAP + bidAmount = Target CPA, LOWEST_COST_WITH_MIN_ROAS + roasAverageFloor = Target ROAS, and without roasAverageFloor Maximize Conversion Value with no target ROAS (400 on Demand Gen), LOWEST_COST_WITH_BID_CAP + bidAmount = Maximize Clicks with a CPC ceiling, and without bidAmount Maximize Clicks with no ceiling.
          * - Google: portfolioBidStrategyId attaches a portfolio strategy instead.
          * - AppLovin: sets the campaign goal value; the goal type itself cannot change. COST_CAP + bidAmount for a CPI, CPE or CPP goal, LOWEST_COST_WITH_MIN_ROAS + roasAverageFloor for a ROAS goal.
          * - AppLovin app limits, checked before AppLovin is called: CPI below 200, CPE and CPP below 500, AD_ROAS at least 0.1, CHK_ROAS at least 0.01, BLD_ROAS at least 0.05.
@@ -87358,7 +87358,7 @@ export type UpdateAdCampaignData = {
          */
         bidAmount?: number;
         /**
-         * **Google and AppLovin.** Decimal ROAS multiplier (2.0 = 2.0x), required for LOWEST_COST_WITH_MIN_ROAS. AppLovin: the ROAS goal value.
+         * **Google and AppLovin.** Decimal ROAS multiplier (2.0 = 2.0x). Google: the target ROAS for LOWEST_COST_WITH_MIN_ROAS (omit it for Maximize Conversion Value with no target ROAS). AppLovin: the ROAS goal value, required for LOWEST_COST_WITH_MIN_ROAS.
          */
         roasAverageFloor?: number;
         /**
@@ -100448,7 +100448,7 @@ export type CreateStandaloneAdData = {
          * - **OpenAI Ads:** only this flat field works (`platformSpecificData` is Meta/LinkedIn-only and returns 400 for OpenAI). `LOWEST_COST_WITH_BID_CAP` or `COST_CAP` with `bidAmount` sets a fixed bid (`fixed_bid`, the CPA bid on `conversions`).
          * - **OpenAI Ads, automatic:** omitted or `LOWEST_COST_WITHOUT_CAP` uses OpenAI's Maximize Results (`maximize_clicks` for `traffic`, `maximize_conversions` for `conversions`). It needs `budgetType: daily`; a lifetime budget or the `awareness` goal returns 400.
          * - **Reddit Ads:** flat field, applied to the new ad group. LOWEST_COST_WITHOUT_CAP or omitted = automatic bidding (BIDLESS). LOWEST_COST_WITH_BID_CAP + `bidAmount` = MANUAL_BIDDING with that bid. COST_CAP + `bidAmount` = MAXIMIZE_VOLUME with that cap. Any other strategy returns 422 before anything is created.
-         * - **Google:** not deprecated (this flat field is Google's only shape), applied to the campaign this call creates. LOWEST_COST_WITHOUT_CAP = Maximize Conversions. COST_CAP + bidAmount = Target CPA. LOWEST_COST_WITH_MIN_ROAS + roasAverageFloor = Target ROAS.
+         * - **Google:** not deprecated (this flat field is Google's only shape), applied to the campaign this call creates. LOWEST_COST_WITHOUT_CAP = Maximize Conversions. COST_CAP + bidAmount = Target CPA. LOWEST_COST_WITH_MIN_ROAS + roasAverageFloor = Target ROAS; without roasAverageFloor, Maximize Conversion Value with no target ROAS (400 on Demand Gen).
          * - **Google, continued:** LOWEST_COST_WITH_BID_CAP + bidAmount = Maximize Clicks with a CPC ceiling; without bidAmount, Maximize Clicks with no ceiling. portfolioBidStrategyId attaches a portfolio strategy instead. Omitted, the campaign falls back to a goal-based default.
          * - **TikTok:** flat field, applied to the new ad group. LOWEST_COST_WITHOUT_CAP or omitted = automatic bidding (`BID_TYPE_NO_BID`). LOWEST_COST_WITH_BID_CAP or COST_CAP + `bidAmount` = `BID_TYPE_CUSTOM` with `bid_price` set to that amount. On goal `video_views` with a custom bid, `bid_display_mode` is sent as `CPV` automatically.
          * - **TikTok, Smart+:** `smartPlus` accepts only LOWEST_COST_WITHOUT_CAP or no `bidStrategy`; any other strategy returns 400.
@@ -100471,7 +100471,7 @@ export type CreateStandaloneAdData = {
         /**
          * Deprecated: send it inside `platformSpecificData` instead (Meta today; TikTok's nested shape is planned). The flat field keeps working during the deprecation window. Sending both shapes returns a 400.
          *
-         * Minimum ROAS as a decimal multiplier (e.g. 2.0 = 2.0x ROAS). Required when `bidStrategy` is `LOWEST_COST_WITH_MIN_ROAS`; sending it without `bidStrategy` is a 400. Sent to Meta as `bid_constraints.roas_average_floor` × 10000.
+         * Minimum ROAS as a decimal multiplier (e.g. 2.0 = 2.0x ROAS). Required when `bidStrategy` is `LOWEST_COST_WITH_MIN_ROAS`, except on Google, where `LOWEST_COST_WITH_MIN_ROAS` without it is Maximize Conversion Value with no target ROAS; sending it without `bidStrategy` is a 400. Sent to Meta as `bid_constraints.roas_average_floor` × 10000.
          *
          * Known gap: a CBO campaign's ROAS floor lives on the campaign only (set via `POST /v1/ads/campaigns`). There is no supported way to set it while joining a CBO campaign here.
          *
@@ -103508,6 +103508,10 @@ export type UpdateAdAudienceData = {
              */
             userListIds: Array<(string)>;
         }>;
+        /**
+         * Google Ads user lists only. `closed` stops the list from gaining members and from being used for targeting; `open` reopens it. The reversible alternative to a delete.
+         */
+        membershipStatus?: 'open' | 'closed';
     };
     path: {
         /**

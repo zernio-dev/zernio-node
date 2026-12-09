@@ -322,6 +322,30 @@ export type _Error = {
                 name: string;
                 accountId: string;
             }>;
+            /**
+             * On audience_in_use: where the Google Ads user list is still used (at most 100), and whether each place includes or excludes it.
+             */
+            uses?: Array<{
+                kind: 'campaign' | 'ad_group' | 'audience' | 'combined_list';
+                id: string;
+                name: string;
+                mode: 'include' | 'exclude';
+                /**
+                 * On an ad_group use: its campaign.
+                 */
+                campaign?: {
+                    id: string;
+                    name: string;
+                };
+                [key: string]: unknown | ('campaign' | 'ad_group' | 'audience' | 'combined_list') | string | ('include' | 'exclude') | {
+                    id: string;
+                    name: string;
+                } | undefined;
+            }>;
+            /**
+             * On audience_in_use: how many uses the list has, also past the 100 in uses.
+             */
+            useCount?: number;
             [key: string]: unknown | 'unknown' | Array<string> | Array<string> | number | boolean | string | ('account' | 'user') | true | Array<{
                 type: string;
                 id: string;
@@ -332,6 +356,22 @@ export type _Error = {
                 pageId: string;
                 name: string;
                 accountId: string;
+            }> | Array<{
+                kind: 'campaign' | 'ad_group' | 'audience' | 'combined_list';
+                id: string;
+                name: string;
+                mode: 'include' | 'exclude';
+                /**
+                 * On an ad_group use: its campaign.
+                 */
+                campaign?: {
+                    id: string;
+                    name: string;
+                };
+                [key: string]: unknown | ('campaign' | 'ad_group' | 'audience' | 'combined_list') | string | ('include' | 'exclude') | {
+                    id: string;
+                    name: string;
+                } | undefined;
             }> | undefined;
         } | {
             accountId?: string;
@@ -63814,7 +63854,7 @@ export type DeleteAudienceErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ambiguous_account`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `audience_in_use`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -64026,6 +64066,10 @@ export type UpdateAudienceData = {
             operator: 'any' | 'all' | 'none';
             userListIds: Array<string>;
         }>;
+        /**
+         * Google Ads user lists only: `closed` stops the list from gaining members and from being used for targeting, and `open` reopens it. Other networks answer 422.
+         */
+        membershipStatus?: 'open' | 'closed';
     };
     path: {
         /**
@@ -64720,7 +64764,7 @@ export type DeleteTargetingPresetErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ambiguous_account`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `ambiguous_account`, `audience_in_use`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
