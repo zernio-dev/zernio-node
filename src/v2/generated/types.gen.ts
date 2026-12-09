@@ -102102,6 +102102,10 @@ export type ListContactsData = {
         tags?: string;
         isSubscribed?: boolean;
         /**
+         * Contacts with a channel on this platform. Each row carries that channel. On a platform with more than 10,000 of the team's channels a page examines at most 2,000 contacts, so it can hold fewer rows than limit and still answer hasMore: follow nextCursor.
+         */
+        platform?: 'instagram' | 'facebook' | 'telegram' | 'twitter' | 'bluesky' | 'reddit' | 'whatsapp' | 'slack' | 'sms' | 'rcs' | 'imessage' | 'line' | 'wechat' | 'tiktok' | 'google' | 'microsoft' | 'imap';
+        /**
          * total adds pagination.total, counted on the first page up to 10,000 and carried by the cursor.
          */
         include?: string;

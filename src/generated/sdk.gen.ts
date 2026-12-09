@@ -15994,17 +15994,29 @@ export const listAds = <ThrowOnError extends boolean = false>(options?: OptionsL
 };
 
 /**
- * Google Ads search terms report
- * Shows the actual Google searches that triggered your ads, with spend and results, so you can spot wasted spend and add negative keywords.
+ * Search terms report
+ * Shows the actual searches that triggered your Google Ads or Apple Ads ads, with spend and results, so you can spot wasted spend and add negative keywords.
  *
  * Each row is a search query with its matched-keyword status and spend metrics: the raw material for wasted-spend analysis and negative-keyword lists.
  *
+ * Both networks default to the last 30 days.
+ *
+ * ### Google Ads
+ *
  * - Reads Google's `search_term_view`, cached for the quota window.
- * - Defaults to the last 30 days.
  * - Rows are ordered by cost, descending.
  * - Draws on the shared Google Ads operations budget.
  *
  * The response carries `cachedAt` and `stale`, set when a quota-exhausted call falls back to the last-good copy instead of a live read.
+ *
+ * ### Apple Ads
+ *
+ * On an Apple Ads connection the rows are App Store searches from Apple's search term report, read live per campaign and returned in one page: `cachedAt` is null, `stale` false and `paging.nextPageToken` null. `adAccountId` is required.
+ *
+ * - `status` is `ADDED` when the keyword that matched the search is the term itself, otherwise `NONE`.
+ * - `matchSource` is `TARGETED` (a keyword) or `AUTO` (Search Match).
+ * - `clicks` are taps and `conversions` installs.
+ * - Apple groups searches too rare to show into a row with no `searchTerm`.
  *
  */
 export const getAdsSearchTerms = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<GetAdsSearchTermsData, ThrowOnError>) => {
@@ -16204,11 +16216,11 @@ export const listLocalServicesLeadConversations = <ThrowOnError extends boolean 
 
 /**
  * List Search keywords
- * Lists the keywords and negative keywords in your Google Search ad groups.
+ * Lists the keywords and negative keywords in your Google Search, Amazon Ads and Apple Ads ad groups.
  *
  * Returns the Google Search keyword criteria (positive and negative) synced from connected Google Ads accounts, one row per ad-group keyword.
  *
- * Campaign-level negative keywords are not included; only ad-group-level criteria are.
+ * On Google, campaign-level negative keywords are not included; only ad-group-level criteria are.
  *
  * ### Freshness
  *
@@ -16221,6 +16233,10 @@ export const listLocalServicesLeadConversations = <ThrowOnError extends boolean 
  *
  * Amazon Sponsored Products and Sponsored Brands keywords and ad group negatives are listed too (`platform: amazon`), refreshed about every six hours with their trailing 30-day metrics from the targeting reports. `resourceName` is `{adGroupId}~{keywordId}` there. Campaign-level negatives are under `GET /v1/ads/campaigns/{campaignId}/negative-keywords`.
  *
+ * ### Apple Ads
+ *
+ * Apple Ads keywords, ad group negatives and campaign negatives are listed too (`platform: apple`; a campaign negative has an empty `adSetId`), with their trailing 30-day metrics from Apple's keyword report: `clicks` are taps and `conversions` installs. `cpcBid` is the keyword's own max CPT, or null when it bids its ad group's.
+ *
  */
 export const listAdKeywords = <ThrowOnError extends boolean = false>(options?: OptionsLegacyParser<ListAdKeywordsData, ThrowOnError>) => {
     return (options?.client ?? client).get<ListAdKeywordsResponse, ListAdKeywordsError, ThrowOnError>({
@@ -16231,7 +16247,7 @@ export const listAdKeywords = <ThrowOnError extends boolean = false>(options?: O
 
 /**
  * Add Search ad-group keywords
- * Adds keywords, or negative keywords, to a Google Search ad group without replacing the ones already there.
+ * Adds keywords, or negative keywords, to a Google Search, Amazon Ads or Apple Ads ad group without replacing the ones already there.
  *
  * Adds one or more keyword criteria to an existing Google Search ad group,
  * without touching the keywords already there (unlike the whole-set diff on
@@ -16243,6 +16259,10 @@ export const listAdKeywords = <ThrowOnError extends boolean = false>(options?: O
  *
  * On an Amazon Ads connection the keywords go to a Sponsored Products or Sponsored Brands ad group (a Sponsored Display ad group returns 422). Positives bid the ad group default. Negatives match exact or phrase: a negative sent without `matchType` is exact, and a broad negative returns 422.
  *
+ * ### Apple Ads
+ *
+ * On an Apple Ads connection the keywords go to the ad group in `adSetId` and bid its max CPT. Keywords and negatives match `exact` or `broad`: Apple has no phrase match.
+ *
  */
 export const addAdKeywords = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<AddAdKeywordsData, ThrowOnError>) => {
     return (options?.client ?? client).post<AddAdKeywordsResponse, AddAdKeywordsError, ThrowOnError>({
@@ -16253,7 +16273,7 @@ export const addAdKeywords = <ThrowOnError extends boolean = false>(options: Opt
 
 /**
  * Update a Search keyword
- * Pauses, re-enables or sets the bid of a single Google Search keyword. Send `status`, `cpcBid` or both.
+ * Pauses, re-enables or sets the bid of a single Google Search, Amazon Ads or Apple Ads keyword. Send `status`, `cpcBid` or both.
  *
  * Changes `ad_group_criterion.status` (M.140) and `ad_group_criterion.cpc_bid_micros` for one keyword criterion.
  *
@@ -16265,6 +16285,10 @@ export const addAdKeywords = <ThrowOnError extends boolean = false>(options: Opt
  *
  * Amazon keywords take `status` and `cpcBid`. Amazon negative keywords take `status` only (a `cpcBid` on one returns 422), and a Sponsored Brands negative cannot be paused (422).
  *
+ * ### Apple Ads
+ *
+ * Apple keywords take `status` and `cpcBid`, their own max CPT in the ad account currency. Apple negative keywords take `status` only (a `cpcBid` on one returns 422).
+ *
  */
 export const updateAdKeyword = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<UpdateAdKeywordData, ThrowOnError>) => {
     return (options?.client ?? client).patch<UpdateAdKeywordResponse, UpdateAdKeywordError, ThrowOnError>({
@@ -16275,13 +16299,17 @@ export const updateAdKeyword = <ThrowOnError extends boolean = false>(options: O
 
 /**
  * Remove a Search keyword
- * Removes a single keyword or negative keyword from a Google Search ad group.
+ * Removes a single keyword or negative keyword from a Google Search, Amazon Ads or Apple Ads ad group.
  *
  * Removes one keyword criterion (positive or negative) from its ad group (M.140).
  *
  * ### Amazon
  *
  * On Amazon the keyword is archived, which is Amazon's delete: it stays in reports and can never be enabled again.
+ *
+ * ### Apple Ads
+ *
+ * On Apple Ads the keyword, or an ad group or campaign negative, is deleted.
  *
  */
 export const removeAdKeyword = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<RemoveAdKeywordData, ThrowOnError>) => {

@@ -896,7 +896,7 @@ try {
 | `adInsights.createAdInsightsReport()` | Submit async insights report |
 | `adInsights.getAdAnalytics()` | Get ad analytics |
 | `adInsights.getAdInsightsReport()` | Poll an async insights report run |
-| `adInsights.getAdsSearchTerms()` | Google Ads search terms report |
+| `adInsights.getAdsSearchTerms()` | Search terms report |
 | `adInsights.getCampaignAnalytics()` | Get campaign analytics |
 | `adInsights.getTikTokSmartPlusMaterialReport()` | Per-creative performance inside TikTok Smart+ ads |
 | `adInsights.generateKeywordHistoricalMetrics()` | Get historical keyword metrics |

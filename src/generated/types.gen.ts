@@ -4865,6 +4865,38 @@ export type ApiKeyRateLimitError = {
 };
 
 /**
+ * Apple Ads options in platformSpecificData on POST /v1/ads/campaigns: the app the campaign promotes. The ad group fields (`defaultBid`, `searchMatch`, `devices`) belong to POST /v1/ads/create.
+ */
+export type AppleAdsCampaignPlatformData = {
+    /**
+     * The App Store id of the app: the digits after `id` in its App Store URL.
+     */
+    appId: string;
+};
+
+/**
+ * Apple Ads options in platformSpecificData on POST /v1/ads/create. `appId` names the app of a new campaign and is refused with `existingCampaignId`, whose campaign keeps its own; the other fields set the new ad group.
+ */
+export type AppleAdsPlatformData = {
+    /**
+     * The App Store id of the app: the digits after `id` in its App Store URL. Required for a new campaign.
+     */
+    appId?: string;
+    /**
+     * The ad group's max cost per tap (CPT), in the ad account currency.
+     */
+    defaultBid: number;
+    /**
+     * Lets Apple match the ad group to searches from the app's metadata. Off when omitted.
+     */
+    searchMatch?: boolean;
+    /**
+     * The devices the ad group shows on.
+     */
+    devices?: Array<('IPHONE' | 'IPAD')>;
+};
+
+/**
  * Not available yet: an AppLovin create answers 403 `platform_not_available_yet`. AppLovin options in platformSpecificData. Campaign fields apply to a new campaign; assets, languages and brandInfo to the creative set (the ad).
  */
 export type AppLovinAdsPlatformData = {
@@ -73976,11 +74008,11 @@ export type ListAdsError = (ErrorResponse | {
 export type GetAdsSearchTermsData = {
     query: {
         /**
-         * Google ads SocialAccount id.
+         * Google Ads or Apple Ads SocialAccount id.
          */
         accountId: string;
         /**
-         * Platform ad account ID (Google customer ID, digits only). Defaults to the account's connected customer.
+         * Platform ad account ID: the Google customer ID (digits only), which defaults to the account's connected customer, or the Apple Ads ad account ID, required on Apple Ads.
          */
         adAccountId?: string;
         /**
@@ -73989,11 +74021,11 @@ export type GetAdsSearchTermsData = {
          */
         adGroupId?: string;
         /**
-         * Platform ad set ID (Google ad group). Same value as adSetId on listAdKeywords and /ad-sets/{adSetId}/assets.
+         * Platform ad set ID (the ad group). Same value as adSetId on listAdKeywords and /ad-sets/{adSetId}/assets.
          */
         adSetId?: string;
         /**
-         * Numeric Google campaign id filter.
+         * Numeric campaign id filter.
          */
         campaignId?: string;
         /**
@@ -74545,7 +74577,7 @@ export type ListAdKeywordsData = {
          */
         accountId?: string;
         /**
-         * Platform ad account ID (Google customer ID). Mirrors the same filter on /v1/ads.
+         * Platform ad account ID (Google customer ID, Amazon profile ID or Apple Ads ad account ID). Mirrors the same filter on /v1/ads.
          */
         adAccountId?: string;
         /**
@@ -76559,15 +76591,15 @@ export type CreateAdCampaignData = {
         budgetType?: 'daily' | 'lifetime';
         status?: 'ACTIVE' | 'PAUSED';
         /**
-         * Reddit, Amazon and AppLovin only (400 elsewhere). Campaign start (ISO 8601); a value without an offset is read in the ad account time zone. Requires a campaign budget (`budgetAmount` + `budgetType`, 400 otherwise). AppLovin reads it in UTC and refuses a start before today. Defaults to now.
+         * Reddit, Amazon, AppLovin, Snapchat and Apple Ads only (400 elsewhere). Campaign start (ISO 8601); a value without an offset is read in the ad account time zone. Requires a campaign budget (`budgetAmount` + `budgetType`, 400 otherwise). AppLovin reads it in UTC and refuses a start before today. Defaults to now.
          */
         startDate?: string;
         /**
-         * Reddit, Amazon and AppLovin only (400 elsewhere). Campaign end (ISO 8601); a value without an offset is read in the ad account time zone. Requires a campaign budget (400 otherwise), and is required for `budgetType: lifetime`. On AppLovin no endDate means continuous delivery.
+         * Reddit, Amazon, AppLovin, Snapchat and Apple Ads only (400 elsewhere). Campaign end (ISO 8601); a value without an offset is read in the ad account time zone. Requires a campaign budget (400 otherwise), and is required for `budgetType: lifetime`. On AppLovin no endDate means continuous delivery.
          */
         endDate?: string;
         /**
-         * AppLovin only (400 elsewhere), where the campaign carries the targeting: the countries it serves, at least one.
+         * AppLovin and Apple Ads only (400 elsewhere), where the campaign carries the targeting: the countries it serves, at least one.
          */
         countries?: Array<(string)>;
         /**
@@ -76583,9 +76615,13 @@ export type CreateAdCampaignData = {
             key: string;
         }>;
         /**
-         * Amazon Ads (required there: the ad product and its campaign settings) and AppLovin (the campaign type, app or website, goal, bidding and tracking; its creative set fields do not apply here) only, 400 elsewhere.
+         * Amazon Ads, AppLovin and Apple Ads only, 400 elsewhere.
+         *
+         * - Amazon Ads (required): the ad product and its campaign settings.
+         * - AppLovin: the campaign type, app or website, goal, bidding and tracking; its creative set fields do not apply here.
+         * - Apple Ads (required): `appId`, the App Store id of the app (`AppleAdsCampaignPlatformData`); the ad group fields do not apply here.
          */
-        platformSpecificData?: (AmazonAdsCampaignPlatformData | AppLovinAdsPlatformData);
+        platformSpecificData?: (AmazonAdsCampaignPlatformData | AppLovinAdsPlatformData | AppleAdsCampaignPlatformData);
         /**
          * Google only (400 elsewhere). Written on the new campaign.
          */
@@ -78295,7 +78331,7 @@ export type UpdateAdSetData = {
         /**
          * Rename the ad set. At least one of budget/status/bidStrategy/name is required.
          *
-         * Supported on Meta, Google (the ad group), TikTok, LinkedIn (the campaign), Pinterest, X (the line item `name`), OpenAI and Reddit. Platforms without a rename return 501.
+         * Supported on Meta, Google (the ad group), TikTok, LinkedIn (the campaign), Pinterest, X (the line item `name`), OpenAI, Reddit and Apple Ads (the ad group). Platforms without a rename return 501.
          *
          * The new name is stored right away, so GET /v1/ads/ad-sets and GET /v1/ads/tree return it without a sync.
          */
@@ -78422,7 +78458,9 @@ export type UpdateAdSetData = {
             [key: string]: unknown;
         };
         /**
-         * Targeting fields to change. Meta and Reddit (400 elsewhere).
+         * Targeting fields to change. Meta, Reddit and Apple Ads (400 elsewhere).
+         *
+         * **Apple Ads**: `ageMin`, `ageMax` and `gender` only; any other field returns 400 (the countries belong to the campaign).
          *
          * **Reddit** (see the description above):
          *
@@ -87139,13 +87177,13 @@ export type CreateStandaloneAdData = {
          */
         name?: string;
         /**
-         * Meta, Reddit and Google. Exact campaign name; overrides the default `<name> - Campaign`. Ignored when the request joins an existing campaign or ad set.
+         * Meta, Reddit, Google and Apple Ads. Exact campaign name; overrides the default `<name> - Campaign`. Ignored when the request joins an existing campaign or ad set.
          *
          * Google: no line breaks and at most 255 characters, checked before calling Google. Names are unique in the Google Ads account, and on Search and Display a taken name is a 400 naming this field.
          */
         campaignName?: string;
         /**
-         * Exact ad set name. Meta, Reddit and Google (the ad group).
+         * Exact ad set name. Meta, Reddit, Google and Apple Ads (the ad group).
          *
          * - Overrides the default `<name> - Ad Set` (Google Search and Display: `<name> - Ad Group`).
          * - Ignored when the request joins an existing ad set (`adSetId`).
@@ -87705,7 +87743,7 @@ export type CreateStandaloneAdData = {
          */
         adSetId?: string;
         /**
-         * Create the new objects under this EXISTING campaign instead of creating a new one. Supported on Meta, Google Ads, LinkedIn, TikTok, Reddit Ads and Microsoft Ads. Mutually exclusive with `adSetId`.
+         * Create the new objects under this EXISTING campaign instead of creating a new one. Supported on Meta, Google Ads, LinkedIn, TikTok, Reddit Ads, Microsoft Ads and Apple Ads. Mutually exclusive with `adSetId`.
          *
          * - TikTok: creates the ad group and the ad under this campaign. The campaign is neither created nor activated, and its objective must fit `goal`. Not with `smartPlus`.
          * - Meta: adds the new ad set under this campaign (multi-ad-set audience testing). Its budget matches the campaign's mode: for a CBO campaign (campaign-level budget) omit `budgetAmount`/`budgetType`, since the campaign owns the budget; for an ABO campaign pass them (they go on the new ad set).
@@ -87720,6 +87758,7 @@ export type CreateStandaloneAdData = {
          * - Reddit Ads, campaign without a campaign budget: send `budgetAmount`/`budgetType` for the new ad group (400 without them). Bid, conversion event and pixel work as on a new campaign.
          * - Reddit Ads under campaign budget optimization: the ad group takes the campaign's bid, goal type, optimization event and pixel and has no budget of its own. `budgetAmount`/`budgetType`, bid fields, or another conversion event or pixel return 400, as does an `endDate` when the campaign has no end date.
          * - Reddit Ads errors: a campaign of another ad account returns 404, a Reddit Max campaign 422.
+         * - Apple Ads: creates a new ad group, with its keywords and negatives, under this App Store campaign; the ad group starts with the campaign. The campaign keeps its own `platformSpecificData.appId`, `budgetAmount`, `budgetType`, `countries`, `startDate`, `endDate` and `campaignNegativeKeywords` (each returns 400), and an Apple Maps campaign returns 400.
          *
          */
         existingCampaignId?: string;
@@ -88304,17 +88343,19 @@ export type CreateStandaloneAdData = {
         };
         demandGen?: GoogleDemandGenInput;
         /**
-         * Google Search, Microsoft Ads, and Amazon Sponsored Products (MANUAL campaigns) and Sponsored Brands. Keywords on the new ad group; entries are strings (BROAD) or { text, matchType }. Editable later via PUT /v1/ads/{adId} targeting.keywords.
+         * Google Search, Microsoft Ads, Amazon Sponsored Products (MANUAL campaigns) and Sponsored Brands, and Apple Ads (EXACT or BROAD). Keywords on the new ad group; entries are strings (BROAD) or { text, matchType }. Editable later via PUT /v1/ads/{adId} targeting.keywords.
          *
          * On Google, start a new campaign with 5 to 15 short, common terms (2 to 3 words) in broad match. Long, very specific phrases get too few searches for a new campaign's ads to show. Add narrower ones once the campaign has impressions.
          */
         keywords?: Array<KeywordEntry>;
         /**
-         * Google Search, Microsoft Ads, and Amazon Sponsored Products and Sponsored Brands (EXACT or PHRASE only on Amazon and Microsoft; on Microsoft a bare string is PHRASE); other platforms return 400. Ad-group-level negative keywords on the new ad group. Editable later via PUT /v1/ads/{adId} targeting.negativeKeywords (Google and Amazon only).
+         * Google Search, Microsoft Ads, Amazon Sponsored Products and Sponsored Brands, and Apple Ads; other platforms return 400. EXACT or PHRASE only on Amazon and Microsoft (on Microsoft a bare string is PHRASE), EXACT or BROAD on Apple.
+         *
+         * Ad-group-level negative keywords on the new ad group. Editable later via PUT /v1/ads/{adId} targeting.negativeKeywords (Google and Amazon only).
          */
         negativeKeywords?: Array<KeywordEntry>;
         /**
-         * Google Search, Microsoft Ads (EXACT or PHRASE, a bare string is PHRASE) and Amazon Sponsored Products; other platforms return 400. Campaign-level negative keywords (campaign_criterion.negative on Google), created alongside the ad group. Editable later via PUT /v1/ads/campaigns/{campaignId}/negative-keywords (Google and Amazon only).
+         * Google Search, Microsoft Ads (EXACT or PHRASE, a bare string is PHRASE), Amazon Sponsored Products and Apple Ads (on a new campaign only, not with existingCampaignId); other platforms return 400. Campaign-level negative keywords (campaign_criterion.negative on Google), created alongside the ad group. Editable later via PUT /v1/ads/campaigns/{campaignId}/negative-keywords (Google and Amazon only).
          */
         campaignNegativeKeywords?: Array<KeywordEntry>;
         /**
@@ -88416,7 +88457,7 @@ export type CreateStandaloneAdData = {
             windowDays: 1 | 7 | 28;
         }>;
         /**
-         * Restrict the audience by gender. 'male' targets men only, 'female' targets women only, 'all' (default) targets everyone. Applied on Meta, TikTok, Pinterest and Reddit. Ignored on Google, LinkedIn and X.
+         * Restrict the audience by gender. 'male' targets men only, 'female' targets women only, 'all' (default) targets everyone. Applied on Meta, TikTok, Pinterest, Reddit and Apple Ads. Ignored on Google, LinkedIn and X.
          */
         gender?: 'all' | 'male' | 'female';
         /**
@@ -88497,9 +88538,13 @@ export type CreateStandaloneAdData = {
          */
         valueRulesApplied?: boolean;
         /**
-         * Platform-specific options. The platform is derived from `accountId`; options for a different platform return a 400. LinkedIn (campaign bidding and delivery controls), Meta (the bid trio), Amazon Ads (required: the ad product, products, creative and targeting), AppLovin (the campaign and creative set) and TikTok (`placements`, see `TikTokAdsPlatformData`) have options today.
+         * Platform-specific options. The platform is derived from `accountId`; options for a different platform return a 400.
+         *
+         * LinkedIn (campaign bidding and delivery controls), Meta (the bid trio), Amazon Ads (required: the ad product, products, creative and targeting), AppLovin (the campaign and creative set), Apple Ads (the app and the ad group's max CPT, Search Match and devices) and TikTok (`placements`, see `TikTokAdsPlatformData`) have options today.
          *
          * **Amazon Ads**: see `AmazonAdsPlatformData`. Amazon has no dry run, so `validateOnly` returns a 501.
+         *
+         * **Apple Ads**: see `AppleAdsPlatformData`. `defaultBid` is required, and `appId` too on a new campaign.
          *
          * **AppLovin**
          *
@@ -88514,7 +88559,7 @@ export type CreateStandaloneAdData = {
          * - `dailyMinSpendTarget` / `lifetimeMinSpendTarget` set the new ad set's minimum spend and live here only; also rejected in `adSetId` attach mode.
          *
          */
-        platformSpecificData?: (LinkedInAdsPlatformData | MetaAdsPlatformData | AmazonAdsPlatformData | AppLovinAdsPlatformData | TikTokAdsPlatformData);
+        platformSpecificData?: (LinkedInAdsPlatformData | MetaAdsPlatformData | AmazonAdsPlatformData | AppLovinAdsPlatformData | TikTokAdsPlatformData | AppleAdsPlatformData);
         /**
          * Legal entity that benefits from the ad. Required when targeting EU users
          * (EU DSA, Article 26). Optional if the ad account has a default beneficiary:
