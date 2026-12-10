@@ -56593,6 +56593,14 @@ export type ListAdAccountAdsResponses = {
                 video6SecFocusedViews: number;
                 costPerThruplay: number;
                 lastSyncedAt: string | null;
+                /**
+                 * Follows the ad brought: Facebook Page likes (actions like) plus TikTok profile follows (actions follow). Instagram profile follows are not counted: Meta's insights report none. null on Instagram and the other networks.
+                 */
+                follows: number | null;
+                /**
+                 * spend divided by follows, to 4 decimals like costPerAction. null without follows.
+                 */
+                costPerFollow: number | null;
             };
             /**
              * With include=details: every other stored field of the ad, as v1 returns them (creative, targeting, budgets, schedule, tracking, sync state).
