@@ -20119,6 +20119,27 @@ export type VerifiedKey = {
         id: string;
         name: string;
     } | null;
+    /**
+     * What the credential can call, by the checks every operation applies, so a client such as an MCP server offers only operations that will not answer 403. An operation's group is its `x-resource-group`.
+     */
+    access: {
+        /**
+         * Resource groups the credential cannot use at all, once its own limits and its owner's role in the team are both applied. An operation in one of them answers 403 insufficient_permissions.
+         */
+        disabledResourceGroups: Array<'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'calendar' | 'files' | 'creator_campaigns' | 'money'>;
+        /**
+         * Resource groups the credential may read but not change.
+         */
+        readOnlyResourceGroups: Array<'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'calendar' | 'files' | 'creator_campaigns' | 'money'>;
+        /**
+         * True when the credential can change nothing: a read-only API key, or one acting for a viewer.
+         */
+        readOnly: boolean;
+        /**
+         * True when the credential itself is limited (an API key with resource groups disabled, a handed-over key, an OAuth token granted less than every scope) or acts for an approver: admin-plane operations (API keys, invites, connected apps, member identity) answer 403 to it.
+         */
+        restricted: boolean;
+    };
     limits: {
         requestsPerMinute: number;
         remaining: number | null;
