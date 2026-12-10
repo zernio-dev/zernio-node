@@ -99655,7 +99655,7 @@ export type CreateStandaloneAdData = {
          * - Return 400: dynamicCreative, translations, carousel cards with video.url, placement videos by URL or with thumbnails, new video uploads, creatives[], adSetId, RESERVED buying.
          * - Placement validation uses existing Instagram identities only. Existing campaign or creative nodes are marked skipped.
          * - When Meta cannot dry-run the nested tree, the campaign and creative are validated alone and the adSet and ad nodes return unverified with the reason. This covers code 2, and two errors Meta returns but then creates normally (below).
-         * - Code 1 (unknown error) on an OFFSITE_CONVERSIONS ad set (some website-conversion ad sets). With existingCampaignId the ad set is validated alone in that campaign and only the ad returns unverified.
+         * - Code 1 (unknown error) on an OFFSITE_CONVERSIONS ad set (some website-conversion ad sets), or an HTTP 500 one on any ad set with existingCampaignId. With existingCampaignId the ad set is validated alone in that campaign and only the ad returns unverified.
          * - Code 100 subcode 2446880 "WhatsApp number required" on an ad that does not message on WhatsApp (intermittent). If the creative's own dry run also asks for a WhatsApp number, the creative is unverified too. Messaging ads still fail on 2446880.
          *
          * **ChatGPT (OpenAI)**: no platform dry-run. Zernio runs every check it knows (creative lengths, budget, bid strategy, targeting) plus live lookups of the conversion event and target countries, and uploads or creates nothing. OpenAI's own checks (image fetch, currency-specific minimums, ad review) run only on a real create.
