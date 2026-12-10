@@ -77707,7 +77707,7 @@ export type GetCampaignMetricsResponses = {
              */
             missingIds?: Array<string>;
             /**
-             * With metrics: true while older metrics for the window are still being fetched from the platform, for the ad account of any campaign returned. False without metrics, and for a Meta ad account synced only through a Facebook Page connection.
+             * With metrics: true while older metrics for the window are still being fetched from the platform, for the ad account of any campaign returned. False without metrics.
              */
             backfillPending: boolean;
         };
