@@ -25565,6 +25565,10 @@ export type Post = {
     profileId: string | null;
     createdBy: string;
     queueId: string | null;
+    /**
+     * True when the post was added to a profile's queue: sent with queuedFromProfile on create or update, or queued by a CSV bulk upload.
+     */
+    fromQueue: boolean;
     externalId: string | null;
     scheduledFor: string;
     timezone: string | null;
@@ -25627,6 +25631,18 @@ export type PostMediaItem = {
     duration: number | null;
     altText: string | null;
     thumbnail: string | null;
+    title: string | null;
+    /**
+     * Cover of an Instagram video, as sent through v1.
+     */
+    instagramThumbnail: string | null;
+    /**
+     * Caption files of a video, as sent through v1: one per language.
+     */
+    subtitles: Array<{
+        url: string;
+        language: string;
+    }> | null;
 };
 
 export type TiktokPostLeg = {
