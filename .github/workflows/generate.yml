@@ -117,7 +117,7 @@ jobs:
         continue-on-error: true
         run: |
           BASE=$(git tag --list 'v*' --sort=-v:refname | head -n1)
-          npx tsx scripts/detect-removed-exports.ts --base "${BASE:-HEAD}"
+          npx tsx scripts/detect-removed-exports.ts --base "${BASE:-HEAD}" --removed-file "$RUNNER_TEMP/removed-exports.txt"
 
       - name: Check for changes
         id: changes
@@ -149,17 +149,8 @@ jobs:
           fi
           COMMITTED=$(node -p "require('./package.json').version")
           LATEST_TAG=$(git tag --list 'v*' --sort=-v:refname | head -n1)
-          LATEST=${LATEST_TAG#v}
-          IFS=. read -r MAJOR MINOR PATCH <<< "${LATEST:-$COMMITTED}"
-          if [ "$BUMP" = "minor" ]; then
-            BUMPED="$MAJOR.$((MINOR + 1)).0"
-          else
-            BUMPED="$MAJOR.$MINOR.$((PATCH + 1))"
-          fi
-          RELEASE_VERSION=$BUMPED
-          if [ -n "$LATEST" ]; then
-            RELEASE_VERSION=$(printf '%s\n%s\n' "$COMMITTED" "$BUMPED" | sort -V | tail -n1)
-          fi
+          source scripts/resolve-release-version.sh
+          RELEASE_VERSION=$(resolve_release_version "$COMMITTED" "${LATEST_TAG#v}" "$BUMP")
           echo "Committed $COMMITTED, latest tag ${LATEST_TAG:-none}, $BUMP: releasing $RELEASE_VERSION"
           NEW_VERSION=$(npm version "$RELEASE_VERSION" --no-git-tag-version --allow-same-version)
           echo "new_version=$NEW_VERSION" >> $GITHUB_OUTPUT
@@ -189,12 +180,17 @@ jobs:
         run: |
           CURRENT_VERSION=$(node -p "require('./package.json').version")
           if npm view "@zernio/node@${CURRENT_VERSION}" version 2>/dev/null; then
+            if [ "$HAS_CHANGES" = "true" ]; then
+              echo "::error::Version ${CURRENT_VERSION} is already on npm with other code; not publishing, tagging or releasing it. The next run picks a higher version."
+              exit 1
+            fi
             echo "skip=true" >> $GITHUB_OUTPUT
             echo "Version ${CURRENT_VERSION} already on npm, skipping publish."
           else
             echo "skip=false" >> $GITHUB_OUTPUT
           fi
         env:
+          HAS_CHANGES: ${{ steps.changes.outputs.has_changes }}
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
       # NOTE: no continue-on-error here. A failed primary publish (e.g. an
@@ -230,20 +226,20 @@ jobs:
         env:
           TAG: ${{ steps.tag.outputs.tag }}
           REMOVED_COUNT: ${{ steps.surface.outputs.removed_count }}
-          REMOVED: ${{ steps.surface.outputs.removed }}
         run: |
+          REMOVED_FILE="$RUNNER_TEMP/removed-exports.txt"
           {
             echo "## Auto-generated SDK Update"
             echo
             echo "This release was automatically generated from the latest OpenAPI spec."
             echo
-            if [ "${REMOVED_COUNT:-0}" -gt 0 ] 2>/dev/null; then
+            if [ "${REMOVED_COUNT:-0}" -gt 0 ] 2>/dev/null && [ -s "$REMOVED_FILE" ]; then
               echo "### Removed or renamed ($REMOVED_COUNT)"
               echo
               echo "These public names no longer exist, so this release bumps the minor version:"
               echo
               echo '```'
-              echo "$REMOVED" | head -n 200
+              head -n 200 "$REMOVED_FILE"
               echo '```'
               if [ "$REMOVED_COUNT" -gt 200 ]; then
                 echo

@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { appendFileSync, existsSync, readFileSync } from 'node:fs';
+import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 
 type ReadSource = (path: string) => string | undefined;
 
@@ -82,25 +82,24 @@ function listSurface(read: ReadSource): Set<string> {
   return names;
 }
 
-function parseArgs(argv: string[]): { base: string; head: string | undefined } {
+function parseArgs(argv: string[]): { base: string; head: string | undefined; removedFile: string | undefined } {
   const valueOf = (flag: string) => {
     const index = argv.indexOf(flag);
     return index >= 0 ? argv[index + 1] : undefined;
   };
   const base = valueOf('--base');
-  if (!base) throw new Error('Usage: detect-removed-exports.ts --base <git ref> [--head <git ref>]');
-  return { base, head: valueOf('--head') };
+  if (!base) throw new Error('Usage: detect-removed-exports.ts --base <git ref> [--head <git ref>] [--removed-file <path>]');
+  return { base, head: valueOf('--head'), removedFile: valueOf('--removed-file') };
 }
 
-function writeGithubOutput({ bump, removed }: { bump: 'minor' | 'patch'; removed: string[] }): void {
+function writeGithubOutput({ bump, removedCount }: { bump: 'minor' | 'patch'; removedCount: number }): void {
   const outputPath = process.env.GITHUB_OUTPUT;
   if (!outputPath) return;
-  const delimiter = `REMOVED_${Date.now()}`;
-  appendFileSync(outputPath, `bump=${bump}\nremoved_count=${removed.length}\nremoved<<${delimiter}\n${removed.join('\n')}\n${delimiter}\n`);
+  appendFileSync(outputPath, `bump=${bump}\nremoved_count=${removedCount}\n`);
 }
 
 function main(): void {
-  const { base, head } = parseArgs(process.argv.slice(2));
+  const { base, head, removedFile } = parseArgs(process.argv.slice(2));
   const before = listSurface(readAtRef(base));
   const after = listSurface(head ? readAtRef(head) : readWorkingTree);
   const removed = [...before].filter((name) => !after.has(name)).sort();
@@ -108,7 +107,8 @@ function main(): void {
   console.log(`Public names: ${before.size} at ${base}, ${after.size} at ${head ?? 'working tree'}.`);
   console.log(`Removed or renamed: ${removed.length}. Version bump: ${bump}.`);
   for (const name of removed) console.log(`  - ${name}`);
-  writeGithubOutput({ bump, removed });
+  if (removedFile) writeFileSync(removedFile, removed.map((name) => `${name}\n`).join(''));
+  writeGithubOutput({ bump, removedCount: removed.length });
 }
 
 main();
