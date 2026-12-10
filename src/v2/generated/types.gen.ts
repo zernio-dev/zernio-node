@@ -133209,6 +133209,9 @@ export type SendMessageData = {
         attachmentName?: string;
         quickReplies?: Array<{}>;
         buttons?: Array<{}>;
+        /**
+         * WhatsApp: an approved template as { elements: [{ name, language, components }] }, one element: name and language (such as en_US) of the template, and components (optional) the WhatsApp Cloud API components that fill its variables, such as [{ type: "body", parameters: [{ type: "text", text: "Ana" }] }]. Facebook and Instagram: a generic template as { type: "generic", elements: [{ title, subtitle, imageUrl, buttons }] }. A template without a non-empty elements array of objects answers 400 "Invalid template shape", and one in the shape of another platform 400 "<platform> received a template payload for a different platform".
+         */
         template?: {};
         sharedMediaId?: string;
         sticker?: string;
