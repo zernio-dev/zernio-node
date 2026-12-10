@@ -186,6 +186,7 @@ export function createNamespaces(transport: Transport<OperationId>) {
       listEmailThreadsAll: (options: OperationInput<T.ListEmailThreadsData>) => transport.paginate<T.ListEmailThreadsResponse>('listEmailThreads', options),
       downloadEmailAttachment: (options: OperationInput<T.DownloadEmailAttachmentData>) => transport.send<T.DownloadEmailAttachmentResponse>('downloadEmailAttachment', options),
       listEmailFolders: (options: OperationInput<T.ListEmailFoldersData>) => transport.send<T.ListEmailFoldersResponse>('listEmailFolders', options),
+      getEmailTracking: (options: OperationInput<T.GetEmailTrackingData>) => transport.send<T.GetEmailTrackingResponse>('getEmailTracking', options),
     },
     addressBook: {
       searchAddressBookPeople: (options: OperationInput<T.SearchAddressBookPeopleData>) => transport.send<T.SearchAddressBookPeopleResponse>('searchAddressBookPeople', options),

@@ -40,6 +40,7 @@ export const operations = {
   listEmailThreads: { method: 'GET', path: '/email/threads', cursor: 'query' },
   downloadEmailAttachment: { method: 'GET', path: '/email/messages/{messageId}/attachments/{attachmentId}', binary: true },
   listEmailFolders: { method: 'GET', path: '/email/folders' },
+  getEmailTracking: { method: 'GET', path: '/email/tracking/{trackingId}' },
   searchAddressBookPeople: { method: 'GET', path: '/address-book/people' },
   listAddressBookGroups: { method: 'GET', path: '/address-book/groups' },
   getConnectionSettings: { method: 'GET', path: '/connections/settings' },
