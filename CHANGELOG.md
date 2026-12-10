@@ -18,7 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 - The `timeout` client option is now applied to every request (it was previously ignored). The default is 300000 ms, and a timed-out call rejects with a `TimeoutError` DOMException. A per-call `signal` replaces the timeout for that call. If you set `timeout` by hand and use `publishNow`, allow for publishes that take minutes. A timed-out create can still complete on the server, so retry it with the same `Idempotency-Key`.
 
-## [0.4.0] - 2026-12-10
+## [0.3.151] - 2026-12-10
 
 ### Added
 - `client.v2` call options `maxRetries` (per call, wins over the client value), `deadline` (a total budget in ms for the call, retries and waits included, also on the client under `v2`), `onAttempt` (an event after every attempt with its status, code, requestId, retry decision, reason and wait, on the client and per call) and `onResponse` (the successful response's status, requestId and headers). New exported types: `V2AttemptEvent`, `V2AttemptReason`, `V2ResponseInfo`.
