@@ -30,7 +30,9 @@ export async function waitForJob({ job, options, fetchJob }: {
   });
   try {
     for (;;) {
-      const { data, headers } = await fetchJob({ jobId, signal: wait.signal });
+      const { data, headers } = await fetchJob({ jobId, signal: wait.signal }).catch((error: unknown) => {
+        throw wait.signal.aborted ? wait.signal.reason : error;
+      });
       lastSeen = data;
       if (data.status === 'succeeded') return data;
       if (data.status === 'failed') throw new ZernioV2JobError({ jobId, reason: 'failed', job: data });

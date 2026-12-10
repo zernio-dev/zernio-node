@@ -48,6 +48,6 @@ export * from './generated/types.gen';
 
 export { ZernioV2Error, ZernioV2JobError, type V2Issue, type JobFailureReason } from './v2/errors';
 export type { V2Client } from './v2/client';
-export type { V2Options, CallOptions as V2CallOptions } from './v2/types';
+export type { V2Options, CallOptions as V2CallOptions, V2AttemptEvent, V2AttemptReason, V2ResponseInfo } from './v2/types';
 export type { WaitForJobOptions } from './v2/wait-for-job';
 export type * as V2 from './v2/generated/types.gen';

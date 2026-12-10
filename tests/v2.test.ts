@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import packageJson from '../package.json';
-import Zernio, { ZernioApiError, ZernioV2Error, ZernioV2JobError } from '../src';
+import Zernio, { ZernioApiError, ZernioV2Error, ZernioV2JobError, type V2AttemptEvent, type V2Options, type V2ResponseInfo } from '../src';
 import { operations } from '../src/v2/generated/operations.gen';
 
 type Step = Response | Error | 'hang';
@@ -58,7 +58,7 @@ function networkFailure(code: string): TypeError {
   return Object.assign(new TypeError('fetch failed'), { cause: { code } });
 }
 
-function v2Client(steps: Step[], v2: { timeout?: number; maxRetries?: number } = {}) {
+function v2Client(steps: Step[], v2: V2Options = {}) {
   const scripted = scriptedFetch(steps);
   const client = new Zernio({ apiKey: 'sk_test', fetch: scripted.fetch, v2 });
   return { client, calls: scripted.calls };
@@ -583,5 +583,206 @@ describe('v1 client is unchanged', () => {
     expect(error).toBeInstanceOf(ZernioApiError);
     expect(error).not.toBeInstanceOf(ZernioV2Error);
     expect(error).toMatchObject({ statusCode: 404, code: 'not_found', message: 'Not found' });
+  });
+});
+
+describe('client.v2 call controls', () => {
+  const unavailable = (requestId: string, retryAfter: string) =>
+    apiError(503, { code: 'service_unavailable', type: 'api_error', retryable: true, requestId }, { 'Retry-After': retryAfter });
+
+  it('a per-call maxRetries of 0 overrides the client value (one attempt on a 503)', async () => {
+    const { client, calls } = v2Client([unavailable('req_a', '0'), json(200, {})], { maxRetries: 3 });
+
+    await expect(client.v2.accounts.listAccounts({ maxRetries: 0 })).rejects.toMatchObject({ status: 503 });
+    expect(calls).toHaveLength(1);
+  });
+
+  it('an invalid per-call maxRetries falls back to the client value', async () => {
+    const { client, calls } = v2Client([unavailable('req_a', '0'), json(200, { ok: true })], { maxRetries: 1 });
+
+    await expect(client.v2.accounts.listAccounts({ maxRetries: -1 })).resolves.toEqual({ ok: true });
+    expect(calls).toHaveLength(2);
+  });
+
+  it('a signal aborted during a retry sleep throws a cancelled ZernioV2Error carrying the last attempt', async () => {
+    const { client, calls } = v2Client([unavailable('req_503', '10'), json(200, {})]);
+    const controller = new AbortController();
+    setTimeout(() => controller.abort(new Error('stop')), 20);
+
+    const error = await client.v2.accounts.listAccounts({ signal: controller.signal }).catch((caught: unknown) => caught);
+
+    expect(error).toBeInstanceOf(ZernioV2Error);
+    expect(error).toMatchObject({ status: 0, code: 'cancelled', type: 'cancelled', retryable: false, requestId: 'req_503' });
+    expect((error as ZernioV2Error).cause).toMatchObject({ status: 503, requestId: 'req_503' });
+    expect(calls).toHaveLength(1);
+  });
+
+  it('a signal aborted during a later attempt throws a cancelled ZernioV2Error', async () => {
+    const { client, calls } = v2Client([unavailable('req_503', '0'), 'hang']);
+    const controller = new AbortController();
+    setTimeout(() => controller.abort(new Error('stop')), 30);
+
+    await expect(client.v2.accounts.listAccounts({ signal: controller.signal })).rejects.toMatchObject({
+      code: 'cancelled',
+      requestId: 'req_503',
+      cause: { status: 503 },
+    });
+    expect(calls).toHaveLength(2);
+  });
+
+  it('stops at once with deadline_exceeded when Retry-After would end past the deadline', async () => {
+    const events: V2AttemptEvent[] = [];
+    const { client, calls } = v2Client([unavailable('req_503', '10'), json(200, {})]);
+    const started = Date.now();
+
+    const error = await client.v2.accounts
+      .listAccounts({ deadline: 5_000, onAttempt: (event) => events.push(event) })
+      .catch((caught: unknown) => caught);
+
+    expect(Date.now() - started).toBeLessThan(1_000);
+    expect(error).toBeInstanceOf(ZernioV2Error);
+    expect(error).toMatchObject({ status: 0, code: 'deadline_exceeded', type: 'deadline_exceeded', retryable: false, requestId: 'req_503' });
+    expect((error as ZernioV2Error).cause).toMatchObject({ status: 503 });
+    expect(events).toEqual([
+      expect.objectContaining({ attempt: 1, status: 503, retry: false, reason: 'deadline_exceeded', waitMs: null }),
+    ]);
+    expect(calls).toHaveLength(1);
+  });
+
+  it('cuts an in-flight attempt when the deadline ends and keeps the last finished requestId', async () => {
+    const { client, calls } = v2Client([unavailable('req_first', '0'), 'hang']);
+
+    const error = await client.v2.accounts.listAccounts({ deadline: 100 }).catch((caught: unknown) => caught);
+
+    expect(error).toMatchObject({ code: 'deadline_exceeded', requestId: 'req_first', cause: { code: 'timeout', status: 0 } });
+    expect(calls).toHaveLength(2);
+    expect(calls[1].init.signal?.aborted).toBe(true);
+  });
+
+  it('applies the client deadline when the call sets none, and a per-call deadline wins', async () => {
+    const fromClient = v2Client(['hang'], { deadline: 30 });
+    await expect(fromClient.client.v2.accounts.listAccounts()).rejects.toMatchObject({ code: 'deadline_exceeded', requestId: null });
+
+    const perCall = v2Client(['hang'], { deadline: 60_000, maxRetries: 0 });
+    await expect(perCall.client.v2.accounts.listAccounts({ deadline: 30 })).rejects.toMatchObject({ code: 'deadline_exceeded' });
+  });
+
+  it('reports every attempt to the client onAttempt, then the call onAttempt (429 then 200)', async () => {
+    const order: string[] = [];
+    const events: V2AttemptEvent[] = [];
+    const scripted = scriptedFetch([rateLimited('0'), json(200, {}, { 'x-request-id': 'req_ok' })]);
+    const client = new Zernio({
+      apiKey: 'sk_test',
+      fetch: scripted.fetch,
+      v2: { onAttempt: (event) => order.push(`client:${event.attempt}`) },
+    });
+
+    await client.v2.accounts.listAccounts({
+      onAttempt: (event) => {
+        order.push(`call:${event.attempt}`);
+        events.push(event);
+      },
+    });
+
+    expect(order).toEqual(['client:1', 'call:1', 'client:2', 'call:2']);
+    expect(events).toEqual([
+      {
+        operationId: 'listAccounts',
+        attempt: 1,
+        status: 429,
+        code: 'rate_limited',
+        requestId: 'req_1',
+        retryable: true,
+        retry: true,
+        reason: 'rate_limited',
+        waitMs: 0,
+      },
+      {
+        operationId: 'listAccounts',
+        attempt: 2,
+        status: 200,
+        code: null,
+        requestId: 'req_ok',
+        retryable: false,
+        retry: false,
+        reason: 'success',
+        waitMs: null,
+      },
+    ]);
+  });
+
+  it.each([
+    ['a 503 on a non-idempotent POST', [unavailable('req_a', '0')], 'not_replay_safe'],
+    ['a refusal the API marks not retryable', [apiError(400, {})], 'not_retryable'],
+    ['the last allowed attempt', [unavailable('req_a', '0'), unavailable('req_b', '0')], 'max_retries'],
+    ['a Retry-After over a minute', [rateLimited('120')], 'retry_after_too_long'],
+  ] as const)('names why it stops after %s', async (_label, steps, reason) => {
+    const events: V2AttemptEvent[] = [];
+    const { client } = v2Client([...steps], { maxRetries: 1 });
+    const onAttempt = (event: V2AttemptEvent) => events.push(event);
+
+    const call = reason === 'not_replay_safe'
+      ? client.v2.connections.discoverImapSettings({ body: { email: 'a@example.com' }, onAttempt })
+      : client.v2.accounts.listAccounts({ onAttempt });
+    await call.catch(() => undefined);
+
+    expect(events.at(-1)).toMatchObject({ retry: false, reason, waitMs: null });
+  });
+
+  it('reports a network error retry with its backoff wait', async () => {
+    const events: V2AttemptEvent[] = [];
+    const { client } = v2Client([networkFailure('ECONNRESET'), json(200, {})]);
+
+    await client.v2.accounts.listAccounts({ onAttempt: (event) => events.push(event) });
+
+    expect(events[0]).toMatchObject({ status: 0, code: 'network_error', requestId: null, retry: true, reason: 'network_error' });
+    expect(events[0].waitMs).toBeGreaterThan(0);
+  });
+
+  it('onResponse gives the status, headers and the requestId from x-request-id on success', async () => {
+    const responses: V2ResponseInfo[] = [];
+    const { client } = v2Client([json(200, { ok: true }, { 'x-request-id': 'req_200' })]);
+
+    const body = await client.v2.accounts.listAccounts({ onResponse: (response) => responses.push(response) });
+
+    expect(body).toEqual({ ok: true });
+    expect(responses).toHaveLength(1);
+    expect(responses[0]).toMatchObject({ operationId: 'listAccounts', status: 200, requestId: 'req_200' });
+    expect(responses[0].headers.get('x-request-id')).toBe('req_200');
+  });
+
+  it('onResponse runs once per page when paginating', async () => {
+    const requestIds: Array<string | null> = [];
+    const { client } = v2Client([
+      json(200, { data: [{ id: 'a' }], pagination: { nextCursor: 'c2', hasMore: true } }, { 'x-request-id': 'req_p1' }),
+      json(200, { data: [{ id: 'b' }], pagination: { nextCursor: null, hasMore: false } }, { 'x-request-id': 'req_p2' }),
+    ]);
+
+    for await (const post of client.v2.posts.listPostsAll({ onResponse: (response) => requestIds.push(response.requestId) })) expect(post.id).toBeTruthy();
+
+    expect(requestIds).toEqual(['req_p1', 'req_p2']);
+  });
+
+  it('a throwing or rejecting onAttempt or onResponse never breaks the call or its retries', async () => {
+    const { client, calls } = v2Client([unavailable('req_a', '0'), json(200, { ok: true })]);
+
+    const body = await client.v2.accounts.listAccounts({
+      onAttempt: () => {
+        throw new Error('listener bug');
+      },
+      onResponse: async () => {
+        throw new Error('async listener bug');
+      },
+    });
+
+    expect(body).toEqual({ ok: true });
+    expect(calls).toHaveLength(2);
+  });
+
+  it('waitForJob still throws its timeout ZernioV2JobError when the wait ends during a retry sleep', async () => {
+    const { client, calls } = v2Client([unavailable('req_a', '5')]);
+
+    await expect(client.v2.waitForJob('job_1', { timeoutMs: 50 })).rejects.toMatchObject({ name: 'ZernioV2JobError', reason: 'timeout' });
+    expect(calls).toHaveLength(1);
   });
 });

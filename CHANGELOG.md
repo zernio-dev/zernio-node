@@ -18,6 +18,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 - The `timeout` client option is now applied to every request (it was previously ignored). The default is 300000 ms, and a timed-out call rejects with a `TimeoutError` DOMException. A per-call `signal` replaces the timeout for that call. If you set `timeout` by hand and use `publishNow`, allow for publishes that take minutes. A timed-out create can still complete on the server, so retry it with the same `Idempotency-Key`.
 
+## [0.4.0] - 2026-12-10
+
+### Added
+- `client.v2` call options `maxRetries` (per call, wins over the client value), `deadline` (a total budget in ms for the call, retries and waits included, also on the client under `v2`), `onAttempt` (an event after every attempt with its status, code, requestId, retry decision, reason and wait, on the client and per call) and `onResponse` (the successful response's status, requestId and headers). New exported types: `V2AttemptEvent`, `V2AttemptReason`, `V2ResponseInfo`.
+- A call that runs out of its `deadline` throws a `ZernioV2Error` with code `deadline_exceeded`, and a `signal` aborted after at least one attempt throws one with code `cancelled`; both carry the last attempt's error as `cause` and its `requestId`. An abort during the first attempt still rejects with the signal's reason, and `waitForJob` behaves as before.
+
+### Changed
+- `client.v2`: a `signal` aborted after a finished attempt (during a retry wait or a later attempt) now rejects with a `ZernioV2Error` with code `cancelled`, not with `signal.reason`.
+
 ## [0.2.519] - 2026-08-07
 
 ### Fixed
