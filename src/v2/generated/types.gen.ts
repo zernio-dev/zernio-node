@@ -150366,7 +150366,7 @@ export type CreateTrackingEventsData = {
             eventTime: number;
             eventId: string;
             /**
-             * Who converted. Plain values are hashed per platform before they leave Zernio.
+             * Who converted. Plain identifiers are hashed per platform before they leave Zernio; LinkedIn takes names, employer and job title as plain text.
              */
             user: {
                 email?: string;
@@ -150382,6 +150382,14 @@ export type CreateTrackingEventsData = {
                 zip?: string;
                 dob?: string;
                 gender?: string;
+                /**
+                 * The person's employer. Sent to LinkedIn only, unhashed (LinkedIn takes it as plain text), and only together with firstName and lastName.
+                 */
+                companyName?: string;
+                /**
+                 * The person's job title. Sent to LinkedIn only, unhashed (LinkedIn takes it as plain text), and only together with firstName and lastName.
+                 */
+                title?: string;
                 leadId?: string;
                 clickIds?: {
                     fbc?: string;
@@ -154507,7 +154515,7 @@ export type CreateConversionsData = {
             eventTime: number;
             eventId: string;
             /**
-             * Who converted. Plain values are hashed per platform before they leave Zernio.
+             * Who converted. Plain identifiers are hashed per platform before they leave Zernio; LinkedIn takes names, employer and job title as plain text.
              */
             user: {
                 email?: string;
@@ -154523,6 +154531,14 @@ export type CreateConversionsData = {
                 zip?: string;
                 dob?: string;
                 gender?: string;
+                /**
+                 * The person's employer. Sent to LinkedIn only, unhashed (LinkedIn takes it as plain text), and only together with firstName and lastName.
+                 */
+                companyName?: string;
+                /**
+                 * The person's job title. Sent to LinkedIn only, unhashed (LinkedIn takes it as plain text), and only together with firstName and lastName.
+                 */
+                title?: string;
                 leadId?: string;
                 clickIds?: {
                     fbc?: string;
