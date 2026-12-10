@@ -21722,6 +21722,10 @@ export type TeamMember = {
     disabledResourceGroups: Array<string>;
     createdAt: string | null;
     lastLoginAt: string | null;
+    /**
+     * When the member joined the team. Null for the owner, and for a member whose join date was never recorded.
+     */
+    joinedAt: string | null;
 };
 
 export type RemovedTeamMember = {
