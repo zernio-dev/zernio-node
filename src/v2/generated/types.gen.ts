@@ -138666,6 +138666,7 @@ export type ListLogsData = {
         includeReadReceipts?: boolean;
         postId?: string;
         requestId?: string;
+        eventType?: string;
         search?: string;
         include?: string;
     };
@@ -138778,12 +138779,14 @@ export type ListLogsResponses = {
             userAgent: string | null;
             ipAddress: string | null;
             connectionMethod: string | null;
+            isReconnection: boolean | null;
             connectedUsername: string | null;
             username: string | null;
             statusCode: number | null;
             durationMs: number | null;
             errorCode: string | null;
             errorMessage: string | null;
+            errorReason: string | null;
             requestBody?: string | null;
             responseBody?: string | null;
             metadata?: string | null;
@@ -138919,12 +138922,14 @@ export type ListPostLogsResponses = {
             userAgent: string | null;
             ipAddress: string | null;
             connectionMethod: string | null;
+            isReconnection: boolean | null;
             connectedUsername: string | null;
             username: string | null;
             statusCode: number | null;
             durationMs: number | null;
             errorCode: string | null;
             errorMessage: string | null;
+            errorReason: string | null;
             requestBody?: string | null;
             responseBody?: string | null;
             metadata?: string | null;
