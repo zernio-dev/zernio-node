@@ -216,9 +216,19 @@ export type AccountRateLimitedWebhook = {
     apiVersion: 2;
     createdAt: string;
     data: {
+        /**
+         * daily_cap: a mailbox's daily send cap, or on TikTok, TikTok's 15-a-day posting limit.
+         */
         reason: 'recipient_burst' | 'provider_rejection' | 'bounces' | 'daily_cap';
         cooldownMinutes: number;
+        /**
+         * A mailbox: when sends resume. TikTok: when the last held post should publish.
+         */
         resetsAt: string;
+        /**
+         * Present only for a TikTok daily_cap: the posts the daily limit holds on the account.
+         */
+        queuedPosts?: number;
         object: Account | {
             id: string;
             type: 'account';
@@ -2427,6 +2437,7 @@ export type AccountHealth = {
     } | null;
     inboundActivity: AccountInboundActivity | null;
     coexistenceHistorySync: CoexistenceHistorySync | null;
+    postingDelay: PostingDelay;
     disconnectReason: string | null;
     disconnectionType: ('intentional' | 'unintentional') | null;
     unhealthySince: string | null;
@@ -2440,6 +2451,28 @@ export type CoexistenceHistorySync = {
     requestId: string | null;
     refusedAt: string | null;
 };
+
+/**
+ * Set while the posts a platform posting limit holds on the account run more than 2 days out. They stay pending and publish on their own. Null again once the last is due within a day.
+ */
+export type PostingDelay = {
+    /**
+     * tiktok_daily_cap: TikTok's Business API takes 15 video and 15 photo posts per account a day. New values may be added.
+     */
+    reason: 'tiktok_daily_cap';
+    /**
+     * Posts the limit holds on the account now.
+     */
+    queuedPosts: number;
+    /**
+     * When the last of them should publish. Each post leg has its own estimate in deferral.estimatedPublishAt.
+     */
+    lastEstimatedPublishAt: string;
+    /**
+     * When the backlog first ran more than 2 days out, the moment account.rate_limited with reason daily_cap was sent.
+     */
+    since: string;
+} | null;
 
 export type AccountHealthSummary = {
     total: number;
