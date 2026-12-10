@@ -5104,6 +5104,10 @@ export type AdAccountAdRequest = {
             genders?: Array<'male' | 'female' | 'undetermined'>;
         };
         audienceId?: string;
+        /**
+         * Google user list ids (Customer Match, website visitors and other lists) the new ad group excludes. Zernio writes them as the exclusions of the Audience it creates for the ad group from `audience`, which must be sent too: Google does not document an Audience that only excludes. A repeated id is sent once. The ids are not looked up first: an unknown list, or one from another account, fails the create, and Google's refusal is answered on this field. Not with `audienceId` (an existing Audience is never changed) or `adSetId` (the ad group exists: change its exclusions with `PATCH /v2/ad-sets/{adSetId}/audiences` `audienceExclude`). A list cannot be both in `audience.userLists` and here. Like all of `demandGen`, it needs campaignType `demand_gen`.
+         */
+        excludedUserLists?: Array<string>;
     };
     keywords?: Array<string | {
         text: string;
