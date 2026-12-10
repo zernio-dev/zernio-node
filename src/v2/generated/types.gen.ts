@@ -5630,6 +5630,7 @@ export type AdAccountMessagingAdRequest = {
     regionalRegulationIdentities?: {
         [key: string]: number;
     };
+    instagramAccountId?: string;
 };
 
 export type AdAccountCampaignRequest = {
