@@ -75,6 +75,12 @@ interface ErrorEnvelope {
   error?: Partial<Omit<ZernioV2ErrorFields, 'status' | 'cause'>>;
 }
 
+const NOT_IMPLEMENTED = 501;
+
+function isRetryableStatus(status: number): boolean {
+  return status === 429 || (status >= 500 && status !== NOT_IMPLEMENTED);
+}
+
 export function errorFromResponse({ response, body }: { response: Response; body: unknown }): ZernioV2Error {
   const rawError = (body as { error?: unknown } | undefined)?.error;
   const envelope = typeof rawError === 'object' && rawError !== null ? (rawError as ErrorEnvelope['error']) : undefined;
@@ -85,7 +91,7 @@ export function errorFromResponse({ response, body }: { response: Response; body
       code: `http_${response.status}`,
       type: 'api_error',
       message: typeof rawError === 'string' ? rawError : `HTTP ${response.status}${response.statusText ? ` ${response.statusText}` : ''}`,
-      retryable: false,
+      retryable: isRetryableStatus(response.status),
       requestId,
     });
   }
