@@ -290,6 +290,7 @@ export const operations = {
   listAccountInstagramPosts: { method: 'GET', path: '/accounts/{accountId}/instagram-posts', cursor: 'query' },
   listAdAccountInstagramIdentities: { method: 'GET', path: '/ad-accounts/{adAccountId}/instagram-identities' },
   listAccountCatalogs: { method: 'GET', path: '/accounts/{accountId}/catalogs' },
+  createCatalog: { method: 'POST', path: '/accounts/{accountId}/catalogs', idempotencyRequired: true },
   getCatalog: { method: 'GET', path: '/catalogs/{catalogId}' },
   deleteCatalog: { method: 'DELETE', path: '/catalogs/{catalogId}' },
   listCatalogProducts: { method: 'GET', path: '/catalogs/{catalogId}/products', cursor: 'query' },

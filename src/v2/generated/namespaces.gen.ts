@@ -474,6 +474,7 @@ export function createNamespaces(transport: Transport<OperationId>) {
       listAccountInstagramPostsAll: (options: OperationInput<T.ListAccountInstagramPostsData>) => transport.paginate<T.ListAccountInstagramPostsResponse>('listAccountInstagramPosts', options),
       listAdAccountInstagramIdentities: (options: OperationInput<T.ListAdAccountInstagramIdentitiesData>) => transport.send<T.ListAdAccountInstagramIdentitiesResponse>('listAdAccountInstagramIdentities', options),
       listAccountCatalogs: (options: OperationInput<T.ListAccountCatalogsData>) => transport.send<T.ListAccountCatalogsResponse>('listAccountCatalogs', options),
+      createCatalog: (options: OperationInput<T.CreateCatalogData>) => transport.send<unknown>('createCatalog', options),
       getCatalog: (options: OperationInput<T.GetCatalogData>) => transport.send<unknown>('getCatalog', options),
       deleteCatalog: (options: OperationInput<T.DeleteCatalogData>) => transport.send<T.DeleteCatalogResponse>('deleteCatalog', options),
       listCatalogProducts: (options: OperationInput<T.ListCatalogProductsData>) => transport.send<T.ListCatalogProductsResponse>('listCatalogProducts', options),
