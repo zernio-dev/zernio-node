@@ -14131,6 +14131,228 @@ export type WhatsAppTemplateStatusUpdatedWebhook = {
     dataTruncated?: true;
 };
 
+export type SmsRegistrationActionRequiredWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'sms.registration.action_required';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        reason: 'changes_requested' | 'otp_required' | 'carrier_info_required';
+        /**
+         * What to do, in words: our request or the carrier's note. Absent for otp_required.
+         */
+        message?: string;
+        object: SmsRegistration | {
+            id: string;
+            type: 'sms_registration';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the sms_registration was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type SmsRegistrationStatusUpdatedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'sms.registration.status_updated';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        /**
+         * The status the event announces.
+         */
+        status: 'changes_requested' | 'requested' | 'pending' | 'approved' | 'rejected' | 'deactivated';
+        /**
+         * The carriers' decline reason, on rejected.
+         */
+        reason?: string;
+        object: SmsRegistration | {
+            id: string;
+            type: 'sms_registration';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the sms_registration was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type RcsAgentStatusUpdatedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'rcs.agent.status_updated';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        /**
+         * The status the event announces.
+         */
+        status: string;
+        /**
+         * Our review note on changes_requested, the reason on rejected, or why a launch filing bounced back to testing.
+         */
+        reason?: string;
+        object: RcsAgent | {
+            id: string;
+            type: 'rcs_agent';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the rcs_agent was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type BrandedCallingIdentityActionRequiredWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'branded_calling.identity.action_required';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        reason: 'changes_requested' | 'email_code' | 'rejected' | 'infringement_claim' | 'expired';
+        /**
+         * What to do, in words.
+         */
+        message?: string;
+        object: BrandedCallingIdentity | {
+            id: string;
+            type: 'branded_calling_identity';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the branded_calling_identity was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type BrandedCallingIdentityStatusUpdatedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'branded_calling.identity.status_updated';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        /**
+         * The status the event announces.
+         */
+        status: string;
+        /**
+         * Our review note, or the carrier's rejection reasons, when there is one.
+         */
+        reason?: string;
+        object: BrandedCallingIdentity | {
+            id: string;
+            type: 'branded_calling_identity';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the branded_calling_identity was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type BrandedCallingNumberStatusUpdatedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'branded_calling.number.status_updated';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        number: {
+            phoneNumberId: string;
+            phoneNumber: string;
+            status: string;
+        };
+        /**
+         * The carrier's rejection detail, when the number was refused.
+         */
+        reason?: string;
+        object: BrandedCallingIdentity | {
+            id: string;
+            type: 'branded_calling_identity';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the branded_calling_identity was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type PhoneNumberStockAvailableWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'phone_number.stock_available';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        types: Array<{
+            numberType: string;
+            /**
+             * Numbers that could be bought when the stock was checked; first come, first served.
+             */
+            availableCount: number;
+        }>;
+        /**
+         * The area's name, on a watch for one area when the name is known.
+         */
+        areaName?: string;
+        object: StockWatch | {
+            id: string;
+            type: 'stock_watch';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the stock_watch was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
 /**
  * The Discord guild member object, as Discord answers it.
  */
@@ -14456,6 +14678,57 @@ export type SharedWhatsAppSandbox = {
         language: string;
     };
 } | null;
+
+export type StockWatch = {
+    id: string;
+    country: string;
+    countryName: string | null;
+    numberType: string | null;
+    areaCode: string | null;
+    createdAt: string;
+};
+
+export type BrandedCallingIdentity = {
+    id: string;
+    businessId: string;
+    displayName: string;
+    callReasons: Array<string>;
+    callReasonsPreApproved: boolean | null;
+    logoUrl: string | null;
+    authorizer: {
+        name: string | null;
+        email: string | null;
+    };
+    references: unknown;
+    status: string;
+    rejectionReasons: Array<{
+        code: string;
+        title: string;
+        detail: string;
+        message?: string | null;
+    }>;
+    reviewNote: string | null;
+    reviewRequest: unknown;
+    emailVerifiedAt: string | null;
+    submittedAt: string | null;
+    verifiedAt: string | null;
+    expiringAt: string | null;
+    numbers: Array<{
+        phoneNumberId: string;
+        phoneNumber: string;
+        status: string;
+        rejectionReason: {
+            code: string;
+            title: string;
+            detail: string;
+            message?: string | null;
+        } | null;
+        verifiedAt: string | null;
+        addedAt: string | null;
+    }>;
+    createdAt: string | null;
+    updatedAt: string | null;
+};
 
 export type RcsBrand = {
     id: string;
@@ -100796,14 +101069,7 @@ export type ListStockWatchesResponses = {
      * Success
      */
     200: {
-        data: Array<{
-            id: string;
-            country: string;
-            countryName: string | null;
-            numberType: string | null;
-            areaCode: string | null;
-            createdAt: string;
-        }>;
+        data: Array<StockWatch>;
     };
 };
 
@@ -102095,47 +102361,7 @@ export type ListBrandedCallingIdentitiesResponses = {
      * Success
      */
     200: {
-        data: Array<{
-            id: string;
-            businessId: string;
-            displayName: string;
-            callReasons: Array<string>;
-            callReasonsPreApproved: boolean | null;
-            logoUrl: string | null;
-            authorizer: {
-                name: string | null;
-                email: string | null;
-            };
-            references: unknown;
-            status: string;
-            rejectionReasons: Array<{
-                code: string;
-                title: string;
-                detail: string;
-                message?: string | null;
-            }>;
-            reviewNote: string | null;
-            reviewRequest: unknown;
-            emailVerifiedAt: string | null;
-            submittedAt: string | null;
-            verifiedAt: string | null;
-            expiringAt: string | null;
-            numbers: Array<{
-                phoneNumberId: string;
-                phoneNumber: string;
-                status: string;
-                rejectionReason: {
-                    code: string;
-                    title: string;
-                    detail: string;
-                    message?: string | null;
-                } | null;
-                verifiedAt: string | null;
-                addedAt: string | null;
-            }>;
-            createdAt: string | null;
-            updatedAt: string | null;
-        }>;
+        data: Array<BrandedCallingIdentity>;
     };
 };
 
@@ -102271,47 +102497,7 @@ export type CreateBrandedCallingIdentityResponses = {
     /**
      * Success
      */
-    201: {
-        id: string;
-        businessId: string;
-        displayName: string;
-        callReasons: Array<string>;
-        callReasonsPreApproved: boolean | null;
-        logoUrl: string | null;
-        authorizer: {
-            name: string | null;
-            email: string | null;
-        };
-        references: unknown;
-        status: string;
-        rejectionReasons: Array<{
-            code: string;
-            title: string;
-            detail: string;
-            message?: string | null;
-        }>;
-        reviewNote: string | null;
-        reviewRequest: unknown;
-        emailVerifiedAt: string | null;
-        submittedAt: string | null;
-        verifiedAt: string | null;
-        expiringAt: string | null;
-        numbers: Array<{
-            phoneNumberId: string;
-            phoneNumber: string;
-            status: string;
-            rejectionReason: {
-                code: string;
-                title: string;
-                detail: string;
-                message?: string | null;
-            } | null;
-            verifiedAt: string | null;
-            addedAt: string | null;
-        }>;
-        createdAt: string | null;
-        updatedAt: string | null;
-    };
+    201: BrandedCallingIdentity;
 };
 
 export type CreateBrandedCallingIdentityResponse = CreateBrandedCallingIdentityResponses[keyof CreateBrandedCallingIdentityResponses];
@@ -102483,47 +102669,7 @@ export type GetBrandedCallingIdentityResponses = {
     /**
      * Success
      */
-    200: {
-        id: string;
-        businessId: string;
-        displayName: string;
-        callReasons: Array<string>;
-        callReasonsPreApproved: boolean | null;
-        logoUrl: string | null;
-        authorizer: {
-            name: string | null;
-            email: string | null;
-        };
-        references: unknown;
-        status: string;
-        rejectionReasons: Array<{
-            code: string;
-            title: string;
-            detail: string;
-            message?: string | null;
-        }>;
-        reviewNote: string | null;
-        reviewRequest: unknown;
-        emailVerifiedAt: string | null;
-        submittedAt: string | null;
-        verifiedAt: string | null;
-        expiringAt: string | null;
-        numbers: Array<{
-            phoneNumberId: string;
-            phoneNumber: string;
-            status: string;
-            rejectionReason: {
-                code: string;
-                title: string;
-                detail: string;
-                message?: string | null;
-            } | null;
-            verifiedAt: string | null;
-            addedAt: string | null;
-        }>;
-        createdAt: string | null;
-        updatedAt: string | null;
-    };
+    200: BrandedCallingIdentity;
 };
 
 export type GetBrandedCallingIdentityResponse = GetBrandedCallingIdentityResponses[keyof GetBrandedCallingIdentityResponses];
@@ -102660,47 +102806,7 @@ export type UpdateBrandedCallingIdentityResponses = {
     /**
      * Success
      */
-    200: {
-        id: string;
-        businessId: string;
-        displayName: string;
-        callReasons: Array<string>;
-        callReasonsPreApproved: boolean | null;
-        logoUrl: string | null;
-        authorizer: {
-            name: string | null;
-            email: string | null;
-        };
-        references: unknown;
-        status: string;
-        rejectionReasons: Array<{
-            code: string;
-            title: string;
-            detail: string;
-            message?: string | null;
-        }>;
-        reviewNote: string | null;
-        reviewRequest: unknown;
-        emailVerifiedAt: string | null;
-        submittedAt: string | null;
-        verifiedAt: string | null;
-        expiringAt: string | null;
-        numbers: Array<{
-            phoneNumberId: string;
-            phoneNumber: string;
-            status: string;
-            rejectionReason: {
-                code: string;
-                title: string;
-                detail: string;
-                message?: string | null;
-            } | null;
-            verifiedAt: string | null;
-            addedAt: string | null;
-        }>;
-        createdAt: string | null;
-        updatedAt: string | null;
-    };
+    200: BrandedCallingIdentity;
 };
 
 export type UpdateBrandedCallingIdentityResponse = UpdateBrandedCallingIdentityResponses[keyof UpdateBrandedCallingIdentityResponses];
@@ -102874,47 +102980,7 @@ export type VerifyBrandedCallingEmailResponses = {
     /**
      * Success
      */
-    200: {
-        id: string;
-        businessId: string;
-        displayName: string;
-        callReasons: Array<string>;
-        callReasonsPreApproved: boolean | null;
-        logoUrl: string | null;
-        authorizer: {
-            name: string | null;
-            email: string | null;
-        };
-        references: unknown;
-        status: string;
-        rejectionReasons: Array<{
-            code: string;
-            title: string;
-            detail: string;
-            message?: string | null;
-        }>;
-        reviewNote: string | null;
-        reviewRequest: unknown;
-        emailVerifiedAt: string | null;
-        submittedAt: string | null;
-        verifiedAt: string | null;
-        expiringAt: string | null;
-        numbers: Array<{
-            phoneNumberId: string;
-            phoneNumber: string;
-            status: string;
-            rejectionReason: {
-                code: string;
-                title: string;
-                detail: string;
-                message?: string | null;
-            } | null;
-            verifiedAt: string | null;
-            addedAt: string | null;
-        }>;
-        createdAt: string | null;
-        updatedAt: string | null;
-    };
+    200: BrandedCallingIdentity;
 };
 
 export type VerifyBrandedCallingEmailResponse = VerifyBrandedCallingEmailResponses[keyof VerifyBrandedCallingEmailResponses];
@@ -134814,7 +134880,7 @@ export type CreateWebhookData = {
     body: {
         name: string;
         url: string;
-        events: Array<'post.scheduled' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.pending_approval' | 'post.recycled' | 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved' | 'account.connected' | 'account.disconnected' | 'account.recovered' | 'account.restricted' | 'account.rate_limited' | 'account.permissions_changed' | 'account.privacy_request' | 'account.ads.initial_sync_completed' | 'account.ads.sync_failed' | 'account.ads.sync_recovered' | 'message.received' | 'message.sent' | 'message.delivered' | 'message.read' | 'message.failed' | 'message.edited' | 'message.deleted' | 'message.played' | 'message.held' | 'conversation.started' | 'conversation.control_changed' | 'comment.received' | 'reaction.received' | 'referral.received' | 'mention.received' | 'analytics.synced' | 'post.external.created' | 'post.external.updated' | 'post.external.deleted' | 'review.new' | 'review.updated' | 'review.deleted' | 'review.restored' | 'lead.received' | 'blog.article.published' | 'blog.article.failed' | 'campaign.created' | 'campaign.updated' | 'campaign.status_changed' | 'ad_set.created' | 'ad_set.updated' | 'ad.created' | 'ad.updated' | 'ad.review.approved' | 'ad.review.rejected' | 'ad.delivery_issue' | 'campaign.budget.depleted' | 'ad.video.processed' | 'whatsapp.template.status_updated' | 'whatsapp.account.status_updated' | 'whatsapp.account.quality_updated' | 'whatsapp.account.alert_received' | 'whatsapp.account.name_status_updated' | 'file.created' | 'file.updated' | 'file.deleted' | 'calendar.event.created' | 'calendar.event.updated' | 'calendar.event.deleted' | 'contact.updated' | 'contact.deleted' | 'contact.tag_added' | 'contact.tag_removed' | 'contact.field_changed' | 'sequence.enrolled' | 'sequence.exited' | 'call.received' | 'call.ended' | 'call.failed' | 'call.transcript_segment' | 'call.recording_ready' | 'email.sent' | 'email.updated' | 'email.deleted' | 'email.send_failed' | 'workflow.run.started' | 'workflow.run.completed' | 'workflow.run.failed' | 'automation.alert.opened' | 'automation.alert.escalated' | 'automation.alert.resolved' | 'creator_campaign.budget_exhausted' | 'creator_campaign.closed' | 'campaign_participant.joined' | 'campaign_participant.pending' | 'campaign_participant.approved' | 'campaign_participant.denied' | 'campaign_participant.suspended' | 'campaign_participant.removed' | 'campaign_submission.received' | 'campaign_submission.flagged' | 'campaign_submission.pending_review' | 'campaign_submission.approved' | 'campaign_submission.rejected' | 'campaign_draft.submitted' | 'campaign_draft.approved' | 'campaign_draft.revision_requested' | 'campaign_draft.rejected' | 'balance.charged' | 'managed_ads.application.submitted' | 'managed_ads.application.needs_info' | 'managed_ads.application.approved' | 'managed_ads.application.rejected' | 'managed_ads.account.opened' | 'managed_ads.account.ready' | 'managed_ads.account.paused' | 'managed_ads.account.resumed' | 'managed_ads.verification.action_needed' | 'managed_ads.verification.verified' | 'managed_ads.ad.review' | 'job.succeeded' | 'job.failed' | 'automation.run.completed' | 'automation.run.exited' | 'automation.run.failed' | 'automation.run.clicked' | 'ad_change.staged' | 'ad_change.confirmed' | 'ad_change.failed'>;
+        events: Array<'post.scheduled' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.pending_approval' | 'post.recycled' | 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved' | 'account.connected' | 'account.disconnected' | 'account.recovered' | 'account.restricted' | 'account.rate_limited' | 'account.permissions_changed' | 'account.privacy_request' | 'account.ads.initial_sync_completed' | 'account.ads.sync_failed' | 'account.ads.sync_recovered' | 'message.received' | 'message.sent' | 'message.delivered' | 'message.read' | 'message.failed' | 'message.edited' | 'message.deleted' | 'message.played' | 'message.held' | 'conversation.started' | 'conversation.control_changed' | 'comment.received' | 'reaction.received' | 'referral.received' | 'mention.received' | 'analytics.synced' | 'post.external.created' | 'post.external.updated' | 'post.external.deleted' | 'review.new' | 'review.updated' | 'review.deleted' | 'review.restored' | 'lead.received' | 'blog.article.published' | 'blog.article.failed' | 'campaign.created' | 'campaign.updated' | 'campaign.status_changed' | 'ad_set.created' | 'ad_set.updated' | 'ad.created' | 'ad.updated' | 'ad.review.approved' | 'ad.review.rejected' | 'ad.delivery_issue' | 'campaign.budget.depleted' | 'ad.video.processed' | 'whatsapp.template.status_updated' | 'whatsapp.account.status_updated' | 'whatsapp.account.quality_updated' | 'whatsapp.account.alert_received' | 'whatsapp.account.name_status_updated' | 'file.created' | 'file.updated' | 'file.deleted' | 'calendar.event.created' | 'calendar.event.updated' | 'calendar.event.deleted' | 'contact.updated' | 'contact.deleted' | 'contact.tag_added' | 'contact.tag_removed' | 'contact.field_changed' | 'sequence.enrolled' | 'sequence.exited' | 'call.received' | 'call.ended' | 'call.failed' | 'call.transcript_segment' | 'call.recording_ready' | 'email.sent' | 'email.updated' | 'email.deleted' | 'email.send_failed' | 'workflow.run.started' | 'workflow.run.completed' | 'workflow.run.failed' | 'automation.alert.opened' | 'automation.alert.escalated' | 'automation.alert.resolved' | 'creator_campaign.budget_exhausted' | 'creator_campaign.closed' | 'campaign_participant.joined' | 'campaign_participant.pending' | 'campaign_participant.approved' | 'campaign_participant.denied' | 'campaign_participant.suspended' | 'campaign_participant.removed' | 'campaign_submission.received' | 'campaign_submission.flagged' | 'campaign_submission.pending_review' | 'campaign_submission.approved' | 'campaign_submission.rejected' | 'campaign_draft.submitted' | 'campaign_draft.approved' | 'campaign_draft.revision_requested' | 'campaign_draft.rejected' | 'balance.charged' | 'managed_ads.application.submitted' | 'managed_ads.application.needs_info' | 'managed_ads.application.approved' | 'managed_ads.application.rejected' | 'managed_ads.account.opened' | 'managed_ads.account.ready' | 'managed_ads.account.paused' | 'managed_ads.account.resumed' | 'managed_ads.verification.action_needed' | 'managed_ads.verification.verified' | 'managed_ads.ad.review' | 'sms.registration.action_required' | 'sms.registration.status_updated' | 'rcs.agent.status_updated' | 'branded_calling.identity.action_required' | 'branded_calling.identity.status_updated' | 'branded_calling.number.status_updated' | 'phone_number.stock_available' | 'job.succeeded' | 'job.failed' | 'automation.run.completed' | 'automation.run.exited' | 'automation.run.failed' | 'automation.run.clicked' | 'ad_change.staged' | 'ad_change.confirmed' | 'ad_change.failed'>;
         isActive?: boolean;
         customHeaders?: {
             [key: string]: string;
@@ -135087,7 +135153,7 @@ export type UpdateWebhookData = {
     body: {
         name?: string;
         url?: string;
-        events?: Array<'post.scheduled' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.pending_approval' | 'post.recycled' | 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved' | 'account.connected' | 'account.disconnected' | 'account.recovered' | 'account.restricted' | 'account.rate_limited' | 'account.permissions_changed' | 'account.privacy_request' | 'account.ads.initial_sync_completed' | 'account.ads.sync_failed' | 'account.ads.sync_recovered' | 'message.received' | 'message.sent' | 'message.delivered' | 'message.read' | 'message.failed' | 'message.edited' | 'message.deleted' | 'message.played' | 'message.held' | 'conversation.started' | 'conversation.control_changed' | 'comment.received' | 'reaction.received' | 'referral.received' | 'mention.received' | 'analytics.synced' | 'post.external.created' | 'post.external.updated' | 'post.external.deleted' | 'review.new' | 'review.updated' | 'review.deleted' | 'review.restored' | 'lead.received' | 'blog.article.published' | 'blog.article.failed' | 'campaign.created' | 'campaign.updated' | 'campaign.status_changed' | 'ad_set.created' | 'ad_set.updated' | 'ad.created' | 'ad.updated' | 'ad.review.approved' | 'ad.review.rejected' | 'ad.delivery_issue' | 'campaign.budget.depleted' | 'ad.video.processed' | 'whatsapp.template.status_updated' | 'whatsapp.account.status_updated' | 'whatsapp.account.quality_updated' | 'whatsapp.account.alert_received' | 'whatsapp.account.name_status_updated' | 'file.created' | 'file.updated' | 'file.deleted' | 'calendar.event.created' | 'calendar.event.updated' | 'calendar.event.deleted' | 'contact.updated' | 'contact.deleted' | 'contact.tag_added' | 'contact.tag_removed' | 'contact.field_changed' | 'sequence.enrolled' | 'sequence.exited' | 'call.received' | 'call.ended' | 'call.failed' | 'call.transcript_segment' | 'call.recording_ready' | 'email.sent' | 'email.updated' | 'email.deleted' | 'email.send_failed' | 'workflow.run.started' | 'workflow.run.completed' | 'workflow.run.failed' | 'automation.alert.opened' | 'automation.alert.escalated' | 'automation.alert.resolved' | 'creator_campaign.budget_exhausted' | 'creator_campaign.closed' | 'campaign_participant.joined' | 'campaign_participant.pending' | 'campaign_participant.approved' | 'campaign_participant.denied' | 'campaign_participant.suspended' | 'campaign_participant.removed' | 'campaign_submission.received' | 'campaign_submission.flagged' | 'campaign_submission.pending_review' | 'campaign_submission.approved' | 'campaign_submission.rejected' | 'campaign_draft.submitted' | 'campaign_draft.approved' | 'campaign_draft.revision_requested' | 'campaign_draft.rejected' | 'balance.charged' | 'managed_ads.application.submitted' | 'managed_ads.application.needs_info' | 'managed_ads.application.approved' | 'managed_ads.application.rejected' | 'managed_ads.account.opened' | 'managed_ads.account.ready' | 'managed_ads.account.paused' | 'managed_ads.account.resumed' | 'managed_ads.verification.action_needed' | 'managed_ads.verification.verified' | 'managed_ads.ad.review' | 'job.succeeded' | 'job.failed' | 'automation.run.completed' | 'automation.run.exited' | 'automation.run.failed' | 'automation.run.clicked' | 'ad_change.staged' | 'ad_change.confirmed' | 'ad_change.failed'>;
+        events?: Array<'post.scheduled' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.pending_approval' | 'post.recycled' | 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved' | 'account.connected' | 'account.disconnected' | 'account.recovered' | 'account.restricted' | 'account.rate_limited' | 'account.permissions_changed' | 'account.privacy_request' | 'account.ads.initial_sync_completed' | 'account.ads.sync_failed' | 'account.ads.sync_recovered' | 'message.received' | 'message.sent' | 'message.delivered' | 'message.read' | 'message.failed' | 'message.edited' | 'message.deleted' | 'message.played' | 'message.held' | 'conversation.started' | 'conversation.control_changed' | 'comment.received' | 'reaction.received' | 'referral.received' | 'mention.received' | 'analytics.synced' | 'post.external.created' | 'post.external.updated' | 'post.external.deleted' | 'review.new' | 'review.updated' | 'review.deleted' | 'review.restored' | 'lead.received' | 'blog.article.published' | 'blog.article.failed' | 'campaign.created' | 'campaign.updated' | 'campaign.status_changed' | 'ad_set.created' | 'ad_set.updated' | 'ad.created' | 'ad.updated' | 'ad.review.approved' | 'ad.review.rejected' | 'ad.delivery_issue' | 'campaign.budget.depleted' | 'ad.video.processed' | 'whatsapp.template.status_updated' | 'whatsapp.account.status_updated' | 'whatsapp.account.quality_updated' | 'whatsapp.account.alert_received' | 'whatsapp.account.name_status_updated' | 'file.created' | 'file.updated' | 'file.deleted' | 'calendar.event.created' | 'calendar.event.updated' | 'calendar.event.deleted' | 'contact.updated' | 'contact.deleted' | 'contact.tag_added' | 'contact.tag_removed' | 'contact.field_changed' | 'sequence.enrolled' | 'sequence.exited' | 'call.received' | 'call.ended' | 'call.failed' | 'call.transcript_segment' | 'call.recording_ready' | 'email.sent' | 'email.updated' | 'email.deleted' | 'email.send_failed' | 'workflow.run.started' | 'workflow.run.completed' | 'workflow.run.failed' | 'automation.alert.opened' | 'automation.alert.escalated' | 'automation.alert.resolved' | 'creator_campaign.budget_exhausted' | 'creator_campaign.closed' | 'campaign_participant.joined' | 'campaign_participant.pending' | 'campaign_participant.approved' | 'campaign_participant.denied' | 'campaign_participant.suspended' | 'campaign_participant.removed' | 'campaign_submission.received' | 'campaign_submission.flagged' | 'campaign_submission.pending_review' | 'campaign_submission.approved' | 'campaign_submission.rejected' | 'campaign_draft.submitted' | 'campaign_draft.approved' | 'campaign_draft.revision_requested' | 'campaign_draft.rejected' | 'balance.charged' | 'managed_ads.application.submitted' | 'managed_ads.application.needs_info' | 'managed_ads.application.approved' | 'managed_ads.application.rejected' | 'managed_ads.account.opened' | 'managed_ads.account.ready' | 'managed_ads.account.paused' | 'managed_ads.account.resumed' | 'managed_ads.verification.action_needed' | 'managed_ads.verification.verified' | 'managed_ads.ad.review' | 'sms.registration.action_required' | 'sms.registration.status_updated' | 'rcs.agent.status_updated' | 'branded_calling.identity.action_required' | 'branded_calling.identity.status_updated' | 'branded_calling.number.status_updated' | 'phone_number.stock_available' | 'job.succeeded' | 'job.failed' | 'automation.run.completed' | 'automation.run.exited' | 'automation.run.failed' | 'automation.run.clicked' | 'ad_change.staged' | 'ad_change.confirmed' | 'ad_change.failed'>;
         isActive?: boolean;
         customHeaders?: {
             [key: string]: string;
