@@ -15287,6 +15287,14 @@ export type CommentReceivedWebhook = {
              */
             id: string | null;
             platformPostId: string;
+            /**
+             * The post caption, null when we have not synced the post.
+             */
+            content: string | null;
+            /**
+             * The post image or video thumbnail, null when we have not synced the post.
+             */
+            imageUrl: string | null;
             permalink: string | null;
         };
         /**
@@ -15302,6 +15310,14 @@ export type CommentReceivedWebhook = {
             originalMediaId?: string;
             promotionStatus?: string;
             isDarkPost?: boolean;
+            /**
+             * The platform ad set id, when the ad is synced in Zernio under the user that owns the commented account.
+             */
+            adSetId?: string;
+            /**
+             * The platform campaign id, when the ad is synced in Zernio under the user that owns the commented account.
+             */
+            campaignId?: string;
         };
         object: Comment | {
             id: string;
