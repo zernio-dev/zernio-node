@@ -33666,15 +33666,15 @@ export type CreateConnectionData = {
          */
         reconnectAccountId?: string;
         /**
-         * Required with loginMode business: where the user lands after the login, with `connected`, `accountId` and `profileId`, or `error` and, when there is one, `error_message`, added to it.
+         * Required with loginMode business: where the user lands after the login, with `connected`, `accountId` and `profileId`, or `error` and, when there are, `error_message` and `error_reason` (such as page_not_granted or ad_accounts_not_granted), added to it.
          */
         redirectUrl?: string;
         /**
-         * Meta Ads only: opens Facebook Login for Business, with its own business token. Left out, Meta Ads connects at once from the Facebook or Instagram account of the profile.
+         * Meta Ads only: opens Facebook Login for Business, with its own business token. Meta requires a business portfolio for this login. Its token is never refreshed, but Meta can revoke it: listen for account.disconnected. The body takes no force field. Left out, Meta Ads connects at once from the Facebook or Instagram account of the profile.
          */
         loginMode?: 'business';
         /**
-         * With loginMode business: the Facebook Page the connection uses.
+         * With loginMode business: the Facebook Page the connection uses. Left out, a new connection binds the first granted Page, even when several were granted, and a reconnect keeps its Page. A Page outside the grant (this one, or the previous Page on a reconnect) fails with invalid_field_value; the redirect adds error_reason=page_not_granted and error_message lists the granted Pages.
          */
         pageId?: string;
         /**

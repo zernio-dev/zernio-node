@@ -4122,9 +4122,17 @@ export const handleOAuthCallback = <ThrowOnError extends boolean = false>(option
  *
  * #### Page selection
  *
- * Pass `pageId` to select a granted Page for creatives and lead forms. API integrations otherwise reuse the previous Page or the sole granted Page.
+ * Pass `pageId` to select a granted Page for creatives and lead forms. Without it, API integrations reuse the previous Page on a reconnect, or bind the first granted Page on a new connection, even when several Pages were granted.
  *
- * Multiple Pages without a selection return 400 with available Page IDs for API integrations; restart with pageId. Dashboard session logins use the sole current grant automatically, or open the existing Facebook Page picker for several grants, including reconnects. Selection completes the Meta Ads connection.
+ * Every granted Page is listed in metadata.availablePages; change the bound Page with PUT /v1/accounts/{accountId}/facebook-page.
+ *
+ * Only a Page outside the grant fails (a pageId you passed, or the previous Page on a reconnect without pageId), with `error_reason=page_not_granted` and the granted Page IDs in `error_message`.
+ *
+ * Dashboard session logins use the sole current grant automatically, or open the existing Facebook Page picker for several grants, including reconnects. Selection completes the Meta Ads connection.
+ *
+ * Meta requires a business portfolio for business login. A grant with no ad accounts (or without the requested ones) fails with `ad_accounts_not_granted`; create a portfolio (https://www.facebook.com/business/help/1710077379203657) and connect again.
+ *
+ * Do not send `force` with loginMode=business: it is ignored, since every business login runs the reconnect checks.
  *
  * #### Result redirects
  *
@@ -4135,7 +4143,7 @@ export const handleOAuthCallback = <ThrowOnError extends boolean = false>(option
  * - `invalid_field_value`, with `error_reason`:
  * - `no_pages_granted`: no Page ticked
  * - `page_not_granted`: pageId not in the grant
- * - `ad_accounts_not_granted`
+ * - `ad_accounts_not_granted`: no ad account granted, or not the requested ones (often no business portfolio)
  * - `reconnect_mismatch`: the grant shares no ad account with the existing connection
  * - `reconnect_required`, `ads_addon_required`, `payment_required` and the profile gates of GET /v1/connect/{platform}
  * - `invalid_state` with `error_reason=state_expired`: after the 30-minute window
@@ -4146,7 +4154,7 @@ export const handleOAuthCallback = <ThrowOnError extends boolean = false>(option
  *
  * #### Tokens
  *
- * Business login reports metadata.tokenType=system-user in GET /v1/accounts. An absent Meta expires_in leaves tokenExpiresAt absent; no personal-token re-exchange occurs.
+ * Business login reports metadata.tokenType=system-user in GET /v1/accounts. Meta sends no expiry, so tokenExpiresAt is absent, and the token is never refreshed. Meta can still revoke it (code 190, subcode 460, 464 or 465, rarely): listen for account.disconnected.
  *
  * Subsequent classic requests can change the ad-account scope using the business token. force=true (or disconnecting the business connection first) switches the profile to the standard Facebook login; the ads account is then held by the user token.
  *
