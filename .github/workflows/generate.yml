@@ -116,12 +116,8 @@ jobs:
         id: surface
         continue-on-error: true
         run: |
-          CURRENT_VERSION=$(node -p "require('./package.json').version")
-          BASE="v${CURRENT_VERSION}"
-          if ! git rev-parse --verify --quiet "${BASE}^{commit}" > /dev/null; then
-            BASE=HEAD
-          fi
-          npx tsx scripts/detect-removed-exports.ts --base "$BASE"
+          BASE=$(git tag --list 'v*' --sort=-v:refname | head -n1)
+          npx tsx scripts/detect-removed-exports.ts --base "${BASE:-HEAD}"
 
       - name: Check for changes
         id: changes
@@ -151,7 +147,21 @@ jobs:
             BUMP=minor
             echo "::warning::$REMOVED_COUNT public names were removed or renamed; publishing a minor."
           fi
-          NEW_VERSION=$(npm version "$BUMP" --no-git-tag-version)
+          COMMITTED=$(node -p "require('./package.json').version")
+          LATEST_TAG=$(git tag --list 'v*' --sort=-v:refname | head -n1)
+          LATEST=${LATEST_TAG#v}
+          IFS=. read -r MAJOR MINOR PATCH <<< "${LATEST:-$COMMITTED}"
+          if [ "$BUMP" = "minor" ]; then
+            BUMPED="$MAJOR.$((MINOR + 1)).0"
+          else
+            BUMPED="$MAJOR.$MINOR.$((PATCH + 1))"
+          fi
+          RELEASE_VERSION=$BUMPED
+          if [ -n "$LATEST" ]; then
+            RELEASE_VERSION=$(printf '%s\n%s\n' "$COMMITTED" "$BUMPED" | sort -V | tail -n1)
+          fi
+          echo "Committed $COMMITTED, latest tag ${LATEST_TAG:-none}, $BUMP: releasing $RELEASE_VERSION"
+          NEW_VERSION=$(npm version "$RELEASE_VERSION" --no-git-tag-version --allow-same-version)
           echo "new_version=$NEW_VERSION" >> $GITHUB_OUTPUT
 
           # Stage version change
@@ -233,8 +243,12 @@ jobs:
               echo "These public names no longer exist, so this release bumps the minor version:"
               echo
               echo '```'
-              echo "$REMOVED"
+              echo "$REMOVED" | head -n 200
               echo '```'
+              if [ "$REMOVED_COUNT" -gt 200 ]; then
+                echo
+                echo "and $((REMOVED_COUNT - 200)) more"
+              fi
               echo
             fi
             echo '```bash'

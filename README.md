@@ -2147,9 +2147,9 @@ try {
 
 `@zernio/node` follows [Semantic Versioning](https://semver.org) as it applies to 0.x versions:
 
-- **Patch** (`0.3.x`): new methods, namespaces, types and fields from the OpenAPI specs, and bug fixes. Upgrading never removes or renames a public name.
-- **Minor** (`0.x.0`): a release that removes or renames a public name, or changes a documented behaviour (a default timeout, retry rules, an error class). The GitHub release lists the removed names, and [CHANGELOG.md](CHANGELOG.md) explains hand-written changes.
-- npm's default range (`^0.3.0`) takes patches and stops before the next minor, so a breaking release never reaches you without a version change in `package.json`.
+- **Patch** (`0.N.x` to `0.N.x+1`): new methods, namespaces, types and fields from the OpenAPI specs, and bug fixes. Upgrading never removes or renames a public name.
+- **Minor** (`0.N.x` to `0.N+1.0`): a release that removes or renames a public name, or changes a documented behaviour (a default timeout, retry rules, an error class). The GitHub release lists the removed names, and [CHANGELOG.md](CHANGELOG.md) explains hand-written changes.
+- npm's default caret range takes patches and stops before the next minor (`^0.4.0` accepts `0.4.x` and stops before `0.5.0`), so a breaking release never reaches you without a version change in `package.json`.
 
 The public surface is what the package root exports: the `Zernio` client and its v1 namespaces and methods (`zernio.<namespace>.<method>`), the v2 namespaces and methods (`zernio.v2.<namespace>.<method>`, `zernio.v2.waitForJob`), the error classes, the option types, and the generated types (top-level for v1, `V2.*` for v2). Deep imports (`@zernio/node/dist/...`, `_shims`) are internal.
 
