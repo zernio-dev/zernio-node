@@ -3503,6 +3503,78 @@ export type HubSpotContactProperty = {
     }>;
 };
 
+export type AudienceSync = {
+    id: string;
+    /**
+     * The LeadConnector contact tag, lowercased. Contacts with it are kept in the audiences.
+     */
+    tag: string;
+    /**
+     * syncing until its first run, ready after a run the audiences took, error after one that failed (lastError says why, and it is retried).
+     */
+    status: 'syncing' | 'ready' | 'error';
+    /**
+     * The contacts with the tag that Zernio uploaded.
+     */
+    memberCount: number;
+    lastError: string | null;
+    /**
+     * The customer list audiences the sync keeps filled, one per ad account.
+     */
+    audiences: Array<{
+        name: string;
+        /**
+         * The ads platform of the audience, such as metaads or redditads; unknown once the audience was deleted.
+         */
+        platform: string;
+        adAccountId: string | null;
+        /**
+         * Why the last upload to this audience failed, if it did.
+         */
+        error: string | null;
+    }>;
+};
+
+export type CreatedAudienceSync = {
+    id: string;
+    /**
+     * The LeadConnector contact tag, lowercased. Contacts with it are kept in the audiences.
+     */
+    tag: string;
+    /**
+     * syncing until its first run, ready after a run the audiences took, error after one that failed (lastError says why, and it is retried).
+     */
+    status: 'syncing' | 'ready' | 'error';
+    /**
+     * The contacts with the tag that Zernio uploaded.
+     */
+    memberCount: number;
+    lastError: string | null;
+    /**
+     * The customer list audiences the sync keeps filled, one per ad account.
+     */
+    audiences: Array<{
+        name: string;
+        /**
+         * The ads platform of the audience, such as metaads or redditads; unknown once the audience was deleted.
+         */
+        platform: string;
+        adAccountId: string | null;
+        /**
+         * Why the last upload to this audience failed, if it did.
+         */
+        error: string | null;
+    }>;
+    /**
+     * The ad accounts that refused the audience, as "name · ad account id". The sync runs on the others.
+     */
+    failedTargets: Array<string>;
+};
+
+export type AccountContactTag = {
+    name: string;
+};
+
 export type MessagingProfile = {
     platform: 'facebook' | 'instagram' | 'telegram';
     menu?: Array<{
@@ -39810,6 +39882,487 @@ export type GetHubSpotContactPropertiesResponses = {
 };
 
 export type GetHubSpotContactPropertiesResponse = GetHubSpotContactPropertiesResponses[keyof GetHubSpotContactPropertiesResponses];
+
+export type ListAudienceSyncsData = {
+    body?: never;
+    path: {
+        accountId: string;
+    };
+    query?: {
+        /**
+         * Rows per page, 1 to 100. Defaults to 50.
+         */
+        limit?: number;
+        /**
+         * pagination.nextCursor of the previous page, sent with the same query.
+         */
+        cursor?: string;
+    };
+    url: '/accounts/{accountId}/audience-syncs';
+};
+
+export type ListAudienceSyncsErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`, `unsupported_filter_combination`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `account_not_found`, `platform_api_error`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type ListAudienceSyncsError = ListAudienceSyncsErrors[keyof ListAudienceSyncsErrors];
+
+export type ListAudienceSyncsResponses = {
+    /**
+     * Success
+     */
+    200: {
+        data: Array<AudienceSync>;
+        pagination: {
+            /**
+             * Send it as cursor, with the same query, to read the next page; null on the last page. To go back, send again a cursor received earlier: it reads from that point. Cursors do not expire, except where the list says so (changedSince) and where a list relays a platform cursor the platform expires.
+             */
+            nextCursor: string | null;
+            hasMore: boolean;
+        };
+    };
+};
+
+export type ListAudienceSyncsResponse = ListAudienceSyncsResponses[keyof ListAudienceSyncsResponses];
+
+export type CreateAudienceSyncData = {
+    body: {
+        /**
+         * The LeadConnector contact tag to sync. It is matched lowercased.
+         */
+        tag: string;
+        targets: Array<{
+            /**
+             * A Meta (metaads) or Reddit (redditads) ads connection on the same profile.
+             */
+            accountId: string;
+            /**
+             * One of the selected ad accounts of that connection (GET /accounts/{accountId}/ad-accounts?selectedOnly=true), where the audience is created.
+             */
+            adAccountId: string;
+        }>;
+        /**
+         * The name of each audience. Default: "CRM tag: <tag>".
+         */
+        audienceName?: string;
+    };
+    headers: {
+        'idempotency-key': string;
+    };
+    path: {
+        accountId: string;
+    };
+    query?: never;
+    url: '/accounts/{accountId}/audience-syncs';
+};
+
+export type CreateAudienceSyncErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `custom_audience_terms_not_accepted`, `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `account_not_found`, `audience_not_found`, `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `ambiguous_account`, `idempotency_conflict`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_field_value`, `linked_account_required`, `platform_api_error`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `feature_not_available`, `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type CreateAudienceSyncError = CreateAudienceSyncErrors[keyof CreateAudienceSyncErrors];
+
+export type CreateAudienceSyncResponses = {
+    /**
+     * Success
+     */
+    201: CreatedAudienceSync;
+};
+
+export type CreateAudienceSyncResponse = CreateAudienceSyncResponses[keyof CreateAudienceSyncResponses];
+
+export type DeleteAudienceSyncData = {
+    body?: never;
+    path: {
+        accountId: string;
+        syncId: string;
+    };
+    query?: never;
+    url: '/accounts/{accountId}/audience-syncs/{syncId}';
+};
+
+export type DeleteAudienceSyncErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `account_not_found`, `audience_sync_not_found`, `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type DeleteAudienceSyncError = DeleteAudienceSyncErrors[keyof DeleteAudienceSyncErrors];
+
+export type DeleteAudienceSyncResponses = {
+    /**
+     * No content
+     */
+    204: void;
+};
+
+export type DeleteAudienceSyncResponse = DeleteAudienceSyncResponses[keyof DeleteAudienceSyncResponses];
+
+export type GetAudienceSyncData = {
+    body?: never;
+    path: {
+        accountId: string;
+        syncId: string;
+    };
+    query?: never;
+    url: '/accounts/{accountId}/audience-syncs/{syncId}';
+};
+
+export type GetAudienceSyncErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `account_not_found`, `audience_sync_not_found`, `platform_api_error`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type GetAudienceSyncError = GetAudienceSyncErrors[keyof GetAudienceSyncErrors];
+
+export type GetAudienceSyncResponses = {
+    /**
+     * Success
+     */
+    200: AudienceSync;
+};
+
+export type GetAudienceSyncResponse = GetAudienceSyncResponses[keyof GetAudienceSyncResponses];
+
+export type ListAccountContactTagsData = {
+    body?: never;
+    path: {
+        accountId: string;
+    };
+    query?: never;
+    url: '/accounts/{accountId}/contact-tags';
+};
+
+export type ListAccountContactTagsErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `account_not_found`, `platform_api_error`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `feature_not_available`, `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type ListAccountContactTagsError = ListAccountContactTagsErrors[keyof ListAccountContactTagsErrors];
+
+export type ListAccountContactTagsResponses = {
+    /**
+     * Success
+     */
+    200: {
+        data: Array<AccountContactTag>;
+    };
+};
+
+export type ListAccountContactTagsResponse = ListAccountContactTagsResponses[keyof ListAccountContactTagsResponses];
 
 export type GetMessagingProfileData = {
     body?: never;
