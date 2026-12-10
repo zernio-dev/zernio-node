@@ -9273,6 +9273,14 @@ export type CampaignListItem = {
         video6SecWatchedActions: number;
         video6SecFocusedViews: number;
         costPerThruplay: number;
+        /**
+         * Follows the ad brought: Facebook Page likes (actions like) plus TikTok profile follows (actions follow). Instagram profile follows are not counted: Meta's insights report none. null on Instagram and the other networks.
+         */
+        follows: number | null;
+        /**
+         * spend divided by follows, to 4 decimals like costPerAction. null without follows.
+         */
+        costPerFollow: number | null;
     };
     /**
      * Spend and delivery over fromDate to toDate, money in the ad account currency.
@@ -9337,6 +9345,14 @@ export type CampaignListItem = {
         video6SecWatchedActions: number;
         video6SecFocusedViews: number;
         costPerThruplay: number;
+        /**
+         * Follows the ad brought: Facebook Page likes (actions like) plus TikTok profile follows (actions follow). Instagram profile follows are not counted: Meta's insights report none. null on Instagram and the other networks.
+         */
+        follows: number | null;
+        /**
+         * spend divided by follows, to 4 decimals like costPerAction. null without follows.
+         */
+        costPerFollow: number | null;
     };
     /**
      * With granularity=day: one point per day.
@@ -9405,6 +9421,14 @@ export type CampaignListItem = {
         qualityRanking?: string;
         engagementRateRanking?: string;
         conversionRateRanking?: string;
+        /**
+         * Follows the ad brought: Facebook Page likes (actions like) plus TikTok profile follows (actions follow). Instagram profile follows are not counted: Meta's insights report none. null on Instagram and the other networks.
+         */
+        follows: number | null;
+        /**
+         * spend divided by follows, to 4 decimals like costPerAction. null without follows.
+         */
+        costPerFollow: number | null;
     }>;
     /**
      * With include=adSets or include=ads.
@@ -9481,6 +9505,14 @@ export type CampaignListItem = {
             video6SecWatchedActions: number;
             video6SecFocusedViews: number;
             costPerThruplay: number;
+            /**
+             * Follows the ad brought: Facebook Page likes (actions like) plus TikTok profile follows (actions follow). Instagram profile follows are not counted: Meta's insights report none. null on Instagram and the other networks.
+             */
+            follows: number | null;
+            /**
+             * spend divided by follows, to 4 decimals like costPerAction. null without follows.
+             */
+            costPerFollow: number | null;
         };
         /**
          * Spend and delivery over fromDate to toDate, money in the ad account currency.
@@ -9545,6 +9577,14 @@ export type CampaignListItem = {
             video6SecWatchedActions: number;
             video6SecFocusedViews: number;
             costPerThruplay: number;
+            /**
+             * Follows the ad brought: Facebook Page likes (actions like) plus TikTok profile follows (actions follow). Instagram profile follows are not counted: Meta's insights report none. null on Instagram and the other networks.
+             */
+            follows: number | null;
+            /**
+             * spend divided by follows, to 4 decimals like costPerAction. null without follows.
+             */
+            costPerFollow: number | null;
         };
         /**
          * With granularity=day: one point per day.
@@ -9613,6 +9653,14 @@ export type CampaignListItem = {
             qualityRanking?: string;
             engagementRateRanking?: string;
             conversionRateRanking?: string;
+            /**
+             * Follows the ad brought: Facebook Page likes (actions like) plus TikTok profile follows (actions follow). Instagram profile follows are not counted: Meta's insights report none. null on Instagram and the other networks.
+             */
+            follows: number | null;
+            /**
+             * spend divided by follows, to 4 decimals like costPerAction. null without follows.
+             */
+            costPerFollow: number | null;
         }>;
         /**
          * With include=ads: up to 100 ads per ad set, highest spend first.
@@ -9693,6 +9741,14 @@ export type CampaignListItem = {
                 video6SecWatchedActions: number;
                 video6SecFocusedViews: number;
                 costPerThruplay: number;
+                /**
+                 * Follows the ad brought: Facebook Page likes (actions like) plus TikTok profile follows (actions follow). Instagram profile follows are not counted: Meta's insights report none. null on Instagram and the other networks.
+                 */
+                follows: number | null;
+                /**
+                 * spend divided by follows, to 4 decimals like costPerAction. null without follows.
+                 */
+                costPerFollow: number | null;
             };
             /**
              * Spend and delivery over fromDate to toDate, money in the ad account currency.
@@ -9757,6 +9813,14 @@ export type CampaignListItem = {
                 video6SecWatchedActions: number;
                 video6SecFocusedViews: number;
                 costPerThruplay: number;
+                /**
+                 * Follows the ad brought: Facebook Page likes (actions like) plus TikTok profile follows (actions follow). Instagram profile follows are not counted: Meta's insights report none. null on Instagram and the other networks.
+                 */
+                follows: number | null;
+                /**
+                 * spend divided by follows, to 4 decimals like costPerAction. null without follows.
+                 */
+                costPerFollow: number | null;
             };
             /**
              * With granularity=day: one point per day.
@@ -9825,6 +9889,14 @@ export type CampaignListItem = {
                 qualityRanking?: string;
                 engagementRateRanking?: string;
                 conversionRateRanking?: string;
+                /**
+                 * Follows the ad brought: Facebook Page likes (actions like) plus TikTok profile follows (actions follow). Instagram profile follows are not counted: Meta's insights report none. null on Instagram and the other networks.
+                 */
+                follows: number | null;
+                /**
+                 * spend divided by follows, to 4 decimals like costPerAction. null without follows.
+                 */
+                costPerFollow: number | null;
             }>;
             [key: string]: unknown | string | (string | null) | (string | null) | (string | null) | {} | {
                 spend: number;
@@ -9886,6 +9958,14 @@ export type CampaignListItem = {
                 video6SecWatchedActions: number;
                 video6SecFocusedViews: number;
                 costPerThruplay: number;
+                /**
+                 * Follows the ad brought: Facebook Page likes (actions like) plus TikTok profile follows (actions follow). Instagram profile follows are not counted: Meta's insights report none. null on Instagram and the other networks.
+                 */
+                follows: number | null;
+                /**
+                 * spend divided by follows, to 4 decimals like costPerAction. null without follows.
+                 */
+                costPerFollow: number | null;
             } | {
                 spend: number;
                 impressions: number;
@@ -9946,6 +10026,14 @@ export type CampaignListItem = {
                 video6SecWatchedActions: number;
                 video6SecFocusedViews: number;
                 costPerThruplay: number;
+                /**
+                 * Follows the ad brought: Facebook Page likes (actions like) plus TikTok profile follows (actions follow). Instagram profile follows are not counted: Meta's insights report none. null on Instagram and the other networks.
+                 */
+                follows: number | null;
+                /**
+                 * spend divided by follows, to 4 decimals like costPerAction. null without follows.
+                 */
+                costPerFollow: number | null;
             } | Array<{
                 spend: number;
                 impressions: number;
@@ -10010,6 +10098,14 @@ export type CampaignListItem = {
                 qualityRanking?: string;
                 engagementRateRanking?: string;
                 conversionRateRanking?: string;
+                /**
+                 * Follows the ad brought: Facebook Page likes (actions like) plus TikTok profile follows (actions follow). Instagram profile follows are not counted: Meta's insights report none. null on Instagram and the other networks.
+                 */
+                follows: number | null;
+                /**
+                 * spend divided by follows, to 4 decimals like costPerAction. null without follows.
+                 */
+                costPerFollow: number | null;
             }> | undefined;
         }>;
         [key: string]: unknown | (string | null) | string | number | {
@@ -10072,6 +10168,14 @@ export type CampaignListItem = {
             video6SecWatchedActions: number;
             video6SecFocusedViews: number;
             costPerThruplay: number;
+            /**
+             * Follows the ad brought: Facebook Page likes (actions like) plus TikTok profile follows (actions follow). Instagram profile follows are not counted: Meta's insights report none. null on Instagram and the other networks.
+             */
+            follows: number | null;
+            /**
+             * spend divided by follows, to 4 decimals like costPerAction. null without follows.
+             */
+            costPerFollow: number | null;
         } | {
             spend: number;
             impressions: number;
@@ -10132,6 +10236,14 @@ export type CampaignListItem = {
             video6SecWatchedActions: number;
             video6SecFocusedViews: number;
             costPerThruplay: number;
+            /**
+             * Follows the ad brought: Facebook Page likes (actions like) plus TikTok profile follows (actions follow). Instagram profile follows are not counted: Meta's insights report none. null on Instagram and the other networks.
+             */
+            follows: number | null;
+            /**
+             * spend divided by follows, to 4 decimals like costPerAction. null without follows.
+             */
+            costPerFollow: number | null;
         } | Array<{
             spend: number;
             impressions: number;
@@ -10196,6 +10308,14 @@ export type CampaignListItem = {
             qualityRanking?: string;
             engagementRateRanking?: string;
             conversionRateRanking?: string;
+            /**
+             * Follows the ad brought: Facebook Page likes (actions like) plus TikTok profile follows (actions follow). Instagram profile follows are not counted: Meta's insights report none. null on Instagram and the other networks.
+             */
+            follows: number | null;
+            /**
+             * spend divided by follows, to 4 decimals like costPerAction. null without follows.
+             */
+            costPerFollow: number | null;
         }> | Array<{
             id: string;
             name: string;
@@ -10272,6 +10392,14 @@ export type CampaignListItem = {
                 video6SecWatchedActions: number;
                 video6SecFocusedViews: number;
                 costPerThruplay: number;
+                /**
+                 * Follows the ad brought: Facebook Page likes (actions like) plus TikTok profile follows (actions follow). Instagram profile follows are not counted: Meta's insights report none. null on Instagram and the other networks.
+                 */
+                follows: number | null;
+                /**
+                 * spend divided by follows, to 4 decimals like costPerAction. null without follows.
+                 */
+                costPerFollow: number | null;
             };
             /**
              * Spend and delivery over fromDate to toDate, money in the ad account currency.
@@ -10336,6 +10464,14 @@ export type CampaignListItem = {
                 video6SecWatchedActions: number;
                 video6SecFocusedViews: number;
                 costPerThruplay: number;
+                /**
+                 * Follows the ad brought: Facebook Page likes (actions like) plus TikTok profile follows (actions follow). Instagram profile follows are not counted: Meta's insights report none. null on Instagram and the other networks.
+                 */
+                follows: number | null;
+                /**
+                 * spend divided by follows, to 4 decimals like costPerAction. null without follows.
+                 */
+                costPerFollow: number | null;
             };
             /**
              * With granularity=day: one point per day.
@@ -10404,6 +10540,14 @@ export type CampaignListItem = {
                 qualityRanking?: string;
                 engagementRateRanking?: string;
                 conversionRateRanking?: string;
+                /**
+                 * Follows the ad brought: Facebook Page likes (actions like) plus TikTok profile follows (actions follow). Instagram profile follows are not counted: Meta's insights report none. null on Instagram and the other networks.
+                 */
+                follows: number | null;
+                /**
+                 * spend divided by follows, to 4 decimals like costPerAction. null without follows.
+                 */
+                costPerFollow: number | null;
             }>;
             [key: string]: unknown | string | (string | null) | (string | null) | (string | null) | {} | {
                 spend: number;
@@ -10465,6 +10609,14 @@ export type CampaignListItem = {
                 video6SecWatchedActions: number;
                 video6SecFocusedViews: number;
                 costPerThruplay: number;
+                /**
+                 * Follows the ad brought: Facebook Page likes (actions like) plus TikTok profile follows (actions follow). Instagram profile follows are not counted: Meta's insights report none. null on Instagram and the other networks.
+                 */
+                follows: number | null;
+                /**
+                 * spend divided by follows, to 4 decimals like costPerAction. null without follows.
+                 */
+                costPerFollow: number | null;
             } | {
                 spend: number;
                 impressions: number;
@@ -10525,6 +10677,14 @@ export type CampaignListItem = {
                 video6SecWatchedActions: number;
                 video6SecFocusedViews: number;
                 costPerThruplay: number;
+                /**
+                 * Follows the ad brought: Facebook Page likes (actions like) plus TikTok profile follows (actions follow). Instagram profile follows are not counted: Meta's insights report none. null on Instagram and the other networks.
+                 */
+                follows: number | null;
+                /**
+                 * spend divided by follows, to 4 decimals like costPerAction. null without follows.
+                 */
+                costPerFollow: number | null;
             } | Array<{
                 spend: number;
                 impressions: number;
@@ -10589,6 +10749,14 @@ export type CampaignListItem = {
                 qualityRanking?: string;
                 engagementRateRanking?: string;
                 conversionRateRanking?: string;
+                /**
+                 * Follows the ad brought: Facebook Page likes (actions like) plus TikTok profile follows (actions follow). Instagram profile follows are not counted: Meta's insights report none. null on Instagram and the other networks.
+                 */
+                follows: number | null;
+                /**
+                 * spend divided by follows, to 4 decimals like costPerAction. null without follows.
+                 */
+                costPerFollow: number | null;
             }> | undefined;
         }> | undefined;
     }>;
@@ -10652,6 +10820,14 @@ export type CampaignListItem = {
         video6SecWatchedActions: number;
         video6SecFocusedViews: number;
         costPerThruplay: number;
+        /**
+         * Follows the ad brought: Facebook Page likes (actions like) plus TikTok profile follows (actions follow). Instagram profile follows are not counted: Meta's insights report none. null on Instagram and the other networks.
+         */
+        follows: number | null;
+        /**
+         * spend divided by follows, to 4 decimals like costPerAction. null without follows.
+         */
+        costPerFollow: number | null;
     } | {
         spend: number;
         impressions: number;
@@ -10712,6 +10888,14 @@ export type CampaignListItem = {
         video6SecWatchedActions: number;
         video6SecFocusedViews: number;
         costPerThruplay: number;
+        /**
+         * Follows the ad brought: Facebook Page likes (actions like) plus TikTok profile follows (actions follow). Instagram profile follows are not counted: Meta's insights report none. null on Instagram and the other networks.
+         */
+        follows: number | null;
+        /**
+         * spend divided by follows, to 4 decimals like costPerAction. null without follows.
+         */
+        costPerFollow: number | null;
     } | Array<{
         spend: number;
         impressions: number;
@@ -10776,6 +10960,14 @@ export type CampaignListItem = {
         qualityRanking?: string;
         engagementRateRanking?: string;
         conversionRateRanking?: string;
+        /**
+         * Follows the ad brought: Facebook Page likes (actions like) plus TikTok profile follows (actions follow). Instagram profile follows are not counted: Meta's insights report none. null on Instagram and the other networks.
+         */
+        follows: number | null;
+        /**
+         * spend divided by follows, to 4 decimals like costPerAction. null without follows.
+         */
+        costPerFollow: number | null;
     }> | Array<{
         /**
          * The Zernio ad set id that GET /ad-sets/{adSetId} takes. Null when Zernio stores the ads of this ad set but no ad set row for them.
@@ -10848,6 +11040,14 @@ export type CampaignListItem = {
             video6SecWatchedActions: number;
             video6SecFocusedViews: number;
             costPerThruplay: number;
+            /**
+             * Follows the ad brought: Facebook Page likes (actions like) plus TikTok profile follows (actions follow). Instagram profile follows are not counted: Meta's insights report none. null on Instagram and the other networks.
+             */
+            follows: number | null;
+            /**
+             * spend divided by follows, to 4 decimals like costPerAction. null without follows.
+             */
+            costPerFollow: number | null;
         };
         /**
          * Spend and delivery over fromDate to toDate, money in the ad account currency.
@@ -10912,6 +11112,14 @@ export type CampaignListItem = {
             video6SecWatchedActions: number;
             video6SecFocusedViews: number;
             costPerThruplay: number;
+            /**
+             * Follows the ad brought: Facebook Page likes (actions like) plus TikTok profile follows (actions follow). Instagram profile follows are not counted: Meta's insights report none. null on Instagram and the other networks.
+             */
+            follows: number | null;
+            /**
+             * spend divided by follows, to 4 decimals like costPerAction. null without follows.
+             */
+            costPerFollow: number | null;
         };
         /**
          * With granularity=day: one point per day.
@@ -10980,6 +11188,14 @@ export type CampaignListItem = {
             qualityRanking?: string;
             engagementRateRanking?: string;
             conversionRateRanking?: string;
+            /**
+             * Follows the ad brought: Facebook Page likes (actions like) plus TikTok profile follows (actions follow). Instagram profile follows are not counted: Meta's insights report none. null on Instagram and the other networks.
+             */
+            follows: number | null;
+            /**
+             * spend divided by follows, to 4 decimals like costPerAction. null without follows.
+             */
+            costPerFollow: number | null;
         }>;
         /**
          * With include=ads: up to 100 ads per ad set, highest spend first.
@@ -11060,6 +11276,14 @@ export type CampaignListItem = {
                 video6SecWatchedActions: number;
                 video6SecFocusedViews: number;
                 costPerThruplay: number;
+                /**
+                 * Follows the ad brought: Facebook Page likes (actions like) plus TikTok profile follows (actions follow). Instagram profile follows are not counted: Meta's insights report none. null on Instagram and the other networks.
+                 */
+                follows: number | null;
+                /**
+                 * spend divided by follows, to 4 decimals like costPerAction. null without follows.
+                 */
+                costPerFollow: number | null;
             };
             /**
              * Spend and delivery over fromDate to toDate, money in the ad account currency.
@@ -11124,6 +11348,14 @@ export type CampaignListItem = {
                 video6SecWatchedActions: number;
                 video6SecFocusedViews: number;
                 costPerThruplay: number;
+                /**
+                 * Follows the ad brought: Facebook Page likes (actions like) plus TikTok profile follows (actions follow). Instagram profile follows are not counted: Meta's insights report none. null on Instagram and the other networks.
+                 */
+                follows: number | null;
+                /**
+                 * spend divided by follows, to 4 decimals like costPerAction. null without follows.
+                 */
+                costPerFollow: number | null;
             };
             /**
              * With granularity=day: one point per day.
@@ -11192,6 +11424,14 @@ export type CampaignListItem = {
                 qualityRanking?: string;
                 engagementRateRanking?: string;
                 conversionRateRanking?: string;
+                /**
+                 * Follows the ad brought: Facebook Page likes (actions like) plus TikTok profile follows (actions follow). Instagram profile follows are not counted: Meta's insights report none. null on Instagram and the other networks.
+                 */
+                follows: number | null;
+                /**
+                 * spend divided by follows, to 4 decimals like costPerAction. null without follows.
+                 */
+                costPerFollow: number | null;
             }>;
             [key: string]: unknown | string | (string | null) | (string | null) | (string | null) | {} | {
                 spend: number;
@@ -11253,6 +11493,14 @@ export type CampaignListItem = {
                 video6SecWatchedActions: number;
                 video6SecFocusedViews: number;
                 costPerThruplay: number;
+                /**
+                 * Follows the ad brought: Facebook Page likes (actions like) plus TikTok profile follows (actions follow). Instagram profile follows are not counted: Meta's insights report none. null on Instagram and the other networks.
+                 */
+                follows: number | null;
+                /**
+                 * spend divided by follows, to 4 decimals like costPerAction. null without follows.
+                 */
+                costPerFollow: number | null;
             } | {
                 spend: number;
                 impressions: number;
@@ -11313,6 +11561,14 @@ export type CampaignListItem = {
                 video6SecWatchedActions: number;
                 video6SecFocusedViews: number;
                 costPerThruplay: number;
+                /**
+                 * Follows the ad brought: Facebook Page likes (actions like) plus TikTok profile follows (actions follow). Instagram profile follows are not counted: Meta's insights report none. null on Instagram and the other networks.
+                 */
+                follows: number | null;
+                /**
+                 * spend divided by follows, to 4 decimals like costPerAction. null without follows.
+                 */
+                costPerFollow: number | null;
             } | Array<{
                 spend: number;
                 impressions: number;
@@ -11377,6 +11633,14 @@ export type CampaignListItem = {
                 qualityRanking?: string;
                 engagementRateRanking?: string;
                 conversionRateRanking?: string;
+                /**
+                 * Follows the ad brought: Facebook Page likes (actions like) plus TikTok profile follows (actions follow). Instagram profile follows are not counted: Meta's insights report none. null on Instagram and the other networks.
+                 */
+                follows: number | null;
+                /**
+                 * spend divided by follows, to 4 decimals like costPerAction. null without follows.
+                 */
+                costPerFollow: number | null;
             }> | undefined;
         }>;
         [key: string]: unknown | (string | null) | string | number | {
@@ -11439,6 +11703,14 @@ export type CampaignListItem = {
             video6SecWatchedActions: number;
             video6SecFocusedViews: number;
             costPerThruplay: number;
+            /**
+             * Follows the ad brought: Facebook Page likes (actions like) plus TikTok profile follows (actions follow). Instagram profile follows are not counted: Meta's insights report none. null on Instagram and the other networks.
+             */
+            follows: number | null;
+            /**
+             * spend divided by follows, to 4 decimals like costPerAction. null without follows.
+             */
+            costPerFollow: number | null;
         } | {
             spend: number;
             impressions: number;
@@ -11499,6 +11771,14 @@ export type CampaignListItem = {
             video6SecWatchedActions: number;
             video6SecFocusedViews: number;
             costPerThruplay: number;
+            /**
+             * Follows the ad brought: Facebook Page likes (actions like) plus TikTok profile follows (actions follow). Instagram profile follows are not counted: Meta's insights report none. null on Instagram and the other networks.
+             */
+            follows: number | null;
+            /**
+             * spend divided by follows, to 4 decimals like costPerAction. null without follows.
+             */
+            costPerFollow: number | null;
         } | Array<{
             spend: number;
             impressions: number;
@@ -11563,6 +11843,14 @@ export type CampaignListItem = {
             qualityRanking?: string;
             engagementRateRanking?: string;
             conversionRateRanking?: string;
+            /**
+             * Follows the ad brought: Facebook Page likes (actions like) plus TikTok profile follows (actions follow). Instagram profile follows are not counted: Meta's insights report none. null on Instagram and the other networks.
+             */
+            follows: number | null;
+            /**
+             * spend divided by follows, to 4 decimals like costPerAction. null without follows.
+             */
+            costPerFollow: number | null;
         }> | Array<{
             id: string;
             name: string;
@@ -11639,6 +11927,14 @@ export type CampaignListItem = {
                 video6SecWatchedActions: number;
                 video6SecFocusedViews: number;
                 costPerThruplay: number;
+                /**
+                 * Follows the ad brought: Facebook Page likes (actions like) plus TikTok profile follows (actions follow). Instagram profile follows are not counted: Meta's insights report none. null on Instagram and the other networks.
+                 */
+                follows: number | null;
+                /**
+                 * spend divided by follows, to 4 decimals like costPerAction. null without follows.
+                 */
+                costPerFollow: number | null;
             };
             /**
              * Spend and delivery over fromDate to toDate, money in the ad account currency.
@@ -11703,6 +11999,14 @@ export type CampaignListItem = {
                 video6SecWatchedActions: number;
                 video6SecFocusedViews: number;
                 costPerThruplay: number;
+                /**
+                 * Follows the ad brought: Facebook Page likes (actions like) plus TikTok profile follows (actions follow). Instagram profile follows are not counted: Meta's insights report none. null on Instagram and the other networks.
+                 */
+                follows: number | null;
+                /**
+                 * spend divided by follows, to 4 decimals like costPerAction. null without follows.
+                 */
+                costPerFollow: number | null;
             };
             /**
              * With granularity=day: one point per day.
@@ -11771,6 +12075,14 @@ export type CampaignListItem = {
                 qualityRanking?: string;
                 engagementRateRanking?: string;
                 conversionRateRanking?: string;
+                /**
+                 * Follows the ad brought: Facebook Page likes (actions like) plus TikTok profile follows (actions follow). Instagram profile follows are not counted: Meta's insights report none. null on Instagram and the other networks.
+                 */
+                follows: number | null;
+                /**
+                 * spend divided by follows, to 4 decimals like costPerAction. null without follows.
+                 */
+                costPerFollow: number | null;
             }>;
             [key: string]: unknown | string | (string | null) | (string | null) | (string | null) | {} | {
                 spend: number;
@@ -11832,6 +12144,14 @@ export type CampaignListItem = {
                 video6SecWatchedActions: number;
                 video6SecFocusedViews: number;
                 costPerThruplay: number;
+                /**
+                 * Follows the ad brought: Facebook Page likes (actions like) plus TikTok profile follows (actions follow). Instagram profile follows are not counted: Meta's insights report none. null on Instagram and the other networks.
+                 */
+                follows: number | null;
+                /**
+                 * spend divided by follows, to 4 decimals like costPerAction. null without follows.
+                 */
+                costPerFollow: number | null;
             } | {
                 spend: number;
                 impressions: number;
@@ -11892,6 +12212,14 @@ export type CampaignListItem = {
                 video6SecWatchedActions: number;
                 video6SecFocusedViews: number;
                 costPerThruplay: number;
+                /**
+                 * Follows the ad brought: Facebook Page likes (actions like) plus TikTok profile follows (actions follow). Instagram profile follows are not counted: Meta's insights report none. null on Instagram and the other networks.
+                 */
+                follows: number | null;
+                /**
+                 * spend divided by follows, to 4 decimals like costPerAction. null without follows.
+                 */
+                costPerFollow: number | null;
             } | Array<{
                 spend: number;
                 impressions: number;
@@ -11956,6 +12284,14 @@ export type CampaignListItem = {
                 qualityRanking?: string;
                 engagementRateRanking?: string;
                 conversionRateRanking?: string;
+                /**
+                 * Follows the ad brought: Facebook Page likes (actions like) plus TikTok profile follows (actions follow). Instagram profile follows are not counted: Meta's insights report none. null on Instagram and the other networks.
+                 */
+                follows: number | null;
+                /**
+                 * spend divided by follows, to 4 decimals like costPerAction. null without follows.
+                 */
+                costPerFollow: number | null;
             }> | undefined;
         }> | undefined;
     }> | undefined;
@@ -76907,6 +77243,14 @@ export type GetAdMetricsResponses = {
                  * Reading one ad: average watch time times plays, summed over the days.
                  */
                 videoTotalWatchTime?: number;
+                /**
+                 * Follows the ad brought: Facebook Page likes (actions like) plus TikTok profile follows (actions follow). Instagram profile follows are not counted: Meta's insights report none. null on Instagram and the other networks.
+                 */
+                follows: number | null;
+                /**
+                 * spend divided by follows, to 4 decimals like costPerAction. null without follows.
+                 */
+                costPerFollow: number | null;
             };
             /**
              * With granularity=day: one point per day.
@@ -76975,6 +77319,14 @@ export type GetAdMetricsResponses = {
                 qualityRanking?: string;
                 engagementRateRanking?: string;
                 conversionRateRanking?: string;
+                /**
+                 * Follows the ad brought: Facebook Page likes (actions like) plus TikTok profile follows (actions follow). Instagram profile follows are not counted: Meta's insights report none. null on Instagram and the other networks.
+                 */
+                follows: number | null;
+                /**
+                 * spend divided by follows, to 4 decimals like costPerAction. null without follows.
+                 */
+                costPerFollow: number | null;
             }>;
             /**
              * With breakdowns: read live from the platform.
@@ -77223,6 +77575,14 @@ export type GetCampaignMetricsResponses = {
                  * LinkedIn Lead Gen Form submissions: actions lead_gen. null on other networks.
                  */
                 oneClickLeads?: number | null;
+                /**
+                 * Follows the ad brought: Facebook Page likes (actions like) plus TikTok profile follows (actions follow). Instagram profile follows are not counted: Meta's insights report none. null on Instagram and the other networks.
+                 */
+                follows?: number | null;
+                /**
+                 * spend divided by follows, to 4 decimals like costPerAction. null without follows.
+                 */
+                costPerFollow?: number | null;
             };
             /**
              * With granularity=day: one point per day with delivery.
@@ -77295,6 +77655,14 @@ export type GetCampaignMetricsResponses = {
                  * LinkedIn Lead Gen Form submissions: actions lead_gen. null on other networks.
                  */
                 oneClickLeads?: number | null;
+                /**
+                 * Follows the ad brought: Facebook Page likes (actions like) plus TikTok profile follows (actions follow). Instagram profile follows are not counted: Meta's insights report none. null on Instagram and the other networks.
+                 */
+                follows?: number | null;
+                /**
+                 * spend divided by follows, to 4 decimals like costPerAction. null without follows.
+                 */
+                costPerFollow?: number | null;
                 date: string;
             }>;
             /**
@@ -77547,6 +77915,14 @@ export type GetAdSetMetricsResponses = {
                  * LinkedIn Lead Gen Form submissions: actions lead_gen. null on other networks.
                  */
                 oneClickLeads?: number | null;
+                /**
+                 * Follows the ad brought: Facebook Page likes (actions like) plus TikTok profile follows (actions follow). Instagram profile follows are not counted: Meta's insights report none. null on Instagram and the other networks.
+                 */
+                follows?: number | null;
+                /**
+                 * spend divided by follows, to 4 decimals like costPerAction. null without follows.
+                 */
+                costPerFollow?: number | null;
             };
             /**
              * With granularity=day: one point per day with delivery.
@@ -77619,6 +77995,14 @@ export type GetAdSetMetricsResponses = {
                  * LinkedIn Lead Gen Form submissions: actions lead_gen. null on other networks.
                  */
                 oneClickLeads?: number | null;
+                /**
+                 * Follows the ad brought: Facebook Page likes (actions like) plus TikTok profile follows (actions follow). Instagram profile follows are not counted: Meta's insights report none. null on Instagram and the other networks.
+                 */
+                follows?: number | null;
+                /**
+                 * spend divided by follows, to 4 decimals like costPerAction. null without follows.
+                 */
+                costPerFollow?: number | null;
                 date: string;
             }>;
             /**

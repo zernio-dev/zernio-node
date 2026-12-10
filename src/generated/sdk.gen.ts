@@ -13332,6 +13332,9 @@ export const getWhatsAppPricingAnalytics = <ThrowOnError extends boolean = false
  * backfills the mirror from Meta's full list). Constant-time regardless
  * of blocklist size.
  *
+ * While the mirror is still being copied from Meta, the call answers 503
+ * with Retry-After instead of a non-definitive answer.
+ *
  */
 export const getWhatsAppBlockStatus = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<GetWhatsAppBlockStatusData, ThrowOnError>) => {
     return (options?.client ?? client).get<GetWhatsAppBlockStatusResponse, GetWhatsAppBlockStatusError, ThrowOnError>({
