@@ -24581,6 +24581,11 @@ export const createTrackingSite = <ThrowOnError extends boolean = false>(options
 /**
  * Get a tracking site
  * One site, with its snippet, its custom subdomain and the latest result of each setup check.
+ *
+ * To wait for the tag, subscribe to the `tracking_site.ready` webhook. If you poll, read the site at most every 10 seconds and stop once `setup.status` is `ready` or `failed`: a pasted tag stays `pending` until the first visit.
+ *
+ * A 429 carries `Retry-After` and `details.retryAfterSeconds`: wait that long before the next read.
+ *
  */
 export const getTrackingSite = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<GetTrackingSiteData, ThrowOnError>) => {
     return (options?.client ?? client).get<GetTrackingSiteResponse, GetTrackingSiteError, ThrowOnError>({
