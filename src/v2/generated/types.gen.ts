@@ -5683,6 +5683,9 @@ export type AdAudienceRequest = {
 };
 
 export type AdSetCreateRequest = {
+    /**
+     * At most 255 characters, except on OpenAI: 3 to 1000.
+     */
     name: string;
     status?: 'ACTIVE' | 'PAUSED';
     maxCpc?: number;
@@ -5820,6 +5823,7 @@ export type AdSetCreateRequest = {
     bidStrategy?: 'LOWEST_COST_WITHOUT_CAP' | 'LOWEST_COST_WITH_BID_CAP' | 'COST_CAP' | 'LOWEST_COST_WITH_MIN_ROAS';
     bidAmount?: number;
     roasAverageFloor?: number;
+    contextHints?: Array<string>;
     /**
      * The Zernio id of the campaign the ad set is created in. Its connection, network and ad account are the ad set's.
      */
@@ -80370,6 +80374,7 @@ export type UpdateAdSetData = {
         startDate?: unknown;
         endDate?: unknown;
         rawTargeting?: {};
+        contextHints?: Array<string>;
     };
     path: {
         /**
@@ -80727,6 +80732,7 @@ export type ValidateAdSetUpdateData = {
         startDate?: unknown;
         endDate?: unknown;
         rawTargeting?: {};
+        contextHints?: Array<string>;
     };
     path: {
         /**
