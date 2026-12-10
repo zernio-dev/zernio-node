@@ -443,6 +443,7 @@ export const operations = {
   getAdSetMetrics: { method: 'GET', path: '/metrics/ad-sets', cursor: 'query' },
   getAdAccountMetrics: { method: 'GET', path: '/metrics/ad-accounts' },
   listConversionGoalDays: { method: 'GET', path: '/metrics/ad-accounts/conversion-goals', cursor: 'query' },
+  listConversionActionDays: { method: 'GET', path: '/metrics/ad-accounts/conversion-actions', cursor: 'query' },
   queryMetaAds: { method: 'POST', path: '/metrics/platform-queries/meta-ads', cursor: 'body' },
   queryGoogleAds: { method: 'POST', path: '/metrics/platform-queries/google-ads', cursor: 'body' },
   queryTikTokAds: { method: 'POST', path: '/metrics/platform-queries/tiktok-ads', cursor: 'body' },

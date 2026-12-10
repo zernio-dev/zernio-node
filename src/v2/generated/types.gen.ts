@@ -9170,12 +9170,18 @@ export type CampaignListItem = {
         conversions: number;
         allConversions: number;
         costPerConversion: number;
+        /**
+         * Counts by action type, as the network names them. LinkedIn: post_click and post_view are its website conversions (externalWebsiteConversions) after a click or a view, lead_gen its Lead Gen Form submissions (oneClickLeads), website the website conversions LinkedIn gives without the click / view split, and video_view its video views, which are not conversions. conversions counts all of them but video_view.
+         */
         actions: {
             [key: string]: number;
         };
         actionValues: {
             [key: string]: number;
         };
+        /**
+         * Value of the purchases attributed. Google and LinkedIn: the value of every conversion (LinkedIn conversionValueInLocalCurrency).
+         */
         purchaseValue: number;
         roas: number;
         costPerAction: {
@@ -9183,6 +9189,9 @@ export type CampaignListItem = {
         };
         outboundClicks: number;
         outboundClicksCtr: number;
+        /**
+         * Clicks on links in the ad. LinkedIn: landing page clicks.
+         */
         inlineLinkClicks: number;
         inlineLinkClickCtr: number;
         uniqueClicks: number;
@@ -9225,12 +9234,18 @@ export type CampaignListItem = {
         conversions: number;
         allConversions: number;
         costPerConversion: number;
+        /**
+         * Counts by action type, as the network names them. LinkedIn: post_click and post_view are its website conversions (externalWebsiteConversions) after a click or a view, lead_gen its Lead Gen Form submissions (oneClickLeads), website the website conversions LinkedIn gives without the click / view split, and video_view its video views, which are not conversions. conversions counts all of them but video_view.
+         */
         actions: {
             [key: string]: number;
         };
         actionValues: {
             [key: string]: number;
         };
+        /**
+         * Value of the purchases attributed. Google and LinkedIn: the value of every conversion (LinkedIn conversionValueInLocalCurrency).
+         */
         purchaseValue: number;
         roas: number;
         costPerAction: {
@@ -9238,6 +9253,9 @@ export type CampaignListItem = {
         };
         outboundClicks: number;
         outboundClicksCtr: number;
+        /**
+         * Clicks on links in the ad. LinkedIn: landing page clicks.
+         */
         inlineLinkClicks: number;
         inlineLinkClickCtr: number;
         uniqueClicks: number;
@@ -9280,12 +9298,18 @@ export type CampaignListItem = {
         conversions: number;
         allConversions: number;
         costPerConversion: number;
+        /**
+         * Counts by action type, as the network names them. LinkedIn: post_click and post_view are its website conversions (externalWebsiteConversions) after a click or a view, lead_gen its Lead Gen Form submissions (oneClickLeads), website the website conversions LinkedIn gives without the click / view split, and video_view its video views, which are not conversions. conversions counts all of them but video_view.
+         */
         actions: {
             [key: string]: number;
         };
         actionValues: {
             [key: string]: number;
         };
+        /**
+         * Value of the purchases attributed. Google and LinkedIn: the value of every conversion (LinkedIn conversionValueInLocalCurrency).
+         */
         purchaseValue: number;
         roas: number;
         costPerAction: {
@@ -9293,6 +9317,9 @@ export type CampaignListItem = {
         };
         outboundClicks: number;
         outboundClicksCtr?: number;
+        /**
+         * Clicks on links in the ad. LinkedIn: landing page clicks.
+         */
         inlineLinkClicks: number;
         inlineLinkClickCtr?: number;
         uniqueClicks: number;
@@ -9351,12 +9378,18 @@ export type CampaignListItem = {
             conversions: number;
             allConversions: number;
             costPerConversion: number;
+            /**
+             * Counts by action type, as the network names them. LinkedIn: post_click and post_view are its website conversions (externalWebsiteConversions) after a click or a view, lead_gen its Lead Gen Form submissions (oneClickLeads), website the website conversions LinkedIn gives without the click / view split, and video_view its video views, which are not conversions. conversions counts all of them but video_view.
+             */
             actions: {
                 [key: string]: number;
             };
             actionValues: {
                 [key: string]: number;
             };
+            /**
+             * Value of the purchases attributed. Google and LinkedIn: the value of every conversion (LinkedIn conversionValueInLocalCurrency).
+             */
             purchaseValue: number;
             roas: number;
             costPerAction: {
@@ -9364,6 +9397,9 @@ export type CampaignListItem = {
             };
             outboundClicks: number;
             outboundClicksCtr: number;
+            /**
+             * Clicks on links in the ad. LinkedIn: landing page clicks.
+             */
             inlineLinkClicks: number;
             inlineLinkClickCtr: number;
             uniqueClicks: number;
@@ -9406,12 +9442,18 @@ export type CampaignListItem = {
             conversions: number;
             allConversions: number;
             costPerConversion: number;
+            /**
+             * Counts by action type, as the network names them. LinkedIn: post_click and post_view are its website conversions (externalWebsiteConversions) after a click or a view, lead_gen its Lead Gen Form submissions (oneClickLeads), website the website conversions LinkedIn gives without the click / view split, and video_view its video views, which are not conversions. conversions counts all of them but video_view.
+             */
             actions: {
                 [key: string]: number;
             };
             actionValues: {
                 [key: string]: number;
             };
+            /**
+             * Value of the purchases attributed. Google and LinkedIn: the value of every conversion (LinkedIn conversionValueInLocalCurrency).
+             */
             purchaseValue: number;
             roas: number;
             costPerAction: {
@@ -9419,6 +9461,9 @@ export type CampaignListItem = {
             };
             outboundClicks: number;
             outboundClicksCtr: number;
+            /**
+             * Clicks on links in the ad. LinkedIn: landing page clicks.
+             */
             inlineLinkClicks: number;
             inlineLinkClickCtr: number;
             uniqueClicks: number;
@@ -9461,12 +9506,18 @@ export type CampaignListItem = {
             conversions: number;
             allConversions: number;
             costPerConversion: number;
+            /**
+             * Counts by action type, as the network names them. LinkedIn: post_click and post_view are its website conversions (externalWebsiteConversions) after a click or a view, lead_gen its Lead Gen Form submissions (oneClickLeads), website the website conversions LinkedIn gives without the click / view split, and video_view its video views, which are not conversions. conversions counts all of them but video_view.
+             */
             actions: {
                 [key: string]: number;
             };
             actionValues: {
                 [key: string]: number;
             };
+            /**
+             * Value of the purchases attributed. Google and LinkedIn: the value of every conversion (LinkedIn conversionValueInLocalCurrency).
+             */
             purchaseValue: number;
             roas: number;
             costPerAction: {
@@ -9474,6 +9525,9 @@ export type CampaignListItem = {
             };
             outboundClicks: number;
             outboundClicksCtr?: number;
+            /**
+             * Clicks on links in the ad. LinkedIn: landing page clicks.
+             */
             inlineLinkClicks: number;
             inlineLinkClickCtr?: number;
             uniqueClicks: number;
@@ -9536,12 +9590,18 @@ export type CampaignListItem = {
                 conversions: number;
                 allConversions: number;
                 costPerConversion: number;
+                /**
+                 * Counts by action type, as the network names them. LinkedIn: post_click and post_view are its website conversions (externalWebsiteConversions) after a click or a view, lead_gen its Lead Gen Form submissions (oneClickLeads), website the website conversions LinkedIn gives without the click / view split, and video_view its video views, which are not conversions. conversions counts all of them but video_view.
+                 */
                 actions: {
                     [key: string]: number;
                 };
                 actionValues: {
                     [key: string]: number;
                 };
+                /**
+                 * Value of the purchases attributed. Google and LinkedIn: the value of every conversion (LinkedIn conversionValueInLocalCurrency).
+                 */
                 purchaseValue: number;
                 roas: number;
                 costPerAction: {
@@ -9549,6 +9609,9 @@ export type CampaignListItem = {
                 };
                 outboundClicks: number;
                 outboundClicksCtr: number;
+                /**
+                 * Clicks on links in the ad. LinkedIn: landing page clicks.
+                 */
                 inlineLinkClicks: number;
                 inlineLinkClickCtr: number;
                 uniqueClicks: number;
@@ -9591,12 +9654,18 @@ export type CampaignListItem = {
                 conversions: number;
                 allConversions: number;
                 costPerConversion: number;
+                /**
+                 * Counts by action type, as the network names them. LinkedIn: post_click and post_view are its website conversions (externalWebsiteConversions) after a click or a view, lead_gen its Lead Gen Form submissions (oneClickLeads), website the website conversions LinkedIn gives without the click / view split, and video_view its video views, which are not conversions. conversions counts all of them but video_view.
+                 */
                 actions: {
                     [key: string]: number;
                 };
                 actionValues: {
                     [key: string]: number;
                 };
+                /**
+                 * Value of the purchases attributed. Google and LinkedIn: the value of every conversion (LinkedIn conversionValueInLocalCurrency).
+                 */
                 purchaseValue: number;
                 roas: number;
                 costPerAction: {
@@ -9604,6 +9673,9 @@ export type CampaignListItem = {
                 };
                 outboundClicks: number;
                 outboundClicksCtr: number;
+                /**
+                 * Clicks on links in the ad. LinkedIn: landing page clicks.
+                 */
                 inlineLinkClicks: number;
                 inlineLinkClickCtr: number;
                 uniqueClicks: number;
@@ -9646,12 +9718,18 @@ export type CampaignListItem = {
                 conversions: number;
                 allConversions: number;
                 costPerConversion: number;
+                /**
+                 * Counts by action type, as the network names them. LinkedIn: post_click and post_view are its website conversions (externalWebsiteConversions) after a click or a view, lead_gen its Lead Gen Form submissions (oneClickLeads), website the website conversions LinkedIn gives without the click / view split, and video_view its video views, which are not conversions. conversions counts all of them but video_view.
+                 */
                 actions: {
                     [key: string]: number;
                 };
                 actionValues: {
                     [key: string]: number;
                 };
+                /**
+                 * Value of the purchases attributed. Google and LinkedIn: the value of every conversion (LinkedIn conversionValueInLocalCurrency).
+                 */
                 purchaseValue: number;
                 roas: number;
                 costPerAction: {
@@ -9659,6 +9737,9 @@ export type CampaignListItem = {
                 };
                 outboundClicks: number;
                 outboundClicksCtr?: number;
+                /**
+                 * Clicks on links in the ad. LinkedIn: landing page clicks.
+                 */
                 inlineLinkClicks: number;
                 inlineLinkClickCtr?: number;
                 uniqueClicks: number;
@@ -9702,12 +9783,18 @@ export type CampaignListItem = {
                 conversions: number;
                 allConversions: number;
                 costPerConversion: number;
+                /**
+                 * Counts by action type, as the network names them. LinkedIn: post_click and post_view are its website conversions (externalWebsiteConversions) after a click or a view, lead_gen its Lead Gen Form submissions (oneClickLeads), website the website conversions LinkedIn gives without the click / view split, and video_view its video views, which are not conversions. conversions counts all of them but video_view.
+                 */
                 actions: {
                     [key: string]: number;
                 };
                 actionValues: {
                     [key: string]: number;
                 };
+                /**
+                 * Value of the purchases attributed. Google and LinkedIn: the value of every conversion (LinkedIn conversionValueInLocalCurrency).
+                 */
                 purchaseValue: number;
                 roas: number;
                 costPerAction: {
@@ -9715,6 +9802,9 @@ export type CampaignListItem = {
                 };
                 outboundClicks: number;
                 outboundClicksCtr: number;
+                /**
+                 * Clicks on links in the ad. LinkedIn: landing page clicks.
+                 */
                 inlineLinkClicks: number;
                 inlineLinkClickCtr: number;
                 uniqueClicks: number;
@@ -9753,12 +9843,18 @@ export type CampaignListItem = {
                 conversions: number;
                 allConversions: number;
                 costPerConversion: number;
+                /**
+                 * Counts by action type, as the network names them. LinkedIn: post_click and post_view are its website conversions (externalWebsiteConversions) after a click or a view, lead_gen its Lead Gen Form submissions (oneClickLeads), website the website conversions LinkedIn gives without the click / view split, and video_view its video views, which are not conversions. conversions counts all of them but video_view.
+                 */
                 actions: {
                     [key: string]: number;
                 };
                 actionValues: {
                     [key: string]: number;
                 };
+                /**
+                 * Value of the purchases attributed. Google and LinkedIn: the value of every conversion (LinkedIn conversionValueInLocalCurrency).
+                 */
                 purchaseValue: number;
                 roas: number;
                 costPerAction: {
@@ -9766,6 +9862,9 @@ export type CampaignListItem = {
                 };
                 outboundClicks: number;
                 outboundClicksCtr: number;
+                /**
+                 * Clicks on links in the ad. LinkedIn: landing page clicks.
+                 */
                 inlineLinkClicks: number;
                 inlineLinkClickCtr: number;
                 uniqueClicks: number;
@@ -9804,12 +9903,18 @@ export type CampaignListItem = {
                 conversions: number;
                 allConversions: number;
                 costPerConversion: number;
+                /**
+                 * Counts by action type, as the network names them. LinkedIn: post_click and post_view are its website conversions (externalWebsiteConversions) after a click or a view, lead_gen its Lead Gen Form submissions (oneClickLeads), website the website conversions LinkedIn gives without the click / view split, and video_view its video views, which are not conversions. conversions counts all of them but video_view.
+                 */
                 actions: {
                     [key: string]: number;
                 };
                 actionValues: {
                     [key: string]: number;
                 };
+                /**
+                 * Value of the purchases attributed. Google and LinkedIn: the value of every conversion (LinkedIn conversionValueInLocalCurrency).
+                 */
                 purchaseValue: number;
                 roas: number;
                 costPerAction: {
@@ -9817,6 +9922,9 @@ export type CampaignListItem = {
                 };
                 outboundClicks: number;
                 outboundClicksCtr?: number;
+                /**
+                 * Clicks on links in the ad. LinkedIn: landing page clicks.
+                 */
                 inlineLinkClicks: number;
                 inlineLinkClickCtr?: number;
                 uniqueClicks: number;
@@ -9861,12 +9969,18 @@ export type CampaignListItem = {
             conversions: number;
             allConversions: number;
             costPerConversion: number;
+            /**
+             * Counts by action type, as the network names them. LinkedIn: post_click and post_view are its website conversions (externalWebsiteConversions) after a click or a view, lead_gen its Lead Gen Form submissions (oneClickLeads), website the website conversions LinkedIn gives without the click / view split, and video_view its video views, which are not conversions. conversions counts all of them but video_view.
+             */
             actions: {
                 [key: string]: number;
             };
             actionValues: {
                 [key: string]: number;
             };
+            /**
+             * Value of the purchases attributed. Google and LinkedIn: the value of every conversion (LinkedIn conversionValueInLocalCurrency).
+             */
             purchaseValue: number;
             roas: number;
             costPerAction: {
@@ -9874,6 +9988,9 @@ export type CampaignListItem = {
             };
             outboundClicks: number;
             outboundClicksCtr: number;
+            /**
+             * Clicks on links in the ad. LinkedIn: landing page clicks.
+             */
             inlineLinkClicks: number;
             inlineLinkClickCtr: number;
             uniqueClicks: number;
@@ -9912,12 +10029,18 @@ export type CampaignListItem = {
             conversions: number;
             allConversions: number;
             costPerConversion: number;
+            /**
+             * Counts by action type, as the network names them. LinkedIn: post_click and post_view are its website conversions (externalWebsiteConversions) after a click or a view, lead_gen its Lead Gen Form submissions (oneClickLeads), website the website conversions LinkedIn gives without the click / view split, and video_view its video views, which are not conversions. conversions counts all of them but video_view.
+             */
             actions: {
                 [key: string]: number;
             };
             actionValues: {
                 [key: string]: number;
             };
+            /**
+             * Value of the purchases attributed. Google and LinkedIn: the value of every conversion (LinkedIn conversionValueInLocalCurrency).
+             */
             purchaseValue: number;
             roas: number;
             costPerAction: {
@@ -9925,6 +10048,9 @@ export type CampaignListItem = {
             };
             outboundClicks: number;
             outboundClicksCtr: number;
+            /**
+             * Clicks on links in the ad. LinkedIn: landing page clicks.
+             */
             inlineLinkClicks: number;
             inlineLinkClickCtr: number;
             uniqueClicks: number;
@@ -9963,12 +10089,18 @@ export type CampaignListItem = {
             conversions: number;
             allConversions: number;
             costPerConversion: number;
+            /**
+             * Counts by action type, as the network names them. LinkedIn: post_click and post_view are its website conversions (externalWebsiteConversions) after a click or a view, lead_gen its Lead Gen Form submissions (oneClickLeads), website the website conversions LinkedIn gives without the click / view split, and video_view its video views, which are not conversions. conversions counts all of them but video_view.
+             */
             actions: {
                 [key: string]: number;
             };
             actionValues: {
                 [key: string]: number;
             };
+            /**
+             * Value of the purchases attributed. Google and LinkedIn: the value of every conversion (LinkedIn conversionValueInLocalCurrency).
+             */
             purchaseValue: number;
             roas: number;
             costPerAction: {
@@ -9976,6 +10108,9 @@ export type CampaignListItem = {
             };
             outboundClicks: number;
             outboundClicksCtr?: number;
+            /**
+             * Clicks on links in the ad. LinkedIn: landing page clicks.
+             */
             inlineLinkClicks: number;
             inlineLinkClickCtr?: number;
             uniqueClicks: number;
@@ -10034,12 +10169,18 @@ export type CampaignListItem = {
                 conversions: number;
                 allConversions: number;
                 costPerConversion: number;
+                /**
+                 * Counts by action type, as the network names them. LinkedIn: post_click and post_view are its website conversions (externalWebsiteConversions) after a click or a view, lead_gen its Lead Gen Form submissions (oneClickLeads), website the website conversions LinkedIn gives without the click / view split, and video_view its video views, which are not conversions. conversions counts all of them but video_view.
+                 */
                 actions: {
                     [key: string]: number;
                 };
                 actionValues: {
                     [key: string]: number;
                 };
+                /**
+                 * Value of the purchases attributed. Google and LinkedIn: the value of every conversion (LinkedIn conversionValueInLocalCurrency).
+                 */
                 purchaseValue: number;
                 roas: number;
                 costPerAction: {
@@ -10047,6 +10188,9 @@ export type CampaignListItem = {
                 };
                 outboundClicks: number;
                 outboundClicksCtr: number;
+                /**
+                 * Clicks on links in the ad. LinkedIn: landing page clicks.
+                 */
                 inlineLinkClicks: number;
                 inlineLinkClickCtr: number;
                 uniqueClicks: number;
@@ -10089,12 +10233,18 @@ export type CampaignListItem = {
                 conversions: number;
                 allConversions: number;
                 costPerConversion: number;
+                /**
+                 * Counts by action type, as the network names them. LinkedIn: post_click and post_view are its website conversions (externalWebsiteConversions) after a click or a view, lead_gen its Lead Gen Form submissions (oneClickLeads), website the website conversions LinkedIn gives without the click / view split, and video_view its video views, which are not conversions. conversions counts all of them but video_view.
+                 */
                 actions: {
                     [key: string]: number;
                 };
                 actionValues: {
                     [key: string]: number;
                 };
+                /**
+                 * Value of the purchases attributed. Google and LinkedIn: the value of every conversion (LinkedIn conversionValueInLocalCurrency).
+                 */
                 purchaseValue: number;
                 roas: number;
                 costPerAction: {
@@ -10102,6 +10252,9 @@ export type CampaignListItem = {
                 };
                 outboundClicks: number;
                 outboundClicksCtr: number;
+                /**
+                 * Clicks on links in the ad. LinkedIn: landing page clicks.
+                 */
                 inlineLinkClicks: number;
                 inlineLinkClickCtr: number;
                 uniqueClicks: number;
@@ -10144,12 +10297,18 @@ export type CampaignListItem = {
                 conversions: number;
                 allConversions: number;
                 costPerConversion: number;
+                /**
+                 * Counts by action type, as the network names them. LinkedIn: post_click and post_view are its website conversions (externalWebsiteConversions) after a click or a view, lead_gen its Lead Gen Form submissions (oneClickLeads), website the website conversions LinkedIn gives without the click / view split, and video_view its video views, which are not conversions. conversions counts all of them but video_view.
+                 */
                 actions: {
                     [key: string]: number;
                 };
                 actionValues: {
                     [key: string]: number;
                 };
+                /**
+                 * Value of the purchases attributed. Google and LinkedIn: the value of every conversion (LinkedIn conversionValueInLocalCurrency).
+                 */
                 purchaseValue: number;
                 roas: number;
                 costPerAction: {
@@ -10157,6 +10316,9 @@ export type CampaignListItem = {
                 };
                 outboundClicks: number;
                 outboundClicksCtr?: number;
+                /**
+                 * Clicks on links in the ad. LinkedIn: landing page clicks.
+                 */
                 inlineLinkClicks: number;
                 inlineLinkClickCtr?: number;
                 uniqueClicks: number;
@@ -10200,12 +10362,18 @@ export type CampaignListItem = {
                 conversions: number;
                 allConversions: number;
                 costPerConversion: number;
+                /**
+                 * Counts by action type, as the network names them. LinkedIn: post_click and post_view are its website conversions (externalWebsiteConversions) after a click or a view, lead_gen its Lead Gen Form submissions (oneClickLeads), website the website conversions LinkedIn gives without the click / view split, and video_view its video views, which are not conversions. conversions counts all of them but video_view.
+                 */
                 actions: {
                     [key: string]: number;
                 };
                 actionValues: {
                     [key: string]: number;
                 };
+                /**
+                 * Value of the purchases attributed. Google and LinkedIn: the value of every conversion (LinkedIn conversionValueInLocalCurrency).
+                 */
                 purchaseValue: number;
                 roas: number;
                 costPerAction: {
@@ -10213,6 +10381,9 @@ export type CampaignListItem = {
                 };
                 outboundClicks: number;
                 outboundClicksCtr: number;
+                /**
+                 * Clicks on links in the ad. LinkedIn: landing page clicks.
+                 */
                 inlineLinkClicks: number;
                 inlineLinkClickCtr: number;
                 uniqueClicks: number;
@@ -10251,12 +10422,18 @@ export type CampaignListItem = {
                 conversions: number;
                 allConversions: number;
                 costPerConversion: number;
+                /**
+                 * Counts by action type, as the network names them. LinkedIn: post_click and post_view are its website conversions (externalWebsiteConversions) after a click or a view, lead_gen its Lead Gen Form submissions (oneClickLeads), website the website conversions LinkedIn gives without the click / view split, and video_view its video views, which are not conversions. conversions counts all of them but video_view.
+                 */
                 actions: {
                     [key: string]: number;
                 };
                 actionValues: {
                     [key: string]: number;
                 };
+                /**
+                 * Value of the purchases attributed. Google and LinkedIn: the value of every conversion (LinkedIn conversionValueInLocalCurrency).
+                 */
                 purchaseValue: number;
                 roas: number;
                 costPerAction: {
@@ -10264,6 +10441,9 @@ export type CampaignListItem = {
                 };
                 outboundClicks: number;
                 outboundClicksCtr: number;
+                /**
+                 * Clicks on links in the ad. LinkedIn: landing page clicks.
+                 */
                 inlineLinkClicks: number;
                 inlineLinkClickCtr: number;
                 uniqueClicks: number;
@@ -10302,12 +10482,18 @@ export type CampaignListItem = {
                 conversions: number;
                 allConversions: number;
                 costPerConversion: number;
+                /**
+                 * Counts by action type, as the network names them. LinkedIn: post_click and post_view are its website conversions (externalWebsiteConversions) after a click or a view, lead_gen its Lead Gen Form submissions (oneClickLeads), website the website conversions LinkedIn gives without the click / view split, and video_view its video views, which are not conversions. conversions counts all of them but video_view.
+                 */
                 actions: {
                     [key: string]: number;
                 };
                 actionValues: {
                     [key: string]: number;
                 };
+                /**
+                 * Value of the purchases attributed. Google and LinkedIn: the value of every conversion (LinkedIn conversionValueInLocalCurrency).
+                 */
                 purchaseValue: number;
                 roas: number;
                 costPerAction: {
@@ -10315,6 +10501,9 @@ export type CampaignListItem = {
                 };
                 outboundClicks: number;
                 outboundClicksCtr?: number;
+                /**
+                 * Clicks on links in the ad. LinkedIn: landing page clicks.
+                 */
                 inlineLinkClicks: number;
                 inlineLinkClickCtr?: number;
                 uniqueClicks: number;
@@ -10360,12 +10549,18 @@ export type CampaignListItem = {
         conversions: number;
         allConversions: number;
         costPerConversion: number;
+        /**
+         * Counts by action type, as the network names them. LinkedIn: post_click and post_view are its website conversions (externalWebsiteConversions) after a click or a view, lead_gen its Lead Gen Form submissions (oneClickLeads), website the website conversions LinkedIn gives without the click / view split, and video_view its video views, which are not conversions. conversions counts all of them but video_view.
+         */
         actions: {
             [key: string]: number;
         };
         actionValues: {
             [key: string]: number;
         };
+        /**
+         * Value of the purchases attributed. Google and LinkedIn: the value of every conversion (LinkedIn conversionValueInLocalCurrency).
+         */
         purchaseValue: number;
         roas: number;
         costPerAction: {
@@ -10373,6 +10568,9 @@ export type CampaignListItem = {
         };
         outboundClicks: number;
         outboundClicksCtr: number;
+        /**
+         * Clicks on links in the ad. LinkedIn: landing page clicks.
+         */
         inlineLinkClicks: number;
         inlineLinkClickCtr: number;
         uniqueClicks: number;
@@ -10411,12 +10609,18 @@ export type CampaignListItem = {
         conversions: number;
         allConversions: number;
         costPerConversion: number;
+        /**
+         * Counts by action type, as the network names them. LinkedIn: post_click and post_view are its website conversions (externalWebsiteConversions) after a click or a view, lead_gen its Lead Gen Form submissions (oneClickLeads), website the website conversions LinkedIn gives without the click / view split, and video_view its video views, which are not conversions. conversions counts all of them but video_view.
+         */
         actions: {
             [key: string]: number;
         };
         actionValues: {
             [key: string]: number;
         };
+        /**
+         * Value of the purchases attributed. Google and LinkedIn: the value of every conversion (LinkedIn conversionValueInLocalCurrency).
+         */
         purchaseValue: number;
         roas: number;
         costPerAction: {
@@ -10424,6 +10628,9 @@ export type CampaignListItem = {
         };
         outboundClicks: number;
         outboundClicksCtr: number;
+        /**
+         * Clicks on links in the ad. LinkedIn: landing page clicks.
+         */
         inlineLinkClicks: number;
         inlineLinkClickCtr: number;
         uniqueClicks: number;
@@ -10462,12 +10669,18 @@ export type CampaignListItem = {
         conversions: number;
         allConversions: number;
         costPerConversion: number;
+        /**
+         * Counts by action type, as the network names them. LinkedIn: post_click and post_view are its website conversions (externalWebsiteConversions) after a click or a view, lead_gen its Lead Gen Form submissions (oneClickLeads), website the website conversions LinkedIn gives without the click / view split, and video_view its video views, which are not conversions. conversions counts all of them but video_view.
+         */
         actions: {
             [key: string]: number;
         };
         actionValues: {
             [key: string]: number;
         };
+        /**
+         * Value of the purchases attributed. Google and LinkedIn: the value of every conversion (LinkedIn conversionValueInLocalCurrency).
+         */
         purchaseValue: number;
         roas: number;
         costPerAction: {
@@ -10475,6 +10688,9 @@ export type CampaignListItem = {
         };
         outboundClicks: number;
         outboundClicksCtr?: number;
+        /**
+         * Clicks on links in the ad. LinkedIn: landing page clicks.
+         */
         inlineLinkClicks: number;
         inlineLinkClickCtr?: number;
         uniqueClicks: number;
@@ -10529,12 +10745,18 @@ export type CampaignListItem = {
             conversions: number;
             allConversions: number;
             costPerConversion: number;
+            /**
+             * Counts by action type, as the network names them. LinkedIn: post_click and post_view are its website conversions (externalWebsiteConversions) after a click or a view, lead_gen its Lead Gen Form submissions (oneClickLeads), website the website conversions LinkedIn gives without the click / view split, and video_view its video views, which are not conversions. conversions counts all of them but video_view.
+             */
             actions: {
                 [key: string]: number;
             };
             actionValues: {
                 [key: string]: number;
             };
+            /**
+             * Value of the purchases attributed. Google and LinkedIn: the value of every conversion (LinkedIn conversionValueInLocalCurrency).
+             */
             purchaseValue: number;
             roas: number;
             costPerAction: {
@@ -10542,6 +10764,9 @@ export type CampaignListItem = {
             };
             outboundClicks: number;
             outboundClicksCtr: number;
+            /**
+             * Clicks on links in the ad. LinkedIn: landing page clicks.
+             */
             inlineLinkClicks: number;
             inlineLinkClickCtr: number;
             uniqueClicks: number;
@@ -10584,12 +10809,18 @@ export type CampaignListItem = {
             conversions: number;
             allConversions: number;
             costPerConversion: number;
+            /**
+             * Counts by action type, as the network names them. LinkedIn: post_click and post_view are its website conversions (externalWebsiteConversions) after a click or a view, lead_gen its Lead Gen Form submissions (oneClickLeads), website the website conversions LinkedIn gives without the click / view split, and video_view its video views, which are not conversions. conversions counts all of them but video_view.
+             */
             actions: {
                 [key: string]: number;
             };
             actionValues: {
                 [key: string]: number;
             };
+            /**
+             * Value of the purchases attributed. Google and LinkedIn: the value of every conversion (LinkedIn conversionValueInLocalCurrency).
+             */
             purchaseValue: number;
             roas: number;
             costPerAction: {
@@ -10597,6 +10828,9 @@ export type CampaignListItem = {
             };
             outboundClicks: number;
             outboundClicksCtr: number;
+            /**
+             * Clicks on links in the ad. LinkedIn: landing page clicks.
+             */
             inlineLinkClicks: number;
             inlineLinkClickCtr: number;
             uniqueClicks: number;
@@ -10639,12 +10873,18 @@ export type CampaignListItem = {
             conversions: number;
             allConversions: number;
             costPerConversion: number;
+            /**
+             * Counts by action type, as the network names them. LinkedIn: post_click and post_view are its website conversions (externalWebsiteConversions) after a click or a view, lead_gen its Lead Gen Form submissions (oneClickLeads), website the website conversions LinkedIn gives without the click / view split, and video_view its video views, which are not conversions. conversions counts all of them but video_view.
+             */
             actions: {
                 [key: string]: number;
             };
             actionValues: {
                 [key: string]: number;
             };
+            /**
+             * Value of the purchases attributed. Google and LinkedIn: the value of every conversion (LinkedIn conversionValueInLocalCurrency).
+             */
             purchaseValue: number;
             roas: number;
             costPerAction: {
@@ -10652,6 +10892,9 @@ export type CampaignListItem = {
             };
             outboundClicks: number;
             outboundClicksCtr?: number;
+            /**
+             * Clicks on links in the ad. LinkedIn: landing page clicks.
+             */
             inlineLinkClicks: number;
             inlineLinkClickCtr?: number;
             uniqueClicks: number;
@@ -10714,12 +10957,18 @@ export type CampaignListItem = {
                 conversions: number;
                 allConversions: number;
                 costPerConversion: number;
+                /**
+                 * Counts by action type, as the network names them. LinkedIn: post_click and post_view are its website conversions (externalWebsiteConversions) after a click or a view, lead_gen its Lead Gen Form submissions (oneClickLeads), website the website conversions LinkedIn gives without the click / view split, and video_view its video views, which are not conversions. conversions counts all of them but video_view.
+                 */
                 actions: {
                     [key: string]: number;
                 };
                 actionValues: {
                     [key: string]: number;
                 };
+                /**
+                 * Value of the purchases attributed. Google and LinkedIn: the value of every conversion (LinkedIn conversionValueInLocalCurrency).
+                 */
                 purchaseValue: number;
                 roas: number;
                 costPerAction: {
@@ -10727,6 +10976,9 @@ export type CampaignListItem = {
                 };
                 outboundClicks: number;
                 outboundClicksCtr: number;
+                /**
+                 * Clicks on links in the ad. LinkedIn: landing page clicks.
+                 */
                 inlineLinkClicks: number;
                 inlineLinkClickCtr: number;
                 uniqueClicks: number;
@@ -10769,12 +11021,18 @@ export type CampaignListItem = {
                 conversions: number;
                 allConversions: number;
                 costPerConversion: number;
+                /**
+                 * Counts by action type, as the network names them. LinkedIn: post_click and post_view are its website conversions (externalWebsiteConversions) after a click or a view, lead_gen its Lead Gen Form submissions (oneClickLeads), website the website conversions LinkedIn gives without the click / view split, and video_view its video views, which are not conversions. conversions counts all of them but video_view.
+                 */
                 actions: {
                     [key: string]: number;
                 };
                 actionValues: {
                     [key: string]: number;
                 };
+                /**
+                 * Value of the purchases attributed. Google and LinkedIn: the value of every conversion (LinkedIn conversionValueInLocalCurrency).
+                 */
                 purchaseValue: number;
                 roas: number;
                 costPerAction: {
@@ -10782,6 +11040,9 @@ export type CampaignListItem = {
                 };
                 outboundClicks: number;
                 outboundClicksCtr: number;
+                /**
+                 * Clicks on links in the ad. LinkedIn: landing page clicks.
+                 */
                 inlineLinkClicks: number;
                 inlineLinkClickCtr: number;
                 uniqueClicks: number;
@@ -10824,12 +11085,18 @@ export type CampaignListItem = {
                 conversions: number;
                 allConversions: number;
                 costPerConversion: number;
+                /**
+                 * Counts by action type, as the network names them. LinkedIn: post_click and post_view are its website conversions (externalWebsiteConversions) after a click or a view, lead_gen its Lead Gen Form submissions (oneClickLeads), website the website conversions LinkedIn gives without the click / view split, and video_view its video views, which are not conversions. conversions counts all of them but video_view.
+                 */
                 actions: {
                     [key: string]: number;
                 };
                 actionValues: {
                     [key: string]: number;
                 };
+                /**
+                 * Value of the purchases attributed. Google and LinkedIn: the value of every conversion (LinkedIn conversionValueInLocalCurrency).
+                 */
                 purchaseValue: number;
                 roas: number;
                 costPerAction: {
@@ -10837,6 +11104,9 @@ export type CampaignListItem = {
                 };
                 outboundClicks: number;
                 outboundClicksCtr?: number;
+                /**
+                 * Clicks on links in the ad. LinkedIn: landing page clicks.
+                 */
                 inlineLinkClicks: number;
                 inlineLinkClickCtr?: number;
                 uniqueClicks: number;
@@ -10880,12 +11150,18 @@ export type CampaignListItem = {
                 conversions: number;
                 allConversions: number;
                 costPerConversion: number;
+                /**
+                 * Counts by action type, as the network names them. LinkedIn: post_click and post_view are its website conversions (externalWebsiteConversions) after a click or a view, lead_gen its Lead Gen Form submissions (oneClickLeads), website the website conversions LinkedIn gives without the click / view split, and video_view its video views, which are not conversions. conversions counts all of them but video_view.
+                 */
                 actions: {
                     [key: string]: number;
                 };
                 actionValues: {
                     [key: string]: number;
                 };
+                /**
+                 * Value of the purchases attributed. Google and LinkedIn: the value of every conversion (LinkedIn conversionValueInLocalCurrency).
+                 */
                 purchaseValue: number;
                 roas: number;
                 costPerAction: {
@@ -10893,6 +11169,9 @@ export type CampaignListItem = {
                 };
                 outboundClicks: number;
                 outboundClicksCtr: number;
+                /**
+                 * Clicks on links in the ad. LinkedIn: landing page clicks.
+                 */
                 inlineLinkClicks: number;
                 inlineLinkClickCtr: number;
                 uniqueClicks: number;
@@ -10931,12 +11210,18 @@ export type CampaignListItem = {
                 conversions: number;
                 allConversions: number;
                 costPerConversion: number;
+                /**
+                 * Counts by action type, as the network names them. LinkedIn: post_click and post_view are its website conversions (externalWebsiteConversions) after a click or a view, lead_gen its Lead Gen Form submissions (oneClickLeads), website the website conversions LinkedIn gives without the click / view split, and video_view its video views, which are not conversions. conversions counts all of them but video_view.
+                 */
                 actions: {
                     [key: string]: number;
                 };
                 actionValues: {
                     [key: string]: number;
                 };
+                /**
+                 * Value of the purchases attributed. Google and LinkedIn: the value of every conversion (LinkedIn conversionValueInLocalCurrency).
+                 */
                 purchaseValue: number;
                 roas: number;
                 costPerAction: {
@@ -10944,6 +11229,9 @@ export type CampaignListItem = {
                 };
                 outboundClicks: number;
                 outboundClicksCtr: number;
+                /**
+                 * Clicks on links in the ad. LinkedIn: landing page clicks.
+                 */
                 inlineLinkClicks: number;
                 inlineLinkClickCtr: number;
                 uniqueClicks: number;
@@ -10982,12 +11270,18 @@ export type CampaignListItem = {
                 conversions: number;
                 allConversions: number;
                 costPerConversion: number;
+                /**
+                 * Counts by action type, as the network names them. LinkedIn: post_click and post_view are its website conversions (externalWebsiteConversions) after a click or a view, lead_gen its Lead Gen Form submissions (oneClickLeads), website the website conversions LinkedIn gives without the click / view split, and video_view its video views, which are not conversions. conversions counts all of them but video_view.
+                 */
                 actions: {
                     [key: string]: number;
                 };
                 actionValues: {
                     [key: string]: number;
                 };
+                /**
+                 * Value of the purchases attributed. Google and LinkedIn: the value of every conversion (LinkedIn conversionValueInLocalCurrency).
+                 */
                 purchaseValue: number;
                 roas: number;
                 costPerAction: {
@@ -10995,6 +11289,9 @@ export type CampaignListItem = {
                 };
                 outboundClicks: number;
                 outboundClicksCtr?: number;
+                /**
+                 * Clicks on links in the ad. LinkedIn: landing page clicks.
+                 */
                 inlineLinkClicks: number;
                 inlineLinkClickCtr?: number;
                 uniqueClicks: number;
@@ -11039,12 +11336,18 @@ export type CampaignListItem = {
             conversions: number;
             allConversions: number;
             costPerConversion: number;
+            /**
+             * Counts by action type, as the network names them. LinkedIn: post_click and post_view are its website conversions (externalWebsiteConversions) after a click or a view, lead_gen its Lead Gen Form submissions (oneClickLeads), website the website conversions LinkedIn gives without the click / view split, and video_view its video views, which are not conversions. conversions counts all of them but video_view.
+             */
             actions: {
                 [key: string]: number;
             };
             actionValues: {
                 [key: string]: number;
             };
+            /**
+             * Value of the purchases attributed. Google and LinkedIn: the value of every conversion (LinkedIn conversionValueInLocalCurrency).
+             */
             purchaseValue: number;
             roas: number;
             costPerAction: {
@@ -11052,6 +11355,9 @@ export type CampaignListItem = {
             };
             outboundClicks: number;
             outboundClicksCtr: number;
+            /**
+             * Clicks on links in the ad. LinkedIn: landing page clicks.
+             */
             inlineLinkClicks: number;
             inlineLinkClickCtr: number;
             uniqueClicks: number;
@@ -11090,12 +11396,18 @@ export type CampaignListItem = {
             conversions: number;
             allConversions: number;
             costPerConversion: number;
+            /**
+             * Counts by action type, as the network names them. LinkedIn: post_click and post_view are its website conversions (externalWebsiteConversions) after a click or a view, lead_gen its Lead Gen Form submissions (oneClickLeads), website the website conversions LinkedIn gives without the click / view split, and video_view its video views, which are not conversions. conversions counts all of them but video_view.
+             */
             actions: {
                 [key: string]: number;
             };
             actionValues: {
                 [key: string]: number;
             };
+            /**
+             * Value of the purchases attributed. Google and LinkedIn: the value of every conversion (LinkedIn conversionValueInLocalCurrency).
+             */
             purchaseValue: number;
             roas: number;
             costPerAction: {
@@ -11103,6 +11415,9 @@ export type CampaignListItem = {
             };
             outboundClicks: number;
             outboundClicksCtr: number;
+            /**
+             * Clicks on links in the ad. LinkedIn: landing page clicks.
+             */
             inlineLinkClicks: number;
             inlineLinkClickCtr: number;
             uniqueClicks: number;
@@ -11141,12 +11456,18 @@ export type CampaignListItem = {
             conversions: number;
             allConversions: number;
             costPerConversion: number;
+            /**
+             * Counts by action type, as the network names them. LinkedIn: post_click and post_view are its website conversions (externalWebsiteConversions) after a click or a view, lead_gen its Lead Gen Form submissions (oneClickLeads), website the website conversions LinkedIn gives without the click / view split, and video_view its video views, which are not conversions. conversions counts all of them but video_view.
+             */
             actions: {
                 [key: string]: number;
             };
             actionValues: {
                 [key: string]: number;
             };
+            /**
+             * Value of the purchases attributed. Google and LinkedIn: the value of every conversion (LinkedIn conversionValueInLocalCurrency).
+             */
             purchaseValue: number;
             roas: number;
             costPerAction: {
@@ -11154,6 +11475,9 @@ export type CampaignListItem = {
             };
             outboundClicks: number;
             outboundClicksCtr?: number;
+            /**
+             * Clicks on links in the ad. LinkedIn: landing page clicks.
+             */
             inlineLinkClicks: number;
             inlineLinkClickCtr?: number;
             uniqueClicks: number;
@@ -11212,12 +11536,18 @@ export type CampaignListItem = {
                 conversions: number;
                 allConversions: number;
                 costPerConversion: number;
+                /**
+                 * Counts by action type, as the network names them. LinkedIn: post_click and post_view are its website conversions (externalWebsiteConversions) after a click or a view, lead_gen its Lead Gen Form submissions (oneClickLeads), website the website conversions LinkedIn gives without the click / view split, and video_view its video views, which are not conversions. conversions counts all of them but video_view.
+                 */
                 actions: {
                     [key: string]: number;
                 };
                 actionValues: {
                     [key: string]: number;
                 };
+                /**
+                 * Value of the purchases attributed. Google and LinkedIn: the value of every conversion (LinkedIn conversionValueInLocalCurrency).
+                 */
                 purchaseValue: number;
                 roas: number;
                 costPerAction: {
@@ -11225,6 +11555,9 @@ export type CampaignListItem = {
                 };
                 outboundClicks: number;
                 outboundClicksCtr: number;
+                /**
+                 * Clicks on links in the ad. LinkedIn: landing page clicks.
+                 */
                 inlineLinkClicks: number;
                 inlineLinkClickCtr: number;
                 uniqueClicks: number;
@@ -11267,12 +11600,18 @@ export type CampaignListItem = {
                 conversions: number;
                 allConversions: number;
                 costPerConversion: number;
+                /**
+                 * Counts by action type, as the network names them. LinkedIn: post_click and post_view are its website conversions (externalWebsiteConversions) after a click or a view, lead_gen its Lead Gen Form submissions (oneClickLeads), website the website conversions LinkedIn gives without the click / view split, and video_view its video views, which are not conversions. conversions counts all of them but video_view.
+                 */
                 actions: {
                     [key: string]: number;
                 };
                 actionValues: {
                     [key: string]: number;
                 };
+                /**
+                 * Value of the purchases attributed. Google and LinkedIn: the value of every conversion (LinkedIn conversionValueInLocalCurrency).
+                 */
                 purchaseValue: number;
                 roas: number;
                 costPerAction: {
@@ -11280,6 +11619,9 @@ export type CampaignListItem = {
                 };
                 outboundClicks: number;
                 outboundClicksCtr: number;
+                /**
+                 * Clicks on links in the ad. LinkedIn: landing page clicks.
+                 */
                 inlineLinkClicks: number;
                 inlineLinkClickCtr: number;
                 uniqueClicks: number;
@@ -11322,12 +11664,18 @@ export type CampaignListItem = {
                 conversions: number;
                 allConversions: number;
                 costPerConversion: number;
+                /**
+                 * Counts by action type, as the network names them. LinkedIn: post_click and post_view are its website conversions (externalWebsiteConversions) after a click or a view, lead_gen its Lead Gen Form submissions (oneClickLeads), website the website conversions LinkedIn gives without the click / view split, and video_view its video views, which are not conversions. conversions counts all of them but video_view.
+                 */
                 actions: {
                     [key: string]: number;
                 };
                 actionValues: {
                     [key: string]: number;
                 };
+                /**
+                 * Value of the purchases attributed. Google and LinkedIn: the value of every conversion (LinkedIn conversionValueInLocalCurrency).
+                 */
                 purchaseValue: number;
                 roas: number;
                 costPerAction: {
@@ -11335,6 +11683,9 @@ export type CampaignListItem = {
                 };
                 outboundClicks: number;
                 outboundClicksCtr?: number;
+                /**
+                 * Clicks on links in the ad. LinkedIn: landing page clicks.
+                 */
                 inlineLinkClicks: number;
                 inlineLinkClickCtr?: number;
                 uniqueClicks: number;
@@ -11378,12 +11729,18 @@ export type CampaignListItem = {
                 conversions: number;
                 allConversions: number;
                 costPerConversion: number;
+                /**
+                 * Counts by action type, as the network names them. LinkedIn: post_click and post_view are its website conversions (externalWebsiteConversions) after a click or a view, lead_gen its Lead Gen Form submissions (oneClickLeads), website the website conversions LinkedIn gives without the click / view split, and video_view its video views, which are not conversions. conversions counts all of them but video_view.
+                 */
                 actions: {
                     [key: string]: number;
                 };
                 actionValues: {
                     [key: string]: number;
                 };
+                /**
+                 * Value of the purchases attributed. Google and LinkedIn: the value of every conversion (LinkedIn conversionValueInLocalCurrency).
+                 */
                 purchaseValue: number;
                 roas: number;
                 costPerAction: {
@@ -11391,6 +11748,9 @@ export type CampaignListItem = {
                 };
                 outboundClicks: number;
                 outboundClicksCtr: number;
+                /**
+                 * Clicks on links in the ad. LinkedIn: landing page clicks.
+                 */
                 inlineLinkClicks: number;
                 inlineLinkClickCtr: number;
                 uniqueClicks: number;
@@ -11429,12 +11789,18 @@ export type CampaignListItem = {
                 conversions: number;
                 allConversions: number;
                 costPerConversion: number;
+                /**
+                 * Counts by action type, as the network names them. LinkedIn: post_click and post_view are its website conversions (externalWebsiteConversions) after a click or a view, lead_gen its Lead Gen Form submissions (oneClickLeads), website the website conversions LinkedIn gives without the click / view split, and video_view its video views, which are not conversions. conversions counts all of them but video_view.
+                 */
                 actions: {
                     [key: string]: number;
                 };
                 actionValues: {
                     [key: string]: number;
                 };
+                /**
+                 * Value of the purchases attributed. Google and LinkedIn: the value of every conversion (LinkedIn conversionValueInLocalCurrency).
+                 */
                 purchaseValue: number;
                 roas: number;
                 costPerAction: {
@@ -11442,6 +11808,9 @@ export type CampaignListItem = {
                 };
                 outboundClicks: number;
                 outboundClicksCtr: number;
+                /**
+                 * Clicks on links in the ad. LinkedIn: landing page clicks.
+                 */
                 inlineLinkClicks: number;
                 inlineLinkClickCtr: number;
                 uniqueClicks: number;
@@ -11480,12 +11849,18 @@ export type CampaignListItem = {
                 conversions: number;
                 allConversions: number;
                 costPerConversion: number;
+                /**
+                 * Counts by action type, as the network names them. LinkedIn: post_click and post_view are its website conversions (externalWebsiteConversions) after a click or a view, lead_gen its Lead Gen Form submissions (oneClickLeads), website the website conversions LinkedIn gives without the click / view split, and video_view its video views, which are not conversions. conversions counts all of them but video_view.
+                 */
                 actions: {
                     [key: string]: number;
                 };
                 actionValues: {
                     [key: string]: number;
                 };
+                /**
+                 * Value of the purchases attributed. Google and LinkedIn: the value of every conversion (LinkedIn conversionValueInLocalCurrency).
+                 */
                 purchaseValue: number;
                 roas: number;
                 costPerAction: {
@@ -11493,6 +11868,9 @@ export type CampaignListItem = {
                 };
                 outboundClicks: number;
                 outboundClicksCtr?: number;
+                /**
+                 * Clicks on links in the ad. LinkedIn: landing page clicks.
+                 */
                 inlineLinkClicks: number;
                 inlineLinkClickCtr?: number;
                 uniqueClicks: number;
@@ -11654,6 +12032,38 @@ export type ConversionGoalDay = {
      * Revenue of allConversions, in the ad account currency.
      */
     allRevenue: number;
+};
+
+export type ConversionActionDay = {
+    /**
+     * The day, YYYY-MM-DD, in the ad account's days.
+     */
+    date: string;
+    /**
+     * The platform campaign id.
+     */
+    campaignId: string;
+    /**
+     * The Google Ads conversion action id.
+     */
+    actionId: string;
+    actionName: string;
+    /**
+     * Conversions of the action Google counts in the Conversions column (0 when the action is secondary).
+     */
+    conversions: number;
+    /**
+     * Value of those conversions, in the ad account currency.
+     */
+    conversionsValue: number;
+    /**
+     * Every conversion of the action, primary or secondary.
+     */
+    allConversions: number;
+    /**
+     * Value of allConversions, in the ad account currency.
+     */
+    allConversionsValue: number;
 };
 
 export type PlatformQueryPage = {
@@ -12723,12 +13133,18 @@ export type Ad = {
         conversions: number;
         allConversions: number;
         costPerConversion: number;
+        /**
+         * Counts by action type, as the network names them. LinkedIn: post_click and post_view are its website conversions (externalWebsiteConversions) after a click or a view, lead_gen its Lead Gen Form submissions (oneClickLeads), website the website conversions LinkedIn gives without the click / view split, and video_view its video views, which are not conversions. conversions counts all of them but video_view.
+         */
         actions: {
             [key: string]: number;
         };
         actionValues: {
             [key: string]: number;
         };
+        /**
+         * Value of the purchases attributed. Google and LinkedIn: the value of every conversion (LinkedIn conversionValueInLocalCurrency).
+         */
         purchaseValue: number;
         roas: number;
         costPerAction: {
@@ -12736,6 +13152,9 @@ export type Ad = {
         };
         outboundClicks: number;
         outboundClicksCtr: number;
+        /**
+         * Clicks on links in the ad. LinkedIn: landing page clicks.
+         */
         inlineLinkClicks: number;
         inlineLinkClickCtr: number;
         uniqueClicks: number;
@@ -55692,12 +56111,18 @@ export type ListAdAccountAdsResponses = {
                 conversions: number;
                 allConversions: number;
                 costPerConversion: number;
+                /**
+                 * Counts by action type, as the network names them. LinkedIn: post_click and post_view are its website conversions (externalWebsiteConversions) after a click or a view, lead_gen its Lead Gen Form submissions (oneClickLeads), website the website conversions LinkedIn gives without the click / view split, and video_view its video views, which are not conversions. conversions counts all of them but video_view.
+                 */
                 actions: {
                     [key: string]: number;
                 };
                 actionValues: {
                     [key: string]: number;
                 };
+                /**
+                 * Value of the purchases attributed. Google and LinkedIn: the value of every conversion (LinkedIn conversionValueInLocalCurrency).
+                 */
                 purchaseValue: number;
                 roas: number;
                 costPerAction: {
@@ -55705,6 +56130,9 @@ export type ListAdAccountAdsResponses = {
                 };
                 outboundClicks: number;
                 outboundClicksCtr: number;
+                /**
+                 * Clicks on links in the ad. LinkedIn: landing page clicks.
+                 */
                 inlineLinkClicks: number;
                 inlineLinkClickCtr: number;
                 uniqueClicks: number;
@@ -76364,12 +76792,18 @@ export type GetAdMetricsResponses = {
                 conversions: number;
                 allConversions: number;
                 costPerConversion: number;
+                /**
+                 * Counts by action type, as the network names them. LinkedIn: post_click and post_view are its website conversions (externalWebsiteConversions) after a click or a view, lead_gen its Lead Gen Form submissions (oneClickLeads), website the website conversions LinkedIn gives without the click / view split, and video_view its video views, which are not conversions. conversions counts all of them but video_view.
+                 */
                 actions: {
                     [key: string]: number;
                 };
                 actionValues: {
                     [key: string]: number;
                 };
+                /**
+                 * Value of the purchases attributed. Google and LinkedIn: the value of every conversion (LinkedIn conversionValueInLocalCurrency).
+                 */
                 purchaseValue: number;
                 roas: number;
                 costPerAction: {
@@ -76377,6 +76811,9 @@ export type GetAdMetricsResponses = {
                 };
                 outboundClicks: number;
                 outboundClicksCtr: number;
+                /**
+                 * Clicks on links in the ad. LinkedIn: landing page clicks.
+                 */
                 inlineLinkClicks: number;
                 inlineLinkClickCtr: number;
                 uniqueClicks: number;
@@ -76427,12 +76864,18 @@ export type GetAdMetricsResponses = {
                 conversions: number;
                 allConversions: number;
                 costPerConversion: number;
+                /**
+                 * Counts by action type, as the network names them. LinkedIn: post_click and post_view are its website conversions (externalWebsiteConversions) after a click or a view, lead_gen its Lead Gen Form submissions (oneClickLeads), website the website conversions LinkedIn gives without the click / view split, and video_view its video views, which are not conversions. conversions counts all of them but video_view.
+                 */
                 actions: {
                     [key: string]: number;
                 };
                 actionValues: {
                     [key: string]: number;
                 };
+                /**
+                 * Value of the purchases attributed. Google and LinkedIn: the value of every conversion (LinkedIn conversionValueInLocalCurrency).
+                 */
                 purchaseValue: number;
                 roas: number;
                 costPerAction: {
@@ -76440,6 +76883,9 @@ export type GetAdMetricsResponses = {
                 };
                 outboundClicks: number;
                 outboundClicksCtr?: number;
+                /**
+                 * Clicks on links in the ad. LinkedIn: landing page clicks.
+                 */
                 inlineLinkClicks: number;
                 inlineLinkClickCtr?: number;
                 uniqueClicks: number;
@@ -76662,12 +77108,18 @@ export type GetCampaignMetricsResponses = {
                 conversions?: number;
                 allConversions?: number;
                 costPerConversion?: number;
+                /**
+                 * Counts by action type, as the network names them. LinkedIn: post_click and post_view are its website conversions (externalWebsiteConversions) after a click or a view, lead_gen its Lead Gen Form submissions (oneClickLeads), website the website conversions LinkedIn gives without the click / view split, and video_view its video views, which are not conversions. conversions counts all of them but video_view.
+                 */
                 actions?: {
                     [key: string]: number;
                 };
                 actionValues?: {
                     [key: string]: number;
                 };
+                /**
+                 * Value of the purchases attributed. Google and LinkedIn: the value of every conversion (LinkedIn conversionValueInLocalCurrency).
+                 */
                 purchaseValue?: number;
                 roas?: number;
                 costPerAction?: {
@@ -76675,6 +77127,9 @@ export type GetCampaignMetricsResponses = {
                 };
                 outboundClicks?: number;
                 outboundClicksCtr?: number;
+                /**
+                 * Clicks on links in the ad. LinkedIn: landing page clicks.
+                 */
                 inlineLinkClicks?: number;
                 inlineLinkClickCtr?: number;
                 uniqueClicks?: number;
@@ -76698,6 +77153,14 @@ export type GetCampaignMetricsResponses = {
                 video6SecWatchedActions?: number;
                 video6SecFocusedViews?: number;
                 costPerThruplay?: number;
+                /**
+                 * LinkedIn website conversions: actions post_click + post_view, or website when LinkedIn gives no click / view split. null on other networks.
+                 */
+                externalWebsiteConversions?: number | null;
+                /**
+                 * LinkedIn Lead Gen Form submissions: actions lead_gen. null on other networks.
+                 */
+                oneClickLeads?: number | null;
             };
             /**
              * With granularity=day: one point per day with delivery.
@@ -76717,12 +77180,18 @@ export type GetCampaignMetricsResponses = {
                 conversions?: number;
                 allConversions?: number;
                 costPerConversion?: number;
+                /**
+                 * Counts by action type, as the network names them. LinkedIn: post_click and post_view are its website conversions (externalWebsiteConversions) after a click or a view, lead_gen its Lead Gen Form submissions (oneClickLeads), website the website conversions LinkedIn gives without the click / view split, and video_view its video views, which are not conversions. conversions counts all of them but video_view.
+                 */
                 actions?: {
                     [key: string]: number;
                 };
                 actionValues?: {
                     [key: string]: number;
                 };
+                /**
+                 * Value of the purchases attributed. Google and LinkedIn: the value of every conversion (LinkedIn conversionValueInLocalCurrency).
+                 */
                 purchaseValue?: number;
                 roas?: number;
                 costPerAction?: {
@@ -76730,6 +77199,9 @@ export type GetCampaignMetricsResponses = {
                 };
                 outboundClicks?: number;
                 outboundClicksCtr?: number;
+                /**
+                 * Clicks on links in the ad. LinkedIn: landing page clicks.
+                 */
                 inlineLinkClicks?: number;
                 inlineLinkClickCtr?: number;
                 uniqueClicks?: number;
@@ -76753,6 +77225,14 @@ export type GetCampaignMetricsResponses = {
                 video6SecWatchedActions?: number;
                 video6SecFocusedViews?: number;
                 costPerThruplay?: number;
+                /**
+                 * LinkedIn website conversions: actions post_click + post_view, or website when LinkedIn gives no click / view split. null on other networks.
+                 */
+                externalWebsiteConversions?: number | null;
+                /**
+                 * LinkedIn Lead Gen Form submissions: actions lead_gen. null on other networks.
+                 */
+                oneClickLeads?: number | null;
                 date: string;
             }>;
             /**
@@ -76952,12 +77432,18 @@ export type GetAdSetMetricsResponses = {
                 conversions?: number;
                 allConversions?: number;
                 costPerConversion?: number;
+                /**
+                 * Counts by action type, as the network names them. LinkedIn: post_click and post_view are its website conversions (externalWebsiteConversions) after a click or a view, lead_gen its Lead Gen Form submissions (oneClickLeads), website the website conversions LinkedIn gives without the click / view split, and video_view its video views, which are not conversions. conversions counts all of them but video_view.
+                 */
                 actions?: {
                     [key: string]: number;
                 };
                 actionValues?: {
                     [key: string]: number;
                 };
+                /**
+                 * Value of the purchases attributed. Google and LinkedIn: the value of every conversion (LinkedIn conversionValueInLocalCurrency).
+                 */
                 purchaseValue?: number;
                 roas?: number;
                 costPerAction?: {
@@ -76965,6 +77451,9 @@ export type GetAdSetMetricsResponses = {
                 };
                 outboundClicks?: number;
                 outboundClicksCtr?: number;
+                /**
+                 * Clicks on links in the ad. LinkedIn: landing page clicks.
+                 */
                 inlineLinkClicks?: number;
                 inlineLinkClickCtr?: number;
                 uniqueClicks?: number;
@@ -76988,6 +77477,14 @@ export type GetAdSetMetricsResponses = {
                 video6SecWatchedActions?: number;
                 video6SecFocusedViews?: number;
                 costPerThruplay?: number;
+                /**
+                 * LinkedIn website conversions: actions post_click + post_view, or website when LinkedIn gives no click / view split. null on other networks.
+                 */
+                externalWebsiteConversions?: number | null;
+                /**
+                 * LinkedIn Lead Gen Form submissions: actions lead_gen. null on other networks.
+                 */
+                oneClickLeads?: number | null;
             };
             /**
              * With granularity=day: one point per day with delivery.
@@ -77007,12 +77504,18 @@ export type GetAdSetMetricsResponses = {
                 conversions?: number;
                 allConversions?: number;
                 costPerConversion?: number;
+                /**
+                 * Counts by action type, as the network names them. LinkedIn: post_click and post_view are its website conversions (externalWebsiteConversions) after a click or a view, lead_gen its Lead Gen Form submissions (oneClickLeads), website the website conversions LinkedIn gives without the click / view split, and video_view its video views, which are not conversions. conversions counts all of them but video_view.
+                 */
                 actions?: {
                     [key: string]: number;
                 };
                 actionValues?: {
                     [key: string]: number;
                 };
+                /**
+                 * Value of the purchases attributed. Google and LinkedIn: the value of every conversion (LinkedIn conversionValueInLocalCurrency).
+                 */
                 purchaseValue?: number;
                 roas?: number;
                 costPerAction?: {
@@ -77020,6 +77523,9 @@ export type GetAdSetMetricsResponses = {
                 };
                 outboundClicks?: number;
                 outboundClicksCtr?: number;
+                /**
+                 * Clicks on links in the ad. LinkedIn: landing page clicks.
+                 */
                 inlineLinkClicks?: number;
                 inlineLinkClickCtr?: number;
                 uniqueClicks?: number;
@@ -77043,6 +77549,14 @@ export type GetAdSetMetricsResponses = {
                 video6SecWatchedActions?: number;
                 video6SecFocusedViews?: number;
                 costPerThruplay?: number;
+                /**
+                 * LinkedIn website conversions: actions post_click + post_view, or website when LinkedIn gives no click / view split. null on other networks.
+                 */
+                externalWebsiteConversions?: number | null;
+                /**
+                 * LinkedIn Lead Gen Form submissions: actions lead_gen. null on other networks.
+                 */
+                oneClickLeads?: number | null;
                 date: string;
             }>;
             /**
@@ -77434,6 +77948,149 @@ export type ListConversionGoalDaysResponses = {
 };
 
 export type ListConversionGoalDaysResponse = ListConversionGoalDaysResponses[keyof ListConversionGoalDaysResponses];
+
+export type ListConversionActionDaysData = {
+    body?: never;
+    path?: never;
+    query: {
+        /**
+         * Rows per page, 1 to 100. Defaults to 50.
+         */
+        limit?: number;
+        /**
+         * pagination.nextCursor of the previous page, sent with the same query.
+         */
+        cursor?: string;
+        /**
+         * The Zernio id of a Google Ads ad account.
+         */
+        adAccountId: string;
+        /**
+         * First day, inclusive, in the ad account's days.
+         */
+        fromDate: string;
+        /**
+         * Last day, inclusive. The range is at most 92 days, inclusive.
+         */
+        toDate: string;
+        /**
+         * Comma-separated platform campaign ids, up to 100. Defaults to every campaign.
+         */
+        campaignId?: string;
+    };
+    url: '/metrics/ad-accounts/conversion-actions';
+};
+
+export type ListConversionActionDaysErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `platform_api_error`, `platform_not_supported`, `query_too_large`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type ListConversionActionDaysError = ListConversionActionDaysErrors[keyof ListConversionActionDaysErrors];
+
+export type ListConversionActionDaysResponses = {
+    /**
+     * Success
+     */
+    200: {
+        data: Array<ConversionActionDay>;
+        pagination: {
+            /**
+             * Send it as cursor, with the same query, to read the next page; null on the last page. To go back, send again a cursor received earlier: it reads from that point. Cursors do not expire, except where the list says so (changedSince) and where a list relays a platform cursor the platform expires.
+             */
+            nextCursor: string | null;
+            hasMore: boolean;
+        };
+        meta: {
+            fromDate: string;
+            toDate: string;
+            /**
+             * The ad account currency conversionsValue and allConversionsValue are in.
+             */
+            currency: string | null;
+            /**
+             * True while days of the range within the last 91 days are not synced yet (an ad account connected today, or a failed sync): those days have no rows yet, which does not mean no conversions. Read again after the next daily sync. Older days never have rows.
+             */
+            backfillPending: boolean;
+            /**
+             * True when the analytics backend was over capacity and part of this answer came from a stored copy instead of a live read.
+             */
+            stale: boolean;
+            /**
+             * With stale=true: when the oldest stored copy used stopped being fresh.
+             */
+            staleSince: string | null;
+        };
+    };
+};
+
+export type ListConversionActionDaysResponse = ListConversionActionDaysResponses[keyof ListConversionActionDaysResponses];
 
 export type QueryMetaAdsData = {
     body: {
