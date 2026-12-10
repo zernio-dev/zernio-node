@@ -13457,6 +13457,34 @@ export type MetricReportJob = {
     }>;
 };
 
+export type PostWindow = {
+    id: string;
+    /**
+     * The id of the external post this window tracks.
+     */
+    postId: string;
+    accountId: string;
+    platform: string;
+    platformPostId: string;
+    startsAt: string;
+    endsAt: string;
+    status: 'open' | 'completing' | 'completed' | 'cancelled';
+    finalReadAt: string | null;
+    completionReason: ('final_read' | 'unreachable' | 'post_deleted' | 'cancelled') | null;
+    requestedBy: string;
+    /**
+     * The latest stored metrics of the post, or null before its first read.
+     */
+    latest: {
+        views: number;
+        likes: number;
+        comments: number;
+        shares: number;
+        saves: number;
+        syncedAt: string | null;
+    } | null;
+};
+
 export type AutomationRewind = {
     /**
      * Also answer the comments left before this activation.
@@ -21080,6 +21108,30 @@ export type BalanceTopUpPayment = {
     [key: string]: unknown | string | ('succeeded' | 'processing' | 'requires_action') | (string | null) | number;
 };
 
+export type Payee = {
+    id: string;
+    payeeType: 'creator' | 'vendor';
+    payeeRef: string;
+    country: string;
+    /**
+     * restricted also covers an account Stripe rejected or holds for review.
+     */
+    onboardingStatus: 'pending' | 'complete' | 'restricted';
+    detailsSubmitted: boolean;
+    payoutsEnabled: boolean;
+    createdAt: string;
+    [key: string]: unknown | string | ('creator' | 'vendor') | ('pending' | 'complete' | 'restricted') | boolean;
+};
+
+export type PayeeOnboardingLink = {
+    /**
+     * Stripe's onboarding page for the payee. It expires within minutes: create a new one when it does.
+     */
+    url: string;
+    expiresAt: string;
+    [key: string]: unknown | string;
+};
+
 export type BalanceHostedTopUp = {
     topupId: string;
     /**
@@ -22286,6 +22338,73 @@ export type BillingInvoice = {
      * A card paid part of it, so the receipt operation answers.
      */
     hasReceipt: boolean;
+};
+
+export type PaymentMethodSetupLink = {
+    /**
+     * Stripe's page where a person saves a card on the billing account.
+     */
+    url: string;
+    sessionId: string;
+    expiresAt: string;
+    /**
+     * Whether the saved card becomes the default card.
+     */
+    makeDefault: boolean;
+    [key: string]: unknown | string | boolean;
+};
+
+export type PaymentMethodSetupLinkState = {
+    sessionId: string;
+    status: ('open' | 'complete' | 'expired') | null;
+    expiresAt: string;
+    /**
+     * The saved card, once the person completed the page.
+     */
+    paymentMethodId: string | null;
+    verification: {
+        required: boolean;
+        amountCents: number;
+        [key: string]: unknown | boolean | number;
+    };
+    [key: string]: unknown | string | (('open' | 'complete' | 'expired') | null) | (string | null) | {
+        required: boolean;
+        amountCents: number;
+        [key: string]: unknown | boolean | number;
+    };
+};
+
+export type BillingDetails = {
+    name: string | null;
+    address: {
+        line1: string | null;
+        line2: string | null;
+        city: string | null;
+        state: string | null;
+        postal_code: string | null;
+        country: string | null;
+        [key: string]: unknown | (string | null) | (string | null) | (string | null) | (string | null) | (string | null) | (string | null);
+    } | null;
+    taxIds: Array<{
+        type: string;
+        value: string;
+        verification: string | null;
+        [key: string]: unknown | string | (string | null);
+    }>;
+    [key: string]: unknown | (string | null) | ({
+        line1: string | null;
+        line2: string | null;
+        city: string | null;
+        state: string | null;
+        postal_code: string | null;
+        country: string | null;
+        [key: string]: unknown | (string | null) | (string | null) | (string | null) | (string | null) | (string | null) | (string | null);
+    } | null) | Array<{
+        type: string;
+        value: string;
+        verification: string | null;
+        [key: string]: unknown | string | (string | null);
+    }>;
 };
 
 export type BillingInvoiceReceipt = {
@@ -87590,6 +87709,379 @@ export type GetJobResultResponses = {
 
 export type GetJobResultResponse = GetJobResultResponses[keyof GetJobResultResponses];
 
+export type ListPostWindowsData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Rows per page, 1 to 100. Defaults to 50.
+         */
+        limit?: number;
+        /**
+         * pagination.nextCursor of the previous page, sent with the same query.
+         */
+        cursor?: string;
+        accountId?: string;
+        status?: 'open' | 'completing' | 'completed' | 'cancelled';
+    };
+    url: '/metrics/post-windows';
+};
+
+export type ListPostWindowsErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`, `unsupported_filter_combination`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type ListPostWindowsError = ListPostWindowsErrors[keyof ListPostWindowsErrors];
+
+export type ListPostWindowsResponses = {
+    /**
+     * Success
+     */
+    200: {
+        data: Array<PostWindow>;
+        pagination: {
+            /**
+             * Send it as cursor, with the same query, to read the next page; null on the last page. To go back, send again a cursor received earlier: it reads from that point. Cursors do not expire, except where the list says so (changedSince) and where a list relays a platform cursor the platform expires.
+             */
+            nextCursor: string | null;
+            hasMore: boolean;
+        };
+    };
+};
+
+export type ListPostWindowsResponse = ListPostWindowsResponses[keyof ListPostWindowsResponses];
+
+export type CreatePostWindowData = {
+    body: {
+        /**
+         * The id of a stored external post, or the platform id of the post.
+         */
+        postId?: string;
+        accountId?: string;
+        /**
+         * The public link of a post published by accountId. Short links are followed.
+         */
+        url?: string;
+        trackingDays?: number;
+        requestedBy?: string;
+    };
+    headers: {
+        'idempotency-key': string;
+    };
+    path?: never;
+    query?: never;
+    url: '/metrics/post-windows';
+};
+
+export type CreatePostWindowErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `idempotency_key_reused`, `platform_api_error`, `platform_not_supported`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type CreatePostWindowError = CreatePostWindowErrors[keyof CreatePostWindowErrors];
+
+export type CreatePostWindowResponses = {
+    /**
+     * It already existed: the same resource, nothing created
+     */
+    200: PostWindow | ExternalPostsSyncJob;
+    /**
+     * Success
+     */
+    201: PostWindow | ExternalPostsSyncJob;
+    /**
+     * Accepted: follow the job in the Location header
+     */
+    202: PostWindow | ExternalPostsSyncJob;
+};
+
+export type CreatePostWindowResponse = CreatePostWindowResponses[keyof CreatePostWindowResponses];
+
+export type DeletePostWindowData = {
+    body?: never;
+    path: {
+        windowId: string;
+    };
+    query?: never;
+    url: '/metrics/post-windows/{windowId}';
+};
+
+export type DeletePostWindowErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type DeletePostWindowError = DeletePostWindowErrors[keyof DeletePostWindowErrors];
+
+export type DeletePostWindowResponses = {
+    /**
+     * Success
+     */
+    200: PostWindow;
+};
+
+export type DeletePostWindowResponse = DeletePostWindowResponses[keyof DeletePostWindowResponses];
+
+export type GetPostWindowData = {
+    body?: never;
+    path: {
+        windowId: string;
+    };
+    query?: never;
+    url: '/metrics/post-windows/{windowId}';
+};
+
+export type GetPostWindowErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type GetPostWindowError = GetPostWindowErrors[keyof GetPostWindowErrors];
+
+export type GetPostWindowResponses = {
+    /**
+     * Success
+     */
+    200: PostWindow;
+};
+
+export type GetPostWindowResponse = GetPostWindowResponses[keyof GetPostWindowResponses];
+
 export type GetShareCardData = {
     body?: never;
     path?: never;
@@ -136416,6 +136908,191 @@ export type CreateBalanceTopUpResponses = {
 
 export type CreateBalanceTopUpResponse = CreateBalanceTopUpResponses[keyof CreateBalanceTopUpResponses];
 
+export type ListPayeesData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Rows per page, 1 to 100. Defaults to 50.
+         */
+        limit?: number;
+        /**
+         * pagination.nextCursor of the previous page, sent with the same query.
+         */
+        cursor?: string;
+        /**
+         * total counts the list on the first page, up to 10,000.
+         */
+        include?: string;
+    };
+    url: '/payouts/payees';
+};
+
+export type ListPayeesErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`, `unsupported_filter_combination`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type ListPayeesError = ListPayeesErrors[keyof ListPayeesErrors];
+
+export type ListPayeesResponses = {
+    /**
+     * Success
+     */
+    200: {
+        data: Array<Payee>;
+        pagination: {
+            /**
+             * Send it as cursor, with the same query, to read the next page; null on the last page. To go back, send again a cursor received earlier: it reads from that point. Cursors do not expire, except where the list says so (changedSince) and where a list relays a platform cursor the platform expires.
+             */
+            nextCursor: string | null;
+            hasMore: boolean;
+            total?: ListTotal;
+        };
+    };
+};
+
+export type ListPayeesResponse = ListPayeesResponses[keyof ListPayeesResponses];
+
+export type CreatePayeeOnboardingLinkData = {
+    body?: never;
+    path: {
+        payeeId: string;
+    };
+    query?: never;
+    url: '/payouts/payees/{payeeId}/onboarding-links';
+};
+
+export type CreatePayeeOnboardingLinkErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `missing_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type CreatePayeeOnboardingLinkError = CreatePayeeOnboardingLinkErrors[keyof CreatePayeeOnboardingLinkErrors];
+
+export type CreatePayeeOnboardingLinkResponses = {
+    /**
+     * Success
+     */
+    201: PayeeOnboardingLink;
+};
+
+export type CreatePayeeOnboardingLinkResponse = CreatePayeeOnboardingLinkResponses[keyof CreatePayeeOnboardingLinkResponses];
+
 export type CreateBalanceHostedTopUpData = {
     body: {
         fundingKey: string;
@@ -143269,6 +143946,374 @@ export type ListBillingInvoicesResponses = {
 };
 
 export type ListBillingInvoicesResponse = ListBillingInvoicesResponses[keyof ListBillingInvoicesResponses];
+
+export type CreatePaymentMethodSetupLinkData = {
+    body: {
+        makeDefault?: boolean;
+    };
+    headers: {
+        'idempotency-key': string;
+    };
+    path?: never;
+    query?: never;
+    url: '/billing/payment-method-setup-links';
+};
+
+export type CreatePaymentMethodSetupLinkErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `invalid_resource_state`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `missing_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `idempotency_key_reused`, `platform_api_error`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `payment_attempts_limited`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type CreatePaymentMethodSetupLinkError = CreatePaymentMethodSetupLinkErrors[keyof CreatePaymentMethodSetupLinkErrors];
+
+export type CreatePaymentMethodSetupLinkResponses = {
+    /**
+     * Success
+     */
+    201: PaymentMethodSetupLink;
+};
+
+export type CreatePaymentMethodSetupLinkResponse = CreatePaymentMethodSetupLinkResponses[keyof CreatePaymentMethodSetupLinkResponses];
+
+export type GetPaymentMethodSetupLinkData = {
+    body?: never;
+    path: {
+        sessionId: string;
+    };
+    query?: never;
+    url: '/billing/payment-method-setup-links/{sessionId}';
+};
+
+export type GetPaymentMethodSetupLinkErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `missing_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type GetPaymentMethodSetupLinkError = GetPaymentMethodSetupLinkErrors[keyof GetPaymentMethodSetupLinkErrors];
+
+export type GetPaymentMethodSetupLinkResponses = {
+    /**
+     * Success
+     */
+    200: PaymentMethodSetupLinkState;
+};
+
+export type GetPaymentMethodSetupLinkResponse = GetPaymentMethodSetupLinkResponses[keyof GetPaymentMethodSetupLinkResponses];
+
+export type GetBillingDetailsData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/billing/details';
+};
+
+export type GetBillingDetailsErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type GetBillingDetailsError = GetBillingDetailsErrors[keyof GetBillingDetailsErrors];
+
+export type GetBillingDetailsResponses = {
+    /**
+     * Success
+     */
+    200: BillingDetails;
+};
+
+export type GetBillingDetailsResponse = GetBillingDetailsResponses[keyof GetBillingDetailsResponses];
+
+export type UpdateBillingDetailsData = {
+    body: {
+        name?: string;
+        address?: {
+            line1?: string;
+            line2?: string | null;
+            city?: string | null;
+            state?: string | null;
+            postal_code?: string | null;
+            country: string;
+        };
+        taxId?: {
+            type: 'eu_vat' | 'us_ein' | 'br_cnpj' | 'jp_cn' | 'il_vat' | 'my_sst' | 'ar_cuit' | 'co_nit' | 'hk_br' | 'ad_nrt' | 'gb_vat' | 'ca_bn' | 'au_abn' | 'nz_gst' | 'in_gst' | 'ch_vat' | 'no_vat' | 'mx_rfc' | 'sg_gst' | 'za_vat' | 'ae_trn' | 'sa_vat' | 'kr_brn' | 'tr_tin' | 'id_npwp' | 'th_vat' | 'ph_tin' | 'cl_tin' | 'pe_ruc' | 'ua_vat' | 'is_vat' | 'li_vat' | 'tw_vat' | 'vn_tin' | 'eg_tin' | 'ke_pin' | 'ng_tin' | 'ge_vat' | 'rs_pib' | 'ru_inn';
+            value: string;
+        } | null;
+    };
+    headers: {
+        'idempotency-key': string;
+    };
+    path?: never;
+    query?: never;
+    url: '/billing/details';
+};
+
+export type UpdateBillingDetailsErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_billing_address`, `invalid_field_value`, `invalid_json_body`, `invalid_resource_state`, `invalid_tax_id`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `missing_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `idempotency_key_reused`, `platform_api_error`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type UpdateBillingDetailsError = UpdateBillingDetailsErrors[keyof UpdateBillingDetailsErrors];
+
+export type UpdateBillingDetailsResponses = {
+    /**
+     * Success
+     */
+    200: BillingDetails;
+};
+
+export type UpdateBillingDetailsResponse = UpdateBillingDetailsResponses[keyof UpdateBillingDetailsResponses];
 
 export type GetBillingInvoiceReceiptData = {
     body?: never;
