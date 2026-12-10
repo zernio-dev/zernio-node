@@ -597,6 +597,8 @@ export const operations = {
   getBlogArticle: { method: 'GET', path: '/blogs/{blogId}/articles/{articleId}' },
   updateBlogArticle: { method: 'PATCH', path: '/blogs/{blogId}/articles/{articleId}' },
   deleteBlogArticle: { method: 'DELETE', path: '/blogs/{blogId}/articles/{articleId}' },
+  listBlogDeliveries: { method: 'GET', path: '/blogs/{blogId}/deliveries', cursor: 'query' },
+  createBlogTestDelivery: { method: 'POST', path: '/blogs/{blogId}/test' },
   listOperations: { method: 'GET', path: '/operations' },
   listDiscordMembers: { method: 'GET', path: '/channels/discord/{accountId}/members', cursor: 'query' },
   searchDiscordMembers: { method: 'GET', path: '/channels/discord/{accountId}/members/search' },
