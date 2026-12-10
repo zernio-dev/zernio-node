@@ -13623,6 +13623,15 @@ export type Automation = {
         }>;
     };
     /**
+     * Comment automations only: the Kit, Klaviyo or Mailchimp connections the email collected by contactGate is sent to after the DM, with double opt-in. A failure there never holds the DM.
+     */
+    contactDestinations?: Array<{
+        accountId: string;
+        targetType: 'form' | 'list' | 'audience';
+        targetId: string;
+        targetName?: string;
+    }>;
+    /**
      * On create and update only: settings that were saved but will not take effect, such as liking Instagram comments.
      */
     warnings?: Array<string>;
@@ -13644,7 +13653,12 @@ export type Automation = {
             excludedBy?: string;
             at?: string;
         }>;
-    } | Array<string> | undefined;
+    } | Array<{
+        accountId: string;
+        targetType: 'form' | 'list' | 'audience';
+        targetId: string;
+        targetName?: string;
+    }> | Array<string> | undefined;
 };
 
 export type ActivatedAutomation = {
@@ -13685,6 +13699,15 @@ export type ActivatedAutomation = {
         }>;
     };
     /**
+     * Comment automations only: the Kit, Klaviyo or Mailchimp connections the email collected by contactGate is sent to after the DM, with double opt-in. A failure there never holds the DM.
+     */
+    contactDestinations?: Array<{
+        accountId: string;
+        targetType: 'form' | 'list' | 'audience';
+        targetId: string;
+        targetName?: string;
+    }>;
+    /**
      * On create and update only: settings that were saved but will not take effect, such as liking Instagram comments.
      */
     warnings?: Array<string>;
@@ -13716,7 +13739,12 @@ export type ActivatedAutomation = {
             excludedBy?: string;
             at?: string;
         }>;
-    } | Array<string> | {
+    } | Array<{
+        accountId: string;
+        targetType: 'form' | 'list' | 'audience';
+        targetId: string;
+        targetName?: string;
+    }> | Array<string> | {
         /**
          * Read it with GET /jobs/{jobId}: its result counts the DMs it queued.
          */
@@ -33439,6 +33467,11 @@ export type CreateConnectionData = {
         name?: string;
     } | {
         platform: 'mailchimp';
+        profileId: string;
+        apiKey: string;
+        name?: string;
+    } | {
+        platform: 'kit';
         profileId: string;
         apiKey: string;
         name?: string;
@@ -85759,6 +85792,10 @@ export type PreviewAutomationDraftData = {
          * Comment automations on Instagram and Facebook only: `{ field: email | phone | either, message }` asks for an email or phone number before the DM and sends the DM once a valid one comes back. null turns it off.
          */
         contactGate?: unknown;
+        /**
+         * Comment to DM only: up to 5 Kit, Klaviyo or Mailchimp connections, each { accountId, targetType, targetId, targetName }, that the email collected by contactGate is sent to, with double opt-in. Needs a contactGate whose field is email or either; a phone is never sent. targetType is form on Kit (the form must have double opt-in on), list on Klaviyo (a double opt-in list; the key needs Lists, Profiles and Subscriptions; suppressed profiles are skipped), audience on Mailchimp (new contacts are added as pending).
+         */
+        contactDestinations?: unknown;
     };
     path?: never;
     query?: {
@@ -85864,6 +85901,10 @@ export type BacktestAutomationDraftData = {
          * Comment automations on Instagram and Facebook only: `{ field: email | phone | either, message }` asks for an email or phone number before the DM and sends the DM once a valid one comes back. null turns it off.
          */
         contactGate?: unknown;
+        /**
+         * Comment to DM only: up to 5 Kit, Klaviyo or Mailchimp connections, each { accountId, targetType, targetId, targetName }, that the email collected by contactGate is sent to, with double opt-in. Needs a contactGate whose field is email or either; a phone is never sent. targetType is form on Kit (the form must have double opt-in on), list on Klaviyo (a double opt-in list; the key needs Lists, Profiles and Subscriptions; suppressed profiles are skipped), audience on Mailchimp (new contacts are added as pending).
+         */
+        contactDestinations?: unknown;
     };
     path?: never;
     query?: {
@@ -86079,6 +86120,10 @@ export type CreateAutomationData = {
          * Comment automations on Instagram and Facebook only: `{ field: email | phone | either, message }` asks for an email or phone number before the DM and sends the DM once a valid one comes back. null turns it off.
          */
         contactGate?: unknown;
+        /**
+         * Comment to DM only: up to 5 Kit, Klaviyo or Mailchimp connections, each { accountId, targetType, targetId, targetName }, that the email collected by contactGate is sent to, with double opt-in. Needs a contactGate whose field is email or either; a phone is never sent. targetType is form on Kit (the form must have double opt-in on), list on Klaviyo (a double opt-in list; the key needs Lists, Profiles and Subscriptions; suppressed profiles are skipped), audience on Mailchimp (new contacts are added as pending).
+         */
+        contactDestinations?: unknown;
     };
     headers: {
         'idempotency-key': string;
@@ -86363,6 +86408,10 @@ export type UpdateAutomationData = {
          * Comment automations on Instagram and Facebook only: `{ field: email | phone | either, message }` asks for an email or phone number before the DM and sends the DM once a valid one comes back. null turns it off.
          */
         contactGate?: unknown;
+        /**
+         * Comment to DM only: up to 5 Kit, Klaviyo or Mailchimp connections, each { accountId, targetType, targetId, targetName }, that the email collected by contactGate is sent to, with double opt-in. Needs a contactGate whose field is email or either; a phone is never sent. targetType is form on Kit (the form must have double opt-in on), list on Klaviyo (a double opt-in list; the key needs Lists, Profiles and Subscriptions; suppressed profiles are skipped), audience on Mailchimp (new contacts are added as pending).
+         */
+        contactDestinations?: unknown;
     };
     headers?: {
         /**
