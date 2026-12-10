@@ -973,6 +973,7 @@ export const operations = {
   rejectCreatorCampaignDraft: { method: 'POST', path: '/creator-campaigns/{campaignId}/drafts/{draftId}/reject' },
   requestCreatorCampaignDraftRevision: { method: 'POST', path: '/creator-campaigns/{campaignId}/drafts/{draftId}/request-revision' },
   listCreatorCampaignSamples: { method: 'GET', path: '/creator-campaigns/{campaignId}/samples', cursor: 'query' },
+  getCreatorCampaignSample: { method: 'GET', path: '/creator-campaigns/{campaignId}/samples/{sampleId}' },
   approveCreatorCampaignSample: { method: 'POST', path: '/creator-campaigns/{campaignId}/samples/{sampleId}/approve' },
   declineCreatorCampaignSample: { method: 'POST', path: '/creator-campaigns/{campaignId}/samples/{sampleId}/decline' },
   shipCreatorCampaignSample: { method: 'POST', path: '/creator-campaigns/{campaignId}/samples/{sampleId}/ship' },

@@ -1312,6 +1312,7 @@ export function createNamespaces(transport: Transport<OperationId>) {
       requestCreatorCampaignDraftRevision: (options: OperationInput<T.RequestCreatorCampaignDraftRevisionData>) => transport.send<T.RequestCreatorCampaignDraftRevisionResponse>('requestCreatorCampaignDraftRevision', options),
       listCreatorCampaignSamples: (options: OperationInput<T.ListCreatorCampaignSamplesData>) => transport.send<T.ListCreatorCampaignSamplesResponse>('listCreatorCampaignSamples', options),
       listCreatorCampaignSamplesAll: (options: OperationInput<T.ListCreatorCampaignSamplesData>) => transport.paginate<T.ListCreatorCampaignSamplesResponse>('listCreatorCampaignSamples', options),
+      getCreatorCampaignSample: (options: OperationInput<T.GetCreatorCampaignSampleData>) => transport.send<T.GetCreatorCampaignSampleResponse>('getCreatorCampaignSample', options),
       approveCreatorCampaignSample: (options: OperationInput<T.ApproveCreatorCampaignSampleData>) => transport.send<T.ApproveCreatorCampaignSampleResponse>('approveCreatorCampaignSample', options),
       declineCreatorCampaignSample: (options: OperationInput<T.DeclineCreatorCampaignSampleData>) => transport.send<T.DeclineCreatorCampaignSampleResponse>('declineCreatorCampaignSample', options),
       shipCreatorCampaignSample: (options: OperationInput<T.ShipCreatorCampaignSampleData>) => transport.send<T.ShipCreatorCampaignSampleResponse>('shipCreatorCampaignSample', options),
