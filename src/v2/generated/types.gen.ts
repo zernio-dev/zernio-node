@@ -15562,7 +15562,7 @@ export type BlogArticleFailedWebhook = {
     data: {
         failure: {
             /**
-             * `not_published`: still scheduled an hour after its time. `not_found`: gone from the platform. `platform_error`: the platform answered errors for that hour; on a webhook blog, the URL failed every send for 24 hours or refused the article with a 4xx. `account_unavailable`: the account was disconnected.
+             * `not_published`: still scheduled an hour after its time. `not_found`: gone from the platform. `platform_error`: the platform answered errors for that hour; on a webhook blog, the URL failed every send for 24 hours, refused the article with a 4xx other than 408 or 429, or resolves to a private address. `account_unavailable`: the account was disconnected (on a webhook blog, still 24 hours after the time).
              */
             reason: 'not_published' | 'not_found' | 'platform_error' | 'account_unavailable';
             message: string;

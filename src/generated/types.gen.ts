@@ -27602,7 +27602,7 @@ export type WebhookBlogArticle = {
      * The blog id of `GET /v2/blogs`: `{accountId}.{platformBlogId}`.
      */
     blogId: string;
-    platform: 'shopify' | 'wordpress' | 'wix' | 'webflow';
+    platform: 'shopify' | 'wordpress' | 'wix' | 'webflow' | 'webhook';
     title: string;
     handle: string;
     /**
@@ -27618,6 +27618,8 @@ export type WebhookBlogArticle = {
      */
     publishedAt: (string) | null;
 };
+
+export type platform26 = 'shopify' | 'wordpress' | 'wix' | 'webflow' | 'webhook';
 
 /**
  * The tracked message an email.* event is about. `messageId` and `threadId` are the provider ids (read the message with `GET /v1/email/messages/{messageId}`); `metadata` is what you sent with it.
@@ -29640,7 +29642,7 @@ export type WebhookPayloadBlogArticleFailed = {
          * The connected blog account.
          */
         id: string;
-        platform: 'shopify' | 'wordpress' | 'wix' | 'webflow';
+        platform: 'shopify' | 'wordpress' | 'wix' | 'webflow' | 'webhook';
         username: (string) | null;
     };
     /**
@@ -29702,7 +29704,7 @@ export type WebhookPayloadBlogArticlePublished = {
          * The connected blog account.
          */
         id: string;
-        platform: 'shopify' | 'wordpress' | 'wix' | 'webflow';
+        platform: 'shopify' | 'wordpress' | 'wix' | 'webflow' | 'webhook';
         username: (string) | null;
     };
     /**
@@ -30879,7 +30881,7 @@ export type WebhookPayloadComment = {
 
 export type event49 = 'comment.received';
 
-export type platform26 = 'instagram' | 'facebook' | 'threads' | 'youtube' | 'linkedin' | 'bluesky' | 'reddit' | 'tiktok';
+export type platform27 = 'instagram' | 'facebook' | 'threads' | 'youtube' | 'linkedin' | 'bluesky' | 'reddit' | 'tiktok';
 
 export type WebhookPayloadCommerceOrder = {
     /**
@@ -32277,7 +32279,7 @@ export type WebhookPayloadMention = {
 
 export type event72 = 'mention.received';
 
-export type platform27 = 'instagram' | 'facebook' | 'linkedin';
+export type platform28 = 'instagram' | 'facebook' | 'linkedin';
 
 /**
  * Null on LinkedIn.
@@ -33444,7 +33446,7 @@ export type event77 = 'message.sent';
 /**
  * Every platform whose outgoing messages Zernio observes. sms is absent on purpose: its carrier receipts update delivery status and never raise message.sent.
  */
-export type platform28 = 'instagram' | 'facebook' | 'telegram' | 'whatsapp' | 'twitter' | 'reddit' | 'bluesky' | 'slack' | 'tiktok' | 'imessage' | 'line' | 'wechat';
+export type platform29 = 'instagram' | 'facebook' | 'telegram' | 'whatsapp' | 'twitter' | 'reddit' | 'bluesky' | 'slack' | 'tiktok' | 'imessage' | 'line' | 'wechat';
 
 /**
  * WhatsApp send origin. Absent on non-WhatsApp platforms.
@@ -34504,7 +34506,7 @@ export type WebhookPayloadWhatsAppAccountAlertReceived = {
 
 export type event95 = 'whatsapp.account.alert_received';
 
-export type platform29 = 'whatsapp';
+export type platform30 = 'whatsapp';
 
 /**
  * Webhook payload for `whatsapp.account.health_updated`. Fired when a connected
