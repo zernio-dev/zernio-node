@@ -2143,6 +2143,25 @@ try {
 - Node.js 18+
 - [Zernio API key](https://zernio.com) (free tier available)
 
+## Stability
+
+`@zernio/node` follows [Semantic Versioning](https://semver.org) as it applies to 0.x versions:
+
+- **Patch** (`0.3.x`): new methods, namespaces, types and fields from the OpenAPI specs, and bug fixes. Upgrading never removes or renames a public name.
+- **Minor** (`0.x.0`): a release that removes or renames a public name, or changes a documented behaviour (a default timeout, retry rules, an error class). The GitHub release lists the removed names, and [CHANGELOG.md](CHANGELOG.md) explains hand-written changes.
+- npm's default range (`^0.3.0`) takes patches and stops before the next minor, so a breaking release never reaches you without a version change in `package.json`.
+
+The public surface is what the package root exports: the `Zernio` client and its v1 namespaces and methods (`zernio.<namespace>.<method>`), the v2 namespaces and methods (`zernio.v2.<namespace>.<method>`, `zernio.v2.waitForJob`), the error classes, the option types, and the generated types (top-level for v1, `V2.*` for v2). Deep imports (`@zernio/node/dist/...`, `_shims`) are internal.
+
+What the version number does not cover:
+
+- Generated helper types whose names start with a lowercase letter (`action2`, `status24`) are derived from inline enums and are renumbered when the spec changes. Reference the field instead, for example `CreatePostData['body']`.
+- Field shapes inside generated types follow the API spec. A field the API stops returning, or a new required request field, can arrive in a patch.
+
+Deprecations: when a method or namespace is renamed and the endpoint still exists, we add a `@deprecated` alias with the old name that points to the new one where we can (as `zernio.ads` does for the split ads namespaces) and keep it for at least 90 days. Removing the alias, or a rename that ships without one, is a minor release.
+
+v1 and v2: the top-level namespaces are generated from the v1 API, which is supported until March 7, 2027; removing them from the SDK after that date will be a minor release announced here first. `zernio.v2` is generated from the v2 API and follows the same rules: a removed or renamed v2 operation is a minor release, and the hand-written runtime under it (retries, timeouts, `ZernioV2Error`, `waitForJob`) only changes behaviour in a minor release.
+
 ## Links
 
 - [Documentation](https://docs.zernio.com)

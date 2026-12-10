@@ -112,6 +112,17 @@ jobs:
       - name: Run tests
         run: npm test
 
+      - name: Detect removed public exports
+        id: surface
+        continue-on-error: true
+        run: |
+          CURRENT_VERSION=$(node -p "require('./package.json').version")
+          BASE="v${CURRENT_VERSION}"
+          if ! git rev-parse --verify --quiet "${BASE}^{commit}" > /dev/null; then
+            BASE=HEAD
+          fi
+          npx tsx scripts/detect-removed-exports.ts --base "$BASE"
+
       - name: Check for changes
         id: changes
         run: |
@@ -125,12 +136,22 @@ jobs:
       - name: Bump version and commit
         if: steps.changes.outputs.has_changes == 'true'
         id: version
+        env:
+          SURFACE_OUTCOME: ${{ steps.surface.outcome }}
+          SURFACE_BUMP: ${{ steps.surface.outputs.bump }}
+          REMOVED_COUNT: ${{ steps.surface.outputs.removed_count }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
-          # Bump patch version
-          NEW_VERSION=$(npm version patch --no-git-tag-version)
+          BUMP=patch
+          if [ "$SURFACE_OUTCOME" != "success" ]; then
+            echo "::warning::The removed-exports check failed; publishing a patch. Compare the public names of this release by hand."
+          elif [ "$SURFACE_BUMP" = "minor" ]; then
+            BUMP=minor
+            echo "::warning::$REMOVED_COUNT public names were removed or renamed; publishing a minor."
+          fi
+          NEW_VERSION=$(npm version "$BUMP" --no-git-tag-version)
           echo "new_version=$NEW_VERSION" >> $GITHUB_OUTPUT
 
           # Stage version change
@@ -194,6 +215,34 @@ jobs:
           CURRENT_VERSION=$(node -p "require('./package.json').version")
           echo "tag=v${CURRENT_VERSION}" >> $GITHUB_OUTPUT
 
+      - name: Write release notes
+        if: steps.changes.outputs.has_changes == 'true' || inputs.force_publish == true
+        env:
+          TAG: ${{ steps.tag.outputs.tag }}
+          REMOVED_COUNT: ${{ steps.surface.outputs.removed_count }}
+          REMOVED: ${{ steps.surface.outputs.removed }}
+        run: |
+          {
+            echo "## Auto-generated SDK Update"
+            echo
+            echo "This release was automatically generated from the latest OpenAPI spec."
+            echo
+            if [ "${REMOVED_COUNT:-0}" -gt 0 ] 2>/dev/null; then
+              echo "### Removed or renamed ($REMOVED_COUNT)"
+              echo
+              echo "These public names no longer exist, so this release bumps the minor version:"
+              echo
+              echo '```'
+              echo "$REMOVED"
+              echo '```'
+              echo
+            fi
+            echo '```bash'
+            echo "npm install @zernio/node@$TAG"
+            echo '```'
+          } > "$RUNNER_TEMP/release-notes.md"
+          cat "$RUNNER_TEMP/release-notes.md"
+
       - name: Create GitHub Release
         if: steps.changes.outputs.has_changes == 'true' || inputs.force_publish == true
         uses: softprops/action-gh-release@v1
@@ -201,13 +250,6 @@ jobs:
           tag_name: ${{ steps.tag.outputs.tag }}
           name: ${{ steps.tag.outputs.tag }}
           generate_release_notes: true
-          body: |
-            ## Auto-generated SDK Update
-
-            This release was automatically generated from the latest OpenAPI spec.
-
-            ```bash
-            npm install @zernio/node@${{ steps.tag.outputs.tag }}
-            ```
+          body_path: ${{ runner.temp }}/release-notes.md
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
