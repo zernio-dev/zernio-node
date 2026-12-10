@@ -43375,6 +43375,9 @@ export type UpdatePostData = {
             };
         }>;
         scheduledFor?: string;
+        /**
+         * Publishes the post now. Without `platforms`, the post's platforms are kept as they are: when every platform left to publish has failed, this returns 409 `invalid_resource_state` and changes nothing. Republish failed platforms with `POST /v1/posts/{postId}/retry`.
+         */
         publishNow?: boolean;
         /**
          * When omitted, the post keeps its current draft status. Send `false` to promote a draft to scheduled (combined with `scheduledFor`, `publishNow`, or a queue).
