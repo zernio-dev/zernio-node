@@ -5166,6 +5166,10 @@ export type AdAccountAdRequest = {
             thumbnailUrl?: '' | string;
         };
     }>;
+    /**
+     * Reddit only: the id of the ad account's payment method (funding instrument) the new campaign bills to. Omitted: the ad account's only usable payment method; with none or several, the campaign is created without one, and a campaign create answers the warning `reddit_payment_method_missing` or `reddit_payment_method_ambiguous`. An id that is not a usable payment method of the ad account is refused with invalid_field_value: a campaign create answers 422, while an ad or boost create, which runs as a job, fails the job with that error. If Reddit cannot list the payment methods, the id is sent as given.
+     */
+    fundingInstrumentId?: string;
 };
 
 /**
@@ -5559,6 +5563,10 @@ export type AdAccountBoostRequest = {
     campaignStatus?: 'ACTIVE' | 'PAUSED';
     adSetStatus?: 'ACTIVE' | 'PAUSED';
     adStatus?: 'ACTIVE' | 'PAUSED';
+    /**
+     * Reddit only: the id of the ad account's payment method (funding instrument) the new campaign bills to. Omitted: the ad account's only usable payment method; with none or several, the campaign is created without one, and a campaign create answers the warning `reddit_payment_method_missing` or `reddit_payment_method_ambiguous`. An id that is not a usable payment method of the ad account is refused with invalid_field_value: a campaign create answers 422, while an ad or boost create, which runs as a job, fails the job with that error. If Reddit cannot list the payment methods, the id is sent as given.
+     */
+    fundingInstrumentId?: string;
 };
 
 export type AdAccountMessagingAdRequest = {
@@ -5984,6 +5992,10 @@ export type AdAccountCampaignRequest = {
         searchPartners?: boolean;
         displayNetwork?: boolean;
     };
+    /**
+     * Reddit only: the id of the ad account's payment method (funding instrument) the new campaign bills to. Omitted: the ad account's only usable payment method; with none or several, the campaign is created without one, and a campaign create answers the warning `reddit_payment_method_missing` or `reddit_payment_method_ambiguous`. An id that is not a usable payment method of the ad account is refused with invalid_field_value: a campaign create answers 422, while an ad or boost create, which runs as a job, fails the job with that error. If Reddit cannot list the payment methods, the id is sent as given.
+     */
+    fundingInstrumentId?: string;
     /**
      * PAUSED (the default) or ACTIVE. Google, X and The Trade Desk always create the campaign paused, and LinkedIn as a draft, whatever this says.
      */
@@ -11534,6 +11546,10 @@ export type CreatedAdAccountCampaign = {
      * The new campaign's status as its network names it. Google and X answer none, so this repeats the requested status, although both create the campaign paused.
      */
     status: string;
+    /**
+     * Non-blocking notes on the create, each starting with its code. Reddit: `reddit_payment_method_missing` (the ad account has no usable payment method) and `reddit_payment_method_ambiguous` (it has several and no fundingInstrumentId was sent): the campaign is created without a payment method, and Reddit reviews it only once one is assigned in Reddit Ads Manager.
+     */
+    warnings?: Array<string>;
 };
 
 export type Lead = {
@@ -14668,7 +14684,7 @@ export type AnnouncedBlogArticle = {
      * The blog id of GET /blogs.
      */
     blogId: string;
-    platform: 'shopify' | 'wordpress' | 'wix' | 'webflow';
+    platform: 'shopify' | 'wordpress' | 'wix' | 'webflow' | 'webhook';
     title: string;
     handle: string;
     /**
@@ -14696,7 +14712,7 @@ export type BlogArticleFailedWebhook = {
     data: {
         failure: {
             /**
-             * `not_published`: still scheduled an hour after its time. `not_found`: gone from the platform. `platform_error`: the platform answered errors for that hour. `account_unavailable`: the account was disconnected.
+             * `not_published`: still scheduled an hour after its time. `not_found`: gone from the platform. `platform_error`: the platform answered errors for that hour; on a webhook blog, the URL failed every send for 24 hours or refused the article with a 4xx. `account_unavailable`: the account was disconnected.
              */
             reason: 'not_published' | 'not_found' | 'platform_error' | 'account_unavailable';
             message: string;
@@ -14721,7 +14737,7 @@ export type Blog = {
      * Use it in every /v2/blogs/{blogId} path.
      */
     id: string;
-    platform: 'shopify' | 'wordpress' | 'wix' | 'webflow';
+    platform: 'shopify' | 'wordpress' | 'wix' | 'webflow' | 'webhook';
     title: string;
     handle: string;
     accountId: string;
@@ -14737,7 +14753,7 @@ export type BlogArticle = {
      * The blog id from GET /v2/blogs.
      */
     blogId: string;
-    platform: 'shopify' | 'wordpress' | 'wix' | 'webflow';
+    platform: 'shopify' | 'wordpress' | 'wix' | 'webflow' | 'webhook';
     title: string;
     bodyHtml: string | null;
     handle: string;
@@ -35595,7 +35611,7 @@ export type ListConnectionOrganizationUsersResponse = ListConnectionOrganization
 
 export type CreateConnectionData = {
     /**
-     * The platform and what it needs: a site URL, username and Application Password for WordPress, a site token for Webflow, a store domain and Admin API access token for Shopify (or its store domain and a redirectUrl to open the Shopify login), an API key for OpenAI Ads and Whop Ads (which need ads access), a handle and app password for Bluesky, a token, WABA id and phone number id for WhatsApp, and the keys each conversion destination asks for (Awin, Klaviyo, Impact, Attentive, Snapchat Ads, The Trade Desk, Outbrain, Criteo, Taboola, AppLovin; ads access required), a Conversions API token and connection ID for Spotify Ads (spotifyads, ads access required), an account ID and Conversion API token for Quora Ads (quoraads, ads access required), a pixel ID and Conversions API access token for Nextdoor Ads (nextdoorads, ads access required), an Advertisable EID, Pixel EID and Server Access Token for AdRoll (adrollads, ads access required), a partner ID and API token for a Trade Desk partner (tradedeskdsp, ads access required), an API key for Paddle, a site and API key for Chargebee, a Channel ID and secret for LINE, an App ID and secret for WeChat, the chat id of a Telegram channel or group where the Zernio bot is an admin. Each of those connects at once. Instagram, TikTok, YouTube, X, Threads, Google, Microsoft, Google Business, LinkedIn, Facebook, Snapchat, Pinterest, Slack, Discord, WhatsApp, Google Analytics, Search Console, Campaign Manager 360, Tag Manager, Amazon Ads (with region and access), HubSpot, Stripe, Wix, WordPress.com, Webflow (by login: WordPress and Webflow also take their pasted credentials), Salesforce (with environment) and LeadConnector (gohighlevel) take a redirectUrl and answer awaiting_authorization with the authUrl to send the user to; GET /v2/connections/{connectionId} reads how it ended. A LeadConnector agency install ends connected with no accountIds: its locations connect after the response, each sending an account.connected webhook. A Google Business, LinkedIn, Facebook, Snapchat, Pinterest, WhatsApp, Google Analytics, Search Console or Campaign Manager 360 login that can reach several accounts, numbers, properties, sites or profiles, and every Slack or Discord install, ends awaiting_selection, with its options, and POST /v2/connections/{connectionId}/complete connects the ones picked. An Instagram connection with loginMethod facebook_login opens the Facebook login instead and ends awaiting_selection with the Instagram professional accounts linked to its Pages. An email connection answers awaiting_authorization with the authUrl of a Zernio page where the user enters any mailbox: Gmail and Microsoft addresses go on to their sign-in, every other address to IMAP with the provider's app password steps. A Google or Microsoft connection with fromOrgConnectionId and email adds a mailbox of an active organization connection (see /v2/connections/organizations) at once, with no login. A Slack connection with fromAccountId reuses the workspace install of that Slack account, with no redirect, and answers awaiting_selection with the channels the bot can post in. WhatsApp also connects at once from the code the Meta JavaScript SDK hands back after Embedded Signup on your own page (see GET /v2/connections/whatsapp/sdk-config). WeChat with loginMethod qr_code takes a redirectUrl and answers awaiting_authorization with the authUrl of a Zernio page that opens the WeChat QR code authorization (open only to some accounts for now; the others get 403 platform_not_available_yet). A Google Business location that a Google login of the team already manages connects at once, with no redirect, from fromAccountId and locationId. A Facebook Page that a Facebook login of the team already manages connects the same way, as its own account, from fromAccountId and pageId, and the source account keeps its own Page. Meta Ads (metaads), LinkedIn Ads (linkedinads) and Pinterest Ads (pinterestads) connect at once from the login of the profile's Facebook or Instagram, LinkedIn or Pinterest account (ads access required), reusing the profile's ads account when it has one; when that login cannot reach ads the answer is 409 reconnect_required, naming the account to reconnect through this same operation. TikTok Ads (tiktokads), X Ads (xads, with the accountId of the X account), Meta Ads with loginMode business, Google Ads (googleads), Reddit Ads (redditads), Microsoft Ads (microsoftads, with identityProvider) and Snapchat Ads (snapchatads, which also connects at once with its accessToken and pixelId) take a redirectUrl and answer awaiting_authorization with the authUrl (ads access required). A successful login makes the connection connected, with no selection step.
+     * The platform and what it needs: a site URL, username and Application Password for WordPress, a site token for Webflow, a store domain and Admin API access token for Shopify (or its store domain and a redirectUrl to open the Shopify login), an API key for OpenAI Ads and Whop Ads (which need ads access), a handle and app password for Bluesky, a token, WABA id and phone number id for WhatsApp, and the keys each conversion destination asks for (Awin, Klaviyo, Impact, Attentive, Snapchat Ads, The Trade Desk, Outbrain, Criteo, Taboola, AppLovin; ads access required), a Conversions API token and connection ID for Spotify Ads (spotifyads, ads access required), an account ID and Conversion API token for Quora Ads (quoraads, ads access required), a pixel ID and Conversions API access token for Nextdoor Ads (nextdoorads, ads access required), an Advertisable EID, Pixel EID and Server Access Token for AdRoll (adrollads, ads access required), a partner ID and API token for a Trade Desk partner (tradedeskdsp, ads access required), a url and signingSecret (and optional headers) for a webhook blog (webhook: Zernio POSTs each article there once due; a test article is sent first and must answer 2xx), an API key for Paddle, a site and API key for Chargebee, a Channel ID and secret for LINE, an App ID and secret for WeChat, the chat id of a Telegram channel or group where the Zernio bot is an admin. Each of those connects at once. Instagram, TikTok, YouTube, X, Threads, Google, Microsoft, Google Business, LinkedIn, Facebook, Snapchat, Pinterest, Slack, Discord, WhatsApp, Google Analytics, Search Console, Campaign Manager 360, Tag Manager, Amazon Ads (with region and access), HubSpot, Stripe, Wix, WordPress.com, Webflow (by login: WordPress and Webflow also take their pasted credentials), Salesforce (with environment) and LeadConnector (gohighlevel) take a redirectUrl and answer awaiting_authorization with the authUrl to send the user to; GET /v2/connections/{connectionId} reads how it ended. A LeadConnector agency install ends connected with no accountIds: its locations connect after the response, each sending an account.connected webhook. A Google Business, LinkedIn, Facebook, Snapchat, Pinterest, WhatsApp, Google Analytics, Search Console or Campaign Manager 360 login that can reach several accounts, numbers, properties, sites or profiles, and every Slack or Discord install, ends awaiting_selection, with its options, and POST /v2/connections/{connectionId}/complete connects the ones picked. An Instagram connection with loginMethod facebook_login opens the Facebook login instead and ends awaiting_selection with the Instagram professional accounts linked to its Pages. An email connection answers awaiting_authorization with the authUrl of a Zernio page where the user enters any mailbox: Gmail and Microsoft addresses go on to their sign-in, every other address to IMAP with the provider's app password steps. A Google or Microsoft connection with fromOrgConnectionId and email adds a mailbox of an active organization connection (see /v2/connections/organizations) at once, with no login. A Slack connection with fromAccountId reuses the workspace install of that Slack account, with no redirect, and answers awaiting_selection with the channels the bot can post in. WhatsApp also connects at once from the code the Meta JavaScript SDK hands back after Embedded Signup on your own page (see GET /v2/connections/whatsapp/sdk-config). WeChat with loginMethod qr_code takes a redirectUrl and answers awaiting_authorization with the authUrl of a Zernio page that opens the WeChat QR code authorization (open only to some accounts for now; the others get 403 platform_not_available_yet). A Google Business location that a Google login of the team already manages connects at once, with no redirect, from fromAccountId and locationId. A Facebook Page that a Facebook login of the team already manages connects the same way, as its own account, from fromAccountId and pageId, and the source account keeps its own Page. Meta Ads (metaads), LinkedIn Ads (linkedinads) and Pinterest Ads (pinterestads) connect at once from the login of the profile's Facebook or Instagram, LinkedIn or Pinterest account (ads access required), reusing the profile's ads account when it has one; when that login cannot reach ads the answer is 409 reconnect_required, naming the account to reconnect through this same operation. TikTok Ads (tiktokads), X Ads (xads, with the accountId of the X account), Meta Ads with loginMode business, Google Ads (googleads), Reddit Ads (redditads), Microsoft Ads (microsoftads, with identityProvider) and Snapchat Ads (snapchatads, which also connects at once with its accessToken and pixelId) take a redirectUrl and answer awaiting_authorization with the authUrl (ads access required). A successful login makes the connection connected, with no selection step.
      */
     body: {
         platform: 'openaiads';
@@ -35646,6 +35662,24 @@ export type CreateConnectionData = {
         };
         /**
          * The secret every request is signed with (Standard Webhooks): `whsec_` and 24 to 64 base64 bytes. Required here, since this response does not return a secret.
+         */
+        signingSecret: string;
+        name?: string;
+    } | {
+        platform: 'webhook';
+        profileId: string;
+        /**
+         * The https URL Zernio POSTs each article to once it is due. It must resolve to a public address and answer 2xx without redirecting.
+         */
+        url: string;
+        /**
+         * Headers sent with every request, such as `Authorization: Bearer <token>` or `X-Api-Key`. Stored encrypted. Up to 10.
+         */
+        headers?: {
+            [key: string]: string;
+        };
+        /**
+         * The secret every delivery is signed with (Standard Webhooks): `whsec_` and 24 to 64 base64 bytes.
          */
         signingSecret: string;
         name?: string;
@@ -76762,6 +76796,10 @@ export type GetCampaignMetricsResponses = {
              * With metrics: asked campaignIds that are not campaigns the caller can see.
              */
             missingIds?: Array<string>;
+            /**
+             * With metrics: true while older metrics for the window are still being fetched from the platform, for the ad account of any campaign returned. False without metrics, and for a Meta ad account synced only through a Facebook Page connection.
+             */
+            backfillPending: boolean;
         };
     };
 };
