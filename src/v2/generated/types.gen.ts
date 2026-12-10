@@ -5243,6 +5243,9 @@ export type LeadFormRequest = {
      * The privacy policy the form links to.
      */
     privacyPolicyUrl: string;
+    /**
+     * Meta: the Page that owns the form, when the connection reaches several. Defaults to the connection Page.
+     */
     pageId?: string;
     questions: Array<{
         key?: string;
@@ -5275,6 +5278,9 @@ export type LeadFormRequest = {
         content?: Array<string>;
         style?: 'LIST_STYLE' | 'PARAGRAPH_STYLE';
         buttonText?: string;
+        /**
+         * Direct public JPEG or PNG image URL, up to 5 MB. Uploaded as an unpublished Page photo and attached to the form. Redirects, Ad Image hashes and IDs are not supported.
+         */
         coverPhoto?: string;
     };
     customDisclaimer?: {
@@ -5643,6 +5649,9 @@ export type AdAccountBoostRequest = {
 };
 
 export type AdAccountMessagingAdRequest = {
+    /**
+     * Where a click opens the conversation: one to three of messenger (the Page inbox), whatsapp and instagram (Instagram Direct) on one ad set, where Meta picks the app per viewer, or ["call"] alone for a phone call, which needs phoneNumber and linkUrl.
+     */
     destinations: Array<'messenger' | 'whatsapp' | 'instagram' | 'call'>;
     optimizationGoal?: 'CONVERSATIONS' | 'LEAD_GENERATION';
     phoneNumber?: string;
@@ -6116,6 +6125,9 @@ export type AdAudienceRequest = {
     retentionDays: number;
     event?: string;
     urlContains?: string;
+    /**
+     * Meta's rule JSON. Each inclusion and exclusion clause needs event_sources, retention_seconds and filter; below filter it is free-form, as Meta takes it.
+     */
     rule?: {};
 } | {
     name: string;
@@ -6297,6 +6309,9 @@ export type AdSetCreateRequest = {
     bidStrategy?: 'LOWEST_COST_WITHOUT_CAP' | 'LOWEST_COST_WITH_BID_CAP' | 'COST_CAP' | 'LOWEST_COST_WITH_MIN_ROAS';
     bidAmount?: number;
     roasAverageFloor?: number;
+    /**
+     * OpenAI (ChatGPT) Ads only. Free-text descriptions of the conversations where the ad should show, the main targeting on ChatGPT. At most 2000 hints, each non-empty and different. On an edit the list replaces the ad group's hints; an empty list removes them all.
+     */
     contextHints?: Array<string>;
     /**
      * The Zernio id of the campaign the ad set is created in. Its connection, network and ad account are the ad set's.
@@ -85801,6 +85816,9 @@ export type UpdateAdSetData = {
         startDate?: unknown;
         endDate?: unknown;
         rawTargeting?: {};
+        /**
+         * OpenAI (ChatGPT) Ads only. Free-text descriptions of the conversations where the ad should show, the main targeting on ChatGPT. At most 2000 hints, each non-empty and different. On an edit the list replaces the ad group's hints; an empty list removes them all.
+         */
         contextHints?: Array<string>;
     };
     path: {
@@ -86159,6 +86177,9 @@ export type ValidateAdSetUpdateData = {
         startDate?: unknown;
         endDate?: unknown;
         rawTargeting?: {};
+        /**
+         * OpenAI (ChatGPT) Ads only. Free-text descriptions of the conversations where the ad should show, the main targeting on ChatGPT. At most 2000 hints, each non-empty and different. On an edit the list replaces the ad group's hints; an empty list removes them all.
+         */
         contextHints?: Array<string>;
     };
     path: {
@@ -86349,7 +86370,13 @@ export type GetAdSetAudiencesResponse = GetAdSetAudiencesResponses[keyof GetAdSe
 
 export type UpdateAdSetAudiencesData = {
     body: {
+        /**
+         * The Google Ads user list ids the ad group targets, as the full set: it replaces the ad group's current set. null or [] clears it. Left out, it stays as it is.
+         */
         audienceInclude?: Array<string> | null;
+        /**
+         * The Google Ads user list ids the ad group excludes, as the full set: it replaces the ad group's current set. null or [] clears it. Left out, it stays as it is.
+         */
         audienceExclude?: Array<string> | null;
     };
     path: {
@@ -130153,12 +130180,33 @@ export type ListCrmContactsData = {
         accountId: string;
     };
     query?: {
+        /**
+         * Comma-separated native field names to return in properties, at most 50.
+         */
         properties?: string;
+        /**
+         * true adds the native record as the CRM answered it in raw.
+         */
         includeRaw?: 'true' | 'false';
+        /**
+         * Free text the CRM searches names, emails and companies for.
+         */
         q?: string;
+        /**
+         * The exact email address.
+         */
         email?: string;
+        /**
+         * The phone number, best in E.164.
+         */
         phone?: string;
+        /**
+         * Rows per page, 1 to 100. Defaults to 50.
+         */
         limit?: number;
+        /**
+         * pagination.nextCursor of the previous page, sent with the same query.
+         */
         cursor?: string;
     };
     url: '/crms/{accountId}/contacts';
@@ -130370,7 +130418,13 @@ export type GetCrmContactData = {
         contactId: string;
     };
     query?: {
+        /**
+         * Comma-separated native field names to return in properties, at most 50.
+         */
         properties?: string;
+        /**
+         * true adds the native record as the CRM answered it in raw.
+         */
         includeRaw?: 'true' | 'false';
     };
     url: '/crms/{accountId}/contacts/{contactId}';
@@ -130670,11 +130724,29 @@ export type ListCrmDealsData = {
         accountId: string;
     };
     query?: {
+        /**
+         * Comma-separated native field names to return in properties, at most 50.
+         */
         properties?: string;
+        /**
+         * true adds the native record as the CRM answered it in raw.
+         */
         includeRaw?: 'true' | 'false';
+        /**
+         * Only deals in this stage, by its CRM internal id.
+         */
         stage?: string;
+        /**
+         * Only deals changed at or after this time.
+         */
         updatedSince?: string;
+        /**
+         * Rows per page, 1 to 100. Defaults to 50.
+         */
         limit?: number;
+        /**
+         * pagination.nextCursor of the previous page, sent with the same query.
+         */
         cursor?: string;
     };
     url: '/crms/{accountId}/deals';
@@ -130778,7 +130850,13 @@ export type GetCrmDealData = {
         dealId: string;
     };
     query?: {
+        /**
+         * Comma-separated native field names to return in properties, at most 50.
+         */
         properties?: string;
+        /**
+         * true adds the native record as the CRM answered it in raw.
+         */
         includeRaw?: 'true' | 'false';
     };
     url: '/crms/{accountId}/deals/{dealId}';
@@ -130971,8 +131049,17 @@ export type ListCrmOwnersData = {
         accountId: string;
     };
     query?: {
+        /**
+         * Rows per page, 1 to 100. Defaults to 50.
+         */
         limit?: number;
+        /**
+         * pagination.nextCursor of the previous page, sent with the same query.
+         */
         cursor?: string;
+        /**
+         * true adds the native record as the CRM answered it in raw.
+         */
         includeRaw?: 'true' | 'false';
     };
     url: '/crms/{accountId}/owners';
