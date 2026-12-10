@@ -14281,7 +14281,7 @@ export type ErrorResponse = {
      *
      * Meta's wording is kept after the hint when the hint points to a detail only Meta gives: the minimum budget or spend cap, an image URL, a button, an object ID.
      *
-     * - `ad_account_payment_required`: the ad account has no usable payment method (subcode 1815010, 1359188).
+     * - `ad_account_payment_required`: Meta refused the request on the ad account's payment setup (its own check, not Zernio billing): no payment method Meta can use on this ad account (subcode 1359188), or the connection's login may not use it (subcode 1815010). Meta's wording is kept after the hint.
      * - `ad_account_policy_not_accepted`: a business admin has to accept Meta's non-discrimination policy (subcode 2859002, 2859024).
      * - `lead_ads_terms_not_accepted`: the Facebook Page has not accepted the Lead Ads terms (subcode 1815089).
      * - `custom_audience_terms_not_accepted`: the ad account has not accepted Meta's Custom Audience terms, needed for customer list audiences; `details.fix` links its terms page (subcode 1870090).
