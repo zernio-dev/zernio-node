@@ -83997,7 +83997,7 @@ export type UpdateAdSetErrors = {
     /**
      * Not found: the resource does not exist, or the caller cannot see it.
      *
-     * Error codes: `platform_api_error`, `resource_not_found`.
+     * Error codes: `ad_not_found`, `platform_api_error`, `resource_not_found`.
      */
     404: _Error;
     /**
@@ -84009,7 +84009,7 @@ export type UpdateAdSetErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `ads_connection_required`, `invalid_field_value`, `linked_account_required`, `platform_api_error`.
+     * Error codes: `ads_connection_required`, `invalid_field_value`, `invalid_resource_state`, `linked_account_required`, `platform_api_error`.
      */
     422: _Error;
     /**
@@ -84350,7 +84350,7 @@ export type ValidateAdSetUpdateErrors = {
     /**
      * Not found: the resource does not exist, or the caller cannot see it.
      *
-     * Error codes: `platform_api_error`, `resource_not_found`.
+     * Error codes: `ad_not_found`, `platform_api_error`, `resource_not_found`.
      */
     404: _Error;
     /**
@@ -84362,7 +84362,7 @@ export type ValidateAdSetUpdateErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `ads_connection_required`, `invalid_field_value`, `linked_account_required`, `platform_api_error`, `platform_not_supported`.
+     * Error codes: `ads_connection_required`, `invalid_field_value`, `invalid_resource_state`, `linked_account_required`, `platform_api_error`, `platform_not_supported`.
      */
     422: _Error;
     /**
