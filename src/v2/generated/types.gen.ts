@@ -24718,6 +24718,7 @@ export type TiktokPostLeg = {
     platformPostId: string | null;
     platformPostUrl: string | null;
     customContent: string | null;
+    customMedia: Array<PostMediaItem>;
     error: {
         message: string;
         category: string | null;
@@ -24754,6 +24755,7 @@ export type InstagramPostLeg = {
     platformPostId: string | null;
     platformPostUrl: string | null;
     customContent: string | null;
+    customMedia: Array<PostMediaItem>;
     error: {
         message: string;
         category: string | null;
@@ -24790,6 +24792,7 @@ export type FacebookPostLeg = {
     platformPostId: string | null;
     platformPostUrl: string | null;
     customContent: string | null;
+    customMedia: Array<PostMediaItem>;
     error: {
         message: string;
         category: string | null;
@@ -24826,6 +24829,7 @@ export type YoutubePostLeg = {
     platformPostId: string | null;
     platformPostUrl: string | null;
     customContent: string | null;
+    customMedia: Array<PostMediaItem>;
     error: {
         message: string;
         category: string | null;
@@ -24862,6 +24866,7 @@ export type LinkedinPostLeg = {
     platformPostId: string | null;
     platformPostUrl: string | null;
     customContent: string | null;
+    customMedia: Array<PostMediaItem>;
     error: {
         message: string;
         category: string | null;
@@ -24898,6 +24903,7 @@ export type TwitterPostLeg = {
     platformPostId: string | null;
     platformPostUrl: string | null;
     customContent: string | null;
+    customMedia: Array<PostMediaItem>;
     error: {
         message: string;
         category: string | null;
@@ -24934,6 +24940,7 @@ export type ThreadsPostLeg = {
     platformPostId: string | null;
     platformPostUrl: string | null;
     customContent: string | null;
+    customMedia: Array<PostMediaItem>;
     error: {
         message: string;
         category: string | null;
@@ -24970,6 +24977,7 @@ export type PinterestPostLeg = {
     platformPostId: string | null;
     platformPostUrl: string | null;
     customContent: string | null;
+    customMedia: Array<PostMediaItem>;
     error: {
         message: string;
         category: string | null;
@@ -25006,6 +25014,7 @@ export type RedditPostLeg = {
     platformPostId: string | null;
     platformPostUrl: string | null;
     customContent: string | null;
+    customMedia: Array<PostMediaItem>;
     error: {
         message: string;
         category: string | null;
@@ -25096,6 +25105,7 @@ export type BlueskyPostLeg = {
     platformPostId: string | null;
     platformPostUrl: string | null;
     customContent: string | null;
+    customMedia: Array<PostMediaItem>;
     error: {
         message: string;
         category: string | null;
@@ -25132,6 +25142,7 @@ export type GooglebusinessPostLeg = {
     platformPostId: string | null;
     platformPostUrl: string | null;
     customContent: string | null;
+    customMedia: Array<PostMediaItem>;
     error: {
         message: string;
         category: string | null;
@@ -25168,6 +25179,7 @@ export type TelegramPostLeg = {
     platformPostId: string | null;
     platformPostUrl: string | null;
     customContent: string | null;
+    customMedia: Array<PostMediaItem>;
     error: {
         message: string;
         category: string | null;
@@ -25204,6 +25216,7 @@ export type SnapchatPostLeg = {
     platformPostId: string | null;
     platformPostUrl: string | null;
     customContent: string | null;
+    customMedia: Array<PostMediaItem>;
     error: {
         message: string;
         category: string | null;
@@ -25240,6 +25253,7 @@ export type WhatsappPostLeg = {
     platformPostId: string | null;
     platformPostUrl: string | null;
     customContent: string | null;
+    customMedia: Array<PostMediaItem>;
     error: {
         message: string;
         category: string | null;
@@ -25276,6 +25290,7 @@ export type DiscordPostLeg = {
     platformPostId: string | null;
     platformPostUrl: string | null;
     customContent: string | null;
+    customMedia: Array<PostMediaItem>;
     error: {
         message: string;
         category: string | null;
@@ -25312,6 +25327,7 @@ export type SlackPostLeg = {
     platformPostId: string | null;
     platformPostUrl: string | null;
     customContent: string | null;
+    customMedia: Array<PostMediaItem>;
     error: {
         message: string;
         category: string | null;
