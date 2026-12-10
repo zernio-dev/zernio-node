@@ -239,6 +239,27 @@ try {
 - `waitForJob(jobOrId, { timeoutMs, intervalMs })` polls `GET /jobs/{id}` until the job succeeds and throws a `ZernioV2JobError` when it fails or the wait runs out.
 - v2 types are exported under the `V2` namespace: `import type { V2 } from '@zernio/node'`.
 
+### Retries, deadlines and observing calls
+
+Every v2 method also takes these call options, and `deadline` and `onAttempt` can be set for the whole client under `v2`:
+
+```typescript
+const page = await zernio.v2.posts.listPosts({
+  query: { limit: 20 },
+  deadline: 5_000,
+  maxRetries: 2,
+  onAttempt: (event) => log.info(event),
+  onResponse: ({ status, requestId }) => log.info({ status, requestId }),
+});
+```
+
+- `maxRetries` on a call replaces the client value for that call (`0` sends one attempt). A negative or non-numeric value falls back to the client value.
+- `deadline` (ms, none by default) is a budget for the whole call, retries and waits included. Each attempt gets the smaller of `timeout` and the time left, and the SDK never starts a wait that would end after the budget. When the budget runs out it throws a `ZernioV2Error` with `code: 'deadline_exceeded'`, `status: 0` and `retryable: false`; `cause` is the last attempt's error and `requestId` the last answered attempt's. On a paginated `...All` method it applies to each page.
+- An aborted `signal` after at least one attempt throws a `ZernioV2Error` with `code: 'cancelled'`, the same `cause` and `requestId`. An abort during the first attempt still rejects with the signal's reason.
+- `onAttempt` is called after every attempt, success included (the client's listener first, then the call's), with `operationId`, `attempt`, `status` (0 for a network error or timeout), `code`, `requestId`, `retryable`, `retry`, `reason` (`success`, `retryable_error`, `rate_limited`, `rate_limited_before_work`, `service_unavailable`, `network_error`, `timeout`, or why it stops: `not_retryable`, `not_replay_safe`, `max_retries`, `retry_after_too_long`, `deadline_exceeded`, `cancelled`) and `waitMs` before the next attempt. `waitForJob` polls report their attempts to the client listener.
+- `onResponse` is called once with the successful response's `operationId`, `status`, `requestId` (from `x-request-id`) and `headers`, once per page on `...All` methods. Return values are unchanged.
+- An error thrown by `onAttempt` or `onResponse` is ignored and never changes the call.
+
 ## SDK Reference
 
 ### Posts

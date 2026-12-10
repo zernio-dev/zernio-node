@@ -1,7 +1,7 @@
 import packageJson from '../../package.json';
 import { operations, type OperationId } from './generated/operations.gen';
 import { createNamespaces } from './generated/namespaces.gen';
-import { normalizeTimeout, sendRequest } from './send-request';
+import { normalizeMaxRetries, normalizeTimeout, sendRequest } from './send-request';
 import { paginate } from './paginate';
 import { waitForJob, type WaitForJobOptions } from './wait-for-job';
 import type { Job } from './generated/types.gen';
@@ -27,10 +27,12 @@ export function createV2Client({ apiKey, headers, fetch, options }: {
     headers: { 'User-Agent': `zernio-node/${packageJson.version} (v2)`, ...headers },
     fetch,
     timeout: normalizeTimeout(options?.timeout ?? DEFAULT_TIMEOUT_MS),
-    maxRetries: normalizeMaxRetries(options?.maxRetries),
+    maxRetries: normalizeMaxRetries(options?.maxRetries) ?? DEFAULT_MAX_RETRIES,
+    deadline: options?.deadline === undefined ? undefined : normalizeTimeout(options.deadline),
+    onAttempt: options?.onAttempt,
   };
   const send = async <TResponse>(operationId: OperationId, input?: RequestInput) =>
-    (await sendRequest<TResponse>({ connection, operation: operations[operationId], input })).data;
+    (await sendRequest<TResponse>({ connection, operationId, operation: operations[operationId], input })).data;
   const transport: Transport<OperationId> = {
     send,
     paginate: <TResponse>(operationId: OperationId, input?: RequestInput) =>
@@ -47,11 +49,8 @@ export function createV2Client({ apiKey, headers, fetch, options }: {
         job,
         options: waitOptions,
         fetchJob: ({ jobId, signal }) =>
-          sendRequest<Job>({ connection, operation: operations.getJob, input: { path: { jobId }, signal } }),
+          sendRequest<Job>({ connection, operationId: 'getJob', operation: operations.getJob, input: { path: { jobId }, signal } }),
       }),
   };
 }
 
-function normalizeMaxRetries(maxRetries: number | undefined): number {
-  return maxRetries !== undefined && Number.isFinite(maxRetries) && maxRetries >= 0 ? Math.floor(maxRetries) : DEFAULT_MAX_RETRIES;
-}

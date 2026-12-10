@@ -1,13 +1,16 @@
 import { parseRetryAfterMs } from '../errors';
-import { backoffMs, randomId, sleep } from '../track';
-import { connectionError, errorFromResponse, ZernioV2Error } from './errors';
+import { randomId, sleep } from '../track';
+import { cancelledError, connectionError, deadlineExceededError, errorFromResponse, ZernioV2Error } from './errors';
+import { startBudget, type CallBudget } from './call-budget';
+import { observersFor, type CallObservers } from './call-observers';
+import { decideRetry, type AttemptFailure, type RetryDecision } from './retry-decision';
 import type { OperationSpec, RequestInput, V2Connection } from './types';
 
-const MAX_RETRY_WAIT_MS = 60_000;
 const UNSENT_NETWORK_CODES = new Set(['ECONNREFUSED', 'ENOTFOUND', 'EAI_AGAIN']);
 
 export interface SentResponse<TData> {
   data: TData;
+  status: number;
   headers: Headers;
 }
 
@@ -20,24 +23,121 @@ interface PreparedRequest {
 
 type Outcome =
   | { kind: 'ok'; sent: SentResponse<unknown> }
-  | { kind: 'refused'; error: ZernioV2Error; retryAfterMs: number | undefined }
-  | { kind: 'unsent'; error: ZernioV2Error }
-  | { kind: 'lost'; error: ZernioV2Error };
+  | { kind: 'cancelled'; reason: unknown }
+  | AttemptFailure;
 
-export async function sendRequest<TData>({ connection, operation, input }: {
+interface Call {
   connection: V2Connection;
+  prepared: PreparedRequest;
+  signal: AbortSignal | undefined;
+  timeout: number | undefined;
+  maxRetries: number;
+  budget: CallBudget;
+  observers: CallObservers;
+}
+
+export async function sendRequest<TData>({ connection, operationId, operation, input }: {
+  connection: V2Connection;
+  operationId: string;
   operation: OperationSpec;
   input: RequestInput | undefined;
 }): Promise<SentResponse<TData>> {
-  const prepared = prepareRequest({ connection, operation, input });
-  const timeout = input?.timeout === undefined ? connection.timeout : normalizeTimeout(input.timeout);
-  const signal = input?.signal;
+  const call = startCall({ connection, operationId, operation, input });
+  let lastFinished: ZernioV2Error | undefined;
   for (let attempt = 1; ; attempt++) {
-    const outcome = await attemptOnce({ connection, prepared, timeout, signal });
-    if (outcome.kind === 'ok') return outcome.sent as SentResponse<TData>;
-    const waitMs = retryWaitMs({ outcome, attempt, maxRetries: connection.maxRetries, replaySafe: prepared.replaySafe });
-    if (waitMs === undefined) throw outcome.error;
-    await sleep({ ms: waitMs, signal });
+    const window = call.budget.attemptWindow(call.timeout);
+    if (window.exhausted) throw deadlineExceededError({ deadlineMs: call.budget.deadlineMs, cause: lastFinished, requestId: lastFinished?.requestId ?? null });
+    const outcome = await attemptOnce({ connection, prepared: call.prepared, timeout: window.timeout, signal: call.signal });
+    if (outcome.kind === 'ok') return finishCall({ call, attempt, sent: outcome.sent }) as SentResponse<TData>;
+    if (outcome.kind === 'cancelled') throw cancelCall({ call, attempt, lastFinished, reason: outcome.reason });
+    if (window.cutsAttempt && outcome.error.code === 'timeout') throw cutByDeadline({ call, attempt, error: outcome.error, lastFinished });
+    const waitMs = planRetry({ call, attempt, failure: outcome });
+    lastFinished = outcome.error;
+    await waitBeforeRetry({ call, waitMs, lastFinished });
+  }
+}
+
+export function normalizeMaxRetries(maxRetries: number | undefined): number | undefined {
+  return maxRetries !== undefined && Number.isFinite(maxRetries) && maxRetries >= 0 ? Math.floor(maxRetries) : undefined;
+}
+
+function startCall({ connection, operationId, operation, input }: {
+  connection: V2Connection;
+  operationId: string;
+  operation: OperationSpec;
+  input: RequestInput | undefined;
+}): Call {
+  return {
+    connection,
+    prepared: prepareRequest({ connection, operation, input }),
+    signal: input?.signal,
+    timeout: input?.timeout === undefined ? connection.timeout : normalizeTimeout(input.timeout),
+    maxRetries: normalizeMaxRetries(input?.maxRetries) ?? connection.maxRetries,
+    budget: startBudget(input?.deadline === undefined ? connection.deadline : normalizeTimeout(input.deadline)),
+    observers: observersFor({ operationId, connection, input }),
+  };
+}
+
+function finishCall({ call, attempt, sent }: { call: Call; attempt: number; sent: SentResponse<unknown> }): SentResponse<unknown> {
+  const requestId = sent.headers.get('x-request-id');
+  call.observers.attempt({ attempt, status: sent.status, code: null, requestId, retryable: false, retry: false, reason: 'success', waitMs: null });
+  call.observers.response({ status: sent.status, requestId, headers: sent.headers });
+  return sent;
+}
+
+function cancelCall({ call, attempt, lastFinished, reason }: {
+  call: Call;
+  attempt: number;
+  lastFinished: ZernioV2Error | undefined;
+  reason: unknown;
+}): unknown {
+  call.observers.attempt({ attempt, status: 0, code: 'cancelled', requestId: null, retryable: false, retry: false, reason: 'cancelled', waitMs: null });
+  return lastFinished ? cancelledError(lastFinished) : reason;
+}
+
+function cutByDeadline({ call, attempt, error, lastFinished }: {
+  call: Call;
+  attempt: number;
+  error: ZernioV2Error;
+  lastFinished: ZernioV2Error | undefined;
+}): ZernioV2Error {
+  call.observers.attempt(failureReport({ attempt, error, decision: { retry: false, reason: 'deadline_exceeded' } }));
+  return deadlineExceededError({ deadlineMs: call.budget.deadlineMs, cause: error, requestId: lastFinished?.requestId ?? null });
+}
+
+function planRetry({ call, attempt, failure }: { call: Call; attempt: number; failure: AttemptFailure }): number {
+  const decision = withinBudget({
+    budget: call.budget,
+    decision: decideRetry({ failure, attempt, maxRetries: call.maxRetries, replaySafe: call.prepared.replaySafe }),
+  });
+  call.observers.attempt(failureReport({ attempt, error: failure.error, decision }));
+  if (decision.retry) return decision.waitMs;
+  if (decision.reason !== 'deadline_exceeded') throw failure.error;
+  throw deadlineExceededError({ deadlineMs: call.budget.deadlineMs, cause: failure.error, requestId: failure.error.requestId });
+}
+
+function withinBudget({ budget, decision }: { budget: CallBudget; decision: RetryDecision }): RetryDecision {
+  return decision.retry && !budget.allowsWait(decision.waitMs) ? { retry: false, reason: 'deadline_exceeded' } : decision;
+}
+
+function failureReport({ attempt, error, decision }: { attempt: number; error: ZernioV2Error; decision: RetryDecision }) {
+  return {
+    attempt,
+    status: error.status,
+    code: error.code,
+    requestId: error.requestId,
+    retryable: error.retryable,
+    retry: decision.retry,
+    reason: decision.reason,
+    waitMs: decision.retry ? decision.waitMs : null,
+  };
+}
+
+async function waitBeforeRetry({ call, waitMs, lastFinished }: { call: Call; waitMs: number; lastFinished: ZernioV2Error }): Promise<void> {
+  try {
+    await sleep({ ms: waitMs, signal: call.signal });
+  } catch {
+    throw cancelledError(lastFinished);
   }
 }
 
@@ -132,9 +232,9 @@ async function attemptOnce({ connection, prepared, timeout, signal }: {
     const response = await doFetch(prepared.url, { ...prepared.init, signal: deadline.signal });
     if (!response.ok) return await refusal(response);
     const data = await readSuccessBody(response, prepared.binary);
-    return { kind: 'ok', sent: { data, headers: response.headers } };
+    return { kind: 'ok', sent: { data, status: response.status, headers: response.headers } };
   } catch (error) {
-    if (signal?.aborted) throw signal.reason;
+    if (signal?.aborted) return { kind: 'cancelled', reason: signal.reason };
     if (error instanceof ZernioV2Error) throw error;
     const timedOut = deadline.signal.aborted;
     const failure = connectionError({ timedOut, replaySafe: prepared.replaySafe, cause: error });
@@ -200,27 +300,4 @@ async function readSuccessBody(response: Response, binary: boolean): Promise<unk
 function neverLeft(error: unknown): boolean {
   const code = ((error as { cause?: unknown } | undefined)?.cause as { code?: unknown } | undefined)?.code;
   return error instanceof TypeError && typeof code === 'string' && UNSENT_NETWORK_CODES.has(code);
-}
-
-function retryWaitMs({ outcome, attempt, maxRetries, replaySafe }: {
-  outcome: Exclude<Outcome, { kind: 'ok' }>;
-  attempt: number;
-  maxRetries: number;
-  replaySafe: boolean;
-}): number | undefined {
-  if (attempt > maxRetries) return undefined;
-  if (outcome.kind === 'unsent') return backoffMs(attempt);
-  if (outcome.kind === 'lost') return replaySafe ? backoffMs(attempt) : undefined;
-  const retryable = replaySafe ? isRetryableRefusal(outcome.error) : refusedBeforeAnyWork(outcome.error);
-  if (!retryable) return undefined;
-  if (outcome.retryAfterMs === undefined) return backoffMs(attempt);
-  return outcome.retryAfterMs <= MAX_RETRY_WAIT_MS ? outcome.retryAfterMs : undefined;
-}
-
-function isRetryableRefusal(error: ZernioV2Error): boolean {
-  return error.retryable || error.status === 429 || error.status === 503;
-}
-
-function refusedBeforeAnyWork(error: ZernioV2Error): boolean {
-  return error.status === 429 && typeof error.details?.['scope'] === 'string';
 }

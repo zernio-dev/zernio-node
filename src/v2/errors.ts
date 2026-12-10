@@ -119,3 +119,31 @@ export function connectionError({ timedOut, replaySafe, cause }: {
     cause,
   });
 }
+
+export function deadlineExceededError({ deadlineMs, cause, requestId }: {
+  deadlineMs: number | undefined;
+  cause: ZernioV2Error | undefined;
+  requestId: string | null;
+}): ZernioV2Error {
+  return new ZernioV2Error({
+    status: 0,
+    code: 'deadline_exceeded',
+    type: 'deadline_exceeded',
+    message: `The call did not finish within its deadline of ${deadlineMs} ms`,
+    retryable: false,
+    requestId,
+    cause,
+  });
+}
+
+export function cancelledError(cause: ZernioV2Error): ZernioV2Error {
+  return new ZernioV2Error({
+    status: 0,
+    code: 'cancelled',
+    type: 'cancelled',
+    message: 'The call was cancelled by its signal before it finished',
+    retryable: false,
+    requestId: cause.requestId,
+    cause,
+  });
+}
