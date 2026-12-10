@@ -28771,7 +28771,9 @@ export const prepareMedia = <ThrowOnError extends boolean = false>(options: Opti
  *
  * Visitors who decline consent are never treated as a gap.
  *
- * The scan reads the page only and changes nothing on the site. Like the free page, it publishes the result as the host's public report.
+ * The scan reads the page only and changes nothing on the site.
+ *
+ * A scan with an API key is private by default: nothing is stored and no public page is made for the host. Send `public=true` to publish it as the host's public report. A scan without a key publishes, unless it sends `public=false`.
  *
  * Reading the result:
  *
@@ -28783,7 +28785,8 @@ export const prepareMedia = <ThrowOnError extends boolean = false>(options: Opti
  *
  * - `fixPrompt` is the same fix prompt the Conversion Tracking Report page shows: this scan's findings, then the steps to send conversions server-side with `POST /v1/events` and to verify them.
  * - To fix the gap with Zernio, follow https://docs.zernio.com/products/server-side-tracking/fix-with-agent: a tracking site, its tag, a forwarding rule per network to the pixel the page runs, then a rescan. A network turns `good` once the site's events reached that pixel in the last 7 days.
- * - `publicReport` links the host's public page on is-bleeding.com. A homepage scan that could read the site's pixels becomes that page's snapshot, the same as a scan on is-bleeding.com. Any other scan links the stored snapshot, taken at `scannedAt`, or returns null when the host has none.
+ * - `publicReport` links the host's public page on is-bleeding.com, and is null for a private scan.
+ * - A published homepage scan that could read the site's pixels becomes that page's snapshot, the same as a scan on is-bleeding.com. Any other published scan links the stored snapshot, taken at `scannedAt`, or returns null when the host has none.
  *
  * Without a key, each IP address also shares one hourly ceiling with every other keyless caller. With a key, a user gets 60 scans a minute.
  *

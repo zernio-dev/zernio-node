@@ -115522,6 +115522,10 @@ export type PrepareMediaError = (ErrorResponse | {
 export type AuditConversionTrackingData = {
     query: {
         /**
+         * `true` publishes the scan as the host's public report on is-bleeding.com. Defaults to `false` with an API key (the scan is private: nothing stored, no public page) and to `true` without one.
+         */
+        public?: boolean;
+        /**
          * The website address to audit. A bare domain is accepted and normalized to https.
          */
         url: string;
