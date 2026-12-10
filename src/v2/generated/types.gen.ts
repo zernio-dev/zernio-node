@@ -1456,9 +1456,25 @@ export type _Error = {
              */
             accountCount?: number;
             /**
-             * On store_already_tracked or site_already_tracked: the tracking site the store or website already has.
+             * On store_already_tracked or site_already_tracked: the tracking site the store or website already has. On invalid_resource_state with param tagManagerContainer: the site the container already publishes.
              */
             siteId?: string;
+            /**
+             * On invalid_resource_state with param destinationId: the forwarding rule that already sends to that destination.
+             */
+            ruleId?: string;
+            /**
+             * On a 409 about a resource that already exists (with existingId): the call that changes it, such as PATCH /v2/tracking/forwarding-rules/{ruleId}. On idempotency_key_reused: the call that changes the value of an event the first request sent.
+             */
+            patchPath?: string;
+            /**
+             * On idempotency_key_reused: the event ids of this request (up to 10), which the first request with the key may already have sent.
+             */
+            eventIds?: Array<string>;
+            /**
+             * On invalid_field_value with param accountId: the profile the account is connected on.
+             */
+            accountProfileId?: string;
             /**
              * On platform_api_error: the WhatsApp template definition could not be looked up, so no message was sent.
              */
@@ -1484,7 +1500,7 @@ export type _Error = {
              */
             scope?: string | null;
             /**
-             * On crm_duplicate_record: the record that matches.
+             * On crm_duplicate_record: the record that matches. On a 409 store_already_tracked, site_already_tracked or invalid_resource_state: the tracking site or forwarding rule that already exists (change it with patchPath).
              */
             existingId?: string | null;
             /**
@@ -1551,7 +1567,7 @@ export type _Error = {
             }> | Array<{
                 url: string;
                 reason: 'empty' | 'too_small' | 'blank' | 'truncated' | 'no_video_track' | 'not_an_image';
-            }> | 'template_lookup' | Array<string> | (string | null) | (string | null) | Array<{
+            }> | Array<string> | 'template_lookup' | Array<string> | (string | null) | (string | null) | Array<{
                 code: string;
                 message: string;
                 fields?: Array<string>;
