@@ -39522,6 +39522,12 @@ export type GetProfileLookupErrors = {
      */
     500: _Error;
     /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
+    /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
      * Error codes: `temporarily_unavailable`.
@@ -80527,6 +80533,12 @@ export type CreateCampaignAssetsErrors = {
      * Error codes: `feature_not_available`.
      */
     501: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
@@ -153537,6 +153549,10 @@ export type ListTrackingConversionActionsResponses = {
             clickThroughLookbackWindowDays: number | null;
             viewThroughLookbackWindowDays: number | null;
             /**
+             * On a call action (AD_CALL, WEBSITE_CALL...), how long a call must last before Google counts it. Null on other types.
+             */
+            phoneCallDurationSeconds: number | null;
+            /**
              * The site tag and event snippet of a WEBPAGE action, to install on the site.
              */
             tagSnippets: Array<{
@@ -153688,6 +153704,10 @@ export type CreateTrackingConversionActionResponses = {
         clickThroughLookbackWindowDays: number | null;
         viewThroughLookbackWindowDays: number | null;
         /**
+         * On a call action (AD_CALL, WEBSITE_CALL...), how long a call must last before Google counts it. Null on other types.
+         */
+        phoneCallDurationSeconds: number | null;
+        /**
          * The site tag and event snippet of a WEBPAGE action, to install on the site.
          */
         tagSnippets: Array<{
@@ -153829,6 +153849,10 @@ export type UpdateTrackingConversionActionData = {
          * Brings back a removed action.
          */
         status?: 'ENABLED';
+        /**
+         * On a call action (AD_CALL, WEBSITE_CALL...), how long in seconds a call must last before Google counts it as a conversion.
+         */
+        phoneCallDurationSeconds?: number;
         category?: 'DEFAULT' | 'PAGE_VIEW' | 'PURCHASE' | 'SIGNUP' | 'DOWNLOAD' | 'ADD_TO_CART' | 'BEGIN_CHECKOUT' | 'SUBSCRIBE_PAID' | 'PHONE_CALL_LEAD' | 'IMPORTED_LEAD' | 'SUBMIT_LEAD_FORM' | 'BOOK_APPOINTMENT' | 'REQUEST_QUOTE' | 'GET_DIRECTIONS' | 'OUTBOUND_CLICK' | 'CONTACT' | 'ENGAGEMENT' | 'STORE_VISIT' | 'STORE_SALE' | 'QUALIFIED_LEAD' | 'CONVERTED_LEAD';
         countingType?: 'ONE_PER_CLICK' | 'MANY_PER_CLICK';
         defaultValue?: number;
@@ -153965,6 +153989,10 @@ export type UpdateTrackingConversionActionResponses = {
         alwaysUseDefaultValue: boolean | null;
         clickThroughLookbackWindowDays: number | null;
         viewThroughLookbackWindowDays: number | null;
+        /**
+         * On a call action (AD_CALL, WEBSITE_CALL...), how long a call must last before Google counts it. Null on other types.
+         */
+        phoneCallDurationSeconds: number | null;
         /**
          * The site tag and event snippet of a WEBPAGE action, to install on the site.
          */
