@@ -80426,7 +80426,7 @@ export type UpdateAdSetErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `ads_connection_required`, `linked_account_required`, `platform_api_error`.
+     * Error codes: `ads_connection_required`, `invalid_field_value`, `linked_account_required`, `platform_api_error`.
      */
     422: _Error;
     /**
@@ -80778,7 +80778,7 @@ export type ValidateAdSetUpdateErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `ads_connection_required`, `linked_account_required`, `platform_api_error`, `platform_not_supported`.
+     * Error codes: `ads_connection_required`, `invalid_field_value`, `linked_account_required`, `platform_api_error`, `platform_not_supported`.
      */
     422: _Error;
     /**
