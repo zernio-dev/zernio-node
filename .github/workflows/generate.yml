@@ -173,7 +173,7 @@ jobs:
       # 12 versions behind). Keep the legacy publish below best-effort.
       - name: Publish to npm as @zernio/node
         if: (steps.changes.outputs.has_changes == 'true' || inputs.force_publish == true) && steps.check_published.outputs.skip != 'true'
-        run: npm publish --access public
+        run: npm publish --access public --tag latest
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
@@ -181,7 +181,7 @@ jobs:
         if: (steps.changes.outputs.has_changes == 'true' || inputs.force_publish == true) && steps.check_published.outputs.skip != 'true'
         run: |
           node -e "const p=JSON.parse(require('fs').readFileSync('package.json','utf8')); p.name='@getlatedev/node'; require('fs').writeFileSync('package.json', JSON.stringify(p, null, 2)+'\n')"
-          npm publish --access public
+          npm publish --access public --tag latest
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
