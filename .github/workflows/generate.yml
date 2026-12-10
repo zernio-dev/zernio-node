@@ -20,7 +20,43 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  version-line:
+    name: Check the release line
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.compare.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - id: compare
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          REPO_VERSION=$(node -p "require('./package.json').version")
+          RELEASED_VERSION=$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName -q .tagName | sed 's/^v//')
+          REPO_LINE=$(echo "$REPO_VERSION" | cut -d. -f1-2)
+          RELEASED_LINE=$(echo "$RELEASED_VERSION" | cut -d. -f1-2)
+          echo "repo $REPO_VERSION (line $REPO_LINE), latest release $RELEASED_VERSION (line $RELEASED_LINE)"
+          if [ "$REPO_LINE" = "$RELEASED_LINE" ]; then
+            echo "changed=false" >> $GITHUB_OUTPUT
+          else
+            echo "changed=true" >> $GITHUB_OUTPUT
+            echo "::warning::package.json moves the release line from $RELEASED_LINE to $REPO_LINE: publishing waits for an approval in the sdk-release-line environment."
+          fi
+
+  approve-version-line:
+    name: Approve the new release line
+    needs: version-line
+    if: needs.version-line.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    environment: sdk-release-line
+    steps:
+      - run: echo "Release line change approved."
+
   generate:
+    needs: [version-line, approve-version-line]
+    if: always() && needs.version-line.result == 'success' && (needs.approve-version-line.result == 'success' || needs.approve-version-line.result == 'skipped')
     name: Regenerate from OpenAPI
     runs-on: ubuntu-latest
     permissions:
