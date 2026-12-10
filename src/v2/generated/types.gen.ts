@@ -17387,6 +17387,18 @@ export type Comment = {
     canHide: boolean;
     canLike: boolean;
     isLiked: boolean;
+    /**
+     * True when PATCH /comments/{commentId} can pin it: top-level comments on TikTok for Business accounts.
+     */
+    canPin?: boolean;
+    /**
+     * Always false outside TikTok for Business accounts.
+     */
+    isPinned?: boolean;
+    /**
+     * Facebook and Instagram: whether the platform holds more replies than `replies` carries. Absent means unknown, not false.
+     */
+    repliesHasMore?: boolean;
     parentId?: string | null;
     [key: string]: unknown | string | {
         id?: string | null;
@@ -115918,6 +115930,10 @@ export type ListPostCommentsResponses = {
              * Set when the post is an ad creative and has no organic comments.
              */
             adId?: string;
+            /**
+             * When Zernio read this page from the platform. A page served from the cache keeps the time of that read.
+             */
+            lastUpdated?: string;
             [key: string]: unknown | string | undefined;
         };
     };
