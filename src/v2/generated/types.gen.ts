@@ -12788,11 +12788,11 @@ export type InsightMetricRow = {
      */
     date: string | null;
     /**
-     * With groupBy: the segment kind, such as age, country, hour, keyword or elapsedVideoTimeRatio; on Search Console, the dimensions grouped, such as query,country.
+     * With groupBy: the segment kind, such as age, country, hour, keyword, media_product_type or elapsedVideoTimeRatio; on Search Console, the dimensions grouped, such as query,country.
      */
     breakdown: string | null;
     /**
-     * With groupBy: the segment value, such as 25-34, US, the hour 0 to 23 as Instagram reports it, the search keyword, or the position in the video from 0.01 to 1. Search Console: the value when one dimension is grouped, null otherwise (see dimensions).
+     * With groupBy: the segment value, such as 25-34, US, the hour 0 to 23 as Instagram reports it, REELS or AD for mediaProductType, the search keyword, or the position in the video from 0.01 to 1. Search Console: the value when one dimension is grouped, null otherwise (see dimensions).
      */
     dimension: string | null;
     /**
@@ -21664,9 +21664,23 @@ export type Workspace = {
     };
 };
 
-export type MediaItem = {
+/**
+ * Media by public url, or a connected drive file by fileId and accountId.
+ */
+export type PostMediaItem = {
     type?: 'image' | 'video' | 'gif' | 'document';
-    url: string;
+    /**
+     * Public URL of the media. Send url, or fileId with accountId.
+     */
+    url?: string;
+    /**
+     * A file of a connected Google Drive or OneDrive (the id GET /v2/files answers). Zernio copies it when the post is created, so publishing never reads the drive. Send with accountId instead of url.
+     */
+    fileId?: string;
+    /**
+     * The connected Google or Microsoft account that holds fileId, connected with the files area.
+     */
+    accountId?: string;
     filename?: string;
     size?: number;
     mimeType?: string;
@@ -21685,6 +21699,20 @@ export type TiktokDestination = {
     customMedia?: Array<MediaItem>;
     scheduledFor?: DestinationScheduledFor;
     platformOptions?: TikTokPlatformOptions;
+};
+
+export type MediaItem = {
+    type?: 'image' | 'video' | 'gif' | 'document';
+    url: string;
+    filename?: string;
+    size?: number;
+    mimeType?: string;
+    width?: number;
+    height?: number;
+    title?: string;
+    altText?: string;
+    duration?: number;
+    thumbnail?: string;
 };
 
 /**
@@ -24760,7 +24788,7 @@ export type Post = {
     tags: Array<string>;
     hashtags: Array<string>;
     mentions: Array<string>;
-    mediaItems: Array<PostMediaItem>;
+    mediaItems: Array<PostMediaItemOutput>;
     platforms: Array<({
         platform?: 'tiktok';
     } & TiktokPostLeg) | ({
@@ -24801,20 +24829,6 @@ export type Post = {
      * On create and update only: why the post may publish later than asked, such as a TikTok Business account whose day already holds TikTok's 15 posts.
      */
     warnings?: Array<string>;
-};
-
-export type PostMediaItem = {
-    id: string | null;
-    type: string | null;
-    url: string | null;
-    filename: string | null;
-    mimeType: string | null;
-    size: number | null;
-    width: number | null;
-    height: number | null;
-    duration: number | null;
-    altText: string | null;
-    thumbnail: string | null;
 };
 
 export type TiktokPostLeg = {
@@ -26297,6 +26311,20 @@ export type NextQueueSlot = {
     queueId: string;
     timezone: string;
     slot: string;
+};
+
+export type PostMediaItemOutput = {
+    id: string | null;
+    type: string | null;
+    url: string | null;
+    filename: string | null;
+    mimeType: string | null;
+    size: number | null;
+    width: number | null;
+    height: number | null;
+    duration: number | null;
+    altText: string | null;
+    thumbnail: string | null;
 };
 
 export type PostJobValidationOutput = {
@@ -83449,7 +83477,7 @@ export type GetInsightsMetricsData = {
          */
         granularity?: 'total' | 'day';
         /**
-         * demographic: one row per audience segment (age, gender, country...). hour: Instagram followers online, one row per day and hour of the last 30 days. keyword: Google Business search keywords, one row per keyword for the months of the window. retention: one YouTube video (platformPostId), one row per point of its audience retention curve, over its lifetime unless fromDate and toDate are sent. query, page, country, device: Google Search Console, combined with commas, one row per combination.
+         * demographic: one row per audience segment (age, gender, country...). hour: Instagram followers online, one row per day and hour of the last 30 days. keyword: Google Business search keywords, one row per keyword for the months of the window. retention: one YouTube video (platformPostId), one row per point of its audience retention curve, over its lifetime unless fromDate and toDate are sent. mediaProductType, followType, contactButtonType: Instagram account totals split by content type (POST, REELS, STORY, AD, FEATURE...), by follower and non-follower, or by profile contact button, one row per value, with granularity=total. query, page, country, device: Google Search Console, combined with commas, one row per combination.
          */
         groupBy?: string;
         /**
@@ -83567,7 +83595,7 @@ export type GetInsightsMetricsResponses = {
             platform: string;
             granularity: 'total' | 'day';
             /**
-             * none, demographic, hour, keyword, retention, or the Search Console dimensions grouped, such as query,country.
+             * none, demographic, hour, keyword, retention, mediaProductType, followType, contactButtonType, or the Search Console dimensions grouped, such as query,country.
              */
             groupBy: string;
             /**
@@ -142472,7 +142500,7 @@ export type CreatePostData = {
     body: {
         content?: string;
         title?: string;
-        mediaItems?: Array<MediaItem>;
+        mediaItems?: Array<PostMediaItem>;
         platforms?: Array<({
             platform?: 'tiktok';
         } & TiktokDestination) | ({
@@ -142561,13 +142589,13 @@ export type CreatePostErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `account_not_enabled_for_posting`, `account_read_only`, `creator_account_read_only`, `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `account_not_enabled_for_posting`, `account_read_only`, `creator_account_read_only`, `from_not_allowed`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
      * Not found: the resource does not exist, or the caller cannot see it.
      *
-     * Error codes: `account_not_found`, `payment_method_not_found`, `platform_api_error`, `user_not_found`.
+     * Error codes: `account_not_found`, `payment_method_not_found`, `platform_api_error`, `resource_not_found`, `user_not_found`.
      */
     404: _Error;
     /**
@@ -142576,6 +142604,12 @@ export type CreatePostErrors = {
      * Error codes: `account_parked`, `duplicate_content`, `funding_bonus_changed`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`, `workspace_deletion_scheduled`.
      */
     409: _Error;
+    /**
+     * Precondition failed: the connected account lacks a grant, scope or state this request needs.
+     *
+     * Error codes: `account_scope_missing`, `admin_consent_required`, `invalid_resource_state`, `mailbox_not_available`, `platform_api_error`.
+     */
+    412: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -142596,14 +142630,22 @@ export type CreatePostErrors = {
     500: _Error;
     /**
      * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
      */
     502: _Error;
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `temporarily_unavailable`.
+     * Error codes: `internal_error`, `provider_unavailable`, `temporarily_unavailable`.
      */
     503: _Error;
+    /**
+     * Gateway timeout: the platform behind this request did not answer in time.
+     *
+     * Error codes: `provider_unavailable`.
+     */
+    504: _Error;
     /**
      * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
      */
@@ -142633,7 +142675,7 @@ export type ValidatePostData = {
     body: {
         content?: string;
         title?: string;
-        mediaItems?: Array<MediaItem>;
+        mediaItems?: Array<PostMediaItem>;
         platforms?: Array<({
             platform?: 'tiktok';
         } & TiktokDestination) | ({
@@ -142719,13 +142761,13 @@ export type ValidatePostErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `from_not_allowed`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
      * Not found: the resource does not exist, or the caller cannot see it.
      *
-     * Error codes: `account_not_found`, `platform_api_error`.
+     * Error codes: `account_not_found`, `platform_api_error`, `resource_not_found`.
      */
     404: _Error;
     /**
@@ -142734,6 +142776,12 @@ export type ValidatePostErrors = {
      * Error codes: `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Precondition failed: the connected account lacks a grant, scope or state this request needs.
+     *
+     * Error codes: `account_scope_missing`, `admin_consent_required`, `invalid_resource_state`, `mailbox_not_available`, `platform_api_error`.
+     */
+    412: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -142747,11 +142795,23 @@ export type ValidatePostErrors = {
      */
     500: _Error;
     /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
+    /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `temporarily_unavailable`.
+     * Error codes: `internal_error`, `provider_unavailable`, `temporarily_unavailable`.
      */
     503: _Error;
+    /**
+     * Gateway timeout: the platform behind this request did not answer in time.
+     *
+     * Error codes: `provider_unavailable`.
+     */
+    504: _Error;
     /**
      * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
      */
