@@ -437,7 +437,7 @@ try {
 ### Usage
 | Method | Description |
 |--------|-------------|
-| `usage.getAdsAddonAccess()` | Check Ads add-on access |
+| `usage.getAdsAddonAccess()` | Check ads access |
 | `usage.getAnalyticsAddonAccess()` | Check Analytics add-on access |
 | `usage.getBilling()` | Account billing snapshot (plan, cycle, balance, caps, status) |
 | `usage.getBillingDetails()` | Get billing details |

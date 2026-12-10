@@ -108,12 +108,25 @@ export type AccountDisconnectedWebhook = {
              */
             reconnectUrl?: string;
             /**
-             * Google and Microsoft: what the token endpoint answered when it refused the refresh.
+             * Google and Microsoft: what the token endpoint answered when it refused the refresh. Meta (Facebook, Instagram, Meta Ads): Meta's refusal of the token, with code (190) and subcode (460, 463, ...).
              */
             providerError?: {
+                /**
+                 * The provider's most specific code: an AADSTS code for Microsoft, Meta's error code (190 for a token Meta no longer accepts).
+                 */
                 code: string;
+                /**
+                 * Meta: the error_subcode (460 password changed, 463 expired, 458 app removed, 467 invalid session).
+                 */
+                subcode?: string;
+                /**
+                 * The OAuth error (Google, Microsoft) or Meta's error type (OAuthException).
+                 */
                 error: string;
                 message: string | null;
+                /**
+                 * Microsoft: the AADSTS codes. Meta: the code, then the subcode.
+                 */
                 errorCodes?: Array<number>;
             };
         };
@@ -1303,9 +1316,31 @@ export type _Error = {
              */
             disconnectionType?: ('intentional' | 'unintentional') | null;
             /**
-             * On account_disconnected: when it was disconnected (intentional) or when its first current failure happened (unintentional); null when unknown.
+             * On account_disconnected: when it was disconnected (intentional) or when Zernio first observed its current failure (unintentional); null when unknown.
              */
             unhealthySince?: string | null;
+            /**
+             * On account_disconnected: Google, Microsoft and Meta (Facebook, Instagram, Meta Ads): the provider's refusal of the token, with Meta's code and subcode; null when none was recorded.
+             */
+            providerError?: {
+                /**
+                 * The provider's most specific code: an AADSTS code for Microsoft, Meta's error code (190 for a token Meta no longer accepts).
+                 */
+                code: string;
+                /**
+                 * Meta: the error_subcode (460 password changed, 463 expired, 458 app removed, 467 invalid session).
+                 */
+                subcode?: string;
+                /**
+                 * The OAuth error (Google, Microsoft) or Meta's error type (OAuthException).
+                 */
+                error: string;
+                message: string | null;
+                /**
+                 * Microsoft: the AADSTS codes. Meta: the code, then the subcode.
+                 */
+                errorCodes?: Array<number>;
+            } | null;
             /**
              * Why it was refused: the Meta business problem (insufficient_permissions, invalid_field_value), the ad account write guard (rate_limited: ad_account_busy or ad_account_write_cap), the reconnect cause (account_reconnect_required), the template state (template_rejected), the business of ad accounts by Zernio (invalid_resource_state: enrollment_exists; missing_required_field: enrollment_required) or another short reason on invalid_resource_state.
              */
@@ -1481,7 +1516,25 @@ export type _Error = {
                     [key: string]: unknown | string | {} | undefined;
                 };
             }>;
-            [key: string]: unknown | string | (string | null) | (('intentional' | 'unintentional') | null) | (string | null) | (string | null) | Array<string> | number | Array<{
+            [key: string]: unknown | string | (string | null) | (('intentional' | 'unintentional') | null) | (string | null) | ({
+                /**
+                 * The provider's most specific code: an AADSTS code for Microsoft, Meta's error code (190 for a token Meta no longer accepts).
+                 */
+                code: string;
+                /**
+                 * Meta: the error_subcode (460 password changed, 463 expired, 458 app removed, 467 invalid session).
+                 */
+                subcode?: string;
+                /**
+                 * The OAuth error (Google, Microsoft) or Meta's error type (OAuthException).
+                 */
+                error: string;
+                message: string | null;
+                /**
+                 * Microsoft: the AADSTS codes. Meta: the code, then the subcode.
+                 */
+                errorCodes?: Array<number>;
+            } | null) | (string | null) | Array<string> | number | Array<{
                 id: string;
                 legalName: string;
                 status: string;
@@ -2440,7 +2493,32 @@ export type AccountHealth = {
     postingDelay: PostingDelay;
     disconnectReason: string | null;
     disconnectionType: ('intentional' | 'unintentional') | null;
+    /**
+     * When the account was disconnected (intentional), or when Zernio first observed its current failure (unintentional); null when unknown.
+     */
     unhealthySince: string | null;
+    /**
+     * Google, Microsoft and Meta (Facebook, Instagram, Meta Ads): the provider's refusal behind disconnectReason, with Meta's code and subcode; null when none was recorded.
+     */
+    providerError: {
+        /**
+         * The provider's most specific code: an AADSTS code for Microsoft, Meta's error code (190 for a token Meta no longer accepts).
+         */
+        code: string;
+        /**
+         * Meta: the error_subcode (460 password changed, 463 expired, 458 app removed, 467 invalid session).
+         */
+        subcode?: string;
+        /**
+         * The OAuth error (Google, Microsoft) or Meta's error type (OAuthException).
+         */
+        error: string;
+        message: string | null;
+        /**
+         * Microsoft: the AADSTS codes. Meta: the code, then the subcode.
+         */
+        errorCodes?: Array<number>;
+    } | null;
 };
 
 /**
@@ -2680,7 +2758,32 @@ export type AccountHealthCheck = {
     coexistenceHistorySync: CoexistenceHistorySync | null;
     disconnectReason: string | null;
     disconnectionType: ('intentional' | 'unintentional') | null;
+    /**
+     * When the account was disconnected (intentional), or when Zernio first observed its current failure (unintentional); null when unknown.
+     */
     unhealthySince: string | null;
+    /**
+     * Google, Microsoft and Meta (Facebook, Instagram, Meta Ads): the provider's refusal behind disconnectReason, with Meta's code and subcode; null when none was recorded.
+     */
+    providerError: {
+        /**
+         * The provider's most specific code: an AADSTS code for Microsoft, Meta's error code (190 for a token Meta no longer accepts).
+         */
+        code: string;
+        /**
+         * Meta: the error_subcode (460 password changed, 463 expired, 458 app removed, 467 invalid session).
+         */
+        subcode?: string;
+        /**
+         * The OAuth error (Google, Microsoft) or Meta's error type (OAuthException).
+         */
+        error: string;
+        message: string | null;
+        /**
+         * Microsoft: the AADSTS codes. Meta: the code, then the subcode.
+         */
+        errorCodes?: Array<number>;
+    } | null;
 };
 
 export type AccountPost = {
@@ -110162,7 +110265,7 @@ export type ListPostCommentsData = {
          */
         postId?: string;
         /**
-         * The comments of an ad (Meta or TikTok) or of a discovered Facebook dark post, instead of accountId and postId. Needs the ads add-on.
+         * The comments of an ad (Meta or TikTok) or of a discovered Facebook dark post, instead of accountId and postId. Needs ads access.
          */
         adId?: string;
         /**
