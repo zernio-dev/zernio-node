@@ -6218,6 +6218,342 @@ export type LeadReceivedWebhook = {
     dataTruncated?: true;
 };
 
+export type ManagedAdsApplicationSubmittedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'managed_ads.application.submitted';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        object: ManagedBusiness | {
+            id: string;
+            type: 'managed_business';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the managed_business was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type ManagedAdsApplicationNeedsInfoWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'managed_ads.application.needs_info';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        /**
+         * confirm_contact_email: confirm the code emailed to contactEmail with confirmManagedBusinessEmail. answer_review_question: answer object.infoRequest with answerManagedBusinessInfoRequest.
+         */
+        needs: Array<'confirm_contact_email' | 'answer_review_question'>;
+        object: ManagedBusiness | {
+            id: string;
+            type: 'managed_business';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the managed_business was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type ManagedAdsApplicationApprovedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'managed_ads.application.approved';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        object: ManagedBusiness | {
+            id: string;
+            type: 'managed_business';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the managed_business was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type ManagedAdsApplicationRejectedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'managed_ads.application.rejected';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        object: ManagedBusiness | {
+            id: string;
+            type: 'managed_business';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the managed_business was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type ManagedAdsAccountOpenedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'managed_ads.account.opened';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        object: ManagedAdAccountResource | {
+            id: string;
+            type: 'managed_ad_account';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the managed_ad_account was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type ManagedAdsAccountReadyWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'managed_ads.account.ready';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        object: ManagedAdAccountResource | {
+            id: string;
+            type: 'managed_ad_account';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the managed_ad_account was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type ManagedAdsAccountPausedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'managed_ads.account.paused';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        /**
+         * balance: the balance is under the run line. cap: the account reached its own monthly cap. guard: a Zernio spend limit, or spend Zernio could not charge. policy: Zernio paused it. customer: paused through the API or the dashboard. suspended: the network disabled it.
+         */
+        pauseReason: 'balance' | 'cap' | 'guard' | 'policy' | 'customer' | 'suspended';
+        /**
+         * Every reason that holds, the first being pauseReason.
+         */
+        pauseReasons: Array<'balance' | 'cap' | 'guard' | 'policy' | 'customer' | 'suspended'>;
+        object: ManagedAdAccountResource | {
+            id: string;
+            type: 'managed_ad_account';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the managed_ad_account was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type ManagedAdsAccountResumedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'managed_ads.account.resumed';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        /**
+         * The pause that ended.
+         */
+        resumedFrom: 'balance' | 'cap' | 'guard' | 'policy' | 'customer' | 'suspended';
+        object: ManagedAdAccountResource | {
+            id: string;
+            type: 'managed_ad_account';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the managed_ad_account was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type ManagedAdsVerificationActionNeededWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'managed_ads.verification.action_needed';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        /**
+         * Google's advertiser verification of the account.
+         */
+        verification: {
+            state: 'action_needed' | 'in_review' | 'verified' | 'failed';
+            /**
+             * What the business does: verify_with_google (open actionUrl, Google's own page) or upload_documents (in Zernio, at actionUrl). Null once verified.
+             */
+            action: ('verify_with_google' | 'upload_documents') | null;
+            actionUrl: string | null;
+            /**
+             * The documents asked for with upload_documents.
+             */
+            documents: Array<'representative_id' | 'registration_document'>;
+            /**
+             * When Google pauses the account if it is not done (ISO 8601).
+             */
+            deadline: string | null;
+        };
+        object: ManagedAdAccountResource | {
+            id: string;
+            type: 'managed_ad_account';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the managed_ad_account was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type ManagedAdsVerificationVerifiedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'managed_ads.verification.verified';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        /**
+         * Google's advertiser verification of the account.
+         */
+        verification: {
+            state: 'action_needed' | 'in_review' | 'verified' | 'failed';
+            /**
+             * What the business does: verify_with_google (open actionUrl, Google's own page) or upload_documents (in Zernio, at actionUrl). Null once verified.
+             */
+            action: ('verify_with_google' | 'upload_documents') | null;
+            actionUrl: string | null;
+            /**
+             * The documents asked for with upload_documents.
+             */
+            documents: Array<'representative_id' | 'registration_document'>;
+            /**
+             * When Google pauses the account if it is not done (ISO 8601).
+             */
+            deadline: string | null;
+        };
+        object: ManagedAdAccountResource | {
+            id: string;
+            type: 'managed_ad_account';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the managed_ad_account was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type ManagedAdsAdReviewWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'managed_ads.ad.review';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        /**
+         * The ad account by Zernio the ad is on.
+         */
+        managedAdAccountId: string;
+        review: {
+            /**
+             * held: waiting for a person at Zernio, or switched off by Zernio. approved: passed, and switched on when it was asked to run. rejected: refused.
+             */
+            status: 'held' | 'approved' | 'rejected';
+            /**
+             * The policy reason, with the policy's name and link. Null on an approval.
+             */
+            reason: string | null;
+            /**
+             * Moves on every reviewed change of the ad.
+             */
+            revision: number;
+        };
+        object: Ad | {
+            id: string;
+            type: 'ad';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the ad was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
 export type Schema0 = {
     dimension: {
         productBrand: {
@@ -134478,7 +134814,7 @@ export type CreateWebhookData = {
     body: {
         name: string;
         url: string;
-        events: Array<'post.scheduled' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.pending_approval' | 'post.recycled' | 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved' | 'account.connected' | 'account.disconnected' | 'account.recovered' | 'account.restricted' | 'account.rate_limited' | 'account.permissions_changed' | 'account.privacy_request' | 'account.ads.initial_sync_completed' | 'account.ads.sync_failed' | 'account.ads.sync_recovered' | 'message.received' | 'message.sent' | 'message.delivered' | 'message.read' | 'message.failed' | 'message.edited' | 'message.deleted' | 'message.played' | 'message.held' | 'conversation.started' | 'conversation.control_changed' | 'comment.received' | 'reaction.received' | 'referral.received' | 'mention.received' | 'analytics.synced' | 'post.external.created' | 'post.external.updated' | 'post.external.deleted' | 'review.new' | 'review.updated' | 'review.deleted' | 'review.restored' | 'lead.received' | 'blog.article.published' | 'blog.article.failed' | 'campaign.created' | 'campaign.updated' | 'campaign.status_changed' | 'ad_set.created' | 'ad_set.updated' | 'ad.created' | 'ad.updated' | 'ad.review.approved' | 'ad.review.rejected' | 'ad.delivery_issue' | 'campaign.budget.depleted' | 'ad.video.processed' | 'whatsapp.template.status_updated' | 'whatsapp.account.status_updated' | 'whatsapp.account.quality_updated' | 'whatsapp.account.alert_received' | 'whatsapp.account.name_status_updated' | 'file.created' | 'file.updated' | 'file.deleted' | 'calendar.event.created' | 'calendar.event.updated' | 'calendar.event.deleted' | 'contact.updated' | 'contact.deleted' | 'contact.tag_added' | 'contact.tag_removed' | 'contact.field_changed' | 'sequence.enrolled' | 'sequence.exited' | 'call.received' | 'call.ended' | 'call.failed' | 'call.transcript_segment' | 'call.recording_ready' | 'email.sent' | 'email.updated' | 'email.deleted' | 'email.send_failed' | 'workflow.run.started' | 'workflow.run.completed' | 'workflow.run.failed' | 'automation.alert.opened' | 'automation.alert.escalated' | 'automation.alert.resolved' | 'creator_campaign.budget_exhausted' | 'creator_campaign.closed' | 'campaign_participant.joined' | 'campaign_participant.pending' | 'campaign_participant.approved' | 'campaign_participant.denied' | 'campaign_participant.suspended' | 'campaign_participant.removed' | 'campaign_submission.received' | 'campaign_submission.flagged' | 'campaign_submission.pending_review' | 'campaign_submission.approved' | 'campaign_submission.rejected' | 'campaign_draft.submitted' | 'campaign_draft.approved' | 'campaign_draft.revision_requested' | 'campaign_draft.rejected' | 'balance.charged' | 'job.succeeded' | 'job.failed' | 'automation.run.completed' | 'automation.run.exited' | 'automation.run.failed' | 'automation.run.clicked' | 'ad_change.staged' | 'ad_change.confirmed' | 'ad_change.failed'>;
+        events: Array<'post.scheduled' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.pending_approval' | 'post.recycled' | 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved' | 'account.connected' | 'account.disconnected' | 'account.recovered' | 'account.restricted' | 'account.rate_limited' | 'account.permissions_changed' | 'account.privacy_request' | 'account.ads.initial_sync_completed' | 'account.ads.sync_failed' | 'account.ads.sync_recovered' | 'message.received' | 'message.sent' | 'message.delivered' | 'message.read' | 'message.failed' | 'message.edited' | 'message.deleted' | 'message.played' | 'message.held' | 'conversation.started' | 'conversation.control_changed' | 'comment.received' | 'reaction.received' | 'referral.received' | 'mention.received' | 'analytics.synced' | 'post.external.created' | 'post.external.updated' | 'post.external.deleted' | 'review.new' | 'review.updated' | 'review.deleted' | 'review.restored' | 'lead.received' | 'blog.article.published' | 'blog.article.failed' | 'campaign.created' | 'campaign.updated' | 'campaign.status_changed' | 'ad_set.created' | 'ad_set.updated' | 'ad.created' | 'ad.updated' | 'ad.review.approved' | 'ad.review.rejected' | 'ad.delivery_issue' | 'campaign.budget.depleted' | 'ad.video.processed' | 'whatsapp.template.status_updated' | 'whatsapp.account.status_updated' | 'whatsapp.account.quality_updated' | 'whatsapp.account.alert_received' | 'whatsapp.account.name_status_updated' | 'file.created' | 'file.updated' | 'file.deleted' | 'calendar.event.created' | 'calendar.event.updated' | 'calendar.event.deleted' | 'contact.updated' | 'contact.deleted' | 'contact.tag_added' | 'contact.tag_removed' | 'contact.field_changed' | 'sequence.enrolled' | 'sequence.exited' | 'call.received' | 'call.ended' | 'call.failed' | 'call.transcript_segment' | 'call.recording_ready' | 'email.sent' | 'email.updated' | 'email.deleted' | 'email.send_failed' | 'workflow.run.started' | 'workflow.run.completed' | 'workflow.run.failed' | 'automation.alert.opened' | 'automation.alert.escalated' | 'automation.alert.resolved' | 'creator_campaign.budget_exhausted' | 'creator_campaign.closed' | 'campaign_participant.joined' | 'campaign_participant.pending' | 'campaign_participant.approved' | 'campaign_participant.denied' | 'campaign_participant.suspended' | 'campaign_participant.removed' | 'campaign_submission.received' | 'campaign_submission.flagged' | 'campaign_submission.pending_review' | 'campaign_submission.approved' | 'campaign_submission.rejected' | 'campaign_draft.submitted' | 'campaign_draft.approved' | 'campaign_draft.revision_requested' | 'campaign_draft.rejected' | 'balance.charged' | 'managed_ads.application.submitted' | 'managed_ads.application.needs_info' | 'managed_ads.application.approved' | 'managed_ads.application.rejected' | 'managed_ads.account.opened' | 'managed_ads.account.ready' | 'managed_ads.account.paused' | 'managed_ads.account.resumed' | 'managed_ads.verification.action_needed' | 'managed_ads.verification.verified' | 'managed_ads.ad.review' | 'job.succeeded' | 'job.failed' | 'automation.run.completed' | 'automation.run.exited' | 'automation.run.failed' | 'automation.run.clicked' | 'ad_change.staged' | 'ad_change.confirmed' | 'ad_change.failed'>;
         isActive?: boolean;
         customHeaders?: {
             [key: string]: string;
@@ -134751,7 +135087,7 @@ export type UpdateWebhookData = {
     body: {
         name?: string;
         url?: string;
-        events?: Array<'post.scheduled' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.pending_approval' | 'post.recycled' | 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved' | 'account.connected' | 'account.disconnected' | 'account.recovered' | 'account.restricted' | 'account.rate_limited' | 'account.permissions_changed' | 'account.privacy_request' | 'account.ads.initial_sync_completed' | 'account.ads.sync_failed' | 'account.ads.sync_recovered' | 'message.received' | 'message.sent' | 'message.delivered' | 'message.read' | 'message.failed' | 'message.edited' | 'message.deleted' | 'message.played' | 'message.held' | 'conversation.started' | 'conversation.control_changed' | 'comment.received' | 'reaction.received' | 'referral.received' | 'mention.received' | 'analytics.synced' | 'post.external.created' | 'post.external.updated' | 'post.external.deleted' | 'review.new' | 'review.updated' | 'review.deleted' | 'review.restored' | 'lead.received' | 'blog.article.published' | 'blog.article.failed' | 'campaign.created' | 'campaign.updated' | 'campaign.status_changed' | 'ad_set.created' | 'ad_set.updated' | 'ad.created' | 'ad.updated' | 'ad.review.approved' | 'ad.review.rejected' | 'ad.delivery_issue' | 'campaign.budget.depleted' | 'ad.video.processed' | 'whatsapp.template.status_updated' | 'whatsapp.account.status_updated' | 'whatsapp.account.quality_updated' | 'whatsapp.account.alert_received' | 'whatsapp.account.name_status_updated' | 'file.created' | 'file.updated' | 'file.deleted' | 'calendar.event.created' | 'calendar.event.updated' | 'calendar.event.deleted' | 'contact.updated' | 'contact.deleted' | 'contact.tag_added' | 'contact.tag_removed' | 'contact.field_changed' | 'sequence.enrolled' | 'sequence.exited' | 'call.received' | 'call.ended' | 'call.failed' | 'call.transcript_segment' | 'call.recording_ready' | 'email.sent' | 'email.updated' | 'email.deleted' | 'email.send_failed' | 'workflow.run.started' | 'workflow.run.completed' | 'workflow.run.failed' | 'automation.alert.opened' | 'automation.alert.escalated' | 'automation.alert.resolved' | 'creator_campaign.budget_exhausted' | 'creator_campaign.closed' | 'campaign_participant.joined' | 'campaign_participant.pending' | 'campaign_participant.approved' | 'campaign_participant.denied' | 'campaign_participant.suspended' | 'campaign_participant.removed' | 'campaign_submission.received' | 'campaign_submission.flagged' | 'campaign_submission.pending_review' | 'campaign_submission.approved' | 'campaign_submission.rejected' | 'campaign_draft.submitted' | 'campaign_draft.approved' | 'campaign_draft.revision_requested' | 'campaign_draft.rejected' | 'balance.charged' | 'job.succeeded' | 'job.failed' | 'automation.run.completed' | 'automation.run.exited' | 'automation.run.failed' | 'automation.run.clicked' | 'ad_change.staged' | 'ad_change.confirmed' | 'ad_change.failed'>;
+        events?: Array<'post.scheduled' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.pending_approval' | 'post.recycled' | 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved' | 'account.connected' | 'account.disconnected' | 'account.recovered' | 'account.restricted' | 'account.rate_limited' | 'account.permissions_changed' | 'account.privacy_request' | 'account.ads.initial_sync_completed' | 'account.ads.sync_failed' | 'account.ads.sync_recovered' | 'message.received' | 'message.sent' | 'message.delivered' | 'message.read' | 'message.failed' | 'message.edited' | 'message.deleted' | 'message.played' | 'message.held' | 'conversation.started' | 'conversation.control_changed' | 'comment.received' | 'reaction.received' | 'referral.received' | 'mention.received' | 'analytics.synced' | 'post.external.created' | 'post.external.updated' | 'post.external.deleted' | 'review.new' | 'review.updated' | 'review.deleted' | 'review.restored' | 'lead.received' | 'blog.article.published' | 'blog.article.failed' | 'campaign.created' | 'campaign.updated' | 'campaign.status_changed' | 'ad_set.created' | 'ad_set.updated' | 'ad.created' | 'ad.updated' | 'ad.review.approved' | 'ad.review.rejected' | 'ad.delivery_issue' | 'campaign.budget.depleted' | 'ad.video.processed' | 'whatsapp.template.status_updated' | 'whatsapp.account.status_updated' | 'whatsapp.account.quality_updated' | 'whatsapp.account.alert_received' | 'whatsapp.account.name_status_updated' | 'file.created' | 'file.updated' | 'file.deleted' | 'calendar.event.created' | 'calendar.event.updated' | 'calendar.event.deleted' | 'contact.updated' | 'contact.deleted' | 'contact.tag_added' | 'contact.tag_removed' | 'contact.field_changed' | 'sequence.enrolled' | 'sequence.exited' | 'call.received' | 'call.ended' | 'call.failed' | 'call.transcript_segment' | 'call.recording_ready' | 'email.sent' | 'email.updated' | 'email.deleted' | 'email.send_failed' | 'workflow.run.started' | 'workflow.run.completed' | 'workflow.run.failed' | 'automation.alert.opened' | 'automation.alert.escalated' | 'automation.alert.resolved' | 'creator_campaign.budget_exhausted' | 'creator_campaign.closed' | 'campaign_participant.joined' | 'campaign_participant.pending' | 'campaign_participant.approved' | 'campaign_participant.denied' | 'campaign_participant.suspended' | 'campaign_participant.removed' | 'campaign_submission.received' | 'campaign_submission.flagged' | 'campaign_submission.pending_review' | 'campaign_submission.approved' | 'campaign_submission.rejected' | 'campaign_draft.submitted' | 'campaign_draft.approved' | 'campaign_draft.revision_requested' | 'campaign_draft.rejected' | 'balance.charged' | 'managed_ads.application.submitted' | 'managed_ads.application.needs_info' | 'managed_ads.application.approved' | 'managed_ads.application.rejected' | 'managed_ads.account.opened' | 'managed_ads.account.ready' | 'managed_ads.account.paused' | 'managed_ads.account.resumed' | 'managed_ads.verification.action_needed' | 'managed_ads.verification.verified' | 'managed_ads.ad.review' | 'job.succeeded' | 'job.failed' | 'automation.run.completed' | 'automation.run.exited' | 'automation.run.failed' | 'automation.run.clicked' | 'ad_change.staged' | 'ad_change.confirmed' | 'ad_change.failed'>;
         isActive?: boolean;
         customHeaders?: {
             [key: string]: string;
