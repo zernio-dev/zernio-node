@@ -14835,6 +14835,272 @@ export type PhoneNumberStockAvailableWebhook = {
     dataTruncated?: true;
 };
 
+export type WhatsappNumberKycSubmittedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'whatsapp.number.kyc_submitted';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        /**
+         * The purchaseIntentId the number was bought or KYC-submitted with. Absent when none was sent.
+         */
+        purchaseIntentId?: string;
+        object: (PhoneNumber | PhoneNumberIdOnly) | {
+            id: string;
+            type: 'phone_number';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the phone_number was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+/**
+ * A number GET /phone-numbers/{phoneNumberId} does not answer: only its id.
+ */
+export type PhoneNumberIdOnly = {
+    id: string;
+};
+
+export type WhatsappNumberActivatedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'whatsapp.number.activated';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        /**
+         * The purchaseIntentId the number was bought or KYC-submitted with. Absent when none was sent.
+         */
+        purchaseIntentId?: string;
+        object: (PhoneNumber | PhoneNumberIdOnly) | {
+            id: string;
+            type: 'phone_number';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the phone_number was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type WhatsappNumberDeclinedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'whatsapp.number.declined';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        /**
+         * The purchaseIntentId the number was bought or KYC-submitted with. Absent when none was sent.
+         */
+        purchaseIntentId?: string;
+        /**
+         * The reviewer's words, with the carrier's identity removed, when there are any.
+         */
+        reason?: string;
+        object: (PhoneNumber | PhoneNumberIdOnly) | {
+            id: string;
+            type: 'phone_number';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the phone_number was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type WhatsappNumberActionRequiredWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'whatsapp.number.action_required';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        /**
+         * The purchaseIntentId the number was bought or KYC-submitted with. Absent when none was sent.
+         */
+        purchaseIntentId?: string;
+        /**
+         * The reviewer's words, with the carrier's identity removed, when there are any.
+         */
+        reason?: string;
+        /**
+         * Every requirement on the order with the reviewer's verdict, when there are any.
+         */
+        requirements?: Array<{
+            /**
+             * Same id as fields[].requirementId on GET /phone-numbers/{phoneNumberId}/remediation.
+             */
+            requirementId: string;
+            label: string;
+            status: 'approved' | 'pending' | 'declined';
+        }>;
+        /**
+         * When the reviewer last commented on the order.
+         */
+        reviewedAt?: string;
+        object: (PhoneNumber | PhoneNumberIdOnly) | {
+            id: string;
+            type: 'phone_number';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the phone_number was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type WhatsappNumberVerificationRequiredWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'whatsapp.number.verification_required';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        /**
+         * The purchaseIntentId the number was bought or KYC-submitted with. Absent when none was sent.
+         */
+        purchaseIntentId?: string;
+        /**
+         * The link to forward to the end user.
+         */
+        verificationUrl: string;
+        object: (PhoneNumber | PhoneNumberIdOnly) | {
+            id: string;
+            type: 'phone_number';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the phone_number was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type WhatsappNumberSuspendedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'whatsapp.number.suspended';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        /**
+         * The purchaseIntentId the number was bought or KYC-submitted with. Absent when none was sent.
+         */
+        purchaseIntentId?: string;
+        /**
+         * Why, such as payment_failed or subscription_ended.
+         */
+        reason?: string;
+        object: (PhoneNumber | PhoneNumberIdOnly) | {
+            id: string;
+            type: 'phone_number';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the phone_number was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type WhatsappNumberReactivatedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'whatsapp.number.reactivated';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        /**
+         * The purchaseIntentId the number was bought or KYC-submitted with. Absent when none was sent.
+         */
+        purchaseIntentId?: string;
+        object: (PhoneNumber | PhoneNumberIdOnly) | {
+            id: string;
+            type: 'phone_number';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the phone_number was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
+export type WhatsappNumberReleasedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'whatsapp.number.released';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        /**
+         * The purchaseIntentId the number was bought or KYC-submitted with. Absent when none was sent.
+         */
+        purchaseIntentId?: string;
+        /**
+         * Why, such as user_requested or payment_failed.
+         */
+        reason?: string;
+        object: (PhoneNumber | PhoneNumberIdOnly) | {
+            id: string;
+            type: 'phone_number';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the phone_number was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     */
+    dataTruncated?: true;
+};
+
 /**
  * The Discord guild member object, as Discord answers it.
  */
@@ -15138,6 +15404,124 @@ export type WhatsAppFlowResponse = {
     data: {} | null;
     raw: string | null;
     contentNotRetained?: boolean;
+};
+
+export type PhoneNumber = {
+    id: string;
+    phoneNumber: string;
+    status: 'pending_payment' | 'provisioning' | 'verifying' | 'pending_regulatory' | 'regulatory_declined' | 'active' | 'suspended' | 'releasing' | 'released';
+    country: string | null;
+    numberType: string | null;
+    profileId: string;
+    /**
+     * The WhatsApp account connected on this number, if any.
+     */
+    whatsAppAccountId: string | null;
+    sipTrunkId: string | null;
+    monthlyCents: number;
+    /**
+     * What the carrier lets this number text, as last checked (active numbers are checked once a day). Null until the first check.
+     */
+    sms: {
+        capable: boolean;
+        mmsCapable: boolean;
+        domesticOnly: boolean;
+        checkedAt: string;
+    } | null;
+    /**
+     * Set when texts reached this number while SMS was off: when the last one arrived and how many since SMS was last turned off. They are kept for 30 days and delivered to the Inbox (and the message.received webhook) once SMS is turned on, with their original time; the record clears then. Holds no message content.
+     */
+    smsInboundWhileOff: {
+        lastAt: string;
+        count: number;
+    } | null;
+    smsRegistration: {
+        /**
+         * A 10DLC registration covering this number is in review.
+         */
+        pending: boolean;
+        /**
+         * Outbound texts are allowed: an approved 10DLC registration covers the number, or it is outside the US. Receiving needs neither.
+         */
+        sendingAllowed: boolean;
+        /**
+         * The brand of the registration that covers the number, approved ones first.
+         */
+        brandName: string | null;
+    };
+    voice: {
+        /**
+         * Regular phone calls on this number.
+         */
+        pstnEnabled: boolean;
+        whatsAppCallingEnabled: boolean;
+        /**
+         * Where inbound calls are forwarded (tel:, sip: or wss:), if anywhere.
+         */
+        forwardTo: string | null;
+        /**
+         * Inbound calls ring the open dashboard first.
+         */
+        ringInBrowser: boolean;
+        recordingEnabled: boolean;
+        transcriptionEnabled: boolean;
+        transcriptionLanguage: ('auto' | 'en' | 'es') | null;
+    };
+    whatsApp: {
+        /**
+         * WhatsApp was asked for at purchase. False for a number bought for calls and texts only.
+         */
+        requested: boolean;
+        /**
+         * Meta's verification of the number for WhatsApp.
+         */
+        verificationStatus: ('pending' | 'code_requested' | 'verified' | 'expired') | null;
+        /**
+         * Meta's id for the pre-verified number. While verificationStatus is verified, Embedded Signup takes it to attach the number without a code.
+         */
+        preverifiedId: string | null;
+        /**
+         * Set when Meta refused the number because another WhatsApp account holds it.
+         */
+        poolAddRejectedAt: string | null;
+        /**
+         * The last error Meta's WhatsApp signup showed for this number, in Meta's words.
+         */
+        signupError: {
+            message: string;
+            step: string | null;
+            at: string | null;
+        } | null;
+    };
+    /**
+     * The reviewer's last comment and the reason of a decline, for a number under regulatory review.
+     */
+    regulatory: {
+        reviewComment: string | null;
+        declineReason: string | null;
+    };
+    /**
+     * The phone account that owns calls and texts on this number.
+     */
+    phoneAccountId: string | null;
+    /**
+     * False for a WhatsApp number on your own carrier: calls and texts cannot be turned on for it.
+     */
+    hostedByZernio: boolean;
+    /**
+     * Set while a fee could not be paid from the balance. The number keeps working until releaseOn.
+     */
+    paymentHold: {
+        since: string;
+        releaseOn: string;
+    } | null;
+    createdAt: string;
+    /**
+     * The last change to the number.
+     */
+    updatedAt: string;
+    provisionedAt: string | null;
+    activatedAt: string | null;
 };
 
 /**
@@ -26911,6 +27295,14 @@ export type TrackingAdAccount = {
                 amount: number;
             };
         } | null;
+        /**
+         * What the rule does with conversions an AI agent made itself (agent.involvement executed): send them as any other (send, the default), send them under agentEventName (rename; refused for Google Ads, Campaign Manager 360, Microsoft Ads, LinkedIn and X, whose conversion action is the event), send only them (only), or leave them out (exclude). Conversions an assistant only referred always go as normal.
+         */
+        agentPolicy: 'send' | 'rename' | 'only' | 'exclude';
+        /**
+         * The name a rename policy sends agent conversions under, {event} standing for the event name. Null means {event}_agent.
+         */
+        agentEventName: string | null;
         /**
          * Renames: the event name as received, mapped to the name the destination gets. Null renames nothing.
          */
@@ -100679,123 +101071,7 @@ export type ListPhoneNumbersResponses = {
      * Success
      */
     200: {
-        data: Array<{
-            id: string;
-            phoneNumber: string;
-            status: 'pending_payment' | 'provisioning' | 'verifying' | 'pending_regulatory' | 'regulatory_declined' | 'active' | 'suspended' | 'releasing' | 'released';
-            country: string | null;
-            numberType: string | null;
-            profileId: string;
-            /**
-             * The WhatsApp account connected on this number, if any.
-             */
-            whatsAppAccountId: string | null;
-            sipTrunkId: string | null;
-            monthlyCents: number;
-            /**
-             * What the carrier lets this number text, as last checked (active numbers are checked once a day). Null until the first check.
-             */
-            sms: {
-                capable: boolean;
-                mmsCapable: boolean;
-                domesticOnly: boolean;
-                checkedAt: string;
-            } | null;
-            /**
-             * Set when texts reached this number while SMS was off: when the last one arrived and how many since SMS was last turned off. They are kept for 30 days and delivered to the Inbox (and the message.received webhook) once SMS is turned on, with their original time; the record clears then. Holds no message content.
-             */
-            smsInboundWhileOff: {
-                lastAt: string;
-                count: number;
-            } | null;
-            smsRegistration: {
-                /**
-                 * A 10DLC registration covering this number is in review.
-                 */
-                pending: boolean;
-                /**
-                 * Outbound texts are allowed: an approved 10DLC registration covers the number, or it is outside the US. Receiving needs neither.
-                 */
-                sendingAllowed: boolean;
-                /**
-                 * The brand of the registration that covers the number, approved ones first.
-                 */
-                brandName: string | null;
-            };
-            voice: {
-                /**
-                 * Regular phone calls on this number.
-                 */
-                pstnEnabled: boolean;
-                whatsAppCallingEnabled: boolean;
-                /**
-                 * Where inbound calls are forwarded (tel:, sip: or wss:), if anywhere.
-                 */
-                forwardTo: string | null;
-                /**
-                 * Inbound calls ring the open dashboard first.
-                 */
-                ringInBrowser: boolean;
-                recordingEnabled: boolean;
-                transcriptionEnabled: boolean;
-                transcriptionLanguage: ('auto' | 'en' | 'es') | null;
-            };
-            whatsApp: {
-                /**
-                 * WhatsApp was asked for at purchase. False for a number bought for calls and texts only.
-                 */
-                requested: boolean;
-                /**
-                 * Meta's verification of the number for WhatsApp.
-                 */
-                verificationStatus: ('pending' | 'code_requested' | 'verified' | 'expired') | null;
-                /**
-                 * Meta's id for the pre-verified number. While verificationStatus is verified, Embedded Signup takes it to attach the number without a code.
-                 */
-                preverifiedId: string | null;
-                /**
-                 * Set when Meta refused the number because another WhatsApp account holds it.
-                 */
-                poolAddRejectedAt: string | null;
-                /**
-                 * The last error Meta's WhatsApp signup showed for this number, in Meta's words.
-                 */
-                signupError: {
-                    message: string;
-                    step: string | null;
-                    at: string | null;
-                } | null;
-            };
-            /**
-             * The reviewer's last comment and the reason of a decline, for a number under regulatory review.
-             */
-            regulatory: {
-                reviewComment: string | null;
-                declineReason: string | null;
-            };
-            /**
-             * The phone account that owns calls and texts on this number.
-             */
-            phoneAccountId: string | null;
-            /**
-             * False for a WhatsApp number on your own carrier: calls and texts cannot be turned on for it.
-             */
-            hostedByZernio: boolean;
-            /**
-             * Set while a fee could not be paid from the balance. The number keeps working until releaseOn.
-             */
-            paymentHold: {
-                since: string;
-                releaseOn: string;
-            } | null;
-            createdAt: string;
-            /**
-             * The last change to the number.
-             */
-            updatedAt: string;
-            provisionedAt: string | null;
-            activatedAt: string | null;
-        }>;
+        data: Array<PhoneNumber>;
         pagination: {
             /**
              * Send it as cursor, with the same query, to read the next page; null on the last page. To go back, send again a cursor received earlier: it reads from that point. Cursors do not expire, except where the list says so (changedSince) and where a list relays a platform cursor the platform expires.
@@ -106103,123 +106379,7 @@ export type GetPhoneNumberResponses = {
     /**
      * Success
      */
-    200: {
-        id: string;
-        phoneNumber: string;
-        status: 'pending_payment' | 'provisioning' | 'verifying' | 'pending_regulatory' | 'regulatory_declined' | 'active' | 'suspended' | 'releasing' | 'released';
-        country: string | null;
-        numberType: string | null;
-        profileId: string;
-        /**
-         * The WhatsApp account connected on this number, if any.
-         */
-        whatsAppAccountId: string | null;
-        sipTrunkId: string | null;
-        monthlyCents: number;
-        /**
-         * What the carrier lets this number text, as last checked (active numbers are checked once a day). Null until the first check.
-         */
-        sms: {
-            capable: boolean;
-            mmsCapable: boolean;
-            domesticOnly: boolean;
-            checkedAt: string;
-        } | null;
-        /**
-         * Set when texts reached this number while SMS was off: when the last one arrived and how many since SMS was last turned off. They are kept for 30 days and delivered to the Inbox (and the message.received webhook) once SMS is turned on, with their original time; the record clears then. Holds no message content.
-         */
-        smsInboundWhileOff: {
-            lastAt: string;
-            count: number;
-        } | null;
-        smsRegistration: {
-            /**
-             * A 10DLC registration covering this number is in review.
-             */
-            pending: boolean;
-            /**
-             * Outbound texts are allowed: an approved 10DLC registration covers the number, or it is outside the US. Receiving needs neither.
-             */
-            sendingAllowed: boolean;
-            /**
-             * The brand of the registration that covers the number, approved ones first.
-             */
-            brandName: string | null;
-        };
-        voice: {
-            /**
-             * Regular phone calls on this number.
-             */
-            pstnEnabled: boolean;
-            whatsAppCallingEnabled: boolean;
-            /**
-             * Where inbound calls are forwarded (tel:, sip: or wss:), if anywhere.
-             */
-            forwardTo: string | null;
-            /**
-             * Inbound calls ring the open dashboard first.
-             */
-            ringInBrowser: boolean;
-            recordingEnabled: boolean;
-            transcriptionEnabled: boolean;
-            transcriptionLanguage: ('auto' | 'en' | 'es') | null;
-        };
-        whatsApp: {
-            /**
-             * WhatsApp was asked for at purchase. False for a number bought for calls and texts only.
-             */
-            requested: boolean;
-            /**
-             * Meta's verification of the number for WhatsApp.
-             */
-            verificationStatus: ('pending' | 'code_requested' | 'verified' | 'expired') | null;
-            /**
-             * Meta's id for the pre-verified number. While verificationStatus is verified, Embedded Signup takes it to attach the number without a code.
-             */
-            preverifiedId: string | null;
-            /**
-             * Set when Meta refused the number because another WhatsApp account holds it.
-             */
-            poolAddRejectedAt: string | null;
-            /**
-             * The last error Meta's WhatsApp signup showed for this number, in Meta's words.
-             */
-            signupError: {
-                message: string;
-                step: string | null;
-                at: string | null;
-            } | null;
-        };
-        /**
-         * The reviewer's last comment and the reason of a decline, for a number under regulatory review.
-         */
-        regulatory: {
-            reviewComment: string | null;
-            declineReason: string | null;
-        };
-        /**
-         * The phone account that owns calls and texts on this number.
-         */
-        phoneAccountId: string | null;
-        /**
-         * False for a WhatsApp number on your own carrier: calls and texts cannot be turned on for it.
-         */
-        hostedByZernio: boolean;
-        /**
-         * Set while a fee could not be paid from the balance. The number keeps working until releaseOn.
-         */
-        paymentHold: {
-            since: string;
-            releaseOn: string;
-        } | null;
-        createdAt: string;
-        /**
-         * The last change to the number.
-         */
-        updatedAt: string;
-        provisionedAt: string | null;
-        activatedAt: string | null;
-    };
+    200: PhoneNumber;
 };
 
 export type GetPhoneNumberResponse = GetPhoneNumberResponses[keyof GetPhoneNumberResponses];
@@ -106313,123 +106473,7 @@ export type UpdatePhoneNumberResponses = {
     /**
      * Success
      */
-    200: {
-        id: string;
-        phoneNumber: string;
-        status: 'pending_payment' | 'provisioning' | 'verifying' | 'pending_regulatory' | 'regulatory_declined' | 'active' | 'suspended' | 'releasing' | 'released';
-        country: string | null;
-        numberType: string | null;
-        profileId: string;
-        /**
-         * The WhatsApp account connected on this number, if any.
-         */
-        whatsAppAccountId: string | null;
-        sipTrunkId: string | null;
-        monthlyCents: number;
-        /**
-         * What the carrier lets this number text, as last checked (active numbers are checked once a day). Null until the first check.
-         */
-        sms: {
-            capable: boolean;
-            mmsCapable: boolean;
-            domesticOnly: boolean;
-            checkedAt: string;
-        } | null;
-        /**
-         * Set when texts reached this number while SMS was off: when the last one arrived and how many since SMS was last turned off. They are kept for 30 days and delivered to the Inbox (and the message.received webhook) once SMS is turned on, with their original time; the record clears then. Holds no message content.
-         */
-        smsInboundWhileOff: {
-            lastAt: string;
-            count: number;
-        } | null;
-        smsRegistration: {
-            /**
-             * A 10DLC registration covering this number is in review.
-             */
-            pending: boolean;
-            /**
-             * Outbound texts are allowed: an approved 10DLC registration covers the number, or it is outside the US. Receiving needs neither.
-             */
-            sendingAllowed: boolean;
-            /**
-             * The brand of the registration that covers the number, approved ones first.
-             */
-            brandName: string | null;
-        };
-        voice: {
-            /**
-             * Regular phone calls on this number.
-             */
-            pstnEnabled: boolean;
-            whatsAppCallingEnabled: boolean;
-            /**
-             * Where inbound calls are forwarded (tel:, sip: or wss:), if anywhere.
-             */
-            forwardTo: string | null;
-            /**
-             * Inbound calls ring the open dashboard first.
-             */
-            ringInBrowser: boolean;
-            recordingEnabled: boolean;
-            transcriptionEnabled: boolean;
-            transcriptionLanguage: ('auto' | 'en' | 'es') | null;
-        };
-        whatsApp: {
-            /**
-             * WhatsApp was asked for at purchase. False for a number bought for calls and texts only.
-             */
-            requested: boolean;
-            /**
-             * Meta's verification of the number for WhatsApp.
-             */
-            verificationStatus: ('pending' | 'code_requested' | 'verified' | 'expired') | null;
-            /**
-             * Meta's id for the pre-verified number. While verificationStatus is verified, Embedded Signup takes it to attach the number without a code.
-             */
-            preverifiedId: string | null;
-            /**
-             * Set when Meta refused the number because another WhatsApp account holds it.
-             */
-            poolAddRejectedAt: string | null;
-            /**
-             * The last error Meta's WhatsApp signup showed for this number, in Meta's words.
-             */
-            signupError: {
-                message: string;
-                step: string | null;
-                at: string | null;
-            } | null;
-        };
-        /**
-         * The reviewer's last comment and the reason of a decline, for a number under regulatory review.
-         */
-        regulatory: {
-            reviewComment: string | null;
-            declineReason: string | null;
-        };
-        /**
-         * The phone account that owns calls and texts on this number.
-         */
-        phoneAccountId: string | null;
-        /**
-         * False for a WhatsApp number on your own carrier: calls and texts cannot be turned on for it.
-         */
-        hostedByZernio: boolean;
-        /**
-         * Set while a fee could not be paid from the balance. The number keeps working until releaseOn.
-         */
-        paymentHold: {
-            since: string;
-            releaseOn: string;
-        } | null;
-        createdAt: string;
-        /**
-         * The last change to the number.
-         */
-        updatedAt: string;
-        provisionedAt: string | null;
-        activatedAt: string | null;
-    };
+    200: PhoneNumber;
 };
 
 export type UpdatePhoneNumberResponse = UpdatePhoneNumberResponses[keyof UpdatePhoneNumberResponses];
@@ -136602,7 +136646,7 @@ export type CreateWebhookData = {
     body: {
         name: string;
         url: string;
-        events: Array<'post.scheduled' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.pending_approval' | 'post.recycled' | 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved' | 'account.connected' | 'account.disconnected' | 'account.recovered' | 'account.restricted' | 'account.rate_limited' | 'account.permissions_changed' | 'account.privacy_request' | 'account.ads.initial_sync_completed' | 'account.ads.sync_failed' | 'account.ads.sync_recovered' | 'message.received' | 'message.sent' | 'message.delivered' | 'message.read' | 'message.failed' | 'message.edited' | 'message.deleted' | 'message.played' | 'message.held' | 'conversation.started' | 'conversation.control_changed' | 'comment.received' | 'reaction.received' | 'referral.received' | 'mention.received' | 'analytics.synced' | 'post.external.created' | 'post.external.updated' | 'post.external.deleted' | 'post.tracking_completed' | 'post.authenticity_changed' | 'review.new' | 'review.updated' | 'review.deleted' | 'review.restored' | 'lead.received' | 'blog.article.published' | 'blog.article.failed' | 'campaign.created' | 'campaign.updated' | 'campaign.status_changed' | 'ad_set.created' | 'ad_set.updated' | 'ad.created' | 'ad.updated' | 'ad.review.approved' | 'ad.review.rejected' | 'ad.delivery_issue' | 'campaign.budget.depleted' | 'ad.video.processed' | 'ad.status_changed' | 'ad_account.status_changed' | 'whatsapp.template.status_updated' | 'whatsapp.template.category_updated' | 'whatsapp.automatic_event' | 'whatsapp.account.status_updated' | 'whatsapp.account.quality_updated' | 'whatsapp.account.alert_received' | 'whatsapp.account.name_status_updated' | 'file.created' | 'file.updated' | 'file.deleted' | 'calendar.event.created' | 'calendar.event.updated' | 'calendar.event.deleted' | 'contact.updated' | 'contact.deleted' | 'contact.tag_added' | 'contact.tag_removed' | 'contact.field_changed' | 'sequence.enrolled' | 'sequence.exited' | 'call.received' | 'call.ended' | 'call.failed' | 'call.transcript_segment' | 'call.recording_ready' | 'call.permission_request' | 'email.sent' | 'email.updated' | 'email.deleted' | 'email.send_failed' | 'workflow.run.started' | 'workflow.run.completed' | 'workflow.run.failed' | 'automation.alert.opened' | 'automation.alert.escalated' | 'automation.alert.resolved' | 'creator_campaign.budget_exhausted' | 'creator_campaign.closed' | 'campaign_participant.joined' | 'campaign_participant.pending' | 'campaign_participant.approved' | 'campaign_participant.denied' | 'campaign_participant.suspended' | 'campaign_participant.removed' | 'campaign_submission.received' | 'campaign_submission.flagged' | 'campaign_submission.pending_review' | 'campaign_submission.approved' | 'campaign_submission.rejected' | 'campaign_draft.submitted' | 'campaign_draft.approved' | 'campaign_draft.revision_requested' | 'campaign_draft.rejected' | 'campaign_payout.payable' | 'campaign_payout.settled' | 'campaign_payout.failed' | 'campaign_sample.requested' | 'campaign_sample.approved' | 'campaign_sample.shipped' | 'campaign_sample.declined' | 'balance.charged' | 'balance.low' | 'balance.empty' | 'billing.publishing_blocked' | 'billing.publishing_unblocked' | 'managed_ads.application.submitted' | 'managed_ads.application.needs_info' | 'managed_ads.application.approved' | 'managed_ads.application.rejected' | 'managed_ads.account.opened' | 'managed_ads.account.ready' | 'managed_ads.account.paused' | 'managed_ads.account.resumed' | 'managed_ads.verification.action_needed' | 'managed_ads.verification.verified' | 'managed_ads.ad.review' | 'sms.registration.action_required' | 'sms.registration.status_updated' | 'rcs.agent.status_updated' | 'branded_calling.identity.action_required' | 'branded_calling.identity.status_updated' | 'branded_calling.number.status_updated' | 'phone_number.stock_available' | 'tracking_site.ready' | 'tracking_site.status_changed' | 'conversion.received' | 'verification.approved' | 'verification.failed' | 'support.run.completed' | 'support.run.failed' | 'commerce.product.created' | 'commerce.product.updated' | 'commerce.product.deleted' | 'commerce.order.created' | 'commerce.order.updated' | 'commerce.order.refunded' | 'api.changelog.published' | 'job.succeeded' | 'job.failed' | 'automation.run.completed' | 'automation.run.exited' | 'automation.run.failed' | 'automation.run.clicked' | 'ad_change.staged' | 'ad_change.confirmed' | 'ad_change.failed'>;
+        events: Array<'post.scheduled' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.pending_approval' | 'post.recycled' | 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved' | 'account.connected' | 'account.disconnected' | 'account.recovered' | 'account.restricted' | 'account.rate_limited' | 'account.permissions_changed' | 'account.privacy_request' | 'account.ads.initial_sync_completed' | 'account.ads.sync_failed' | 'account.ads.sync_recovered' | 'message.received' | 'message.sent' | 'message.delivered' | 'message.read' | 'message.failed' | 'message.edited' | 'message.deleted' | 'message.played' | 'message.held' | 'conversation.started' | 'conversation.control_changed' | 'comment.received' | 'reaction.received' | 'referral.received' | 'mention.received' | 'analytics.synced' | 'post.external.created' | 'post.external.updated' | 'post.external.deleted' | 'post.tracking_completed' | 'post.authenticity_changed' | 'review.new' | 'review.updated' | 'review.deleted' | 'review.restored' | 'lead.received' | 'blog.article.published' | 'blog.article.failed' | 'campaign.created' | 'campaign.updated' | 'campaign.status_changed' | 'ad_set.created' | 'ad_set.updated' | 'ad.created' | 'ad.updated' | 'ad.review.approved' | 'ad.review.rejected' | 'ad.delivery_issue' | 'campaign.budget.depleted' | 'ad.video.processed' | 'ad.status_changed' | 'ad_account.status_changed' | 'whatsapp.template.status_updated' | 'whatsapp.template.category_updated' | 'whatsapp.automatic_event' | 'whatsapp.account.status_updated' | 'whatsapp.account.quality_updated' | 'whatsapp.account.alert_received' | 'whatsapp.account.name_status_updated' | 'whatsapp.number.kyc_submitted' | 'whatsapp.number.activated' | 'whatsapp.number.declined' | 'whatsapp.number.action_required' | 'whatsapp.number.verification_required' | 'whatsapp.number.suspended' | 'whatsapp.number.reactivated' | 'whatsapp.number.released' | 'file.created' | 'file.updated' | 'file.deleted' | 'calendar.event.created' | 'calendar.event.updated' | 'calendar.event.deleted' | 'contact.updated' | 'contact.deleted' | 'contact.tag_added' | 'contact.tag_removed' | 'contact.field_changed' | 'sequence.enrolled' | 'sequence.exited' | 'call.received' | 'call.ended' | 'call.failed' | 'call.transcript_segment' | 'call.recording_ready' | 'call.permission_request' | 'email.sent' | 'email.updated' | 'email.deleted' | 'email.send_failed' | 'workflow.run.started' | 'workflow.run.completed' | 'workflow.run.failed' | 'automation.alert.opened' | 'automation.alert.escalated' | 'automation.alert.resolved' | 'creator_campaign.budget_exhausted' | 'creator_campaign.closed' | 'campaign_participant.joined' | 'campaign_participant.pending' | 'campaign_participant.approved' | 'campaign_participant.denied' | 'campaign_participant.suspended' | 'campaign_participant.removed' | 'campaign_submission.received' | 'campaign_submission.flagged' | 'campaign_submission.pending_review' | 'campaign_submission.approved' | 'campaign_submission.rejected' | 'campaign_draft.submitted' | 'campaign_draft.approved' | 'campaign_draft.revision_requested' | 'campaign_draft.rejected' | 'campaign_payout.payable' | 'campaign_payout.settled' | 'campaign_payout.failed' | 'campaign_sample.requested' | 'campaign_sample.approved' | 'campaign_sample.shipped' | 'campaign_sample.declined' | 'balance.charged' | 'balance.low' | 'balance.empty' | 'billing.publishing_blocked' | 'billing.publishing_unblocked' | 'managed_ads.application.submitted' | 'managed_ads.application.needs_info' | 'managed_ads.application.approved' | 'managed_ads.application.rejected' | 'managed_ads.account.opened' | 'managed_ads.account.ready' | 'managed_ads.account.paused' | 'managed_ads.account.resumed' | 'managed_ads.verification.action_needed' | 'managed_ads.verification.verified' | 'managed_ads.ad.review' | 'sms.registration.action_required' | 'sms.registration.status_updated' | 'rcs.agent.status_updated' | 'branded_calling.identity.action_required' | 'branded_calling.identity.status_updated' | 'branded_calling.number.status_updated' | 'phone_number.stock_available' | 'tracking_site.ready' | 'tracking_site.status_changed' | 'conversion.received' | 'verification.approved' | 'verification.failed' | 'support.run.completed' | 'support.run.failed' | 'commerce.product.created' | 'commerce.product.updated' | 'commerce.product.deleted' | 'commerce.order.created' | 'commerce.order.updated' | 'commerce.order.refunded' | 'api.changelog.published' | 'job.succeeded' | 'job.failed' | 'automation.run.completed' | 'automation.run.exited' | 'automation.run.failed' | 'automation.run.clicked' | 'ad_change.staged' | 'ad_change.confirmed' | 'ad_change.failed'>;
         isActive?: boolean;
         customHeaders?: {
             [key: string]: string;
@@ -136875,7 +136919,7 @@ export type UpdateWebhookData = {
     body: {
         name?: string;
         url?: string;
-        events?: Array<'post.scheduled' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.pending_approval' | 'post.recycled' | 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved' | 'account.connected' | 'account.disconnected' | 'account.recovered' | 'account.restricted' | 'account.rate_limited' | 'account.permissions_changed' | 'account.privacy_request' | 'account.ads.initial_sync_completed' | 'account.ads.sync_failed' | 'account.ads.sync_recovered' | 'message.received' | 'message.sent' | 'message.delivered' | 'message.read' | 'message.failed' | 'message.edited' | 'message.deleted' | 'message.played' | 'message.held' | 'conversation.started' | 'conversation.control_changed' | 'comment.received' | 'reaction.received' | 'referral.received' | 'mention.received' | 'analytics.synced' | 'post.external.created' | 'post.external.updated' | 'post.external.deleted' | 'post.tracking_completed' | 'post.authenticity_changed' | 'review.new' | 'review.updated' | 'review.deleted' | 'review.restored' | 'lead.received' | 'blog.article.published' | 'blog.article.failed' | 'campaign.created' | 'campaign.updated' | 'campaign.status_changed' | 'ad_set.created' | 'ad_set.updated' | 'ad.created' | 'ad.updated' | 'ad.review.approved' | 'ad.review.rejected' | 'ad.delivery_issue' | 'campaign.budget.depleted' | 'ad.video.processed' | 'ad.status_changed' | 'ad_account.status_changed' | 'whatsapp.template.status_updated' | 'whatsapp.template.category_updated' | 'whatsapp.automatic_event' | 'whatsapp.account.status_updated' | 'whatsapp.account.quality_updated' | 'whatsapp.account.alert_received' | 'whatsapp.account.name_status_updated' | 'file.created' | 'file.updated' | 'file.deleted' | 'calendar.event.created' | 'calendar.event.updated' | 'calendar.event.deleted' | 'contact.updated' | 'contact.deleted' | 'contact.tag_added' | 'contact.tag_removed' | 'contact.field_changed' | 'sequence.enrolled' | 'sequence.exited' | 'call.received' | 'call.ended' | 'call.failed' | 'call.transcript_segment' | 'call.recording_ready' | 'call.permission_request' | 'email.sent' | 'email.updated' | 'email.deleted' | 'email.send_failed' | 'workflow.run.started' | 'workflow.run.completed' | 'workflow.run.failed' | 'automation.alert.opened' | 'automation.alert.escalated' | 'automation.alert.resolved' | 'creator_campaign.budget_exhausted' | 'creator_campaign.closed' | 'campaign_participant.joined' | 'campaign_participant.pending' | 'campaign_participant.approved' | 'campaign_participant.denied' | 'campaign_participant.suspended' | 'campaign_participant.removed' | 'campaign_submission.received' | 'campaign_submission.flagged' | 'campaign_submission.pending_review' | 'campaign_submission.approved' | 'campaign_submission.rejected' | 'campaign_draft.submitted' | 'campaign_draft.approved' | 'campaign_draft.revision_requested' | 'campaign_draft.rejected' | 'campaign_payout.payable' | 'campaign_payout.settled' | 'campaign_payout.failed' | 'campaign_sample.requested' | 'campaign_sample.approved' | 'campaign_sample.shipped' | 'campaign_sample.declined' | 'balance.charged' | 'balance.low' | 'balance.empty' | 'billing.publishing_blocked' | 'billing.publishing_unblocked' | 'managed_ads.application.submitted' | 'managed_ads.application.needs_info' | 'managed_ads.application.approved' | 'managed_ads.application.rejected' | 'managed_ads.account.opened' | 'managed_ads.account.ready' | 'managed_ads.account.paused' | 'managed_ads.account.resumed' | 'managed_ads.verification.action_needed' | 'managed_ads.verification.verified' | 'managed_ads.ad.review' | 'sms.registration.action_required' | 'sms.registration.status_updated' | 'rcs.agent.status_updated' | 'branded_calling.identity.action_required' | 'branded_calling.identity.status_updated' | 'branded_calling.number.status_updated' | 'phone_number.stock_available' | 'tracking_site.ready' | 'tracking_site.status_changed' | 'conversion.received' | 'verification.approved' | 'verification.failed' | 'support.run.completed' | 'support.run.failed' | 'commerce.product.created' | 'commerce.product.updated' | 'commerce.product.deleted' | 'commerce.order.created' | 'commerce.order.updated' | 'commerce.order.refunded' | 'api.changelog.published' | 'job.succeeded' | 'job.failed' | 'automation.run.completed' | 'automation.run.exited' | 'automation.run.failed' | 'automation.run.clicked' | 'ad_change.staged' | 'ad_change.confirmed' | 'ad_change.failed'>;
+        events?: Array<'post.scheduled' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.pending_approval' | 'post.recycled' | 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved' | 'account.connected' | 'account.disconnected' | 'account.recovered' | 'account.restricted' | 'account.rate_limited' | 'account.permissions_changed' | 'account.privacy_request' | 'account.ads.initial_sync_completed' | 'account.ads.sync_failed' | 'account.ads.sync_recovered' | 'message.received' | 'message.sent' | 'message.delivered' | 'message.read' | 'message.failed' | 'message.edited' | 'message.deleted' | 'message.played' | 'message.held' | 'conversation.started' | 'conversation.control_changed' | 'comment.received' | 'reaction.received' | 'referral.received' | 'mention.received' | 'analytics.synced' | 'post.external.created' | 'post.external.updated' | 'post.external.deleted' | 'post.tracking_completed' | 'post.authenticity_changed' | 'review.new' | 'review.updated' | 'review.deleted' | 'review.restored' | 'lead.received' | 'blog.article.published' | 'blog.article.failed' | 'campaign.created' | 'campaign.updated' | 'campaign.status_changed' | 'ad_set.created' | 'ad_set.updated' | 'ad.created' | 'ad.updated' | 'ad.review.approved' | 'ad.review.rejected' | 'ad.delivery_issue' | 'campaign.budget.depleted' | 'ad.video.processed' | 'ad.status_changed' | 'ad_account.status_changed' | 'whatsapp.template.status_updated' | 'whatsapp.template.category_updated' | 'whatsapp.automatic_event' | 'whatsapp.account.status_updated' | 'whatsapp.account.quality_updated' | 'whatsapp.account.alert_received' | 'whatsapp.account.name_status_updated' | 'whatsapp.number.kyc_submitted' | 'whatsapp.number.activated' | 'whatsapp.number.declined' | 'whatsapp.number.action_required' | 'whatsapp.number.verification_required' | 'whatsapp.number.suspended' | 'whatsapp.number.reactivated' | 'whatsapp.number.released' | 'file.created' | 'file.updated' | 'file.deleted' | 'calendar.event.created' | 'calendar.event.updated' | 'calendar.event.deleted' | 'contact.updated' | 'contact.deleted' | 'contact.tag_added' | 'contact.tag_removed' | 'contact.field_changed' | 'sequence.enrolled' | 'sequence.exited' | 'call.received' | 'call.ended' | 'call.failed' | 'call.transcript_segment' | 'call.recording_ready' | 'call.permission_request' | 'email.sent' | 'email.updated' | 'email.deleted' | 'email.send_failed' | 'workflow.run.started' | 'workflow.run.completed' | 'workflow.run.failed' | 'automation.alert.opened' | 'automation.alert.escalated' | 'automation.alert.resolved' | 'creator_campaign.budget_exhausted' | 'creator_campaign.closed' | 'campaign_participant.joined' | 'campaign_participant.pending' | 'campaign_participant.approved' | 'campaign_participant.denied' | 'campaign_participant.suspended' | 'campaign_participant.removed' | 'campaign_submission.received' | 'campaign_submission.flagged' | 'campaign_submission.pending_review' | 'campaign_submission.approved' | 'campaign_submission.rejected' | 'campaign_draft.submitted' | 'campaign_draft.approved' | 'campaign_draft.revision_requested' | 'campaign_draft.rejected' | 'campaign_payout.payable' | 'campaign_payout.settled' | 'campaign_payout.failed' | 'campaign_sample.requested' | 'campaign_sample.approved' | 'campaign_sample.shipped' | 'campaign_sample.declined' | 'balance.charged' | 'balance.low' | 'balance.empty' | 'billing.publishing_blocked' | 'billing.publishing_unblocked' | 'managed_ads.application.submitted' | 'managed_ads.application.needs_info' | 'managed_ads.application.approved' | 'managed_ads.application.rejected' | 'managed_ads.account.opened' | 'managed_ads.account.ready' | 'managed_ads.account.paused' | 'managed_ads.account.resumed' | 'managed_ads.verification.action_needed' | 'managed_ads.verification.verified' | 'managed_ads.ad.review' | 'sms.registration.action_required' | 'sms.registration.status_updated' | 'rcs.agent.status_updated' | 'branded_calling.identity.action_required' | 'branded_calling.identity.status_updated' | 'branded_calling.number.status_updated' | 'phone_number.stock_available' | 'tracking_site.ready' | 'tracking_site.status_changed' | 'conversion.received' | 'verification.approved' | 'verification.failed' | 'support.run.completed' | 'support.run.failed' | 'commerce.product.created' | 'commerce.product.updated' | 'commerce.product.deleted' | 'commerce.order.created' | 'commerce.order.updated' | 'commerce.order.refunded' | 'api.changelog.published' | 'job.succeeded' | 'job.failed' | 'automation.run.completed' | 'automation.run.exited' | 'automation.run.failed' | 'automation.run.clicked' | 'ad_change.staged' | 'ad_change.confirmed' | 'ad_change.failed'>;
         isActive?: boolean;
         customHeaders?: {
             [key: string]: string;
