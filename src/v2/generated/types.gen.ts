@@ -5530,9 +5530,19 @@ export type AdAccountBoostRequest = {
                 key: string;
                 name?: string;
             }>;
+            cities?: Array<{
+                key: string;
+                radius?: number;
+                distance_unit?: 'mile' | 'kilometer';
+            }>;
         };
         excludedLocations?: {
             countries?: Array<string>;
+            cities?: Array<{
+                key: string;
+                radius?: number;
+                distance_unit?: 'mile' | 'kilometer';
+            }>;
         };
         skills?: Array<string>;
         placements?: {
@@ -5545,6 +5555,11 @@ export type AdAccountBoostRequest = {
             whatsappPositions?: Array<'status'>;
             devicePlatforms?: Array<'mobile' | 'desktop'>;
         };
+        cities?: Array<{
+            key: string;
+            radius?: number;
+            distance_unit?: 'mile' | 'kilometer';
+        }>;
     };
     rawTargeting?: {};
     metaSavedAudienceId?: string;
@@ -74372,7 +74387,7 @@ export type CreateAdAccountBoostErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `platform_not_supported`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -74471,7 +74486,7 @@ export type ValidateAdAccountBoostErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `mutually_exclusive_fields`, `platform_api_error`, `post_not_boostable`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `mutually_exclusive_fields`, `platform_api_error`, `platform_not_supported`, `post_not_boostable`, `unknown_field`.
      */
     400: _Error;
     /**
