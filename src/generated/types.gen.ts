@@ -111396,7 +111396,7 @@ export type GetTrackingTagStatsData = {
          */
         adAccountId?: string;
         /**
-         * Meta only (400 on other platforms): aggregation dimension. Defaults to `event`.
+         * Meta only: aggregation dimension. Omit it for every other platform (sending it there is a 400). When omitted on Meta, the server uses `event`.
          */
         aggregation?: 'event' | 'host' | 'url' | 'url_by_rule' | 'pixel_fire' | 'device_type' | 'device_os' | 'browser_type' | 'had_pii' | 'custom_data_field' | 'match_keys' | 'event_source' | 'event_detection_method' | 'event_processing_results' | 'event_total_counts' | 'event_value_count';
         /**
