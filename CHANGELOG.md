@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `track()` throws a `TrackError` when the last attempt fails on the network (fetch's `TypeError`), instead of the raw error: `statusCode` 0 (the API could not be reached), `attempts` says how many requests were made, and `cause` holds the network error. Timeouts and aborts still reject with their own `DOMException`, unretried.
 
 ### Fixed
+- `client.v2`: a 5xx without the v2 error body (a gateway 502 or 504, for example) is now `retryable` (501 excepted), so GETs and keyed operations retry it like the API's own 5xx.
 - The `timeout` client option is now applied to every request (it was previously ignored). The default is 300000 ms, and a timed-out call rejects with a `TimeoutError` DOMException. A per-call `signal` replaces the timeout for that call. If you set `timeout` by hand and use `publishNow`, allow for publishes that take minutes. A timed-out create can still complete on the server, so retry it with the same `Idempotency-Key`.
 
 ## [0.3.151] - 2026-12-10

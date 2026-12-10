@@ -185,14 +185,27 @@ describe('client.v2 errors', () => {
   });
 
   it('builds an error from a non-envelope body', async () => {
-    const { client } = v2Client([new Response('<html>bad gateway</html>', { status: 502, statusText: 'Bad Gateway' })]);
+    const { client } = v2Client([new Response('<html>bad gateway</html>', { status: 502, statusText: 'Bad Gateway' })], { maxRetries: 0 });
 
     await expect(client.v2.posts.listPosts()).rejects.toMatchObject({
       status: 502,
       code: 'http_502',
       type: 'api_error',
-      retryable: false,
+      retryable: true,
     });
+  });
+
+  it.each([[500], [502], [503], [504]])('marks a %s without the v2 error body retryable', async (status) => {
+    const { client } = v2Client([new Response('upstream error', { status })], { maxRetries: 0 });
+
+    await expect(client.v2.posts.listPosts()).rejects.toMatchObject({ status, code: `http_${status}`, retryable: true });
+  });
+
+  it.each([[400], [404], [501]])('keeps a %s without the v2 error body not retryable', async (status) => {
+    const { client, calls } = v2Client([new Response('nope', { status })]);
+
+    await expect(client.v2.posts.listPosts()).rejects.toMatchObject({ status, retryable: false });
+    expect(calls).toHaveLength(1);
   });
 
   it('keeps the message of a body whose error is a plain string', async () => {
@@ -268,6 +281,20 @@ describe('client.v2 retries', () => {
     await client.v2.accounts.listAccounts();
 
     expect(calls).toHaveLength(2);
+  });
+
+  it.each([[502], [504]])('retries a gateway %s without the v2 error body on a GET', async (status) => {
+    const { client, calls } = v2Client([new Response('<html>gateway</html>', { status, headers: { 'Retry-After': '0' } }), json(200, { data: [] })]);
+
+    await expect(client.v2.accounts.listAccounts()).resolves.toEqual({ data: [] });
+    expect(calls).toHaveLength(2);
+  });
+
+  it('sends a non-keyed POST once when a gateway 502 comes without the v2 error body', async () => {
+    const { client, calls } = v2Client([new Response('<html>gateway</html>', { status: 502, headers: { 'Retry-After': '0' } }), json(200, {})]);
+
+    await expect(client.v2.connections.discoverImapSettings({ body: { email: 'a@example.com' } })).rejects.toMatchObject({ status: 502 });
+    expect(calls).toHaveLength(1);
   });
 
   it('retries an error the API marks retryable on a GET', async () => {
