@@ -17659,6 +17659,9 @@ export type Comment = {
     replyCount: number;
     platform: string;
     url?: string | null;
+    /**
+     * Replies the platform returned with the comment, each with the fields of a comment; their `id`, and their `parentId` where the platform has it, use the same format as `id`. Empty when the platform lists replies on their own.
+     */
     replies: Array<unknown>;
     isHidden: boolean;
     canReply: boolean;
@@ -17678,6 +17681,9 @@ export type Comment = {
      * Facebook and Instagram: whether the platform holds more replies than `replies` carries. Absent means unknown, not false.
      */
     repliesHasMore?: boolean;
+    /**
+     * On a reply, the `id` of the comment it answers, in the same format as `id`. Absent or null on a top-level comment, except on X, where a direct answer to the post carries the post id on the platform. In `GET /comments`, only Facebook, Instagram, TikTok and X replies carry it; on other platforms a reply comes inside the `replies` of the comment it answers, without it.
+     */
     parentId?: string | null;
     [key: string]: unknown | string | {
         id?: string | null;
@@ -27961,6 +27967,9 @@ export type TiktokPostLeg = {
     id: string;
     accountId: string;
     profileId: string | null;
+    /**
+     * One of pending, processing, published, failed, cancelled, uploading. pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
+     */
     status: string;
     scheduledFor: string | null;
     publishedAt: string | null;
@@ -27998,6 +28007,9 @@ export type InstagramPostLeg = {
     id: string;
     accountId: string;
     profileId: string | null;
+    /**
+     * One of pending, processing, published, failed, cancelled, uploading. pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
+     */
     status: string;
     scheduledFor: string | null;
     publishedAt: string | null;
@@ -28035,6 +28047,9 @@ export type FacebookPostLeg = {
     id: string;
     accountId: string;
     profileId: string | null;
+    /**
+     * One of pending, processing, published, failed, cancelled, uploading. pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
+     */
     status: string;
     scheduledFor: string | null;
     publishedAt: string | null;
@@ -28072,6 +28087,9 @@ export type YoutubePostLeg = {
     id: string;
     accountId: string;
     profileId: string | null;
+    /**
+     * One of pending, processing, published, failed, cancelled, uploading. pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
+     */
     status: string;
     scheduledFor: string | null;
     publishedAt: string | null;
@@ -28109,6 +28127,9 @@ export type LinkedinPostLeg = {
     id: string;
     accountId: string;
     profileId: string | null;
+    /**
+     * One of pending, processing, published, failed, cancelled, uploading. pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
+     */
     status: string;
     scheduledFor: string | null;
     publishedAt: string | null;
@@ -28146,6 +28167,9 @@ export type TwitterPostLeg = {
     id: string;
     accountId: string;
     profileId: string | null;
+    /**
+     * One of pending, processing, published, failed, cancelled, uploading. pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
+     */
     status: string;
     scheduledFor: string | null;
     publishedAt: string | null;
@@ -28183,6 +28207,9 @@ export type ThreadsPostLeg = {
     id: string;
     accountId: string;
     profileId: string | null;
+    /**
+     * One of pending, processing, published, failed, cancelled, uploading. pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
+     */
     status: string;
     scheduledFor: string | null;
     publishedAt: string | null;
@@ -28220,6 +28247,9 @@ export type PinterestPostLeg = {
     id: string;
     accountId: string;
     profileId: string | null;
+    /**
+     * One of pending, processing, published, failed, cancelled, uploading. pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
+     */
     status: string;
     scheduledFor: string | null;
     publishedAt: string | null;
@@ -28257,6 +28287,9 @@ export type RedditPostLeg = {
     id: string;
     accountId: string;
     profileId: string | null;
+    /**
+     * One of pending, processing, published, failed, cancelled, uploading. pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
+     */
     status: string;
     scheduledFor: string | null;
     publishedAt: string | null;
@@ -28348,6 +28381,9 @@ export type BlueskyPostLeg = {
     id: string;
     accountId: string;
     profileId: string | null;
+    /**
+     * One of pending, processing, published, failed, cancelled, uploading. pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
+     */
     status: string;
     scheduledFor: string | null;
     publishedAt: string | null;
@@ -28385,6 +28421,9 @@ export type GooglebusinessPostLeg = {
     id: string;
     accountId: string;
     profileId: string | null;
+    /**
+     * One of pending, processing, published, failed, cancelled, uploading. pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
+     */
     status: string;
     scheduledFor: string | null;
     publishedAt: string | null;
@@ -28422,6 +28461,9 @@ export type TelegramPostLeg = {
     id: string;
     accountId: string;
     profileId: string | null;
+    /**
+     * One of pending, processing, published, failed, cancelled, uploading. pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
+     */
     status: string;
     scheduledFor: string | null;
     publishedAt: string | null;
@@ -28459,6 +28501,9 @@ export type SnapchatPostLeg = {
     id: string;
     accountId: string;
     profileId: string | null;
+    /**
+     * One of pending, processing, published, failed, cancelled, uploading. pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
+     */
     status: string;
     scheduledFor: string | null;
     publishedAt: string | null;
@@ -28496,6 +28541,9 @@ export type WhatsappPostLeg = {
     id: string;
     accountId: string;
     profileId: string | null;
+    /**
+     * One of pending, processing, published, failed, cancelled, uploading. pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
+     */
     status: string;
     scheduledFor: string | null;
     publishedAt: string | null;
@@ -28533,6 +28581,9 @@ export type DiscordPostLeg = {
     id: string;
     accountId: string;
     profileId: string | null;
+    /**
+     * One of pending, processing, published, failed, cancelled, uploading. pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
+     */
     status: string;
     scheduledFor: string | null;
     publishedAt: string | null;
@@ -28570,6 +28621,9 @@ export type SlackPostLeg = {
     id: string;
     accountId: string;
     profileId: string | null;
+    /**
+     * One of pending, processing, published, failed, cancelled, uploading. pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
+     */
     status: string;
     scheduledFor: string | null;
     publishedAt: string | null;
@@ -117895,13 +117949,29 @@ export type CreateCommentPrivateReplyData = {
     body: {
         text: string;
         /**
-         * Up to 13, not with buttons.
+         * Up to 13, not with buttons. Each title is 1 to 20 characters.
          */
-        quickReplies?: Array<{}>;
+        quickReplies?: Array<{
+            title: string;
+            payload: string;
+            imageUrl?: string;
+        }>;
         /**
-         * 1 to 3, not with quickReplies. Instagram takes no phone button.
+         * 1 to 3, not with quickReplies. Each title is 1 to 20 characters. A url button takes url, a postback button payload, a phone button phone. Instagram takes no phone button: the send answers 400.
          */
-        buttons?: Array<{}>;
+        buttons?: Array<{
+            type: 'url';
+            title: string;
+            url: string;
+        } | {
+            type: 'postback';
+            title: string;
+            payload: string;
+        } | {
+            type: 'phone';
+            title: string;
+            phone: string;
+        }>;
     };
     headers: {
         'idempotency-key': string;
@@ -134998,7 +135068,7 @@ export type SearchMessagesResponse = SearchMessagesResponses[keyof SearchMessage
 export type SendMessageData = {
     body: {
         /**
-         * Our conversation id. A reply to an Instagram or Facebook message request accepts it. To start a conversation instead, pass accountId with to or toUsername; to answer a message request listed with id null, pass accountId with platformConversationId.
+         * Our conversation id. To reply, send it without accountId: the account is read from the conversation, and both together answer 400. A reply to an Instagram or Facebook message request accepts it. To start a conversation instead, pass accountId with to or toUsername; to answer a message request listed with id null, pass accountId with platformConversationId.
          */
         conversationId?: string;
         /**
