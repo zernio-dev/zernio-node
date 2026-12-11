@@ -4108,6 +4108,26 @@ export type AccountCapabilities = {
              */
             unavailableReason: ('not_on_platform' | 'account_type' | 'missing_scope' | 'needs_reconnection' | 'billing_opt_in' | 'beta' | 'platform_disabled') | null;
         };
+        /**
+         * Adding a published video to a playlist (platformOptions.playlistId). A YouTube channel without permission to manage its videos (youtube, youtube.force-ssl or youtubepartner) answers missing_scope; missing lists areas, so it does not name these scopes.
+         */
+        playlists: {
+            available: boolean;
+            /**
+             * Set exactly when available is false.
+             */
+            unavailableReason: ('not_on_platform' | 'account_type' | 'missing_scope' | 'needs_reconnection' | 'billing_opt_in' | 'beta' | 'platform_disabled') | null;
+        };
+        /**
+         * Editing a published post's metadata, such as a video's title, description or thumbnail. A YouTube channel without permission to manage its videos (youtube, youtube.force-ssl or youtubepartner) answers missing_scope; missing lists areas, so it does not name these scopes.
+         */
+        metadataEdits: {
+            available: boolean;
+            /**
+             * Set exactly when available is false.
+             */
+            unavailableReason: ('not_on_platform' | 'account_type' | 'missing_scope' | 'needs_reconnection' | 'billing_opt_in' | 'beta' | 'platform_disabled') | null;
+        };
         scheduling: {
             /**
              * A scheduled post that could not publish this long after its time fails instead of publishing late.

@@ -35657,7 +35657,10 @@ export type WorkflowNode = {
      * - `priority` is `low` | `medium` | `high`.
      * - Saves `{ id, contactId, dueAt }` to `vars[saveAs]` (default `crmTask`).
      *
-     * **ai**: `{ provider: anthropic|openai|google|mistral|groq|openrouter, model, preset: smart|tools|cheap, systemPrompt, userPromptTemplate, saveAs, temperature, maxTokens, outputType: text|json, tools:[{ name, description, parameters }] }`. Set `provider` + `model` for BYOK (uses your stored API key); omit `provider` for the legacy Telnyx path. Edges: `'success'`, `'tool:<name>'` (model picked a tool), `'error'`.
+     * **ai**: `{ provider: anthropic|openai|google|mistral|groq|openrouter, model, preset: smart|tools|cheap, systemPrompt, userPromptTemplate, includeHistory, historyWindow, saveAs, temperature, maxTokens, outputType: text|json, tools:[{ name, description, parameters }] }`. Set `provider` + `model` for BYOK (uses your stored API key); omit `provider` for the legacy Telnyx path. Edges: `'success'`, `'tool:<name>'` (model picked a tool), `'error'`.
+     *
+     * - `includeHistory: true` sends the last `historyWindow` (1 to 50, default 10) messages of the run's conversation before the prompt, incoming as `user` and outgoing as `assistant`. A run with no conversation (`api_call` trigger) sends none.
+     * - `temperature` is 0 to 2 (default 0.3) and `maxTokens` at most 4000 (default 1500).
      *
      * **agent**: `{ provider, model, instructions, allowedTools:[lookup_order|add_tag|remove_tag|set_field|handoff_to_human], writableFields:[string], maxTurns:int (1-20, default 6), timeoutMinutes:int (max 43200, default 1440), outputSchema:[{ name, type: string|number|boolean, description, required }], handoffPolicy: end_run|follow_edge, conversion:{ eventName: QualifiedLead|Schedule, whenField, idField }, saveAs }`. An AI agent that holds a conversation with the contact using your stored provider key (BYOK, as `ai`).
      *
