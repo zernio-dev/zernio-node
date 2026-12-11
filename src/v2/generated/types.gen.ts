@@ -77475,7 +77475,7 @@ export type GetCampaignMetricsData = {
          */
         granularity?: 'total' | 'day';
         /**
-         * Comma-separated breakdowns, read live from the platform. One campaignId with metrics.
+         * Comma-separated breakdowns, read live from the platform. One campaignId with metrics. Google campaigns break down by device only (mobile, desktop, tablet, connected_tv, other, unknown), any other breakdown is listed in unsupportedBreakdowns. Google device rows carry spend, impressions, clicks, ctr, cpc, cpm, engagement, conversions, allConversions, purchaseValue, costPerConversion and roas, with no reach, which Google does not report.
          */
         breakdowns?: string;
         /**
