@@ -28214,7 +28214,7 @@ export type Post = {
     updatedAt: string;
     metadata?: {};
     /**
-     * On create and update only: why the post may publish later than asked, such as a TikTok Business account whose day already holds TikTok's 15 posts.
+     * On create and update only: what may not go as asked, such as a TikTok Business account whose day already holds TikTok's 15 posts.
      */
     warnings?: Array<string>;
 };
