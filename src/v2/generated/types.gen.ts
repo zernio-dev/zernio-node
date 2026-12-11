@@ -135095,16 +135095,144 @@ export type SendMessageData = {
         attachmentUrl?: string;
         attachmentType?: 'image' | 'video' | 'audio' | 'file' | 'sticker';
         attachmentName?: string;
-        quickReplies?: Array<{}>;
-        buttons?: Array<{}>;
         /**
-         * WhatsApp: an approved template as { elements: [{ name, language, components }] }, one element: name and language (such as en_US) of the template, and components (optional) the WhatsApp Cloud API components that fill its variables, such as [{ type: "body", parameters: [{ type: "text", text: "Ana" }] }]. Facebook and Instagram: a generic template as { type: "generic", elements: [{ title, subtitle, imageUrl, buttons }] }. A template without a non-empty elements array of objects answers 400 "Invalid template shape", and one in the shape of another platform 400 "<platform> received a template payload for a different platform".
+         * Quick replies, not with buttons. Facebook, Instagram and LINE take up to 13, WhatsApp sends the first 3 as reply buttons, Telegram sends them as a reply keyboard. They need message, an attachment or template with them.
          */
-        template?: {};
+        quickReplies?: Array<{
+            /**
+             * The label. Facebook, Instagram and LINE take up to 20 characters; WhatsApp cuts a longer one.
+             */
+            title: string;
+            /**
+             * Comes back on the message.received webhook when the recipient taps, except on Telegram, where a tap sends only the title as text. Required on Facebook and Instagram; on WhatsApp it becomes the reply button id.
+             */
+            payload?: string;
+            /**
+             * Facebook, Instagram and LINE: an icon shown on the quick reply.
+             */
+            imageUrl?: string;
+        }>;
+        /**
+         * Buttons, not with quickReplies. Facebook and Instagram take up to 3 and send them with message as a button template (message up to 640 characters, not with template). WhatsApp takes up to 3 as reply buttons, and an image, video or file attachmentUrl becomes their header. Telegram sends them as an inline keyboard, LINE as a buttons template.
+         */
+        buttons?: Array<{
+            /**
+             * What the button does (phone on Facebook and LINE only). Ignored on WhatsApp, where every button is a reply button.
+             */
+            type?: 'url' | 'postback' | 'phone';
+            /**
+             * The label. Facebook, Instagram and LINE take up to 20 characters; WhatsApp cuts a longer one.
+             */
+            title: string;
+            /**
+             * The link of a url button.
+             */
+            url?: string;
+            /**
+             * The value of a postback button, sent back on the message.received webhook. On WhatsApp it becomes the reply button id.
+             */
+            payload?: string;
+            /**
+             * The number of a phone button.
+             */
+            phone?: string;
+        }>;
+        /**
+         * WhatsApp: an approved template, { name, language, components }; { elements: [{ name, language, components }] }, the shape v1 takes, works too. Facebook and Instagram: a generic template, { type: "generic", elements: [{ title, subtitle, imageUrl, buttons }] }.
+         */
+        template?: {
+            /**
+             * The name of an approved WhatsApp template.
+             */
+            name: string;
+            /**
+             * The template's language code, such as en_US.
+             */
+            language: string;
+            /**
+             * The WhatsApp Cloud API send components that fill the template, such as [{ type: "body", parameters: [{ type: "text", text: "Ana" }] }]. A media header takes { type: "header", parameters: [{ type: "image", image: { link } }] } (or video, document, location), a button value { type: "button", sub_type: "copy_code", index: 0, parameters: [{ type: "coupon_code", coupon_code: "SAVE10" }] }. A carousel template takes { type: "carousel", cards: [{ card_index, components }] }: a card's components are a header with an image, video or document, a body with text parameters, and quick_reply ({ type: "payload", payload }) or url ({ type: "text", text }) buttons at index 0 or 1. A card you leave out keeps its approved sample image or video, but Meta refuses the send when the body or a url button of that card takes a value, so send every card that has variables. A card_index the template does not have, or a card body with the wrong number of values, answers 400 invalid_field_value.
+             */
+            components?: Array<{}>;
+        } | {
+            /**
+             * One element, the template. Elements after the first are ignored.
+             */
+            elements: Array<{
+                /**
+                 * The name of an approved WhatsApp template.
+                 */
+                name: string;
+                /**
+                 * The template's language code, such as en_US.
+                 */
+                language: string;
+                /**
+                 * The WhatsApp Cloud API send components that fill the template, such as [{ type: "body", parameters: [{ type: "text", text: "Ana" }] }]. A media header takes { type: "header", parameters: [{ type: "image", image: { link } }] } (or video, document, location), a button value { type: "button", sub_type: "copy_code", index: 0, parameters: [{ type: "coupon_code", coupon_code: "SAVE10" }] }. A carousel template takes { type: "carousel", cards: [{ card_index, components }] }: a card's components are a header with an image, video or document, a body with text parameters, and quick_reply ({ type: "payload", payload }) or url ({ type: "text", text }) buttons at index 0 or 1. A card you leave out keeps its approved sample image or video, but Meta refuses the send when the body or a url button of that card takes a value, so send every card that has variables. A card_index the template does not have, or a card body with the wrong number of values, answers 400 invalid_field_value.
+                 */
+                components?: Array<{}>;
+            }>;
+        } | {
+            type: 'generic';
+            /**
+             * Facebook only: horizontal (1.91:1, the default) or square (1:1). Instagram answers 400.
+             */
+            imageAspectRatio?: 'horizontal' | 'square';
+            /**
+             * The cards.
+             */
+            elements: Array<{
+                title: string;
+                subtitle?: string;
+                /**
+                 * An http(s) URL.
+                 */
+                imageUrl?: string;
+                buttons?: Array<{
+                    type?: 'url' | 'postback';
+                    /**
+                     * The label. Facebook, Instagram and LINE take up to 20 characters; WhatsApp cuts a longer one.
+                     */
+                    title: string;
+                    /**
+                     * The link of a url button.
+                     */
+                    url?: string;
+                    /**
+                     * The value of a postback button, sent back on the message.received webhook. On WhatsApp it becomes the reply button id.
+                     */
+                    payload?: string;
+                }>;
+            }>;
+        };
         sharedMediaId?: string;
         sticker?: string;
         replyMarkup?: {};
-        interactive?: {};
+        /**
+         * WhatsApp only: Meta's Cloud API interactive object (list, CTA URL, Flow, location request, contact request, voice call, commerce and media carousels). For reply buttons send buttons or quickReplies.
+         */
+        interactive?: {
+            type: 'list' | 'cta_url' | 'flow' | 'location_request_message' | 'request_contact_info' | 'voice_call' | 'product' | 'product_list' | 'catalog_message' | 'carousel' | 'address_message';
+            /**
+             * Meta's interactive header: { type: "text", text } or { type: "image", image: { link } } (video, document). Required as text on product_list; not on product or carousel.
+             */
+            header?: {};
+            /**
+             * Required on every type but product.
+             */
+            body?: {
+                text: string;
+            };
+            /**
+             * Not on carousel.
+             */
+            footer?: {
+                text: string;
+            };
+            /**
+             * Meta's interactive action for the type, passed through unchanged. location_request_message, request_contact_info and catalog_message may leave it out.
+             */
+            action?: {};
+        };
         location?: {
             latitude: number;
             longitude: number;
