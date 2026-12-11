@@ -2720,6 +2720,9 @@ export type Account = {
     displayName: string | null;
     profilePicture: string | null;
     profileUrl: string | null;
+    /**
+     * `disconnected`: the account must be reconnected. It is inactive, it is marked as needing reconnection (v1 `needsReconnection`, for example after the platform refused its token or permissions), or its token expired where expiry counts. `parked`: the owner parked it. It stays connected without billing, its history stays readable, and calls that need the platform answer 409 `account_parked` until it is unparked. `connected` otherwise. `disconnected` wins over `parked`.
+     */
     status: 'connected' | 'disconnected' | 'parked';
     parkedAt: string | null;
     platformStatus: 'active' | 'restricted';
@@ -38531,7 +38534,7 @@ export type ListAccountsData = {
         profileId?: string;
         platform?: string;
         /**
-         * Only with profileId. `parked`: accounts the owner parked.
+         * Only with profileId. `disconnected`: accounts that must be reconnected. `parked`: accounts the owner parked.
          */
         status?: 'connected' | 'disconnected' | 'parked';
         /**
