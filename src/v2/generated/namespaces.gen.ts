@@ -1455,6 +1455,7 @@ export function createNamespaces(transport: Transport<OperationId>) {
       getUsage: (options?: OperationInput<T.GetUsageData>) => transport.send<T.GetUsageResponse>('getUsage', options),
       getCallUsage: (options: OperationInput<T.GetCallUsageData>) => transport.send<T.GetCallUsageResponse>('getCallUsage', options),
       getMessageUsage: (options: OperationInput<T.GetMessageUsageData>) => transport.send<T.GetMessageUsageResponse>('getMessageUsage', options),
+      getUsageSpend: (options?: OperationInput<T.GetUsageSpendData>) => transport.send<T.GetUsageSpendResponse>('getUsageSpend', options),
       getBilling: (options?: OperationInput<T.GetBillingData>) => transport.send<T.GetBillingResponse>('getBilling', options),
       listPaymentMethods: (options?: OperationInput<T.ListPaymentMethodsData>) => transport.send<T.ListPaymentMethodsResponse>('listPaymentMethods', options),
       updatePaymentMethod: (options: OperationInput<T.UpdatePaymentMethodData>) => transport.send<T.UpdatePaymentMethodResponse>('updatePaymentMethod', options),

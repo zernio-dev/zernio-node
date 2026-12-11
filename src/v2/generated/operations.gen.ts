@@ -1080,6 +1080,7 @@ export const operations = {
   getUsage: { method: 'GET', path: '/usage' },
   getCallUsage: { method: 'GET', path: '/usage/calls' },
   getMessageUsage: { method: 'GET', path: '/usage/messages' },
+  getUsageSpend: { method: 'GET', path: '/usage/spend' },
   getBilling: { method: 'GET', path: '/billing' },
   listPaymentMethods: { method: 'GET', path: '/billing/payment-methods' },
   updatePaymentMethod: { method: 'PATCH', path: '/billing/payment-methods/{paymentMethodId}', idempotencyRequired: true },
