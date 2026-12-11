@@ -56620,7 +56620,7 @@ export type GetLinkedInAggregateAnalyticsData = {
          */
         startDate?: string;
         /**
-         * End date (YYYY-MM-DD, exclusive). Defaults to today if omitted.
+         * End date (YYYY-MM-DD, inclusive). Defaults to today if omitted.
          */
         toDate?: string;
     };
