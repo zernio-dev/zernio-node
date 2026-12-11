@@ -1424,6 +1424,8 @@ export function createNamespaces(transport: Transport<OperationId>) {
       listLogsAll: (options: OperationInput<T.ListLogsData>) => transport.paginate<T.ListLogsResponse>('listLogs', options),
       listPostLogs: (options: OperationInput<T.ListPostLogsData>) => transport.send<T.ListPostLogsResponse>('listPostLogs', options),
       listPostLogsAll: (options: OperationInput<T.ListPostLogsData>) => transport.paginate<T.ListPostLogsResponse>('listPostLogs', options),
+      createLogExport: (options: OperationInput<T.CreateLogExportData>) => transport.send<T.CreateLogExportResponse>('createLogExport', options),
+      getLogExportLink: (options: OperationInput<T.GetLogExportLinkData>) => transport.send<T.GetLogExportLinkResponse>('getLogExportLink', options),
     },
     auth: {
       verifyAuth: (options?: OperationInput<T.VerifyAuthData>) => transport.send<T.VerifyAuthResponse>('verifyAuth', options),

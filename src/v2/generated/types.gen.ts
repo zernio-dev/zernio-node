@@ -23111,6 +23111,62 @@ export type LogBreakdown = {
     distinctApiKeys: number;
 };
 
+export type LogExportJob = {
+    id: string;
+    status: 'queued' | 'running' | 'succeeded' | 'failed';
+    progress: {
+        done: number;
+        total: number;
+    };
+    type: 'log_export';
+    result: {
+        /**
+         * Logs written to the file.
+         */
+        rows: number;
+        /**
+         * Size of the file in bytes.
+         */
+        bytes: number;
+        /**
+         * True when the file stops before the end of the range: past 1,000,000 logs, or when the job ran out of attempts. The file holds the newest logs; for the rest, export again with toDate one second after lastCreatedAt (logs of that second can be in both files).
+         */
+        truncated: boolean;
+        /**
+         * createdAt of the oldest log in the file, or null when it is empty.
+         */
+        lastCreatedAt: string | null;
+        /**
+         * The file is kept until then and deleted within the following day.
+         */
+        expiresAt: string;
+    } | null;
+    errors: Array<{
+        code: string;
+        message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
+    }>;
+};
+
+export type LogExportLink = {
+    /**
+     * Signed link that downloads the NDJSON file, one log per line, newest first.
+     */
+    url: string;
+    /**
+     * When the link stops working; ask for a new one after that.
+     */
+    expiresAt: string;
+};
+
 export type VerifiedKey = {
     /**
      * The id of the API key the request is sent with, to read at GET /api-keys/{keyId}. null for an OAuth access token.
@@ -25888,7 +25944,7 @@ export type JobSucceededWebhook = {
     dataTruncated?: true;
 };
 
-export type FinishedJob = FinishedExternalPostsSyncJob | FinishedMediaPreparationJob | FinishedBroadcastRecipientImportJob | FinishedContactImportJob | FinishedCustomFieldDeleteJob | FinishedSequenceEnrollmentJob | FinishedAccountDisconnectJob | FinishedAccountProfileMoveJob | FinishedProfileDeleteJob | FinishedPostEditJob | FinishedPostUnpublishJob | FinishedQueueDeleteJob | FinishedQueueDeleteAllJob | FinishedAdCopyJob | FinishedAdSetCopyJob | FinishedCampaignCopyJob | FinishedCampaignStatusChangeJob | FinishedAdsSyncJob | FinishedPostBulkUploadJob | FinishedPostBulkDeleteJob | FinishedQueueReshuffleJob | FinishedYouTubeVideoEditJob | FinishedProductStateChangeJob | FinishedProductTagsChangeJob | FinishedCollectionProductsChangeJob | FinishedOrderEditJob | FinishedOrderCancelJob | FinishedMetricReportJob | FinishedAdCreateJob | FinishedAdBoostJob | FinishedAdMessagingJob | FinishedAdVideoUploadJob | FinishedCreatorAdsLaunchJob | FinishedTeamMemberRemovalJob | FinishedSupportRunJob | FinishedConversionAuditScanJob | FinishedAutomationApprovalJob | FinishedMentionsSyncJob | FinishedConversionsSendJob | FinishedNegativeKeywordsWriteJob | FinishedWonDealsBackfillJob | FinishedPostBulkValidationJob | FinishedManagedAdAccountStopDeliveryJob | FinishedManagedAdReviewRecheckJob | FinishedCommentAutomationRewindJob;
+export type FinishedJob = FinishedExternalPostsSyncJob | FinishedMediaPreparationJob | FinishedBroadcastRecipientImportJob | FinishedContactImportJob | FinishedCustomFieldDeleteJob | FinishedSequenceEnrollmentJob | FinishedAccountDisconnectJob | FinishedAccountProfileMoveJob | FinishedProfileDeleteJob | FinishedPostEditJob | FinishedPostUnpublishJob | FinishedQueueDeleteJob | FinishedQueueDeleteAllJob | FinishedAdCopyJob | FinishedAdSetCopyJob | FinishedCampaignCopyJob | FinishedCampaignStatusChangeJob | FinishedAdsSyncJob | FinishedPostBulkUploadJob | FinishedPostBulkDeleteJob | FinishedQueueReshuffleJob | FinishedYouTubeVideoEditJob | FinishedProductStateChangeJob | FinishedProductTagsChangeJob | FinishedCollectionProductsChangeJob | FinishedOrderEditJob | FinishedOrderCancelJob | FinishedMetricReportJob | FinishedAdCreateJob | FinishedAdBoostJob | FinishedAdMessagingJob | FinishedAdVideoUploadJob | FinishedCreatorAdsLaunchJob | FinishedTeamMemberRemovalJob | FinishedSupportRunJob | FinishedConversionAuditScanJob | FinishedAutomationApprovalJob | FinishedMentionsSyncJob | FinishedConversionsSendJob | FinishedNegativeKeywordsWriteJob | FinishedWonDealsBackfillJob | FinishedPostBulkValidationJob | FinishedManagedAdAccountStopDeliveryJob | FinishedManagedAdReviewRecheckJob | FinishedCommentAutomationRewindJob | FinishedLogExportJob;
 
 export type FinishedExternalPostsSyncJob = {
     id: string;
@@ -27858,6 +27914,58 @@ export type FinishedCommentAutomationRewindJob = {
     } | null;
 };
 
+export type FinishedLogExportJob = {
+    id: string;
+    status: 'succeeded' | 'failed';
+    progress: {
+        done: number;
+        total: number;
+    };
+    type: 'log_export';
+    result: {
+        /**
+         * Logs written to the file.
+         */
+        rows: number;
+        /**
+         * Size of the file in bytes.
+         */
+        bytes: number;
+        /**
+         * True when the file stops before the end of the range: past 1,000,000 logs, or when the job ran out of attempts. The file holds the newest logs; for the rest, export again with toDate one second after lastCreatedAt (logs of that second can be in both files).
+         */
+        truncated: boolean;
+        /**
+         * createdAt of the oldest log in the file, or null when it is empty.
+         */
+        lastCreatedAt: string | null;
+        /**
+         * The file is kept until then and deleted within the following day.
+         */
+        expiresAt: string;
+    } | null;
+    errors: Array<{
+        code: string;
+        message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
+    }>;
+    /**
+     * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
+     */
+    resultTruncated: boolean;
+    resultSummary: {
+        [key: string]: boolean;
+    } | null;
+};
+
 export type JobFailedWebhook = {
     /**
      * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
@@ -28885,7 +28993,9 @@ export type Job = ({
     type?: 'managed_ad_review_recheck';
 } & ManagedAdReviewRecheckJob) | ({
     type?: 'comment_automation_rewind';
-} & CommentAutomationRewindJob);
+} & CommentAutomationRewindJob) | ({
+    type?: 'log_export';
+} & LogExportJob);
 
 export type MediaPreparationJob = {
     id: string;
@@ -144732,6 +144842,230 @@ export type GetLogBreakdownResponses = {
 };
 
 export type GetLogBreakdownResponse = GetLogBreakdownResponses[keyof GetLogBreakdownResponses];
+
+export type CreateLogExportData = {
+    body: {
+        /**
+         * Defaults to 24 hours before toDate.
+         */
+        fromDate?: string;
+        /**
+         * Exclusive. Defaults to now.
+         */
+        toDate?: string;
+        /**
+         * One or more of publishing, connections, messaging, workflow_event, api_request, automation.
+         */
+        type: Array<'publishing' | 'connections' | 'messaging' | 'workflow_event' | 'api_request' | 'automation'>;
+        /**
+         * One or more statuses.
+         */
+        status?: Array<string>;
+        /**
+         * One or more statuses to leave out; ignored when status is set.
+         */
+        excludeStatus?: Array<string>;
+        /**
+         * One or more platforms.
+         */
+        platform?: Array<string>;
+        /**
+         * One or more platforms to leave out; ignored when platform is set.
+         */
+        excludePlatform?: Array<string>;
+        accountId?: string;
+        profileId?: string;
+        postId?: string;
+        requestId?: string;
+        eventType?: string;
+        apiKeyId?: string;
+        errorMessage?: string;
+        statusCode?: number;
+        /**
+         * A route with its id segments as `{id}`, e.g. `GET /v1/inbox/conversations/{id}/messages`.
+         */
+        route?: string;
+        search?: string;
+        includeReadReceipts?: boolean;
+        /**
+         * Write requestBody, responseBody and metadata on each log.
+         */
+        includeBodies?: boolean;
+    };
+    headers: {
+        'idempotency-key': string;
+    };
+    path?: never;
+    query?: never;
+    url: '/log-exports';
+};
+
+export type CreateLogExportErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `platform_api_error`, `profile_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `idempotency_key_reused`, `platform_api_error`, `query_too_large`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type CreateLogExportError = CreateLogExportErrors[keyof CreateLogExportErrors];
+
+export type CreateLogExportResponses = {
+    /**
+     * Success
+     */
+    202: LogExportJob;
+};
+
+export type CreateLogExportResponse = CreateLogExportResponses[keyof CreateLogExportResponses];
+
+export type GetLogExportLinkData = {
+    body?: never;
+    path: {
+        jobId: string;
+    };
+    query?: never;
+    url: '/log-exports/{jobId}/link';
+};
+
+export type GetLogExportLinkErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type GetLogExportLinkError = GetLogExportLinkErrors[keyof GetLogExportLinkErrors];
+
+export type GetLogExportLinkResponses = {
+    /**
+     * Success
+     */
+    200: LogExportLink;
+};
+
+export type GetLogExportLinkResponse = GetLogExportLinkResponses[keyof GetLogExportLinkResponses];
 
 export type VerifyAuthData = {
     body?: never;

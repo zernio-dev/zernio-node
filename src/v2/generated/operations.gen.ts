@@ -1062,6 +1062,8 @@ export const operations = {
   listPostLogs: { method: 'GET', path: '/posts/{postId}/logs', cursor: 'query' },
   getLogTimeseries: { method: 'GET', path: '/metrics/logs/timeseries' },
   getLogBreakdown: { method: 'GET', path: '/metrics/logs/breakdown' },
+  createLogExport: { method: 'POST', path: '/log-exports', idempotencyRequired: true, job: true },
+  getLogExportLink: { method: 'GET', path: '/log-exports/{jobId}/link' },
   verifyAuth: { method: 'GET', path: '/auth/verify' },
   listTeamMembers: { method: 'GET', path: '/team/members', cursor: 'query' },
   removeTeamMember: { method: 'DELETE', path: '/team/members/{userId}', idempotencyRequired: true, job: true },
