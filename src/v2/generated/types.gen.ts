@@ -17568,7 +17568,7 @@ export type CommentedPost = {
 
 export type Comment = {
     /**
-     * The id to reply to, change or delete the comment with: `{accountId}:{postId}:{commentId}`, or `{adId}:tiktok:{commentId}` for a TikTok ad. A Meta ad comment with no connected Page or Instagram account to act as keeps its platform id and takes no write.
+     * The id to reply to, change or delete the comment with: `{accountId}:{platformPostId}:{platformCommentId}`, or `{adId}:tiktok:{commentId}` for a TikTok ad. A Meta ad comment with no connected Page or Instagram account to act as keeps its platform id and takes no write.
      */
     id: string;
     /**
@@ -117281,7 +117281,7 @@ export type CreateCommentReplyData = {
     };
     path: {
         /**
-         * The id a comment listing answers: `{accountId}:{postId}:{commentId}` (each part URL-encoded; a Meta ad comment carries the Page or Instagram account that reads it), or `{adId}:tiktok:{commentId}` for a TikTok ad comment. URL-encode the whole id again in the path.
+         * The id a comment listing answers: `{accountId}:{platformPostId}:{platformCommentId}` (each part URL-encoded; the middle part is the post id on the platform, not the Zernio post id; a Meta ad comment carries the Page or Instagram account that reads it and the post of the ad on it), or `{adId}:tiktok:{commentId}` for a TikTok ad comment. URL-encode the whole id again in the path.
          */
         commentId: string;
     };
@@ -117397,7 +117397,7 @@ export type CreateCommentPrivateReplyData = {
     };
     path: {
         /**
-         * The id a comment listing answers: `{accountId}:{postId}:{commentId}` (each part URL-encoded; a Meta ad comment carries the Page or Instagram account that reads it), or `{adId}:tiktok:{commentId}` for a TikTok ad comment. URL-encode the whole id again in the path.
+         * The id a comment listing answers: `{accountId}:{platformPostId}:{platformCommentId}` (each part URL-encoded; the middle part is the post id on the platform, not the Zernio post id; a Meta ad comment carries the Page or Instagram account that reads it and the post of the ad on it), or `{adId}:tiktok:{commentId}` for a TikTok ad comment. URL-encode the whole id again in the path.
          */
         commentId: string;
     };
@@ -117497,7 +117497,7 @@ export type DeleteCommentData = {
     body?: never;
     path: {
         /**
-         * The id a comment listing answers: `{accountId}:{postId}:{commentId}` (each part URL-encoded; a Meta ad comment carries the Page or Instagram account that reads it), or `{adId}:tiktok:{commentId}` for a TikTok ad comment. URL-encode the whole id again in the path.
+         * The id a comment listing answers: `{accountId}:{platformPostId}:{platformCommentId}` (each part URL-encoded; the middle part is the post id on the platform, not the Zernio post id; a Meta ad comment carries the Page or Instagram account that reads it and the post of the ad on it), or `{adId}:tiktok:{commentId}` for a TikTok ad comment. URL-encode the whole id again in the path.
          */
         commentId: string;
     };
@@ -117630,7 +117630,7 @@ export type UpdateCommentData = {
     };
     path: {
         /**
-         * The id a comment listing answers: `{accountId}:{postId}:{commentId}` (each part URL-encoded; a Meta ad comment carries the Page or Instagram account that reads it), or `{adId}:tiktok:{commentId}` for a TikTok ad comment. URL-encode the whole id again in the path.
+         * The id a comment listing answers: `{accountId}:{platformPostId}:{platformCommentId}` (each part URL-encoded; the middle part is the post id on the platform, not the Zernio post id; a Meta ad comment carries the Page or Instagram account that reads it and the post of the ad on it), or `{adId}:tiktok:{commentId}` for a TikTok ad comment. URL-encode the whole id again in the path.
          */
         commentId: string;
     };
