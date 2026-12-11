@@ -20729,6 +20729,10 @@ export type Conversation = {
     platform: string;
     participantId?: string;
     participantName: string | null;
+    /**
+     * The participant's handle, where the platform gives one apart from the name. Absent or null otherwise.
+     */
+    participantUsername?: string | null;
     participantPicture: string | null;
     lastMessage: string | null;
     contentNotRetained?: true;
@@ -20748,7 +20752,7 @@ export type Conversation = {
      * Only with include=adAttribution.
      */
     adAttribution?: unknown;
-    [key: string]: unknown | (string | null) | string | (string | null) | (string | null) | (string | null) | true | ('active' | 'archived') | (string | null) | (string | null) | number | undefined;
+    [key: string]: unknown | (string | null) | string | (string | null) | (string | null) | (string | null) | (string | null) | true | ('active' | 'archived') | (string | null) | (string | null) | number | undefined;
 };
 
 export type ConversationParticipantMatch = {
