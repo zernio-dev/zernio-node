@@ -13937,7 +13937,7 @@ export type PostMetricRow = {
      */
     postId: string | null;
     /**
-     * The synced post, null while a published post waits for its first sync.
+     * The synced post, null when a published post has no synced copy.
      */
     externalPostId: string | null;
     accountId: string;
