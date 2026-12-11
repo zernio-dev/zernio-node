@@ -20021,7 +20021,7 @@ export type ReferralReceivedWebhook = {
 
 export type Conversation = {
     /**
-     * Our conversation id, the one /conversations/{conversationId}/messages takes. null for a Facebook or Instagram message request not stored yet.
+     * Our conversation id, the one /conversations/{conversationId}/messages takes. null on a Facebook message request (folder=requests) with no conversation stored under its platformConversationId: answer it with POST /v2/messages, accountId and platformConversationId.
      */
     id: string | null;
     platformConversationId: string;
@@ -20236,7 +20236,7 @@ export type SentMessage = {
      */
     conversationId: string;
     /**
-     * When the message started a conversation outside WhatsApp: the conversation id on the platform.
+     * When the message started a conversation outside WhatsApp, or answered a message request by its platformConversationId: our stored conversation's platformConversationId. On Facebook it is usually the person's page-scoped id rather than the request's thread id.
      */
     platformConversationId?: string;
     /**
@@ -131532,7 +131532,7 @@ export type ListConversationsData = {
         platform?: 'facebook' | 'instagram' | 'twitter' | 'bluesky' | 'reddit' | 'telegram' | 'whatsapp' | 'sms' | 'rcs' | 'slack' | 'tiktok' | 'imessage' | 'line' | 'wechat' | 'google' | 'microsoft' | 'imap';
         status?: 'active' | 'archived';
         /**
-         * requests: Facebook and Instagram message requests, read live, one page and no cursor.
+         * requests: Facebook Page message requests, read live, one page and no cursor. An Instagram accountId answers 400 platform_limitation.
          */
         folder?: 'inbox' | 'requests';
         /**
@@ -133667,13 +133667,17 @@ export type SearchMessagesResponse = SearchMessagesResponses[keyof SearchMessage
 export type SendMessageData = {
     body: {
         /**
-         * Our conversation id. A reply to an Instagram or Facebook message request accepts it. To start a conversation instead, pass accountId with to or toUsername.
+         * Our conversation id. A reply to an Instagram or Facebook message request accepts it. To start a conversation instead, pass accountId with to or toUsername; to answer a message request listed with id null, pass accountId with platformConversationId.
          */
         conversationId?: string;
         /**
          * With to or toUsername: the account that sends. WhatsApp, SMS, RCS, iMessage, X, Bluesky, Slack, Gmail, Outlook and IMAP accounts can start a conversation. An SMS sender ID is an SMS account: pass the id that GET /v2/channels/sms/sender-ids lists. On WhatsApp the conversation with that number is used and every message field applies; a number with no conversation yet needs template or category (Direct Send), or answers 400 template_required. On SMS the start takes message, mediaUrls and sendAt, on RCS message and rcs, and on the other platforms message (and subject and cc on email) only.
          */
         accountId?: string;
+        /**
+         * With accountId, a Facebook or Instagram account: answer a message request by its id on the platform, as POST /v1/inbox/conversations/{conversationId}/accept did. On Facebook pass the platformConversationId GET /v2/conversations?folder=requests lists (the request's thread); on Instagram the person's Instagram-scoped id. The message fields of a reply in a conversation apply. The reply accepts the request, and the answer carries our stored conversationId. Another platform answers 400 platform_not_supported.
+         */
+        platformConversationId?: string;
         /**
          * With accountId: the recipient. A phone number in international format (WhatsApp, SMS, RCS, iMessage), an email address (Gmail, Outlook, IMAP, iMessage), a Slack member id or an X user id.
          */
