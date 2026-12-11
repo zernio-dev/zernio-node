@@ -15584,7 +15584,7 @@ export type Automation = {
         targetName?: string;
     }>;
     /**
-     * On create and update only: settings that were saved but will not take effect, such as liking Instagram comments.
+     * On create and update only: settings that were saved but will not take effect, such as liking Instagram comments, or comments of a YouTube channel connected without comment permission.
      */
     warnings?: Array<string>;
     [key: string]: unknown | string | ('ad_rule' | 'event' | 'scheduled' | 'sequence' | 'comment' | 'workflow') | ({
@@ -15660,7 +15660,7 @@ export type ActivatedAutomation = {
         targetName?: string;
     }>;
     /**
-     * On create and update only: settings that were saved but will not take effect, such as liking Instagram comments.
+     * On create and update only: settings that were saved but will not take effect, such as liking Instagram comments, or comments of a YouTube channel connected without comment permission.
      */
     warnings?: Array<string>;
     /**
@@ -23318,6 +23318,10 @@ export type Webhook = {
     failureCount: number;
     disabledAt: string | null;
     disabledReason: string | null;
+    /**
+     * On create and update only: what will not go as asked, such as YouTube channels connected without comment permission, for which comment.received never fires.
+     */
+    warnings?: Array<string>;
 };
 
 export type CreatedWebhook = {
@@ -23336,6 +23340,10 @@ export type CreatedWebhook = {
     failureCount: number;
     disabledAt: string | null;
     disabledReason: string | null;
+    /**
+     * On create and update only: what will not go as asked, such as YouTube channels connected without comment permission, for which comment.received never fires.
+     */
+    warnings?: Array<string>;
     secret: string;
 };
 
