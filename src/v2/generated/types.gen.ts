@@ -7478,6 +7478,83 @@ export type ManagedBusiness = {
     createdAt: string;
 };
 
+export type ManagedGoogleVerification = {
+    /**
+     * The ad account by Zernio's id.
+     */
+    managedAdAccountId: string;
+    /**
+     * The business the account was opened for, which Google verifies. Null on an account that names none.
+     */
+    enrollmentId: string | null;
+    name: string;
+    /**
+     * The Google Ads customer id.
+     */
+    platformAdAccountId: string | null;
+    /**
+     * Nothing to do for the business.
+     */
+    display: 'handled';
+    verified: boolean;
+    /**
+     * not_asked while Google has not asked for verification, in_progress once it has, verified once Google confirmed the advertiser.
+     */
+    stage: 'not_asked' | 'in_progress' | 'verified';
+} | {
+    /**
+     * The ad account by Zernio's id.
+     */
+    managedAdAccountId: string;
+    /**
+     * The business the account was opened for, which Google verifies. Null on an account that names none.
+     */
+    enrollmentId: string | null;
+    name: string;
+    /**
+     * The Google Ads customer id.
+     */
+    platformAdAccountId: string | null;
+    /**
+     * The business verifies itself at Google, at link.
+     */
+    display: 'verify_with_google';
+    /**
+     * Google's own verification page.
+     */
+    link: string;
+    /**
+     * When Google pauses the account if it is not done (ISO 8601). Null when Zernio has read none.
+     */
+    deadline: string | null;
+} | {
+    /**
+     * The ad account by Zernio's id.
+     */
+    managedAdAccountId: string;
+    /**
+     * The business the account was opened for, which Google verifies. Null on an account that names none.
+     */
+    enrollmentId: string | null;
+    name: string;
+    /**
+     * The Google Ads customer id.
+     */
+    platformAdAccountId: string | null;
+    /**
+     * Google needs the documents in needs: upload each with createManagedAdsDocumentUpload, then attach it with updateManagedBusiness.
+     */
+    display: 'documents_needed';
+    /**
+     * The documents still missing.
+     */
+    needs: Array<'representative_id' | 'registration_document'>;
+    /**
+     * When Google pauses the account if it is not done (ISO 8601). Null when Zernio has read none.
+     */
+    deadline: string | null;
+};
+
 export type ManagedRegistryPrefill = {
     /**
      * The legal name the registry holds; null when no registry answered.
@@ -56928,6 +57005,10 @@ export type ListManagedBusinessesData = {
          * Only the businesses linked to this profile.
          */
         profileId?: string;
+        /**
+         * Comma-separated, each added on the first page only: googleVerifications (what Google's advertiser verification asks for on each Google ad account by Zernio), registeredAddressSuggestion (the workspace's billing address).
+         */
+        include?: string;
     };
     url: '/ads/managed-businesses';
 };
@@ -57012,6 +57093,14 @@ export type ListManagedBusinessesResponses = {
             nextCursor: string | null;
             hasMore: boolean;
         };
+        /**
+         * Only with include=googleVerifications, on the first page: Google's advertiser verification of each Google ad account by Zernio. With profileId, only the accounts of the businesses linked to it.
+         */
+        googleVerifications?: Array<ManagedGoogleVerification>;
+        /**
+         * Only with include=registeredAddressSuggestion, on the first page: the workspace's billing address in one line, to suggest as a business's registeredAddress. Null when there is none, when it could not be read, or when Zernio detects that it is incomplete.
+         */
+        registeredAddressSuggestion?: string | null;
     };
 };
 

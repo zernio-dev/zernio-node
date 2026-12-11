@@ -29167,7 +29167,7 @@ export type event20 = 'ad.video.processed';
 export type status79 = 'ready' | 'error';
 
 /**
- * Webhook payload for `analytics.synced`. Fired once per connected account each time its analytics sync cycle completes successfully. Poll-driven (roughly hourly per account), not real-time, and never fired for a skipped or failed cycle.
+ * Webhook payload for `analytics.synced`. Fired once per connected account each time its analytics sync cycle completes successfully. Poll-driven (about every 90 minutes per account), not real-time, and never fired for a skipped or failed cycle.
  *
  * A TRIGGER, not a transport: it deliberately carries no metrics and no cursor. When it arrives, call `GET /v1/analytics/delta` with YOUR OWN last `nextCursor` to read what changed, across every account, in one paginated stream.
  *
