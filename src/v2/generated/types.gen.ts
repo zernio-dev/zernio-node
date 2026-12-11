@@ -135522,6 +135522,9 @@ export type SearchConversationsResponse = SearchConversationsResponses[keyof Sea
 export type DeleteConversationData = {
     body?: never;
     path: {
+        /**
+         * Our conversation id, or the conversation's platformConversationId (on Instagram and Facebook, the person's platform-scoped id). A platformConversationId that matches conversations on more than one of your accounts answers 400.
+         */
         conversationId: string;
     };
     query?: never;
@@ -135607,6 +135610,9 @@ export type DeleteConversationResponse = DeleteConversationResponses[keyof Delet
 export type GetConversationData = {
     body?: never;
     path: {
+        /**
+         * Our conversation id, or the conversation's platformConversationId (on Instagram and Facebook, the person's platform-scoped id). A platformConversationId that matches conversations on more than one of your accounts answers 400.
+         */
         conversationId: string;
     };
     query?: never;
@@ -135697,6 +135703,9 @@ export type UpdateConversationData = {
         status: 'active' | 'archived';
     };
     path: {
+        /**
+         * Our conversation id, or the conversation's platformConversationId (on Instagram and Facebook, the person's platform-scoped id). A platformConversationId that matches conversations on more than one of your accounts answers 400.
+         */
         conversationId: string;
     };
     query?: never;
@@ -135782,6 +135791,9 @@ export type UpdateConversationResponse = UpdateConversationResponses[keyof Updat
 export type GetMessengerContactData = {
     body?: never;
     path: {
+        /**
+         * Our conversation id, or the conversation's platformConversationId (on Instagram and Facebook, the person's platform-scoped id). A platformConversationId that matches conversations on more than one of your accounts answers 400.
+         */
         conversationId: string;
     };
     query?: never;
@@ -135879,6 +135891,9 @@ export type GetMessengerContactResponse = GetMessengerContactResponses[keyof Get
 export type ListConversationMessagesData = {
     body?: never;
     path: {
+        /**
+         * Our conversation id, or the conversation's platformConversationId (on Instagram and Facebook, the person's platform-scoped id). A platformConversationId that matches conversations on more than one of your accounts answers 400.
+         */
         conversationId: string;
     };
     query?: {
@@ -135995,6 +136010,9 @@ export type ListConversationMessagesResponse = ListConversationMessagesResponses
 export type CreateConversationReadData = {
     body?: never;
     path: {
+        /**
+         * Our conversation id, or the conversation's platformConversationId (on Instagram and Facebook, the person's platform-scoped id). A platformConversationId that matches conversations on more than one of your accounts answers 400.
+         */
         conversationId: string;
     };
     query?: never;
@@ -136086,6 +136104,9 @@ export type CreateConversationReadResponse = CreateConversationReadResponses[key
 export type CreateTypingIndicatorData = {
     body?: never;
     path: {
+        /**
+         * Our conversation id, or the conversation's platformConversationId (on Instagram and Facebook, the person's platform-scoped id). A platformConversationId that matches conversations on more than one of your accounts answers 400.
+         */
         conversationId: string;
     };
     query?: never;
@@ -136182,6 +136203,9 @@ export type CreateThreadControlChangeData = {
         metadata?: string;
     };
     path: {
+        /**
+         * Our conversation id, or the conversation's platformConversationId (on Instagram and Facebook, the person's platform-scoped id). A platformConversationId that matches conversations on more than one of your accounts answers 400.
+         */
         conversationId: string;
     };
     query?: never;
@@ -136273,6 +136297,9 @@ export type CreateThreadControlChangeResponse = CreateThreadControlChangeRespons
 export type DeleteMessageData = {
     body?: never;
     path: {
+        /**
+         * Our conversation id, or the conversation's platformConversationId (on Instagram and Facebook, the person's platform-scoped id). A platformConversationId that matches conversations on more than one of your accounts answers 400.
+         */
         conversationId: string;
         /**
          * The message id on the platform, as GET /conversations/{conversationId}/messages answers it in id.
@@ -136378,6 +136405,9 @@ export type UpdateMessageData = {
         };
     };
     path: {
+        /**
+         * Our conversation id, or the conversation's platformConversationId (on Instagram and Facebook, the person's platform-scoped id). A platformConversationId that matches conversations on more than one of your accounts answers 400.
+         */
         conversationId: string;
         /**
          * The message id on the platform, as GET /conversations/{conversationId}/messages answers it in id.
@@ -136473,6 +136503,9 @@ export type UpdateMessageResponse = UpdateMessageResponses[keyof UpdateMessageRe
 export type DeleteMessageReactionData = {
     body?: never;
     path: {
+        /**
+         * Our conversation id, or the conversation's platformConversationId (on Instagram and Facebook, the person's platform-scoped id). A platformConversationId that matches conversations on more than one of your accounts answers 400.
+         */
         conversationId: string;
         /**
          * The message id on the platform, as GET /conversations/{conversationId}/messages answers it in id.
@@ -136567,6 +136600,9 @@ export type CreateMessageReactionData = {
         emoji: string;
     };
     path: {
+        /**
+         * Our conversation id, or the conversation's platformConversationId (on Instagram and Facebook, the person's platform-scoped id). A platformConversationId that matches conversations on more than one of your accounts answers 400.
+         */
         conversationId: string;
         /**
          * The message id on the platform, as GET /conversations/{conversationId}/messages answers it in id.
@@ -136656,6 +136692,9 @@ export type CreateMessageReactionResponse = CreateMessageReactionResponses[keyof
 export type GetMessageAttachmentData = {
     body?: never;
     path: {
+        /**
+         * Our conversation id, or the conversation's platformConversationId (on Instagram and Facebook, the person's platform-scoped id). A platformConversationId that matches conversations on more than one of your accounts answers 400.
+         */
         conversationId: string;
         /**
          * The message id on the platform, as GET /conversations/{conversationId}/messages answers it in id.
@@ -136749,6 +136788,9 @@ export type GetMessageAttachmentResponse = GetMessageAttachmentResponses[keyof G
 export type ListConversationLabelsData = {
     body?: never;
     path: {
+        /**
+         * Our conversation id, or the conversation's platformConversationId (on Instagram and Facebook, the person's platform-scoped id). A platformConversationId that matches conversations on more than one of your accounts answers 400.
+         */
         conversationId: string;
     };
     query?: never;
@@ -136853,6 +136895,9 @@ export type CreateConversationLabelData = {
         labelId: string;
     };
     path: {
+        /**
+         * Our conversation id, or the conversation's platformConversationId (on Instagram and Facebook, the person's platform-scoped id). A platformConversationId that matches conversations on more than one of your accounts answers 400.
+         */
         conversationId: string;
     };
     query?: never;
@@ -136950,6 +136995,9 @@ export type CreateConversationLabelResponse = CreateConversationLabelResponses[k
 export type DeleteConversationLabelData = {
     body?: never;
     path: {
+        /**
+         * Our conversation id, or the conversation's platformConversationId (on Instagram and Facebook, the person's platform-scoped id). A platformConversationId that matches conversations on more than one of your accounts answers 400.
+         */
         conversationId: string;
         /**
          * The label id on Meta, as the account's conversation labels list it.
@@ -137489,7 +137537,7 @@ export type SearchMessagesResponse = SearchMessagesResponses[keyof SearchMessage
 export type SendMessageData = {
     body: {
         /**
-         * Our conversation id. To reply, send it without accountId: the account is read from the conversation, and both together answer 400. A reply to an Instagram or Facebook message request accepts it. To start a conversation instead, pass accountId with to or toUsername; to answer a message request listed with id null, pass accountId with platformConversationId.
+         * Our conversation id, or the conversation's platformConversationId when it matches one conversation of yours. To reply, send it without accountId: the account is read from the conversation, and both together answer 400. A reply to an Instagram or Facebook message request accepts it. To start a conversation instead, pass accountId with to or toUsername; to answer a message request listed with id null, pass accountId with platformConversationId.
          */
         conversationId?: string;
         /**
