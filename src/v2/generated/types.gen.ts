@@ -36680,6 +36680,10 @@ export type CreateConnectionData = {
          * One of your own OAuth apps for this platform. The login runs on it, under your brand, with the scope areas the app enables, and the account keeps using it. Not for ads, Instagram through Facebook Login or WhatsApp by login.
          */
         oauthAppId?: string;
+        /**
+         * When the login can reach several Pages, organizations, locations, boards, channels, numbers, properties, sites or profiles, Zernio shows its own picker to the user instead of sending them to redirectUrl with connection_status=awaiting_selection. After the pick the user lands on redirectUrl with connectionId, connection_status=connected, connected and accountId. Defaults to false: you show the options yourself and call POST /v2/connections/{connectionId}/complete.
+         */
+        hostedSelection?: boolean;
     } | {
         platform: 'googlebusiness';
         profileId: string;
@@ -36696,6 +36700,10 @@ export type CreateConnectionData = {
          * One of your own OAuth apps for this platform. The login runs on it, under your brand, with the scope areas the app enables, and the account keeps using it. Not for ads, Instagram through Facebook Login or WhatsApp by login.
          */
         oauthAppId?: string;
+        /**
+         * When the login can reach several Pages, organizations, locations, boards, channels, numbers, properties, sites or profiles, Zernio shows its own picker to the user instead of sending them to redirectUrl with connection_status=awaiting_selection. After the pick the user lands on redirectUrl with connectionId, connection_status=connected, connected and accountId. Defaults to false: you show the options yourself and call POST /v2/connections/{connectionId}/complete.
+         */
+        hostedSelection?: boolean;
         /**
          * Google Business only: a Google Business account of the team whose Google login manages the location. The new account is connected at once from that login, with no redirect.
          */
@@ -36725,6 +36733,10 @@ export type CreateConnectionData = {
          */
         oauthAppId?: string;
         /**
+         * When the login can reach several Pages, organizations, locations, boards, channels, numbers, properties, sites or profiles, Zernio shows its own picker to the user instead of sending them to redirectUrl with connection_status=awaiting_selection. After the pick the user lands on redirectUrl with connectionId, connection_status=connected, connected and accountId. Defaults to false: you show the options yourself and call POST /v2/connections/{connectionId}/complete.
+         */
+        hostedSelection?: boolean;
+        /**
          * Facebook only: a Facebook account of the team whose Facebook login manages the Page. The Page connects at once as its own account from that login, with no redirect, and the source account keeps its own Page.
          */
         fromAccountId?: string;
@@ -36749,6 +36761,10 @@ export type CreateConnectionData = {
          */
         oauthAppId?: string;
         /**
+         * When the login can reach several Pages, organizations, locations, boards, channels, numbers, properties, sites or profiles, Zernio shows its own picker to the user instead of sending them to redirectUrl with connection_status=awaiting_selection. After the pick the user lands on redirectUrl with connectionId, connection_status=connected, connected and accountId. Defaults to false: you show the options yourself and call POST /v2/connections/{connectionId}/complete.
+         */
+        hostedSelection?: boolean;
+        /**
          * Google and Microsoft only: an active organization connection of the team on this profile and platform. The mailbox connects at once from the admin's grant, with no login.
          */
         fromOrgConnectionId?: string;
@@ -36768,6 +36784,10 @@ export type CreateConnectionData = {
          * Where the user lands after the platform login, with `connected`, `accountId` and `username`, or `error` and `error_message`, added to it.
          */
         redirectUrl?: string;
+        /**
+         * When the login can reach several Pages, organizations, locations, boards, channels, numbers, properties, sites or profiles, Zernio shows its own picker to the user instead of sending them to redirectUrl with connection_status=awaiting_selection. After the pick the user lands on redirectUrl with connectionId, connection_status=connected, connected and accountId. Defaults to false: you show the options yourself and call POST /v2/connections/{connectionId}/complete.
+         */
+        hostedSelection?: boolean;
         accessToken?: string;
         wabaId?: string;
         phoneNumberId?: string;
@@ -36802,6 +36822,10 @@ export type CreateConnectionData = {
          */
         oauthAppId?: string;
         /**
+         * When the login can reach several Pages, organizations, locations, boards, channels, numbers, properties, sites or profiles, Zernio shows its own picker to the user instead of sending them to redirectUrl with connection_status=awaiting_selection. After the pick the user lands on redirectUrl with connectionId, connection_status=connected, connected and accountId. Defaults to false: you show the options yourself and call POST /v2/connections/{connectionId}/complete.
+         */
+        hostedSelection?: boolean;
+        /**
          * Instagram only: facebook_login opens the Facebook login and ends awaiting_selection with the Instagram professional accounts linked to its Pages, to complete with the ones picked. Defaults to instagram_login. An account connected through Facebook Login reconnects with facebook_login.
          */
         loginMethod?: 'instagram_login' | 'facebook_login';
@@ -36821,6 +36845,10 @@ export type CreateConnectionData = {
          * One of your own OAuth apps for this platform. The login runs on it, under your brand, with the scope areas the app enables, and the account keeps using it. Not for ads, Instagram through Facebook Login or WhatsApp by login.
          */
         oauthAppId?: string;
+        /**
+         * When the login can reach several Pages, organizations, locations, boards, channels, numbers, properties, sites or profiles, Zernio shows its own picker to the user instead of sending them to redirectUrl with connection_status=awaiting_selection. After the pick the user lands on redirectUrl with connectionId, connection_status=connected, connected and accountId. Defaults to false: you show the options yourself and call POST /v2/connections/{connectionId}/complete.
+         */
+        hostedSelection?: boolean;
         /**
          * Slack only: a Slack account of the team. The connection reuses its workspace install, with no redirect, and ends awaiting_selection with the channels the bot can post in, to complete with the ones picked.
          */
@@ -36845,6 +36873,10 @@ export type CreateConnectionData = {
          * Salesforce only: the org to sign in to. Defaults to production.
          */
         environment?: 'production' | 'sandbox';
+        /**
+         * When the login can reach several Pages, organizations, locations, boards, channels, numbers, properties, sites or profiles, Zernio shows its own picker to the user instead of sending them to redirectUrl with connection_status=awaiting_selection. After the pick the user lands on redirectUrl with connectionId, connection_status=connected, connected and accountId. Defaults to false: you show the options yourself and call POST /v2/connections/{connectionId}/complete.
+         */
+        hostedSelection?: boolean;
     } | {
         platform: 'wordpress';
         profileId: string;
