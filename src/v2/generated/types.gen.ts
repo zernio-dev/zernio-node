@@ -161259,6 +161259,10 @@ export type ListTrackingTagsResponses = {
             unavailable: boolean | null;
             ownerBusinessId: string | null;
             /**
+             * The platform's id of the ad account the tag belongs to, where the platform says (adAccountId is the Zernio ad account it was read through). Meta: the pixel's owner ad account on get, create and update, null when Meta does not report it (a pixel with no owner ad account, or an owner the connection may not read); in the list, the ad account the list was read from. TikTok: the ad account read, null for a pixel another advertiser shared into it. Pinterest: the tag's ad account as Pinterest reports it. Google Ads and X: the ad account itself. LinkedIn: the ad account adAccountId names. OpenAI: always null.
+             */
+            ownerPlatformAdAccountId: string | null;
+            /**
              * Google Ads only: whether the ad account appends gclid to landing URLs, without which the tag attributes no conversion.
              */
             autoTagging: boolean | null;
@@ -161439,6 +161443,10 @@ export type CreateTrackingTagResponses = {
         unavailable: boolean | null;
         ownerBusinessId: string | null;
         /**
+         * The platform's id of the ad account the tag belongs to, where the platform says (adAccountId is the Zernio ad account it was read through). Meta: the pixel's owner ad account on get, create and update, null when Meta does not report it (a pixel with no owner ad account, or an owner the connection may not read); in the list, the ad account the list was read from. TikTok: the ad account read, null for a pixel another advertiser shared into it. Pinterest: the tag's ad account as Pinterest reports it. Google Ads and X: the ad account itself. LinkedIn: the ad account adAccountId names. OpenAI: always null.
+         */
+        ownerPlatformAdAccountId: string | null;
+        /**
          * Google Ads only: whether the ad account appends gclid to landing URLs, without which the tag attributes no conversion.
          */
         autoTagging: boolean | null;
@@ -161606,6 +161614,10 @@ export type GetTrackingTagResponses = {
         createdAt: string | null;
         unavailable: boolean | null;
         ownerBusinessId: string | null;
+        /**
+         * The platform's id of the ad account the tag belongs to, where the platform says (adAccountId is the Zernio ad account it was read through). Meta: the pixel's owner ad account on get, create and update, null when Meta does not report it (a pixel with no owner ad account, or an owner the connection may not read); in the list, the ad account the list was read from. TikTok: the ad account read, null for a pixel another advertiser shared into it. Pinterest: the tag's ad account as Pinterest reports it. Google Ads and X: the ad account itself. LinkedIn: the ad account adAccountId names. OpenAI: always null.
+         */
+        ownerPlatformAdAccountId: string | null;
         /**
          * Google Ads only: whether the ad account appends gclid to landing URLs, without which the tag attributes no conversion.
          */
@@ -161782,6 +161794,10 @@ export type UpdateTrackingTagResponses = {
         createdAt: string | null;
         unavailable: boolean | null;
         ownerBusinessId: string | null;
+        /**
+         * The platform's id of the ad account the tag belongs to, where the platform says (adAccountId is the Zernio ad account it was read through). Meta: the pixel's owner ad account on get, create and update, null when Meta does not report it (a pixel with no owner ad account, or an owner the connection may not read); in the list, the ad account the list was read from. TikTok: the ad account read, null for a pixel another advertiser shared into it. Pinterest: the tag's ad account as Pinterest reports it. Google Ads and X: the ad account itself. LinkedIn: the ad account adAccountId names. OpenAI: always null.
+         */
+        ownerPlatformAdAccountId: string | null;
         /**
          * Google Ads only: whether the ad account appends gclid to landing URLs, without which the tag attributes no conversion.
          */

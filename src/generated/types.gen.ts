@@ -36705,7 +36705,7 @@ export type GetInsightMetricsData = {
          */
         cursor?: string;
         /**
-         * First day, inclusive (YYYY-MM-DD, UTC). Defaults to 30 days before toDate. The window is at most 541 days.
+         * First day, inclusive (YYYY-MM-DD, UTC). Defaults to 30 days before toDate. The window is at most 551 days.
          */
         fromDate?: string;
         /**

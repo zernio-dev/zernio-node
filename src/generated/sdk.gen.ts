@@ -193,7 +193,7 @@ export const getAccountMetrics = <ThrowOnError extends boolean = false>(options?
  * - Pages with `limit` (up to 25,000, 1,000 by default) and `cursor`.
  * - `include=retentionCurve` with a YouTube `platformPostId`: the audience retention curve.
  *
- * Without `fromDate` and `toDate` it reads the last 30 days; the window is at most 541 days. `GET /v1/metrics/catalog?entity=insights&platform=...` lists each platform's metrics. Metrics the platform cannot answer for this account are listed in `meta.unavailableMetrics` instead of failing the request.
+ * Without `fromDate` and `toDate` it reads the last 30 days; the window is at most 551 days. `GET /v1/metrics/catalog?entity=insights&platform=...` lists each platform's metrics. Metrics the platform cannot answer for this account are listed in `meta.unavailableMetrics` instead of failing the request.
  *
  * Each request calls the platform: read each account every few minutes at most. These reads share the `account-insights` cap and the 120 reads per hour of one account.
  */
