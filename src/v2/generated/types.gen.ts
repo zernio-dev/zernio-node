@@ -17725,9 +17725,9 @@ export type Comment = {
     platform: string;
     url?: string | null;
     /**
-     * Replies the platform returned with the comment, each with the fields of a comment; their `id`, and their `parentId` where the platform has it, use the same format as `id`. Empty when the platform lists replies on their own.
+     * Replies the platform returned with the comment, in the same shape. Empty when the platform lists replies on their own.
      */
-    replies: Array<unknown>;
+    replies: Array<Comment>;
     isHidden: boolean;
     canReply: boolean;
     canDelete: boolean;
@@ -17757,7 +17757,7 @@ export type Comment = {
         picture?: string | null;
         isOwner?: boolean;
         [key: string]: unknown | (string | null) | (string | null) | (string | null) | (string | null) | boolean | undefined;
-    } | number | (string | null) | Array<unknown> | boolean | (string | null) | undefined;
+    } | number | (string | null) | Array<Comment> | boolean | (string | null) | undefined;
 };
 
 export type CreatedComment = {
@@ -28250,9 +28250,9 @@ export type TiktokPostLeg = {
     accountId: string;
     profileId: string | null;
     /**
-     * One of pending, processing, published, failed, cancelled, uploading. pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
+     * pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
      */
-    status: string;
+    status: 'pending' | 'processing' | 'published' | 'failed' | 'cancelled' | 'uploading';
     scheduledFor: string | null;
     publishedAt: string | null;
     platformPostId: string | null;
@@ -28290,9 +28290,9 @@ export type InstagramPostLeg = {
     accountId: string;
     profileId: string | null;
     /**
-     * One of pending, processing, published, failed, cancelled, uploading. pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
+     * pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
      */
-    status: string;
+    status: 'pending' | 'processing' | 'published' | 'failed' | 'cancelled' | 'uploading';
     scheduledFor: string | null;
     publishedAt: string | null;
     platformPostId: string | null;
@@ -28330,9 +28330,9 @@ export type FacebookPostLeg = {
     accountId: string;
     profileId: string | null;
     /**
-     * One of pending, processing, published, failed, cancelled, uploading. pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
+     * pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
      */
-    status: string;
+    status: 'pending' | 'processing' | 'published' | 'failed' | 'cancelled' | 'uploading';
     scheduledFor: string | null;
     publishedAt: string | null;
     platformPostId: string | null;
@@ -28370,9 +28370,9 @@ export type YoutubePostLeg = {
     accountId: string;
     profileId: string | null;
     /**
-     * One of pending, processing, published, failed, cancelled, uploading. pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
+     * pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
      */
-    status: string;
+    status: 'pending' | 'processing' | 'published' | 'failed' | 'cancelled' | 'uploading';
     scheduledFor: string | null;
     publishedAt: string | null;
     platformPostId: string | null;
@@ -28410,9 +28410,9 @@ export type LinkedinPostLeg = {
     accountId: string;
     profileId: string | null;
     /**
-     * One of pending, processing, published, failed, cancelled, uploading. pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
+     * pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
      */
-    status: string;
+    status: 'pending' | 'processing' | 'published' | 'failed' | 'cancelled' | 'uploading';
     scheduledFor: string | null;
     publishedAt: string | null;
     platformPostId: string | null;
@@ -28450,9 +28450,9 @@ export type TwitterPostLeg = {
     accountId: string;
     profileId: string | null;
     /**
-     * One of pending, processing, published, failed, cancelled, uploading. pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
+     * pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
      */
-    status: string;
+    status: 'pending' | 'processing' | 'published' | 'failed' | 'cancelled' | 'uploading';
     scheduledFor: string | null;
     publishedAt: string | null;
     platformPostId: string | null;
@@ -28490,9 +28490,9 @@ export type ThreadsPostLeg = {
     accountId: string;
     profileId: string | null;
     /**
-     * One of pending, processing, published, failed, cancelled, uploading. pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
+     * pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
      */
-    status: string;
+    status: 'pending' | 'processing' | 'published' | 'failed' | 'cancelled' | 'uploading';
     scheduledFor: string | null;
     publishedAt: string | null;
     platformPostId: string | null;
@@ -28530,9 +28530,9 @@ export type PinterestPostLeg = {
     accountId: string;
     profileId: string | null;
     /**
-     * One of pending, processing, published, failed, cancelled, uploading. pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
+     * pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
      */
-    status: string;
+    status: 'pending' | 'processing' | 'published' | 'failed' | 'cancelled' | 'uploading';
     scheduledFor: string | null;
     publishedAt: string | null;
     platformPostId: string | null;
@@ -28570,9 +28570,9 @@ export type RedditPostLeg = {
     accountId: string;
     profileId: string | null;
     /**
-     * One of pending, processing, published, failed, cancelled, uploading. pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
+     * pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
      */
-    status: string;
+    status: 'pending' | 'processing' | 'published' | 'failed' | 'cancelled' | 'uploading';
     scheduledFor: string | null;
     publishedAt: string | null;
     platformPostId: string | null;
@@ -28664,9 +28664,9 @@ export type BlueskyPostLeg = {
     accountId: string;
     profileId: string | null;
     /**
-     * One of pending, processing, published, failed, cancelled, uploading. pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
+     * pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
      */
-    status: string;
+    status: 'pending' | 'processing' | 'published' | 'failed' | 'cancelled' | 'uploading';
     scheduledFor: string | null;
     publishedAt: string | null;
     platformPostId: string | null;
@@ -28704,9 +28704,9 @@ export type GooglebusinessPostLeg = {
     accountId: string;
     profileId: string | null;
     /**
-     * One of pending, processing, published, failed, cancelled, uploading. pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
+     * pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
      */
-    status: string;
+    status: 'pending' | 'processing' | 'published' | 'failed' | 'cancelled' | 'uploading';
     scheduledFor: string | null;
     publishedAt: string | null;
     platformPostId: string | null;
@@ -28744,9 +28744,9 @@ export type TelegramPostLeg = {
     accountId: string;
     profileId: string | null;
     /**
-     * One of pending, processing, published, failed, cancelled, uploading. pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
+     * pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
      */
-    status: string;
+    status: 'pending' | 'processing' | 'published' | 'failed' | 'cancelled' | 'uploading';
     scheduledFor: string | null;
     publishedAt: string | null;
     platformPostId: string | null;
@@ -28784,9 +28784,9 @@ export type SnapchatPostLeg = {
     accountId: string;
     profileId: string | null;
     /**
-     * One of pending, processing, published, failed, cancelled, uploading. pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
+     * pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
      */
-    status: string;
+    status: 'pending' | 'processing' | 'published' | 'failed' | 'cancelled' | 'uploading';
     scheduledFor: string | null;
     publishedAt: string | null;
     platformPostId: string | null;
@@ -28824,9 +28824,9 @@ export type WhatsappPostLeg = {
     accountId: string;
     profileId: string | null;
     /**
-     * One of pending, processing, published, failed, cancelled, uploading. pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
+     * pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
      */
-    status: string;
+    status: 'pending' | 'processing' | 'published' | 'failed' | 'cancelled' | 'uploading';
     scheduledFor: string | null;
     publishedAt: string | null;
     platformPostId: string | null;
@@ -28864,9 +28864,9 @@ export type DiscordPostLeg = {
     accountId: string;
     profileId: string | null;
     /**
-     * One of pending, processing, published, failed, cancelled, uploading. pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
+     * pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
      */
-    status: string;
+    status: 'pending' | 'processing' | 'published' | 'failed' | 'cancelled' | 'uploading';
     scheduledFor: string | null;
     publishedAt: string | null;
     platformPostId: string | null;
@@ -28904,9 +28904,9 @@ export type SlackPostLeg = {
     accountId: string;
     profileId: string | null;
     /**
-     * One of pending, processing, published, failed, cancelled, uploading. pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
+     * pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
      */
-    status: string;
+    status: 'pending' | 'processing' | 'published' | 'failed' | 'cancelled' | 'uploading';
     scheduledFor: string | null;
     publishedAt: string | null;
     platformPostId: string | null;
