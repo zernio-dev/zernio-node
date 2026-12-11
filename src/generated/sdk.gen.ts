@@ -28736,7 +28736,7 @@ export const setPartnershipBoostAccess = <ThrowOnError extends boolean = false>(
  * ### Video, per target
  *
  * - `instagram`, `facebook_reel`: re-encode to H.264 Main 4.1, 30 fps, 1080 wide (HDR sources only get the size step, so they are not flattened to SDR).
- * - `instagram_story`: re-encodes a video over 100MB to fit 60 seconds and 100MB.
+ * - `instagram_story`: re-encodes a video over 100MB, or one that is not MP4 or MOV, to fit 60 seconds and 100MB.
  * - `facebook_story`: reframes anything wider than 9:16 onto a 1080x1920 canvas with a blurred background (Facebook otherwise publishes such stories with 0 seconds of video and no error).
  * - `threads`: re-encodes to the conservative H.264 Baseline profile Threads processes reliably.
  * - `bluesky`: re-encodes to 1080 wide and at most 180 seconds, then compresses under 50MB if the result is still larger.
