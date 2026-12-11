@@ -80227,7 +80227,7 @@ export type ReplaceAudienceCompaniesErrors = {
     /**
      * Not found: the resource does not exist, or the caller cannot see it.
      *
-     * Error codes: `platform_api_error`.
+     * Error codes: `audience_not_found`, `platform_api_error`.
      */
     404: _Error;
     /**
@@ -154949,6 +154949,12 @@ export type ListTrackingAdAccountsErrors = {
      * Error codes: `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `platform_api_error`, `profile_not_found`.
+     */
+    404: _Error;
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
