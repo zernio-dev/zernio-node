@@ -89684,7 +89684,7 @@ export type GetAdData = {
     body?: never;
     path: {
         /**
-         * The Zernio ad id; the old id of a merged ad answers the ad it was merged into.
+         * The Zernio ad id, or the numeric platform ad id of an ad Zernio stores; the old Zernio id of a merged ad answers the ad it was merged into.
          */
         adId: string;
     };
