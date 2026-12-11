@@ -14302,6 +14302,7 @@ export type ErrorResponse = {
      * - `invalid_field_value` on `callToAction`: the button is not allowed for the objective in a dynamic creative ad set (subcode 1885396).
      * - `invalid_field_value` on `promotedObject.customEventType`: Meta does not offer this conversion event for the campaign's objective (subcode 2446814).
      * - `invalid_field_value`: the post or creative does not fit the objective of the campaign it belongs to; choose a different objective or goal, or another post or creative (subcode 1487891).
+     * - `invalid_field_value`: Meta does not support the file type of an image or video of the ad; send a URL that serves the media file itself in a standard image or video format (subcode 1487411).
      * - `meta_object_not_accessible`: Meta cannot load an object the request names (wrong ID, deleted, or no access); `platformError.message` names the ID (subcode 33, on ads routes only).
      *
      * **TikTok unpaid balance.** A TikTok create or boost refused because the advertiser has an outstanding payment or no valid payment method answers 422 `ad_account_payment_required` on `adAccountId`, with `details.hint` (settle the balance or add a payment method in TikTok Ads Manager). TikTok's own message stays in the message and in `platformError`.
