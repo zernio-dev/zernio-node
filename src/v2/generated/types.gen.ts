@@ -25180,7 +25180,9 @@ export type JobSucceededWebhook = {
     dataTruncated?: true;
 };
 
-export type FinishedJob = {
+export type FinishedJob = FinishedExternalPostsSyncJob | FinishedMediaPreparationJob | FinishedBroadcastRecipientImportJob | FinishedContactImportJob | FinishedCustomFieldDeleteJob | FinishedSequenceEnrollmentJob | FinishedAccountDisconnectJob | FinishedAccountProfileMoveJob | FinishedProfileDeleteJob | FinishedPostEditJob | FinishedPostUnpublishJob | FinishedQueueDeleteJob | FinishedQueueDeleteAllJob | FinishedAdCopyJob | FinishedAdSetCopyJob | FinishedCampaignCopyJob | FinishedCampaignStatusChangeJob | FinishedAdsSyncJob | FinishedPostBulkUploadJob | FinishedPostBulkDeleteJob | FinishedQueueReshuffleJob | FinishedYouTubeVideoEditJob | FinishedProductStateChangeJob | FinishedProductTagsChangeJob | FinishedCollectionProductsChangeJob | FinishedOrderEditJob | FinishedOrderCancelJob | FinishedMetricReportJob | FinishedAdCreateJob | FinishedAdBoostJob | FinishedAdMessagingJob | FinishedAdVideoUploadJob | FinishedCreatorAdsLaunchJob | FinishedTeamMemberRemovalJob | FinishedSupportRunJob | FinishedConversionAuditScanJob | FinishedAutomationApprovalJob | FinishedMentionsSyncJob | FinishedConversionsSendJob | FinishedNegativeKeywordsWriteJob | FinishedWonDealsBackfillJob | FinishedPostBulkValidationJob | FinishedManagedAdAccountStopDeliveryJob | FinishedManagedAdReviewRecheckJob | FinishedCommentAutomationRewindJob;
+
+export type FinishedExternalPostsSyncJob = {
     id: string;
     status: 'succeeded' | 'failed';
     progress: {
@@ -25211,7 +25213,9 @@ export type FinishedJob = {
     resultSummary: {
         [key: string]: boolean;
     } | null;
-} | {
+};
+
+export type FinishedMediaPreparationJob = {
     id: string;
     status: 'succeeded' | 'failed';
     progress: {
@@ -25238,7 +25242,9 @@ export type FinishedJob = {
     resultSummary: {
         [key: string]: boolean;
     } | null;
-} | {
+};
+
+export type FinishedBroadcastRecipientImportJob = {
     id: string;
     status: 'succeeded' | 'failed';
     progress: {
@@ -25261,7 +25267,9 @@ export type FinishedJob = {
     resultSummary: {
         [key: string]: boolean;
     } | null;
-} | {
+};
+
+export type FinishedContactImportJob = {
     id: string;
     status: 'succeeded' | 'failed';
     progress: {
@@ -25289,7 +25297,9 @@ export type FinishedJob = {
     resultSummary: {
         [key: string]: boolean;
     } | null;
-} | {
+};
+
+export type FinishedCustomFieldDeleteJob = {
     id: string;
     status: 'succeeded' | 'failed';
     progress: {
@@ -25312,7 +25322,9 @@ export type FinishedJob = {
     resultSummary: {
         [key: string]: boolean;
     } | null;
-} | {
+};
+
+export type FinishedSequenceEnrollmentJob = {
     id: string;
     status: 'succeeded' | 'failed';
     progress: {
@@ -25338,7 +25350,9 @@ export type FinishedJob = {
     resultSummary: {
         [key: string]: boolean;
     } | null;
-} | {
+};
+
+export type FinishedAccountDisconnectJob = {
     id: string;
     status: 'succeeded' | 'failed';
     progress: {
@@ -25369,7 +25383,9 @@ export type FinishedJob = {
     resultSummary: {
         [key: string]: boolean;
     } | null;
-} | {
+};
+
+export type FinishedAccountProfileMoveJob = {
     id: string;
     status: 'succeeded' | 'failed';
     progress: {
@@ -25396,7 +25412,9 @@ export type FinishedJob = {
     resultSummary: {
         [key: string]: boolean;
     } | null;
-} | {
+};
+
+export type FinishedProfileDeleteJob = {
     id: string;
     status: 'succeeded' | 'failed';
     progress: {
@@ -25419,7 +25437,9 @@ export type FinishedJob = {
     resultSummary: {
         [key: string]: boolean;
     } | null;
-} | {
+};
+
+export type FinishedPostEditJob = {
     id: string;
     status: 'succeeded' | 'failed';
     progress: {
@@ -25446,7 +25466,9 @@ export type FinishedJob = {
     resultSummary: {
         [key: string]: boolean;
     } | null;
-} | {
+};
+
+export type FinishedPostUnpublishJob = {
     id: string;
     status: 'succeeded' | 'failed';
     progress: {
@@ -25471,7 +25493,9 @@ export type FinishedJob = {
     resultSummary: {
         [key: string]: boolean;
     } | null;
-} | {
+};
+
+export type FinishedQueueDeleteJob = {
     id: string;
     status: 'succeeded' | 'failed';
     progress: {
@@ -25495,7 +25519,9 @@ export type FinishedJob = {
     resultSummary: {
         [key: string]: boolean;
     } | null;
-} | {
+};
+
+export type FinishedQueueDeleteAllJob = {
     id: string;
     status: 'succeeded' | 'failed';
     progress: {
@@ -25519,7 +25545,9 @@ export type FinishedJob = {
     resultSummary: {
         [key: string]: boolean;
     } | null;
-} | {
+};
+
+export type FinishedAdCopyJob = {
     id: string;
     status: 'succeeded' | 'failed';
     progress: {
@@ -25542,7 +25570,9 @@ export type FinishedJob = {
     resultSummary: {
         [key: string]: boolean;
     } | null;
-} | {
+};
+
+export type FinishedAdSetCopyJob = {
     id: string;
     status: 'succeeded' | 'failed';
     progress: {
@@ -25569,7 +25599,9 @@ export type FinishedJob = {
     resultSummary: {
         [key: string]: boolean;
     } | null;
-} | {
+};
+
+export type FinishedCampaignCopyJob = {
     id: string;
     status: 'succeeded' | 'failed';
     progress: {
@@ -25598,7 +25630,9 @@ export type FinishedJob = {
     resultSummary: {
         [key: string]: boolean;
     } | null;
-} | {
+};
+
+export type FinishedCampaignStatusChangeJob = {
     id: string;
     status: 'succeeded' | 'failed';
     progress: {
@@ -25636,7 +25670,9 @@ export type FinishedJob = {
     resultSummary: {
         [key: string]: boolean;
     } | null;
-} | {
+};
+
+export type FinishedAdsSyncJob = {
     id: string;
     status: 'succeeded' | 'failed';
     progress: {
@@ -25661,7 +25697,9 @@ export type FinishedJob = {
     resultSummary: {
         [key: string]: boolean;
     } | null;
-} | {
+};
+
+export type FinishedPostBulkUploadJob = {
     id: string;
     status: 'succeeded' | 'failed';
     progress: {
@@ -25691,7 +25729,9 @@ export type FinishedJob = {
     resultSummary: {
         [key: string]: boolean;
     } | null;
-} | {
+};
+
+export type FinishedPostBulkDeleteJob = {
     id: string;
     status: 'succeeded' | 'failed';
     progress: {
@@ -25715,7 +25755,9 @@ export type FinishedJob = {
     resultSummary: {
         [key: string]: boolean;
     } | null;
-} | {
+};
+
+export type FinishedQueueReshuffleJob = {
     id: string;
     status: 'succeeded' | 'failed';
     progress: {
@@ -25739,7 +25781,9 @@ export type FinishedJob = {
     resultSummary: {
         [key: string]: boolean;
     } | null;
-} | {
+};
+
+export type FinishedYouTubeVideoEditJob = {
     id: string;
     status: 'succeeded' | 'failed';
     progress: {
@@ -25763,7 +25807,9 @@ export type FinishedJob = {
     resultSummary: {
         [key: string]: boolean;
     } | null;
-} | {
+};
+
+export type FinishedProductStateChangeJob = {
     id: string;
     status: 'succeeded' | 'failed';
     progress: {
@@ -25789,7 +25835,9 @@ export type FinishedJob = {
     resultSummary: {
         [key: string]: boolean;
     } | null;
-} | {
+};
+
+export type FinishedProductTagsChangeJob = {
     id: string;
     status: 'succeeded' | 'failed';
     progress: {
@@ -25815,7 +25863,9 @@ export type FinishedJob = {
     resultSummary: {
         [key: string]: boolean;
     } | null;
-} | {
+};
+
+export type FinishedCollectionProductsChangeJob = {
     id: string;
     status: 'succeeded' | 'failed';
     progress: {
@@ -25849,7 +25899,9 @@ export type FinishedJob = {
     resultSummary: {
         [key: string]: boolean;
     } | null;
-} | {
+};
+
+export type FinishedOrderEditJob = {
     id: string;
     status: 'succeeded' | 'failed';
     progress: {
@@ -25891,7 +25943,9 @@ export type FinishedJob = {
     resultSummary: {
         [key: string]: boolean;
     } | null;
-} | {
+};
+
+export type FinishedOrderCancelJob = {
     id: string;
     status: 'succeeded' | 'failed';
     progress: {
@@ -25917,7 +25971,9 @@ export type FinishedJob = {
     resultSummary: {
         [key: string]: boolean;
     } | null;
-} | {
+};
+
+export type FinishedMetricReportJob = {
     id: string;
     status: 'succeeded' | 'failed';
     progress: {
@@ -25944,7 +26000,9 @@ export type FinishedJob = {
     resultSummary: {
         [key: string]: boolean;
     } | null;
-} | {
+};
+
+export type FinishedAdCreateJob = {
     id: string;
     status: 'succeeded' | 'failed';
     progress: {
@@ -26000,7 +26058,9 @@ export type FinishedJob = {
     resultSummary: {
         [key: string]: boolean;
     } | null;
-} | {
+};
+
+export type FinishedAdBoostJob = {
     id: string;
     status: 'succeeded' | 'failed';
     progress: {
@@ -26056,7 +26116,9 @@ export type FinishedJob = {
     resultSummary: {
         [key: string]: boolean;
     } | null;
-} | {
+};
+
+export type FinishedAdMessagingJob = {
     id: string;
     status: 'succeeded' | 'failed';
     progress: {
@@ -26112,7 +26174,9 @@ export type FinishedJob = {
     resultSummary: {
         [key: string]: boolean;
     } | null;
-} | {
+};
+
+export type FinishedAdVideoUploadJob = {
     id: string;
     status: 'succeeded' | 'failed';
     progress: {
@@ -26152,7 +26216,9 @@ export type FinishedJob = {
     resultSummary: {
         [key: string]: boolean;
     } | null;
-} | {
+};
+
+export type FinishedCreatorAdsLaunchJob = {
     id: string;
     status: 'succeeded' | 'failed';
     progress: {
@@ -26187,7 +26253,9 @@ export type FinishedJob = {
     resultSummary: {
         [key: string]: boolean;
     } | null;
-} | {
+};
+
+export type FinishedTeamMemberRemovalJob = {
     id: string;
     status: 'succeeded' | 'failed';
     progress: {
@@ -26212,7 +26280,9 @@ export type FinishedJob = {
     resultSummary: {
         [key: string]: boolean;
     } | null;
-} | {
+};
+
+export type FinishedSupportRunJob = {
     id: string;
     status: 'succeeded' | 'failed';
     progress: {
@@ -26235,7 +26305,9 @@ export type FinishedJob = {
     resultSummary: {
         [key: string]: boolean;
     } | null;
-} | {
+};
+
+export type FinishedConversionAuditScanJob = {
     id: string;
     status: 'succeeded' | 'failed';
     progress: {
@@ -26309,7 +26381,9 @@ export type FinishedJob = {
     resultSummary: {
         [key: string]: boolean;
     } | null;
-} | {
+};
+
+export type FinishedAutomationApprovalJob = {
     id: string;
     status: 'succeeded' | 'failed';
     progress: {
@@ -26343,7 +26417,9 @@ export type FinishedJob = {
     resultSummary: {
         [key: string]: boolean;
     } | null;
-} | {
+};
+
+export type FinishedMentionsSyncJob = {
     id: string;
     status: 'succeeded' | 'failed';
     progress: {
@@ -26369,7 +26445,9 @@ export type FinishedJob = {
     resultSummary: {
         [key: string]: boolean;
     } | null;
-} | {
+};
+
+export type FinishedConversionsSendJob = {
     id: string;
     status: 'succeeded' | 'failed';
     progress: {
@@ -26455,7 +26533,9 @@ export type FinishedJob = {
     resultSummary: {
         [key: string]: boolean;
     } | null;
-} | {
+};
+
+export type FinishedNegativeKeywordsWriteJob = {
     id: string;
     status: 'succeeded' | 'failed';
     progress: {
@@ -26487,7 +26567,9 @@ export type FinishedJob = {
     resultSummary: {
         [key: string]: boolean;
     } | null;
-} | {
+};
+
+export type FinishedWonDealsBackfillJob = {
     id: string;
     status: 'succeeded' | 'failed';
     progress: {
@@ -26526,7 +26608,9 @@ export type FinishedJob = {
     resultSummary: {
         [key: string]: boolean;
     } | null;
-} | {
+};
+
+export type FinishedPostBulkValidationJob = {
     id: string;
     status: 'succeeded' | 'failed';
     progress: {
@@ -26546,7 +26630,21 @@ export type FinishedJob = {
     resultSummary: {
         [key: string]: boolean;
     } | null;
-} | {
+};
+
+export type PostJobValidation = {
+    total: number;
+    valid: number;
+    invalid: number;
+    results: Array<{
+        rowIndex: number;
+        ok: boolean;
+        errors?: Array<string>;
+    }>;
+    warnings: Array<string>;
+};
+
+export type FinishedManagedAdAccountStopDeliveryJob = {
     id: string;
     status: 'succeeded' | 'failed';
     progress: {
@@ -26576,7 +26674,9 @@ export type FinishedJob = {
     resultSummary: {
         [key: string]: boolean;
     } | null;
-} | {
+};
+
+export type FinishedManagedAdReviewRecheckJob = {
     id: string;
     status: 'succeeded' | 'failed';
     progress: {
@@ -26602,7 +26702,9 @@ export type FinishedJob = {
     resultSummary: {
         [key: string]: boolean;
     } | null;
-} | {
+};
+
+export type FinishedCommentAutomationRewindJob = {
     id: string;
     status: 'succeeded' | 'failed';
     progress: {
@@ -26661,18 +26763,6 @@ export type FinishedJob = {
     resultSummary: {
         [key: string]: boolean;
     } | null;
-};
-
-export type PostJobValidation = {
-    total: number;
-    valid: number;
-    invalid: number;
-    results: Array<{
-        rowIndex: number;
-        ok: boolean;
-        errors?: Array<string>;
-    }>;
-    warnings: Array<string>;
 };
 
 export type JobFailedWebhook = {
