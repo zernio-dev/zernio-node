@@ -16810,6 +16810,10 @@ export type WhatsAppBusinessProfile = {
         username: string | null;
         status: string;
     };
+    /**
+     * On a change only, each starting with its code. `whatsapp_profile_read_failed`: the change was applied, but a read that follows it failed, and the reason follows the code. When the profile read failed, the profile fields are the ones you sent; when the username read failed, username is what Meta answered to the change; when the display name read failed, displayName is left out.
+     */
+    warnings?: Array<string>;
 };
 
 export type WhatsAppPricingAnalytics = {
@@ -16947,9 +16951,13 @@ export type PhoneNumber = {
         } | null;
     };
     /**
-     * The reviewer's last comment and the reason of a decline, for a number under regulatory review.
+     * Whether the carrier reviewer asked you for something, the reviewer's last comment and the reason of a decline, for a number under regulatory review.
      */
     regulatory: {
+        /**
+         * The carrier reviewer asked for a correction or more documents. While status is pending_regulatory the reviewer waits for your answer, and GET /phone-numbers/{phoneNumberId}/remediation says what to fix. It can stay true on a number declined or released after the request.
+         */
+        actionRequired: boolean;
         reviewComment: string | null;
         declineReason: string | null;
     };
@@ -102690,7 +102698,7 @@ export type GetWhatsAppBusinessProfileErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`, `whatsapp_username_transfer_required`, `whatsapp_username_unavailable`.
      */
     400: _Error;
     /**
@@ -102708,7 +102716,7 @@ export type GetWhatsAppBusinessProfileErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `insufficient_permissions`, `platform_api_error`, `whatsapp_username_ineligible`.
      */
     403: _Error;
     /**
@@ -102819,7 +102827,7 @@ export type UpdateWhatsAppBusinessProfileErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `unknown_field`, `whatsapp_username_transfer_required`, `whatsapp_username_unavailable`.
      */
     400: _Error;
     /**
@@ -102837,7 +102845,7 @@ export type UpdateWhatsAppBusinessProfileErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `insufficient_permissions`, `platform_api_error`, `whatsapp_username_ineligible`.
      */
     403: _Error;
     /**
@@ -146531,11 +146539,11 @@ export type GetUsageSpendData = {
          */
         period?: 'current' | 'previous';
         /**
-         * With toDate, instead of period. Spend is billed per UTC day, so send a UTC midnight.
+         * First UTC day, YYYY-MM-DD, inclusive. With toDate, instead of period.
          */
         fromDate?: string;
         /**
-         * Exclusive. At least 1 and at most 367 days after fromDate.
+         * Last UTC day, YYYY-MM-DD, inclusive. On or after fromDate, at most 366 days after it.
          */
         toDate?: string;
         /**
