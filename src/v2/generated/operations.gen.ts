@@ -1119,6 +1119,7 @@ export const operations = {
   getPost: { method: 'GET', path: '/posts/{postId}' },
   updatePost: { method: 'PATCH', path: '/posts/{postId}' },
   deletePost: { method: 'DELETE', path: '/posts/{postId}' },
+  hidePost: { method: 'POST', path: '/posts/{postId}/hide' },
   createPostEdit: { method: 'POST', path: '/posts/{postId}/edits', idempotencyRequired: true, job: true },
   createPostPin: { method: 'POST', path: '/posts/{postId}/pin' },
   deletePostPin: { method: 'DELETE', path: '/posts/{postId}/pin' },

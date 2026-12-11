@@ -289,6 +289,7 @@ export function createNamespaces(transport: Transport<OperationId>) {
       getPost: (options: OperationInput<T.GetPostData>) => transport.send<T.GetPostResponse>('getPost', options),
       updatePost: (options: OperationInput<T.UpdatePostData>) => transport.send<T.UpdatePostResponse>('updatePost', options),
       deletePost: (options: OperationInput<T.DeletePostData>) => transport.send<T.DeletePostResponse>('deletePost', options),
+      hidePost: (options: OperationInput<T.HidePostData>) => transport.send<T.HidePostResponse>('hidePost', options),
       createPostEdit: (options: OperationInput<T.CreatePostEditData>) => transport.send<T.CreatePostEditResponse>('createPostEdit', options),
       createPostPin: (options: OperationInput<T.CreatePostPinData>) => transport.send<T.CreatePostPinResponse>('createPostPin', options),
       deletePostPin: (options: OperationInput<T.DeletePostPinData>) => transport.send<T.DeletePostPinResponse>('deletePostPin', options),
