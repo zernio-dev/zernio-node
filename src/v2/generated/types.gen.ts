@@ -43527,7 +43527,7 @@ export type GetProfileLookupData = {
          */
         url?: string;
         /**
-         * LinkedIn, a person only: the name to show in the mention instead of the one LinkedIn gives.
+         * LinkedIn, a person only: the name to show in the mention instead of the one LinkedIn gives. Empty or blank counts as absent.
          */
         displayName?: string;
         /**
