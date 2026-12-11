@@ -88596,11 +88596,11 @@ export type GetPostMetricsData = {
          */
         profileId?: string;
         /**
-         * Comma-separated metric names from the catalog. Defaults to every metric.
+         * Comma-separated metric names from the catalog. Defaults to every metric. Names: impressions, reach, likes, comments, shares, saves, clicks, views, engagement, engagementRate, follows, profileViews, websiteClicks, sends, replays, reposts, averageWatchTime, totalWatchTime, skipRate, completionRate, viewsIncludingPaid, likesIncludingPaid, commentsIncludingPaid, authenticityScore.
          */
         metrics?: string;
         /**
-         * Comma-separated groupings from the catalog, at most 2.
+         * Comma-separated groupings from the catalog, at most 2. Values: post, dayOfWeek, hour, postAge, format.
          */
         groupBy?: string;
         /**
@@ -88624,11 +88624,11 @@ export type GetPostMetricsData = {
          */
         origin?: 'all' | 'zernio' | 'external';
         /**
-         * A sort from the catalog, such as published-desc or likes-desc.
+         * A sort from the catalog, such as published-desc or likes-desc. Values: published-desc, published-asc, impressions-desc, reach-desc, likes-desc, comments-desc, shares-desc, saves-desc, clicks-desc, views-desc, engagement-desc, follows-desc, profileViews-desc, websiteClicks-desc, reposts-desc, averageWatchTime-desc, totalWatchTime-desc, skipRate-desc, completionRate-desc.
          */
         sort?: string;
         /**
-         * Comma-separated includes from the catalog.
+         * Comma-separated includes from the catalog. Values: post: Content, media and publishing details of each post. total: Number of posts the list holds, counted on the first page and carried in the cursor. Ranges of up to 92 days. authenticity: The stored authenticity score of each post with its confidence, reasons, model version, sample count and when it was computed; null until the post has been scored. samples: The raw readings behind each post, one per analytics sync, oldest first: the newest 500 per post, narrowed by fromDate and toDate on the sync time. Posts read by postId or platformPostId, up to 10, with granularity=total and no groupBy. impressionSources (tiktok): Where views came from, in percent. audienceTypes (tiktok): Viewer types, in percent. audienceCountries (tiktok): Viewer countries, in percent. retentionCurve (tiktok, facebook): Share of viewers still watching at each second.
          */
         include?: string;
         /**
@@ -88782,11 +88782,11 @@ export type GetAccountMetricsData = {
          */
         profileId?: string;
         /**
-         * Comma-separated metric names from the catalog. Defaults to every metric.
+         * Comma-separated metric names from the catalog. Defaults to every metric. Names: followers, followersGrowth, followersGrowthPercent, following, mediaCount, videoCount, tweetCount, postsCount, listedCount, pinCount, boardCount, monthlyViews, channelViews, profileLikes, impressions, reach, likes, comments, shares, saves, clicks, views, engagement, engagementRate, postCount.
          */
         metrics?: string;
         /**
-         * Comma-separated groupings from the catalog, at most 2.
+         * Comma-separated groupings from the catalog, at most 2. Values: account, platform, none.
          */
         groupBy?: string;
         /**
@@ -89150,11 +89150,11 @@ export type GetInboxMetricsData = {
          */
         profileId?: string;
         /**
-         * Comma-separated metric names from the catalog. Defaults to the counts; response times only when named.
+         * Comma-separated metric names from the catalog. Defaults to the counts; response times only when named. Names: received, sent, messages, read, failed, conversations, replied, responseTimeMedian, responseTimeP90, responseTimeP99, responseTimeMean, responseTimeMin, responseTimeMax.
          */
         metrics?: string;
         /**
-         * Comma-separated groupings from the catalog, at most 2.
+         * Comma-separated groupings from the catalog, at most 2. Values: account, conversation, platform, source, hourOfWeek, responseTimeBucket.
          */
         groupBy?: string;
         /**
@@ -89178,11 +89178,11 @@ export type GetInboxMetricsData = {
          */
         granularity?: 'total' | 'day' | 'week';
         /**
-         * A sort from the catalog, such as messages-desc. With granularity=total.
+         * A sort from the catalog, such as messages-desc. With granularity=total. Values: received-desc, sent-desc, messages-desc, read-desc, failed-desc, conversations-desc, lastMessage-desc, lastMessage-asc, firstMessage-desc, firstMessage-asc, received-asc, sent-asc, messages-asc, read-asc, failed-asc.
          */
         sort?: string;
         /**
-         * Comma-separated includes from the catalog.
+         * Comma-separated includes from the catalog. Values: account: Username and display name of each account, with groupBy=account. conversation: Participant name, username and picture, and the last message of each conversation, with groupBy=conversation or conversationId. total: With groupBy=conversation: conversations the list holds, counted on the first page and carried in the cursor, up to 100,000 (meta.totalIsCapped beyond).
          */
         include?: string;
         /**
