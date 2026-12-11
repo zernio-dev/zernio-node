@@ -38235,7 +38235,78 @@ export type CreateConnectionData = {
         apiKey: string;
         name?: string;
     } | {
-        platform: 'tiktok' | 'youtube' | 'twitter' | 'threads' | 'linkedin' | 'snapchat' | 'pinterest' | 'discord';
+        platform: 'tiktok' | 'youtube' | 'twitter' | 'threads' | 'linkedin' | 'snapchat' | 'pinterest';
+        profileId: string;
+        reconnectAccountId?: string;
+        /**
+         * Where the user lands after the platform login, with `connected`, `accountId` and `username`, or `error` and `error_message`, added to it.
+         */
+        redirectUrl: string;
+        /**
+         * The areas to ask for. Required for google and microsoft; leave it out elsewhere to ask for every permission.
+         */
+        scopes?: Array<'posting' | 'analytics' | 'comments' | 'messaging' | 'comments_read' | 'messaging_read' | 'ads' | 'ads_read' | 'email' | 'shared_mailboxes' | 'calendar' | 'files' | 'contacts' | 'directory'>;
+        /**
+         * One of your own OAuth apps for this platform. The login runs on it, under your brand, with the scope areas the app enables, and the account keeps using it. Not for ads, Instagram through Facebook Login or WhatsApp by login.
+         */
+        oauthAppId?: string;
+        /**
+         * When the login can reach several Pages, organizations, locations, boards, channels, numbers, properties, sites or profiles, Zernio shows its own picker to the user instead of sending them to redirectUrl with connection_status=awaiting_selection. After the pick the user lands on redirectUrl with connectionId, connection_status=connected, connected and accountId. Defaults to false: you show the options yourself and call POST /v2/connections/{connectionId}/complete.
+         */
+        hostedSelection?: boolean;
+        /**
+         * The platform user id the login must land on, such as the platformUserId of an account you already have. Any other account fails the connection with `account_mismatch` and connects nothing. TikTok ids belong to the app that made the login, so an id from your own TikTok app never matches: use expectedUsername there. Not checked on a login that ends in a selection, except the accounts you pick after an Instagram Facebook Login.
+         */
+        expectedPlatformUserId?: string;
+        /**
+         * The username the login must land on, in any case, with or without @. Checked where expectedPlatformUserId is; with both, both must match.
+         */
+        expectedUsername?: string;
+        /**
+         * true shows a Zernio welcome screen with your brand before the platform login; false skips it even when the workspace shows it by default. Defaults to the workspace setting.
+         */
+        welcome?: boolean;
+        /**
+         * The brand the welcome screen shows, instead of the one saved in the workspace settings. 1 to 60 characters, trimmed. 400 when the connection opens without the welcome screen.
+         */
+        brandName?: string;
+        /**
+         * The main colour of the welcome screen, as #RRGGBB, instead of the saved one; a primaryColor inside welcomeTheme wins over it. 400 when the connection opens without the welcome screen.
+         */
+        primaryColor?: string;
+        /**
+         * An https URL of the logo the welcome screen shows, instead of the saved one. 400 when the connection opens without the welcome screen.
+         */
+        logoUrl?: string;
+        /**
+         * The copy, colours, font and links of the welcome screen, over the saved theme field by field. Write the copy fields in the language of the account owner; they accept the placeholders {brand} and {platform}. successHeading, successBody, errorHeading and errorBody have no effect here: they belong to the Zernio result screen, and this login ends on your redirectUrl. 400 when the connection opens without the welcome screen.
+         */
+        welcomeTheme?: {
+            heading?: string;
+            trustLine?: string;
+            consentLine?: string;
+            statusLine?: string;
+            buttonLabel?: string;
+            successHeading?: string;
+            successBody?: string;
+            errorHeading?: string;
+            errorBody?: string;
+            primaryColor?: string;
+            accentColor?: string;
+            pageColor?: string;
+            cardColor?: string;
+            textColor?: string;
+            cornerRadius?: number;
+            font?: 'sans' | 'serif' | 'mono';
+            bannerStyle?: 'waves' | 'solid' | 'plain' | 'halftone';
+            trustLineIcon?: 'shield' | 'lock' | 'link' | 'check' | 'user' | 'sparkles' | 'none';
+            consentLineIcon?: 'shield' | 'lock' | 'link' | 'check' | 'user' | 'sparkles' | 'none';
+            hide?: Array<'heading' | 'trustLine' | 'consentLine' | 'statusLine' | 'successBody' | 'errorBody'>;
+            termsUrl?: string;
+            privacyUrl?: string;
+        };
+    } | {
+        platform: 'discord';
         profileId: string;
         reconnectAccountId?: string;
         /**
@@ -38275,6 +38346,57 @@ export type CreateConnectionData = {
          */
         hostedSelection?: boolean;
         /**
+         * The platform user id the login must land on, such as the platformUserId of an account you already have. Any other account fails the connection with `account_mismatch` and connects nothing. TikTok ids belong to the app that made the login, so an id from your own TikTok app never matches: use expectedUsername there. Not checked on a login that ends in a selection, except the accounts you pick after an Instagram Facebook Login.
+         */
+        expectedPlatformUserId?: string;
+        /**
+         * The username the login must land on, in any case, with or without @. Checked where expectedPlatformUserId is; with both, both must match.
+         */
+        expectedUsername?: string;
+        /**
+         * true shows a Zernio welcome screen with your brand before the platform login; false skips it even when the workspace shows it by default. Defaults to the workspace setting.
+         */
+        welcome?: boolean;
+        /**
+         * The brand the welcome screen shows, instead of the one saved in the workspace settings. 1 to 60 characters, trimmed. 400 when the connection opens without the welcome screen.
+         */
+        brandName?: string;
+        /**
+         * The main colour of the welcome screen, as #RRGGBB, instead of the saved one; a primaryColor inside welcomeTheme wins over it. 400 when the connection opens without the welcome screen.
+         */
+        primaryColor?: string;
+        /**
+         * An https URL of the logo the welcome screen shows, instead of the saved one. 400 when the connection opens without the welcome screen.
+         */
+        logoUrl?: string;
+        /**
+         * The copy, colours, font and links of the welcome screen, over the saved theme field by field. Write the copy fields in the language of the account owner; they accept the placeholders {brand} and {platform}. successHeading, successBody, errorHeading and errorBody have no effect here: they belong to the Zernio result screen, and this login ends on your redirectUrl. 400 when the connection opens without the welcome screen.
+         */
+        welcomeTheme?: {
+            heading?: string;
+            trustLine?: string;
+            consentLine?: string;
+            statusLine?: string;
+            buttonLabel?: string;
+            successHeading?: string;
+            successBody?: string;
+            errorHeading?: string;
+            errorBody?: string;
+            primaryColor?: string;
+            accentColor?: string;
+            pageColor?: string;
+            cardColor?: string;
+            textColor?: string;
+            cornerRadius?: number;
+            font?: 'sans' | 'serif' | 'mono';
+            bannerStyle?: 'waves' | 'solid' | 'plain' | 'halftone';
+            trustLineIcon?: 'shield' | 'lock' | 'link' | 'check' | 'user' | 'sparkles' | 'none';
+            consentLineIcon?: 'shield' | 'lock' | 'link' | 'check' | 'user' | 'sparkles' | 'none';
+            hide?: Array<'heading' | 'trustLine' | 'consentLine' | 'statusLine' | 'successBody' | 'errorBody'>;
+            termsUrl?: string;
+            privacyUrl?: string;
+        };
+        /**
          * Google Business only: a Google Business account of the team whose Google login manages the location. The new account is connected at once from that login, with no redirect.
          */
         fromAccountId?: string;
@@ -38307,6 +38429,57 @@ export type CreateConnectionData = {
          */
         hostedSelection?: boolean;
         /**
+         * The platform user id the login must land on, such as the platformUserId of an account you already have. Any other account fails the connection with `account_mismatch` and connects nothing. TikTok ids belong to the app that made the login, so an id from your own TikTok app never matches: use expectedUsername there. Not checked on a login that ends in a selection, except the accounts you pick after an Instagram Facebook Login.
+         */
+        expectedPlatformUserId?: string;
+        /**
+         * The username the login must land on, in any case, with or without @. Checked where expectedPlatformUserId is; with both, both must match.
+         */
+        expectedUsername?: string;
+        /**
+         * true shows a Zernio welcome screen with your brand before the platform login; false skips it even when the workspace shows it by default. Defaults to the workspace setting.
+         */
+        welcome?: boolean;
+        /**
+         * The brand the welcome screen shows, instead of the one saved in the workspace settings. 1 to 60 characters, trimmed. 400 when the connection opens without the welcome screen.
+         */
+        brandName?: string;
+        /**
+         * The main colour of the welcome screen, as #RRGGBB, instead of the saved one; a primaryColor inside welcomeTheme wins over it. 400 when the connection opens without the welcome screen.
+         */
+        primaryColor?: string;
+        /**
+         * An https URL of the logo the welcome screen shows, instead of the saved one. 400 when the connection opens without the welcome screen.
+         */
+        logoUrl?: string;
+        /**
+         * The copy, colours, font and links of the welcome screen, over the saved theme field by field. Write the copy fields in the language of the account owner; they accept the placeholders {brand} and {platform}. successHeading, successBody, errorHeading and errorBody have no effect here: they belong to the Zernio result screen, and this login ends on your redirectUrl. 400 when the connection opens without the welcome screen.
+         */
+        welcomeTheme?: {
+            heading?: string;
+            trustLine?: string;
+            consentLine?: string;
+            statusLine?: string;
+            buttonLabel?: string;
+            successHeading?: string;
+            successBody?: string;
+            errorHeading?: string;
+            errorBody?: string;
+            primaryColor?: string;
+            accentColor?: string;
+            pageColor?: string;
+            cardColor?: string;
+            textColor?: string;
+            cornerRadius?: number;
+            font?: 'sans' | 'serif' | 'mono';
+            bannerStyle?: 'waves' | 'solid' | 'plain' | 'halftone';
+            trustLineIcon?: 'shield' | 'lock' | 'link' | 'check' | 'user' | 'sparkles' | 'none';
+            consentLineIcon?: 'shield' | 'lock' | 'link' | 'check' | 'user' | 'sparkles' | 'none';
+            hide?: Array<'heading' | 'trustLine' | 'consentLine' | 'statusLine' | 'successBody' | 'errorBody'>;
+            termsUrl?: string;
+            privacyUrl?: string;
+        };
+        /**
          * Facebook only: a Facebook account of the team whose Facebook login manages the Page. The Page connects at once as its own account from that login, with no redirect, and the source account keeps its own Page.
          */
         fromAccountId?: string;
@@ -38334,6 +38507,57 @@ export type CreateConnectionData = {
          * When the login can reach several Pages, organizations, locations, boards, channels, numbers, properties, sites or profiles, Zernio shows its own picker to the user instead of sending them to redirectUrl with connection_status=awaiting_selection. After the pick the user lands on redirectUrl with connectionId, connection_status=connected, connected and accountId. Defaults to false: you show the options yourself and call POST /v2/connections/{connectionId}/complete.
          */
         hostedSelection?: boolean;
+        /**
+         * The platform user id the login must land on, such as the platformUserId of an account you already have. Any other account fails the connection with `account_mismatch` and connects nothing. TikTok ids belong to the app that made the login, so an id from your own TikTok app never matches: use expectedUsername there. Not checked on a login that ends in a selection, except the accounts you pick after an Instagram Facebook Login.
+         */
+        expectedPlatformUserId?: string;
+        /**
+         * The username the login must land on, in any case, with or without @. Checked where expectedPlatformUserId is; with both, both must match.
+         */
+        expectedUsername?: string;
+        /**
+         * true shows a Zernio welcome screen with your brand before the platform login; false skips it even when the workspace shows it by default. Defaults to the workspace setting.
+         */
+        welcome?: boolean;
+        /**
+         * The brand the welcome screen shows, instead of the one saved in the workspace settings. 1 to 60 characters, trimmed. 400 when the connection opens without the welcome screen.
+         */
+        brandName?: string;
+        /**
+         * The main colour of the welcome screen, as #RRGGBB, instead of the saved one; a primaryColor inside welcomeTheme wins over it. 400 when the connection opens without the welcome screen.
+         */
+        primaryColor?: string;
+        /**
+         * An https URL of the logo the welcome screen shows, instead of the saved one. 400 when the connection opens without the welcome screen.
+         */
+        logoUrl?: string;
+        /**
+         * The copy, colours, font and links of the welcome screen, over the saved theme field by field. Write the copy fields in the language of the account owner; they accept the placeholders {brand} and {platform}. successHeading, successBody, errorHeading and errorBody have no effect here: they belong to the Zernio result screen, and this login ends on your redirectUrl. 400 when the connection opens without the welcome screen.
+         */
+        welcomeTheme?: {
+            heading?: string;
+            trustLine?: string;
+            consentLine?: string;
+            statusLine?: string;
+            buttonLabel?: string;
+            successHeading?: string;
+            successBody?: string;
+            errorHeading?: string;
+            errorBody?: string;
+            primaryColor?: string;
+            accentColor?: string;
+            pageColor?: string;
+            cardColor?: string;
+            textColor?: string;
+            cornerRadius?: number;
+            font?: 'sans' | 'serif' | 'mono';
+            bannerStyle?: 'waves' | 'solid' | 'plain' | 'halftone';
+            trustLineIcon?: 'shield' | 'lock' | 'link' | 'check' | 'user' | 'sparkles' | 'none';
+            consentLineIcon?: 'shield' | 'lock' | 'link' | 'check' | 'user' | 'sparkles' | 'none';
+            hide?: Array<'heading' | 'trustLine' | 'consentLine' | 'statusLine' | 'successBody' | 'errorBody'>;
+            termsUrl?: string;
+            privacyUrl?: string;
+        };
         /**
          * Google and Microsoft only: an active organization connection of the team on this profile and platform. The mailbox connects at once from the admin's grant, with no login.
          */
@@ -38384,17 +38608,52 @@ export type CreateConnectionData = {
          */
         signup?: 'hosted';
         /**
-         * With signup hosted: your product name, shown in place of Zernio in the page title and its back button. 1 to 60 characters, trimmed. The page keeps a Zernio mark.
-         */
-        brandName?: string;
-        /**
-         * With signup hosted: the hex colour (#RRGGBB) of the page's primary button and step accents.
-         */
-        primaryColor?: string;
-        /**
          * With signup hosted: the language of the page and its follow-along guide. Defaults to en; the explainer videos stay in English.
          */
         language?: 'en' | 'es' | 'pt-BR';
+        /**
+         * true shows a Zernio welcome screen with your brand before the platform login; false skips it even when the workspace shows it by default. Defaults to the workspace setting.
+         */
+        welcome?: boolean;
+        /**
+         * The brand shown on the welcome screen or, with signup hosted, in the title and back button of the signup page. 1 to 60 characters, trimmed. 400 when the connection opens neither.
+         */
+        brandName?: string;
+        /**
+         * The main colour, as #RRGGBB, of the welcome screen or, with signup hosted, of the signup page. 400 when the connection opens neither.
+         */
+        primaryColor?: string;
+        /**
+         * An https URL of the logo the welcome screen shows, instead of the saved one. 400 when the connection opens without the welcome screen.
+         */
+        logoUrl?: string;
+        /**
+         * The copy, colours, font and links of the welcome screen, over the saved theme field by field. Write the copy fields in the language of the account owner; they accept the placeholders {brand} and {platform}. successHeading, successBody, errorHeading and errorBody have no effect here: they belong to the Zernio result screen, and this login ends on your redirectUrl. 400 when the connection opens without the welcome screen.
+         */
+        welcomeTheme?: {
+            heading?: string;
+            trustLine?: string;
+            consentLine?: string;
+            statusLine?: string;
+            buttonLabel?: string;
+            successHeading?: string;
+            successBody?: string;
+            errorHeading?: string;
+            errorBody?: string;
+            primaryColor?: string;
+            accentColor?: string;
+            pageColor?: string;
+            cardColor?: string;
+            textColor?: string;
+            cornerRadius?: number;
+            font?: 'sans' | 'serif' | 'mono';
+            bannerStyle?: 'waves' | 'solid' | 'plain' | 'halftone';
+            trustLineIcon?: 'shield' | 'lock' | 'link' | 'check' | 'user' | 'sparkles' | 'none';
+            consentLineIcon?: 'shield' | 'lock' | 'link' | 'check' | 'user' | 'sparkles' | 'none';
+            hide?: Array<'heading' | 'trustLine' | 'consentLine' | 'statusLine' | 'successBody' | 'errorBody'>;
+            termsUrl?: string;
+            privacyUrl?: string;
+        };
     } | {
         platform: 'instagram';
         profileId: string;
@@ -38416,9 +38675,64 @@ export type CreateConnectionData = {
          */
         hostedSelection?: boolean;
         /**
+         * The platform user id the login must land on, such as the platformUserId of an account you already have. Any other account fails the connection with `account_mismatch` and connects nothing. TikTok ids belong to the app that made the login, so an id from your own TikTok app never matches: use expectedUsername there. Not checked on a login that ends in a selection, except the accounts you pick after an Instagram Facebook Login.
+         */
+        expectedPlatformUserId?: string;
+        /**
+         * The username the login must land on, in any case, with or without @. Checked where expectedPlatformUserId is; with both, both must match.
+         */
+        expectedUsername?: string;
+        /**
+         * true shows a Zernio welcome screen with your brand before the platform login; false skips it even when the workspace shows it by default. Defaults to the workspace setting.
+         */
+        welcome?: boolean;
+        /**
+         * The brand the welcome screen shows, instead of the one saved in the workspace settings. 1 to 60 characters, trimmed. 400 when the connection opens without the welcome screen.
+         */
+        brandName?: string;
+        /**
+         * The main colour of the welcome screen, as #RRGGBB, instead of the saved one; a primaryColor inside welcomeTheme wins over it. 400 when the connection opens without the welcome screen.
+         */
+        primaryColor?: string;
+        /**
+         * An https URL of the logo the welcome screen shows, instead of the saved one. 400 when the connection opens without the welcome screen.
+         */
+        logoUrl?: string;
+        /**
+         * The copy, colours, font and links of the welcome screen, over the saved theme field by field. Write the copy fields in the language of the account owner; they accept the placeholders {brand} and {platform}. successHeading, successBody, errorHeading and errorBody have no effect here: they belong to the Zernio result screen, and this login ends on your redirectUrl. 400 when the connection opens without the welcome screen.
+         */
+        welcomeTheme?: {
+            heading?: string;
+            trustLine?: string;
+            consentLine?: string;
+            statusLine?: string;
+            buttonLabel?: string;
+            successHeading?: string;
+            successBody?: string;
+            errorHeading?: string;
+            errorBody?: string;
+            primaryColor?: string;
+            accentColor?: string;
+            pageColor?: string;
+            cardColor?: string;
+            textColor?: string;
+            cornerRadius?: number;
+            font?: 'sans' | 'serif' | 'mono';
+            bannerStyle?: 'waves' | 'solid' | 'plain' | 'halftone';
+            trustLineIcon?: 'shield' | 'lock' | 'link' | 'check' | 'user' | 'sparkles' | 'none';
+            consentLineIcon?: 'shield' | 'lock' | 'link' | 'check' | 'user' | 'sparkles' | 'none';
+            hide?: Array<'heading' | 'trustLine' | 'consentLine' | 'statusLine' | 'successBody' | 'errorBody'>;
+            termsUrl?: string;
+            privacyUrl?: string;
+        };
+        /**
          * Instagram only: facebook_login opens the Facebook login and ends awaiting_selection with the Instagram professional accounts linked to its Pages, to complete with the ones picked. Defaults to instagram_login. An account connected through Facebook Login reconnects with facebook_login.
          */
         loginMethod?: 'instagram_login' | 'facebook_login';
+        /**
+         * Instagram Login only: true makes Instagram ask for a username and password instead of continuing as the account already signed in on the browser, to connect a second account. Defaults to false.
+         */
+        forceReauth?: boolean;
     } | {
         platform: 'slack';
         profileId: string;
@@ -38467,6 +38781,49 @@ export type CreateConnectionData = {
          * When the login can reach several Pages, organizations, locations, boards, channels, numbers, properties, sites or profiles, Zernio shows its own picker to the user instead of sending them to redirectUrl with connection_status=awaiting_selection. After the pick the user lands on redirectUrl with connectionId, connection_status=connected, connected and accountId. Defaults to false: you show the options yourself and call POST /v2/connections/{connectionId}/complete.
          */
         hostedSelection?: boolean;
+        /**
+         * true shows a Zernio welcome screen with your brand before the platform login; false skips it even when the workspace shows it by default. Defaults to the workspace setting.
+         */
+        welcome?: boolean;
+        /**
+         * The brand the welcome screen shows, instead of the one saved in the workspace settings. 1 to 60 characters, trimmed. 400 when the connection opens without the welcome screen.
+         */
+        brandName?: string;
+        /**
+         * The main colour of the welcome screen, as #RRGGBB, instead of the saved one; a primaryColor inside welcomeTheme wins over it. 400 when the connection opens without the welcome screen.
+         */
+        primaryColor?: string;
+        /**
+         * An https URL of the logo the welcome screen shows, instead of the saved one. 400 when the connection opens without the welcome screen.
+         */
+        logoUrl?: string;
+        /**
+         * The copy, colours, font and links of the welcome screen, over the saved theme field by field. Write the copy fields in the language of the account owner; they accept the placeholders {brand} and {platform}. successHeading, successBody, errorHeading and errorBody have no effect here: they belong to the Zernio result screen, and this login ends on your redirectUrl. 400 when the connection opens without the welcome screen.
+         */
+        welcomeTheme?: {
+            heading?: string;
+            trustLine?: string;
+            consentLine?: string;
+            statusLine?: string;
+            buttonLabel?: string;
+            successHeading?: string;
+            successBody?: string;
+            errorHeading?: string;
+            errorBody?: string;
+            primaryColor?: string;
+            accentColor?: string;
+            pageColor?: string;
+            cardColor?: string;
+            textColor?: string;
+            cornerRadius?: number;
+            font?: 'sans' | 'serif' | 'mono';
+            bannerStyle?: 'waves' | 'solid' | 'plain' | 'halftone';
+            trustLineIcon?: 'shield' | 'lock' | 'link' | 'check' | 'user' | 'sparkles' | 'none';
+            consentLineIcon?: 'shield' | 'lock' | 'link' | 'check' | 'user' | 'sparkles' | 'none';
+            hide?: Array<'heading' | 'trustLine' | 'consentLine' | 'statusLine' | 'successBody' | 'errorBody'>;
+            termsUrl?: string;
+            privacyUrl?: string;
+        };
     } | {
         platform: 'wordpress';
         profileId: string;
