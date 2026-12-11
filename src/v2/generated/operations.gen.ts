@@ -954,6 +954,7 @@ export const operations = {
   listCrmOwners: { method: 'GET', path: '/crms/{accountId}/owners', cursor: 'query' },
   listConversations: { method: 'GET', path: '/conversations', cursor: 'query' },
   searchConversations: { method: 'GET', path: '/conversations/search', cursor: 'query' },
+  purgeConversations: { method: 'POST', path: '/conversations/purge', idempotencyRequired: true },
   getConversation: { method: 'GET', path: '/conversations/{conversationId}' },
   updateConversation: { method: 'PATCH', path: '/conversations/{conversationId}' },
   deleteConversation: { method: 'DELETE', path: '/conversations/{conversationId}' },

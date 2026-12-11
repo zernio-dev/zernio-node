@@ -83358,6 +83358,10 @@ export type UpdateCommentAutomationResponse = ({
         trigger?: 'comment' | 'live_comment' | 'story_reply' | 'story_mention';
         accountId?: string;
         platformPostId?: string;
+        /**
+         * ad: platformPostId is the Meta ad id the automation answers every post of.
+         */
+        targetType?: 'post' | 'ad';
         keywords?: Array<(string)>;
         /**
          * How a keyword is compared with the comment. 'contains' (default) matches anywhere, even inside another word (keyword 'app' fires on 'happy'). 'word' matches the keyword only as a standalone word. 'exact' requires the whole comment to be exactly the keyword.
