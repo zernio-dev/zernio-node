@@ -15222,6 +15222,32 @@ export type AutomationAlert = {
     resolvedReason: string | null;
 };
 
+export type AutomationSettings = {
+    commentLinkTrackingEnabled: boolean;
+};
+
+export type AiProviders = {
+    /**
+     * Each supported provider and whether a key is stored for it. Keys are never returned.
+     */
+    providers: {
+        [key: string]: boolean;
+    };
+    /**
+     * In a workspace, whether a member without a key of their own runs on the workspace's key. Null outside a workspace.
+     */
+    workspaceFallback: boolean | null;
+    /**
+     * In a workspace, whether the caller may change the workspace's keys. Null outside a workspace.
+     */
+    canManage: boolean | null;
+};
+
+export type AiProviderKey = {
+    provider: string;
+    configured: boolean;
+};
+
 export type AutomationCatalog = {
     schema: unknown;
     triggers: Array<unknown>;
@@ -23549,6 +23575,107 @@ export type MessageUsage = {
     }>;
 };
 
+export type BillingAddOns = {
+    plan: {
+        name: string;
+        billingPeriod: string;
+        quantity: number;
+    };
+    isAppSumoUser: boolean;
+    appSumoTier: string | null;
+    canAddToSubscription: boolean;
+    analytics: {
+        hasAccess: boolean;
+        /**
+         * Why there is no access: free_plan, no_<add-on> or appsumo_no_<add-on>. Null with access.
+         */
+        reason: string | null;
+        trialAvailable: boolean;
+        /**
+         * False without access. With access, true in a workspace whose billing account is not the caller's own and, outside a workspace, for any invited team member.
+         */
+        inheritedFromRootUser: boolean;
+        /**
+         * Monthly price of one unit of the add-on on the plan.
+         */
+        price: Money;
+        priceId: string | null;
+        /**
+         * On a yearly plan, the monthly plan price for comparison. Null otherwise.
+         */
+        monthlyPrice: Money | null;
+        /**
+         * The add-on subscription when it is paid by subscription. Null otherwise.
+         */
+        subscription: {
+            subscriptionId: string | null;
+            priceId: string | null;
+            cancelAtPeriodEnd: boolean | null;
+            cancelAt: string | null;
+        } | null;
+    };
+    inbox: {
+        hasAccess: boolean;
+        /**
+         * Why there is no access: free_plan, no_<add-on> or appsumo_no_<add-on>. Null with access.
+         */
+        reason: string | null;
+        trialAvailable: boolean;
+        /**
+         * False without access. With access, true in a workspace whose billing account is not the caller's own and, outside a workspace, for any invited team member.
+         */
+        inheritedFromRootUser: boolean;
+        /**
+         * Monthly price of one unit of the add-on on the plan.
+         */
+        price: Money;
+        priceId: string | null;
+        /**
+         * On a yearly plan, the monthly plan price for comparison. Null otherwise.
+         */
+        monthlyPrice: Money | null;
+        /**
+         * The add-on subscription when it is paid by subscription. Null otherwise.
+         */
+        subscription: {
+            subscriptionId: string | null;
+            priceId: string | null;
+            cancelAtPeriodEnd: boolean | null;
+            cancelAt: string | null;
+        } | null;
+    };
+    ads: {
+        hasAccess: boolean;
+        /**
+         * Why there is no access: free_plan, no_<add-on> or appsumo_no_<add-on>. Null with access.
+         */
+        reason: string | null;
+        trialAvailable: boolean;
+        /**
+         * False without access. With access, true in a workspace whose billing account is not the caller's own and, outside a workspace, for any invited team member.
+         */
+        inheritedFromRootUser: boolean;
+        /**
+         * Monthly price of one unit of the add-on on the plan.
+         */
+        price: Money;
+        priceId: string | null;
+        /**
+         * On a yearly plan, the monthly plan price for comparison. Null otherwise.
+         */
+        monthlyPrice: Money | null;
+        /**
+         * The add-on subscription when it is paid by subscription. Null otherwise.
+         */
+        subscription: {
+            subscriptionId: string | null;
+            priceId: string | null;
+            cancelAtPeriodEnd: boolean | null;
+            cancelAt: string | null;
+        } | null;
+    };
+};
+
 export type UsageSpend = {
     /**
      * False for an account that is not billed by usage: every other field is then empty or null.
@@ -23912,6 +24039,10 @@ export type Billing = {
         uploads: number;
         profiles: number;
     } | null;
+};
+
+export type BillingAutoUpgrade = {
+    autoUpgradeEnabled: boolean;
 };
 
 export type PaymentMethodList = {
@@ -94399,6 +94530,520 @@ export type ListAutomationAlertsResponses = {
 
 export type ListAutomationAlertsResponse = ListAutomationAlertsResponses[keyof ListAutomationAlertsResponses];
 
+export type GetAutomationSettingsData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/automations/settings';
+};
+
+export type GetAutomationSettingsErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `platform_api_error`, `user_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type GetAutomationSettingsError = GetAutomationSettingsErrors[keyof GetAutomationSettingsErrors];
+
+export type GetAutomationSettingsResponses = {
+    /**
+     * Success
+     */
+    200: AutomationSettings;
+};
+
+export type GetAutomationSettingsResponse = GetAutomationSettingsResponses[keyof GetAutomationSettingsResponses];
+
+export type UpdateAutomationSettingsData = {
+    body: {
+        commentLinkTrackingEnabled: boolean;
+    };
+    path?: never;
+    query?: never;
+    url: '/automations/settings';
+};
+
+export type UpdateAutomationSettingsErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `platform_api_error`, `user_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type UpdateAutomationSettingsError = UpdateAutomationSettingsErrors[keyof UpdateAutomationSettingsErrors];
+
+export type UpdateAutomationSettingsResponses = {
+    /**
+     * Success
+     */
+    200: AutomationSettings;
+};
+
+export type UpdateAutomationSettingsResponse = UpdateAutomationSettingsResponses[keyof UpdateAutomationSettingsResponses];
+
+export type GetAiProvidersData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/automations/ai-providers';
+};
+
+export type GetAiProvidersErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `platform_api_error`, `user_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type GetAiProvidersError = GetAiProvidersErrors[keyof GetAiProvidersErrors];
+
+export type GetAiProvidersResponses = {
+    /**
+     * Success
+     */
+    200: AiProviders;
+};
+
+export type GetAiProvidersResponse = GetAiProvidersResponses[keyof GetAiProvidersResponses];
+
+export type UpdateAiProvidersData = {
+    body: {
+        workspaceFallback: boolean;
+    };
+    path?: never;
+    query?: never;
+    url: '/automations/ai-providers';
+};
+
+export type UpdateAiProvidersErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `platform_api_error`, `user_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type UpdateAiProvidersError = UpdateAiProvidersErrors[keyof UpdateAiProvidersErrors];
+
+export type UpdateAiProvidersResponses = {
+    /**
+     * Success
+     */
+    200: AiProviders;
+};
+
+export type UpdateAiProvidersResponse = UpdateAiProvidersResponses[keyof UpdateAiProvidersResponses];
+
+export type DeleteAiProviderData = {
+    body?: never;
+    path: {
+        /**
+         * anthropic, openai, google, mistral, groq or openrouter.
+         */
+        provider: string;
+    };
+    query?: never;
+    url: '/automations/ai-providers/{provider}';
+};
+
+export type DeleteAiProviderErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `platform_api_error`, `user_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type DeleteAiProviderError = DeleteAiProviderErrors[keyof DeleteAiProviderErrors];
+
+export type DeleteAiProviderResponses = {
+    /**
+     * Success
+     */
+    200: AiProviderKey;
+};
+
+export type DeleteAiProviderResponse = DeleteAiProviderResponses[keyof DeleteAiProviderResponses];
+
+export type UpdateAiProviderData = {
+    body: {
+        apiKey: string;
+    };
+    path: {
+        /**
+         * anthropic, openai, google, mistral, groq or openrouter.
+         */
+        provider: string;
+    };
+    query?: never;
+    url: '/automations/ai-providers/{provider}';
+};
+
+export type UpdateAiProviderErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `platform_api_error`, `user_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type UpdateAiProviderError = UpdateAiProviderErrors[keyof UpdateAiProviderErrors];
+
+export type UpdateAiProviderResponses = {
+    /**
+     * Success
+     */
+    200: AiProviderKey;
+};
+
+export type UpdateAiProviderResponse = UpdateAiProviderResponses[keyof UpdateAiProviderResponses];
+
 export type GetAutomationCatalogData = {
     body?: never;
     headers?: {
@@ -148502,6 +149147,89 @@ export type GetMessageUsageResponses = {
 
 export type GetMessageUsageResponse = GetMessageUsageResponses[keyof GetMessageUsageResponses];
 
+export type GetBillingAddOnsData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/billing/add-ons';
+};
+
+export type GetBillingAddOnsErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `platform_api_error`, `user_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type GetBillingAddOnsError = GetBillingAddOnsErrors[keyof GetBillingAddOnsErrors];
+
+export type GetBillingAddOnsResponses = {
+    /**
+     * Success
+     */
+    200: BillingAddOns;
+};
+
+export type GetBillingAddOnsResponse = GetBillingAddOnsResponses[keyof GetBillingAddOnsResponses];
+
 export type GetUsageSpendData = {
     body?: never;
     path?: never;
@@ -148700,6 +149428,91 @@ export type GetBillingResponses = {
 };
 
 export type GetBillingResponse = GetBillingResponses[keyof GetBillingResponses];
+
+export type UpdateBillingData = {
+    body: {
+        autoUpgradeEnabled: boolean;
+    };
+    path?: never;
+    query?: never;
+    url: '/billing';
+};
+
+export type UpdateBillingErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `missing_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `feature_not_available`, `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `platform_api_error`, `user_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type UpdateBillingError = UpdateBillingErrors[keyof UpdateBillingErrors];
+
+export type UpdateBillingResponses = {
+    /**
+     * Success
+     */
+    200: BillingAutoUpgrade;
+};
+
+export type UpdateBillingResponse = UpdateBillingResponses[keyof UpdateBillingResponses];
 
 export type ListPaymentMethodsData = {
     body?: never;
