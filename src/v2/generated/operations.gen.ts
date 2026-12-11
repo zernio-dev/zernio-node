@@ -514,6 +514,7 @@ export const operations = {
   getAd: { method: 'GET', path: '/ads/{adId}' },
   updateAd: { method: 'PATCH', path: '/ads/{adId}' },
   deleteAd: { method: 'DELETE', path: '/ads/{adId}' },
+  getAdLiveStatus: { method: 'GET', path: '/ads/{adId}/live-status' },
   validateAdUpdate: { method: 'POST', path: '/ads/{adId}/validations' },
   createAdReviewCheck: { method: 'POST', path: '/ads/{adId}/review-checks' },
   listAdAccountAlerts: { method: 'GET', path: '/ad-accounts/{adAccountId}/alerts' },

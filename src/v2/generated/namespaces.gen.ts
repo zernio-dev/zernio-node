@@ -724,6 +724,7 @@ export function createNamespaces(transport: Transport<OperationId>) {
       getAd: (options: OperationInput<T.GetAdData>) => transport.send<T.GetAdResponse>('getAd', options),
       updateAd: (options: OperationInput<T.UpdateAdData>) => transport.send<T.UpdateAdResponse>('updateAd', options),
       deleteAd: (options: OperationInput<T.DeleteAdData>) => transport.send<T.DeleteAdResponse>('deleteAd', options),
+      getAdLiveStatus: (options: OperationInput<T.GetAdLiveStatusData>) => transport.send<T.GetAdLiveStatusResponse>('getAdLiveStatus', options),
       validateAdUpdate: (options: OperationInput<T.ValidateAdUpdateData>) => transport.send<T.ValidateAdUpdateResponse>('validateAdUpdate', options),
       createAdReviewCheck: (options: OperationInput<T.CreateAdReviewCheckData>) => transport.send<T.CreateAdReviewCheckResponse>('createAdReviewCheck', options),
       listAdAccountAlerts: (options: OperationInput<T.ListAdAccountAlertsData>) => transport.send<T.ListAdAccountAlertsResponse>('listAdAccountAlerts', options),

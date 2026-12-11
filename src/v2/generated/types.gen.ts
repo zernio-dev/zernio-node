@@ -1284,7 +1284,7 @@ export type _Error = {
              */
             privateReplyConsumed?: boolean;
             /**
-             * Meta's error (message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id), credentials redacted.
+             * The platform's own error, credentials redacted, with the fields it sent among message, type, code, error_subcode, error_user_title, error_user_msg and fbtrace_id.
              */
             platformError?: {};
             [key: string]: unknown | ('not_sent' | 'unknown') | boolean | {} | undefined;
@@ -4966,12 +4966,18 @@ export type AdAccountAdRequest = {
     callToAction?: string;
     linkUrl?: string;
     callToActionLink?: string;
+    /**
+     * The public URL of the ad's image. On TikTok, the public URL of the ad's video: a TikTok ad reads its video from imageUrl, which it requires, and refuses video.
+     */
     imageUrl?: '' | string;
     images?: {
         landscape?: '' | string;
         square?: '' | string;
         logo?: '' | string;
     };
+    /**
+     * The ad's video: url (a public URL Zernio uploads) or id (a video already in the ad account), with an optional thumbnailUrl. Refused on TikTok (invalid_field_value): send the video URL as imageUrl.
+     */
     video?: {
         url?: '' | string;
         id?: string;
@@ -13760,6 +13766,67 @@ export type Ad = {
      * With include=details: every other stored field of the ad, as v1 returns them (creative, targeting, budgets, schedule, tracking, sync state).
      */
     details?: {};
+};
+
+export type AdLiveStatus = {
+    platform: string;
+    platformAdId: string | null;
+    status: string;
+    platformStatus: string | null;
+    configuredStatus: string | null;
+    reviewStatus: string | null;
+    servingStatuses: Array<string>;
+    adId: string;
+    /**
+     * Meta only: the issues of the ad, at most 10, as this read returned them, or as Zernio last stored them when the read did not return them. Null when there are none and on every other network.
+     */
+    issuesInfo: Array<{
+        level?: string;
+        error_code?: number;
+        error_type?: string;
+        error_message?: string;
+        error_summary?: string;
+    }> | null;
+    /**
+     * The ad set's status as the platform reports it. Null when the read did not return it.
+     */
+    platformAdSetStatus: string | null;
+    platformCampaignStatus: string | null;
+    /**
+     * As the platform stores it, in the ad account currency; Google Ads adds amountMicros and the shared budget.
+     */
+    budget: {
+        amount?: number;
+        type?: 'daily' | 'lifetime';
+        [key: string]: unknown | number | ('daily' | 'lifetime') | undefined;
+    } | null;
+    /**
+     * As the platform stores it, in the ad account currency; Google Ads adds amountMicros and the shared budget.
+     */
+    adSetBudget: {
+        amount?: number;
+        type?: 'daily' | 'lifetime';
+        [key: string]: unknown | number | ('daily' | 'lifetime') | undefined;
+    } | null;
+    /**
+     * As the platform stores it, in the ad account currency; Google Ads adds amountMicros and the shared budget.
+     */
+    campaignBudget: {
+        amount?: number;
+        type?: 'daily' | 'lifetime';
+        [key: string]: unknown | number | ('daily' | 'lifetime') | undefined;
+    } | null;
+    budgetLevel: string | null;
+    /**
+     * The creative fields a live read can refresh (body, linkUrl, callToAction, videoId, adFormat, identityId, identityType, identityAuthorizedBcId, tiktokItemId), where the ad has them. TikTok returns them in the read; on other networks they are the stored values.
+     */
+    creative: {
+        [key: string]: string;
+    };
+    /**
+     * When Zernio read the ad from the platform. Null when nothing could be read (no platform ad id yet, no usable credentials, no live read on the network, or a failed platform call): every field then holds the value Zernio last stored, except platformAdSetStatus, which is null. A field the read did not return follows the same rule.
+     */
+    statusReadAt: string | null;
 };
 
 export type AdValidation = {
@@ -76259,7 +76326,11 @@ export type ListConnectionAdAccountsResponses = {
              */
             selectable?: boolean;
             unusableReason?: string | null;
-            [key: string]: unknown | (string | null) | string | (string | null) | (string | null) | boolean | (string | null) | undefined;
+            /**
+             * On Meta: what Meta reports about paying for ads on the ad account. missing: accountStatus is 3 (UNSETTLED) or 9 (IN_GRACE_PERIOD), or disableReason is 3 (RISK_PAYMENT). Meta then reports a payment problem and may refuse ad creation (Meta code 100, subcode 1359188) until it is solved in Meta's Billing Hub; an ad account with accountStatus 3 or 9 can still accept new ads. ok: Meta returns a funding source, which Meta can still refuse at ad creation. unknown: Meta returns no funding source, because the connection cannot see billing, the ad account has no payment method, or it is paid through Business Billing Hub; Meta decides at ad creation.
+             */
+            billingStatus?: 'ok' | 'missing' | 'unknown';
+            [key: string]: unknown | (string | null) | string | (string | null) | (string | null) | boolean | (string | null) | ('ok' | 'missing' | 'unknown') | undefined;
         }>;
         meta: {
             /**
@@ -88237,6 +88308,94 @@ export type UpdateAdResponses = {
 };
 
 export type UpdateAdResponse = UpdateAdResponses[keyof UpdateAdResponses];
+
+export type GetAdLiveStatusData = {
+    body?: never;
+    path: {
+        /**
+         * The Zernio ad id; the old id of a merged ad answers the ad it was merged into.
+         */
+        adId: string;
+    };
+    query?: never;
+    url: '/ads/{adId}/live-status';
+};
+
+export type GetAdLiveStatusErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `ad_not_found`, `platform_api_error`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type GetAdLiveStatusError = GetAdLiveStatusErrors[keyof GetAdLiveStatusErrors];
+
+export type GetAdLiveStatusResponses = {
+    /**
+     * Success
+     */
+    200: AdLiveStatus;
+};
+
+export type GetAdLiveStatusResponse = GetAdLiveStatusResponses[keyof GetAdLiveStatusResponses];
 
 export type ValidateAdUpdateData = {
     body: {
