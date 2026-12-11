@@ -2897,6 +2897,15 @@ export type AccountDisconnectJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
 };
 
@@ -3205,6 +3214,15 @@ export type ExternalPostsSyncJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
 };
 
@@ -3224,6 +3242,15 @@ export type YouTubeVideoEditJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
 };
 
@@ -3284,6 +3311,15 @@ export type AccountProfileMoveJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
 };
 
@@ -3558,6 +3594,15 @@ export type WonDealsBackfillJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
 };
 
@@ -8004,17 +8049,21 @@ export type AdCreateJob = {
         code: string;
         message: string;
         /**
-         * Set when a Meta ad creation, boost, messaging ad or video upload failed for good.
+         * Set when the platform answered the call that failed the job with its own error, or when a Meta ad creation, boost, messaging ad or video upload failed for good.
          */
         details?: {
             /**
-             * The step that failed.
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
              */
-            stage: 'media' | 'campaign' | 'adset' | 'creative' | 'ad' | 'activation' | 'other';
+            platformError?: {};
             /**
-             * Every object the job had made on the platform, and whether it was deleted after the failure. Images are shared by content, so they are kept.
+             * The step that failed. Set when a Meta ad creation, boost, messaging ad or video upload failed for good.
              */
-            createdObjects: Array<{
+            stage?: 'media' | 'campaign' | 'adset' | 'creative' | 'ad' | 'activation' | 'other';
+            /**
+             * Every object the job had made on the platform, and whether it was deleted after the failure. Images are shared by content, so they are kept. Set with stage.
+             */
+            createdObjects?: Array<{
                 type: 'campaign' | 'adset' | 'creative' | 'ad' | 'video' | 'image';
                 id: string;
                 cleanup: 'deleted' | 'left_behind' | 'kept';
@@ -8044,6 +8093,15 @@ export type CampaignResultsUploadJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
 };
 
@@ -8090,17 +8148,21 @@ export type AdVideoUploadJob = {
         code: string;
         message: string;
         /**
-         * Set when a Meta ad creation, boost, messaging ad or video upload failed for good.
+         * Set when the platform answered the call that failed the job with its own error, or when a Meta ad creation, boost, messaging ad or video upload failed for good.
          */
         details?: {
             /**
-             * The step that failed.
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
              */
-            stage: 'media' | 'campaign' | 'adset' | 'creative' | 'ad' | 'activation' | 'other';
+            platformError?: {};
             /**
-             * Every object the job had made on the platform, and whether it was deleted after the failure. Images are shared by content, so they are kept.
+             * The step that failed. Set when a Meta ad creation, boost, messaging ad or video upload failed for good.
              */
-            createdObjects: Array<{
+            stage?: 'media' | 'campaign' | 'adset' | 'creative' | 'ad' | 'activation' | 'other';
+            /**
+             * Every object the job had made on the platform, and whether it was deleted after the failure. Images are shared by content, so they are kept. Set with stage.
+             */
+            createdObjects?: Array<{
                 type: 'campaign' | 'adset' | 'creative' | 'ad' | 'video' | 'image';
                 id: string;
                 cleanup: 'deleted' | 'left_behind' | 'kept';
@@ -8381,6 +8443,15 @@ export type ManagedAdReviewRecheckJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
 };
 
@@ -8483,6 +8554,15 @@ export type ManagedAdAccountStopDeliveryStartedJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
     account: ManagedAdAccount;
 };
@@ -8997,6 +9077,15 @@ export type NegativeKeywordsWriteJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
 };
 
@@ -9161,17 +9250,21 @@ export type AdBoostJob = {
         code: string;
         message: string;
         /**
-         * Set when a Meta ad creation, boost, messaging ad or video upload failed for good.
+         * Set when the platform answered the call that failed the job with its own error, or when a Meta ad creation, boost, messaging ad or video upload failed for good.
          */
         details?: {
             /**
-             * The step that failed.
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
              */
-            stage: 'media' | 'campaign' | 'adset' | 'creative' | 'ad' | 'activation' | 'other';
+            platformError?: {};
             /**
-             * Every object the job had made on the platform, and whether it was deleted after the failure. Images are shared by content, so they are kept.
+             * The step that failed. Set when a Meta ad creation, boost, messaging ad or video upload failed for good.
              */
-            createdObjects: Array<{
+            stage?: 'media' | 'campaign' | 'adset' | 'creative' | 'ad' | 'activation' | 'other';
+            /**
+             * Every object the job had made on the platform, and whether it was deleted after the failure. Images are shared by content, so they are kept. Set with stage.
+             */
+            createdObjects?: Array<{
                 type: 'campaign' | 'adset' | 'creative' | 'ad' | 'video' | 'image';
                 id: string;
                 cleanup: 'deleted' | 'left_behind' | 'kept';
@@ -9212,17 +9305,21 @@ export type AdMessagingJob = {
         code: string;
         message: string;
         /**
-         * Set when a Meta ad creation, boost, messaging ad or video upload failed for good.
+         * Set when the platform answered the call that failed the job with its own error, or when a Meta ad creation, boost, messaging ad or video upload failed for good.
          */
         details?: {
             /**
-             * The step that failed.
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
              */
-            stage: 'media' | 'campaign' | 'adset' | 'creative' | 'ad' | 'activation' | 'other';
+            platformError?: {};
             /**
-             * Every object the job had made on the platform, and whether it was deleted after the failure. Images are shared by content, so they are kept.
+             * The step that failed. Set when a Meta ad creation, boost, messaging ad or video upload failed for good.
              */
-            createdObjects: Array<{
+            stage?: 'media' | 'campaign' | 'adset' | 'creative' | 'ad' | 'activation' | 'other';
+            /**
+             * Every object the job had made on the platform, and whether it was deleted after the failure. Images are shared by content, so they are kept. Set with stage.
+             */
+            createdObjects?: Array<{
                 type: 'campaign' | 'adset' | 'creative' | 'ad' | 'video' | 'image';
                 id: string;
                 cleanup: 'deleted' | 'left_behind' | 'kept';
@@ -12536,6 +12633,15 @@ export type AdsSyncJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
 };
 
@@ -12554,6 +12660,15 @@ export type AdCopyJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
 };
 
@@ -12576,6 +12691,15 @@ export type AdSetCopyJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
 };
 
@@ -12609,6 +12733,15 @@ export type CampaignStatusChangeJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
 };
 
@@ -12633,6 +12766,15 @@ export type CampaignCopyJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
 };
 
@@ -14409,6 +14551,15 @@ export type MetricReportJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
 };
 
@@ -15205,6 +15356,15 @@ export type AutomationApprovalJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
 };
 
@@ -15374,6 +15534,15 @@ export type SequenceEnrollmentJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
 };
 
@@ -17545,6 +17714,15 @@ export type MentionsSyncJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
 };
 
@@ -17966,6 +18144,15 @@ export type ProductStateChangeJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
     type: 'product_state_change';
 };
@@ -17987,6 +18174,15 @@ export type ProductTagsChangeJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
     type: 'product_tags_change';
 };
@@ -18081,6 +18277,15 @@ export type CollectionProductsChangeJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
 };
 
@@ -18260,6 +18465,15 @@ export type CatalogSyncRunJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
 };
 
@@ -18492,6 +18706,15 @@ export type OrderEditJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
 };
 
@@ -18513,6 +18736,15 @@ export type OrderCancelJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
 };
 
@@ -18983,6 +19215,15 @@ export type CustomFieldDeleteJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
 };
 
@@ -19006,6 +19247,15 @@ export type ContactImportJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
 };
 
@@ -19135,6 +19385,15 @@ export type BroadcastSendJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
 };
 
@@ -19176,6 +19435,15 @@ export type BroadcastRecipientImportJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
 };
 
@@ -21829,6 +22097,15 @@ export type CreatorAdsLaunchJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
 };
 
@@ -22863,6 +23140,15 @@ export type TeamMemberRemovalJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
 };
 
@@ -23485,6 +23771,15 @@ export type StartedSupportRunJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
     run: {
         id: string;
@@ -25205,6 +25500,15 @@ export type FinishedExternalPostsSyncJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
     /**
      * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
@@ -25234,6 +25538,15 @@ export type FinishedMediaPreparationJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
     /**
      * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
@@ -25259,6 +25572,15 @@ export type FinishedBroadcastRecipientImportJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
     /**
      * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
@@ -25289,6 +25611,15 @@ export type FinishedContactImportJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
     /**
      * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
@@ -25314,6 +25645,15 @@ export type FinishedCustomFieldDeleteJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
     /**
      * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
@@ -25342,6 +25682,15 @@ export type FinishedSequenceEnrollmentJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
     /**
      * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
@@ -25375,6 +25724,15 @@ export type FinishedAccountDisconnectJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
     /**
      * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
@@ -25404,6 +25762,15 @@ export type FinishedAccountProfileMoveJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
     /**
      * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
@@ -25429,6 +25796,15 @@ export type FinishedProfileDeleteJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
     /**
      * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
@@ -25458,6 +25834,15 @@ export type FinishedPostEditJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
     /**
      * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
@@ -25485,6 +25870,15 @@ export type FinishedPostUnpublishJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
     /**
      * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
@@ -25511,6 +25905,15 @@ export type FinishedQueueDeleteJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
     /**
      * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
@@ -25537,6 +25940,15 @@ export type FinishedQueueDeleteAllJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
     /**
      * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
@@ -25562,6 +25974,15 @@ export type FinishedAdCopyJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
     /**
      * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
@@ -25591,6 +26012,15 @@ export type FinishedAdSetCopyJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
     /**
      * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
@@ -25622,6 +26052,15 @@ export type FinishedCampaignCopyJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
     /**
      * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
@@ -25662,6 +26101,15 @@ export type FinishedCampaignStatusChangeJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
     /**
      * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
@@ -25689,6 +26137,15 @@ export type FinishedAdsSyncJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
     /**
      * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
@@ -25721,6 +26178,15 @@ export type FinishedPostBulkUploadJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
     /**
      * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
@@ -25747,6 +26213,15 @@ export type FinishedPostBulkDeleteJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
     /**
      * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
@@ -25773,6 +26248,15 @@ export type FinishedQueueReshuffleJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
     /**
      * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
@@ -25799,6 +26283,15 @@ export type FinishedYouTubeVideoEditJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
     /**
      * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
@@ -25826,6 +26319,15 @@ export type FinishedProductStateChangeJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
     type: 'product_state_change';
     /**
@@ -25854,6 +26356,15 @@ export type FinishedProductTagsChangeJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
     type: 'product_tags_change';
     /**
@@ -25891,6 +26402,15 @@ export type FinishedCollectionProductsChangeJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
     /**
      * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
@@ -25935,6 +26455,15 @@ export type FinishedOrderEditJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
     /**
      * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
@@ -25963,6 +26492,15 @@ export type FinishedOrderCancelJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
     /**
      * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
@@ -25992,6 +26530,15 @@ export type FinishedMetricReportJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
     /**
      * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
@@ -26034,17 +26581,21 @@ export type FinishedAdCreateJob = {
         code: string;
         message: string;
         /**
-         * Set when a Meta ad creation, boost, messaging ad or video upload failed for good.
+         * Set when the platform answered the call that failed the job with its own error, or when a Meta ad creation, boost, messaging ad or video upload failed for good.
          */
         details?: {
             /**
-             * The step that failed.
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
              */
-            stage: 'media' | 'campaign' | 'adset' | 'creative' | 'ad' | 'activation' | 'other';
+            platformError?: {};
             /**
-             * Every object the job had made on the platform, and whether it was deleted after the failure. Images are shared by content, so they are kept.
+             * The step that failed. Set when a Meta ad creation, boost, messaging ad or video upload failed for good.
              */
-            createdObjects: Array<{
+            stage?: 'media' | 'campaign' | 'adset' | 'creative' | 'ad' | 'activation' | 'other';
+            /**
+             * Every object the job had made on the platform, and whether it was deleted after the failure. Images are shared by content, so they are kept. Set with stage.
+             */
+            createdObjects?: Array<{
                 type: 'campaign' | 'adset' | 'creative' | 'ad' | 'video' | 'image';
                 id: string;
                 cleanup: 'deleted' | 'left_behind' | 'kept';
@@ -26092,17 +26643,21 @@ export type FinishedAdBoostJob = {
         code: string;
         message: string;
         /**
-         * Set when a Meta ad creation, boost, messaging ad or video upload failed for good.
+         * Set when the platform answered the call that failed the job with its own error, or when a Meta ad creation, boost, messaging ad or video upload failed for good.
          */
         details?: {
             /**
-             * The step that failed.
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
              */
-            stage: 'media' | 'campaign' | 'adset' | 'creative' | 'ad' | 'activation' | 'other';
+            platformError?: {};
             /**
-             * Every object the job had made on the platform, and whether it was deleted after the failure. Images are shared by content, so they are kept.
+             * The step that failed. Set when a Meta ad creation, boost, messaging ad or video upload failed for good.
              */
-            createdObjects: Array<{
+            stage?: 'media' | 'campaign' | 'adset' | 'creative' | 'ad' | 'activation' | 'other';
+            /**
+             * Every object the job had made on the platform, and whether it was deleted after the failure. Images are shared by content, so they are kept. Set with stage.
+             */
+            createdObjects?: Array<{
                 type: 'campaign' | 'adset' | 'creative' | 'ad' | 'video' | 'image';
                 id: string;
                 cleanup: 'deleted' | 'left_behind' | 'kept';
@@ -26150,17 +26705,21 @@ export type FinishedAdMessagingJob = {
         code: string;
         message: string;
         /**
-         * Set when a Meta ad creation, boost, messaging ad or video upload failed for good.
+         * Set when the platform answered the call that failed the job with its own error, or when a Meta ad creation, boost, messaging ad or video upload failed for good.
          */
         details?: {
             /**
-             * The step that failed.
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
              */
-            stage: 'media' | 'campaign' | 'adset' | 'creative' | 'ad' | 'activation' | 'other';
+            platformError?: {};
             /**
-             * Every object the job had made on the platform, and whether it was deleted after the failure. Images are shared by content, so they are kept.
+             * The step that failed. Set when a Meta ad creation, boost, messaging ad or video upload failed for good.
              */
-            createdObjects: Array<{
+            stage?: 'media' | 'campaign' | 'adset' | 'creative' | 'ad' | 'activation' | 'other';
+            /**
+             * Every object the job had made on the platform, and whether it was deleted after the failure. Images are shared by content, so they are kept. Set with stage.
+             */
+            createdObjects?: Array<{
                 type: 'campaign' | 'adset' | 'creative' | 'ad' | 'video' | 'image';
                 id: string;
                 cleanup: 'deleted' | 'left_behind' | 'kept';
@@ -26192,17 +26751,21 @@ export type FinishedAdVideoUploadJob = {
         code: string;
         message: string;
         /**
-         * Set when a Meta ad creation, boost, messaging ad or video upload failed for good.
+         * Set when the platform answered the call that failed the job with its own error, or when a Meta ad creation, boost, messaging ad or video upload failed for good.
          */
         details?: {
             /**
-             * The step that failed.
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
              */
-            stage: 'media' | 'campaign' | 'adset' | 'creative' | 'ad' | 'activation' | 'other';
+            platformError?: {};
             /**
-             * Every object the job had made on the platform, and whether it was deleted after the failure. Images are shared by content, so they are kept.
+             * The step that failed. Set when a Meta ad creation, boost, messaging ad or video upload failed for good.
              */
-            createdObjects: Array<{
+            stage?: 'media' | 'campaign' | 'adset' | 'creative' | 'ad' | 'activation' | 'other';
+            /**
+             * Every object the job had made on the platform, and whether it was deleted after the failure. Images are shared by content, so they are kept. Set with stage.
+             */
+            createdObjects?: Array<{
                 type: 'campaign' | 'adset' | 'creative' | 'ad' | 'video' | 'image';
                 id: string;
                 cleanup: 'deleted' | 'left_behind' | 'kept';
@@ -26245,6 +26808,15 @@ export type FinishedCreatorAdsLaunchJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
     /**
      * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
@@ -26272,6 +26844,15 @@ export type FinishedTeamMemberRemovalJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
     /**
      * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
@@ -26297,6 +26878,15 @@ export type FinishedSupportRunJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
     /**
      * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
@@ -26373,6 +26963,15 @@ export type FinishedConversionAuditScanJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
     /**
      * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
@@ -26409,6 +27008,15 @@ export type FinishedAutomationApprovalJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
     /**
      * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
@@ -26437,6 +27045,15 @@ export type FinishedMentionsSyncJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
     /**
      * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
@@ -26525,6 +27142,15 @@ export type FinishedConversionsSendJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
     /**
      * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
@@ -26559,6 +27185,15 @@ export type FinishedNegativeKeywordsWriteJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
     /**
      * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
@@ -26600,6 +27235,15 @@ export type FinishedWonDealsBackfillJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
     /**
      * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
@@ -26622,6 +27266,15 @@ export type FinishedPostBulkValidationJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
     /**
      * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
@@ -26666,6 +27319,15 @@ export type FinishedManagedAdAccountStopDeliveryJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
     /**
      * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
@@ -26694,6 +27356,15 @@ export type FinishedManagedAdReviewRecheckJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
     /**
      * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
@@ -26755,6 +27426,15 @@ export type FinishedCommentAutomationRewindJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
     /**
      * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
@@ -27561,6 +28241,15 @@ export type PostEditJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
 };
 
@@ -27620,6 +28309,15 @@ export type PostUnpublishJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
 };
 
@@ -27742,6 +28440,15 @@ export type MediaPreparationJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
 };
 
@@ -27760,6 +28467,15 @@ export type ProfileDeleteJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
 };
 
@@ -27779,6 +28495,15 @@ export type QueueDeleteJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
 };
 
@@ -27798,6 +28523,15 @@ export type QueueDeleteAllJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
 };
 
@@ -27823,6 +28557,15 @@ export type PostBulkUploadJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
 };
 
@@ -27842,6 +28585,15 @@ export type PostBulkDeleteJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
 };
 
@@ -27861,6 +28613,15 @@ export type QueueReshuffleJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
 };
 
@@ -27879,6 +28640,15 @@ export type SupportRunJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
 };
 
@@ -27948,6 +28718,15 @@ export type ConversionAuditScanJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
 };
 
@@ -28029,6 +28808,15 @@ export type ConversionsSendJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
 };
 
@@ -28044,6 +28832,15 @@ export type PostBulkValidationJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
 };
 
@@ -28069,6 +28866,15 @@ export type ManagedAdAccountStopDeliveryJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
 };
 
@@ -28123,6 +28929,15 @@ export type CommentAutomationRewindJob = {
     errors: Array<{
         code: string;
         message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
     }>;
 };
 
