@@ -2884,12 +2884,63 @@ export type Account = {
     parkedAt: string | null;
     platformStatus: 'active' | 'restricted';
     parentAccountId: string | null;
+    /**
+     * Whether Zernio holds a working connection. `status` also counts `needsReconnection` and an expired token.
+     */
+    isActive: boolean;
+    /**
+     * Zernio marked the account as needing a new connection, for example after the platform refused its token or a permission. Cleared when the account is connected again. Zernio can also clear it itself when the account's access works again.
+     */
+    needsReconnection: boolean;
+    /**
+     * When the stored token expires; null when it does not expire or the platform gives no date. Zernio renews most tokens itself, so a past date alone does not mean the account is disconnected: read `status`.
+     */
+    tokenExpiresAt: string | null;
+    /**
+     * v1 `enabled`. False when the account was created as a side effect, such as the posting account behind an ads connect: it cannot be posted to and is not billed as a connected account. An ads account works for ads whatever the value.
+     */
+    isEnabled: boolean;
+    /**
+     * True only for an ad account opened by Zernio and paid from your Zernio balance. It cannot be reconnected and is not counted as a connected account.
+     */
+    managedByZernio: boolean;
+    /**
+     * v1 `scopeAreas`. The permission areas the connect requested; null when it requested every area. `scopeAreas` of `GET /accounts/{accountId}/health` answers which were granted.
+     */
+    requestedScopeAreas: Array<string> | null;
+    /**
+     * The id of your own OAuth app the account connected through; null when none is recorded. An X account that uses your own keys can have it null.
+     */
+    oauthAppId: string | null;
+    /**
+     * End of the account's last rate limit cooldown, for publishing or, on a mailbox, for sending. Compare it with the current time: a past value means the cooldown has ended, and it can stay after later posts publish. Null when none is recorded.
+     */
+    rateLimitedUntil: string | null;
+    /**
+     * Facebook, Instagram and WhatsApp: the messaging restriction Meta last answered with. `pausedUntil` is when held automated messages are tried again. Null when none is recorded, and on every other platform.
+     */
+    messagingRestriction: {
+        code: number | null;
+        subcode: number | null;
+        message: string | null;
+        firstSeenAt: string;
+        lastSeenAt: string;
+        pausedUntil: string | null;
+    } | null;
     createdAt: string;
     updatedAt: string;
     metadata?: {};
     adsStatus?: 'connected' | 'not_connected' | 'not_available';
     inboundActivity?: AccountInboundActivity | null;
     capabilities?: {} | null;
+    /**
+     * Only with include=permissions. The permissions the platform granted, in its own names; empty when none were recorded.
+     */
+    permissions?: Array<string>;
+    /**
+     * Only with include=profile. The profile `profileId` names; null when it no longer exists.
+     */
+    profile?: AccountProfile | null;
 };
 
 export type AccountInboundActivity = {
@@ -2897,6 +2948,15 @@ export type AccountInboundActivity = {
     lastMessageAt: string | null;
     firstCommentAt: string | null;
     lastCommentAt: string | null;
+};
+
+export type AccountProfile = {
+    id: string;
+    name: string;
+    /**
+     * Your own id set on the profile; null when it has none.
+     */
+    externalId: string | null;
 };
 
 export type AccountHealth = {
@@ -41599,7 +41659,7 @@ export type GetYouTubeVideoCaptionsErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `missing_scope`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -153417,7 +153477,7 @@ export type UpdatePostErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `account_not_enabled_for_posting`, `account_read_only`, `creator_account_read_only`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_not_enabled_for_posting`, `account_read_only`, `creator_account_read_only`, `insufficient_permissions`, `invalid_resource_state`, `missing_scope`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -154261,7 +154321,7 @@ export type DeletePostRecyclingErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `account_not_enabled_for_posting`, `account_read_only`, `creator_account_read_only`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_not_enabled_for_posting`, `account_read_only`, `creator_account_read_only`, `insufficient_permissions`, `invalid_resource_state`, `missing_scope`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -154356,7 +154416,7 @@ export type UpdatePostRecyclingErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `account_not_enabled_for_posting`, `account_read_only`, `creator_account_read_only`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_not_enabled_for_posting`, `account_read_only`, `creator_account_read_only`, `insufficient_permissions`, `invalid_resource_state`, `missing_scope`, `platform_api_error`.
      */
     403: _Error;
     /**
