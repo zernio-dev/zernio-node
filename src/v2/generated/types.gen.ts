@@ -20386,6 +20386,10 @@ export type Conversation = {
     lastMessage: string | null;
     contentNotRetained?: true;
     updatedTime: string;
+    /**
+     * When our copy of the conversation last changed, such as by a new message, a read, a status change or new participant details. The order of the list with updatedSince.
+     */
+    updatedAt?: string;
     status: 'active' | 'archived';
     pageId: string | null;
     url?: string | null;
@@ -38451,7 +38455,7 @@ export type CreateConnectionData = {
         platform: 'linkedinads' | 'pinterestads';
         profileId: string;
         /**
-         * The posting account whose login the ads connection uses: Facebook or Instagram for metaads, LinkedIn for linkedinads, Pinterest for pinterestads. Required when the profile has several and none of them already carries its ads connection.
+         * The posting account whose login the ads connection uses: Facebook or Instagram for metaads, LinkedIn for linkedinads, Pinterest for pinterestads. Required when the profile has several and none of them already carries its ads connection. A posting account connected with scopes ["ads_read"] gives a read-only ads connection: Zernio refuses its ad writes.
          */
         accountId?: string;
         /**
@@ -38466,7 +38470,7 @@ export type CreateConnectionData = {
         platform: 'metaads';
         profileId: string;
         /**
-         * The posting account whose login the ads connection uses: Facebook or Instagram for metaads, LinkedIn for linkedinads, Pinterest for pinterestads. Required when the profile has several and none of them already carries its ads connection.
+         * The posting account whose login the ads connection uses: Facebook or Instagram for metaads, LinkedIn for linkedinads, Pinterest for pinterestads. Required when the profile has several and none of them already carries its ads connection. A posting account connected with scopes ["ads_read"] gives a read-only ads connection: Zernio refuses its ad writes.
          */
         accountId?: string;
         /**
@@ -133062,6 +133066,13 @@ export type ListConversationsData = {
          * true: only conversations with unread messages. Not with folder=requests.
          */
         unread?: boolean;
+        /**
+         * ISO 8601 date-time with Z or an offset. Lists only the conversations changed at or after it, oldest change first, and adds sync.nextUpdatedSince. Not with sort, include=total, unread=true or folder=requests.
+         */
+        updatedSince?: string;
+        /**
+         * Defaults to last-message-desc. Not with updatedSince.
+         */
         sort?: 'last-message-desc' | 'last-message-asc';
         include?: string;
     };
@@ -133149,6 +133160,15 @@ export type ListConversationsResponses = {
             failedAccounts: Array<unknown>;
             accountsSkipped?: unknown;
             [key: string]: unknown | number | Array<unknown> | undefined;
+        };
+        /**
+         * Only with updatedSince.
+         */
+        sync?: {
+            /**
+             * Only on the last page, null before it: send it as updatedSince on the next sync. It trails the read by one minute, so a conversation can come back once more.
+             */
+            nextUpdatedSince: string | null;
         };
     };
 };
