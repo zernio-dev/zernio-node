@@ -22222,6 +22222,11 @@ export const replaceGoogleListingGroupFilters = <ThrowOnError extends boolean = 
  *
  * Click-to-Message ads use POST /v1/ads/messaging.
  *
+ * **The ad goes live by default**: leaving `status` out creates every level switched on, except for Google Performance Max and Demand Gen campaigns and The Trade Desk, which are always created paused.
+ *
+ * - Send `status: PAUSED` to hold it, or `stage: true` to review the create before it reaches the network.
+ * - On Meta each ad account takes 30 creates per 5 minutes. `validateOnly` checks count against that cap; staging does not, and the confirm counts as the create.
+ *
  * Works across Meta, Google Ads, Pinterest, TikTok, X, LinkedIn, OpenAI Ads (ChatGPT Ads), Reddit Ads, Microsoft Ads, Snapchat Ads and Amazon Ads (Sponsored Products, Sponsored Brands and Sponsored Display, see `AmazonAdsPlatformData`). Per-platform required fields, budget minimums, and video-ad rules are documented on each property below.
  *
  * ### Ad accounts by Zernio
