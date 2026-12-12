@@ -104990,7 +104990,7 @@ export type ListWhatsAppFlowVersionsErrors = {
     /**
      * Not found: the resource does not exist, or the caller cannot see it.
      *
-     * Error codes: `account_not_found`, `platform_api_error`.
+     * Error codes: `account_not_found`, `platform_api_error`, `resource_not_found`.
      */
     404: _Error;
     /**
