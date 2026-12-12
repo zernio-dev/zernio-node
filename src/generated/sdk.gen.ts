@@ -10766,6 +10766,10 @@ export const listInboxComments = <ThrowOnError extends boolean = false>(options?
  *
  * Prefer `commentId` for new integrations; it also works on Instagram, which rejects a comment id passed as `postId`. YouTube does not support either form: `postId` must be a video id.
  *
+ * ### Facebook order
+ *
+ * Facebook returns top-level comments oldest first, so on a post with many comments the newest ones are on the last page: follow `cursor` to the end. To act on new comments as they arrive, subscribe to the `comment.received` webhook.
+ *
  * ### Caching
  *
  * Responses are cached for up to 10 minutes, so a page may lag new comments by that window.
