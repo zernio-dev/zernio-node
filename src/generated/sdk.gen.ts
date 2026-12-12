@@ -381,6 +381,14 @@ export const queryGoogleAnalytics = <ThrowOnError extends boolean = false>(optio
  * - For follower stats, use /v1/accounts/follower-stats.
  * - Accounts creators connected to your creator campaigns are left out, here and in every other analytics, follower-stats, account health, inbox and external posts read, unless the request names their profileId or accountId.
  *
+ * ### Paging a large list
+ *
+ * When the filters match a large number of posts:
+ *
+ * - `pagination.total` and `overview.totalPosts` are an upper bound: they can count posts that are no longer returned, such as deleted posts.
+ * - A page before the last can hold fewer than `limit` posts, or none. Keep requesting pages until `page` reaches `pagination.pages` instead of stopping at a short or empty page.
+ * - Narrowing the request (a shorter `fromDate`/`toDate` window, or a `platform` or `accountId` filter) until it matches fewer posts gives an exact total and full pages.
+ *
  * ### LinkedIn personal accounts
  *
  * Analytics are only available for posts published through Zernio. LinkedIn's API only returns metrics for posts authored by the authenticated user. Organization/company page analytics work for all posts.
