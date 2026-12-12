@@ -25109,11 +25109,11 @@ export type InstagramPlatformOptions = {
          */
         username: string;
         /**
-         * Horizontal position, from 0 (left) to 1 (right). Required on photos, ignored on Reels and videos, optional on Stories.
+         * Horizontal position, from 0 (left) to 1 (right). Required on photos, ignored on Reels and videos, optional on image Stories. Send both x and y on video Stories, where username-only tags can publish without showing.
          */
         x?: number;
         /**
-         * Vertical position, from 0 (top) to 1 (bottom). Required on photos, ignored on Reels and videos, optional on Stories.
+         * Vertical position, from 0 (top) to 1 (bottom). Required on photos, ignored on Reels and videos, optional on image Stories. Send both x and y on video Stories, where username-only tags can publish without showing.
          */
         y?: number;
         /**

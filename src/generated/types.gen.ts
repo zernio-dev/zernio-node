@@ -18632,7 +18632,7 @@ export type InstagramPlatformData = {
      *
      * - Photos: require x/y coordinates. Photo tags without valid coordinates are skipped.
      * - Reels and videos: username only (coordinates are ignored).
-     * - Stories: optional coordinates.
+     * - Stories: coordinates are optional on image Stories. On video Stories send both x and y: username-only tags have been accepted without showing on the Story, and a tag with only one of x/y is sent username-only.
      * - Carousels: use mediaIndex to target specific slides (defaults to 0); video slides take username-only tags.
      *
      */
@@ -18642,11 +18642,11 @@ export type InstagramPlatformData = {
          */
         username: string;
         /**
-         * X coordinate position from left edge (0.0 = left, 0.5 = center, 1.0 = right). Required for photos, ignored for Reels/videos, optional for stories.
+         * X coordinate position from left edge (0.0 = left, 0.5 = center, 1.0 = right). Required for photos, ignored for Reels/videos, optional for image stories, send both x and y on video stories.
          */
         x?: number;
         /**
-         * Y coordinate position from top edge (0.0 = top, 0.5 = center, 1.0 = bottom). Required for photos, ignored for Reels/videos, optional for stories.
+         * Y coordinate position from top edge (0.0 = top, 0.5 = center, 1.0 = bottom). Required for photos, ignored for Reels/videos, optional for image stories, send both x and y on video stories.
          */
         y?: number;
         /**
