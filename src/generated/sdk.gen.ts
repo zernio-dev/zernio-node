@@ -2791,6 +2791,10 @@ export const listExternalPosts = <ThrowOnError extends boolean = false>(options:
  *
  * A `postId` or TikTok `url` that the listing has not stored is fetched from TikTok and imported as an external post, at any age, with its current metrics.
  *
+ * ### Instagram accounts
+ *
+ * An Instagram post or reel `url` that the listing has not stored is looked up by the date its link carries and imported, at any age within the 10,000 most recent posts Instagram lists for the account.
+ *
  * ### Analytics delay
  *
  * This endpoint confirms the post exists and returns its metadata, not its metrics: read those from `GET /v1/analytics`, where post-level insights (reach, impressions) still carry the platform's own delay (e.g. ~24h on Instagram). Only a post imported by this call returns the metrics it fetched.
