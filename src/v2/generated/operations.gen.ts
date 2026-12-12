@@ -1125,6 +1125,8 @@ export const operations = {
   getWorkspace: { method: 'GET', path: '/workspaces/{workspaceId}' },
   updateWorkspace: { method: 'PATCH', path: '/workspaces/{workspaceId}' },
   deleteWorkspace: { method: 'DELETE', path: '/workspaces/{workspaceId}', idempotencyRequired: true },
+  getWorkspaceInboxSync: { method: 'GET', path: '/workspaces/{workspaceId}/inbox-sync' },
+  updateWorkspaceInboxSync: { method: 'PATCH', path: '/workspaces/{workspaceId}/inbox-sync' },
   createWorkspaceApiKey: { method: 'POST', path: '/workspaces/{workspaceId}/api-keys' },
   listPosts: { method: 'GET', path: '/posts', cursor: 'query' },
   createPost: { method: 'POST', path: '/posts', idempotencyRequired: true },

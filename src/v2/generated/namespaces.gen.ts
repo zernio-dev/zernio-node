@@ -1513,6 +1513,8 @@ export function createNamespaces(transport: Transport<OperationId>) {
       getWorkspace: (options: OperationInput<T.GetWorkspaceData>) => transport.send<T.GetWorkspaceResponse>('getWorkspace', options),
       updateWorkspace: (options: OperationInput<T.UpdateWorkspaceData>) => transport.send<T.UpdateWorkspaceResponse>('updateWorkspace', options),
       deleteWorkspace: (options: OperationInput<T.DeleteWorkspaceData>) => transport.send<T.DeleteWorkspaceResponse>('deleteWorkspace', options),
+      getWorkspaceInboxSync: (options: OperationInput<T.GetWorkspaceInboxSyncData>) => transport.send<T.GetWorkspaceInboxSyncResponse>('getWorkspaceInboxSync', options),
+      updateWorkspaceInboxSync: (options: OperationInput<T.UpdateWorkspaceInboxSyncData>) => transport.send<T.UpdateWorkspaceInboxSyncResponse>('updateWorkspaceInboxSync', options),
       createWorkspaceApiKey: (options: OperationInput<T.CreateWorkspaceApiKeyData>) => transport.send<T.CreateWorkspaceApiKeyResponse>('createWorkspaceApiKey', options),
     },
     jobs: {
