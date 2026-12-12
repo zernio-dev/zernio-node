@@ -97636,7 +97636,7 @@ export type AnswerManagedAdsInfoRequestError = (ErrorResponse | {
      * Only with `PAYMENT_REQUIRED`: the billing page where the overdue bill is paid.
      */
     billingUrl?: string;
-});
+} | (ApiKeyRateLimitError | ErrorResponse));
 
 export type PrefillManagedAdsEnrollmentData = {
     body: {
