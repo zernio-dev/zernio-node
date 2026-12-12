@@ -318,7 +318,7 @@ export type AdAppliedDefaults = {
      */
     endDate?: string;
     /**
-     * Sent when the request sent no countries and the ad gets the long-standing United States default. Not sent on attach, Google Performance Max or Demand Gen, or a Google ad group joining `existingCampaignId`, which keep their own geo.
+     * Sent when the request sent no countries and the ad gets the long-standing United States default. Not sent on attach, Google Performance Max or Demand Gen, or a Google, Microsoft or Apple Ads ad group joining `existingCampaignId`, which keep their own geo.
      */
     countries?: Array<(string)>;
 };
