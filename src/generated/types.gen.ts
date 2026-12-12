@@ -89167,7 +89167,7 @@ export type UpdateAdSetData = {
          * Send true to stage this change instead of applying it. Nothing is written to the ad network; the response is `202` with the staged change and its diff. Apply it with POST /v1/ads/changes/{changeId}/confirm. Meta, Google, TikTok, X, Snapchat and Reddit; cannot be combined with `validateOnly` or `dryRun`.
          */
         stage?: boolean;
-        platform: 'facebook' | 'instagram' | 'tiktok' | 'linkedin' | 'pinterest' | 'google' | 'twitter' | 'openai' | 'reddit' | 'snapchat';
+        platform: 'facebook' | 'instagram' | 'tiktok' | 'linkedin' | 'pinterest' | 'google' | 'twitter' | 'openai' | 'reddit' | 'snapchat' | 'apple';
         /**
          * Omit if not updating budget
          */
@@ -89196,6 +89196,7 @@ export type UpdateAdSetData = {
          * - **X:** writes the line item's `bid_strategy`: LOWEST_COST_WITHOUT_CAP = AUTO, LOWEST_COST_WITH_BID_CAP = MAX, COST_CAP = TARGET, with `bidAmount` as `bid_amount_local_micro`. LOWEST_COST_WITH_MIN_ROAS is rejected with 422.
          * - **X objectives:** X decides which strategy the objective allows (TARGET only on REACH, FOLLOWERS and WEBSITE_CLICKS; MAX not on REACH or FOLLOWERS).
          * - **Reddit:** see the mapping in the description above (LOWEST_COST_WITH_MIN_ROAS returns 422).
+         * - **Apple Ads:** `LOWEST_COST_WITH_BID_CAP` with `bidAmount`, the ad group's max cost per tap in the ad account's currency. Any other strategy returns 422.
          * - **Others** (linkedin, pinterest, google): 501 Not Implemented when bidStrategy is set.
          *
          */
@@ -89279,16 +89280,16 @@ export type UpdateAdSetData = {
             devicePlatforms?: Array<('mobile' | 'desktop')>;
         } | null;
         /**
-         * Reddit only: the ad group's new start_time, ISO 8601. A value without an offset (`YYYY-MM-DD` or `YYYY-MM-DDTHH:MM:SS`) is read in the ad account timezone.
+         * Reddit and Apple Ads: the ad group's new start_time, ISO 8601. A value without an offset (`YYYY-MM-DD` or `YYYY-MM-DDTHH:MM:SS`) is read in the ad account timezone.
          *
-         * It cannot be earlier than the start of a campaign that starts in the future, nor at or after the ad group's end (400, `param: startDate`).
+         * On Reddit it cannot be earlier than the start of a campaign that starts in the future, nor at or after the ad group's end (400, `param: startDate`). On Apple Ads a start Apple refuses, such as one already past, returns 400 with Apple's reason.
          *
          * Every other platform ignores it (nothing is written and no error is returned, so a body that also sends `status` still applies it). Meta takes it in `platformSpecificData.startDate`.
          *
          */
         startDate?: string;
         /**
-         * Reddit only. The ad group's new end_time, ISO 8601, read in the ad account timezone when it has no offset; a date alone means the end of that day. `null` removes the end date so the ad group runs continuously.
+         * Reddit and Apple Ads. The ad group's new end_time, ISO 8601, read in the ad account timezone when it has no offset; a date alone means the end of that day. `null` removes the end date so the ad group runs continuously.
          *
          * Every other platform ignores it: nothing is written and no error is returned, so a body that also sends `status` still applies it. Meta takes it in `platformSpecificData.endDate`.
          *
@@ -89365,10 +89366,18 @@ export type UpdateAdSetData = {
         valueRulesApplied?: boolean;
         /**
          * Platform-specific post-launch delivery settings. The platform is implied by the
-         * `platform` body param. Meta and TikTok (`placements` only); other platforms return 400. Unknown keys are rejected.
+         * `platform` body param. Meta, TikTok (`placements` only) and Apple Ads (`searchMatch` and `devices` only); other platforms return 400. Unknown keys are rejected.
          *
          */
         platformSpecificData?: {
+            /**
+             * Apple Ads only. Turns Search Match on or off: Apple then also matches the ad group to searches from the app's metadata.
+             */
+            searchMatch?: boolean;
+            /**
+             * Apple Ads only. The devices the ad group shows on.
+             */
+            devices?: Array<('IPHONE' | 'IPAD')>;
             /**
              * TikTok only. Changes the ad group's placements with TikTok's `/adgroup/update/`.
              *
@@ -89649,7 +89658,7 @@ export type DeleteAdSetError = (ErrorResponse | {
 export type GetAdSetTargetingData = {
     path: {
         /**
-         * Reddit ad group ID, or the LinkedIn campaign ID
+         * Reddit ad group ID, the LinkedIn campaign ID, or the Apple Ads ad group ID
          */
         adSetId: string;
     };
@@ -89657,7 +89666,7 @@ export type GetAdSetTargetingData = {
         /**
          * Disambiguates when the same adSetId string exists on more than one connected platform.
          */
-        platform?: 'reddit' | 'amazon' | 'snapchat' | 'linkedin';
+        platform?: 'reddit' | 'amazon' | 'snapchat' | 'linkedin' | 'apple';
     };
 };
 
