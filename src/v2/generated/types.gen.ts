@@ -115427,6 +115427,11 @@ export type GetPhoneNumberVoiceResponses = {
          * Where inbound calls go: tel:+E164, sip: or wss://.
          */
         forwardTo: string | null;
+        sipAuthUsername: string | null;
+        /**
+         * Whether a SIP digest password is stored. It is never answered.
+         */
+        sipAuthPasswordConfigured: boolean;
         ringInBrowser: boolean;
         recordingEnabled: boolean;
         transcriptionEnabled: boolean;
@@ -115460,6 +115465,14 @@ export type EnablePhoneNumberVoiceData = {
          * tel:+E164, sip: or wss://. An empty string clears it; leaving it out keeps the current one.
          */
         forwardTo?: string;
+        /**
+         * Digest auth username for a sip: forward. Null or an empty string clears it; leaving it out keeps the current one.
+         */
+        sipAuthUsername?: string | null;
+        /**
+         * Digest auth password for a sip: forward. Stored encrypted, never answered. Null or an empty string clears it; leaving it out keeps the current one.
+         */
+        sipAuthPassword?: string | null;
         ringInBrowser?: boolean;
         recordingEnabled?: boolean;
         transcriptionEnabled?: boolean;
@@ -115579,6 +115592,11 @@ export type EnablePhoneNumberVoiceResponses = {
          * Where inbound calls go: tel:+E164, sip: or wss://.
          */
         forwardTo: string | null;
+        sipAuthUsername: string | null;
+        /**
+         * Whether a SIP digest password is stored. It is never answered.
+         */
+        sipAuthPasswordConfigured: boolean;
         ringInBrowser: boolean;
         recordingEnabled: boolean;
         transcriptionEnabled: boolean;

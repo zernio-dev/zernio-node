@@ -78120,6 +78120,14 @@ export type EnableVoiceOnNumberData = {
          */
         forwardTo?: string;
         /**
+         * Optional SIP digest auth username for a sip: forward destination. Send null or an empty string to clear; omit to preserve the stored value.
+         */
+        sipAuthUsername?: (string) | null;
+        /**
+         * Optional SIP digest auth password for a sip: forward destination. Stored encrypted and never returned by any endpoint. Send null or an empty string to clear; omit to preserve the stored value.
+         */
+        sipAuthPassword?: (string) | null;
+        /**
          * Ring the browsers registered via POST /v1/voice/calls/web/inbound first: the number's own (registered with its phoneNumberId) and the owner's open Zernio dashboard tabs. Unanswered after 20 seconds, declined, or with no tab open, the call takes the forward destination, else voicemail. Superseded by an active IVR.
          */
         ringInBrowser?: boolean;
@@ -78184,6 +78192,14 @@ export type EnableVoiceOnNumberResponse = ({
     enabled?: boolean;
     phoneNumber?: string;
     pstnForwardTo?: (string) | null;
+    /**
+     * SIP digest auth username for a sip: forward destination, or null if not set.
+     */
+    sipAuthUsername?: (string) | null;
+    /**
+     * True when a SIP digest password is stored. The password itself is never returned.
+     */
+    sipAuthPasswordConfigured?: boolean;
     ringInBrowser?: boolean;
     recordingEnabled?: boolean;
     transcriptionEnabled?: boolean;

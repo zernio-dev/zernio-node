@@ -14309,6 +14309,7 @@ export const remediateWhatsAppNumber = <ThrowOnError extends boolean = false>(op
  *
  * - Omitting `forwardTo` preserves the current destination.
  * - Sending an empty string clears it.
+ * - For `sip:` forwards that require digest authentication, pass `sipAuthUsername` and `sipAuthPassword` as separate fields (never inline in `forwardTo`). `sipAuthPassword` is stored encrypted and never returned; `sipAuthPasswordConfigured` indicates whether one is set. Omitting either preserves it; `null` or `""` clears it.
  *
  */
 export const enableVoiceOnNumber = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<EnableVoiceOnNumberData, ThrowOnError>) => {
