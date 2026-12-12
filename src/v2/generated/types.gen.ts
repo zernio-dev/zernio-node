@@ -79,7 +79,7 @@ export type AccountConnectedWebhook = {
         legId?: string;
     };
     /**
-     * True when the account was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the account was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/accounts/{accountId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -140,7 +140,7 @@ export type AccountDisconnectedWebhook = {
         legId?: string;
     };
     /**
-     * True when the account was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the account was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/accounts/{accountId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -182,7 +182,7 @@ export type AccountRestrictedWebhook = {
         legId?: string;
     };
     /**
-     * True when the account was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the account was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/accounts/{accountId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -215,7 +215,7 @@ export type AccountRecoveredWebhook = {
         legId?: string;
     };
     /**
-     * True when the account was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the account was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/accounts/{accountId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -252,7 +252,7 @@ export type AccountRateLimitedWebhook = {
         legId?: string;
     };
     /**
-     * True when the account was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the account was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/accounts/{accountId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -279,7 +279,7 @@ export type AccountPermissionsChangedWebhook = {
         legId?: string;
     };
     /**
-     * True when the account was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the account was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/accounts/{accountId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -321,7 +321,7 @@ export type AccountPrivacyRequestWebhook = {
         legId?: string;
     };
     /**
-     * True when the account was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the account was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/accounts/{accountId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -369,7 +369,7 @@ export type AccountAdsInitialSyncCompletedWebhook = {
         legId?: string;
     };
     /**
-     * True when the account was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the account was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/accounts/{accountId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -406,7 +406,7 @@ export type AccountAdsSyncFailedWebhook = {
         legId?: string;
     };
     /**
-     * True when the account was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the account was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/accounts/{accountId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -438,7 +438,7 @@ export type AccountAdsSyncRecoveredWebhook = {
         legId?: string;
     };
     /**
-     * True when the account was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the account was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/accounts/{accountId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -455,6 +455,7 @@ export type AnalyticsSyncedWebhook = {
         object: AccountSync | {
             id: string;
             type: 'account_sync';
+            accountId: string;
         };
         /**
          * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
@@ -462,7 +463,7 @@ export type AnalyticsSyncedWebhook = {
         legId?: string;
     };
     /**
-     * True when the account_sync was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the account_sync was too large to send: `data.object` holds only `id`, `type` and `accountId`, and this object has no GET; read metrics from `GET /v2/metrics/accounts` or `GET /v2/metrics/posts`.
      */
     dataTruncated?: true;
 };
@@ -504,7 +505,7 @@ export type ExternalPostCreatedWebhook = {
         legId?: string;
     };
     /**
-     * True when the external_post was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the external_post was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/accounts/{accountId}/external-posts` lists it.
      */
     dataTruncated?: true;
 };
@@ -533,7 +534,7 @@ export type ExternalPostUpdatedWebhook = {
         legId?: string;
     };
     /**
-     * True when the external_post was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the external_post was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/accounts/{accountId}/external-posts` lists it.
      */
     dataTruncated?: true;
 };
@@ -563,7 +564,7 @@ export type ExternalPostDeletedWebhook = {
         legId?: string;
     };
     /**
-     * True when the external_post was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the external_post was too large to send: `data.object` holds only `id` and `type`, and the deleted post has no GET.
      */
     dataTruncated?: true;
 };
@@ -611,7 +612,7 @@ export type PostTrackingCompletedWebhook = {
         legId?: string;
     };
     /**
-     * True when the external_post was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the external_post was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/accounts/{accountId}/external-posts` lists it.
      */
     dataTruncated?: true;
 };
@@ -649,7 +650,7 @@ export type PostAuthenticityChangedWebhook = {
         legId?: string;
     };
     /**
-     * True when the external_post was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the external_post was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/accounts/{accountId}/external-posts` lists it.
      */
     dataTruncated?: true;
 };
@@ -666,6 +667,7 @@ export type FileCreatedWebhook = {
         object: File | {
             id: string;
             type: 'file';
+            accountId: string;
         };
         /**
          * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
@@ -673,7 +675,7 @@ export type FileCreatedWebhook = {
         legId?: string;
     };
     /**
-     * True when the file was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the file was too large to send: `data.object` holds only `id`, `type` and `accountId`, and `GET /v2/files/{fileId}` (with `accountId`) returns all of it.
      */
     dataTruncated?: true;
 };
@@ -690,6 +692,7 @@ export type FileUpdatedWebhook = {
         object: File | {
             id: string;
             type: 'file';
+            accountId: string;
         };
         /**
          * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
@@ -697,7 +700,7 @@ export type FileUpdatedWebhook = {
         legId?: string;
     };
     /**
-     * True when the file was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the file was too large to send: `data.object` holds only `id`, `type` and `accountId`, and `GET /v2/files/{fileId}` (with `accountId`) returns all of it.
      */
     dataTruncated?: true;
 };
@@ -721,7 +724,7 @@ export type FileDeletedWebhook = {
         legId?: string;
     };
     /**
-     * True when the file was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the file was too large to send: `data.object` holds only `id` and `type`, and the deleted file has no GET.
      */
     dataTruncated?: true;
 };
@@ -738,6 +741,8 @@ export type CalendarEventCreatedWebhook = {
         object: CalendarEvent | {
             id: string;
             type: 'calendar_event';
+            accountId: string;
+            calendarId: string;
         };
         /**
          * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
@@ -745,7 +750,7 @@ export type CalendarEventCreatedWebhook = {
         legId?: string;
     };
     /**
-     * True when the calendar_event was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the calendar_event was too large to send: `data.object` holds only `id`, `type`, `accountId` and `calendarId`, and `GET /v2/calendars/events/{eventId}` (with `accountId`) returns all of it.
      */
     dataTruncated?: true;
 };
@@ -762,6 +767,8 @@ export type CalendarEventUpdatedWebhook = {
         object: CalendarEvent | {
             id: string;
             type: 'calendar_event';
+            accountId: string;
+            calendarId: string;
         };
         /**
          * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
@@ -769,7 +776,7 @@ export type CalendarEventUpdatedWebhook = {
         legId?: string;
     };
     /**
-     * True when the calendar_event was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the calendar_event was too large to send: `data.object` holds only `id`, `type`, `accountId` and `calendarId`, and `GET /v2/calendars/events/{eventId}` (with `accountId`) returns all of it.
      */
     dataTruncated?: true;
 };
@@ -801,7 +808,7 @@ export type CalendarEventDeletedWebhook = {
         legId?: string;
     };
     /**
-     * True when the calendar_event was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the calendar_event was too large to send: `data.object` holds only `id` and `type`, and the deleted event has no GET.
      */
     dataTruncated?: true;
 };
@@ -830,6 +837,7 @@ export type EmailSentWebhook = {
         object: EmailMessage | {
             id: string;
             type: 'email_message';
+            accountId: string;
         };
         /**
          * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
@@ -837,7 +845,7 @@ export type EmailSentWebhook = {
         legId?: string;
     };
     /**
-     * True when the email_message was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the email_message was too large to send: `data.object` holds only `id`, `type` and `accountId`, and `GET /v2/email/messages/{messageId}` (with `accountId`) returns all of it.
      */
     dataTruncated?: true;
 };
@@ -867,6 +875,7 @@ export type EmailUpdatedWebhook = {
         object: EmailMessage | {
             id: string;
             type: 'email_message';
+            accountId: string;
         };
         /**
          * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
@@ -874,7 +883,7 @@ export type EmailUpdatedWebhook = {
         legId?: string;
     };
     /**
-     * True when the email_message was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the email_message was too large to send: `data.object` holds only `id`, `type` and `accountId`, and `GET /v2/email/messages/{messageId}` (with `accountId`) returns all of it.
      */
     dataTruncated?: true;
 };
@@ -899,7 +908,7 @@ export type EmailDeletedWebhook = {
         legId?: string;
     };
     /**
-     * True when the email_message was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the email_message was too large to send: `data.object` holds only `id` and `type`, and the deleted message has no GET.
      */
     dataTruncated?: true;
 };
@@ -916,6 +925,7 @@ export type EmailSendFailedWebhook = {
         object: ScheduledEmail | {
             id: string;
             type: 'scheduled_email';
+            accountId: string;
         };
         /**
          * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
@@ -923,7 +933,7 @@ export type EmailSendFailedWebhook = {
         legId?: string;
     };
     /**
-     * True when the scheduled_email was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the scheduled_email was too large to send: `data.object` holds only `id`, `type` and `accountId`, and `GET /v2/email/scheduled-messages/{scheduleId}` (with `accountId`) returns all of it.
      */
     dataTruncated?: true;
 };
@@ -940,6 +950,7 @@ export type EmailOpenedWebhook = {
         object: EmailTracking | {
             id: string;
             type: 'email_tracking';
+            accountId: string;
         };
         /**
          * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
@@ -947,7 +958,7 @@ export type EmailOpenedWebhook = {
         legId?: string;
     };
     /**
-     * True when the email_tracking was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the email_tracking was too large to send: `data.object` holds only `id`, `type` and `accountId`, and `GET /v2/email/tracking/{trackingId}` (with `accountId`) returns all of it.
      */
     dataTruncated?: true;
 };
@@ -975,6 +986,7 @@ export type EmailLinkClickedWebhook = {
         object: EmailTracking | {
             id: string;
             type: 'email_tracking';
+            accountId: string;
         };
         /**
          * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
@@ -982,7 +994,7 @@ export type EmailLinkClickedWebhook = {
         legId?: string;
     };
     /**
-     * True when the email_tracking was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the email_tracking was too large to send: `data.object` holds only `id`, `type` and `accountId`, and `GET /v2/email/tracking/{trackingId}` (with `accountId`) returns all of it.
      */
     dataTruncated?: true;
 };
@@ -1017,6 +1029,7 @@ export type EmailThreadRepliedWebhook = {
         object: EmailTracking | {
             id: string;
             type: 'email_tracking';
+            accountId: string;
         };
         /**
          * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
@@ -1024,7 +1037,7 @@ export type EmailThreadRepliedWebhook = {
         legId?: string;
     };
     /**
-     * True when the email_tracking was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the email_tracking was too large to send: `data.object` holds only `id`, `type` and `accountId`, and `GET /v2/email/tracking/{trackingId}` (with `accountId`) returns all of it.
      */
     dataTruncated?: true;
 };
@@ -1093,6 +1106,7 @@ export type EmailBouncedWebhook = {
         object: EmailMessage | {
             id: string;
             type: 'email_message';
+            accountId: string;
         };
         /**
          * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
@@ -1100,7 +1114,7 @@ export type EmailBouncedWebhook = {
         legId?: string;
     };
     /**
-     * True when the email_message was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the email_message was too large to send: `data.object` holds only `id`, `type` and `accountId`, and `GET /v2/email/messages/{messageId}` (with `accountId`) returns all of it.
      */
     dataTruncated?: true;
 };
@@ -1139,7 +1153,7 @@ export type WhatsAppAccountStatusUpdatedWebhook = {
         legId?: string;
     };
     /**
-     * True when the account was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the account was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/accounts/{accountId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -1175,7 +1189,7 @@ export type WhatsAppAccountQualityUpdatedWebhook = {
         legId?: string;
     };
     /**
-     * True when the account was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the account was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/accounts/{accountId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -1233,7 +1247,7 @@ export type WhatsAppAccountHealthUpdatedWebhook = {
         legId?: string;
     };
     /**
-     * True when the account was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the account was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/accounts/{accountId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -1265,7 +1279,7 @@ export type WhatsAppAccountAlertReceivedWebhook = {
         legId?: string;
     };
     /**
-     * True when the account was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the account was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/accounts/{accountId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -1298,7 +1312,7 @@ export type WhatsAppAccountNameStatusUpdatedWebhook = {
         legId?: string;
     };
     /**
-     * True when the account was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the account was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/accounts/{accountId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -1315,6 +1329,9 @@ export type WhatsAppContactIdentityChangedWebhook = {
         object: WhatsAppContactIdentityChange | {
             id: string;
             type: 'whatsapp_contact_identity_change';
+            accountId: string;
+            contactId: string | null;
+            conversationId: string | null;
         };
         /**
          * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
@@ -1322,7 +1339,7 @@ export type WhatsAppContactIdentityChangedWebhook = {
         legId?: string;
     };
     /**
-     * True when the whatsapp_contact_identity_change was too large to send: `data.object` holds only its `id` and `type`, and this object has no GET.
+     * True when the whatsapp_contact_identity_change was too large to send: `data.object` holds only `id`, `type`, `accountId`, `contactId` and `conversationId`, and this object has no GET.
      */
     dataTruncated?: true;
 };
@@ -6636,7 +6653,7 @@ export type AdChangeStagedWebhook = {
         legId?: string;
     };
     /**
-     * True when the ad_change was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the ad_change was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/ads/changes/{changeId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -6730,7 +6747,7 @@ export type AdChangeConfirmedWebhook = {
         legId?: string;
     };
     /**
-     * True when the ad_change was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the ad_change was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/ads/changes/{changeId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -6754,7 +6771,7 @@ export type AdChangeFailedWebhook = {
         legId?: string;
     };
     /**
-     * True when the ad_change was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the ad_change was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/ads/changes/{changeId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -6782,7 +6799,7 @@ export type CampaignCreatedWebhook = {
         legId?: string;
     };
     /**
-     * True when the campaign was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the campaign was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/campaigns/{campaignId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -6814,7 +6831,7 @@ export type CampaignUpdatedWebhook = {
         legId?: string;
     };
     /**
-     * True when the campaign was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the campaign was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/campaigns/{campaignId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -6846,7 +6863,7 @@ export type CampaignStatusChangedWebhook = {
         legId?: string;
     };
     /**
-     * True when the campaign was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the campaign was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/campaigns/{campaignId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -6876,7 +6893,7 @@ export type CampaignBudgetDepletedWebhook = {
         legId?: string;
     };
     /**
-     * True when the campaign was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the campaign was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/campaigns/{campaignId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -6904,7 +6921,7 @@ export type AdSetCreatedWebhook = {
         legId?: string;
     };
     /**
-     * True when the ad_set was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the ad_set was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/ad-sets/{adSetId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -6936,7 +6953,7 @@ export type AdSetUpdatedWebhook = {
         legId?: string;
     };
     /**
-     * True when the ad_set was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the ad_set was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/ad-sets/{adSetId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -6964,7 +6981,7 @@ export type AdCreatedWebhook = {
         legId?: string;
     };
     /**
-     * True when the ad was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the ad was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/ads/{adId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -6996,7 +7013,7 @@ export type AdUpdatedWebhook = {
         legId?: string;
     };
     /**
-     * True when the ad was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the ad was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/ads/{adId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -7033,7 +7050,7 @@ export type AdReviewApprovedWebhook = {
         legId?: string;
     };
     /**
-     * True when the ad was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the ad was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/ads/{adId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -7070,7 +7087,7 @@ export type AdReviewRejectedWebhook = {
         legId?: string;
     };
     /**
-     * True when the ad was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the ad was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/ads/{adId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -7103,7 +7120,7 @@ export type AdDeliveryIssueWebhook = {
         legId?: string;
     };
     /**
-     * True when the ad was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the ad was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/ads/{adId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -7124,6 +7141,9 @@ export type AdStatusChangedWebhook = {
         object: AdStatusChange | {
             id: string;
             type: 'ad_status_change';
+            platformAdAccountId: string;
+            platformId: string;
+            adId: string | null;
         };
         /**
          * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
@@ -7131,7 +7151,7 @@ export type AdStatusChangedWebhook = {
         legId?: string;
     };
     /**
-     * True when the ad_status_change was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the ad_status_change was too large to send: `data.object` holds only `id`, `type`, `platformAdAccountId`, `platformId` and `adId`, and this object has no GET (for a stored ad, `GET /v2/ads/{adId}` returns the ad).
      */
     dataTruncated?: true;
 };
@@ -7188,7 +7208,7 @@ export type AdAccountStatusChangedWebhook = {
         legId?: string;
     };
     /**
-     * True when the ad_account was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the ad_account was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/ad-accounts/{adAccountId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -7217,7 +7237,7 @@ export type AdVideoProcessedWebhook = {
         legId?: string;
     };
     /**
-     * True when the ad_video was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the ad_video was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/ad-accounts/{adAccountId}/videos/{videoId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -7234,6 +7254,8 @@ export type LeadReceivedWebhook = {
         object: Lead | {
             id: string;
             type: 'lead';
+            accountId: string;
+            formId: string | null;
         };
         /**
          * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
@@ -7241,7 +7263,7 @@ export type LeadReceivedWebhook = {
         legId?: string;
     };
     /**
-     * True when the lead was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the lead was too large to send: `data.object` holds only `id`, `type`, `accountId` and `formId`, and `GET /v2/leads` (or `GET /v2/lead-forms/{formId}/leads` with `accountId` when `formId` is set) lists it.
      */
     dataTruncated?: true;
 };
@@ -7265,7 +7287,7 @@ export type ManagedAdsApplicationSubmittedWebhook = {
         legId?: string;
     };
     /**
-     * True when the managed_business was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the managed_business was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/ads/managed-businesses/{enrollmentId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -7293,7 +7315,7 @@ export type ManagedAdsApplicationNeedsInfoWebhook = {
         legId?: string;
     };
     /**
-     * True when the managed_business was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the managed_business was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/ads/managed-businesses/{enrollmentId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -7317,7 +7339,7 @@ export type ManagedAdsApplicationApprovedWebhook = {
         legId?: string;
     };
     /**
-     * True when the managed_business was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the managed_business was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/ads/managed-businesses/{enrollmentId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -7341,7 +7363,7 @@ export type ManagedAdsApplicationRejectedWebhook = {
         legId?: string;
     };
     /**
-     * True when the managed_business was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the managed_business was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/ads/managed-businesses/{enrollmentId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -7365,7 +7387,7 @@ export type ManagedAdsAccountOpenedWebhook = {
         legId?: string;
     };
     /**
-     * True when the managed_ad_account was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the managed_ad_account was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/ads/managed-ad-accounts/{managedAdAccountId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -7389,7 +7411,7 @@ export type ManagedAdsAccountReadyWebhook = {
         legId?: string;
     };
     /**
-     * True when the managed_ad_account was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the managed_ad_account was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/ads/managed-ad-accounts/{managedAdAccountId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -7421,7 +7443,7 @@ export type ManagedAdsAccountPausedWebhook = {
         legId?: string;
     };
     /**
-     * True when the managed_ad_account was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the managed_ad_account was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/ads/managed-ad-accounts/{managedAdAccountId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -7449,7 +7471,7 @@ export type ManagedAdsAccountResumedWebhook = {
         legId?: string;
     };
     /**
-     * True when the managed_ad_account was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the managed_ad_account was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/ads/managed-ad-accounts/{managedAdAccountId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -7492,7 +7514,7 @@ export type ManagedAdsVerificationActionNeededWebhook = {
         legId?: string;
     };
     /**
-     * True when the managed_ad_account was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the managed_ad_account was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/ads/managed-ad-accounts/{managedAdAccountId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -7535,7 +7557,7 @@ export type ManagedAdsVerificationVerifiedWebhook = {
         legId?: string;
     };
     /**
-     * True when the managed_ad_account was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the managed_ad_account was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/ads/managed-ad-accounts/{managedAdAccountId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -7577,7 +7599,7 @@ export type ManagedAdsAdReviewWebhook = {
         legId?: string;
     };
     /**
-     * True when the ad was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the ad was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/ads/{adId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -15005,6 +15027,7 @@ export type AutomationRunCompletedWebhook = {
         object: AutomationRun | {
             id: string;
             type: 'automation_run';
+            automationId: string;
         };
         /**
          * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
@@ -15012,7 +15035,7 @@ export type AutomationRunCompletedWebhook = {
         legId?: string;
     };
     /**
-     * True when the automation_run was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the automation_run was too large to send: `data.object` holds only `id`, `type` and `automationId`, and `GET /v2/automations/{automationId}/runs/{runId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -15124,6 +15147,7 @@ export type AutomationRunExitedWebhook = {
         object: AutomationRun | {
             id: string;
             type: 'automation_run';
+            automationId: string;
         };
         /**
          * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
@@ -15131,7 +15155,7 @@ export type AutomationRunExitedWebhook = {
         legId?: string;
     };
     /**
-     * True when the automation_run was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the automation_run was too large to send: `data.object` holds only `id`, `type` and `automationId`, and `GET /v2/automations/{automationId}/runs/{runId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -15148,6 +15172,7 @@ export type AutomationRunFailedWebhook = {
         object: AutomationRun | {
             id: string;
             type: 'automation_run';
+            automationId: string;
         };
         /**
          * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
@@ -15155,7 +15180,7 @@ export type AutomationRunFailedWebhook = {
         legId?: string;
     };
     /**
-     * True when the automation_run was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the automation_run was too large to send: `data.object` holds only `id`, `type` and `automationId`, and `GET /v2/automations/{automationId}/runs/{runId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -15172,6 +15197,7 @@ export type AutomationRunClickedWebhook = {
         object: AutomationRun | {
             id: string;
             type: 'automation_run';
+            automationId: string;
         };
         /**
          * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
@@ -15179,7 +15205,7 @@ export type AutomationRunClickedWebhook = {
         legId?: string;
     };
     /**
-     * True when the automation_run was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the automation_run was too large to send: `data.object` holds only `id`, `type` and `automationId`, and `GET /v2/automations/{automationId}/runs/{runId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -15196,6 +15222,7 @@ export type SequenceEnrolledWebhook = {
         object: AutomationRun | {
             id: string;
             type: 'automation_run';
+            automationId: string;
         };
         /**
          * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
@@ -15203,7 +15230,7 @@ export type SequenceEnrolledWebhook = {
         legId?: string;
     };
     /**
-     * True when the automation_run was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the automation_run was too large to send: `data.object` holds only `id`, `type` and `automationId`, and `GET /v2/automations/{automationId}/runs/{runId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -15224,6 +15251,7 @@ export type SequenceExitedWebhook = {
         object: AutomationRun | {
             id: string;
             type: 'automation_run';
+            automationId: string;
         };
         /**
          * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
@@ -15231,7 +15259,7 @@ export type SequenceExitedWebhook = {
         legId?: string;
     };
     /**
-     * True when the automation_run was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the automation_run was too large to send: `data.object` holds only `id`, `type` and `automationId`, and `GET /v2/automations/{automationId}/runs/{runId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -15252,6 +15280,7 @@ export type WorkflowRunStartedWebhook = {
         object: AutomationRun | {
             id: string;
             type: 'automation_run';
+            automationId: string;
         };
         /**
          * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
@@ -15259,7 +15288,7 @@ export type WorkflowRunStartedWebhook = {
         legId?: string;
     };
     /**
-     * True when the automation_run was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the automation_run was too large to send: `data.object` holds only `id`, `type` and `automationId`, and `GET /v2/automations/{automationId}/runs/{runId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -15280,6 +15309,7 @@ export type WorkflowRunCompletedWebhook = {
         object: AutomationRun | {
             id: string;
             type: 'automation_run';
+            automationId: string;
         };
         /**
          * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
@@ -15287,7 +15317,7 @@ export type WorkflowRunCompletedWebhook = {
         legId?: string;
     };
     /**
-     * True when the automation_run was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the automation_run was too large to send: `data.object` holds only `id`, `type` and `automationId`, and `GET /v2/automations/{automationId}/runs/{runId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -15308,6 +15338,7 @@ export type WorkflowRunFailedWebhook = {
         object: AutomationRun | {
             id: string;
             type: 'automation_run';
+            automationId: string;
         };
         /**
          * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
@@ -15315,7 +15346,7 @@ export type WorkflowRunFailedWebhook = {
         legId?: string;
     };
     /**
-     * True when the automation_run was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the automation_run was too large to send: `data.object` holds only `id`, `type` and `automationId`, and `GET /v2/automations/{automationId}/runs/{runId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -15336,6 +15367,7 @@ export type AutomationAlertOpenedWebhook = {
         object: AutomationAlert | {
             id: string;
             type: 'automation_alert';
+            automationId: string;
         };
         /**
          * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
@@ -15343,7 +15375,7 @@ export type AutomationAlertOpenedWebhook = {
         legId?: string;
     };
     /**
-     * True when the automation_alert was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the automation_alert was too large to send: `data.object` holds only `id`, `type` and `automationId`, and `GET /v2/automations/alerts` (filtered by `automationId`) lists it.
      */
     dataTruncated?: true;
 };
@@ -15364,6 +15396,7 @@ export type AutomationAlertEscalatedWebhook = {
         object: AutomationAlert | {
             id: string;
             type: 'automation_alert';
+            automationId: string;
         };
         /**
          * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
@@ -15371,7 +15404,7 @@ export type AutomationAlertEscalatedWebhook = {
         legId?: string;
     };
     /**
-     * True when the automation_alert was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the automation_alert was too large to send: `data.object` holds only `id`, `type` and `automationId`, and `GET /v2/automations/alerts` (filtered by `automationId`) lists it.
      */
     dataTruncated?: true;
 };
@@ -15392,6 +15425,7 @@ export type AutomationAlertResolvedWebhook = {
         object: AutomationAlert | {
             id: string;
             type: 'automation_alert';
+            automationId: string;
         };
         /**
          * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
@@ -15399,7 +15433,7 @@ export type AutomationAlertResolvedWebhook = {
         legId?: string;
     };
     /**
-     * True when the automation_alert was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the automation_alert was too large to send: `data.object` holds only `id`, `type` and `automationId`, and `GET /v2/automations/alerts` (filtered by `automationId`) lists it.
      */
     dataTruncated?: true;
 };
@@ -16099,6 +16133,7 @@ export type BlogArticlePublishedWebhook = {
         object: AnnouncedBlogArticle | {
             id: string;
             type: 'blog_article';
+            blogId: string;
         };
         /**
          * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
@@ -16106,7 +16141,7 @@ export type BlogArticlePublishedWebhook = {
         legId?: string;
     };
     /**
-     * True when the blog_article was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the blog_article was too large to send: `data.object` holds only `id`, `type` and `blogId`, and `GET /v2/blogs/{blogId}/articles/{articleId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -16156,6 +16191,7 @@ export type BlogArticleFailedWebhook = {
         object: AnnouncedBlogArticle | {
             id: string;
             type: 'blog_article';
+            blogId: string;
         };
         /**
          * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
@@ -16163,7 +16199,7 @@ export type BlogArticleFailedWebhook = {
         legId?: string;
     };
     /**
-     * True when the blog_article was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the blog_article was too large to send: `data.object` holds only `id`, `type` and `blogId`, and `GET /v2/blogs/{blogId}/articles/{articleId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -16314,7 +16350,7 @@ export type WhatsAppTemplateStatusUpdatedWebhook = {
         legId?: string;
     };
     /**
-     * True when the whatsapp_template was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the whatsapp_template was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/channels/whatsapp/{accountId}/templates/{templateId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -16352,7 +16388,7 @@ export type WhatsAppTemplateCategoryUpdatedWebhook = {
         legId?: string;
     };
     /**
-     * True when the whatsapp_template was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the whatsapp_template was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/channels/whatsapp/{accountId}/templates/{templateId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -16369,6 +16405,9 @@ export type WhatsAppAutomaticEventWebhook = {
         object: WhatsAppAutomaticEvent | {
             id: string;
             type: 'whatsapp_automatic_event';
+            accountId: string;
+            conversationId: string | null;
+            messageId: string;
         };
         /**
          * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
@@ -16376,7 +16415,7 @@ export type WhatsAppAutomaticEventWebhook = {
         legId?: string;
     };
     /**
-     * True when the whatsapp_automatic_event was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the whatsapp_automatic_event was too large to send: `data.object` holds only `id`, `type`, `accountId`, `conversationId` and `messageId`, and this object has no GET.
      */
     dataTruncated?: true;
 };
@@ -16437,7 +16476,7 @@ export type SmsRegistrationActionRequiredWebhook = {
         legId?: string;
     };
     /**
-     * True when the sms_registration was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the sms_registration was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/channels/sms/registrations/{registrationId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -16469,7 +16508,7 @@ export type SmsRegistrationStatusUpdatedWebhook = {
         legId?: string;
     };
     /**
-     * True when the sms_registration was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the sms_registration was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/channels/sms/registrations/{registrationId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -16501,7 +16540,7 @@ export type RcsAgentStatusUpdatedWebhook = {
         legId?: string;
     };
     /**
-     * True when the rcs_agent was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the rcs_agent was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/channels/rcs/agents/{agentId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -16530,7 +16569,7 @@ export type BrandedCallingIdentityActionRequiredWebhook = {
         legId?: string;
     };
     /**
-     * True when the branded_calling_identity was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the branded_calling_identity was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/branded-calling/identities/{identityId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -16562,7 +16601,7 @@ export type BrandedCallingIdentityStatusUpdatedWebhook = {
         legId?: string;
     };
     /**
-     * True when the branded_calling_identity was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the branded_calling_identity was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/branded-calling/identities/{identityId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -16595,7 +16634,7 @@ export type BrandedCallingNumberStatusUpdatedWebhook = {
         legId?: string;
     };
     /**
-     * True when the branded_calling_identity was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the branded_calling_identity was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/branded-calling/identities/{identityId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -16630,7 +16669,7 @@ export type PhoneNumberStockAvailableWebhook = {
         legId?: string;
     };
     /**
-     * True when the stock_watch was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the stock_watch was too large to send: `data.object` holds only `id` and `type`, and a fired watch is deleted and has no GET.
      */
     dataTruncated?: true;
 };
@@ -16658,7 +16697,7 @@ export type WhatsappNumberKycSubmittedWebhook = {
         legId?: string;
     };
     /**
-     * True when the phone_number was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the phone_number was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/phone-numbers/{phoneNumberId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -16693,7 +16732,7 @@ export type WhatsappNumberActivatedWebhook = {
         legId?: string;
     };
     /**
-     * True when the phone_number was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the phone_number was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/phone-numbers/{phoneNumberId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -16725,7 +16764,7 @@ export type WhatsappNumberDeclinedWebhook = {
         legId?: string;
     };
     /**
-     * True when the phone_number was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the phone_number was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/phone-numbers/{phoneNumberId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -16772,7 +16811,7 @@ export type WhatsappNumberActionRequiredWebhook = {
         legId?: string;
     };
     /**
-     * True when the phone_number was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the phone_number was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/phone-numbers/{phoneNumberId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -16804,7 +16843,7 @@ export type WhatsappNumberVerificationRequiredWebhook = {
         legId?: string;
     };
     /**
-     * True when the phone_number was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the phone_number was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/phone-numbers/{phoneNumberId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -16836,7 +16875,7 @@ export type WhatsappNumberSuspendedWebhook = {
         legId?: string;
     };
     /**
-     * True when the phone_number was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the phone_number was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/phone-numbers/{phoneNumberId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -16864,7 +16903,7 @@ export type WhatsappNumberReactivatedWebhook = {
         legId?: string;
     };
     /**
-     * True when the phone_number was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the phone_number was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/phone-numbers/{phoneNumberId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -16896,7 +16935,7 @@ export type WhatsappNumberReleasedWebhook = {
         legId?: string;
     };
     /**
-     * True when the phone_number was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the phone_number was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/phone-numbers/{phoneNumberId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -17819,7 +17858,7 @@ export type CommentReceivedWebhook = {
         legId?: string;
     };
     /**
-     * True when the comment was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the comment was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/comments` lists it.
      */
     dataTruncated?: true;
 };
@@ -17843,7 +17882,7 @@ export type ReviewNewWebhook = {
         legId?: string;
     };
     /**
-     * True when the review was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the review was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/reviews/{reviewId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -17867,7 +17906,7 @@ export type ReviewUpdatedWebhook = {
         legId?: string;
     };
     /**
-     * True when the review was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the review was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/reviews/{reviewId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -17891,7 +17930,7 @@ export type ReviewRestoredWebhook = {
         legId?: string;
     };
     /**
-     * True when the review was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the review was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/reviews/{reviewId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -17919,7 +17958,7 @@ export type ReviewDeletedWebhook = {
         legId?: string;
     };
     /**
-     * True when the review was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the review was too large to send: `data.object` holds only `id` and `type`, and the deleted review has no GET.
      */
     dataTruncated?: true;
 };
@@ -17958,6 +17997,7 @@ export type MentionReceivedWebhook = {
         object: StoredMention | {
             id: string;
             type: 'mention';
+            accountId: string;
         };
         /**
          * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
@@ -17965,7 +18005,7 @@ export type MentionReceivedWebhook = {
         legId?: string;
     };
     /**
-     * True when the mention was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the mention was too large to send: `data.object` holds only `id`, `type` and `accountId`, and `GET /v2/mentions` (filtered by `accountId`) lists it.
      */
     dataTruncated?: true;
 };
@@ -18281,6 +18321,7 @@ export type CommerceProductCreatedWebhook = {
         object: CommerceProductEvent | {
             id: string;
             type: 'product';
+            accountId: string;
         };
         /**
          * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
@@ -18288,7 +18329,7 @@ export type CommerceProductCreatedWebhook = {
         legId?: string;
     };
     /**
-     * True when the product was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the product was too large to send: `data.object` holds only `id`, `type` and `accountId`, and `GET /v2/stores/{accountId}/products/{productId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -18329,6 +18370,7 @@ export type CommerceProductUpdatedWebhook = {
         object: CommerceProductEvent | {
             id: string;
             type: 'product';
+            accountId: string;
         };
         /**
          * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
@@ -18336,7 +18378,7 @@ export type CommerceProductUpdatedWebhook = {
         legId?: string;
     };
     /**
-     * True when the product was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the product was too large to send: `data.object` holds only `id`, `type` and `accountId`, and `GET /v2/stores/{accountId}/products/{productId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -18353,6 +18395,7 @@ export type CommerceProductDeletedWebhook = {
         object: CommerceProductEvent | {
             id: string;
             type: 'product';
+            accountId: string;
         };
         /**
          * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
@@ -18360,7 +18403,7 @@ export type CommerceProductDeletedWebhook = {
         legId?: string;
     };
     /**
-     * True when the product was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the product was too large to send: `data.object` holds only `id`, `type` and `accountId`, and the deleted product has no GET.
      */
     dataTruncated?: true;
 };
@@ -18377,6 +18420,7 @@ export type CommerceOrderCreatedWebhook = {
         object: CommerceOrderEvent | {
             id: string;
             type: 'order';
+            accountId: string;
         };
         /**
          * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
@@ -18384,7 +18428,7 @@ export type CommerceOrderCreatedWebhook = {
         legId?: string;
     };
     /**
-     * True when the order was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the order was too large to send: `data.object` holds only `id`, `type` and `accountId`, and `GET /v2/stores/{accountId}/orders/{orderId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -18421,6 +18465,7 @@ export type CommerceOrderUpdatedWebhook = {
         object: CommerceOrderEvent | {
             id: string;
             type: 'order';
+            accountId: string;
         };
         /**
          * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
@@ -18428,7 +18473,7 @@ export type CommerceOrderUpdatedWebhook = {
         legId?: string;
     };
     /**
-     * True when the order was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the order was too large to send: `data.object` holds only `id`, `type` and `accountId`, and `GET /v2/stores/{accountId}/orders/{orderId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -18445,6 +18490,7 @@ export type CommerceOrderRefundedWebhook = {
         object: CommerceOrderEvent | {
             id: string;
             type: 'order';
+            accountId: string;
         };
         /**
          * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
@@ -18452,7 +18498,7 @@ export type CommerceOrderRefundedWebhook = {
         legId?: string;
     };
     /**
-     * True when the order was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the order was too large to send: `data.object` holds only `id`, `type` and `accountId`, and `GET /v2/stores/{accountId}/orders/{orderId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -19251,7 +19297,7 @@ export type CallReceivedWebhook = {
         legId?: string;
     };
     /**
-     * True when the call was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the call was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/calls/{callId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -19275,7 +19321,7 @@ export type CallEndedWebhook = {
         legId?: string;
     };
     /**
-     * True when the call was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the call was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/calls/{callId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -19306,7 +19352,7 @@ export type CallFailedWebhook = {
         legId?: string;
     };
     /**
-     * True when the call was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the call was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/calls/{callId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -19335,7 +19381,7 @@ export type CallTranscriptSegmentWebhook = {
         legId?: string;
     };
     /**
-     * True when the call was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the call was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/calls/{callId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -19366,7 +19412,7 @@ export type CallRecordingReadyWebhook = {
         legId?: string;
     };
     /**
-     * True when the call was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the call was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/calls/{callId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -19383,6 +19429,8 @@ export type CallPermissionRequestWebhook = {
         object: CallPermissionReply | {
             id: string;
             type: 'call_permission_reply';
+            accountId: string;
+            from: string;
         };
         /**
          * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
@@ -19390,7 +19438,7 @@ export type CallPermissionRequestWebhook = {
         legId?: string;
     };
     /**
-     * True when the call_permission_reply was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the call_permission_reply was too large to send: `data.object` holds only `id`, `type`, `accountId` and `from`, and this object has no GET; `GET /v2/calls/permissions` reads the live permission state.
      */
     dataTruncated?: true;
 };
@@ -19439,7 +19487,7 @@ export type ContactUpdatedWebhook = {
         legId?: string;
     };
     /**
-     * True when the contact was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the contact was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/contacts/{contactId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -19467,7 +19515,7 @@ export type ContactDeletedWebhook = {
         legId?: string;
     };
     /**
-     * True when the contact was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the contact was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/contacts/{contactId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -19496,7 +19544,7 @@ export type ContactTagAddedWebhook = {
         legId?: string;
     };
     /**
-     * True when the contact was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the contact was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/contacts/{contactId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -19525,7 +19573,7 @@ export type ContactTagRemovedWebhook = {
         legId?: string;
     };
     /**
-     * True when the contact was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the contact was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/contacts/{contactId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -19565,7 +19613,7 @@ export type ContactFieldChangedWebhook = {
         legId?: string;
     };
     /**
-     * True when the contact was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the contact was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/contacts/{contactId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -20271,6 +20319,8 @@ export type MessageReceivedWebhook = {
         object: Message | {
             id: string;
             type: 'message';
+            conversationId: string;
+            accountId: string;
         };
         /**
          * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
@@ -20278,7 +20328,7 @@ export type MessageReceivedWebhook = {
         legId?: string;
     };
     /**
-     * True when the message was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the message was too large to send: `data.object` holds only `id`, `type`, `conversationId` and `accountId`, and `GET /v2/conversations/{conversationId}/messages` returns it.
      */
     dataTruncated?: true;
 };
@@ -20376,6 +20426,8 @@ export type MessageSentWebhook = {
         object: Message | {
             id: string;
             type: 'message';
+            conversationId: string;
+            accountId: string;
         };
         /**
          * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
@@ -20383,7 +20435,7 @@ export type MessageSentWebhook = {
         legId?: string;
     };
     /**
-     * True when the message was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the message was too large to send: `data.object` holds only `id`, `type`, `conversationId` and `accountId`, and `GET /v2/conversations/{conversationId}/messages` returns it.
      */
     dataTruncated?: true;
 };
@@ -20408,6 +20460,8 @@ export type MessageDeliveredWebhook = {
         object: Message | {
             id: string;
             type: 'message';
+            conversationId: string;
+            accountId: string;
         };
         /**
          * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
@@ -20415,7 +20469,7 @@ export type MessageDeliveredWebhook = {
         legId?: string;
     };
     /**
-     * True when the message was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the message was too large to send: `data.object` holds only `id`, `type`, `conversationId` and `accountId`, and `GET /v2/conversations/{conversationId}/messages` returns it.
      */
     dataTruncated?: true;
 };
@@ -20440,6 +20494,8 @@ export type MessageReadWebhook = {
         object: Message | {
             id: string;
             type: 'message';
+            conversationId: string;
+            accountId: string;
         };
         /**
          * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
@@ -20447,7 +20503,7 @@ export type MessageReadWebhook = {
         legId?: string;
     };
     /**
-     * True when the message was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the message was too large to send: `data.object` holds only `id`, `type`, `conversationId` and `accountId`, and `GET /v2/conversations/{conversationId}/messages` returns it.
      */
     dataTruncated?: true;
 };
@@ -20473,6 +20529,8 @@ export type MessagePlayedWebhook = {
         object: Message | {
             id: string;
             type: 'message';
+            conversationId: string;
+            accountId: string;
         };
         /**
          * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
@@ -20480,7 +20538,7 @@ export type MessagePlayedWebhook = {
         legId?: string;
     };
     /**
-     * True when the message was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the message was too large to send: `data.object` holds only `id`, `type`, `conversationId` and `accountId`, and `GET /v2/conversations/{conversationId}/messages` returns it.
      */
     dataTruncated?: true;
 };
@@ -20498,6 +20556,8 @@ export type MessageHeldWebhook = {
         object: Message | {
             id: string;
             type: 'message';
+            conversationId: string;
+            accountId: string;
         };
         /**
          * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
@@ -20505,7 +20565,7 @@ export type MessageHeldWebhook = {
         legId?: string;
     };
     /**
-     * True when the message was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the message was too large to send: `data.object` holds only `id`, `type`, `conversationId` and `accountId`, and `GET /v2/conversations/{conversationId}/messages` returns it.
      */
     dataTruncated?: true;
 };
@@ -20530,6 +20590,8 @@ export type MessageFailedWebhook = {
         object: Message | {
             id: string;
             type: 'message';
+            conversationId: string;
+            accountId: string;
         };
         /**
          * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
@@ -20537,7 +20599,7 @@ export type MessageFailedWebhook = {
         legId?: string;
     };
     /**
-     * True when the message was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the message was too large to send: `data.object` holds only `id`, `type`, `conversationId` and `accountId`, and `GET /v2/conversations/{conversationId}/messages` returns it.
      */
     dataTruncated?: true;
 };
@@ -20554,6 +20616,8 @@ export type MessageEditedWebhook = {
         object: Message | {
             id: string;
             type: 'message';
+            conversationId: string;
+            accountId: string;
         };
         /**
          * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
@@ -20561,7 +20625,7 @@ export type MessageEditedWebhook = {
         legId?: string;
     };
     /**
-     * True when the message was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the message was too large to send: `data.object` holds only `id`, `type`, `conversationId` and `accountId`, and `GET /v2/conversations/{conversationId}/messages` returns it.
      */
     dataTruncated?: true;
 };
@@ -20578,6 +20642,8 @@ export type MessageDeletedWebhook = {
         object: Message | {
             id: string;
             type: 'message';
+            conversationId: string;
+            accountId: string;
         };
         /**
          * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
@@ -20585,7 +20651,7 @@ export type MessageDeletedWebhook = {
         legId?: string;
     };
     /**
-     * True when the message was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the message was too large to send: `data.object` holds only `id`, `type`, `conversationId` and `accountId`, and `GET /v2/conversations/{conversationId}/messages` returns it.
      */
     dataTruncated?: true;
 };
@@ -20609,7 +20675,7 @@ export type ConversationStartedWebhook = {
         legId?: string;
     };
     /**
-     * True when the conversation was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the conversation was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/conversations/{conversationId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -20639,7 +20705,7 @@ export type ConversationControlChangedWebhook = {
         legId?: string;
     };
     /**
-     * True when the conversation was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the conversation was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/conversations/{conversationId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -20656,6 +20722,9 @@ export type ReactionReceivedWebhook = {
         object: Reaction | {
             id: string;
             type: 'reaction';
+            messageId: string;
+            conversationId: string;
+            accountId: string;
         };
         /**
          * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
@@ -20663,7 +20732,7 @@ export type ReactionReceivedWebhook = {
         legId?: string;
     };
     /**
-     * True when the reaction was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the reaction was too large to send: `data.object` holds only `id`, `type`, `messageId`, `conversationId` and `accountId`, and this object has no GET; read the message from `GET /v2/conversations/{conversationId}/messages`.
      */
     dataTruncated?: true;
 };
@@ -20713,7 +20782,7 @@ export type ReferralReceivedWebhook = {
         legId?: string;
     };
     /**
-     * True when the conversation was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the conversation was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/conversations/{conversationId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -21075,7 +21144,7 @@ export type CreatorCampaignBudgetExhaustedWebhook = {
         legId?: string;
     };
     /**
-     * True when the creator_campaign was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the creator_campaign was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/creator-campaigns/{campaignId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -21099,7 +21168,7 @@ export type CreatorCampaignClosedWebhook = {
         legId?: string;
     };
     /**
-     * True when the creator_campaign was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the creator_campaign was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/creator-campaigns/{campaignId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -21116,6 +21185,7 @@ export type CampaignParticipantJoinedWebhook = {
         object: CreatorCampaignParticipant | {
             id: string;
             type: 'campaign_participant';
+            campaignId: string;
         };
         /**
          * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
@@ -21123,7 +21193,7 @@ export type CampaignParticipantJoinedWebhook = {
         legId?: string;
     };
     /**
-     * True when the campaign_participant was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the campaign_participant was too large to send: `data.object` holds only `id`, `type` and `campaignId`, and `GET /v2/creator-campaigns/{campaignId}/participants/{participantId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -21140,6 +21210,7 @@ export type CampaignParticipantPendingWebhook = {
         object: CreatorCampaignParticipant | {
             id: string;
             type: 'campaign_participant';
+            campaignId: string;
         };
         /**
          * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
@@ -21147,7 +21218,7 @@ export type CampaignParticipantPendingWebhook = {
         legId?: string;
     };
     /**
-     * True when the campaign_participant was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the campaign_participant was too large to send: `data.object` holds only `id`, `type` and `campaignId`, and `GET /v2/creator-campaigns/{campaignId}/participants/{participantId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -21164,6 +21235,7 @@ export type CampaignParticipantApprovedWebhook = {
         object: CreatorCampaignParticipant | {
             id: string;
             type: 'campaign_participant';
+            campaignId: string;
         };
         /**
          * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
@@ -21171,7 +21243,7 @@ export type CampaignParticipantApprovedWebhook = {
         legId?: string;
     };
     /**
-     * True when the campaign_participant was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the campaign_participant was too large to send: `data.object` holds only `id`, `type` and `campaignId`, and `GET /v2/creator-campaigns/{campaignId}/participants/{participantId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -21188,6 +21260,7 @@ export type CampaignParticipantDeniedWebhook = {
         object: CreatorCampaignParticipant | {
             id: string;
             type: 'campaign_participant';
+            campaignId: string;
         };
         /**
          * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
@@ -21195,7 +21268,7 @@ export type CampaignParticipantDeniedWebhook = {
         legId?: string;
     };
     /**
-     * True when the campaign_participant was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the campaign_participant was too large to send: `data.object` holds only `id`, `type` and `campaignId`, and `GET /v2/creator-campaigns/{campaignId}/participants/{participantId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -21212,6 +21285,7 @@ export type CampaignParticipantSuspendedWebhook = {
         object: CreatorCampaignParticipant | {
             id: string;
             type: 'campaign_participant';
+            campaignId: string;
         };
         /**
          * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
@@ -21219,7 +21293,7 @@ export type CampaignParticipantSuspendedWebhook = {
         legId?: string;
     };
     /**
-     * True when the campaign_participant was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the campaign_participant was too large to send: `data.object` holds only `id`, `type` and `campaignId`, and `GET /v2/creator-campaigns/{campaignId}/participants/{participantId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -21240,6 +21314,7 @@ export type CampaignParticipantRemovedWebhook = {
         object: CreatorCampaignParticipant | {
             id: string;
             type: 'campaign_participant';
+            campaignId: string;
         };
         /**
          * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
@@ -21247,7 +21322,7 @@ export type CampaignParticipantRemovedWebhook = {
         legId?: string;
     };
     /**
-     * True when the campaign_participant was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the campaign_participant was too large to send: `data.object` holds only `id`, `type` and `campaignId`, and `GET /v2/creator-campaigns/{campaignId}/participants/{participantId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -21264,6 +21339,7 @@ export type CampaignSubmissionReceivedWebhook = {
         object: CreatorCampaignSubmission | {
             id: string;
             type: 'campaign_submission';
+            campaignId: string;
         };
         /**
          * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
@@ -21271,7 +21347,7 @@ export type CampaignSubmissionReceivedWebhook = {
         legId?: string;
     };
     /**
-     * True when the campaign_submission was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the campaign_submission was too large to send: `data.object` holds only `id`, `type` and `campaignId`, and `GET /v2/creator-campaigns/{campaignId}/submissions/{submissionId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -21288,6 +21364,7 @@ export type CampaignSubmissionFlaggedWebhook = {
         object: CreatorCampaignSubmission | {
             id: string;
             type: 'campaign_submission';
+            campaignId: string;
         };
         /**
          * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
@@ -21295,7 +21372,7 @@ export type CampaignSubmissionFlaggedWebhook = {
         legId?: string;
     };
     /**
-     * True when the campaign_submission was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the campaign_submission was too large to send: `data.object` holds only `id`, `type` and `campaignId`, and `GET /v2/creator-campaigns/{campaignId}/submissions/{submissionId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -21312,6 +21389,7 @@ export type CampaignSubmissionPendingReviewWebhook = {
         object: CreatorCampaignSubmission | {
             id: string;
             type: 'campaign_submission';
+            campaignId: string;
         };
         /**
          * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
@@ -21319,7 +21397,7 @@ export type CampaignSubmissionPendingReviewWebhook = {
         legId?: string;
     };
     /**
-     * True when the campaign_submission was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the campaign_submission was too large to send: `data.object` holds only `id`, `type` and `campaignId`, and `GET /v2/creator-campaigns/{campaignId}/submissions/{submissionId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -21336,6 +21414,7 @@ export type CampaignSubmissionApprovedWebhook = {
         object: CreatorCampaignSubmission | {
             id: string;
             type: 'campaign_submission';
+            campaignId: string;
         };
         /**
          * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
@@ -21343,7 +21422,7 @@ export type CampaignSubmissionApprovedWebhook = {
         legId?: string;
     };
     /**
-     * True when the campaign_submission was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the campaign_submission was too large to send: `data.object` holds only `id`, `type` and `campaignId`, and `GET /v2/creator-campaigns/{campaignId}/submissions/{submissionId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -21360,6 +21439,7 @@ export type CampaignSubmissionRejectedWebhook = {
         object: CreatorCampaignSubmission | {
             id: string;
             type: 'campaign_submission';
+            campaignId: string;
         };
         /**
          * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
@@ -21367,7 +21447,7 @@ export type CampaignSubmissionRejectedWebhook = {
         legId?: string;
     };
     /**
-     * True when the campaign_submission was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the campaign_submission was too large to send: `data.object` holds only `id`, `type` and `campaignId`, and `GET /v2/creator-campaigns/{campaignId}/submissions/{submissionId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -21384,6 +21464,7 @@ export type CampaignDraftSubmittedWebhook = {
         object: CreatorCampaignDraft | {
             id: string;
             type: 'campaign_draft';
+            campaignId: string;
         };
         /**
          * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
@@ -21391,7 +21472,7 @@ export type CampaignDraftSubmittedWebhook = {
         legId?: string;
     };
     /**
-     * True when the campaign_draft was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the campaign_draft was too large to send: `data.object` holds only `id`, `type` and `campaignId`, and `GET /v2/creator-campaigns/{campaignId}/drafts/{draftId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -21408,6 +21489,7 @@ export type CampaignDraftApprovedWebhook = {
         object: CreatorCampaignDraft | {
             id: string;
             type: 'campaign_draft';
+            campaignId: string;
         };
         /**
          * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
@@ -21415,7 +21497,7 @@ export type CampaignDraftApprovedWebhook = {
         legId?: string;
     };
     /**
-     * True when the campaign_draft was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the campaign_draft was too large to send: `data.object` holds only `id`, `type` and `campaignId`, and `GET /v2/creator-campaigns/{campaignId}/drafts/{draftId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -21432,6 +21514,7 @@ export type CampaignDraftRevisionRequestedWebhook = {
         object: CreatorCampaignDraft | {
             id: string;
             type: 'campaign_draft';
+            campaignId: string;
         };
         /**
          * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
@@ -21439,7 +21522,7 @@ export type CampaignDraftRevisionRequestedWebhook = {
         legId?: string;
     };
     /**
-     * True when the campaign_draft was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the campaign_draft was too large to send: `data.object` holds only `id`, `type` and `campaignId`, and `GET /v2/creator-campaigns/{campaignId}/drafts/{draftId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -21456,6 +21539,7 @@ export type CampaignDraftRejectedWebhook = {
         object: CreatorCampaignDraft | {
             id: string;
             type: 'campaign_draft';
+            campaignId: string;
         };
         /**
          * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
@@ -21463,7 +21547,7 @@ export type CampaignDraftRejectedWebhook = {
         legId?: string;
     };
     /**
-     * True when the campaign_draft was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the campaign_draft was too large to send: `data.object` holds only `id`, `type` and `campaignId`, and `GET /v2/creator-campaigns/{campaignId}/drafts/{draftId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -21486,6 +21570,7 @@ export type CampaignPayoutPayableWebhook = {
         object: CreatorCampaignParticipant | {
             id: string;
             type: 'campaign_participant';
+            campaignId: string;
         };
         /**
          * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
@@ -21493,7 +21578,7 @@ export type CampaignPayoutPayableWebhook = {
         legId?: string;
     };
     /**
-     * True when the campaign_participant was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the campaign_participant was too large to send: `data.object` holds only `id`, `type` and `campaignId`, and `GET /v2/creator-campaigns/{campaignId}/participants/{participantId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -21543,6 +21628,7 @@ export type CampaignPayoutSettledWebhook = {
         object: CreatorCampaignParticipant | {
             id: string;
             type: 'campaign_participant';
+            campaignId: string;
         };
         /**
          * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
@@ -21550,7 +21636,7 @@ export type CampaignPayoutSettledWebhook = {
         legId?: string;
     };
     /**
-     * True when the campaign_participant was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the campaign_participant was too large to send: `data.object` holds only `id`, `type` and `campaignId`, and `GET /v2/creator-campaigns/{campaignId}/participants/{participantId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -21581,6 +21667,7 @@ export type CampaignPayoutFailedWebhook = {
         object: CreatorCampaignParticipant | {
             id: string;
             type: 'campaign_participant';
+            campaignId: string;
         };
         /**
          * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
@@ -21588,7 +21675,7 @@ export type CampaignPayoutFailedWebhook = {
         legId?: string;
     };
     /**
-     * True when the campaign_participant was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the campaign_participant was too large to send: `data.object` holds only `id`, `type` and `campaignId`, and `GET /v2/creator-campaigns/{campaignId}/participants/{participantId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -21605,6 +21692,7 @@ export type CampaignSampleRequestedWebhook = {
         object: CreatorCampaignSample | {
             id: string;
             type: 'campaign_sample';
+            campaignId: string;
         };
         /**
          * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
@@ -21612,7 +21700,7 @@ export type CampaignSampleRequestedWebhook = {
         legId?: string;
     };
     /**
-     * True when the campaign_sample was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the campaign_sample was too large to send: `data.object` holds only `id`, `type` and `campaignId`, and `GET /v2/creator-campaigns/{campaignId}/samples/{sampleId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -21629,6 +21717,7 @@ export type CampaignSampleApprovedWebhook = {
         object: CreatorCampaignSample | {
             id: string;
             type: 'campaign_sample';
+            campaignId: string;
         };
         /**
          * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
@@ -21636,7 +21725,7 @@ export type CampaignSampleApprovedWebhook = {
         legId?: string;
     };
     /**
-     * True when the campaign_sample was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the campaign_sample was too large to send: `data.object` holds only `id`, `type` and `campaignId`, and `GET /v2/creator-campaigns/{campaignId}/samples/{sampleId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -21653,6 +21742,7 @@ export type CampaignSampleShippedWebhook = {
         object: CreatorCampaignSample | {
             id: string;
             type: 'campaign_sample';
+            campaignId: string;
         };
         /**
          * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
@@ -21660,7 +21750,7 @@ export type CampaignSampleShippedWebhook = {
         legId?: string;
     };
     /**
-     * True when the campaign_sample was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the campaign_sample was too large to send: `data.object` holds only `id`, `type` and `campaignId`, and `GET /v2/creator-campaigns/{campaignId}/samples/{sampleId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -21677,6 +21767,7 @@ export type CampaignSampleDeclinedWebhook = {
         object: CreatorCampaignSample | {
             id: string;
             type: 'campaign_sample';
+            campaignId: string;
         };
         /**
          * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
@@ -21684,7 +21775,7 @@ export type CampaignSampleDeclinedWebhook = {
         legId?: string;
     };
     /**
-     * True when the campaign_sample was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the campaign_sample was too large to send: `data.object` holds only `id`, `type` and `campaignId`, and `GET /v2/creator-campaigns/{campaignId}/samples/{sampleId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -21725,7 +21816,7 @@ export type BalanceChargedWebhook = {
         legId?: string;
     };
     /**
-     * True when the balance_top_up was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the balance_top_up was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/balance/top-ups` lists it.
      */
     dataTruncated?: true;
 };
@@ -21753,7 +21844,7 @@ export type BalanceLowWebhook = {
         legId?: string;
     };
     /**
-     * True when the balance_alert was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the balance_alert was too large to send: `data.object` holds only `id` and `type`, and this object has no GET; `GET /v2/balance` returns the current balance.
      */
     dataTruncated?: true;
 };
@@ -21800,7 +21891,7 @@ export type BalanceEmptyWebhook = {
         legId?: string;
     };
     /**
-     * True when the balance_alert was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the balance_alert was too large to send: `data.object` holds only `id` and `type`, and this object has no GET; `GET /v2/balance` returns the current balance.
      */
     dataTruncated?: true;
 };
@@ -23077,7 +23168,7 @@ export type VerificationApprovedWebhook = {
         legId?: string;
     };
     /**
-     * True when the verification was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the verification was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/verifications/{verificationId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -23101,7 +23192,7 @@ export type VerificationFailedWebhook = {
         legId?: string;
     };
     /**
-     * True when the verification was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the verification was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/verifications/{verificationId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -23125,7 +23216,7 @@ export type SupportRunCompletedWebhook = {
         legId?: string;
     };
     /**
-     * True when the support_run was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the support_run was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/support/runs/{runId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -23149,7 +23240,7 @@ export type SupportRunFailedWebhook = {
         legId?: string;
     };
     /**
-     * True when the support_run was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the support_run was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/support/runs/{runId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -23177,7 +23268,7 @@ export type BillingPublishingBlockedWebhook = {
         legId?: string;
     };
     /**
-     * True when the publishing_suspension was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the publishing_suspension was too large to send: `data.object` holds only `id` and `type`, and this object has no GET; `GET /v2/billing` returns the billing snapshot.
      */
     dataTruncated?: true;
 };
@@ -23228,7 +23319,7 @@ export type BillingPublishingUnblockedWebhook = {
         legId?: string;
     };
     /**
-     * True when the publishing_suspension was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the publishing_suspension was too large to send: `data.object` holds only `id` and `type`, and this object has no GET; `GET /v2/billing` returns the billing snapshot.
      */
     dataTruncated?: true;
 };
@@ -23252,7 +23343,7 @@ export type ApiChangelogPublishedWebhook = {
         legId?: string;
     };
     /**
-     * True when the api_changelog_entry was too large to send: `data.object` holds only its `id` and `type`, and GET https://zernio.com/api/v1/changelog (public, no API key) lists the whole entry under the same id, newest first.
+     * True when the api_changelog_entry was too large to send: `data.object` holds only `id` and `type`, and GET https://zernio.com/api/v1/changelog (public, no API key) lists the whole entry under the same id, newest first.
      */
     dataTruncated?: true;
 };
@@ -26167,7 +26258,7 @@ export type PostScheduledWebhook = {
         legId?: string;
     };
     /**
-     * True when the post was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the post was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/posts/{postId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -26191,7 +26282,7 @@ export type PostPublishedWebhook = {
         legId?: string;
     };
     /**
-     * True when the post was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the post was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/posts/{postId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -26215,7 +26306,7 @@ export type PostFailedWebhook = {
         legId?: string;
     };
     /**
-     * True when the post was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the post was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/posts/{postId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -26239,7 +26330,7 @@ export type PostPartialWebhook = {
         legId?: string;
     };
     /**
-     * True when the post was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the post was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/posts/{postId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -26263,7 +26354,7 @@ export type PostCancelledWebhook = {
         legId?: string;
     };
     /**
-     * True when the post was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the post was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/posts/{postId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -26287,7 +26378,7 @@ export type PostPendingApprovalWebhook = {
         legId?: string;
     };
     /**
-     * True when the post was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the post was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/posts/{postId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -26311,7 +26402,7 @@ export type PostRecycledWebhook = {
         legId?: string;
     };
     /**
-     * True when the post was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the post was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/posts/{postId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -26335,7 +26426,7 @@ export type PostPlatformPublishedWebhook = {
         legId?: string;
     };
     /**
-     * True when the post was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the post was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/posts/{postId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -26359,7 +26450,7 @@ export type PostPlatformFailedWebhook = {
         legId?: string;
     };
     /**
-     * True when the post was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the post was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/posts/{postId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -26383,7 +26474,7 @@ export type PostPlatformDeletedWebhook = {
         legId?: string;
     };
     /**
-     * True when the post was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the post was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/posts/{postId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -26407,7 +26498,7 @@ export type PostTiktokUrlResolvedWebhook = {
         legId?: string;
     };
     /**
-     * True when the post was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the post was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/posts/{postId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -26431,7 +26522,7 @@ export type JobSucceededWebhook = {
         legId?: string;
     };
     /**
-     * True when the job was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the job was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/jobs/{jobId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -28477,7 +28568,7 @@ export type JobFailedWebhook = {
         legId?: string;
     };
     /**
-     * True when the job was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the job was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/jobs/{jobId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -30303,7 +30394,7 @@ export type TrackingSiteReadyWebhook = {
         legId?: string;
     };
     /**
-     * True when the tracking_site was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the tracking_site was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/tracking/sites/{siteId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -30331,7 +30422,7 @@ export type TrackingSiteStatusChangedWebhook = {
         legId?: string;
     };
     /**
-     * True when the tracking_site was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the tracking_site was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/tracking/sites/{siteId}` returns all of it.
      */
     dataTruncated?: true;
 };
@@ -30360,6 +30451,7 @@ export type ConversionReceivedWebhook = {
         object: TrackingEvent | {
             id: string;
             type: 'tracking_event';
+            profileId: string;
         };
         /**
          * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
@@ -30367,7 +30459,7 @@ export type ConversionReceivedWebhook = {
         legId?: string;
     };
     /**
-     * True when the tracking_event was too large to send: `data.object` holds only its `id` and `type`, and its GET returns all of it.
+     * True when the tracking_event was too large to send: `data.object` holds only `id`, `type` and `profileId`, and `GET /v2/tracking/events/{eventId}` (with `profileId`) returns all of it.
      */
     dataTruncated?: true;
 };
