@@ -18591,7 +18591,7 @@ export type InstagramPlatformData = {
      */
     shareToFeed?: boolean;
     /**
-     * Up to 3 Instagram usernames to invite as collaborators (feed/Reels only). Collaborators are supported on Instagram and Facebook Page Reels only. TikTok, YouTube, Threads, LinkedIn, X and Pinterest do not expose collaborators in their public APIs.
+     * Up to 3 Instagram usernames to invite as collaborators (feed/Reels only), the most the Instagram API accepts. Collaborators are supported on Instagram and Facebook Page Reels only. TikTok, YouTube, Threads, LinkedIn, X and Pinterest do not expose collaborators in their public APIs.
      *
      * A collaborator Instagram rejects does not fail the post on its own: Zernio retries once without the usernames Instagram named (all of them when it names none). If the retry fails, the post fails with that error.
      *
@@ -66559,7 +66559,8 @@ export type SendInboxMessageData = {
          * - WhatsApp: the wamid.
          * - Telegram: the Telegram message ID (message.platformMessageId on webhooks, and `id` on each entry of the list-messages endpoint).
          * - Slack: threads the reply (thread_ts) instead of quoting.
-         * - Instagram and Facebook Messenger: no send-side quote replies. The message is sent without a quote and the successful response includes a warnings entry with code ignored_field and param replyTo.
+         * - Facebook Messenger: the mid of the message to quote (message.platformMessageId), sent as Meta's reply_to. It can be a message the Page or the person sent.
+         * - Instagram: no send-side quote replies. The message is sent without a quote and the successful response includes a warnings entry with code ignored_field and param replyTo.
          * - Other platforms without send-side reply support ignore this field.
          *
          */

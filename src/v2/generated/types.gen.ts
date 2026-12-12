@@ -25084,7 +25084,7 @@ export type InstagramPlatformOptions = {
      */
     shareToFeed?: boolean;
     /**
-     * Up to 3 Instagram usernames invited as collaborators. Feed posts and Reels only.
+     * Up to 3 Instagram usernames invited as collaborators, the most the Instagram API accepts. Feed posts and Reels only.
      */
     collaborators?: Array<string>;
     /**
@@ -138282,6 +138282,9 @@ export type SendMessageData = {
         contacts?: Array<{}>;
         messagingType?: string;
         messageTag?: string;
+        /**
+         * Platform message id to quote-reply to (message.platformMessageId): the wamid on WhatsApp, the message id on Telegram, the mid on Facebook Messenger. On Slack it threads the reply (thread_ts) instead of quoting. Instagram has no send-side quote replies: the message is sent without a quote and warnings carries ignored_field for replyTo.
+         */
         replyTo?: string;
         category?: 'utility';
         linkPreview?: boolean;
