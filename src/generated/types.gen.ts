@@ -16323,7 +16323,7 @@ export type GoogleBusinessPlatformData = {
                 day: number;
             };
             /**
-             * Optional start time as { hours, minutes } in 24h format
+             * Start time as { hours, minutes } in 24h format. Optional, except on an EVENT post that starts and ends on the same day.
              */
             startTime?: {
                 hours?: number;
@@ -16338,7 +16338,7 @@ export type GoogleBusinessPlatformData = {
                 day: number;
             };
             /**
-             * Optional end time as { hours, minutes } in 24h format
+             * End time as { hours, minutes } in 24h format. Optional, except on an EVENT post that starts and ends on the same day.
              */
             endTime?: {
                 hours?: number;

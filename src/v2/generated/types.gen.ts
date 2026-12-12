@@ -25718,7 +25718,7 @@ export type GoogleBusinessPlatformOptions = {
                 day: number;
             };
             /**
-             * ISO 8601 string, or { hours, minutes } in 24-hour format.
+             * ISO 8601 string, or { hours, minutes } in 24-hour format. Required for an EVENT that starts and ends on the same day.
              */
             startTime?: string | {
                 hours: number;
@@ -25735,7 +25735,7 @@ export type GoogleBusinessPlatformOptions = {
                 day: number;
             };
             /**
-             * ISO 8601 string, or { hours, minutes } in 24-hour format.
+             * ISO 8601 string, or { hours, minutes } in 24-hour format. Required for an EVENT that starts and ends on the same day.
              */
             endTime?: string | {
                 hours: number;
