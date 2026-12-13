@@ -28947,7 +28947,8 @@ export const listChangelog = <ThrowOnError extends boolean = false>(options?: Op
  * every earning in a ledger. Activate the campaign to start accepting submissions.
  *
  * On `per_post` and `retainer` economics a budget above zero must cover at least one payout
- * (`perApprovedPostCents` or `amountCents`), otherwise 400 `invalid_field_value`.
+ * (`perApprovedPostCents`, or the first `viewBonuses` tier when `perApprovedPostCents` is `0`,
+ * or `amountCents`), otherwise 400 `invalid_field_value`.
  *
  * Creator campaigns run on usage-based billing; a workspace not on it gets 403
  * `feature_not_available`. `profileId` must be a profile this key can reach, otherwise 404.
@@ -29035,7 +29036,8 @@ export const raiseCreatorCampaignBudget = <ThrowOnError extends boolean = false>
  * starting state answers 409.
  *
  * On `per_post` and `retainer` campaigns the budget must cover at least one payout
- * (`perApprovedPostCents` or `amountCents`), otherwise 409.
+ * (`perApprovedPostCents`, or the first `viewBonuses` tier when `perApprovedPostCents` is `0`,
+ * or `amountCents`), otherwise 409.
  *
  */
 export const activateCreatorCampaign = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<ActivateCreatorCampaignData, ThrowOnError>) => {
@@ -29378,7 +29380,7 @@ export const getCampaignSubmission = <ThrowOnError extends boolean = false>(opti
  *
  * - What the post earned so far moves to owed and is held for the campaign's `holdDays`.
  * - Later earnings post straight to owed.
- * - A per-post campaign pays `perApprovedPostCents` here.
+ * - A per-post campaign pays `perApprovedPostCents` here when above zero.
  *
  * ### Errors
  *

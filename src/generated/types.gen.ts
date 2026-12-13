@@ -11878,7 +11878,7 @@ export type attribution2 = 'code_or_link' | 'code' | 'link';
  * Every type carries `budgetCents`, the most the campaign can pay out in total. Once earnings reach it, the campaign stops accruing and `creator_campaign.budget_exhausted` fires.
  *
  * - `cpm`: `ratePer1kCents` per 1,000 of the counted `metric` (views by default), earned once a post reaches `minViewsToEarn` of it, capped per post by `maxPayoutPerClipCents`.
- * - `per_post`: `perApprovedPostCents` for each approved post, at most `maxPostsPerParticipant` per participant over the campaign, or per week with `maxPostsPeriod: week`. Optional `viewBonuses` pay stacked bonuses as each post's own views reach each tier.
+ * - `per_post`: `perApprovedPostCents` for each approved post (may be `0` when `viewBonuses` is set for view-bonus-only campaigns), at most `maxPostsPerParticipant` per participant over the campaign, or per week with `maxPostsPeriod: week`. Optional `viewBonuses` pay stacked bonuses as each post's own views reach each tier.
  * - `pool`: `budgetCents` is split at close among approved posts by eligible views; a post needs `minViewsToQualify` views to share.
  * - `ad_performance`: pays on the results of the ads that run each post (see `GET /v1/creator-campaigns/{campaignId}/ad-results`), counted once a day through the previous UTC day. Only Instagram, Facebook and TikTok posts.
  * - `retainer`: `amountCents` per `period` once the creator has `requiredApprovedPosts` approved posts in it. `mode: smart` tops the period's commission up to `amountCents`.
@@ -11947,6 +11947,9 @@ export type metric3 = 'views' | 'engagements';
 
 export type CreatorCampaignEconomicsPerPost = {
     type: 'per_post';
+    /**
+     * Base pay per approved post in cents. May be 0 when `viewBonuses` is set (view-bonus-only per-post campaign).
+     */
     perApprovedPostCents: number;
     /**
      * The most posts per participant that earn `perApprovedPostCents`. Posts past it can still be approved: they earn no base pay, but still earn view bonuses.
