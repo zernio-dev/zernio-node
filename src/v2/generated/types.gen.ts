@@ -5252,7 +5252,17 @@ export type AdAccountAdRequest = {
     };
     specialAdCategories?: Array<'HOUSING' | 'EMPLOYMENT' | 'CREDIT' | 'ISSUES_ELECTIONS_POLITICS' | 'FINANCIAL_PRODUCTS_SERVICES' | 'ONLINE_GAMBLING_AND_GAMING'>;
     specialAdCategoryCountry?: Array<string>;
+    /**
+     * Meta only: forwards regional_regulated_categories on the ad set (for example ["VOLUNTARY_VERIFICATION"], ["SPAIN_FINSERV", "VOLUNTARY_VERIFICATION"], or market categories like ["BRAZIL_REGULATION"]).
+     *
+     * Use with regionalRegulationIdentities when Meta returns subcode 3858634 or 3858636, including on EU, Spain, or UK ad sets where dsaBeneficiary/dsaPayor and Ads Manager defaults do not satisfy API-created ad sets. Omit to let Meta derive the category from the verified identity.
+     */
     regionalRegulatedCategories?: Array<string>;
+    /**
+     * Meta only: forwards regional_regulation_identities on the ad set, mapping keys such as universal_beneficiary and universal_payer to Verified identity ID digit strings from Meta Business Settings > Verified identities (not a Page or Business ID).
+     *
+     * Required when Meta returns subcode 3858634 or 3858636, including on EU, Spain, or UK ad sets where dsaBeneficiary/dsaPayor and Ads Manager defaults do not satisfy API-created ad sets. Send digit strings so 17-digit IDs are not rounded.
+     */
     regionalRegulationIdentities?: {
         [key: string]: number;
     };
@@ -5890,7 +5900,17 @@ export type AdAccountBoostRequest = {
     };
     specialAdCategories?: Array<string>;
     specialAdCategoryCountry?: Array<string>;
+    /**
+     * Meta only: forwards regional_regulated_categories on the ad set (for example ["VOLUNTARY_VERIFICATION"], ["SPAIN_FINSERV", "VOLUNTARY_VERIFICATION"], or market categories like ["BRAZIL_REGULATION"]).
+     *
+     * Use with regionalRegulationIdentities when Meta returns subcode 3858634 or 3858636, including on EU, Spain, or UK ad sets where dsaBeneficiary/dsaPayor and Ads Manager defaults do not satisfy API-created ad sets. Omit to let Meta derive the category from the verified identity.
+     */
     regionalRegulatedCategories?: Array<string>;
+    /**
+     * Meta only: forwards regional_regulation_identities on the ad set, mapping keys such as universal_beneficiary and universal_payer to Verified identity ID digit strings from Meta Business Settings > Verified identities (not a Page or Business ID).
+     *
+     * Required when Meta returns subcode 3858634 or 3858636, including on EU, Spain, or UK ad sets where dsaBeneficiary/dsaPayor and Ads Manager defaults do not satisfy API-created ad sets. Send digit strings so 17-digit IDs are not rounded.
+     */
     regionalRegulationIdentities?: {
         [key: string]: number;
     };
@@ -6330,7 +6350,17 @@ export type AdAccountMessagingAdRequest = {
     roasAverageFloor?: number;
     dsaBeneficiary?: string;
     dsaPayor?: string;
+    /**
+     * Meta only: forwards regional_regulated_categories on the ad set (for example ["VOLUNTARY_VERIFICATION"], ["SPAIN_FINSERV", "VOLUNTARY_VERIFICATION"], or market categories like ["BRAZIL_REGULATION"]).
+     *
+     * Use with regionalRegulationIdentities when Meta returns subcode 3858634 or 3858636, including on EU, Spain, or UK ad sets where dsaBeneficiary/dsaPayor and Ads Manager defaults do not satisfy API-created ad sets. Omit to let Meta derive the category from the verified identity.
+     */
     regionalRegulatedCategories?: Array<string>;
+    /**
+     * Meta only: forwards regional_regulation_identities on the ad set, mapping keys such as universal_beneficiary and universal_payer to Verified identity ID digit strings from Meta Business Settings > Verified identities (not a Page or Business ID).
+     *
+     * Required when Meta returns subcode 3858634 or 3858636, including on EU, Spain, or UK ad sets where dsaBeneficiary/dsaPayor and Ads Manager defaults do not satisfy API-created ad sets. Send digit strings so 17-digit IDs are not rounded.
+     */
     regionalRegulationIdentities?: {
         [key: string]: number;
     };
@@ -88977,7 +89007,17 @@ export type UpdateAdSetData = {
         valueRulesApplied?: boolean;
         dsaBeneficiary?: string;
         dsaPayor?: string;
+        /**
+         * Meta only: forwards regional_regulated_categories on the ad set (for example ["VOLUNTARY_VERIFICATION"], ["SPAIN_FINSERV", "VOLUNTARY_VERIFICATION"], or market categories like ["BRAZIL_REGULATION"]).
+         *
+         * Use with regionalRegulationIdentities when Meta returns subcode 3858634 or 3858636, including on EU, Spain, or UK ad sets where dsaBeneficiary/dsaPayor and Ads Manager defaults do not satisfy API-created ad sets. Omit to let Meta derive the category from the verified identity.
+         */
         regionalRegulatedCategories?: Array<string>;
+        /**
+         * Meta only: forwards regional_regulation_identities on the ad set, mapping keys such as universal_beneficiary and universal_payer to Verified identity ID digit strings from Meta Business Settings > Verified identities (not a Page or Business ID).
+         *
+         * Required when Meta returns subcode 3858634 or 3858636, including on EU, Spain, or UK ad sets where dsaBeneficiary/dsaPayor and Ads Manager defaults do not satisfy API-created ad sets. Send digit strings so 17-digit IDs are not rounded.
+         */
         regionalRegulationIdentities?: {
             [key: string]: number;
         };
@@ -89350,7 +89390,17 @@ export type ValidateAdSetUpdateData = {
         valueRulesApplied?: boolean;
         dsaBeneficiary?: string;
         dsaPayor?: string;
+        /**
+         * Meta only: forwards regional_regulated_categories on the ad set (for example ["VOLUNTARY_VERIFICATION"], ["SPAIN_FINSERV", "VOLUNTARY_VERIFICATION"], or market categories like ["BRAZIL_REGULATION"]).
+         *
+         * Use with regionalRegulationIdentities when Meta returns subcode 3858634 or 3858636, including on EU, Spain, or UK ad sets where dsaBeneficiary/dsaPayor and Ads Manager defaults do not satisfy API-created ad sets. Omit to let Meta derive the category from the verified identity.
+         */
         regionalRegulatedCategories?: Array<string>;
+        /**
+         * Meta only: forwards regional_regulation_identities on the ad set, mapping keys such as universal_beneficiary and universal_payer to Verified identity ID digit strings from Meta Business Settings > Verified identities (not a Page or Business ID).
+         *
+         * Required when Meta returns subcode 3858634 or 3858636, including on EU, Spain, or UK ad sets where dsaBeneficiary/dsaPayor and Ads Manager defaults do not satisfy API-created ad sets. Send digit strings so 17-digit IDs are not rounded.
+         */
         regionalRegulationIdentities?: {
             [key: string]: number;
         };
