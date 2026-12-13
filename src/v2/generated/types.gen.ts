@@ -4334,13 +4334,60 @@ export type Sound = {
     platform: 'instagram';
     audioId: string;
     title?: string | null;
-    [key: string]: unknown | 'instagram' | string | (string | null) | undefined;
+    audioType?: ('music' | 'original_sound') | null;
+    durationInMs?: number | null;
+    /**
+     * Licensed music only.
+     */
+    displayArtist?: string | null;
+    /**
+     * Licensed music only.
+     */
+    coverArtworkThumbnailUrl?: string | null;
+    /**
+     * Temporary preview URL; Meta expires it after roughly 1.5 days.
+     */
+    downloadUrl?: string | null;
+    /**
+     * Original sounds only.
+     */
+    igUsername?: string | null;
+    /**
+     * Original sounds only.
+     */
+    profilePictureUrl?: string | null;
+    isAdsEligible?: boolean | null;
+    onPlatformAudioPreviewLink?: string | null;
+    [key: string]: unknown | 'instagram' | string | (string | null) | (('music' | 'original_sound') | null) | (number | null) | (string | null) | (string | null) | (string | null) | (string | null) | (string | null) | (boolean | null) | (string | null) | undefined;
 } | {
     platform: 'tiktok';
     id: string;
     commercialMusicId: string;
     name: string;
-    [key: string]: unknown | 'tiktok' | string;
+    artist?: string;
+    durationSec?: number;
+    genres?: Array<string>;
+    previewUrl?: string;
+    thumbnailUrl?: string;
+    /**
+     * Position in the trending chart, 1 first.
+     */
+    rank?: number;
+    /**
+     * The trending excerpt of the track, when TikTok provides one.
+     */
+    clip?: {
+        id: string;
+        durationSec: number;
+        previewUrl: string;
+        [key: string]: unknown | string | number;
+    };
+    [key: string]: unknown | 'tiktok' | string | number | Array<string> | {
+        id: string;
+        durationSec: number;
+        previewUrl: string;
+        [key: string]: unknown | string | number;
+    } | undefined;
 };
 
 export type Place = {
@@ -4354,7 +4401,113 @@ export type AccountMention = {
     id: string;
     platform: 'facebook' | 'instagram';
     type: 'tagged' | 'visitor';
-    [key: string]: unknown | string | ('facebook' | 'instagram') | ('tagged' | 'visitor');
+    /**
+     * Instagram tagged mentions.
+     */
+    caption?: string | null;
+    /**
+     * Instagram tagged mentions.
+     */
+    username?: string | null;
+    /**
+     * Instagram tagged mentions: IMAGE, VIDEO or CAROUSEL_ALBUM.
+     */
+    mediaType?: string | null;
+    /**
+     * Instagram tagged mentions: FEED or REELS.
+     */
+    mediaProductType?: string | null;
+    /**
+     * Instagram tagged mentions.
+     */
+    mediaUrl?: string | null;
+    /**
+     * Instagram tagged mentions.
+     */
+    thumbnailUrl?: string | null;
+    /**
+     * Instagram tagged mentions.
+     */
+    permalink?: string | null;
+    /**
+     * Instagram tagged mentions: ISO 8601 publication time.
+     */
+    timestamp?: string | null;
+    /**
+     * Instagram tagged mentions.
+     */
+    likeCount?: number | null;
+    /**
+     * Instagram tagged mentions.
+     */
+    commentsCount?: number | null;
+    /**
+     * Facebook mentions.
+     */
+    message?: string | null;
+    /**
+     * Facebook mentions: ISO 8601 creation time.
+     */
+    createdTime?: string | null;
+    /**
+     * Facebook tagged mentions: ISO 8601 time the Page was tagged.
+     */
+    taggedTime?: string | null;
+    /**
+     * Facebook mentions.
+     */
+    permalinkUrl?: string | null;
+    /**
+     * Facebook tagged mentions.
+     */
+    pictureUrl?: string | null;
+    /**
+     * Facebook mentions: post author, null when Meta omits it.
+     */
+    from?: {
+        id: string;
+        name?: string | null;
+        [key: string]: unknown | string | (string | null) | undefined;
+    } | null;
+    /**
+     * Facebook visitor mentions: first attachment media, null when the post has no attachment.
+     */
+    media?: {
+        mediaType: 'image' | 'video' | 'carousel' | 'text';
+        thumbnailUrl: string;
+        mediaItems: Array<{
+            type: 'image' | 'video';
+            url: string;
+            thumbnail?: string;
+            [key: string]: unknown | ('image' | 'video') | string | undefined;
+        }>;
+        [key: string]: unknown | ('image' | 'video' | 'carousel' | 'text') | string | Array<{
+            type: 'image' | 'video';
+            url: string;
+            thumbnail?: string;
+            [key: string]: unknown | ('image' | 'video') | string | undefined;
+        }>;
+    } | null;
+    [key: string]: unknown | string | ('facebook' | 'instagram') | ('tagged' | 'visitor') | (string | null) | (string | null) | (string | null) | (string | null) | (string | null) | (string | null) | (string | null) | (string | null) | (number | null) | (number | null) | (string | null) | (string | null) | (string | null) | (string | null) | (string | null) | ({
+        id: string;
+        name?: string | null;
+        [key: string]: unknown | string | (string | null) | undefined;
+    } | null) | ({
+        mediaType: 'image' | 'video' | 'carousel' | 'text';
+        thumbnailUrl: string;
+        mediaItems: Array<{
+            type: 'image' | 'video';
+            url: string;
+            thumbnail?: string;
+            [key: string]: unknown | ('image' | 'video') | string | undefined;
+        }>;
+        [key: string]: unknown | ('image' | 'video' | 'carousel' | 'text') | string | Array<{
+            type: 'image' | 'video';
+            url: string;
+            thumbnail?: string;
+            [key: string]: unknown | ('image' | 'video') | string | undefined;
+        }>;
+    } | null) | undefined;
 };
 
 export type SlackWorkspaceMembers = {
