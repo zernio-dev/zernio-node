@@ -47012,13 +47012,11 @@ export type GetConnectUrlData = {
         /**
          * Your custom redirect URL after the connection completes. It MUST be an absolute http(s) URL or a custom app scheme for mobile deeplinks (e.g. myapp://callback). A relative path is rejected with 400 `INVALID_REDIRECT_URL`.
          *
-         * **Exit notice:** when `redirect_url` is an http(s) URL on another site (anything but zernio.com), every redirect of the flow lands first on `https://zernio.com/connect/continue?to=<your URL>`, a Zernio page that names your site and continues to it with one click. All params below reach your URL unchanged.
+         * Redirects go straight to your `redirect_url` (both `http(s)` URLs and custom app schemes like `myapp://callback`) with the parameters below appended.
          *
-         * A custom app scheme (myapp://...) never goes through the notice. In headless mode the redirects we hand you (and the `redirect_url` returned by the selection endpoints) are notice URLs: pass them back or navigate to them as they are.
+         * **X (twitter) length limit:** X caps the OAuth `state` at 500 characters and `redirect_url` travels directly inside it. Its URL-encoded form must be at most 258 characters for API callers, 310 for dashboard sessions.
          *
-         * **X (twitter) length limit:** X caps the OAuth `state` at 500 characters and the redirect travels inside it (wrapped in the notice URL for an http(s) URL on another site). The URL-encoded form must be at most 258 characters for API callers, 310 for dashboard sessions.
-         *
-         * In headless mode the appended `headless=true` counts toward that limit. A plain https URL on another site leaves about 165 to 190 characters of your own URL, depending on encoding. A longer one is rejected with 400 `INVALID_REDIRECT_URL`, and the error says by how much.
+         * In headless mode the appended `headless=true` counts toward that limit. A longer URL is rejected with 400 `INVALID_REDIRECT_URL`, naming how much to trim.
          *
          * **Success params** are appended with the URL API, so an existing query string is preserved:
          *
