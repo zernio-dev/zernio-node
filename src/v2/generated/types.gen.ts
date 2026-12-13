@@ -22000,6 +22000,10 @@ export type CreatorCampaignParticipant = {
         [key: string]: unknown | string | (string | null) | (string | null);
     };
     status: 'invited' | 'pending' | 'active' | 'suspended' | 'removed' | 'denied';
+    /**
+     * True when the brand pays this creator directly outside Zernio on a treasury campaign.
+     */
+    paidOutside: boolean;
     joinedAt: string | null;
     /**
      * platform and username are null for an account no longer active on the creator profile.
@@ -22040,7 +22044,7 @@ export type CreatorCampaignParticipant = {
         avatarUrl: string | null;
         email: string | null;
         [key: string]: unknown | string | (string | null) | (string | null);
-    } | ('invited' | 'pending' | 'active' | 'suspended' | 'removed' | 'denied') | (string | null) | Array<{
+    } | ('invited' | 'pending' | 'active' | 'suspended' | 'removed' | 'denied') | boolean | (string | null) | Array<{
         accountId: string;
         verifiedAt: string | null;
         platform: string | null;
@@ -22073,6 +22077,10 @@ export type CreatorCampaignInvitedParticipant = {
         [key: string]: unknown | string | (string | null) | (string | null);
     };
     status: 'invited' | 'pending' | 'active' | 'suspended' | 'removed' | 'denied';
+    /**
+     * True when the brand pays this creator directly outside Zernio on a treasury campaign.
+     */
+    paidOutside: boolean;
     joinedAt: string | null;
     /**
      * platform and username are null for an account no longer active on the creator profile.
@@ -22117,7 +22125,7 @@ export type CreatorCampaignInvitedParticipant = {
         avatarUrl: string | null;
         email: string | null;
         [key: string]: unknown | string | (string | null) | (string | null);
-    } | ('invited' | 'pending' | 'active' | 'suspended' | 'removed' | 'denied') | (string | null) | Array<{
+    } | ('invited' | 'pending' | 'active' | 'suspended' | 'removed' | 'denied') | boolean | (string | null) | Array<{
         accountId: string;
         verifiedAt: string | null;
         platform: string | null;

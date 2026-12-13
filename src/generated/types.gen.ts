@@ -8251,6 +8251,10 @@ export type CampaignParticipant = {
         avatarUrl: (string) | null;
     };
     status: 'invited' | 'pending' | 'active' | 'suspended' | 'removed' | 'denied';
+    /**
+     * True when the brand pays this creator directly outside Zernio on a treasury campaign.
+     */
+    paidOutside: boolean;
     joinedAt: (string) | null;
     /**
      * Social accounts the creator connected, verified once Zernio confirmed the creator owns them.
