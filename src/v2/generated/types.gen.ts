@@ -9034,6 +9034,16 @@ export type LiveAdSet = {
         endDate?: string;
     } | null;
     adSchedule?: unknown;
+    /**
+     * Meta only: the regulated categories declared on the ad set (for example ["SPAIN_FINSERV", "VOLUNTARY_VERIFICATION"]), or null when none.
+     */
+    regionalRegulatedCategories?: Array<string> | null;
+    /**
+     * Meta only: the Verified identity IDs mapped on the ad set (for example universal_beneficiary and universal_payer), or null when none.
+     */
+    regionalRegulationIdentities?: {
+        [key: string]: string;
+    } | null;
 };
 
 export type AdPreset = {
@@ -9952,6 +9962,16 @@ export type CampaignListItem = {
         status: string;
         adCount: number;
         /**
+         * Meta only: the regulated categories synced on the ad set, or null when none.
+         */
+        regionalRegulatedCategories?: Array<string> | null;
+        /**
+         * Meta only: the Verified identity IDs synced on the ad set (such as universal_beneficiary and universal_payer), or null when none.
+         */
+        regionalRegulationIdentities?: {
+            [key: string]: string;
+        } | null;
+        /**
          * Spend and delivery over fromDate to toDate, money in the ad account currency.
          */
         metrics: {
@@ -10617,7 +10637,9 @@ export type CampaignListItem = {
                 costPerFollow: number | null;
             }> | undefined;
         }>;
-        [key: string]: unknown | (string | null) | string | number | {
+        [key: string]: unknown | (string | null) | string | number | (Array<string> | null) | ({
+            [key: string]: string;
+        } | null) | {
             spend: number;
             impressions: number;
             /**
@@ -11487,6 +11509,16 @@ export type CampaignListItem = {
         status: string;
         adCount: number;
         /**
+         * Meta only: the regulated categories synced on the ad set, or null when none.
+         */
+        regionalRegulatedCategories?: Array<string> | null;
+        /**
+         * Meta only: the Verified identity IDs synced on the ad set (such as universal_beneficiary and universal_payer), or null when none.
+         */
+        regionalRegulationIdentities?: {
+            [key: string]: string;
+        } | null;
+        /**
          * Spend and delivery over fromDate to toDate, money in the ad account currency.
          */
         metrics: {
@@ -12152,7 +12184,9 @@ export type CampaignListItem = {
                 costPerFollow: number | null;
             }> | undefined;
         }>;
-        [key: string]: unknown | (string | null) | string | number | {
+        [key: string]: unknown | (string | null) | string | number | (Array<string> | null) | ({
+            [key: string]: string;
+        } | null) | {
             spend: number;
             impressions: number;
             /**
@@ -13916,6 +13950,16 @@ export type AdSet = {
         eventType: string;
         windowDays: number;
     }>;
+    /**
+     * Meta only: the regulated categories synced on the ad set, or null when none.
+     */
+    regionalRegulatedCategories: Array<string> | null;
+    /**
+     * Meta only: the Verified identity IDs synced on the ad set (such as universal_beneficiary and universal_payer), or null when none.
+     */
+    regionalRegulationIdentities: {
+        [key: string]: string;
+    } | null;
     currency: string | null;
     origin: 'zernio' | 'external';
     platformCreatedAt: string | null;
