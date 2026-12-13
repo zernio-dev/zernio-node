@@ -107326,6 +107326,13 @@ export type GetWhatsAppAccountResponses = {
              * Meta's health_status as Meta reports it: whether the entity can send, and the blocking entities with their errors.
              */
             health: {} | null;
+            /**
+             * Meta business portfolio that owns this WhatsApp Business Account, when readable.
+             */
+            ownerBusiness: {
+                id: string;
+                name: string | null;
+            } | null;
         } | null;
     };
 };
