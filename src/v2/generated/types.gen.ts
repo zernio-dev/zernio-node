@@ -28977,7 +28977,146 @@ export type InstagramPostLeg = {
         queuePosition: number | null;
     } | null;
     platform: 'instagram';
-    platformOptions?: InstagramPlatformOptions;
+    platformOptions?: InstagramPlatformOptionsOutput;
+};
+
+/**
+ * Options and publish outcomes for a post leg with platform "instagram".
+ */
+export type InstagramPlatformOptionsOutput = {
+    /**
+     * Set to story to publish a Story. Leave it out for a feed post, a carousel or a Reel: the media decides which.
+     */
+    contentType?: 'story';
+    /**
+     * Reels only. Set false to show the Reel on the Reels tab only. Defaults to true.
+     */
+    shareToFeed?: boolean;
+    /**
+     * Up to 3 Instagram usernames invited as collaborators, the most the Instagram API accepts. Feed posts and Reels only.
+     */
+    collaborators?: Array<string>;
+    /**
+     * Comment posted right after publishing. Not applied to Stories.
+     */
+    firstComment?: string;
+    /**
+     * Publishes a trial Reel, shown to non-followers first. Reels only.
+     */
+    trialParams?: {
+        /**
+         * MANUAL graduates the Reel from the Instagram app. SS_PERFORMANCE graduates it automatically if it performs well with non-followers.
+         */
+        graduationStrategy?: 'MANUAL' | 'SS_PERFORMANCE';
+    };
+    /**
+     * Instagram users to tag. Photo tags without valid coordinates are skipped.
+     */
+    userTags?: Array<{
+        /**
+         * Instagram username, with or without @.
+         */
+        username: string;
+        /**
+         * Horizontal position, from 0 (left) to 1 (right). Required on photos, ignored on Reels and videos, optional on image Stories. Send both x and y on video Stories, where username-only tags can publish without showing.
+         */
+        x?: number;
+        /**
+         * Vertical position, from 0 (top) to 1 (bottom). Required on photos, ignored on Reels and videos, optional on image Stories. Send both x and y on video Stories, where username-only tags can publish without showing.
+         */
+        y?: number;
+        /**
+         * Zero-based carousel slide to tag. Defaults to 0.
+         */
+        mediaIndex?: number;
+    }>;
+    /**
+     * Products to tag from the Instagram catalog of the account.
+     */
+    productTags?: Array<{
+        /**
+         * Numeric product ID from the connected Instagram catalog.
+         */
+        productId: string;
+        /**
+         * Horizontal position on a photo, from 0 (left) to 1 (right).
+         */
+        x?: number;
+        /**
+         * Vertical position on a photo, from 0 (top) to 1 (bottom).
+         */
+        y?: number;
+        /**
+         * Zero-based carousel slide to tag. Defaults to 0.
+         */
+        mediaIndex?: number;
+    }>;
+    /**
+     * Name of the original audio of a Reel, replacing "Original Audio". Can only be set once.
+     */
+    audioName?: string;
+    /**
+     * Attaches a catalog track to a Reel. A single video only, and the account must be connected through Facebook Login. If the track is gone at publish time the post fails.
+     */
+    audioConfiguration?: {
+        /**
+         * Audio ID from the Instagram audio catalog of the account.
+         */
+        audioId: string;
+        /**
+         * Volume of the attached track, 0 to 100. Defaults to 100.
+         */
+        audioVolume?: number;
+        /**
+         * Volume of the video's own sound, 0 to 100. Defaults to 100.
+         */
+        videoVolume?: number;
+    };
+    /**
+     * Removes the sound from the video before publishing, permanently. Fails the post if the sound cannot be removed. Videos above 200 MB cannot be muted.
+     */
+    muteAudio?: boolean;
+    /**
+     * Frame of the video to use as the Reel cover, in milliseconds from the start. Ignored when thumbnailUrl is set.
+     */
+    thumbOffset?: number;
+    /**
+     * Cover image for a Reel, a publicly reachable JPG or PNG. Takes priority over thumbOffset.
+     */
+    thumbnailUrl?: string;
+    /**
+     * Labels the post as containing AI-generated media. Not for AI-written captions.
+     */
+    isAiGenerated?: boolean;
+    /**
+     * Shows the "Paid partnership" label. Not on Stories, and the account must be connected through Facebook Login.
+     */
+    isPaidPartnership?: boolean;
+    /**
+     * Up to 2 sponsor brands, each an Instagram username or numeric user ID of a professional account. Sets isPaidPartnership. A sponsor that cannot be resolved fails the post.
+     */
+    brandedContentSponsors?: Array<string>;
+    /**
+     * Set false to turn comments off right after publishing. Best effort: if it fails, the post stays live with comments on.
+     */
+    commentsEnabled?: boolean;
+    /**
+     * ID of a Facebook Page with location data, to tag the post with that location. Not on Stories.
+     */
+    locationId?: string;
+    /**
+     * Collaborator usernames Instagram dropped during publishing, with the reason reported by Instagram.
+     */
+    readonly droppedCollaborators?: Array<{
+        /**
+         * Instagram username that Instagram rejected as a collaborator.
+         */
+        username: string;
+        /**
+         * Reason reported by Instagram.
+         */
+        reason: string;
+    }>;
 };
 
 export type FacebookPostLeg = {
@@ -29017,7 +29156,84 @@ export type FacebookPostLeg = {
         queuePosition: number | null;
     } | null;
     platform: 'facebook';
-    platformOptions?: FacebookPlatformOptions;
+    platformOptions?: FacebookPlatformOptionsOutput;
+};
+
+/**
+ * Options and publish outcomes for a post leg with platform "facebook".
+ */
+export type FacebookPlatformOptionsOutput = {
+    /**
+     * Publishes a Page Story (24 hours, one media item) or a Reel (one vertical video). Leave it out for a feed post.
+     */
+    contentType?: 'story' | 'reel';
+    /**
+     * Title of the Reel. Only used when contentType is reel.
+     */
+    title?: string;
+    /**
+     * Comment posted right after publishing. Feed posts and Reels only, skipped when draft is true.
+     */
+    firstComment?: string;
+    /**
+     * Shows Facebook's AI label. Applied on feed videos, Reels and video Stories: photo and text posts publish with a warning and no label.
+     */
+    isAiGenerated?: boolean;
+    /**
+     * Facebook Page to publish to. Without it, the Page selected on the account is used.
+     */
+    pageId?: string;
+    /**
+     * Numeric ID of the Page album the photo is added to. Feed posts with exactly one photo only: rejected with any other media, carouselCards, a contentType, or draft.
+     */
+    albumId?: string;
+    geoRestriction?: GeoRestriction;
+    /**
+     * Up to 10 numeric Page IDs invited as collaborators after publishing. Reels only, never sent for drafts, and each Page must accept.
+     */
+    collaborators?: Array<string>;
+    /**
+     * Saves the post as a draft in Facebook Publishing Tools instead of publishing. Feed posts and Reels only, not Stories. Drafts expire after about 30 days.
+     */
+    draft?: boolean;
+    /**
+     * Publishes a multi-link carousel. Send one image in mediaItems per card, in the same order, with no videos. Cannot be combined with contentType.
+     */
+    carouselCards?: Array<{
+        /**
+         * Where this card links to.
+         */
+        link: string;
+        /**
+         * Card headline. Facebook displays about 35 characters.
+         */
+        name?: string;
+        /**
+         * Card subhead. Facebook displays about 30 characters.
+         */
+        description?: string;
+    }>;
+    /**
+     * "See more" link on the end card of the carousel. Defaults to the link of the first card. Only used with carouselCards.
+     */
+    carouselLink?: string;
+    /**
+     * Numeric Facebook preset that renders the text on a colored background. Text-only feed posts on Pages only: rejected with media, carouselCards, a contentType, or empty content.
+     */
+    textFormatPresetId?: string;
+    /**
+     * Collaborator Page IDs whose Reel invite failed after publishing, with the reason reported by Meta.
+     */
+    readonly failedCollaborators?: Array<{
+        /**
+         * Numeric Facebook Page ID whose collaborator invite failed.
+         */
+        pageId: string;
+        /**
+         * Reason reported by Meta.
+         */
+        reason: string;
+    }>;
 };
 
 export type YoutubePostLeg = {
