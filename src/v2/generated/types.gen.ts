@@ -42299,7 +42299,7 @@ export type CreateConnectionData = {
          */
         loginMode?: 'business';
         /**
-         * With loginMode business: the Facebook Page the connection uses. Left out, a new connection binds the first granted Page, even when several were granted, and a reconnect keeps its Page. A Page outside the grant (this one, or the previous Page on a reconnect) fails with invalid_field_value; the redirect adds error_reason=page_not_granted and error_message lists the granted Pages.
+         * With loginMode business: the Facebook Page the connection uses. Left out, a new connection binds the first granted Page, even when several were granted, and a reconnect keeps its Page. A Page outside the grant (this one, or the previous Page on a reconnect) fails with invalid_field_value; the redirect adds error_reason=page_not_granted and error_message lists the granted Pages. A login that grants no Page fails the same way, with error_reason=no_pages_granted.
          */
         pageId?: string;
         /**

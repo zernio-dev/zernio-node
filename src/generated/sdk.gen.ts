@@ -2870,6 +2870,12 @@ export const updatePost = <ThrowOnError extends boolean = false>(options: Option
  *
  * An entry that a worker has already started sending when you delete may still go out. It may also fail, because media uploaded to Zernio and not used by another post is deleted with the post.
  *
+ * Zernio checks for due scheduled posts every minute, so deleting a post at least a minute before its `scheduledFor` cancels it everywhere except YouTube.
+ *
+ * A YouTube entry uploads up to 15 minutes early (a public video stays private until YouTube releases it at `scheduledFor`). Deleting the post after that upload leaves the video on YouTube.
+ *
+ * A post whose only entry is YouTube reads `published` once that upload finishes, so it can no longer be deleted.
+ *
  * ### Side effects
  *
  * - Analytics for entries already published are removed too.
@@ -4161,6 +4167,7 @@ export const handleOAuthCallback = <ThrowOnError extends boolean = false>(option
  * - `page_not_granted`: pageId not in the grant
  * - `ad_accounts_not_granted`: no ad account granted, or not the requested ones (often no business portfolio)
  * - `reconnect_mismatch`: the grant shares no ad account with the existing connection
+ * - `reconnect_account_mismatch`: a `rebind=true` login does not reach the connection's ad account, business or (when it stores neither) Page
  * - `reconnect_required`, `ads_addon_required`, `payment_required` and the profile gates of GET /v1/connect/{platform}
  * - `invalid_state` with `error_reason=state_expired`: after the 30-minute window
  * - `connection_failed`: Meta refuses the code (e.g. a replayed callback)

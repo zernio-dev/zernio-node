@@ -47512,7 +47512,7 @@ export type ConnectAdsData = {
          */
         logoUrl?: string;
         /**
-         * Business login only. Facebook Page ID to select from the token grants for ad creatives and lead forms.
+         * Business login only. Facebook Page ID to select from the token grants for ad creatives and lead forms. A business login must grant at least one Page: a grant without one redirects with error=invalid_field_value and error_reason=no_pages_granted.
          */
         pageId?: string;
         /**
@@ -47533,6 +47533,19 @@ export type ConnectAdsData = {
          * Your Zernio profile ID
          */
         profileId: string;
+        /**
+         * Moves an existing Meta connection to the Facebook user who completes this login, keeping its accountId and history. Only the workspace owner or an admin with access to every profile can rebind, through a dashboard session or a full-scope API key with write access; any other caller gets 403 `insufficient_permissions`.
+         *
+         * `accountId` is required (400 `missing_required_field`), and other platforms answer 400 `invalid_field_value`.
+         *
+         * With `loginMode=business` (facebook or instagram), `accountId` is the Meta Ads connection to move (404 `account_not_found` when it is not one on this profile). On the classic login (facebook only), it is the profile's Facebook account to move (400 `invalid_field_value` otherwise).
+         *
+         * Nothing changes unless the new login reaches what the connection stores. With business login, that is the connection's own ad account on a connection per ad account, else its business or one of its known ad accounts, and its Page only when it stores none of those.
+         *
+         * Otherwise business login redirects with `error=reconnect_account_mismatch`. On the classic login the same Page must be picked, else POST /v1/connect/facebook/select-page answers 409 `reconnect_account_mismatch`.
+         *
+         */
+        rebind?: boolean;
         /**
          * Custom URL the browser is sent to once the OAuth flow finishes. When omitted, the browser lands on the Zernio dashboard. Honored on every ads platform, including the separate-token (`tiktok`, `twitter`) and standalone (`googleads`, `redditads`, `microsoftads`) flows.
          *
