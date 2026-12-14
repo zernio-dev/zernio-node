@@ -8689,8 +8689,8 @@ export type code2 = 'duplicate_media' | 'duplicate_post' | 'view_spike' | 'linke
  */
 export type CoexistenceHistorySync = {
     /**
-     * - `requested`: Meta accepted the request and has not sent history yet, which can take a while.
-     * - `imported`: Meta sent chat history to this account, including history a reconnect kept.
+     * - `requested`: Meta accepted the request and has not finished sending history yet, which can take a while.
+     * - `imported`: Meta finished sending chat history to this account, including history a reconnect kept.
      * - `declined`: the business chose not to share its chat history in Meta's window.
      * - `already_synced`: Meta refused the request because an earlier connection already used the number's one history share. Disconnecting inside the WhatsApp Business app (Settings > Account > Business Platform), then connecting again gets a new import.
      * - `refused`: Meta refused it for another reason.
@@ -8708,8 +8708,8 @@ export type CoexistenceHistorySync = {
 };
 
 /**
- * - `requested`: Meta accepted the request and has not sent history yet, which can take a while.
- * - `imported`: Meta sent chat history to this account, including history a reconnect kept.
+ * - `requested`: Meta accepted the request and has not finished sending history yet, which can take a while.
+ * - `imported`: Meta finished sending chat history to this account, including history a reconnect kept.
  * - `declined`: the business chose not to share its chat history in Meta's window.
  * - `already_synced`: Meta refused the request because an earlier connection already used the number's one history share. Disconnecting inside the WhatsApp Business app (Settings > Account > Business Platform), then connecting again gets a new import.
  * - `refused`: Meta refused it for another reason.
