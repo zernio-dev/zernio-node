@@ -31434,6 +31434,14 @@ export type Post = {
     } & DiscordPostLeg) | ({
         platform?: 'slack';
     } & SlackPostLeg)>;
+    /**
+     * How the post recycles. A copy does not inherit it. Change it with updatePostRecycling.
+     */
+    recycling: PostRecycling;
+    /**
+     * The post this one is a recycled copy of, null for any other post.
+     */
+    recycledFromPostId: string | null;
     createdAt: string;
     updatedAt: string;
     metadata?: {};
@@ -32806,6 +32814,38 @@ export type SlackPostLeg = {
     platformOptions?: SlackPlatformOptions;
 };
 
+export type PostRecycling = {
+    /**
+     * True while the post makes copies of itself. It turns false when it reaches expireCount or expireDate.
+     */
+    enabled: boolean;
+    /**
+     * Weeks or months (gapFreq) between copies.
+     */
+    gap: number | null;
+    gapFreq: 'week' | 'month';
+    startDate: string | null;
+    /**
+     * Copies after which it stops, null for no limit.
+     */
+    expireCount: number | null;
+    expireDate: string | null;
+    /**
+     * Copies made so far.
+     */
+    recycleCount: number;
+    /**
+     * When the next copy is made. Null until the post publishes, and while recycling is off.
+     */
+    nextRecycleAt: string | null;
+    lastRecycledAt: string | null;
+    contentVariations: Array<string>;
+    /**
+     * Position in contentVariations of the text the next copy uses.
+     */
+    contentVariationIndex: number;
+};
+
 export type PostValidation = {
     valid: boolean;
     issues: Array<{
@@ -32824,7 +32864,20 @@ export type PostValidation = {
             count: number;
             limit: number;
         } | null;
+        tiktokDirectPost: TikTokDirectPostPreview | null;
     }>;
+};
+
+/**
+ * Whether the TikTok account could publish this directly right now, under the daily limits, and why. It reserves nothing and does not change `valid`, because the post may publish later. Null for any other platform and for a destination sent without `accountId`.
+ */
+export type TikTokDirectPostPreview = {
+    canPublish: boolean;
+    /**
+     * Whether the account already published directly today, in which case it can keep publishing. Null for a draft, for an account with no daily limit of its own (the limit TikTok sets for the whole app can still refuse it), and for one that cannot publish because of its account or billing.
+     */
+    alreadyPostedToday: boolean | null;
+    reason: string;
 };
 
 export type HiddenPost = {
@@ -156878,7 +156931,7 @@ export type ValidatePostErrors = {
     /**
      * Not found: the resource does not exist, or the caller cannot see it.
      *
-     * Error codes: `account_not_found`, `platform_api_error`, `resource_not_found`.
+     * Error codes: `account_not_found`, `platform_api_error`, `resource_not_found`, `user_not_found`.
      */
     404: _Error;
     /**
