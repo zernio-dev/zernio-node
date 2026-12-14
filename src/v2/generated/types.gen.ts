@@ -26177,6 +26177,10 @@ export type TeamWebhookDelivery = {
     errorMessage: string | null;
     attemptNumber: number;
     responseTimeMs: number | null;
+    /**
+     * True when the stored payload carries `test: true`, as the sample events of POST /webhooks/{webhookId}/tests do on a webhook that gets v1 payloads. A `webhook.test` event does not carry it.
+     */
+    test: boolean;
     createdAt: string;
     payload?: unknown;
     responseBody?: string | null;
@@ -26328,6 +26332,10 @@ export type VerifiedKey = {
     oauthToken: {
         clientId: string;
         scopes: Array<string>;
+        /**
+         * The resource the token was issued for (RFC 8707), e.g. the MCP server it may be used on. null when the app named none.
+         */
+        audience: string | null;
     } | null;
     user: {
         id: string;
@@ -26377,7 +26385,7 @@ export type TeamMember = {
     id: string;
     name: string | null;
     /**
-     * Only for the Zernio dashboard. API keys and OAuth apps never receive member emails.
+     * Only for the Zernio dashboard. This list never gives member emails to API keys or OAuth apps.
      */
     email?: string;
     image: string | null;
@@ -26550,6 +26558,16 @@ export type ApiKey = {
     lastUsedAt: string | null;
     expiresAt: string | null;
     createdAt: string | null;
+    /**
+     * The user the key belongs to. null when that user no longer exists.
+     */
+    createdBy: {
+        id: string;
+        /**
+         * Only for the owner of the workspace, and for the user who created the key. null for anyone else, an admin included.
+         */
+        email: string | null;
+    } | null;
 };
 
 export type CreatedApiKey = {
@@ -26569,12 +26587,23 @@ export type CreatedApiKey = {
     lastUsedAt: string | null;
     expiresAt: string | null;
     createdAt: string | null;
+    /**
+     * The user the key belongs to. null when that user no longer exists.
+     */
+    createdBy: {
+        id: string;
+        /**
+         * Only for the owner of the workspace, and for the user who created the key. null for anyone else, an admin included.
+         */
+        email: string | null;
+    } | null;
     key: string;
 };
 
 export type Usage = {
     planName: string;
     usageBased: boolean;
+    billingPeriod: 'monthly' | 'yearly';
     limits: {
         /**
          * Posts the plan allows per billing period. Null when unlimited.
@@ -26586,17 +26615,55 @@ export type Usage = {
         profiles: number | null;
     };
     /**
-     * Billable connected accounts of the team, as last counted.
+     * Billable connected accounts of the team, as last counted. For a credential limited to some profiles, those of its profiles only.
      */
     connectedAccounts: number;
-    liveAds: number;
+    /**
+     * Profiles that count towards `limits.profiles`. For a credential limited to some profiles, those it reaches. Null on usage-based billing, which has no such limit.
+     */
+    profilesUsed: number | null;
+    /**
+     * Ads live now. Null for a credential limited to some profiles.
+     */
+    liveAds: number | null;
     currentPeriod: {
-        messages: number;
-        automationRuns: number;
-        websiteEvents: number;
+        /**
+         * Posts that count towards `limits.uploadsPerPeriod`. Null on usage-based billing, which has no such limit.
+         */
+        uploads: number | null;
+        /**
+         * When `uploads` last went back to 0. Null on usage-based billing.
+         */
+        uploadsResetAt: string | null;
+        /**
+         * Messages of the period. Null for a credential limited to some profiles.
+         */
+        messages: number | null;
+        /**
+         * Automation runs of the period. Null for a credential limited to some profiles.
+         */
+        automationRuns: number | null;
+        /**
+         * Website events of the period. Null for a credential limited to some profiles.
+         */
+        websiteEvents: number | null;
         xSpend: Money;
+        /**
+         * Only with `include=xApiCallsByOperation`: X API calls of the current calendar period by operation, e.g. `posts_read`. Null unless the billing is usage-based.
+         */
+        xApiCallsByOperation?: {
+            [key: string]: number;
+        } | null;
     };
     xSpendLimit: Money | null;
+    /**
+     * The profile named by `profileId` or `externalId`. Null without either.
+     */
+    profile: ProfileUsage | null;
+    /**
+     * Every profile a limited credential reaches, when it names none. Null otherwise.
+     */
+    profiles: Array<ProfileUsage> | null;
 };
 
 export type Money = {
@@ -26608,6 +26675,15 @@ export type Money = {
      * ISO 4217 code.
      */
     currency: string;
+};
+
+export type ProfileUsage = {
+    id: string;
+    externalId: string | null;
+    /**
+     * Billable accounts connected on this profile.
+     */
+    connectedAccounts: number;
 };
 
 export type CallUsage = {
@@ -150259,6 +150335,10 @@ export type CreateWebhookData = {
     body: {
         name: string;
         url: string;
+        /**
+         * The signing secret, write-only here: read it at GET /webhooks/{webhookId}/credentials. `whsec_` and base64 signs with the decoded bytes, any other text signs as UTF-8.
+         */
+        secret?: string;
         events: Array<'post.scheduled' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.pending_approval' | 'post.recycled' | 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved' | 'account.connected' | 'account.disconnected' | 'account.recovered' | 'account.restricted' | 'account.rate_limited' | 'account.permissions_changed' | 'account.privacy_request' | 'account.ads.initial_sync_completed' | 'account.ads.sync_failed' | 'account.ads.sync_recovered' | 'message.received' | 'message.sent' | 'message.delivered' | 'message.read' | 'message.failed' | 'message.edited' | 'message.deleted' | 'message.played' | 'message.held' | 'conversation.started' | 'conversation.control_changed' | 'comment.received' | 'reaction.received' | 'referral.received' | 'mention.received' | 'analytics.synced' | 'post.external.created' | 'post.external.updated' | 'post.external.deleted' | 'post.tracking_completed' | 'post.authenticity_changed' | 'review.new' | 'review.updated' | 'review.deleted' | 'review.restored' | 'lead.received' | 'blog.article.published' | 'blog.article.failed' | 'campaign.created' | 'campaign.updated' | 'campaign.status_changed' | 'ad_set.created' | 'ad_set.updated' | 'ad.created' | 'ad.updated' | 'ad.review.approved' | 'ad.review.rejected' | 'ad.delivery_issue' | 'campaign.budget.depleted' | 'ad.video.processed' | 'ad.status_changed' | 'ad_account.status_changed' | 'ad_rule.triggered' | 'whatsapp.template.status_updated' | 'whatsapp.template.category_updated' | 'whatsapp.automatic_event' | 'whatsapp.contact.identity_changed' | 'whatsapp.account.status_updated' | 'whatsapp.account.quality_updated' | 'whatsapp.account.health_updated' | 'whatsapp.account.alert_received' | 'whatsapp.account.name_status_updated' | 'whatsapp.number.kyc_submitted' | 'whatsapp.number.activated' | 'whatsapp.number.declined' | 'whatsapp.number.action_required' | 'whatsapp.number.verification_required' | 'whatsapp.number.suspended' | 'whatsapp.number.reactivated' | 'whatsapp.number.released' | 'file.created' | 'file.updated' | 'file.deleted' | 'file.picked' | 'calendar.event.created' | 'calendar.event.updated' | 'calendar.event.deleted' | 'contact.updated' | 'contact.deleted' | 'contact.tag_added' | 'contact.tag_removed' | 'contact.field_changed' | 'sequence.enrolled' | 'sequence.exited' | 'call.received' | 'call.ended' | 'call.failed' | 'call.transcript_segment' | 'call.recording_ready' | 'call.permission_request' | 'email.sent' | 'email.updated' | 'email.deleted' | 'email.send_failed' | 'email.opened' | 'email.link_clicked' | 'email.thread_replied' | 'email.bounced' | 'workflow.run.started' | 'workflow.run.completed' | 'workflow.run.failed' | 'automation.alert.opened' | 'automation.alert.escalated' | 'automation.alert.resolved' | 'creator_campaign.budget_exhausted' | 'creator_campaign.closed' | 'campaign_participant.joined' | 'campaign_participant.pending' | 'campaign_participant.approved' | 'campaign_participant.denied' | 'campaign_participant.suspended' | 'campaign_participant.removed' | 'campaign_submission.received' | 'campaign_submission.flagged' | 'campaign_submission.pending_review' | 'campaign_submission.approved' | 'campaign_submission.rejected' | 'campaign_draft.submitted' | 'campaign_draft.approved' | 'campaign_draft.revision_requested' | 'campaign_draft.rejected' | 'campaign_payout.payable' | 'campaign_payout.settled' | 'campaign_payout.failed' | 'campaign_sample.requested' | 'campaign_sample.approved' | 'campaign_sample.shipped' | 'campaign_sample.declined' | 'balance.charged' | 'balance.low' | 'balance.empty' | 'billing.publishing_blocked' | 'billing.publishing_unblocked' | 'managed_ads.application.submitted' | 'managed_ads.application.needs_info' | 'managed_ads.application.approved' | 'managed_ads.application.rejected' | 'managed_ads.account.opened' | 'managed_ads.account.ready' | 'managed_ads.account.paused' | 'managed_ads.account.resumed' | 'managed_ads.verification.action_needed' | 'managed_ads.verification.verified' | 'managed_ads.ad.review' | 'sms.registration.action_required' | 'sms.registration.status_updated' | 'rcs.agent.status_updated' | 'branded_calling.identity.action_required' | 'branded_calling.identity.status_updated' | 'branded_calling.number.status_updated' | 'phone_number.stock_available' | 'tracking_site.ready' | 'tracking_site.status_changed' | 'conversion.received' | 'verification.approved' | 'verification.failed' | 'support.run.completed' | 'support.run.failed' | 'commerce.product.created' | 'commerce.product.updated' | 'commerce.product.deleted' | 'commerce.order.created' | 'commerce.order.updated' | 'commerce.order.refunded' | 'api.changelog.published' | 'notification.sent' | 'job.succeeded' | 'job.failed' | 'automation.run.completed' | 'automation.run.exited' | 'automation.run.failed' | 'automation.run.clicked' | 'ad_change.staged' | 'ad_change.confirmed' | 'ad_change.failed' | 'conversation.referred' | 'conversion.delivery_failed' | 'conversion.delivered'>;
         isActive?: boolean;
         customHeaders?: {
@@ -150520,6 +150600,10 @@ export type UpdateWebhookData = {
     body: {
         name?: string;
         url?: string;
+        /**
+         * The signing secret, write-only here: read it at GET /webhooks/{webhookId}/credentials. `whsec_` and base64 signs with the decoded bytes, any other text signs as UTF-8.
+         */
+        secret?: string;
         /**
          * Events only available on API v1 are accepted only when the webhook already has them, so a webhook read with GET can be sent back as it is. Adding one answers 400.
          */
@@ -150998,6 +151082,10 @@ export type ListWebhookDeliveriesResponses = {
             errorMessage: string | null;
             attemptNumber: number;
             responseTimeMs: number | null;
+            /**
+             * True when the stored payload carries `test: true`, as the sample events of POST /webhooks/{webhookId}/tests do on a webhook that gets v1 payloads. A `webhook.test` event does not carry it.
+             */
+            test: boolean;
             createdAt: string;
             payload?: unknown;
             responseBody?: string | null;
@@ -151441,6 +151529,10 @@ export type ListLogsData = {
         postId?: string;
         requestId?: string;
         eventType?: string;
+        /**
+         * Only logs whose `action` is exactly this, e.g. `post.published`, `message.sent` or `account.connected`.
+         */
+        action?: string;
         search?: string;
         include?: string;
     };
@@ -153683,7 +153775,21 @@ export type GetApiKeyResponse = GetApiKeyResponses[keyof GetApiKeyResponses];
 export type GetUsageData = {
     body?: never;
     path?: never;
-    query?: never;
+    query?: {
+        /**
+         * Adds the counters of this profile in `profile`.
+         */
+        profileId?: string;
+        /**
+         * The same as `profileId`, by the externalId you gave the profile. Send one of the two.
+         */
+        externalId?: string;
+        /**
+         * Before answering, reads the subscriptions in Stripe and updates the stored plan when it differs. Use it after a plan change that does not show yet. It does nothing on usage-based billing.
+         */
+        reconcile?: boolean;
+        include?: string;
+    };
     url: '/usage';
 };
 
@@ -153691,7 +153797,7 @@ export type GetUsageErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -153715,9 +153821,15 @@ export type GetUsageErrors = {
     /**
      * Not found: the resource does not exist, or the caller cannot see it.
      *
-     * Error codes: `platform_api_error`, `user_not_found`.
+     * Error codes: `platform_api_error`, `profile_not_found`, `user_not_found`.
      */
     404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
