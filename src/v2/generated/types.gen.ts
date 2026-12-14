@@ -14845,6 +14845,39 @@ export type Ad = {
     details?: {};
 };
 
+export type AdDarkPostAnswer = {
+    ad: null;
+    darkPost: DiscoveredDarkPost;
+};
+
+export type DiscoveredDarkPost = {
+    platform: 'facebook';
+    /**
+     * The page post id (`pageId_postId`) the dark post runs as.
+     */
+    platformPostId: string;
+    pageId: string;
+    isDarkPost: true;
+    /**
+     * Always null: Zernio stores no ad for this post.
+     */
+    adId: null;
+    /**
+     * The Meta ads connection on the page, when the key reaches one.
+     */
+    accountId: string | null;
+    /**
+     * The Facebook page connection that reaches the post.
+     */
+    facebookAccountId: string;
+    /**
+     * The Meta ad accounts of that connection that run ads on the page.
+     */
+    platformAdAccountIds: Array<string>;
+    firstSeenAt: string;
+    lastActivityAt: string;
+};
+
 export type AdLiveStatus = {
     platform: string;
     platformAdId: string | null;
@@ -93280,7 +93313,7 @@ export type GetAdResponses = {
     /**
      * Success
      */
-    200: Ad;
+    200: Ad | AdDarkPostAnswer;
 };
 
 export type GetAdResponse = GetAdResponses[keyof GetAdResponses];
