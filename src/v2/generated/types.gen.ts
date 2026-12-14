@@ -17068,9 +17068,21 @@ export type AutomationTemplateSummary = {
     version: number;
     automationCount: number;
     installs: number;
+    /**
+     * Zernio's ad rule templates only: stop waste, grow what works, act at set times, or only tell.
+     */
+    goal?: 'protect' | 'scale' | 'schedule' | 'alert';
+    /**
+     * Zernio's ad rule templates only: the ad networks it runs on, such as google. Null when it runs on every network ad rules support.
+     */
+    platforms?: Array<string> | null;
+    /**
+     * Zernio's ad rule templates only: true when it acts on every delivering campaign of the ad account, so pick the campaigns before you turn it on.
+     */
+    asksForCampaigns?: boolean;
     [key: string]: unknown | string | {
         type: 'team' | 'zernio';
-    } | number;
+    } | number | ('protect' | 'scale' | 'schedule' | 'alert') | (Array<string> | null) | boolean | undefined;
 };
 
 /**
@@ -17086,9 +17098,21 @@ export type AutomationTemplate = {
     version: number;
     inputs: Array<unknown>;
     automations: Array<unknown>;
+    /**
+     * Zernio's ad rule templates only: stop waste, grow what works, act at set times, or only tell.
+     */
+    goal?: 'protect' | 'scale' | 'schedule' | 'alert';
+    /**
+     * Zernio's ad rule templates only: the ad networks it runs on, such as google. Null when it runs on every network ad rules support.
+     */
+    platforms?: Array<string> | null;
+    /**
+     * Zernio's ad rule templates only: true when it acts on every delivering campaign of the ad account, so pick the campaigns before you turn it on.
+     */
+    asksForCampaigns?: boolean;
     [key: string]: unknown | string | {
         type: 'team' | 'zernio';
-    } | number | Array<unknown> | Array<unknown>;
+    } | number | Array<unknown> | Array<unknown> | ('protect' | 'scale' | 'schedule' | 'alert') | (Array<string> | null) | boolean | undefined;
 };
 
 /**
@@ -17438,7 +17462,229 @@ export type ActivatedAutomation = {
 /**
  * What the ad rule would match and do, in the shape of POST /v1/automations/{id}/preview.
  */
-export type AutomationPreview = {};
+export type AutomationPreview = {
+    evaluatedAt: string;
+    /**
+     * The date the windows count from, in timezone.
+     */
+    today: string;
+    timezone: string;
+    /**
+     * True when the ad account has no known timezone and the one shown stands in for it.
+     */
+    timezoneAssumed: boolean;
+    currency: string | null;
+    hourlyThrough: string | null;
+    /**
+     * How many objects the rule judged.
+     */
+    evaluated: number;
+    /**
+     * How many of them matched, also past the ones listed in subjects.
+     */
+    matched: number;
+    /**
+     * True when subjects leaves some out because of limit.
+     */
+    truncated: boolean;
+    /**
+     * The judged objects, matches first, up to limit.
+     */
+    subjects: Array<{
+        subject: {
+            kind: string;
+            id: string;
+            name: string;
+            campaignId: string | null;
+            campaignName: string | null;
+            [key: string]: unknown | string | (string | null) | (string | null);
+        };
+        /**
+         * Rules with groups only: the group the campaign was judged in.
+         */
+        group?: string;
+        matched: boolean;
+        /**
+         * Each condition with the value it read (actual, null when it could not be read) and whether it held (met).
+         */
+        conditions: Array<{
+            path: string;
+            metric: string;
+            window: string;
+            op: string;
+            value: number;
+            actual: number | null;
+            met: boolean;
+            [key: string]: unknown | string | number | (number | null) | boolean;
+        }>;
+        /**
+         * The steps it would run on this subject now. Empty when it did not match.
+         */
+        wouldRun: Array<{
+            step?: string;
+            type: string;
+        }>;
+        /**
+         * On a match: the volume behind each period the conditions read (spend, impressions, clicks), and the sibling shares of a judged impression share, where no condition reads them.
+         */
+        readings?: Array<{
+            metric: string;
+            window: string;
+            actual: number | null;
+        }>;
+        /**
+         * Rules that move budget only: where the subject ranks, higher is better. Null when it is unranked or its budget sits at another level.
+         */
+        rankScore?: number | null;
+        [key: string]: unknown | {
+            kind: string;
+            id: string;
+            name: string;
+            campaignId: string | null;
+            campaignName: string | null;
+            [key: string]: unknown | string | (string | null) | (string | null);
+        } | string | boolean | Array<{
+            path: string;
+            metric: string;
+            window: string;
+            op: string;
+            value: number;
+            actual: number | null;
+            met: boolean;
+            [key: string]: unknown | string | number | (number | null) | boolean;
+        }> | Array<{
+            step?: string;
+            type: string;
+        }> | Array<{
+            metric: string;
+            window: string;
+            actual: number | null;
+        }> | (number | null) | undefined;
+    }>;
+    /**
+     * Rules with groups only: each group with its result.
+     */
+    groups?: Array<{
+        name: string;
+        matched: boolean;
+        conditions: Array<{
+            path: string;
+            metric: string;
+            window: string;
+            op: string;
+            value: number;
+            actual: number | null;
+            met: boolean;
+            [key: string]: unknown | string | number | (number | null) | boolean;
+        }>;
+        campaignIds: Array<string>;
+        [key: string]: unknown | string | boolean | Array<{
+            path: string;
+            metric: string;
+            window: string;
+            op: string;
+            value: number;
+            actual: number | null;
+            met: boolean;
+            [key: string]: unknown | string | number | (number | null) | boolean;
+        }> | Array<string>;
+    }>;
+    [key: string]: unknown | string | boolean | (string | null) | (string | null) | number | Array<{
+        subject: {
+            kind: string;
+            id: string;
+            name: string;
+            campaignId: string | null;
+            campaignName: string | null;
+            [key: string]: unknown | string | (string | null) | (string | null);
+        };
+        /**
+         * Rules with groups only: the group the campaign was judged in.
+         */
+        group?: string;
+        matched: boolean;
+        /**
+         * Each condition with the value it read (actual, null when it could not be read) and whether it held (met).
+         */
+        conditions: Array<{
+            path: string;
+            metric: string;
+            window: string;
+            op: string;
+            value: number;
+            actual: number | null;
+            met: boolean;
+            [key: string]: unknown | string | number | (number | null) | boolean;
+        }>;
+        /**
+         * The steps it would run on this subject now. Empty when it did not match.
+         */
+        wouldRun: Array<{
+            step?: string;
+            type: string;
+        }>;
+        /**
+         * On a match: the volume behind each period the conditions read (spend, impressions, clicks), and the sibling shares of a judged impression share, where no condition reads them.
+         */
+        readings?: Array<{
+            metric: string;
+            window: string;
+            actual: number | null;
+        }>;
+        /**
+         * Rules that move budget only: where the subject ranks, higher is better. Null when it is unranked or its budget sits at another level.
+         */
+        rankScore?: number | null;
+        [key: string]: unknown | {
+            kind: string;
+            id: string;
+            name: string;
+            campaignId: string | null;
+            campaignName: string | null;
+            [key: string]: unknown | string | (string | null) | (string | null);
+        } | string | boolean | Array<{
+            path: string;
+            metric: string;
+            window: string;
+            op: string;
+            value: number;
+            actual: number | null;
+            met: boolean;
+            [key: string]: unknown | string | number | (number | null) | boolean;
+        }> | Array<{
+            step?: string;
+            type: string;
+        }> | Array<{
+            metric: string;
+            window: string;
+            actual: number | null;
+        }> | (number | null) | undefined;
+    }> | Array<{
+        name: string;
+        matched: boolean;
+        conditions: Array<{
+            path: string;
+            metric: string;
+            window: string;
+            op: string;
+            value: number;
+            actual: number | null;
+            met: boolean;
+            [key: string]: unknown | string | number | (number | null) | boolean;
+        }>;
+        campaignIds: Array<string>;
+        [key: string]: unknown | string | boolean | Array<{
+            path: string;
+            metric: string;
+            window: string;
+            op: string;
+            value: number;
+            actual: number | null;
+            met: boolean;
+            [key: string]: unknown | string | number | (number | null) | boolean;
+        }> | Array<string>;
+    }> | undefined;
+};
 
 /**
  * Changes an ad rule held until a named approver decides, in the shape of /v1/automations/{id}/approvals.
@@ -86131,11 +86377,11 @@ export type GetAdAccountMetricsData = {
          */
         toDate: string;
         /**
-         * Comma-separated Zernio ad account ids, up to 100. Defaults to every ad account the key sees. With granularity=day, exactly one.
+         * Comma-separated Zernio ad account ids, up to 100. Defaults to every ad account the key sees. With granularity=day, exactly one, or none with connectionId.
          */
         adAccountId?: string;
         /**
-         * day adds daily, the delivery metrics of every ad of one ad account per day and currency. Defaults to total.
+         * day adds daily, the delivery metrics of every ad of one ad account, or of a whole connection, per day and currency. Defaults to total.
          */
         granularity?: 'total' | 'day';
         /**
@@ -86151,7 +86397,15 @@ export type GetAdAccountMetricsData = {
          */
         model?: 'last_click' | 'first_touch' | 'last_non_direct' | 'linear' | 'position_based' | 'time_decay' | 'w_shaped';
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         * With granularity=day: only ads on this platform count in daily. Meta ads are facebook.
+         */
+        platform?: 'facebook' | 'instagram' | 'google' | 'tiktok' | 'linkedin' | 'pinterest' | 'twitter' | 'openai' | 'reddit' | 'microsoft' | 'amazon' | 'tradedesk' | 'applovin' | 'snapchat' | 'taboola' | 'apple';
+        /**
+         * With granularity=day: adAccount splits each day of daily per ad account, instead of one row per day and currency.
+         */
+        breakdowns?: string;
+        /**
+         * With granularity=day and no adAccountId: the ads connection to read whole, every ad account it reaches. With an adAccountId: the connection to read it through, only needed when several connections on the key's profiles reach it (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, stands for the Meta ads connection on that account's profile.
          */
         connectionId?: string;
     };
@@ -86243,7 +86497,7 @@ export type GetAdAccountMetricsResponses = {
             [key: string]: number;
         };
         /**
-         * With granularity=day: one row per day and currency with delivery, oldest first. Days without delivery have no row.
+         * With granularity=day: one row per day and currency with delivery (per day and ad account with breakdowns=adAccount), oldest first. Days without delivery have no row.
          */
         daily?: Array<{
             date: string;
@@ -86276,6 +86530,14 @@ export type GetAdAccountMetricsResponses = {
             };
             purchaseValue: number;
             roas: number;
+            /**
+             * With breakdowns=adAccount: the Zernio ad account id, null when Zernio holds no ad account row for it.
+             */
+            adAccountId?: string | null;
+            /**
+             * With breakdowns=adAccount: the platform ad account id, null on old rows stored without one.
+             */
+            platformAdAccountId?: string | null;
         }>;
         /**
          * With compare=previous: the same rows for the range of the same length that ends the day before fromDate.
@@ -86311,6 +86573,14 @@ export type GetAdAccountMetricsResponses = {
             };
             purchaseValue: number;
             roas: number;
+            /**
+             * With breakdowns=adAccount: the Zernio ad account id, null when Zernio holds no ad account row for it.
+             */
+            adAccountId?: string | null;
+            /**
+             * With breakdowns=adAccount: the platform ad account id, null on old rows stored without one.
+             */
+            platformAdAccountId?: string | null;
         }>;
         meta: {
             fromDate: string;
@@ -98760,12 +99030,17 @@ export type CreateAutomationTemplateData = {
         name: string;
         description?: string;
         /**
-         * Copy saved automations, or one of Zernio's templates.
+         * Copy saved automations, one of Zernio's templates, or a template another team shared by link.
          */
         from?: {
             automationIds: Array<string>;
         } | {
             templateId: string;
+        } | {
+            /**
+             * The token of the template's share link.
+             */
+            shareToken: string;
         };
         /**
          * Automation bodies as POST /automations takes them; what ties each to one account becomes an input.
@@ -100893,6 +101168,18 @@ export type ListAutomationsData = {
         kind: 'ad_rule' | 'event' | 'scheduled' | 'sequence' | 'comment' | 'workflow';
         profileId?: string;
         /**
+         * Only the automations on this account. For an ad rule it is the ads connection.
+         */
+        accountId?: string;
+        /**
+         * Only the ad rules on this ad account; every other kind lists none. The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
+         */
+        adAccountId?: string;
+        /**
+         * Only the automations in this status, with kind=workflow or kind=sequence.
+         */
+        status?: 'draft' | 'active' | 'paused';
+        /**
          * Only automations whose name contains this text, case ignored.
          */
         q?: string;
@@ -100928,7 +101215,7 @@ export type ListAutomationsErrors = {
     /**
      * Not found: the resource does not exist, or the caller cannot see it.
      *
-     * Error codes: `platform_api_error`, `profile_not_found`.
+     * Error codes: `account_not_found`, `platform_api_error`, `profile_not_found`, `resource_not_found`.
      */
     404: _Error;
     /**
