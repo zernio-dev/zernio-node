@@ -10574,7 +10574,7 @@ export type CampaignListItem = {
         costPerFollow: number | null;
     };
     /**
-     * With granularity=day: one point per day.
+     * With granularity=day: one point per day. Absent on the levels below dailyLevel.
      */
     daily?: Array<{
         spend: number;
@@ -10822,7 +10822,7 @@ export type CampaignListItem = {
             costPerFollow: number | null;
         };
         /**
-         * With granularity=day: one point per day.
+         * With granularity=day: one point per day. Absent on the levels below dailyLevel.
          */
         daily?: Array<{
             spend: number;
@@ -11064,7 +11064,7 @@ export type CampaignListItem = {
                 costPerFollow: number | null;
             };
             /**
-             * With granularity=day: one point per day.
+             * With granularity=day: one point per day. Absent on the levels below dailyLevel.
              */
             daily?: Array<{
                 spend: number;
@@ -11719,7 +11719,7 @@ export type CampaignListItem = {
                 costPerFollow: number | null;
             };
             /**
-             * With granularity=day: one point per day.
+             * With granularity=day: one point per day. Absent on the levels below dailyLevel.
              */
             daily?: Array<{
                 spend: number;
@@ -12386,7 +12386,7 @@ export type CampaignListItem = {
             costPerFollow: number | null;
         };
         /**
-         * With granularity=day: one point per day.
+         * With granularity=day: one point per day. Absent on the levels below dailyLevel.
          */
         daily?: Array<{
             spend: number;
@@ -12628,7 +12628,7 @@ export type CampaignListItem = {
                 costPerFollow: number | null;
             };
             /**
-             * With granularity=day: one point per day.
+             * With granularity=day: one point per day. Absent on the levels below dailyLevel.
              */
             daily?: Array<{
                 spend: number;
@@ -13283,7 +13283,7 @@ export type CampaignListItem = {
                 costPerFollow: number | null;
             };
             /**
-             * With granularity=day: one point per day.
+             * With granularity=day: one point per day. Absent on the levels below dailyLevel.
              */
             daily?: Array<{
                 spend: number;
@@ -84005,9 +84005,13 @@ export type ListAdAccountCampaignsData = {
          */
         include?: string;
         /**
-         * day adds a daily series to every node returned.
+         * day adds a daily series to every node returned, or down to dailyLevel.
          */
         granularity?: 'total' | 'day';
+        /**
+         * With granularity=day, the deepest level that carries the daily series: campaign (campaigns only), adSet (campaigns and ad sets) or ad (every level). Without it, every level returned. Refused without granularity=day, and below the levels include returns: adSet needs include=adSets or ads, ad needs include=ads.
+         */
+        dailyLevel?: 'campaign' | 'adSet' | 'ad';
         /**
          * Adds previousMetrics for the window of the same length right before.
          */
