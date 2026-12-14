@@ -135783,9 +135783,13 @@ export type ListContactsData = {
         cursor?: string;
         profileId?: string;
         /**
-         * The contacts with a channel on this account, ordered by their identifier on it. Each row carries that channel. With tags or isSubscribed a page examines at most 1,000 channels, so it can hold fewer rows than limit and still answer hasMore: follow nextCursor.
+         * The contacts with a channel on this account, ordered by their identifier on it. Each row carries that channel. With tags or isSubscribed a page examines at most 1,000 channels, so it can hold fewer rows than limit and still answer hasMore: follow nextCursor. With search, the list is ordered by name.
          */
         accountId?: string;
+        /**
+         * A group id from GET /v2/address-book/groups, with the accountId of that Google or Microsoft account: the contacts its sync filed in the group, each once. On an account with more than 30,000 channels a page can hold fewer rows than limit and still answer hasMore: follow nextCursor.
+         */
+        group?: string;
         /**
          * Part of the name, email or company, at least 3 characters. Orders the list by name.
          */
