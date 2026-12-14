@@ -1775,9 +1775,17 @@ export type _Error = {
                 errorCodes?: Array<number>;
             } | null;
             /**
-             * Why it was refused: the Meta business problem (insufficient_permissions, invalid_field_value), the ad account write guard (rate_limited: ad_account_busy or ad_account_write_cap), the reconnect cause (account_reconnect_required), the template state (template_rejected), the business of ad accounts by Zernio (invalid_resource_state: enrollment_exists; missing_required_field: enrollment_required) or another short reason on invalid_resource_state.
+             * Why it was refused: the Meta business problem (insufficient_permissions, invalid_field_value), the ad account write guard (rate_limited: ad_account_busy or ad_account_write_cap), the reconnect cause (account_reconnect_required), the template state (template_rejected), the business of ad accounts by Zernio (invalid_resource_state: enrollment_exists; missing_required_field: enrollment_required) or another short reason on invalid_resource_state; on account_restricted, the account-level error its last publishes failed with, such as suspended.
              */
             reason?: string | null;
+            /**
+             * On account_restricted: when the account first failed with that error.
+             */
+            since?: string;
+            /**
+             * On account_restricted: its last failed publish. A post due now is accepted again 24 hours after it, or after a successful publish.
+             */
+            lastFailedAt?: string;
             /**
              * On insufficient_permissions from a restricted key or member: the resource group the call needs and the credential lacks.
              */
@@ -25344,7 +25352,7 @@ export type PostMediaItemInput = {
      */
     url?: string;
     /**
-     * A file of a connected Google Drive or OneDrive (the id GET /v2/files answers). Zernio copies it when the post is created, so publishing never reads the drive. Send with accountId instead of url.
+     * A file of a connected Google Drive or OneDrive (the id GET /v2/files answers). Zernio copies it when the post is created or changed, so publishing never reads the drive. Send with accountId instead of url.
      */
     fileId?: string;
     /**
@@ -113810,7 +113818,7 @@ export type CreateBrandedCallingIdentityErrors = {
     /**
      * Payment required: the account is paused, or this action needs a payment that did not go through.
      *
-     * Error codes: `card_declined`, `invalid_resource_state`, `payment_method_required`, `payment_required`, `platform_api_error`.
+     * Error codes: `account_deletion_scheduled`, `card_declined`, `insufficient_balance`, `invalid_resource_state`, `payment_method_required`, `payment_required`, `platform_api_error`, `usage_limit_reached`.
      */
     402: _Error;
     /**
@@ -114778,7 +114786,7 @@ export type CreateBrandedCallingLinkErrors = {
     /**
      * Payment required: the account is paused, or this action needs a payment that did not go through.
      *
-     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     * Error codes: `account_deletion_scheduled`, `insufficient_balance`, `invalid_resource_state`, `payment_required`, `platform_api_error`, `usage_limit_reached`.
      */
     402: _Error;
     /**
@@ -116906,7 +116914,7 @@ export type CreateRcsAgentErrors = {
     /**
      * Payment required: the account is paused, or this action needs a payment that did not go through.
      *
-     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     * Error codes: `account_deletion_scheduled`, `insufficient_balance`, `invalid_resource_state`, `payment_required`, `platform_api_error`, `usage_limit_reached`.
      */
     402: _Error;
     /**
@@ -118549,7 +118557,7 @@ export type CreateSmsRegistrationErrors = {
     /**
      * Payment required: the account is paused, or this action needs a payment that did not go through.
      *
-     * Error codes: `card_declined`, `invalid_resource_state`, `payment_method_required`, `payment_required`, `platform_api_error`.
+     * Error codes: `account_deletion_scheduled`, `card_declined`, `insufficient_balance`, `invalid_resource_state`, `payment_method_required`, `payment_required`, `platform_api_error`, `usage_limit_reached`.
      */
     402: _Error;
     /**
@@ -119579,7 +119587,7 @@ export type OrderImessageSenderErrors = {
     /**
      * Payment required: the account is paused, or this action needs a payment that did not go through.
      *
-     * Error codes: `card_declined`, `invalid_resource_state`, `payment_method_required`, `payment_required`, `platform_api_error`.
+     * Error codes: `account_deletion_scheduled`, `card_declined`, `insufficient_balance`, `invalid_resource_state`, `payment_method_required`, `payment_required`, `platform_api_error`, `usage_limit_reached`.
      */
     402: _Error;
     /**
@@ -119685,7 +119693,7 @@ export type RegisterImessageSenderErrors = {
     /**
      * Payment required: the account is paused, or this action needs a payment that did not go through.
      *
-     * Error codes: `invalid_resource_state`, `payment_method_required`, `payment_required`, `platform_api_error`.
+     * Error codes: `account_deletion_scheduled`, `insufficient_balance`, `invalid_resource_state`, `payment_method_required`, `payment_required`, `platform_api_error`, `usage_limit_reached`.
      */
     402: _Error;
     /**
@@ -133268,7 +133276,7 @@ export type CreateBroadcastErrors = {
     /**
      * Payment required: the account is paused, or this action needs a payment that did not go through.
      *
-     * Error codes: `card_declined`, `invalid_resource_state`, `payment_method_required`, `payment_required`, `platform_api_error`.
+     * Error codes: `account_deletion_scheduled`, `card_declined`, `insufficient_balance`, `invalid_resource_state`, `payment_method_required`, `payment_required`, `platform_api_error`, `usage_limit_reached`.
      */
     402: _Error;
     /**
@@ -133831,7 +133839,7 @@ export type SendBroadcastErrors = {
     /**
      * Payment required: the account is paused, or this action needs a payment that did not go through.
      *
-     * Error codes: `card_declined`, `invalid_resource_state`, `payment_method_required`, `payment_required`, `platform_api_error`.
+     * Error codes: `account_deletion_scheduled`, `card_declined`, `insufficient_balance`, `invalid_resource_state`, `payment_method_required`, `payment_required`, `platform_api_error`, `usage_limit_reached`.
      */
     402: _Error;
     /**
@@ -134348,7 +134356,7 @@ export type CreateCallErrors = {
     /**
      * Payment required: the account is paused, or this action needs a payment that did not go through.
      *
-     * Error codes: `card_declined`, `invalid_resource_state`, `payment_method_required`, `payment_required`, `platform_api_error`.
+     * Error codes: `account_deletion_scheduled`, `card_declined`, `insufficient_balance`, `invalid_resource_state`, `payment_method_required`, `payment_required`, `platform_api_error`, `usage_limit_reached`.
      */
     402: _Error;
     /**
@@ -134656,7 +134664,7 @@ export type DialFromBrowserSessionErrors = {
     /**
      * Payment required: the account is paused, or this action needs a payment that did not go through.
      *
-     * Error codes: `card_declined`, `invalid_resource_state`, `payment_method_required`, `payment_required`, `platform_api_error`.
+     * Error codes: `account_deletion_scheduled`, `card_declined`, `insufficient_balance`, `invalid_resource_state`, `payment_method_required`, `payment_required`, `platform_api_error`, `usage_limit_reached`.
      */
     402: _Error;
     /**
@@ -135068,7 +135076,7 @@ export type CreateWhatsAppCallErrors = {
     /**
      * Payment required: the account is paused, or this action needs a payment that did not go through.
      *
-     * Error codes: `card_declined`, `invalid_resource_state`, `payment_method_required`, `payment_required`, `platform_api_error`.
+     * Error codes: `account_deletion_scheduled`, `card_declined`, `insufficient_balance`, `invalid_resource_state`, `payment_method_required`, `payment_required`, `platform_api_error`, `usage_limit_reached`.
      */
     402: _Error;
     /**
@@ -137433,7 +137441,7 @@ export type ListConversationMessagesErrors = {
     /**
      * Payment required: the account is paused, or this action needs a payment that did not go through.
      *
-     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     * Error codes: `account_deletion_scheduled`, `insufficient_balance`, `invalid_resource_state`, `payment_required`, `platform_api_error`, `usage_limit_reached`.
      */
     402: _Error;
     /**
@@ -137829,7 +137837,7 @@ export type DeleteMessageErrors = {
     /**
      * Payment required: the account is paused, or this action needs a payment that did not go through.
      *
-     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     * Error codes: `account_deletion_scheduled`, `insufficient_balance`, `invalid_resource_state`, `payment_required`, `platform_api_error`, `usage_limit_reached`.
      */
     402: _Error;
     /**
@@ -139302,7 +139310,7 @@ export type SendMessageErrors = {
     /**
      * Payment required: the account is paused, or this action needs a payment that did not go through.
      *
-     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     * Error codes: `account_deletion_scheduled`, `insufficient_balance`, `invalid_resource_state`, `payment_required`, `platform_api_error`, `usage_limit_reached`.
      */
     402: _Error;
     /**
@@ -152996,7 +153004,7 @@ export type CreateSupportRunErrors = {
     /**
      * Payment required: the account is paused, or this action needs a payment that did not go through.
      *
-     * Error codes: `card_declined`, `invalid_resource_state`, `payment_method_required`, `payment_required`, `platform_api_error`.
+     * Error codes: `account_deletion_scheduled`, `card_declined`, `insufficient_balance`, `invalid_resource_state`, `payment_method_required`, `payment_required`, `platform_api_error`, `usage_limit_reached`.
      */
     402: _Error;
     /**
@@ -153180,7 +153188,7 @@ export type CreateVerificationErrors = {
     /**
      * Payment required: the account is paused, or this action needs a payment that did not go through.
      *
-     * Error codes: `card_declined`, `invalid_resource_state`, `payment_method_required`, `payment_required`, `platform_api_error`.
+     * Error codes: `account_deletion_scheduled`, `card_declined`, `insufficient_balance`, `invalid_resource_state`, `payment_method_required`, `payment_required`, `platform_api_error`, `usage_limit_reached`.
      */
     402: _Error;
     /**
@@ -154365,7 +154373,7 @@ export type CreatePostErrors = {
     /**
      * Payment required: the account is paused, or this action needs a payment that did not go through.
      *
-     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     * Error codes: `account_deletion_scheduled`, `insufficient_balance`, `invalid_resource_state`, `payment_required`, `platform_api_error`, `usage_limit_reached`.
      */
     402: _Error;
     /**
@@ -154377,7 +154385,7 @@ export type CreatePostErrors = {
     /**
      * Not found: the resource does not exist, or the caller cannot see it.
      *
-     * Error codes: `account_not_found`, `platform_api_error`, `resource_not_found`, `user_not_found`.
+     * Error codes: `account_not_found`, `platform_api_error`, `post_not_found`, `resource_not_found`, `user_not_found`.
      */
     404: _Error;
     /**
@@ -154793,7 +154801,7 @@ export type UpdatePostData = {
     body: {
         content?: string | null;
         title?: string;
-        mediaItems?: Array<MediaItem>;
+        mediaItems?: Array<PostMediaItemInput>;
         platforms?: Array<({
             platform?: 'tiktok';
         } & TiktokDestination) | ({
@@ -154873,19 +154881,19 @@ export type UpdatePostErrors = {
     /**
      * Payment required: the account is paused, or this action needs a payment that did not go through.
      *
-     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     * Error codes: `account_deletion_scheduled`, `insufficient_balance`, `invalid_resource_state`, `payment_required`, `platform_api_error`, `usage_limit_reached`.
      */
     402: _Error;
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `account_not_enabled_for_posting`, `account_read_only`, `creator_account_read_only`, `insufficient_permissions`, `invalid_resource_state`, `missing_scope`, `platform_api_error`.
+     * Error codes: `account_not_enabled_for_posting`, `account_read_only`, `creator_account_read_only`, `from_not_allowed`, `insufficient_permissions`, `invalid_resource_state`, `missing_scope`, `platform_api_error`.
      */
     403: _Error;
     /**
      * Not found: the resource does not exist, or the caller cannot see it.
      *
-     * Error codes: `account_not_found`, `platform_api_error`, `post_not_found`, `user_not_found`.
+     * Error codes: `account_not_found`, `platform_api_error`, `post_not_found`, `resource_not_found`, `user_not_found`.
      */
     404: _Error;
     /**
@@ -154894,6 +154902,12 @@ export type UpdatePostErrors = {
      * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`, `queue_slot_conflict`, `workspace_deletion_scheduled`.
      */
     409: _Error;
+    /**
+     * Precondition failed: the connected account lacks a grant, scope or state this request needs.
+     *
+     * Error codes: `account_scope_missing`, `admin_consent_required`, `invalid_resource_state`, `mailbox_not_available`, `platform_api_error`.
+     */
+    412: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -154913,11 +154927,23 @@ export type UpdatePostErrors = {
      */
     500: _Error;
     /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
+    /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `oauth_apps_unavailable`, `temporarily_unavailable`.
+     * Error codes: `internal_error`, `oauth_apps_unavailable`, `provider_unavailable`, `temporarily_unavailable`.
      */
     503: _Error;
+    /**
+     * Gateway timeout: the platform behind this request did not answer in time.
+     *
+     * Error codes: `provider_unavailable`.
+     */
+    504: _Error;
     /**
      * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
      */
@@ -155529,7 +155555,7 @@ export type CreatePostRetryErrors = {
     /**
      * Payment required: the account is paused, or this action needs a payment that did not go through.
      *
-     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     * Error codes: `account_deletion_scheduled`, `insufficient_balance`, `invalid_resource_state`, `payment_required`, `platform_api_error`, `usage_limit_reached`.
      */
     402: _Error;
     /**
@@ -155717,7 +155743,7 @@ export type DeletePostRecyclingErrors = {
     /**
      * Payment required: the account is paused, or this action needs a payment that did not go through.
      *
-     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     * Error codes: `account_deletion_scheduled`, `insufficient_balance`, `invalid_resource_state`, `payment_required`, `platform_api_error`, `usage_limit_reached`.
      */
     402: _Error;
     /**
@@ -155812,7 +155838,7 @@ export type UpdatePostRecyclingErrors = {
     /**
      * Payment required: the account is paused, or this action needs a payment that did not go through.
      *
-     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     * Error codes: `account_deletion_scheduled`, `insufficient_balance`, `invalid_resource_state`, `payment_required`, `platform_api_error`, `usage_limit_reached`.
      */
     402: _Error;
     /**
@@ -158131,7 +158157,7 @@ export type ListTrackingEventsErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `profile_filter_too_large`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -159204,7 +159230,7 @@ export type CreateTrackingAgenticOrderResponse = CreateTrackingAgenticOrderRespo
 export type ListForwardingRulesData = {
     body?: never;
     path?: never;
-    query: {
+    query?: {
         /**
          * Rows per page, 1 to 100. Defaults to 50.
          */
@@ -159214,9 +159240,9 @@ export type ListForwardingRulesData = {
          */
         cursor?: string;
         /**
-         * The profile whose rules to list.
+         * The profile whose rules to list. Leave it out to list the rules of every profile the key reaches.
          */
-        profileId: string;
+        profileId?: string;
     };
     url: '/tracking/forwarding-rules';
 };
@@ -159225,7 +159251,7 @@ export type ListForwardingRulesErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`, `unsupported_filter_combination`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`, `unsupported_filter_combination`.
      */
     400: _Error;
     /**
@@ -159746,7 +159772,7 @@ export type UpdateForwardingRuleResponse = UpdateForwardingRuleResponses[keyof U
 export type ListTrackingSitesData = {
     body?: never;
     path?: never;
-    query: {
+    query?: {
         /**
          * Rows per page, 1 to 100. Defaults to 50.
          */
@@ -159756,9 +159782,9 @@ export type ListTrackingSitesData = {
          */
         cursor?: string;
         /**
-         * The profile whose sites to list.
+         * The profile whose sites to list. Leave it out to list the sites of every profile the key reaches.
          */
-        profileId: string;
+        profileId?: string;
         /**
          * Only the sites with this trackingStatus, such as no_ad_account_linked or choose_ad_account for the sites that need action. A site not evaluated yet matches only tag_not_installed.
          */
@@ -159771,7 +159797,7 @@ export type ListTrackingSitesErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`, `unsupported_filter_combination`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`, `unsupported_filter_combination`.
      */
     400: _Error;
     /**
@@ -161438,11 +161464,11 @@ export type ListTrackingLinksData = {
          */
         cursor?: string;
         /**
-         * The profile whose links to list. Send this or siteId.
+         * The profile whose links to list. Leave out both this and siteId to list the links of every profile the key reaches.
          */
         profileId?: string;
         /**
-         * The tracking site whose links to list. Send this or profileId.
+         * The tracking site whose links to list. Not together with profileId.
          */
         siteId?: string;
     };
@@ -164091,11 +164117,11 @@ export type GetTrackingMetricsResponse = GetTrackingMetricsResponses[keyof GetTr
 export type GetEventsOverviewData = {
     body?: never;
     path?: never;
-    query: {
+    query?: {
         /**
-         * The profile whose events to read.
+         * The profile whose events to read. Leave it out to read every profile the key reaches.
          */
-        profileId: string;
+        profileId?: string;
     };
     url: '/metrics/events/overview';
 };
@@ -164104,7 +164130,7 @@ export type GetEventsOverviewErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `invalid_resource_state`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `profile_filter_too_large`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -164175,7 +164201,10 @@ export type GetEventsOverviewResponses = {
         data: EventsOverview;
         meta: {
             entity: 'events';
-            profileId: string;
+            /**
+             * The profile read, or null for every profile the key reaches.
+             */
+            profileId: string | null;
         };
     };
 };
@@ -164185,11 +164214,11 @@ export type GetEventsOverviewResponse = GetEventsOverviewResponses[keyof GetEven
 export type GetEventsDailyData = {
     body?: never;
     path?: never;
-    query: {
+    query?: {
         /**
-         * The profile whose events to read.
+         * The profile whose events to read. Leave it out to read every profile the key reaches.
          */
-        profileId: string;
+        profileId?: string;
         /**
          * UTC days ending today: today, or the last 7, 30 or 90.
          */
@@ -164214,7 +164243,7 @@ export type GetEventsDailyErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `invalid_resource_state`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `profile_filter_too_large`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -164285,7 +164314,10 @@ export type GetEventsDailyResponses = {
         data: EventsDaily;
         meta: {
             entity: 'events';
-            profileId: string;
+            /**
+             * The profile read, or null for every profile the key reaches.
+             */
+            profileId: string | null;
             period: 'today' | '7d' | '30d' | '90d';
         };
     };
@@ -164296,11 +164328,11 @@ export type GetEventsDailyResponse = GetEventsDailyResponses[keyof GetEventsDail
 export type GetEventsDeliveryAccuracyData = {
     body?: never;
     path?: never;
-    query: {
+    query?: {
         /**
-         * The profile whose events to read.
+         * The profile whose events to read. Leave it out to read every profile the key reaches.
          */
-        profileId: string;
+        profileId?: string;
         /**
          * UTC days ending today: today, or the last 7, 30 or 90.
          */
@@ -164313,7 +164345,7 @@ export type GetEventsDeliveryAccuracyErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `profile_filter_too_large`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -164418,7 +164450,10 @@ export type GetEventsDeliveryAccuracyResponses = {
         }>;
         meta: {
             entity: 'events';
-            profileId: string;
+            /**
+             * The profile read, or null for every profile the key reaches.
+             */
+            profileId: string | null;
             period: 'today' | '7d' | '30d' | '90d';
         };
     };
@@ -164448,7 +164483,7 @@ export type GetEventsConversionPathsErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `invalid_resource_state`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `invalid_resource_state`, `missing_required_field`, `platform_api_error`, `profile_filter_too_large`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -164553,7 +164588,7 @@ export type GetEventsSurveyAnswersErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `invalid_resource_state`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `invalid_resource_state`, `missing_required_field`, `platform_api_error`, `profile_filter_too_large`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -164665,7 +164700,7 @@ export type GetEventsLtvCohortsErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `invalid_resource_state`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `invalid_resource_state`, `missing_required_field`, `platform_api_error`, `profile_filter_too_large`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -164764,7 +164799,7 @@ export type ListEventNamesErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `profile_filter_too_large`, `unknown_field`.
      */
     400: _Error;
     /**
