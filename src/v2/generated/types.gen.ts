@@ -14558,6 +14558,10 @@ export type AdSet = {
     accountId: string | null;
     status: string | null;
     platformStatus: string | null;
+    /**
+     * LinkedIn: the campaign's own objective (objectiveType), such as WEBSITE_CONVERSION or LEAD_GENERATION; null on other platforms, whose objective is the campaign's.
+     */
+    objective: string | null;
     optimizationGoal: string | null;
     billingEvent: string | null;
     bidStrategy: string | null;
@@ -165171,6 +165175,10 @@ export type ListTrackingDestinationsResponses = {
              * Campaign Manager 360 only: the Floodlight configuration of the activity's advertiser (the first half of id); null elsewhere.
              */
             floodlightConfigurationId: string | null;
+            /**
+             * LinkedIn only: how the conversion rule receives conversions, as LinkedIn names it (CONVERSIONS_API, INSIGHT_TAG, OFFLINE and others); null elsewhere. Only a CONVERSIONS_API rule takes the conversions sent through POST /v2/tracking/conversions.
+             */
+            conversionMethod: string | null;
         }>;
         pagination: {
             /**
@@ -165351,6 +165359,10 @@ export type CreateTrackingDestinationResponses = {
          */
         floodlightConfigurationId: string | null;
         /**
+         * LinkedIn only: how the conversion rule receives conversions, as LinkedIn names it (CONVERSIONS_API, INSIGHT_TAG, OFFLINE and others); null elsewhere. Only a CONVERSIONS_API rule takes the conversions sent through POST /v2/tracking/conversions.
+         */
+        conversionMethod: string | null;
+        /**
          * False when the WhatsApp account already had a dataset, which is answered as it is. Always true for an ad account. Always false for a Facebook Page or an Instagram account: Meta answers their dataset, made on the first call, without saying whether it existed.
          */
         created: boolean;
@@ -165385,6 +165397,10 @@ export type CreateTrackingDestinationResponses = {
          * Campaign Manager 360 only: the Floodlight configuration of the activity's advertiser (the first half of id); null elsewhere.
          */
         floodlightConfigurationId: string | null;
+        /**
+         * LinkedIn only: how the conversion rule receives conversions, as LinkedIn names it (CONVERSIONS_API, INSIGHT_TAG, OFFLINE and others); null elsewhere. Only a CONVERSIONS_API rule takes the conversions sent through POST /v2/tracking/conversions.
+         */
+        conversionMethod: string | null;
         /**
          * False when the WhatsApp account already had a dataset, which is answered as it is. Always true for an ad account. Always false for a Facebook Page or an Instagram account: Meta answers their dataset, made on the first call, without saying whether it existed.
          */
@@ -165634,6 +165650,10 @@ export type GetTrackingDestinationResponses = {
          * Campaign Manager 360 only: the Floodlight configuration of the activity's advertiser (the first half of id); null elsewhere.
          */
         floodlightConfigurationId: string | null;
+        /**
+         * LinkedIn only: how the conversion rule receives conversions, as LinkedIn names it (CONVERSIONS_API, INSIGHT_TAG, OFFLINE and others); null elsewhere. Only a CONVERSIONS_API rule takes the conversions sent through POST /v2/tracking/conversions.
+         */
+        conversionMethod: string | null;
     };
 };
 
@@ -165779,6 +165799,10 @@ export type UpdateTrackingDestinationResponses = {
          * Campaign Manager 360 only: the Floodlight configuration of the activity's advertiser (the first half of id); null elsewhere.
          */
         floodlightConfigurationId: string | null;
+        /**
+         * LinkedIn only: how the conversion rule receives conversions, as LinkedIn names it (CONVERSIONS_API, INSIGHT_TAG, OFFLINE and others); null elsewhere. Only a CONVERSIONS_API rule takes the conversions sent through POST /v2/tracking/conversions.
+         */
+        conversionMethod: string | null;
     };
     /**
      * Staged, with stage true in the body or ?stage=true: the write is stored and not sent. It answers the change (object ad_change), found at the Location header until POST /v2/ads/changes/{changeId}/confirm sends it.
