@@ -119820,6 +119820,71 @@ export type EnablePhoneNumberSmsResponses = {
          * Status of the registration that covers this number, if any.
          */
         registrationStatus: string | null;
+        /**
+         * The brand of that registration.
+         */
+        registrationBrandName: string | null;
+        /**
+         * A registration already covers this US number.
+         */
+        alreadyRegistered: boolean;
+        /**
+         * The registration this number still needs is a toll-free verification, not 10DLC.
+         */
+        tollFreeNumber: boolean;
+        /**
+         * Your registrations to look at before you start a new one. Null when registrationRequired is false.
+         */
+        registrationOptions: {
+            /**
+             * The latest approved one of reusable, or the latest pending one when none is approved.
+             */
+            suggested: {
+                registrationId: string;
+                status: string;
+            } | null;
+            /**
+             * Your approved and pending registrations, approved ones first. Joining one answers 422 when it is of another kind than the number needs (10DLC for a toll-free number), or when it already has all the numbers it can carry.
+             */
+            reusable: Array<{
+                registrationId: string;
+                status: string;
+                displayName: string;
+                usecase: string | null;
+                /**
+                 * How many numbers already text under it.
+                 */
+                numberCount: number;
+            }>;
+            /**
+             * A registration for this number that Zernio is still reviewing or sent back for changes, with the note of the reviewer.
+             */
+            requested: {
+                registrationId: string;
+                status: string;
+                adminReviewNote: string | null;
+            } | null;
+            /**
+             * A rejected registration for this number, to fix and appeal.
+             */
+            rejected: {
+                registrationId: string;
+                displayName: string | null;
+                declineReason: string | null;
+            } | null;
+        } | null;
+        /**
+         * The SMS account that sends and receives for this number, the accountId of its messages. Null when the state is not_ready or not_capable.
+         */
+        smsAccountId: string | null;
+        /**
+         * Whether that account is turned on. Null when the state is not enabled.
+         */
+        smsAccountActive: boolean | null;
+        /**
+         * Why SMS is not on yet, in English. Null when it is enabled.
+         */
+        message: string | null;
     };
 };
 
@@ -122272,9 +122337,15 @@ export type CreateSmsRegistrationLinkResponse = CreateSmsRegistrationLinkRespons
 export type HostSmsOptInProofData = {
     body: {
         /**
-         * A public JPEG or PNG under 4 MB, such as a screenshot of the opt-in form.
+         * A public PNG, JPEG, WebP, GIF or PDF of up to 4 MB, such as a screenshot of the opt-in form.
          */
         imageUrl: string;
+    };
+    headers?: {
+        /**
+         * The URL-encoded file name. Required when the body is the bytes of the file, ignored otherwise.
+         */
+        'X-Filename'?: string;
     };
     path?: never;
     query?: never;
@@ -122306,6 +122377,12 @@ export type HostSmsOptInProofErrors = {
      * Error codes: `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
