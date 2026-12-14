@@ -15767,7 +15767,7 @@ export type AutomationAlert = {
      */
     subjectId: string;
     state: 'pending' | 'open' | 'resolved';
-    severity: string;
+    severity: ('warning' | 'critical') | null;
     consecutiveMatches: number;
     openedAt: string | null;
     lastMatchedAt: string;
@@ -98693,7 +98693,7 @@ export type CreateAutomationEnrollmentErrors = {
     /**
      * Not found: the resource does not exist, or the caller cannot see it.
      *
-     * Error codes: `endpoint_not_found`, `platform_api_error`.
+     * Error codes: `platform_api_error`, `resource_not_found`.
      */
     404: _Error;
     /**
