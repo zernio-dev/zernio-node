@@ -13863,6 +13863,10 @@ export type CampaignStatusChangeJob = {
             updated: number;
             skipped: number;
             platformCampaignStatus?: string | null;
+            /**
+             * Why this campaign failed, in words: the message of the platform when it refused the change.
+             */
+            error?: string;
             errorCode?: string;
             /**
              * Seconds to wait before resending this campaign. Present when the platform throttled it (`errorCode: rate_limited`) and on other retryable failures.
@@ -30332,6 +30336,10 @@ export type FinishedCampaignStatusChangeJob = {
             updated: number;
             skipped: number;
             platformCampaignStatus?: string | null;
+            /**
+             * Why this campaign failed, in words: the message of the platform when it refused the change.
+             */
+            error?: string;
             errorCode?: string;
             /**
              * Seconds to wait before resending this campaign. Present when the platform throttled it (`errorCode: rate_limited`) and on other retryable failures.
@@ -30486,7 +30494,27 @@ export type FinishedPostBulkUploadJob = {
         }>;
         failed: Array<{
             row: number;
+            /**
+             * One code per reason.
+             */
             errors: Array<string>;
+            /**
+             * The same reasons in words. A row can also fail when its post is created, for a reason `POST /post-jobs/validations` does not check.
+             */
+            messages?: Array<string>;
+        }>;
+        /**
+         * What the CSV holds that did not stop the import: unknown columns, columns not added to the caption, more than 500 rows.
+         */
+        warnings?: Array<string>;
+        /**
+         * The accounts in cooldown that made rows fail, and when each cooldown ends. Present when there is one.
+         */
+        rateLimitedAccounts?: Array<{
+            accountId: string;
+            platform: string;
+            username: string | null;
+            rateLimitedUntil: string | null;
         }>;
     } | null;
     errors: Array<{
@@ -33713,7 +33741,27 @@ export type PostBulkUploadJob = {
         }>;
         failed: Array<{
             row: number;
+            /**
+             * One code per reason.
+             */
             errors: Array<string>;
+            /**
+             * The same reasons in words. A row can also fail when its post is created, for a reason `POST /post-jobs/validations` does not check.
+             */
+            messages?: Array<string>;
+        }>;
+        /**
+         * What the CSV holds that did not stop the import: unknown columns, columns not added to the caption, more than 500 rows.
+         */
+        warnings?: Array<string>;
+        /**
+         * The accounts in cooldown that made rows fail, and when each cooldown ends. Present when there is one.
+         */
+        rateLimitedAccounts?: Array<{
+            accountId: string;
+            platform: string;
+            username: string | null;
+            rateLimitedUntil: string | null;
         }>;
     } | null;
     errors: Array<{
@@ -51861,7 +51909,7 @@ export type ListBusinessAgentFilesResponse = ListBusinessAgentFilesResponses[key
 
 export type CreateBusinessAgentFileData = {
     /**
-     * A public URL of the file (PDF, DOCX, TXT...); Zernio downloads it and uploads it to Meta.
+     * A public URL of the file (PDF, DOC, DOCX, PNG, JPG, JPEG, CSV or XLSX); Zernio downloads it and uploads it to Meta.
      */
     body: {
         url: string;
@@ -57734,6 +57782,12 @@ export type UploadFileErrors = {
      * Error codes: `account_scope_missing`, `admin_consent_required`, `invalid_resource_state`, `mailbox_not_available`, `platform_api_error`.
      */
     412: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
