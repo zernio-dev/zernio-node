@@ -21802,7 +21802,7 @@ export type ContactOptOut = {
 };
 
 /**
- * The message counters are the stored ones, kept by every message in and out.
+ * The message counters and dates are counted from the messages of the contact's conversations on every read.
  */
 export type ContactWithChannels = {
     id: string;
@@ -21822,10 +21822,10 @@ export type ContactWithChannels = {
     notes: string | null;
     createdAt: string;
     updatedAt: string;
-    channels: Array<ContactChannel>;
+    channels: Array<ActiveContactChannel>;
 };
 
-export type ContactChannel = {
+export type ActiveContactChannel = {
     id: string;
     accountId: string;
     platform: string;
@@ -21835,6 +21835,10 @@ export type ContactChannel = {
     conversationId: string | null;
     metadata: {} | null;
     createdAt: string;
+    /**
+     * The latest message in either direction of the channel's conversation, null without one.
+     */
+    lastActiveAt: string | null;
 };
 
 export type Contact = {
@@ -21855,6 +21859,18 @@ export type Contact = {
     notes: string | null;
     createdAt: string;
     updatedAt: string;
+};
+
+export type ContactChannel = {
+    id: string;
+    accountId: string;
+    platform: string;
+    platformIdentifier: string;
+    displayIdentifier: string | null;
+    isSubscribed: boolean | null;
+    conversationId: string | null;
+    metadata: {} | null;
+    createdAt: string;
 };
 
 export type Broadcast = {
