@@ -80700,6 +80700,22 @@ export type ValidateAdAccountAdResponses = {
             reason?: string;
         }>;
         /**
+         * Sent only for creatives[] on Meta: what Meta checked for each creative, in request order. nodes merges them, and names the creative of each unverified node in its reason.
+         */
+        creatives?: Array<{
+            nodes: Array<{
+                /**
+                 * The object the platform checked: campaign, adSet, creative, ad, identity, or the Google campaign type (performanceMaxCampaign, demandGenCampaign).
+                 */
+                node: string;
+                /**
+                 * validated: the platform accepted it. skipped: it already exists (the request joins it). unverified: the platform cannot check it without creating it; reason says why.
+                 */
+                status: 'validated' | 'skipped' | 'unverified';
+                reason?: string;
+            }>;
+        }>;
+        /**
          * What the create would fill in for fields the request left out.
          */
         appliedDefaults: {
