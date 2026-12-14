@@ -509,6 +509,7 @@ export const operations = {
   updateAdSet: { method: 'PATCH', path: '/ad-sets/{adSetId}' },
   deleteAdSet: { method: 'DELETE', path: '/ad-sets/{adSetId}' },
   getAdSetTargeting: { method: 'GET', path: '/ad-sets/{adSetId}/targeting' },
+  getAdSetAdResults: { method: 'GET', path: '/ad-sets/{adSetId}/ad-results' },
   validateAdSetUpdate: { method: 'POST', path: '/ad-sets/{adSetId}/validations' },
   getAdSetAudiences: { method: 'GET', path: '/ad-sets/{adSetId}/audiences' },
   updateAdSetAudiences: { method: 'PATCH', path: '/ad-sets/{adSetId}/audiences' },
