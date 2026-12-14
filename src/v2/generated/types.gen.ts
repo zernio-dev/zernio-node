@@ -90518,6 +90518,10 @@ export type GetAdData = {
          * Comma-separated: details (every other stored field: creative, targeting, budgets, schedule, tracking, sync state), post (the Zernio post the ad promotes). Metrics are GET /v2/metrics/ads.
          */
         include?: string;
+        /**
+         * The Meta ads connection that reaches the ad. With a Meta ad id that Zernio has not stored, Zernio reads the ad from Meta through it, stores it as the ads sync would, and answers it. Ignored when Zernio stores the ad.
+         */
+        accountId?: string;
     };
     url: '/ads/{adId}';
 };
@@ -90544,21 +90548,27 @@ export type GetAdErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `ads_addon_required`, `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `ad_account_not_selected`, `ads_addon_required`, `ads_connection_read_only`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
      * Not found: the resource does not exist, or the caller cannot see it.
      *
-     * Error codes: `ad_not_found`, `platform_api_error`.
+     * Error codes: `account_not_found`, `ad_not_found`, `invalid_resource_state`, `platform_api_error`.
      */
     404: _Error;
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `linked_account_required`, `platform_api_error`, `query_too_large`.
+     */
+    422: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -90571,6 +90581,12 @@ export type GetAdErrors = {
      * Error codes: `internal_error`.
      */
     500: _Error;
+    /**
+     * Not implemented for this resource.
+     *
+     * Error codes: `feature_not_available`.
+     */
+    501: _Error;
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
