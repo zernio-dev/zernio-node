@@ -4869,7 +4869,7 @@ export type DestinationPage = {
     id: string;
     name: string;
     /**
-     * Where a post goes when it names no destination; on Meta Ads, the Page ads run as when they name none. Always false on YouTube and on a Meta Ads connection made with classic Facebook Login, which have no default.
+     * Where a post goes when it names no destination; on Meta Ads, the Page ads run as when they name none. On YouTube, the playlist stored as the account's default, which posts do not use. Always false on a Meta Ads connection made with classic Facebook Login, which has no default.
      */
     isDefault: boolean;
     kind: 'page';
@@ -4889,7 +4889,7 @@ export type DestinationLocation = {
     id: string;
     name: string;
     /**
-     * Where a post goes when it names no destination; on Meta Ads, the Page ads run as when they name none. Always false on YouTube and on a Meta Ads connection made with classic Facebook Login, which have no default.
+     * Where a post goes when it names no destination; on Meta Ads, the Page ads run as when they name none. On YouTube, the playlist stored as the account's default, which posts do not use. Always false on a Meta Ads connection made with classic Facebook Login, which has no default.
      */
     isDefault: boolean;
     kind: 'location';
@@ -4911,7 +4911,7 @@ export type DestinationBoard = {
     id: string;
     name: string;
     /**
-     * Where a post goes when it names no destination; on Meta Ads, the Page ads run as when they name none. Always false on YouTube and on a Meta Ads connection made with classic Facebook Login, which have no default.
+     * Where a post goes when it names no destination; on Meta Ads, the Page ads run as when they name none. On YouTube, the playlist stored as the account's default, which posts do not use. Always false on a Meta Ads connection made with classic Facebook Login, which has no default.
      */
     isDefault: boolean;
     kind: 'board';
@@ -4928,7 +4928,7 @@ export type DestinationOrganization = {
     id: string;
     name: string;
     /**
-     * Where a post goes when it names no destination; on Meta Ads, the Page ads run as when they name none. Always false on YouTube and on a Meta Ads connection made with classic Facebook Login, which have no default.
+     * Where a post goes when it names no destination; on Meta Ads, the Page ads run as when they name none. On YouTube, the playlist stored as the account's default, which posts do not use. Always false on a Meta Ads connection made with classic Facebook Login, which has no default.
      */
     isDefault: boolean;
     kind: 'organization';
@@ -4944,7 +4944,7 @@ export type DestinationMember = {
     id: 'personal';
     name: string;
     /**
-     * Where a post goes when it names no destination; on Meta Ads, the Page ads run as when they name none. Always false on YouTube and on a Meta Ads connection made with classic Facebook Login, which have no default.
+     * Where a post goes when it names no destination; on Meta Ads, the Page ads run as when they name none. On YouTube, the playlist stored as the account's default, which posts do not use. Always false on a Meta Ads connection made with classic Facebook Login, which has no default.
      */
     isDefault: boolean;
     kind: 'member';
@@ -4957,7 +4957,7 @@ export type DestinationPlaylist = {
     id: string;
     name: string;
     /**
-     * Where a post goes when it names no destination; on Meta Ads, the Page ads run as when they name none. Always false on YouTube and on a Meta Ads connection made with classic Facebook Login, which have no default.
+     * Where a post goes when it names no destination; on Meta Ads, the Page ads run as when they name none. On YouTube, the playlist stored as the account's default, which posts do not use. Always false on a Meta Ads connection made with classic Facebook Login, which has no default.
      */
     isDefault: boolean;
     kind: 'playlist';
@@ -4974,7 +4974,7 @@ export type DestinationSubreddit = {
     id: string;
     name: string;
     /**
-     * Where a post goes when it names no destination; on Meta Ads, the Page ads run as when they name none. Always false on YouTube and on a Meta Ads connection made with classic Facebook Login, which have no default.
+     * Where a post goes when it names no destination; on Meta Ads, the Page ads run as when they name none. On YouTube, the playlist stored as the account's default, which posts do not use. Always false on a Meta Ads connection made with classic Facebook Login, which has no default.
      */
     isDefault: boolean;
     kind: 'subreddit';
@@ -5017,7 +5017,7 @@ export type DestinationChannel = {
     id: string;
     name: string;
     /**
-     * Where a post goes when it names no destination; on Meta Ads, the Page ads run as when they name none. Always false on YouTube and on a Meta Ads connection made with classic Facebook Login, which have no default.
+     * Where a post goes when it names no destination; on Meta Ads, the Page ads run as when they name none. On YouTube, the playlist stored as the account's default, which posts do not use. Always false on a Meta Ads connection made with classic Facebook Login, which has no default.
      */
     isDefault: boolean;
     kind: 'channel';
@@ -27294,6 +27294,13 @@ export type PostMediaItemInput = {
     altText?: string;
     duration?: number;
     thumbnail?: string;
+    /**
+     * Caption tracks of a video, one per language, up to 20: each an SRT or WebVTT file under 1 MB by public url, and its BCP-47 language. Facebook, LinkedIn, X, YouTube and Bluesky take them; a track a platform does not take is left out.
+     */
+    subtitles?: Array<{
+        url: string;
+        language: string;
+    }>;
 };
 
 export type TiktokDestination = {
@@ -27317,6 +27324,13 @@ export type MediaItem = {
     altText?: string;
     duration?: number;
     thumbnail?: string;
+    /**
+     * Caption tracks of a video, one per language, up to 20: each an SRT or WebVTT file under 1 MB by public url, and its BCP-47 language. Facebook, LinkedIn, X, YouTube and Bluesky take them; a track a platform does not take is left out.
+     */
+    subtitles?: Array<{
+        url: string;
+        language: string;
+    }>;
 };
 
 /**
@@ -28593,6 +28607,198 @@ export type SlackPlatformOptions = {
      * Bot avatar URL for this message only. Defaults to the avatar set on the account.
      */
     iconUrl?: string;
+};
+
+export type TiktokDestinationToCheck = {
+    platform: 'tiktok';
+    /**
+     * Leave it out to check the post for the platform before you connect an account. On X, an account with X Premium raises the character limit.
+     */
+    accountId?: string;
+    customContent?: string;
+    customMedia?: Array<MediaItem>;
+    scheduledFor?: DestinationScheduledFor;
+    platformOptions?: TikTokPlatformOptions;
+};
+
+export type InstagramDestinationToCheck = {
+    platform: 'instagram';
+    /**
+     * Leave it out to check the post for the platform before you connect an account. On X, an account with X Premium raises the character limit.
+     */
+    accountId?: string;
+    customContent?: string;
+    customMedia?: Array<MediaItem>;
+    scheduledFor?: DestinationScheduledFor;
+    platformOptions?: InstagramPlatformOptions;
+};
+
+export type FacebookDestinationToCheck = {
+    platform: 'facebook';
+    /**
+     * Leave it out to check the post for the platform before you connect an account. On X, an account with X Premium raises the character limit.
+     */
+    accountId?: string;
+    customContent?: string;
+    customMedia?: Array<MediaItem>;
+    scheduledFor?: DestinationScheduledFor;
+    platformOptions?: FacebookPlatformOptions;
+};
+
+export type YoutubeDestinationToCheck = {
+    platform: 'youtube';
+    /**
+     * Leave it out to check the post for the platform before you connect an account. On X, an account with X Premium raises the character limit.
+     */
+    accountId?: string;
+    customContent?: string;
+    customMedia?: Array<MediaItem>;
+    scheduledFor?: DestinationScheduledFor;
+    platformOptions?: YouTubePlatformOptions;
+};
+
+export type LinkedinDestinationToCheck = {
+    platform: 'linkedin';
+    /**
+     * Leave it out to check the post for the platform before you connect an account. On X, an account with X Premium raises the character limit.
+     */
+    accountId?: string;
+    customContent?: string;
+    customMedia?: Array<MediaItem>;
+    scheduledFor?: DestinationScheduledFor;
+    platformOptions?: LinkedInPlatformOptions;
+};
+
+export type TwitterDestinationToCheck = {
+    platform: 'twitter';
+    /**
+     * Leave it out to check the post for the platform before you connect an account. On X, an account with X Premium raises the character limit.
+     */
+    accountId?: string;
+    customContent?: string;
+    customMedia?: Array<MediaItem>;
+    scheduledFor?: DestinationScheduledFor;
+    platformOptions?: TwitterPlatformOptions;
+};
+
+export type ThreadsDestinationToCheck = {
+    platform: 'threads';
+    /**
+     * Leave it out to check the post for the platform before you connect an account. On X, an account with X Premium raises the character limit.
+     */
+    accountId?: string;
+    customContent?: string;
+    customMedia?: Array<MediaItem>;
+    scheduledFor?: DestinationScheduledFor;
+    platformOptions?: ThreadsPlatformOptions;
+};
+
+export type PinterestDestinationToCheck = {
+    platform: 'pinterest';
+    /**
+     * Leave it out to check the post for the platform before you connect an account. On X, an account with X Premium raises the character limit.
+     */
+    accountId?: string;
+    customContent?: string;
+    customMedia?: Array<MediaItem>;
+    scheduledFor?: DestinationScheduledFor;
+    platformOptions?: PinterestPlatformOptions;
+};
+
+export type RedditDestinationToCheck = {
+    platform: 'reddit';
+    /**
+     * Leave it out to check the post for the platform before you connect an account. On X, an account with X Premium raises the character limit.
+     */
+    accountId?: string;
+    customContent?: string;
+    customMedia?: Array<MediaItem>;
+    scheduledFor?: DestinationScheduledFor;
+    platformOptions?: RedditPlatformOptions;
+};
+
+export type BlueskyDestinationToCheck = {
+    platform: 'bluesky';
+    /**
+     * Leave it out to check the post for the platform before you connect an account. On X, an account with X Premium raises the character limit.
+     */
+    accountId?: string;
+    customContent?: string;
+    customMedia?: Array<MediaItem>;
+    scheduledFor?: DestinationScheduledFor;
+    platformOptions?: BlueskyPlatformOptions;
+};
+
+export type GooglebusinessDestinationToCheck = {
+    platform: 'googlebusiness';
+    /**
+     * Leave it out to check the post for the platform before you connect an account. On X, an account with X Premium raises the character limit.
+     */
+    accountId?: string;
+    customContent?: string;
+    customMedia?: Array<MediaItem>;
+    scheduledFor?: DestinationScheduledFor;
+    platformOptions?: GoogleBusinessPlatformOptions;
+};
+
+export type TelegramDestinationToCheck = {
+    platform: 'telegram';
+    /**
+     * Leave it out to check the post for the platform before you connect an account. On X, an account with X Premium raises the character limit.
+     */
+    accountId?: string;
+    customContent?: string;
+    customMedia?: Array<MediaItem>;
+    scheduledFor?: DestinationScheduledFor;
+    platformOptions?: TelegramPlatformOptions;
+};
+
+export type SnapchatDestinationToCheck = {
+    platform: 'snapchat';
+    /**
+     * Leave it out to check the post for the platform before you connect an account. On X, an account with X Premium raises the character limit.
+     */
+    accountId?: string;
+    customContent?: string;
+    customMedia?: Array<MediaItem>;
+    scheduledFor?: DestinationScheduledFor;
+    platformOptions?: SnapchatPlatformOptions;
+};
+
+export type WhatsappDestinationToCheck = {
+    platform: 'whatsapp';
+    /**
+     * Leave it out to check the post for the platform before you connect an account. On X, an account with X Premium raises the character limit.
+     */
+    accountId?: string;
+    customContent?: string;
+    customMedia?: Array<MediaItem>;
+    scheduledFor?: DestinationScheduledFor;
+    platformOptions?: WhatsAppPlatformOptions;
+};
+
+export type DiscordDestinationToCheck = {
+    platform: 'discord';
+    /**
+     * Leave it out to check the post for the platform before you connect an account. On X, an account with X Premium raises the character limit.
+     */
+    accountId?: string;
+    customContent?: string;
+    customMedia?: Array<MediaItem>;
+    scheduledFor?: DestinationScheduledFor;
+    platformOptions?: DiscordPlatformOptions;
+};
+
+export type SlackDestinationToCheck = {
+    platform: 'slack';
+    /**
+     * Leave it out to check the post for the platform before you connect an account. On X, an account with X Premium raises the character limit.
+     */
+    accountId?: string;
+    customContent?: string;
+    customMedia?: Array<MediaItem>;
+    scheduledFor?: DestinationScheduledFor;
+    platformOptions?: SlackPlatformOptions;
 };
 
 export type TwitterPostEdit = {
@@ -31232,7 +31438,7 @@ export type Post = {
     updatedAt: string;
     metadata?: {};
     /**
-     * On create and update only: what may not go as asked, such as a TikTok Business account whose day already holds TikTok's 15 posts.
+     * On create and update only: what may not go as asked, such as X text over the account's limit, media a platform leaves out, or a TikTok Business account whose day already holds TikTok's 15 posts. The post is saved all the same. An entry that starts with platforms[n] is about the destination at that position of the platforms you sent, or of the post when you sent none.
      */
     warnings?: Array<string>;
 };
@@ -31255,7 +31461,7 @@ export type PostMediaItem = {
      */
     instagramThumbnail: string | null;
     /**
-     * Caption files of a video, as sent through v1: one per language.
+     * Caption tracks of a video, one per language, or null.
      */
     subtitles: Array<{
         url: string;
@@ -32610,7 +32816,10 @@ export type PostValidation = {
     }>;
     destinations: Array<{
         platform: string;
-        accountId: string;
+        /**
+         * The accountId sent, null for a destination checked by platform alone.
+         */
+        accountId: string | null;
         characters: {
             count: number;
             limit: number;
@@ -37574,7 +37783,7 @@ export type ListScheduledEmailMessagesErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`, `unsupported_filter_combination`.
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `platform_not_supported`, `unknown_field`, `unsupported_filter_combination`.
      */
     400: _Error;
     /**
@@ -49625,6 +49834,10 @@ export type ListAccountDestinationsData = {
          */
         search?: string;
         /**
+         * Google Business: a filter in Google's own syntax, such as storeCode="BCN-1", passed to Google as sent. With search too, filter is the one used.
+         */
+        filter?: string;
+        /**
          * Facebook, Meta Ads and LinkedIn answer a stored list; true reads it again from the platform and stores it, at most once a minute.
          */
         refresh?: boolean;
@@ -49863,9 +50076,13 @@ export type CreateAccountDestinationResponse = CreateAccountDestinationResponses
 export type UpdateDefaultAccountDestinationData = {
     body: {
         /**
-         * A destination id from the list. On LinkedIn, personal posts as the member. Facebook, Google Business, LinkedIn and Discord accounts take the new destination as their identity (name, picture, platform id); Pinterest and Reddit keep it as the fallback of posts that name none. A Meta Ads connection made with business login takes the Page as its name, and its ads run as that Page when they name none. YouTube has no default.
+         * A destination id from the list. On LinkedIn, personal posts as the member. Facebook, Google Business, LinkedIn and Discord accounts take the new destination as their identity (name, picture, platform id); Pinterest and Reddit keep it as the fallback of posts that name none. A Meta Ads connection made with business login takes the Page as its name, and its ads run as that Page when they name none. YouTube stores the playlist id as sent, without reading it on YouTube, and a post joins a playlist only when it names one.
          */
         id: string;
+        /**
+         * YouTube, and Pinterest while the account is parked: the name to store with the destination, which is not read from the platform there. Without it the stored name is cleared. An active Pinterest account keeps the name Pinterest gives.
+         */
+        name?: string;
         /**
          * Google Business, required: the googleAccountId the list gave the location.
          */
@@ -156566,37 +156783,37 @@ export type ValidatePostData = {
         mediaItems?: Array<PostMediaItemInput>;
         platforms?: Array<({
             platform?: 'tiktok';
-        } & TiktokDestination) | ({
+        } & TiktokDestinationToCheck) | ({
             platform?: 'instagram';
-        } & InstagramDestination) | ({
+        } & InstagramDestinationToCheck) | ({
             platform?: 'facebook';
-        } & FacebookDestination) | ({
+        } & FacebookDestinationToCheck) | ({
             platform?: 'youtube';
-        } & YoutubeDestination) | ({
+        } & YoutubeDestinationToCheck) | ({
             platform?: 'linkedin';
-        } & LinkedinDestination) | ({
+        } & LinkedinDestinationToCheck) | ({
             platform?: 'twitter';
-        } & TwitterDestination) | ({
+        } & TwitterDestinationToCheck) | ({
             platform?: 'threads';
-        } & ThreadsDestination) | ({
+        } & ThreadsDestinationToCheck) | ({
             platform?: 'pinterest';
-        } & PinterestDestination) | ({
+        } & PinterestDestinationToCheck) | ({
             platform?: 'reddit';
-        } & RedditDestination) | ({
+        } & RedditDestinationToCheck) | ({
             platform?: 'bluesky';
-        } & BlueskyDestination) | ({
+        } & BlueskyDestinationToCheck) | ({
             platform?: 'googlebusiness';
-        } & GooglebusinessDestination) | ({
+        } & GooglebusinessDestinationToCheck) | ({
             platform?: 'telegram';
-        } & TelegramDestination) | ({
+        } & TelegramDestinationToCheck) | ({
             platform?: 'snapchat';
-        } & SnapchatDestination) | ({
+        } & SnapchatDestinationToCheck) | ({
             platform?: 'whatsapp';
-        } & WhatsappDestination) | ({
+        } & WhatsappDestinationToCheck) | ({
             platform?: 'discord';
-        } & DiscordDestination) | ({
+        } & DiscordDestinationToCheck) | ({
             platform?: 'slack';
-        } & SlackDestination)>;
+        } & SlackDestinationToCheck)>;
         /**
          * ISO 8601 with Z or an offset, or a local date and time without one (YYYY-MM-DDTHH:mm or YYYY-MM-DDTHH:mm:ss), read in timezone: the one sent; else, on create, the profile's timezone (the queue's profile, or the one the accounts' profiles share), and on an update, the post's stored one; else UTC.
          */
