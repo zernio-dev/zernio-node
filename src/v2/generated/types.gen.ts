@@ -2980,9 +2980,14 @@ export type Connection = {
         name: string;
         kind: 'location' | 'member' | 'organization' | 'page' | 'profile' | 'board' | 'channel' | 'phone_number' | 'property' | 'site';
         detail: string | null;
+        /**
+         * The picture of a Facebook Page, an Instagram account, a Snapchat Public Profile or the LinkedIn member, the logo of a LinkedIn organization, or the cover of a Pinterest board. Platform picture links can expire.
+         */
+        pictureUrl: string | null;
+        metadata: ConnectionOptionMetadata;
     }> | null;
     /**
-     * Why a failed connection failed. A connected one can carry an error too: after a selection, `some_options_failed` names the options that were refused. After an ads login through a sign-in page (`authUrl`), `some_options_failed` names the ad accounts that could not get their own account, or the error names a step that failed after the account was saved.
+     * Why a failed connection failed. A connection awaiting_selection carries `options_truncated` when a Facebook, Instagram, Google Business, Pinterest, Google Analytics or Slack listing stopped at the Zernio cap while the platform had more: `options` holds the first ones, and the connection can still be completed (the error is informational). A connected one can carry an error too: after a selection, `some_options_failed` names the options that were refused. After an ads login through a sign-in page (`authUrl`), `some_options_failed` names the ad accounts that could not get their own account, or the error names a step that failed after the account was saved.
      */
     error: {
         code: string;
@@ -2997,6 +3002,96 @@ export type Connection = {
      * The platform login to send the user to. Only in the answer that opens an OAuth connection.
      */
     authUrl?: string;
+};
+
+/**
+ * What the platform said about the option when it was listed. A field the platform did not return is left out.
+ */
+export type ConnectionOptionMetadata = {
+    /**
+     * The handle of a Facebook Page, an Instagram account, a Snapchat Public Profile or the LinkedIn member.
+     */
+    username?: string;
+    /**
+     * The category of a Facebook Page, or the primary category of a Google Business location.
+     */
+    category?: string;
+    /**
+     * Fans of a Facebook Page, followers of an Instagram account, subscribers of a Snapchat Public Profile.
+     */
+    followers?: number;
+    /**
+     * What the user may do on a Facebook Page (`MANAGE`, `CREATE_CONTENT`, `MODERATE`, `ADVERTISE`, `ANALYZE`).
+     */
+    tasks?: Array<string>;
+    /**
+     * The Instagram professional account linked to the Facebook Page of an Instagram option.
+     */
+    instagramAccountId?: string;
+    /**
+     * The Google Analytics account of a property, or the Campaign Manager 360 account of a profile.
+     */
+    accountId?: string;
+    /**
+     * The Google account a Business location was listed under ("accounts/123").
+     */
+    googleAccountId?: string;
+    /**
+     * The name of that Google account.
+     */
+    googleAccountName?: string;
+    /**
+     * The store code of a Google Business location.
+     */
+    storeCode?: string;
+    /**
+     * The website of a Google Business location or a LinkedIn organization.
+     */
+    websiteUrl?: string;
+    /**
+     * The industry of a LinkedIn organization.
+     */
+    industry?: string;
+    /**
+     * The description of a Pinterest board or a LinkedIn organization.
+     */
+    description?: string;
+    /**
+     * The page of a Pinterest board, or the profile page of the LinkedIn member.
+     */
+    url?: string;
+    /**
+     * The WhatsApp Business Account of a phone number.
+     */
+    wabaId?: string;
+    /**
+     * The name of that WhatsApp Business Account.
+     */
+    wabaName?: string;
+    /**
+     * Meta's quality rating of a WhatsApp phone number (`GREEN`, `YELLOW`, `RED`, `UNKNOWN`).
+     */
+    qualityRating?: string;
+    /**
+     * Meta's review of the display name of a WhatsApp phone number.
+     */
+    nameStatus?: string;
+    /**
+     * The messaging limit of a WhatsApp phone number, such as `TIER_2K`.
+     */
+    messagingLimitTier?: string;
+    /**
+     * Meta's status of a WhatsApp phone number, such as `CONNECTED`.
+     */
+    status?: string;
+    /**
+     * Whether the WhatsApp phone number passed code verification.
+     */
+    codeVerificationStatus?: string;
+    /**
+     * Where the WhatsApp phone number runs, such as `CLOUD_API`.
+     */
+    platformType?: string;
 };
 
 /**
