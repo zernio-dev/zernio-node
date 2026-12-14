@@ -3439,6 +3439,13 @@ export type AccountDisconnectJob = {
         deletedExternalPosts: number;
         deletedAccountStats: number;
         /**
+         * Present when the chat history of a WhatsApp Business app number is kept for 30 days, with how to get it back or delete it now. Never present with purge=true.
+         */
+        warning?: {
+            code: 'whatsapp_history_retained';
+            message: string;
+        };
+        /**
          * Present with purge=true: whether the account and all its data were deleted. False only when the account was reconnected before the delete.
          */
         purged?: boolean;
@@ -3974,6 +3981,31 @@ export type AccountSettings = {
         logDeliveryStatus: boolean;
         syncAdLeads: boolean;
         mirrorConversations: boolean;
+        /**
+         * What stands between the conversions of this connection and the ad accounts of its profile. The ad platforms are read only while no forwarding rule takes LeadConnector events.
+         */
+        adsSetup: {
+            /**
+             * A forwarding rule of the profile takes LeadConnector events (its sources include gohighlevel, or it has no sources filter).
+             */
+            ruleTakesGohighlevel: boolean;
+            /**
+             * The profile has an ad account that can receive conversions. Always true while ruleTakesGohighlevel is true.
+             */
+            hasAdAccount: boolean;
+            /**
+             * The ad accounts of each platform where the profile has several and no forwarding rule yet: pick one with a forwarding rule. Empty while ruleTakesGohighlevel is true.
+             */
+            adAccountsToChoose: Array<{
+                /**
+                 * The connected ad platform account.
+                 */
+                accountId: string;
+                platform: string;
+                adAccountId: string | null;
+                name: string | null;
+            }>;
+        };
     };
 } | {
     accountId: string;
@@ -4330,6 +4362,7 @@ export type MessagingProfile = {
     menu?: Array<{
         locale: string;
         composerInputDisabled?: boolean;
+        disabledSurfaces?: Array<string>;
         buttons: Array<{}>;
     }> | null;
     getStarted?: {
@@ -5104,11 +5137,19 @@ export type BusinessAgentAllowlistEntry = {
 };
 
 /**
- * An external API the agent calls: id, name, description, base_url, auth_type, connection_status. auth_config and mtls_config are left out, so secrets never come back.
+ * An external API the agent calls: id, name, description, base_url, auth_type, auth_config, mtls_config, connection_status. Secrets and private keys never come back.
  */
 export type BusinessAgentConnector = {
     id: string;
-    [key: string]: unknown | string;
+    /**
+     * How the connector signs in, as Meta keeps it: oauth2_client_credentials with token_url, client_id, scopes_to_request and token_request_content_type, or api_key with the field_name and prefix of each header, query or body parameter. Only those settings are returned, never the client secret, the key values or any other field.
+     */
+    auth_config?: {};
+    /**
+     * The public certificates of the connector, client_certificate and ca_certificate, when Meta returns them. The private key and any other field in it are never returned.
+     */
+    mtls_config?: {};
+    [key: string]: unknown | string | {} | {} | undefined;
 };
 
 /**
@@ -5424,6 +5465,34 @@ export type GoogleBusinessMediaItem = {
     thumbnailUrl: string | null;
     description: string | null;
     createdAt: string | null;
+    /**
+     * The URL the item was added from, when Google returns it.
+     */
+    sourceUrl: string | null;
+    /**
+     * Width in pixels.
+     */
+    width: number | null;
+    /**
+     * Height in pixels.
+     */
+    height: number | null;
+    /**
+     * Times the item was viewed on Google, when Google returns it.
+     */
+    viewCount: number | null;
+    /**
+     * Who added the item, for one a customer added.
+     */
+    attribution: {
+        name: string | null;
+        photoUrl: string | null;
+        profileUrl: string | null;
+        /**
+         * Where to report the item to Google.
+         */
+        takedownUrl: string | null;
+    } | null;
 };
 
 export type GoogleBusinessServices = {
@@ -29867,6 +29936,13 @@ export type FinishedAccountDisconnectJob = {
         deletedExternalPosts: number;
         deletedAccountStats: number;
         /**
+         * Present when the chat history of a WhatsApp Business app number is kept for 30 days, with how to get it back or delete it now. Never present with purge=true.
+         */
+        warning?: {
+            code: 'whatsapp_history_retained';
+            message: string;
+        };
+        /**
          * Present with purge=true: whether the account and all its data were deleted. False only when the account was reconnected before the delete.
          */
         purged?: boolean;
@@ -44586,7 +44662,7 @@ export type ListAccountHealthData = {
         profileId?: string;
         platform?: string;
         /**
-         * Only with profileId. Each page is filled with accounts of this status, reading up to 1000 accounts of the profile per request. In a larger profile a page can hold fewer than limit, or none, and still send nextCursor: keep following it until it is null.
+         * Each page is filled with accounts of this status, reading up to 1000 accounts of the team, or of the profile in profileId, per request. With more accounts than that a page can hold fewer than limit, or none, and still send nextCursor: keep following it until it is null.
          */
         status?: 'healthy' | 'warning' | 'error';
         /**
@@ -48977,12 +49053,31 @@ export type UpdateMessagingProfileData = {
              */
             locale: string;
             composerInputDisabled?: boolean;
-            buttons: Array<{
+            /**
+             * The surfaces where Meta leaves the menu out, such as customer_chat_plugin.
+             */
+            disabledSurfaces?: Array<string>;
+            /**
+             * Up to 20 buttons. Leave it out, or send none, for an entry that only turns the message box or a surface off.
+             */
+            buttons?: Array<{
                 type: 'postback' | 'web_url';
                 title: string;
                 payload?: string;
                 url?: string;
                 webviewHeightRatio?: 'compact' | 'tall' | 'full';
+                /**
+                 * web_url: open the page with the Messenger Extensions SDK. Meta asks for the domain to be on the allowlist of the Page.
+                 */
+                messengerExtensions?: boolean;
+                /**
+                 * web_url with messengerExtensions: the page for a client without Messenger Extensions.
+                 */
+                fallbackUrl?: string;
+                /**
+                 * web_url: hide the share button of the webview.
+                 */
+                webviewShareButton?: 'hide';
             }>;
         }> | null;
         /**
@@ -50557,7 +50652,7 @@ export type UpdateDefaultAccountDestinationData = {
          */
         id: string;
         /**
-         * YouTube, and Pinterest while the account is parked: the name to store with the destination, which is not read from the platform there. Without it the stored name is cleared. An active Pinterest account keeps the name Pinterest gives.
+         * YouTube, and Pinterest while the account is parked or its token no longer works: the name to store with the destination, which is not read from the platform there. Without it the stored name is cleared. Any other Pinterest account keeps the name Pinterest gives.
          */
         name?: string;
         /**
@@ -59647,6 +59742,12 @@ export type ListGoogleBusinessMediaResponses = {
              */
             nextCursor: string | null;
             hasMore: boolean;
+        };
+        meta: {
+            /**
+             * Every photo and video of the location, on all pages, as Google counts them. Null when Google does not send it.
+             */
+            totalCount: number | null;
         };
     };
 };
