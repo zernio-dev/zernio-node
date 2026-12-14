@@ -141590,6 +141590,10 @@ export type SearchMessagesData = {
         accountId?: string;
         profileId?: string;
         direction?: 'incoming' | 'outgoing';
+        /**
+         * Searches only the accounts of this platform.
+         */
+        platform?: 'facebook' | 'instagram' | 'twitter' | 'reddit' | 'telegram' | 'whatsapp' | 'sms' | 'rcs' | 'slack' | 'tiktok' | 'imessage' | 'line' | 'wechat' | 'google' | 'microsoft' | 'imap';
     };
     url: '/messages/search';
 };
@@ -141598,7 +141602,7 @@ export type SearchMessagesErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`, `unsupported_filter_combination`.
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `team_search_too_large`, `unknown_field`, `unsupported_filter_combination`.
      */
     400: _Error;
     /**
@@ -141671,7 +141675,7 @@ export type SearchMessagesResponses = {
         meta: {
             accountsSearched: number;
             /**
-             * Accounts whose messages are not stored, so they cannot be searched (Bluesky, the shared sandboxes).
+             * Accounts whose messages are not stored, so they cannot be searched (for example Bluesky, or X with inbox reads off).
              */
             accountsSkipped: Array<{
                 accountId: string;
