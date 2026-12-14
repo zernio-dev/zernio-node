@@ -126263,7 +126263,7 @@ export type ListReviewsData = {
          */
         locationsOnly?: boolean;
         /**
-         * The rating sorts read one Google Business account or Facebook page at a time, or one named location with locationsOnly=true. They list equal ratings newest first and reviews without a rating last.
+         * The rating sorts list equal ratings newest first and reviews without a rating last.
          */
         sort?: 'created-desc' | 'created-asc' | 'rating-desc' | 'rating-asc';
         profileId?: string;
