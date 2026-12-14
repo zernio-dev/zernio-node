@@ -9025,6 +9025,18 @@ export type CampaignResultsUploadJob = {
          * The first unmatched rows with why (no_campaign, ambiguous), to fix campaign naming.
          */
         unmatched: Array<unknown>;
+        /**
+         * Where the rows came from, such as api.
+         */
+        source: string;
+        /**
+         * When the upload was received.
+         */
+        createdAt: string;
+        /**
+         * When the upload finished or failed. Null until then.
+         */
+        completedAt: string | null;
     };
     errors: Array<{
         code: string;
@@ -9460,6 +9472,13 @@ export type ManagedAdAccountConversions = {
     destinations: Array<{
         destinationId: string;
         eventNames: Array<string> | null;
+    }>;
+    /**
+     * The events the network refused while the others connected, with why. Absent when none was refused.
+     */
+    missedEvents?: Array<{
+        eventName: string;
+        reason: string;
     }>;
 } | {
     state: 'needs_tag';
@@ -64971,6 +64990,12 @@ export type SearchAdLibraryResponses = {
             hasMore: boolean;
         };
         platform: 'meta' | 'linkedin';
+        meta: {
+            /**
+             * LinkedIn: how many ads match the search. Null on Meta, which does not count them.
+             */
+            total: number | null;
+        };
     };
 };
 
@@ -65086,6 +65111,13 @@ export type ListAccountLeadFormsResponses = {
              */
             nextCursor: string | null;
             hasMore: boolean;
+        };
+        meta: {
+            platform: 'facebook' | 'linkedin' | 'tiktok';
+            /**
+             * Meta: the Facebook Page the forms belong to, to send as pageId to the other lead form calls. Null on LinkedIn and TikTok.
+             */
+            pageId: string | null;
         };
     };
 };
@@ -66718,6 +66750,34 @@ export type ListAdAccountSmartPlusReviewsResponses = {
             };
             pendingSmartPlusAdIds: Array<string>;
             failedSmartPlusAds: Array<unknown>;
+            /**
+             * The list of Smart+ ads this page comes from.
+             */
+            listing: {
+                readAt: string;
+                /**
+                 * fallback when the Smart+ ads could not be listed again on TikTok and the stored list is used.
+                 */
+                source: 'fresh' | 'fallback';
+                /**
+                 * Why the listing failed, with TikTok's code when it gave one. Null when fresh.
+                 */
+                error: {
+                    tiktokCode: number | null;
+                    message: string;
+                } | null;
+            };
+            /**
+             * TikTok's refusal of the whole refresh when the page is served from stored reviews. Null otherwise.
+             */
+            reviewError: {
+                tiktokCode: number | null;
+                message: string;
+            } | null;
+            /**
+             * paused: review reads are on hold, or another request is refreshing them. refused: TikTok refused one over quota. error: TikTok refused the refresh, and reviewError says why. ok otherwise.
+             */
+            refreshState: 'ok' | 'paused' | 'refused' | 'error';
         };
     };
 };
@@ -72508,6 +72568,12 @@ export type StartManagedAdAccountMerchantCenterResponses = {
             };
             feedUrl: string;
             lastError: string | null;
+            /**
+             * Set when the connected store can carry the tag itself: opening enableUrl replaces the copy-paste step. Null when no store can or the store did not take the tag, absent when the Merchant Center was already started.
+             */
+            oneClick?: {
+                enableUrl: string;
+            } | null;
         } | null;
     };
 };
@@ -77893,6 +77959,16 @@ export type ListAdAccountSearchTermsResponses = {
              */
             nextCursor: string | null;
             hasMore: boolean;
+        };
+        meta: {
+            /**
+             * When the report was read from Google. Null when Zernio kept no copy of that read, when the page comes from the daily copy Zernio keeps, and on Apple Ads.
+             */
+            cachedAt: string | null;
+            /**
+             * True when Google refused the read for its quota or rate limit and the last stored copy is answered instead.
+             */
+            platformStale: boolean;
         };
     };
 };
