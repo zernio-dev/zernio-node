@@ -64015,6 +64015,131 @@ export type ListAccountInstagramPostsResponses = {
 
 export type ListAccountInstagramPostsResponse = ListAccountInstagramPostsResponses[keyof ListAccountInstagramPostsResponses];
 
+export type GetAdAccountPartnershipContentData = {
+    body?: never;
+    path: {
+        /**
+         * The Zernio ad account id.
+         */
+        adAccountId: string;
+    };
+    query: {
+        /**
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted).
+         */
+        connectionId?: string;
+        /**
+         * The permalink of the creator's Instagram post, as partnershipPostUrl takes it on a boost.
+         */
+        postUrl: string;
+    };
+    url: '/ad-accounts/{adAccountId}/partnership-ads/content';
+};
+
+export type GetAdAccountPartnershipContentErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `ad_account_not_selected`, `ads_addon_required`, `ads_connection_read_only`, `feature_not_available`, `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `account_not_found`, `platform_api_error`, `resource_not_found`, `user_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `ads_connection_required`, `instagram_business_account_unresolved`, `invalid_field_value`, `linked_account_required`, `platform_api_error`, `platform_not_supported`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type GetAdAccountPartnershipContentError = GetAdAccountPartnershipContentErrors[keyof GetAdAccountPartnershipContentErrors];
+
+export type GetAdAccountPartnershipContentResponses = {
+    /**
+     * Success
+     */
+    200: {
+        /**
+         * The Instagram media id of the creator's post, as a boost runs it.
+         */
+        mediaId: string;
+        platform: 'instagram';
+        creator: {
+            /**
+             * The creator's Instagram account id. Null when Meta does not name the author.
+             */
+            instagramUserId: string | null;
+        };
+        /**
+         * ELIGIBLE when a boost with partnershipPostUrl can run this post now. NOT_ELIGIBLE when the creator has not granted partnership-ad permission for it, or Meta excludes it.
+         */
+        adEligibility: 'ELIGIBLE' | 'NOT_ELIGIBLE';
+        /**
+         * Why Meta refuses a NOT_ELIGIBLE post, or what needs attention on an ELIGIBLE one, in Meta's words. Empty when Meta flags nothing.
+         */
+        eligibilityErrors: Array<{
+            message: string;
+        }>;
+    };
+};
+
+export type GetAdAccountPartnershipContentResponse = GetAdAccountPartnershipContentResponses[keyof GetAdAccountPartnershipContentResponses];
+
 export type DeletePartnershipAdCodeData = {
     body?: never;
     path: {

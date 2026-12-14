@@ -484,6 +484,7 @@ export function createNamespaces(transport: Transport<OperationId>) {
       createAdAccountPreview: (options: OperationInput<T.CreateAdAccountPreviewData>) => transport.send<T.CreateAdAccountPreviewResponse>('createAdAccountPreview', options),
       listAccountInstagramPosts: (options: OperationInput<T.ListAccountInstagramPostsData>) => transport.send<T.ListAccountInstagramPostsResponse>('listAccountInstagramPosts', options),
       listAccountInstagramPostsAll: (options: OperationInput<T.ListAccountInstagramPostsData>) => transport.paginate<T.ListAccountInstagramPostsResponse>('listAccountInstagramPosts', options),
+      getAdAccountPartnershipContent: (options: OperationInput<T.GetAdAccountPartnershipContentData>) => transport.send<T.GetAdAccountPartnershipContentResponse>('getAdAccountPartnershipContent', options),
       createPartnershipAdCode: (options: OperationInput<T.CreatePartnershipAdCodeData>) => transport.send<T.CreatePartnershipAdCodeResponse>('createPartnershipAdCode', options),
       deletePartnershipAdCode: (options: OperationInput<T.DeletePartnershipAdCodeData>) => transport.send<T.DeletePartnershipAdCodeResponse>('deletePartnershipAdCode', options),
       listPostBoostAccess: (options: OperationInput<T.ListPostBoostAccessData>) => transport.send<T.ListPostBoostAccessResponse>('listPostBoostAccess', options),

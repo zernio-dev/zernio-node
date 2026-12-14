@@ -298,6 +298,7 @@ export const operations = {
   getAdAccountIosFourteenCampaignLimits: { method: 'GET', path: '/ad-accounts/{adAccountId}/ios-fourteen-campaign-limits' },
   createAdAccountPreview: { method: 'POST', path: '/ad-accounts/{adAccountId}/previews' },
   listAccountInstagramPosts: { method: 'GET', path: '/accounts/{accountId}/instagram-posts', cursor: 'query' },
+  getAdAccountPartnershipContent: { method: 'GET', path: '/ad-accounts/{adAccountId}/partnership-ads/content' },
   createPartnershipAdCode: { method: 'POST', path: '/accounts/{accountId}/instagram-posts/{mediaId}/partnership-ad-code', idempotencyRequired: true },
   deletePartnershipAdCode: { method: 'DELETE', path: '/accounts/{accountId}/instagram-posts/{mediaId}/partnership-ad-code' },
   listPostBoostAccess: { method: 'GET', path: '/accounts/{accountId}/instagram-posts/{mediaId}/boost-access' },
