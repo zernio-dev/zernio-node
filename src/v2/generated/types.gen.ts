@@ -13768,6 +13768,72 @@ export type TargetingPreset = {
     updatedAt: string;
 };
 
+export type AdChangeConfirmationsJob = {
+    id: string;
+    status: 'queued' | 'running' | 'succeeded' | 'failed';
+    progress: {
+        done: number;
+        total: number;
+    };
+    type: 'ad_change_confirmations';
+    result: {
+        total: number;
+        confirmed: number;
+        failed: number;
+        notFound: number;
+        notStaged: number;
+        /**
+         * One outcome per change, in the order sent. GET /ads/changes/{changeId} reads the change itself.
+         */
+        data: Array<{
+            id: string;
+            outcome: 'confirmed' | 'failed' | 'not_found' | 'not_staged';
+            /**
+             * The job a confirmed long write started: follow it at GET /jobs/{jobId}.
+             */
+            jobId: string | null;
+            /**
+             * Why a failed change was refused or failed. A change refused before it was sent, such as for access, stays staged.
+             */
+            error: {
+                code: string;
+                message: string;
+            } | null;
+        }>;
+    } | null;
+    errors: Array<{
+        code: string;
+        message: string;
+        /**
+         * Set when the job failed after it gave some changes an outcome.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+            /**
+             * The outcomes the job had before it failed. Read a change that is not listed at GET /ads/changes/{changeId}.
+             */
+            confirmations?: Array<{
+                id: string;
+                outcome: 'confirmed' | 'failed' | 'not_found' | 'not_staged';
+                /**
+                 * The job a confirmed long write started: follow it at GET /jobs/{jobId}.
+                 */
+                jobId: string | null;
+                /**
+                 * Why a failed change was refused or failed. A change refused before it was sent, such as for access, stays staged.
+                 */
+                error: {
+                    code: string;
+                    message: string;
+                } | null;
+            }>;
+        };
+    }>;
+};
+
 export type Campaign = {
     id: string;
     name: string | null;
@@ -28656,7 +28722,7 @@ export type JobSucceededWebhook = {
     dataTruncated?: true;
 };
 
-export type FinishedJob = FinishedExternalPostsSyncJob | FinishedMediaPreparationJob | FinishedBroadcastRecipientImportJob | FinishedContactImportJob | FinishedCustomFieldDeleteJob | FinishedSequenceEnrollmentJob | FinishedAccountDisconnectJob | FinishedAccountProfileMoveJob | FinishedProfileDeleteJob | FinishedPostEditJob | FinishedPostUnpublishJob | FinishedQueueDeleteJob | FinishedQueueDeleteAllJob | FinishedAdCopyJob | FinishedAdSetCopyJob | FinishedCampaignCopyJob | FinishedCampaignStatusChangeJob | FinishedAdsSyncJob | FinishedPostBulkUploadJob | FinishedPostBulkDeleteJob | FinishedQueueReshuffleJob | FinishedYouTubeVideoEditJob | FinishedProductStateChangeJob | FinishedProductTagsChangeJob | FinishedCollectionProductsChangeJob | FinishedOrderEditJob | FinishedOrderCancelJob | FinishedMetricReportJob | FinishedAdCreateJob | FinishedAdBoostJob | FinishedAdMessagingJob | FinishedAdVideoUploadJob | FinishedCreatorAdsLaunchJob | FinishedTeamMemberRemovalJob | FinishedSupportRunJob | FinishedConversionAuditScanJob | FinishedAutomationApprovalJob | FinishedMentionsSyncJob | FinishedConversionsSendJob | FinishedNegativeKeywordsWriteJob | FinishedWonDealsBackfillJob | FinishedPostBulkValidationJob | FinishedManagedAdAccountStopDeliveryJob | FinishedManagedAdReviewRecheckJob | FinishedCommentAutomationRewindJob | FinishedLogExportJob;
+export type FinishedJob = FinishedExternalPostsSyncJob | FinishedMediaPreparationJob | FinishedBroadcastRecipientImportJob | FinishedContactImportJob | FinishedCustomFieldDeleteJob | FinishedSequenceEnrollmentJob | FinishedAccountDisconnectJob | FinishedAccountProfileMoveJob | FinishedProfileDeleteJob | FinishedPostEditJob | FinishedPostUnpublishJob | FinishedQueueDeleteJob | FinishedQueueDeleteAllJob | FinishedAdCopyJob | FinishedAdSetCopyJob | FinishedCampaignCopyJob | FinishedCampaignStatusChangeJob | FinishedAdChangeConfirmationsJob | FinishedAdsSyncJob | FinishedPostBulkUploadJob | FinishedPostBulkDeleteJob | FinishedQueueReshuffleJob | FinishedYouTubeVideoEditJob | FinishedProductStateChangeJob | FinishedProductTagsChangeJob | FinishedCollectionProductsChangeJob | FinishedOrderEditJob | FinishedOrderCancelJob | FinishedMetricReportJob | FinishedAdCreateJob | FinishedAdBoostJob | FinishedAdMessagingJob | FinishedAdVideoUploadJob | FinishedCreatorAdsLaunchJob | FinishedTeamMemberRemovalJob | FinishedSupportRunJob | FinishedConversionAuditScanJob | FinishedAutomationApprovalJob | FinishedMentionsSyncJob | FinishedConversionsSendJob | FinishedNegativeKeywordsWriteJob | FinishedWonDealsBackfillJob | FinishedPostBulkValidationJob | FinishedManagedAdAccountStopDeliveryJob | FinishedManagedAdReviewRecheckJob | FinishedCommentAutomationRewindJob | FinishedLogExportJob;
 
 export type FinishedExternalPostsSyncJob = {
     id: string;
@@ -29290,6 +29356,79 @@ export type FinishedCampaignStatusChangeJob = {
              * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
              */
             platformError?: {};
+        };
+    }>;
+    /**
+     * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
+     */
+    resultTruncated: boolean;
+    resultSummary: {
+        [key: string]: boolean;
+    } | null;
+};
+
+export type FinishedAdChangeConfirmationsJob = {
+    id: string;
+    status: 'succeeded' | 'failed';
+    progress: {
+        done: number;
+        total: number;
+    };
+    type: 'ad_change_confirmations';
+    result: {
+        total: number;
+        confirmed: number;
+        failed: number;
+        notFound: number;
+        notStaged: number;
+        /**
+         * One outcome per change, in the order sent. GET /ads/changes/{changeId} reads the change itself.
+         */
+        data: Array<{
+            id: string;
+            outcome: 'confirmed' | 'failed' | 'not_found' | 'not_staged';
+            /**
+             * The job a confirmed long write started: follow it at GET /jobs/{jobId}.
+             */
+            jobId: string | null;
+            /**
+             * Why a failed change was refused or failed. A change refused before it was sent, such as for access, stays staged.
+             */
+            error: {
+                code: string;
+                message: string;
+            } | null;
+        }>;
+    } | null;
+    errors: Array<{
+        code: string;
+        message: string;
+        /**
+         * Set when the job failed after it gave some changes an outcome.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+            /**
+             * The outcomes the job had before it failed. Read a change that is not listed at GET /ads/changes/{changeId}.
+             */
+            confirmations?: Array<{
+                id: string;
+                outcome: 'confirmed' | 'failed' | 'not_found' | 'not_staged';
+                /**
+                 * The job a confirmed long write started: follow it at GET /jobs/{jobId}.
+                 */
+                jobId: string | null;
+                /**
+                 * Why a failed change was refused or failed. A change refused before it was sent, such as for access, stays staged.
+                 */
+                error: {
+                    code: string;
+                    message: string;
+                } | null;
+            }>;
         };
     }>;
     /**
@@ -32318,6 +32457,8 @@ export type Job = ({
 } & CampaignCopyJob) | ({
     type?: 'campaign_bulk_status';
 } & CampaignStatusChangeJob) | ({
+    type?: 'ad_change_confirmations';
+} & AdChangeConfirmationsJob) | ({
     type?: 'ads_sync';
 } & AdsSyncJob) | ({
     type?: 'post_bulk_upload';
@@ -87481,6 +87622,9 @@ export type CreateAdChangeConfirmationsData = {
     body: {
         ids: Array<string>;
     };
+    headers: {
+        'idempotency-key': string;
+    };
     path?: never;
     query?: never;
     url: '/ads/changes/confirmations';
@@ -87514,9 +87658,15 @@ export type CreateAdChangeConfirmationsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `change_not_staged`, `change_target_changed`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `idempotency_conflict`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `idempotency_key_reused`, `platform_api_error`.
+     */
+    422: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -87551,23 +87701,7 @@ export type CreateAdChangeConfirmationsResponses = {
     /**
      * Success
      */
-    200: {
-        data: Array<{
-            id: string;
-            outcome: 'confirmed' | 'failed' | 'not_found' | 'not_staged';
-            /**
-             * The change as it ended, for confirmed and not_staged; a confirmed long write names its job in change.job.
-             */
-            change: AdChangeSummaryOutput | null;
-            /**
-             * Why a failed change was refused or failed. A change refused before it was sent, such as for access, stays staged.
-             */
-            error: {
-                code: string;
-                message: string;
-            } | null;
-        }>;
-    };
+    202: AdChangeConfirmationsJob;
 };
 
 export type CreateAdChangeConfirmationsResponse = CreateAdChangeConfirmationsResponses[keyof CreateAdChangeConfirmationsResponses];

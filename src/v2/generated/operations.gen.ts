@@ -469,7 +469,7 @@ export const operations = {
   addAudienceUsers: { method: 'POST', path: '/audiences/{audienceId}/users' },
   removeAudienceUsers: { method: 'DELETE', path: '/audiences/{audienceId}/users' },
   listAdChanges: { method: 'GET', path: '/ads/changes', cursor: 'query' },
-  createAdChangeConfirmations: { method: 'POST', path: '/ads/changes/confirmations', job: true },
+  createAdChangeConfirmations: { method: 'POST', path: '/ads/changes/confirmations', idempotencyRequired: true, job: true },
   getAdChange: { method: 'GET', path: '/ads/changes/{changeId}' },
   updateAdChange: { method: 'PATCH', path: '/ads/changes/{changeId}' },
   deleteAdChange: { method: 'DELETE', path: '/ads/changes/{changeId}' },
