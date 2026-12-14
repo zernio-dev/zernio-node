@@ -14862,6 +14862,10 @@ export type PostMetricFormat = {
 };
 
 export type PostMetricChange = {
+    /**
+     * The synced post. Send it as postId to read the post with its other fields.
+     */
+    externalPostId: string;
     accountId: string;
     profileId: string;
     platform: string;
@@ -14872,7 +14876,7 @@ export type PostMetricChange = {
      */
     syncedAt: string;
     /**
-     * True when the post was removed from the platform.
+     * Always false today: a post removed from the platform stops getting rows.
      */
     deleted: boolean;
     /**
@@ -39426,7 +39430,7 @@ export type CreateConnectionData = {
         profileId: string;
         reconnectAccountId?: string;
         /**
-         * Where the user lands after the platform login, with `connected`, `accountId` and `username`, or `error` and `error_message`, added to it.
+         * Where the user lands after the platform login, with `connectionId` and `connected`, `accountId` and `username`, or `error` and `error_message`, added to it. A hosted WhatsApp signup adds no `connectionId`.
          */
         redirectUrl: string;
         /**
@@ -39497,7 +39501,7 @@ export type CreateConnectionData = {
         profileId: string;
         reconnectAccountId?: string;
         /**
-         * Where the user lands after the platform login, with `connected`, `accountId` and `username`, or `error` and `error_message`, added to it.
+         * Where the user lands after the platform login, with `connectionId` and `connected`, `accountId` and `username`, or `error` and `error_message`, added to it. A hosted WhatsApp signup adds no `connectionId`.
          */
         redirectUrl: string;
         /**
@@ -39517,7 +39521,7 @@ export type CreateConnectionData = {
         profileId: string;
         reconnectAccountId?: string;
         /**
-         * Where the user lands after the platform login, with `connected`, `accountId` and `username`, or `error` and `error_message`, added to it.
+         * Where the user lands after the platform login, with `connectionId` and `connected`, `accountId` and `username`, or `error` and `error_message`, added to it. A hosted WhatsApp signup adds no `connectionId`.
          */
         redirectUrl?: string;
         /**
@@ -39600,7 +39604,7 @@ export type CreateConnectionData = {
         profileId: string;
         reconnectAccountId?: string;
         /**
-         * Where the user lands after the platform login, with `connected`, `accountId` and `username`, or `error` and `error_message`, added to it.
+         * Where the user lands after the platform login, with `connectionId` and `connected`, `accountId` and `username`, or `error` and `error_message`, added to it. A hosted WhatsApp signup adds no `connectionId`.
          */
         redirectUrl?: string;
         /**
@@ -39679,7 +39683,7 @@ export type CreateConnectionData = {
         profileId: string;
         reconnectAccountId?: string;
         /**
-         * Where the user lands after the platform login, with `connected`, `accountId` and `username`, or `error` and `error_message`, added to it.
+         * Where the user lands after the platform login, with `connectionId` and `connected`, `accountId` and `username`, or `error` and `error_message`, added to it. A hosted WhatsApp signup adds no `connectionId`.
          */
         redirectUrl?: string;
         /**
@@ -39762,7 +39766,7 @@ export type CreateConnectionData = {
         profileId: string;
         reconnectAccountId?: string;
         /**
-         * Where the user lands after the platform login, with `connected`, `accountId` and `username`, or `error` and `error_message`, added to it.
+         * Where the user lands after the platform login, with `connectionId` and `connected`, `accountId` and `username`, or `error` and `error_message`, added to it. A hosted WhatsApp signup adds no `connectionId`.
          */
         redirectUrl?: string;
         /**
@@ -39846,7 +39850,7 @@ export type CreateConnectionData = {
         profileId: string;
         reconnectAccountId?: string;
         /**
-         * Where the user lands after the platform login, with `connected`, `accountId` and `username`, or `error` and `error_message`, added to it.
+         * Where the user lands after the platform login, with `connectionId` and `connected`, `accountId` and `username`, or `error` and `error_message`, added to it. A hosted WhatsApp signup adds no `connectionId`.
          */
         redirectUrl: string;
         /**
@@ -39925,7 +39929,7 @@ export type CreateConnectionData = {
         profileId: string;
         reconnectAccountId?: string;
         /**
-         * Where the user lands after the platform login, with `connected`, `accountId` and `username`, or `error` and `error_message`, added to it.
+         * Where the user lands after the platform login, with `connectionId` and `connected`, `accountId` and `username`, or `error` and `error_message`, added to it. A hosted WhatsApp signup adds no `connectionId`.
          */
         redirectUrl?: string;
         /**
@@ -39949,7 +39953,7 @@ export type CreateConnectionData = {
         profileId: string;
         reconnectAccountId?: string;
         /**
-         * Where the user lands after the platform login, with `connected`, `accountId` and `username`, or `error` and `error_message`, added to it.
+         * Where the user lands after the platform login, with `connectionId` and `connected`, `accountId` and `username`, or `error` and `error_message`, added to it. A hosted WhatsApp signup adds no `connectionId`.
          */
         redirectUrl: string;
         /**
@@ -40016,7 +40020,7 @@ export type CreateConnectionData = {
         profileId: string;
         reconnectAccountId?: string;
         /**
-         * Where the user lands after the platform login, with `connected`, `accountId` and `username`, or `error` and `error_message`, added to it.
+         * Where the user lands after the platform login, with `connectionId` and `connected`, `accountId` and `username`, or `error` and `error_message`, added to it. A hosted WhatsApp signup adds no `connectionId`.
          */
         redirectUrl?: string;
         siteUrl?: string;
@@ -40027,7 +40031,7 @@ export type CreateConnectionData = {
         profileId: string;
         reconnectAccountId?: string;
         /**
-         * Where the user lands after the platform login, with `connected`, `accountId` and `username`, or `error` and `error_message`, added to it.
+         * Where the user lands after the platform login, with `connectionId` and `connected`, `accountId` and `username`, or `error` and `error_message`, added to it. A hosted WhatsApp signup adds no `connectionId`.
          */
         redirectUrl?: string;
         siteToken?: string;
@@ -40043,7 +40047,7 @@ export type CreateConnectionData = {
          */
         accessToken?: string;
         /**
-         * Where the user lands after the platform login, with `connected`, `accountId` and `username`, or `error` and `error_message`, added to it.
+         * Where the user lands after the platform login, with `connectionId` and `connected`, `accountId` and `username`, or `error` and `error_message`, added to it. A hosted WhatsApp signup adds no `connectionId`.
          */
         redirectUrl?: string;
     } | {
@@ -40055,7 +40059,7 @@ export type CreateConnectionData = {
          */
         loginMethod?: 'qr_code';
         /**
-         * Where the user lands after the platform login, with `connected`, `accountId` and `username`, or `error` and `error_message`, added to it.
+         * Where the user lands after the platform login, with `connectionId` and `connected`, `accountId` and `username`, or `error` and `error_message`, added to it. A hosted WhatsApp signup adds no `connectionId`.
          */
         redirectUrl?: string;
         appId?: string;
@@ -40769,9 +40773,21 @@ export type ListAccountsData = {
         profileId?: string;
         platform?: string;
         /**
+         * Comma-separated platforms, up to 50, listed together.
+         */
+        platforms?: string;
+        /**
          * Only with profileId. `disconnected`: accounts that must be reconnected. `parked`: accounts the owner parked.
          */
         status?: 'connected' | 'disconnected' | 'parked';
+        /**
+         * Only accounts of this kind. `ads`: ad platforms. `communication`: WhatsApp, Telegram, Discord, Slack, iMessage, LINE and WeChat. `blogs`: Shopify, WordPress, Wix, Webflow and hosted blogs. `crm`: HubSpot, Salesforce and HighLevel. `analytics`: analytics, payment and conversion destinations. `workspace`: Google, Microsoft and IMAP mailboxes. `social`: every other platform.
+         */
+        category?: 'social' | 'ads' | 'communication' | 'blogs' | 'crm' | 'analytics' | 'workspace';
+        /**
+         * Leave out the accounts the dashboard does not show as connections: posting accounts with `isEnabled: false` (ads accounts always stay) and the internal `sms` and `phone` accounts behind each phone number.
+         */
+        excludeHidden?: boolean;
         /**
          * Also list the accounts of profiles beyond the plan profile limit.
          */
@@ -91885,7 +91901,7 @@ export type GetPostMetricsData = {
          */
         include?: string;
         /**
-         * now (no rows, the starting cursor) or the previous pagination.nextCursor: one row per post whose metrics changed since, oldest first, across every account the key reads. Narrow with profileId and platform. Changes are kept 7 days; cursors older than 6 days are refused.
+         * now (no rows, the starting cursor) or the previous pagination.nextCursor: one row each time a post was synced since, oldest first, across every account the key reads, even when its numbers did not move. A post synced twice comes twice: keep the latest row. Narrow with profileId and platform. nextCursor is never null here: store the last one even when hasMore is false. Changes are kept 7 days; cursors older than 6 days are refused.
          */
         changedSince?: string;
         /**
