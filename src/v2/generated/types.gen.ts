@@ -43401,11 +43401,18 @@ export type ListAccountsData = {
          */
         cursor?: string;
         profileId?: string;
+        /**
+         * One platform, or comma-separated platforms, up to 50, listed together.
+         */
         platform?: string;
         /**
-         * Comma-separated platforms, up to 50, listed together.
+         * Comma-separated platforms, up to 50, listed together. Sent with `platform`, an account must be on a platform of both lists.
          */
         platforms?: string;
+        /**
+         * Text of 1 to 100 characters. A 24-character hexadecimal value matches only the account with that `id`. Any other text matches the accounts whose `username`, `displayName` or `platformUserId` contains it, ignoring case; `%` and `_` match themselves.
+         */
+        search?: string;
         /**
          * Only with profileId. As v1 `status`: `disconnected` lists the inactive accounts and those whose token expired where expiry counts. An active account flagged `needsReconnection` stays under `connected`, or `parked` when the owner parked it.
          */
