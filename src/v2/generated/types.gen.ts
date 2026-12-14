@@ -26045,7 +26045,7 @@ export type VerifiedKey = {
         name: string;
     } | null;
     /**
-     * What the credential can call, by the checks every operation applies, so a client such as an MCP server offers only operations that will not answer 403. An operation's group is its `x-resource-group`.
+     * What the credential can call, by the checks every operation applies, so a client such as an MCP server offers only operations that will not answer 403. An operation's group is its `x-resource-group`. One with `x-resource-group-any-of` answers when the credential can use any group it lists.
      */
     access: {
         /**
