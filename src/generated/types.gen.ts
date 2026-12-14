@@ -14300,7 +14300,7 @@ export type ErrorResponse = {
      * - `instagram_account_restricted`: Meta restricted the Instagram account the ad runs as (subcode 2207070).
      * - `insufficient_permissions`: the ad account cannot use the Instagram account, or the Facebook user has no advertiser permission on the Page (subcode 1815199, 1815202, 1885499, 1341012, and the Advertise permission case below).
      * - `whatsapp_number_not_linked`: the WhatsApp number is no longer linked to the Page (subcode 2446880, 1487246), or the Page has no verified WhatsApp Business number (subcode 2446125, also returned when pausing an existing click-to-WhatsApp ad; pause its ad set instead).
-     * - `invalid_targeting`: Meta refused the audience or a placement (subcode 1487079, 1870247, 2909035, 1870189, 1870188, 1487756, 1487843, 2490562).
+     * - `invalid_targeting`: Meta refused the audience or a placement (subcode 1487079, 1870247, 2909035, 1870189, 1870188, 1487756, 1487843, 2490562); on `POST /v1/ads/create` only, also when the audience is too narrow to deliver (subcode 2446395), or a placement needs another one alongside it (subcode 2490392, 1815698, on `placements`).
      * - `post_not_boostable`: Meta does not allow the post to be promoted (subcode 2446187, 2875030, 1487472), or the boosted Instagram carousel has more than 10 items, which a Meta carousel ad cannot hold.
      * - `budget_too_low`: the budget or the campaign spend cap is below Meta's minimum, which `platformError.error_user_msg` states (subcode 1885272, and 2446307 on `platformSpecificData.spendCap`).
      * - `invalid_field_value` on `imageUrl`: Meta could not download an image of the ad, which `platformError.error_user_msg` names; send a public https URL that serves the image without a login or redirect (subcode 3858258).
@@ -14309,7 +14309,13 @@ export type ErrorResponse = {
      * - `invalid_field_value` on `callToAction`: the button is not allowed for the objective in a dynamic creative ad set (subcode 1885396).
      * - `invalid_field_value` on `promotedObject.customEventType`: Meta does not offer this conversion event for the campaign's objective (subcode 2446814).
      * - `invalid_field_value`: the post or creative does not fit the objective of the campaign it belongs to; choose a different objective or goal, or another post or creative (subcode 1487891).
-     * - `invalid_field_value`: Meta does not support the file type of an image or video of the ad; send a URL that serves the media file itself in a standard image or video format (subcode 1487411).
+     * - `invalid_field_value`: Meta does not support the file type of an image or video of the ad; send a URL that serves the media file itself in a standard image or video format (subcode 1487411, and 1487677 on `POST /v1/ads/create` only).
+     * - On `POST /v1/ads/create` only, `invalid_field_value` on `adSetId`: the ad set already holds 50 ads, the most Meta allows (subcode 2490588), or it passed its end date, was deleted or is archived (subcode 3858750, 3858859, 1487860).
+     * - On `POST /v1/ads/create` only, `invalid_field_value` on `existingCampaignId`: the campaign is archived (subcode 1487866).
+     * - On `POST /v1/ads/create` only, `invalid_field_value` on `goal`: the performance goal does not fit the campaign's objective (subcode 2490408); on `optimizationGoal`: Meta refused the optimization goal (subcode 1815169).
+     * - On `POST /v1/ads/create` only, `invalid_field_value` on `promotedObject.pixelId`: the pixel ID is not valid or the ad account may not use it (subcode 1487429).
+     * - On `POST /v1/ads/create` only, `invalid_field_value` on `endDate`: the end date is in the past (subcode 1487033), or a lifetime budget has none (subcode 1487094).
+     * - On `POST /v1/ads/create` only, `platform_api_error` with `details.hint`: Zernio could not download an image or video URL of the ad (`platformError.url`); the status is the 4xx the URL answered, such as 404, or 502 for a 5xx.
      * - `meta_object_not_accessible`: Meta cannot load an object the request names (wrong ID, deleted, or no access); `platformError.message` names the ID (subcode 33, on ads routes only).
      *
      * **TikTok unpaid balance.** A TikTok create or boost refused because the advertiser has an outstanding payment or no valid payment method answers 422 `ad_account_payment_required` on `adAccountId`, with `details.hint` (settle the balance or add a payment method in TikTok Ads Manager). TikTok's own message stays in the message and in `platformError`.
