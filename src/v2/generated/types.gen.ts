@@ -95953,7 +95953,7 @@ export type GetPostMetricsData = {
          */
         accountId?: string;
         /**
-         * One profile id.
+         * One profile id. Without it and without any other id the answer covers every profile you can read.
          */
         profileId?: string;
         /**
@@ -95973,7 +95973,7 @@ export type GetPostMetricsData = {
          */
         toDate?: string;
         /**
-         * Comma-separated platforms: tiktok, instagram, facebook, youtube, linkedin, twitter, threads, pinterest, reddit, bluesky, googlebusiness, telegram, snapchat, whatsapp, discord, slack. Only with profileId.
+         * Comma-separated platforms, of one profile or of every profile: tiktok, instagram, facebook, youtube, linkedin, twitter, threads, pinterest, reddit, bluesky, googlebusiness, telegram, snapchat, whatsapp, discord, slack. Not with accountId or post ids.
          */
         platform?: string;
         /**
@@ -95993,7 +95993,7 @@ export type GetPostMetricsData = {
          */
         sort?: string;
         /**
-         * Comma-separated includes from the catalog. Values: post: Content, media and publishing details of each post. total: Number of posts the list holds, counted on the first page and carried in the cursor. Ranges of up to 92 days. authenticity: The stored authenticity score of each post with its confidence, reasons, model version, sample count and when it was computed; null until the post has been scored. samples: The raw readings behind each post, one per analytics sync, oldest first: the newest 500 per post, or samplesLimit (up to 2,000 for one post), narrowed by fromDate and toDate on the sync time. Posts read by postId or platformPostId, up to 10, with granularity=total and no groupBy. impressionSources (tiktok): Where views came from, in percent. audienceTypes (tiktok): Viewer types, in percent. audienceCountries (tiktok): Viewer countries, in percent. retentionCurve (tiktok, facebook): Share of viewers still watching at each second.
+         * Comma-separated includes from the catalog. Values: post: Content, media and publishing details of each post. total: Number of posts the list holds, counted on the first page and carried in the cursor. Ranges of up to 92 days. authenticity: The authenticity score of each post with its confidence, reasons, model version, sample count and when it was computed. Reading one post computes a score that is missing or over 30 minutes old; with several posts it is the stored one, null until the post has been scored. samples: The raw readings behind each post, one per analytics sync, oldest first: the newest 500 per post, or samplesLimit (up to 2,000 for one post), narrowed by fromDate and toDate on the sync time. Posts read by postId or platformPostId, up to 10, with granularity=total and no groupBy. impressionSources (tiktok): Where views came from, in percent. audienceTypes (tiktok): Viewer types, in percent. audienceCountries (tiktok): Viewer countries, in percent. retentionCurve (tiktok, facebook): Share of viewers still watching at each second.
          */
         include?: string;
         /**
@@ -96016,6 +96016,22 @@ export type GetPostMetricsData = {
          * With include=samples: the newest readings kept per publication, 500 by default. Up to 500 with several ids, up to 2000 with exactly one postId or platformPostId.
          */
         samplesLimit?: number;
+        /**
+         * With accountId: only posts with a stored authenticity score of at least this (0 to 100). 0 keeps every scored post.
+         */
+        minAuthenticityScore?: number;
+        /**
+         * With accountId: only posts with a stored authenticity score of at most this (0 to 100).
+         */
+        maxAuthenticityScore?: number;
+        /**
+         * With accountId: only posts with a stored authenticity score computed at this date or later.
+         */
+        scoredFrom?: string;
+        /**
+         * With accountId: only posts with a stored authenticity score computed at this date or earlier.
+         */
+        scoredTo?: string;
     };
     url: '/metrics/posts';
 };
@@ -96024,7 +96040,7 @@ export type GetPostMetricsErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `scope_required`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `profile_filter_too_large`, `scope_required`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -96042,9 +96058,15 @@ export type GetPostMetricsErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`, `profile_over_limit`.
+     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `profile_over_limit`.
      */
     403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `platform_api_error`, `post_not_found`.
+     */
+    404: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -96145,7 +96167,7 @@ export type GetAccountMetricsData = {
          */
         accountId?: string;
         /**
-         * One profile id.
+         * One profile id. Without it and without any other id the answer covers every profile you can read.
          */
         profileId?: string;
         /**
@@ -96165,7 +96187,7 @@ export type GetAccountMetricsData = {
          */
         toDate?: string;
         /**
-         * Comma-separated platforms: tiktok, instagram, facebook, youtube, linkedin, twitter, threads, pinterest, reddit, bluesky, googlebusiness, telegram, snapchat, whatsapp, discord, slack. Only with profileId.
+         * Comma-separated platforms, of one profile or of every profile: tiktok, instagram, facebook, youtube, linkedin, twitter, threads, pinterest, reddit, bluesky, googlebusiness, telegram, snapchat, whatsapp, discord, slack. Not with accountId or post ids.
          */
         platform?: string;
         /**
@@ -96192,7 +96214,7 @@ export type GetAccountMetricsErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `scope_required`, `unknown_field`, `unsupported_filter_combination`.
+     * Error codes: `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `profile_filter_too_large`, `unknown_field`, `unsupported_filter_combination`.
      */
     400: _Error;
     /**
