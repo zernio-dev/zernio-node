@@ -15136,7 +15136,7 @@ export type MetricEntity = {
      * null when fromDate and toDate are required.
      */
     defaultRangeDays: number | null;
-    granularities: Array<'total' | 'day' | 'week' | 'month'>;
+    granularities: Array<'total' | 'day' | 'week' | 'month' | 'year'>;
     sorts: Array<string>;
     /**
      * How deep a list sorted by a metric can be read. null when the entity has no metric sort or the depth has no cap.
@@ -15179,7 +15179,7 @@ export type MetricDefinition = {
     /**
      * The granularities this metric answers. With platform, only those it answers on that platform; without it, see totalOnlyPlatforms.
      */
-    granularities: Array<'total' | 'day' | 'week' | 'month'>;
+    granularities: Array<'total' | 'day' | 'week' | 'month' | 'year'>;
     /**
      * The platforms where this metric answers granularity=total only, whatever granularities lists.
      */
@@ -19349,6 +19349,223 @@ export type WhatsAppFlowResponse = {
     contentNotRetained?: boolean;
 };
 
+/**
+ * A phone number with who it is registered for and its identity verification link in regulatory, as the list and the read by id answer it.
+ */
+export type PhoneNumberWithEndUser = {
+    id: string;
+    phoneNumber: string;
+    status: 'pending_payment' | 'provisioning' | 'verifying' | 'pending_regulatory' | 'regulatory_declined' | 'active' | 'suspended' | 'releasing' | 'released';
+    country: string | null;
+    numberType: string | null;
+    profileId: string;
+    /**
+     * The WhatsApp account connected on this number, if any.
+     */
+    whatsAppAccountId: string | null;
+    sipTrunkId: string | null;
+    monthlyCents: number;
+    /**
+     * What the carrier lets this number text, as last checked (active numbers are checked once a day). Null until the first check.
+     */
+    sms: {
+        capable: boolean;
+        mmsCapable: boolean;
+        domesticOnly: boolean;
+        checkedAt: string;
+    } | null;
+    /**
+     * Set when texts reached this number while SMS was off: when the last one arrived and how many since SMS was last turned off. They are kept for 30 days and delivered to the Inbox (and the message.received webhook) once SMS is turned on, with their original time; the record clears then. Holds no message content.
+     */
+    smsInboundWhileOff: {
+        lastAt: string;
+        count: number;
+    } | null;
+    smsRegistration: {
+        /**
+         * A 10DLC registration covering this number is in review.
+         */
+        pending: boolean;
+        /**
+         * Outbound texts are allowed: an approved 10DLC registration covers the number, or it is outside the US. Receiving needs neither.
+         */
+        sendingAllowed: boolean;
+        /**
+         * The brand of the registration that covers the number, approved ones first.
+         */
+        brandName: string | null;
+    };
+    voice: {
+        /**
+         * Regular phone calls on this number.
+         */
+        pstnEnabled: boolean;
+        whatsAppCallingEnabled: boolean;
+        /**
+         * Where inbound calls are forwarded (tel:, sip: or wss:), if anywhere.
+         */
+        forwardTo: string | null;
+        /**
+         * Inbound calls ring the open dashboard first.
+         */
+        ringInBrowser: boolean;
+        recordingEnabled: boolean;
+        transcriptionEnabled: boolean;
+        transcriptionLanguage: ('auto' | 'en' | 'es') | null;
+    };
+    whatsApp: {
+        /**
+         * WhatsApp was asked for at purchase. False for a number bought for calls and texts only.
+         */
+        requested: boolean;
+        /**
+         * Meta's verification of the number for WhatsApp.
+         */
+        verificationStatus: ('pending' | 'code_requested' | 'verified' | 'expired') | null;
+        /**
+         * Meta's id for the pre-verified number. While verificationStatus is verified, Embedded Signup takes it to attach the number without a code.
+         */
+        preverifiedId: string | null;
+        /**
+         * Set when Meta refused the number because another WhatsApp account holds it.
+         */
+        poolAddRejectedAt: string | null;
+        /**
+         * The last error Meta's WhatsApp signup showed for this number, in Meta's words.
+         */
+        signupError: {
+            message: string;
+            step: string | null;
+            at: string | null;
+        } | null;
+    };
+    /**
+     * Whether the carrier reviewer asked you for something, the reviewer's last comment, the reason of a decline, who the number is registered for, and the name and verification link of the person who passes its identity check, for a regulated number.
+     */
+    regulatory: {
+        /**
+         * The carrier reviewer asked for a correction or more documents. While status is pending_regulatory the reviewer waits for your answer, and GET /phone-numbers/{phoneNumberId}/remediation says what to fix. It can stay true on a number declined or released after the request.
+         */
+        actionRequired: boolean;
+        reviewComment: string | null;
+        declineReason: string | null;
+        /**
+         * Who the number is registered for, a company or a person, as submitted with its documents. Null when no documents with a name were submitted.
+         */
+        registrantName: string | null;
+        /**
+         * First name of the person who verifies their identity for this number. Null when the number has no identity check, and on the additional numbers of one submission, which can have a verifyUrl without the name.
+         */
+        endUserFirstName: string | null;
+        /**
+         * Last name of that person. Null in the same cases as endUserFirstName.
+         */
+        endUserLastName: string | null;
+        /**
+         * The link where that person verifies their identity, the same one the KYC submission and the whatsapp.number.verification_required event give. It does not change, so you can send it again while the number is pending_regulatory. Null when no link was created for the number.
+         */
+        verifyUrl: string | null;
+        /**
+         * The verification link was opened at least once. It does not mean that the verification is complete.
+         */
+        verifyOpened: boolean;
+    };
+    /**
+     * The phone account that owns calls and texts on this number.
+     */
+    phoneAccountId: string | null;
+    /**
+     * False for a WhatsApp number on your own carrier: calls and texts cannot be turned on for it.
+     */
+    hostedByZernio: boolean;
+    /**
+     * Set while a fee could not be paid from the balance. The number keeps working until releaseOn.
+     */
+    paymentHold: {
+        since: string;
+        releaseOn: string;
+    } | null;
+    createdAt: string;
+    /**
+     * The last change to the number.
+     */
+    updatedAt: string;
+    provisionedAt: string | null;
+    activatedAt: string | null;
+};
+
+/**
+ * Zernio's shared WhatsApp sandbox number, one for every user, never billed and never counted among your numbers. Null where the sandbox is not configured.
+ */
+export type SharedWhatsAppSandbox = {
+    /**
+     * The shared sandbox number testers message.
+     */
+    phoneNumber: string;
+    /**
+     * The WhatsApp account to send from on the sandbox, as accountId of POST /v2/messages. Null until the sandbox account is provisioned.
+     */
+    accountId: string | null;
+    /**
+     * The only template the sandbox sends.
+     */
+    template: {
+        name: string;
+        language: string;
+    };
+} | null;
+
+export type StockWatch = {
+    id: string;
+    country: string;
+    countryName: string | null;
+    numberType: string | null;
+    areaCode: string | null;
+    createdAt: string;
+};
+
+export type BrandedCallingIdentity = {
+    id: string;
+    businessId: string;
+    displayName: string;
+    callReasons: Array<string>;
+    callReasonsPreApproved: boolean | null;
+    logoUrl: string | null;
+    authorizer: {
+        name: string | null;
+        email: string | null;
+    };
+    references: unknown;
+    status: string;
+    rejectionReasons: Array<{
+        code: string;
+        title: string;
+        detail: string;
+        message?: string | null;
+    }>;
+    reviewNote: string | null;
+    reviewRequest: unknown;
+    emailVerifiedAt: string | null;
+    submittedAt: string | null;
+    verifiedAt: string | null;
+    expiringAt: string | null;
+    numbers: Array<{
+        phoneNumberId: string;
+        phoneNumber: string;
+        status: string;
+        rejectionReason: {
+            code: string;
+            title: string;
+            detail: string;
+            message?: string | null;
+        } | null;
+        verifiedAt: string | null;
+        addedAt: string | null;
+    }>;
+    createdAt: string | null;
+    updatedAt: string | null;
+};
+
 export type PhoneNumber = {
     id: string;
     phoneNumber: string;
@@ -19469,78 +19686,6 @@ export type PhoneNumber = {
     updatedAt: string;
     provisionedAt: string | null;
     activatedAt: string | null;
-};
-
-/**
- * Zernio's shared WhatsApp sandbox number, one for every user, never billed and never counted among your numbers. Null where the sandbox is not configured.
- */
-export type SharedWhatsAppSandbox = {
-    /**
-     * The shared sandbox number testers message.
-     */
-    phoneNumber: string;
-    /**
-     * The WhatsApp account to send from on the sandbox, as accountId of POST /v2/messages. Null until the sandbox account is provisioned.
-     */
-    accountId: string | null;
-    /**
-     * The only template the sandbox sends.
-     */
-    template: {
-        name: string;
-        language: string;
-    };
-} | null;
-
-export type StockWatch = {
-    id: string;
-    country: string;
-    countryName: string | null;
-    numberType: string | null;
-    areaCode: string | null;
-    createdAt: string;
-};
-
-export type BrandedCallingIdentity = {
-    id: string;
-    businessId: string;
-    displayName: string;
-    callReasons: Array<string>;
-    callReasonsPreApproved: boolean | null;
-    logoUrl: string | null;
-    authorizer: {
-        name: string | null;
-        email: string | null;
-    };
-    references: unknown;
-    status: string;
-    rejectionReasons: Array<{
-        code: string;
-        title: string;
-        detail: string;
-        message?: string | null;
-    }>;
-    reviewNote: string | null;
-    reviewRequest: unknown;
-    emailVerifiedAt: string | null;
-    submittedAt: string | null;
-    verifiedAt: string | null;
-    expiringAt: string | null;
-    numbers: Array<{
-        phoneNumberId: string;
-        phoneNumber: string;
-        status: string;
-        rejectionReason: {
-            code: string;
-            title: string;
-            detail: string;
-            message?: string | null;
-        } | null;
-        verifiedAt: string | null;
-        addedAt: string | null;
-    }>;
-    createdAt: string | null;
-    updatedAt: string | null;
 };
 
 export type RcsBrand = {
@@ -34558,6 +34703,18 @@ export type TrackingLinkStats = {
         clicks: number;
     }>;
     formerDestinationClicks: number;
+};
+
+export type DestinationConversionEvent = {
+    id: string;
+    name: string;
+    eventType: string | null;
+    customEventName: string | null;
+    archived: boolean;
+    /**
+     * Whether a conversions campaign can optimize for this event.
+     */
+    optimizable: boolean;
 };
 
 export type FloodlightAdvertiser = {
@@ -113840,7 +113997,7 @@ export type ListPhoneNumbersResponses = {
      * Success
      */
     200: {
-        data: Array<PhoneNumber>;
+        data: Array<PhoneNumberWithEndUser>;
         pagination: {
             /**
              * Send it as cursor, with the same query, to read the next page; null on the last page. To go back, send again a cursor received earlier: it reads from that point. Cursors do not expire, except where the list says so (changedSince) and where a list relays a platform cursor the platform expires.
@@ -114399,6 +114556,10 @@ export type ListPhoneNumberPortInsResponses = {
         data: Array<{
             id: string;
             status: string;
+            /**
+             * The order's status in the carrier's words, such as in-process or foc-date-confirmed, as last read. Null before the carrier answered one.
+             */
+            carrierStatus: string | null;
             phoneNumbers: Array<string>;
             fastPortEligible: boolean | null;
             focDatetimeRequested: string | null;
@@ -114898,6 +115059,10 @@ export type CheckPhoneNumberPortabilityResponses = {
             phoneNumber: string;
             portable: boolean;
             fastPortable: boolean | null;
+            /**
+             * Whether texting can be enabled on the number once ported. Null when the carrier does not say.
+             */
+            messagingCapable: boolean | null;
             notPortableReason: string | null;
             phoneNumberType: string | null;
             lineType: string | null;
@@ -118209,6 +118374,10 @@ export type CheckPhoneNumberKycAddressData = {
         locality: string;
         administrative_area?: string;
         postal_code: string;
+        /**
+         * The language of message. Defaults to English. A message that comes with suggestions or a hint stays in English.
+         */
+        language?: 'en' | 'es' | 'pt-BR';
     };
     path?: never;
     query?: never;
@@ -118285,6 +118454,18 @@ export type CheckPhoneNumberKycAddressResponses = {
          * Corrections the carrier accepts, when the address was refused.
          */
         suggestions: Array<{}>;
+        /**
+         * The field of the address to correct, such as postal_code, or address when the carrier names none. Null when the address was not refused.
+         */
+        field: string | null;
+        /**
+         * br_street: a Brazilian street the carrier cannot match. Keep the street and number in street_address and move the apartment to extended_address.
+         */
+        hint: 'br_street' | null;
+        /**
+         * The region belongs to another country than country, so check both.
+         */
+        invalidRegion: boolean;
     };
 };
 
@@ -119046,7 +119227,7 @@ export type GetPhoneNumberResponses = {
     /**
      * Success
      */
-    200: PhoneNumber;
+    200: PhoneNumberWithEndUser;
 };
 
 export type GetPhoneNumberResponse = GetPhoneNumberResponses[keyof GetPhoneNumberResponses];
@@ -165286,11 +165467,11 @@ export type ListTrackingDestinationsData = {
          */
         cursor?: string;
         /**
-         * Lists this ad account's destinations only: Meta pixels, Google Ads conversion actions, LinkedIn conversion rules, or the Pinterest ad account itself.
+         * Lists this ad account's destinations only: Meta pixels, Google Ads conversion actions, LinkedIn conversion rules, or the Pinterest ad account itself. Other platforms answer 422: list them by accountId.
          */
         adAccountId?: string;
         /**
-         * A WhatsApp account: lists its Meta dataset, or nothing when it has none. A Campaign Manager 360 connection: lists the Floodlight activities of every advertiser it reaches, and the first page's meta.advertisers lists each advertiser's Floodlight configuration. Each page reads the connection from Campaign Manager 360 again: ask for limit=100.
+         * A connection that takes conversions (TikTok, OpenAI, Reddit, X, Microsoft, Snapchat, Meta, Google or any other, a custom endpoint included): lists every destination it reaches, on all its ad accounts. Each page reads the platform again: ask for limit=100. A WhatsApp account: lists its Meta dataset, or nothing when it has none. On Campaign Manager 360, the first page's meta.advertisers lists each advertiser's Floodlight configuration.
          */
         accountId?: string;
         /**
@@ -165389,17 +165570,17 @@ export type ListTrackingDestinationsResponses = {
              */
             name: string | null;
             /**
-             * The event type the platform locks to the destination (Google conversion actions, LinkedIn conversion rules); null where each event names its own.
+             * What the platform sets on the destination: the event type or category of a Google conversion action, LinkedIn conversion rule, X event or Microsoft conversion goal, or the counting method of a Campaign Manager 360 activity. Null elsewhere, where each event names its own.
              */
             type: string | null;
             status: ('active' | 'inactive') | null;
             platform: string;
             /**
-             * The Zernio ad account; null for a WhatsApp dataset and a Campaign Manager 360 Floodlight activity.
+             * The Zernio ad account; null when listed by accountId.
              */
             adAccountId: string | null;
             /**
-             * The ad account on the platform. For a Campaign Manager 360 Floodlight activity, one advertiser of its Floodlight configuration: meta.advertisers lists every advertiser.
+             * The ad account on the platform, where the platform says it. For a Campaign Manager 360 Floodlight activity, one advertiser of its Floodlight configuration: meta.advertisers lists every advertiser.
              */
             platformAdAccountId: string | null;
             /**
@@ -165410,6 +165591,10 @@ export type ListTrackingDestinationsResponses = {
              * LinkedIn only: how the conversion rule receives conversions, as LinkedIn names it (CONVERSIONS_API, INSIGHT_TAG, OFFLINE and others); null elsewhere. Only a CONVERSIONS_API rule takes the conversions sent through POST /v2/tracking/conversions.
              */
             conversionMethod: string | null;
+            /**
+             * OpenAI Ads only: the conversion events set up on the pixel, to pick one for a campaign. Null elsewhere.
+             */
+            conversionEvents: Array<DestinationConversionEvent> | null;
         }>;
         pagination: {
             /**
@@ -165572,17 +165757,17 @@ export type CreateTrackingDestinationResponses = {
          */
         name: string | null;
         /**
-         * The event type the platform locks to the destination (Google conversion actions, LinkedIn conversion rules); null where each event names its own.
+         * What the platform sets on the destination: the event type or category of a Google conversion action, LinkedIn conversion rule, X event or Microsoft conversion goal, or the counting method of a Campaign Manager 360 activity. Null elsewhere, where each event names its own.
          */
         type: string | null;
         status: ('active' | 'inactive') | null;
         platform: string;
         /**
-         * The Zernio ad account; null for a WhatsApp dataset and a Campaign Manager 360 Floodlight activity.
+         * The Zernio ad account; null when listed by accountId.
          */
         adAccountId: string | null;
         /**
-         * The ad account on the platform. For a Campaign Manager 360 Floodlight activity, one advertiser of its Floodlight configuration: meta.advertisers lists every advertiser.
+         * The ad account on the platform, where the platform says it. For a Campaign Manager 360 Floodlight activity, one advertiser of its Floodlight configuration: meta.advertisers lists every advertiser.
          */
         platformAdAccountId: string | null;
         /**
@@ -165593,6 +165778,10 @@ export type CreateTrackingDestinationResponses = {
          * LinkedIn only: how the conversion rule receives conversions, as LinkedIn names it (CONVERSIONS_API, INSIGHT_TAG, OFFLINE and others); null elsewhere. Only a CONVERSIONS_API rule takes the conversions sent through POST /v2/tracking/conversions.
          */
         conversionMethod: string | null;
+        /**
+         * OpenAI Ads only: the conversion events set up on the pixel, to pick one for a campaign. Null elsewhere.
+         */
+        conversionEvents: Array<DestinationConversionEvent> | null;
         /**
          * False when the WhatsApp account already had a dataset, which is answered as it is. Always true for an ad account. Always false for a Facebook Page or an Instagram account: Meta answers their dataset, made on the first call, without saying whether it existed.
          */
@@ -165611,17 +165800,17 @@ export type CreateTrackingDestinationResponses = {
          */
         name: string | null;
         /**
-         * The event type the platform locks to the destination (Google conversion actions, LinkedIn conversion rules); null where each event names its own.
+         * What the platform sets on the destination: the event type or category of a Google conversion action, LinkedIn conversion rule, X event or Microsoft conversion goal, or the counting method of a Campaign Manager 360 activity. Null elsewhere, where each event names its own.
          */
         type: string | null;
         status: ('active' | 'inactive') | null;
         platform: string;
         /**
-         * The Zernio ad account; null for a WhatsApp dataset and a Campaign Manager 360 Floodlight activity.
+         * The Zernio ad account; null when listed by accountId.
          */
         adAccountId: string | null;
         /**
-         * The ad account on the platform. For a Campaign Manager 360 Floodlight activity, one advertiser of its Floodlight configuration: meta.advertisers lists every advertiser.
+         * The ad account on the platform, where the platform says it. For a Campaign Manager 360 Floodlight activity, one advertiser of its Floodlight configuration: meta.advertisers lists every advertiser.
          */
         platformAdAccountId: string | null;
         /**
@@ -165632,6 +165821,10 @@ export type CreateTrackingDestinationResponses = {
          * LinkedIn only: how the conversion rule receives conversions, as LinkedIn names it (CONVERSIONS_API, INSIGHT_TAG, OFFLINE and others); null elsewhere. Only a CONVERSIONS_API rule takes the conversions sent through POST /v2/tracking/conversions.
          */
         conversionMethod: string | null;
+        /**
+         * OpenAI Ads only: the conversion events set up on the pixel, to pick one for a campaign. Null elsewhere.
+         */
+        conversionEvents: Array<DestinationConversionEvent> | null;
         /**
          * False when the WhatsApp account already had a dataset, which is answered as it is. Always true for an ad account. Always false for a Facebook Page or an Instagram account: Meta answers their dataset, made on the first call, without saying whether it existed.
          */
@@ -165864,17 +166057,17 @@ export type GetTrackingDestinationResponses = {
          */
         name: string | null;
         /**
-         * The event type the platform locks to the destination (Google conversion actions, LinkedIn conversion rules); null where each event names its own.
+         * What the platform sets on the destination: the event type or category of a Google conversion action, LinkedIn conversion rule, X event or Microsoft conversion goal, or the counting method of a Campaign Manager 360 activity. Null elsewhere, where each event names its own.
          */
         type: string | null;
         status: ('active' | 'inactive') | null;
         platform: string;
         /**
-         * The Zernio ad account; null for a WhatsApp dataset and a Campaign Manager 360 Floodlight activity.
+         * The Zernio ad account; null when listed by accountId.
          */
         adAccountId: string | null;
         /**
-         * The ad account on the platform. For a Campaign Manager 360 Floodlight activity, one advertiser of its Floodlight configuration: meta.advertisers lists every advertiser.
+         * The ad account on the platform, where the platform says it. For a Campaign Manager 360 Floodlight activity, one advertiser of its Floodlight configuration: meta.advertisers lists every advertiser.
          */
         platformAdAccountId: string | null;
         /**
@@ -165885,6 +166078,10 @@ export type GetTrackingDestinationResponses = {
          * LinkedIn only: how the conversion rule receives conversions, as LinkedIn names it (CONVERSIONS_API, INSIGHT_TAG, OFFLINE and others); null elsewhere. Only a CONVERSIONS_API rule takes the conversions sent through POST /v2/tracking/conversions.
          */
         conversionMethod: string | null;
+        /**
+         * OpenAI Ads only: the conversion events set up on the pixel, to pick one for a campaign. Null elsewhere.
+         */
+        conversionEvents: Array<DestinationConversionEvent> | null;
     };
 };
 
@@ -166013,17 +166210,17 @@ export type UpdateTrackingDestinationResponses = {
          */
         name: string | null;
         /**
-         * The event type the platform locks to the destination (Google conversion actions, LinkedIn conversion rules); null where each event names its own.
+         * What the platform sets on the destination: the event type or category of a Google conversion action, LinkedIn conversion rule, X event or Microsoft conversion goal, or the counting method of a Campaign Manager 360 activity. Null elsewhere, where each event names its own.
          */
         type: string | null;
         status: ('active' | 'inactive') | null;
         platform: string;
         /**
-         * The Zernio ad account; null for a WhatsApp dataset and a Campaign Manager 360 Floodlight activity.
+         * The Zernio ad account; null when listed by accountId.
          */
         adAccountId: string | null;
         /**
-         * The ad account on the platform. For a Campaign Manager 360 Floodlight activity, one advertiser of its Floodlight configuration: meta.advertisers lists every advertiser.
+         * The ad account on the platform, where the platform says it. For a Campaign Manager 360 Floodlight activity, one advertiser of its Floodlight configuration: meta.advertisers lists every advertiser.
          */
         platformAdAccountId: string | null;
         /**
@@ -166034,6 +166231,10 @@ export type UpdateTrackingDestinationResponses = {
          * LinkedIn only: how the conversion rule receives conversions, as LinkedIn names it (CONVERSIONS_API, INSIGHT_TAG, OFFLINE and others); null elsewhere. Only a CONVERSIONS_API rule takes the conversions sent through POST /v2/tracking/conversions.
          */
         conversionMethod: string | null;
+        /**
+         * OpenAI Ads only: the conversion events set up on the pixel, to pick one for a campaign. Null elsewhere.
+         */
+        conversionEvents: Array<DestinationConversionEvent> | null;
     };
     /**
      * Staged, with stage true in the body or ?stage=true: the write is stored and not sent. It answers the change (object ad_change), found at the Location header until POST /v2/ads/changes/{changeId}/confirm sends it.
@@ -166445,13 +166646,13 @@ export type GetTrackingMetricsData = {
          */
         fromDate: string;
         /**
-         * Last day of the range, YYYY-MM-DD, inclusive. At most 366 days after fromDate.
+         * Last day of the range, YYYY-MM-DD, inclusive. The range holds at most 4018 days (11 years).
          */
         toDate: string;
         /**
-         * Splits the live platform metrics by day or month; quality and deliveries are totals of the range.
+         * Splits the live platform metrics by day, month or year; quality and deliveries are totals of the range.
          */
-        granularity?: 'total' | 'day' | 'month';
+        granularity?: 'total' | 'day' | 'month' | 'year';
     };
     url: '/metrics/tracking';
 };
@@ -166545,11 +166746,11 @@ export type GetTrackingMetricsResponses = {
              * Live: the conversions the platform credits to the destination (Google Ads, LinkedIn). Null elsewhere, with the reason in meta.unavailable.
              */
             platform: {
-                granularity: 'total' | 'day' | 'month';
+                granularity: 'total' | 'day' | 'month' | 'year';
                 rows: Array<{
                     fromDate: string;
                     /**
-                     * Inclusive. A month is cut to the asked range.
+                     * Inclusive. A month or a year is cut to the asked range.
                      */
                     toDate: string;
                     /**
@@ -166617,7 +166818,7 @@ export type GetTrackingMetricsResponses = {
             destinationId: string | null;
             fromDate: string;
             toDate: string;
-            granularity: 'total' | 'day' | 'month';
+            granularity: 'total' | 'day' | 'month' | 'year';
             /**
              * Each section left null, and why.
              */
@@ -167916,6 +168117,16 @@ export type ListTrackingConversionActionsResponses = {
             nextCursor: string | null;
             hasMore: boolean;
         };
+        meta: {
+            /**
+             * When Zernio read and stored the list, null when it could not store it. A stored list is reused up to an hour and dropped after every write to it through Zernio.
+             */
+            cachedAt: string | null;
+            /**
+             * True when Google refused the read for its quota or rate limit and the last stored list is answered instead.
+             */
+            platformStale: boolean;
+        };
     };
 };
 
@@ -168495,6 +168706,16 @@ export type ListTrackingGoalsResponses = {
             nextCursor: string | null;
             hasMore: boolean;
         };
+        meta: {
+            /**
+             * When Zernio read and stored the list, null when it could not store it. A stored list is reused up to 10 minutes and dropped after every write to it through Zernio.
+             */
+            cachedAt: string | null;
+            /**
+             * True when Google refused the read for its quota or rate limit and the last stored list is answered instead.
+             */
+            platformStale: boolean;
+        };
     };
 };
 
@@ -168771,6 +168992,16 @@ export type ListTrackingCustomGoalsResponses = {
              */
             nextCursor: string | null;
             hasMore: boolean;
+        };
+        meta: {
+            /**
+             * When Zernio read and stored the list, null when it could not store it. A stored list is reused up to 10 minutes and dropped after every write to it through Zernio.
+             */
+            cachedAt: string | null;
+            /**
+             * True when Google refused the read for its quota or rate limit and the last stored list is answered instead.
+             */
+            platformStale: boolean;
         };
     };
 };
