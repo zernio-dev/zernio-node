@@ -1431,8 +1431,8 @@ export function createNamespaces(transport: Transport<OperationId>) {
       createWebhookRedelivery: (options: OperationInput<T.CreateWebhookRedeliveryData>) => transport.send<T.CreateWebhookRedeliveryResponse>('createWebhookRedelivery', options),
     },
     logs: {
-      listLogs: (options: OperationInput<T.ListLogsData>) => transport.send<T.ListLogsResponse>('listLogs', options),
-      listLogsAll: (options: OperationInput<T.ListLogsData>) => transport.paginate<T.ListLogsResponse>('listLogs', options),
+      listLogs: (options?: OperationInput<T.ListLogsData>) => transport.send<T.ListLogsResponse>('listLogs', options),
+      listLogsAll: (options?: OperationInput<T.ListLogsData>) => transport.paginate<T.ListLogsResponse>('listLogs', options),
       listPostLogs: (options: OperationInput<T.ListPostLogsData>) => transport.send<T.ListPostLogsResponse>('listPostLogs', options),
       listPostLogsAll: (options: OperationInput<T.ListPostLogsData>) => transport.paginate<T.ListPostLogsResponse>('listPostLogs', options),
       createLogExport: (options: OperationInput<T.CreateLogExportData>) => transport.send<T.CreateLogExportResponse>('createLogExport', options),

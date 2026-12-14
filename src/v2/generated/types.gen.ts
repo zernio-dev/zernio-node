@@ -7854,7 +7854,7 @@ export type LeadReceivedWebhook = {
         legId?: string;
     };
     /**
-     * True when the lead was too large to send: `data.object` holds only `id`, `type`, `accountId` and `formId`, and `GET /v2/leads` (or `GET /v2/lead-forms/{formId}/leads` with `accountId` when `formId` is set) lists it.
+     * True when the lead was too large to send: `data.object` holds only `id`, `type`, `accountId` and `formId`, and `GET /v2/leads` (filtered by `accountId`, and by `formId` when it is set) lists it.
      */
     dataTruncated?: true;
 };
@@ -10511,6 +10511,12 @@ export type CampaignListItem = {
         costPerFollow: number | null;
     }>;
     /**
+     * With include=results: the uploaded results over the range and every formula they allow, by metric key (labels in resultMetrics).
+     */
+    results?: {
+        [key: string]: number;
+    };
+    /**
      * With include=adSets or include=ads.
      */
     adSets?: Array<{
@@ -10752,6 +10758,12 @@ export type CampaignListItem = {
              */
             costPerFollow: number | null;
         }>;
+        /**
+         * With include=results, Apple Ads only: the ad group's RevenueCat revenue (`revenue`) and every formula it allows (`zernio_roas` among them), by metric key.
+         */
+        results?: {
+            [key: string]: number;
+        };
         /**
          * With include=ads: up to 100 ads per ad set, highest spend first.
          */
@@ -11408,7 +11420,9 @@ export type CampaignListItem = {
              * spend divided by follows, to 4 decimals like costPerAction. null without follows.
              */
             costPerFollow: number | null;
-        }> | Array<{
+        }> | {
+            [key: string]: number;
+        } | Array<{
             id: string;
             name: string;
             platform: string;
@@ -12060,7 +12074,9 @@ export type CampaignListItem = {
          * spend divided by follows, to 4 decimals like costPerAction. null without follows.
          */
         costPerFollow: number | null;
-    }> | Array<{
+    }> | {
+        [key: string]: number;
+    } | Array<{
         /**
          * The Zernio ad set id that GET /ad-sets/{adSetId} takes. Null when Zernio stores the ads of this ad set but no ad set row for them.
          */
@@ -12299,6 +12315,12 @@ export type CampaignListItem = {
              */
             costPerFollow: number | null;
         }>;
+        /**
+         * With include=results, Apple Ads only: the ad group's RevenueCat revenue (`revenue`) and every formula it allows (`zernio_roas` among them), by metric key.
+         */
+        results?: {
+            [key: string]: number;
+        };
         /**
          * With include=ads: up to 100 ads per ad set, highest spend first.
          */
@@ -12955,7 +12977,9 @@ export type CampaignListItem = {
              * spend divided by follows, to 4 decimals like costPerAction. null without follows.
              */
             costPerFollow: number | null;
-        }> | Array<{
+        }> | {
+            [key: string]: number;
+        } | Array<{
             id: string;
             name: string;
             platform: string;
@@ -83827,6 +83851,9 @@ export type ListLeadsData = {
          * Comma-separated connection ids.
          */
         accountIds?: string;
+        /**
+         * The lead form. It is read live from Meta, when Zernio has none of its leads stored in the requested window or its owner keeps no lead content, only when all of these hold: formId is a numeric Meta form id, accountId is a Facebook or Meta Ads connection, no status, campaignId or q is sent, and platform is absent or meta. Any other query reads stored leads only.
+         */
         formId?: string;
         /**
          * Comma-separated lead statuses. A page examines at most 2,000 stored leads, so with this filter it can hold fewer than limit, or none: keep following nextCursor.
@@ -83886,13 +83913,19 @@ export type ListLeadsErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `ads_addon_required`, `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `ads_addon_required`, `feature_not_available`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `account_not_found`, `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `platform_api_error`.
+     * Error codes: `account_disconnected`, `account_parked`, `ads_connection_required`, `ambiguous_account`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -83947,7 +83980,7 @@ export type ListLeadsResponses = {
         };
         meta: {
             /**
-             * stored: read from Zernio. live: read from the platform, for a LinkedIn connection, a form with nothing stored yet, or an owner who keeps no lead content.
+             * stored: read from Zernio. live: read from the platform, for a LinkedIn connection, or for a Meta form read with formId and accountId that has nothing stored in the requested window or whose owner keeps no lead content.
              */
             source: 'stored' | 'live';
             /**
@@ -84414,7 +84447,7 @@ export type ListFormLeadsResponses = {
         };
         meta: {
             /**
-             * stored: read from Zernio. live: read from the platform, for a LinkedIn connection, a form with nothing stored yet, or an owner who keeps no lead content.
+             * stored: read from Zernio. live: read from the platform, for a LinkedIn connection, or for a Meta form read with formId and accountId that has nothing stored in the requested window or whose owner keeps no lead content.
              */
             source: 'stored' | 'live';
             /**
@@ -150709,7 +150742,7 @@ export type GetWebhookDeliveryBreakdownResponse = GetWebhookDeliveryBreakdownRes
 export type ListLogsData = {
     body?: never;
     path?: never;
-    query: {
+    query?: {
         /**
          * Rows per page, 1 to 100. Defaults to 50.
          */
@@ -150719,7 +150752,7 @@ export type ListLogsData = {
          */
         cursor?: string;
         /**
-         * Defaults to 24 hours before toDate.
+         * Defaults to 24 hours before toDate. With postId, defaults to the post's creation, at most 90 days ago.
          */
         fromDate?: string;
         /**
@@ -150727,9 +150760,9 @@ export type ListLogsData = {
          */
         toDate?: string;
         /**
-         * One or more of publishing, connections, messaging, workflow_event, api_request, automation, comma separated.
+         * One or more of publishing, connections, messaging, workflow_event, api_request, automation, comma separated. Required without postId; with postId, defaults to publishing.
          */
-        type: string;
+        type?: string;
         /**
          * One or more statuses, comma separated.
          */
@@ -150756,6 +150789,9 @@ export type ListLogsData = {
          */
         route?: string;
         includeReadReceipts?: boolean;
+        /**
+         * The post the logs are about. A post the key cannot reach answers 404 post_not_found.
+         */
         postId?: string;
         requestId?: string;
         eventType?: string;
@@ -150793,7 +150829,7 @@ export type ListLogsErrors = {
     /**
      * Not found: the resource does not exist, or the caller cannot see it.
      *
-     * Error codes: `platform_api_error`, `profile_not_found`.
+     * Error codes: `platform_api_error`, `post_not_found`, `profile_not_found`.
      */
     404: _Error;
     /**
@@ -150912,7 +150948,7 @@ export type ListPostLogsErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -150936,9 +150972,15 @@ export type ListPostLogsErrors = {
     /**
      * Not found: the resource does not exist, or the caller cannot see it.
      *
-     * Error codes: `platform_api_error`, `post_not_found`.
+     * Error codes: `platform_api_error`, `post_not_found`, `profile_not_found`.
      */
     404: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `platform_api_error`, `query_too_large`.
+     */
+    422: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
