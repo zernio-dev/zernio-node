@@ -164921,6 +164921,18 @@ export type ListConversionsResponses = {
             sentAt: string;
             valueSent: number | null;
             currencySent: string | null;
+            /**
+             * Events sent as WhatsApp conversations only: whether the event carried the click id of a click-to-WhatsApp ad. Null on sends made before Zernio stored it and on every other event.
+             */
+            hasClickId: boolean | null;
+            /**
+             * Events sent as WhatsApp conversations only: the conversation Zernio matched the event to, never an id the caller put in messaging. Null without one, on sends made before Zernio stored it and on every other event.
+             */
+            conversationId: string | null;
+            /**
+             * Events sent as WhatsApp conversations only: Meta's trace id of the request that carried this event, to quote to Meta support. Null when the event was refused or dropped before reaching Meta, when Meta gave none, on sends made before Zernio stored it and on every other event.
+             */
+            traceId: string | null;
         }>;
         pagination: {
             /**
