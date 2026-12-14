@@ -763,6 +763,8 @@ export function createNamespaces(transport: Transport<OperationId>) {
       getInboxMetricsAll: (options?: OperationInput<T.GetInboxMetricsData>) => transport.paginate<T.GetInboxMetricsResponse>('getInboxMetrics', options),
       queryGoogleAnalytics: (options: OperationInput<T.QueryGoogleAnalyticsData>) => transport.send<T.QueryGoogleAnalyticsResponse>('queryGoogleAnalytics', options),
       queryGoogleAnalyticsAll: (options: OperationInput<T.QueryGoogleAnalyticsData>) => transport.paginate<T.QueryGoogleAnalyticsResponse>('queryGoogleAnalytics', options),
+      querySearchConsole: (options: OperationInput<T.QuerySearchConsoleData>) => transport.send<T.QuerySearchConsoleResponse>('querySearchConsole', options),
+      querySearchConsoleAll: (options: OperationInput<T.QuerySearchConsoleData>) => transport.paginate<T.QuerySearchConsoleResponse>('querySearchConsole', options),
       getGoogleAnalyticsMetadata: (options: OperationInput<T.GetGoogleAnalyticsMetadataData>) => transport.send<T.GetGoogleAnalyticsMetadataResponse>('getGoogleAnalyticsMetadata', options),
       listSearchConsoleSitemaps: (options: OperationInput<T.ListSearchConsoleSitemapsData>) => transport.send<T.ListSearchConsoleSitemapsResponse>('listSearchConsoleSitemaps', options),
       createSearchConsoleUrlInspection: (options: OperationInput<T.CreateSearchConsoleUrlInspectionData>) => transport.send<T.CreateSearchConsoleUrlInspectionResponse>('createSearchConsoleUrlInspection', options),
