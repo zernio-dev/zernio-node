@@ -42999,6 +42999,10 @@ export type CreateConnectionData = {
          * With fromAccountId: the googleAccountId the destination list gave the location. Without it every Google account of the login is searched.
          */
         googleAccountId?: string;
+        /**
+         * Google Business login only: true lets a Google account with no Business Profile location finish. The connection then reads awaiting_selection with options empty, and POST /v2/connections/{connectionId}/complete with optionIds empty connects the account with no location; with hostedSelection, the Zernio picker offers it. Give the account a location before using the location endpoints: POST /v2/accounts/{accountId}/destinations creates one. Without it, such a login ends with no_google_locations. Defaults to false. Not accepted with fromAccountId.
+         */
+        allowNoLocation?: boolean;
     } | {
         platform: 'facebook';
         profileId: string;
@@ -43161,6 +43165,10 @@ export type CreateConnectionData = {
          * With fromOrgConnectionId: the account's display name. Defaults to the name the organization has for the mailbox.
          */
         name?: string;
+        /**
+         * Google and Microsoft only: the address to fill in on the sign-in page. The user can still sign in with another one. Not accepted with fromOrgConnectionId.
+         */
+        loginHint?: string;
     } | {
         platform: 'whatsapp';
         profileId: string;
@@ -44329,9 +44337,13 @@ export type GetConnectionResponse = GetConnectionResponses[keyof GetConnectionRe
 export type CompleteConnectionData = {
     body: {
         /**
-         * The ids of the options to connect, from `options` of the connection. One account is connected per option.
+         * The ids of the options to connect, from `options` of the connection. One account is connected per option. Send at least one, except on a Google Business connection opened with allowNoLocation whose `options` came back empty: an empty array there connects the Google account with no location.
          */
         optionIds: Array<string>;
+        /**
+         * With an empty optionIds: the Google account to connect without a location ("accounts/123"), one the sign-in reaches. Left out, the personal account of the sign-in, or its first one. Ignored when optionIds picks a location.
+         */
+        googleAccountId?: string;
     };
     path: {
         connectionId: string;
