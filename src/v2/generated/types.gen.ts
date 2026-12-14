@@ -3390,13 +3390,17 @@ export type AccountPost = {
     reactionCount?: number | null;
     shareCount?: number | null;
     platform: string;
+    /**
+     * Reddit only: needed to read the comments.
+     */
+    subreddit?: string | null;
     title?: string | null;
     description?: string | null;
     link?: string | null;
     boardId?: string | null;
     boardOwnerUsername?: string | null;
     isOwner?: boolean | null;
-    [key: string]: unknown | string | (string | null) | (string | null) | (string | null) | (string | null) | (number | null) | (number | null) | (number | null) | (number | null) | (string | null) | (string | null) | (string | null) | (string | null) | (string | null) | (boolean | null) | undefined;
+    [key: string]: unknown | string | (string | null) | (string | null) | (string | null) | (string | null) | (number | null) | (number | null) | (number | null) | (number | null) | (string | null) | (string | null) | (string | null) | (string | null) | (string | null) | (string | null) | (boolean | null) | undefined;
 };
 
 export type ExternalPost = {
@@ -4578,6 +4582,8 @@ export type AccountDestination = ({
 } & DestinationMember) | ({
     kind?: 'playlist';
 } & DestinationPlaylist) | ({
+    kind?: 'subreddit';
+} & DestinationSubreddit) | ({
     kind?: 'channel';
 } & DestinationChannel);
 
@@ -4684,6 +4690,49 @@ export type DestinationPlaylist = {
     privacy: string;
     itemCount: number;
     thumbnailUrl: string | null;
+};
+
+/**
+ * A subreddit. Its id is its name.
+ */
+export type DestinationSubreddit = {
+    id: string;
+    name: string;
+    /**
+     * Where a post goes when it names no destination; on Meta Ads, the Page ads run as when they name none. Always false on YouTube and on a Meta Ads connection made with classic Facebook Login, which have no default.
+     */
+    isDefault: boolean;
+    kind: 'subreddit';
+    /**
+     * Null when the subreddit was named with id and is not one the account subscribes to.
+     */
+    title: string | null;
+    url: string | null;
+    over18: boolean | null;
+    /**
+     * With id and include=rules.
+     */
+    rules?: Array<{
+        kind: string;
+        shortName: string;
+        description: string;
+        violationReason: string;
+        createdUtc: number;
+        priority: number;
+    }>;
+    /**
+     * With id and include=rules: the rules of the whole site.
+     */
+    siteRules?: Array<string>;
+    /**
+     * With id and include=flairs: the post flairs the account can pick.
+     */
+    flairs?: Array<{
+        id: string;
+        text: string | null;
+        textColor: string | null;
+        backgroundColor: string | null;
+    }>;
 };
 
 /**
@@ -18303,6 +18352,7 @@ export type CommentedPost = {
     picture: string | null;
     commentCount: number;
     likeCount: number;
+    subreddit?: string;
     cid?: string;
     isAd?: boolean;
     adId?: string;
@@ -26005,6 +26055,69 @@ export type PinterestPlatformOptions = {
     isAiGenerated?: boolean;
 };
 
+export type RedditDestination = {
+    platform: 'reddit';
+    accountId: string;
+    customContent?: string;
+    customMedia?: Array<MediaItem>;
+    scheduledFor?: DestinationScheduledFor;
+    platformOptions?: RedditPlatformOptions;
+};
+
+/**
+ * Options for a destination with platform "reddit". A post is a link, a native video or text, chosen from url, the media and forceSelf.
+ */
+export type RedditPlatformOptions = {
+    /**
+     * Subreddit name, without r/. Without it, the default subreddit of the account is used.
+     */
+    subreddit?: string;
+    /**
+     * Post title, cut to 300 characters. Defaults to the first line of the title or content of the post.
+     */
+    title?: string;
+    /**
+     * Creates a link post to this URL, unless forceSelf is true.
+     */
+    url?: string;
+    /**
+     * Creates a text post and skips media uploads, even when media is provided.
+     */
+    forceSelf?: boolean;
+    /**
+     * Flair of the post. Some subreddits require one.
+     */
+    flairId?: string;
+    /**
+     * Custom flair text, for subreddits that allow it. Ignored when flairId is set.
+     */
+    flairText?: string;
+    /**
+     * Marks the post as NSFW.
+     */
+    nsfw?: boolean;
+    /**
+     * Marks the post as a spoiler, if the subreddit allows spoiler tags.
+     */
+    spoiler?: boolean;
+    /**
+     * Set false to stop inbox notifications for comments on this post. Defaults to true.
+     */
+    sendReplies?: boolean;
+    /**
+     * Uploads a video to Reddit so it plays in Reddit's player. Defaults to true. Set false to publish an external link. With body text, a failed upload fails the post instead of falling back to a link.
+     */
+    nativeVideo?: boolean;
+    /**
+     * Submits a native video as a silent looping clip.
+     */
+    videoGif?: boolean;
+    /**
+     * Poster image of a native video. Defaults to the first frame.
+     */
+    thumbnailUrl?: string;
+};
+
 export type BlueskyDestination = {
     platform: 'bluesky';
     accountId: string;
@@ -29523,60 +29636,6 @@ export type RedditPostLeg = {
     } | null;
     platform: 'reddit';
     platformOptions?: RedditPlatformOptions;
-};
-
-/**
- * Options for a destination with platform "reddit". A post is a link, a native video or text, chosen from url, the media and forceSelf.
- */
-export type RedditPlatformOptions = {
-    /**
-     * Subreddit name, without r/. Without it, the default subreddit of the account is used.
-     */
-    subreddit?: string;
-    /**
-     * Post title, cut to 300 characters. Defaults to the first line of the title or content of the post.
-     */
-    title?: string;
-    /**
-     * Creates a link post to this URL, unless forceSelf is true.
-     */
-    url?: string;
-    /**
-     * Creates a text post and skips media uploads, even when media is provided.
-     */
-    forceSelf?: boolean;
-    /**
-     * Flair of the post. Some subreddits require one.
-     */
-    flairId?: string;
-    /**
-     * Custom flair text, for subreddits that allow it. Ignored when flairId is set.
-     */
-    flairText?: string;
-    /**
-     * Marks the post as NSFW.
-     */
-    nsfw?: boolean;
-    /**
-     * Marks the post as a spoiler, if the subreddit allows spoiler tags.
-     */
-    spoiler?: boolean;
-    /**
-     * Set false to stop inbox notifications for comments on this post. Defaults to true.
-     */
-    sendReplies?: boolean;
-    /**
-     * Uploads a video to Reddit so it plays in Reddit's player. Defaults to true. Set false to publish an external link. With body text, a failed upload fails the post instead of falling back to a link.
-     */
-    nativeVideo?: boolean;
-    /**
-     * Submits a native video as a silent looping clip.
-     */
-    videoGif?: boolean;
-    /**
-     * Poster image of a native video. Defaults to the first frame.
-     */
-    thumbnailUrl?: string;
 };
 
 export type BlueskyPostLeg = {
@@ -39185,7 +39244,7 @@ export type ListConnectionOrganizationUsersResponse = ListConnectionOrganization
 
 export type CreateConnectionData = {
     /**
-     * The platform and what it needs: a site URL, username and Application Password for WordPress, a site token for Webflow, a store domain and Admin API access token for Shopify (or its store domain and a redirectUrl to open the Shopify login), an API key for OpenAI Ads and Whop Ads (which need ads access), a handle and app password for Bluesky, a token, WABA id and phone number id for WhatsApp, and the keys each conversion destination asks for (Awin, Klaviyo, Impact, Attentive, Snapchat Ads, The Trade Desk, Outbrain, Criteo, Taboola, AppLovin; ads access required), a Conversions API token and connection ID for Spotify Ads (spotifyads, ads access required), an account ID and Conversion API token for Quora Ads (quoraads, ads access required), a pixel ID and Conversions API access token for Nextdoor Ads (nextdoorads, ads access required), an Advertisable EID, Pixel EID and Server Access Token for AdRoll (adrollads, ads access required), a partner ID and API token for a Trade Desk partner (tradedeskdsp, ads access required), a url and signingSecret (and optional headers) for a webhook blog (webhook: Zernio POSTs each article there once due; a test article is sent first and must answer 2xx), an API key for Paddle, a site and API key for Chargebee, a Channel ID and secret for LINE, an App ID and secret for WeChat, the chat id of a Telegram channel or group where the Zernio bot is an admin. Each of those connects at once. Instagram, TikTok, YouTube, X, Threads, Google, Microsoft, Google Business, LinkedIn, Facebook, Snapchat, Pinterest, Slack, Discord, WhatsApp, Google Analytics, Search Console, Campaign Manager 360, Tag Manager, Amazon Ads (with region and access), HubSpot, Stripe, Wix, WordPress.com, Webflow (by login: WordPress and Webflow also take their pasted credentials), Salesforce (with environment) and LeadConnector (gohighlevel) take a redirectUrl and answer awaiting_authorization with the authUrl to send the user to; GET /v2/connections/{connectionId} reads how it ended. A LeadConnector agency install ends connected with no accountIds: its locations connect after the response, each sending an account.connected webhook. A Google Business, LinkedIn, Facebook, Snapchat, Pinterest, WhatsApp, Google Analytics, Search Console or Campaign Manager 360 login that can reach several accounts, numbers, properties, sites or profiles, and every Slack or Discord install, ends awaiting_selection, with its options, and POST /v2/connections/{connectionId}/complete connects the ones picked. An Instagram connection with loginMethod facebook_login opens the Facebook login instead and ends awaiting_selection with the Instagram professional accounts linked to its Pages. An email connection answers awaiting_authorization with the authUrl of a Zernio page where the user enters any mailbox: Gmail and Microsoft addresses go on to their sign-in, every other address to IMAP with the provider's app password steps. A Google or Microsoft connection with fromOrgConnectionId and email adds a mailbox of an active organization connection (see /v2/connections/organizations) at once, with no login. A Slack connection with fromAccountId reuses the workspace install of that Slack account, with no redirect, and answers awaiting_selection with the channels the bot can post in. WhatsApp also connects at once from the code Meta's JavaScript SDK hands back after Embedded Signup (see GET /v2/connections/whatsapp/sdk-config), though Meta's FB.login only opens Embedded Signup on domains allowlisted on Zernio's Meta app (zernio.com) and Zernio does not allowlist third-party domains. External integrators should use a WhatsApp login with signup hosted instead: it answers awaiting_authorization with the authUrl of a Zernio page on zernio.com that runs Meta's Embedded Signup popup itself, skinned with brandName, primaryColor and language, returning to any production or dev redirectUrl with no domain allowlisting and connecting the number picked in Meta's popup with no number picker; onboarding picks the coexistence or the standard screen on either login. WeChat with loginMethod qr_code takes a redirectUrl and answers awaiting_authorization with the authUrl of a Zernio page that opens the WeChat QR code authorization (open only to some accounts for now; the others get 403 platform_not_available_yet). A Google Business location that a Google login of the team already manages connects at once, with no redirect, from fromAccountId and locationId. A Facebook Page that a Facebook login of the team already manages connects the same way, as its own account, from fromAccountId and pageId, and the source account keeps its own Page. Meta Ads (metaads), LinkedIn Ads (linkedinads) and Pinterest Ads (pinterestads) connect at once from the login of the profile's Facebook or Instagram, LinkedIn or Pinterest account (ads access required), reusing the profile's ads account when it has one; when that login cannot reach ads the answer is 409 reconnect_required, naming the account to reconnect through this same operation. Pinterest Ads with a redirectUrl opens a Pinterest login when the Pinterest account it would use is missing, inactive, needs reconnecting or is read-only (ads_read), answering awaiting_authorization with the authUrl. Without redirectUrl, a missing or inactive account, or one that needs reconnecting, answers 409 reconnect_required. A new ads connection over a read-only account is read-only. An accountId that is not a Pinterest account on the profile answers 404 account_not_found. accountId wins when reconnectAccountId is sent too. reconnectAccountId holds the login to the Pinterest account behind that ads account, when that account is still on the profile. An active account with no stored token that does not need reconnecting answers 409 reconnect_required, with or without redirectUrl. TikTok Ads (tiktokads), X Ads (xads, with the accountId of the X account), Meta Ads with loginMode business, Google Ads (googleads), Reddit Ads (redditads), Microsoft Ads (microsoftads, with identityProvider) and Snapchat Ads (snapchatads, which also connects at once with its accessToken and pixelId) take a redirectUrl and answer awaiting_authorization with the authUrl (ads access required). A successful login makes the connection connected, with no selection step.
+     * The platform and what it needs: a site URL, username and Application Password for WordPress, a site token for Webflow, a store domain and Admin API access token for Shopify (or its store domain and a redirectUrl to open the Shopify login), an API key for OpenAI Ads and Whop Ads (which need ads access), a handle and app password for Bluesky, a token, WABA id and phone number id for WhatsApp, and the keys each conversion destination asks for (Awin, Klaviyo, Impact, Attentive, Snapchat Ads, The Trade Desk, Outbrain, Criteo, Taboola, AppLovin; ads access required), a Conversions API token and connection ID for Spotify Ads (spotifyads, ads access required), an account ID and Conversion API token for Quora Ads (quoraads, ads access required), a pixel ID and Conversions API access token for Nextdoor Ads (nextdoorads, ads access required), an Advertisable EID, Pixel EID and Server Access Token for AdRoll (adrollads, ads access required), a partner ID and API token for a Trade Desk partner (tradedeskdsp, ads access required), a url and signingSecret (and optional headers) for a webhook blog (webhook: Zernio POSTs each article there once due; a test article is sent first and must answer 2xx), an API key for Paddle, a site and API key for Chargebee, a Channel ID and secret for LINE, an App ID and secret for WeChat, the chat id of a Telegram channel or group where the Zernio bot is an admin. Each of those connects at once. Instagram, TikTok, YouTube, X, Threads, Reddit (with the oauthAppId of your own Reddit app), Google, Microsoft, Google Business, LinkedIn, Facebook, Snapchat, Pinterest, Slack, Discord, WhatsApp, Google Analytics, Search Console, Campaign Manager 360, Tag Manager, Amazon Ads (with region and access), HubSpot, Stripe, Wix, WordPress.com, Webflow (by login: WordPress and Webflow also take their pasted credentials), Salesforce (with environment) and LeadConnector (gohighlevel) take a redirectUrl and answer awaiting_authorization with the authUrl to send the user to; GET /v2/connections/{connectionId} reads how it ended. A LeadConnector agency install ends connected with no accountIds: its locations connect after the response, each sending an account.connected webhook. A Google Business, LinkedIn, Facebook, Snapchat, Pinterest, WhatsApp, Google Analytics, Search Console or Campaign Manager 360 login that can reach several accounts, numbers, properties, sites or profiles, and every Slack or Discord install, ends awaiting_selection, with its options, and POST /v2/connections/{connectionId}/complete connects the ones picked. An Instagram connection with loginMethod facebook_login opens the Facebook login instead and ends awaiting_selection with the Instagram professional accounts linked to its Pages. An email connection answers awaiting_authorization with the authUrl of a Zernio page where the user enters any mailbox: Gmail and Microsoft addresses go on to their sign-in, every other address to IMAP with the provider's app password steps. A Google or Microsoft connection with fromOrgConnectionId and email adds a mailbox of an active organization connection (see /v2/connections/organizations) at once, with no login. A Slack connection with fromAccountId reuses the workspace install of that Slack account, with no redirect, and answers awaiting_selection with the channels the bot can post in. WhatsApp also connects at once from the code Meta's JavaScript SDK hands back after Embedded Signup (see GET /v2/connections/whatsapp/sdk-config), though Meta's FB.login only opens Embedded Signup on domains allowlisted on Zernio's Meta app (zernio.com) and Zernio does not allowlist third-party domains. External integrators should use a WhatsApp login with signup hosted instead: it answers awaiting_authorization with the authUrl of a Zernio page on zernio.com that runs Meta's Embedded Signup popup itself, skinned with brandName, primaryColor and language, returning to any production or dev redirectUrl with no domain allowlisting and connecting the number picked in Meta's popup with no number picker; onboarding picks the coexistence or the standard screen on either login. WeChat with loginMethod qr_code takes a redirectUrl and answers awaiting_authorization with the authUrl of a Zernio page that opens the WeChat QR code authorization (open only to some accounts for now; the others get 403 platform_not_available_yet). A Google Business location that a Google login of the team already manages connects at once, with no redirect, from fromAccountId and locationId. A Facebook Page that a Facebook login of the team already manages connects the same way, as its own account, from fromAccountId and pageId, and the source account keeps its own Page. Meta Ads (metaads), LinkedIn Ads (linkedinads) and Pinterest Ads (pinterestads) connect at once from the login of the profile's Facebook or Instagram, LinkedIn or Pinterest account (ads access required), reusing the profile's ads account when it has one; when that login cannot reach ads the answer is 409 reconnect_required, naming the account to reconnect through this same operation. Pinterest Ads with a redirectUrl opens a Pinterest login when the Pinterest account it would use is missing, inactive, needs reconnecting or is read-only (ads_read), answering awaiting_authorization with the authUrl. Without redirectUrl, a missing or inactive account, or one that needs reconnecting, answers 409 reconnect_required. A new ads connection over a read-only account is read-only. An accountId that is not a Pinterest account on the profile answers 404 account_not_found. accountId wins when reconnectAccountId is sent too. reconnectAccountId holds the login to the Pinterest account behind that ads account, when that account is still on the profile. An active account with no stored token that does not need reconnecting answers 409 reconnect_required, with or without redirectUrl. TikTok Ads (tiktokads), X Ads (xads, with the accountId of the X account), Meta Ads with loginMode business, Google Ads (googleads), Reddit Ads (redditads), Microsoft Ads (microsoftads, with identityProvider) and Snapchat Ads (snapchatads, which also connects at once with its accessToken and pixelId) take a redirectUrl and answer awaiting_authorization with the authUrl (ads access required). A successful login makes the connection connected, with no selection step.
      */
     body: {
         platform: 'openaiads';
@@ -39359,7 +39418,7 @@ export type CreateConnectionData = {
         apiKey: string;
         name?: string;
     } | {
-        platform: 'tiktok' | 'youtube' | 'twitter' | 'threads' | 'linkedin' | 'snapchat' | 'pinterest';
+        platform: 'tiktok' | 'youtube' | 'twitter' | 'threads' | 'reddit' | 'linkedin' | 'snapchat' | 'pinterest';
         profileId: string;
         reconnectAccountId?: string;
         /**
@@ -42167,7 +42226,7 @@ export type CreateExternalPostsSyncErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `platform_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -42536,7 +42595,7 @@ export type UnparkAccountsErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `platform_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -46514,7 +46573,7 @@ export type CreateAccountDestinationValidationErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `temporarily_unavailable`.
+     * Error codes: `platform_disabled`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -46560,6 +46619,14 @@ export type ListAccountDestinationsData = {
          * Facebook, Meta Ads and LinkedIn answer a stored list; true reads it again from the platform and stores it, at most once a minute.
          */
         refresh?: boolean;
+        /**
+         * Reddit: answer this one subreddit, by name, subscribed or not. Takes no cursor.
+         */
+        id?: string;
+        /**
+         * Reddit, with id: rules, flairs, or both.
+         */
+        include?: string;
     };
     url: '/accounts/{accountId}/destinations';
 };
@@ -46616,7 +46683,7 @@ export type ListAccountDestinationsErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `oauth_apps_unavailable`, `temporarily_unavailable`.
+     * Error codes: `oauth_apps_unavailable`, `platform_disabled`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -46760,7 +46827,7 @@ export type CreateAccountDestinationErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `oauth_apps_unavailable`, `temporarily_unavailable`.
+     * Error codes: `oauth_apps_unavailable`, `platform_disabled`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -46787,7 +46854,7 @@ export type CreateAccountDestinationResponse = CreateAccountDestinationResponses
 export type UpdateDefaultAccountDestinationData = {
     body: {
         /**
-         * A destination id from the list. On LinkedIn, personal posts as the member. Facebook, Google Business, LinkedIn and Discord accounts take the new destination as their identity (name, picture, platform id); Pinterest keeps it as the fallback of posts that name none. A Meta Ads connection made with business login takes the Page as its name, and its ads run as that Page when they name none. YouTube has no default.
+         * A destination id from the list. On LinkedIn, personal posts as the member. Facebook, Google Business, LinkedIn and Discord accounts take the new destination as their identity (name, picture, platform id); Pinterest and Reddit keep it as the fallback of posts that name none. A Meta Ads connection made with business login takes the Page as its name, and its ads run as that Page when they name none. YouTube has no default.
          */
         id: string;
         /**
@@ -46854,7 +46921,7 @@ export type UpdateDefaultAccountDestinationErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `oauth_apps_unavailable`, `temporarily_unavailable`.
+     * Error codes: `oauth_apps_unavailable`, `platform_disabled`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -93836,7 +93903,7 @@ export type CreatePostWindowErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `platform_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -121073,6 +121140,10 @@ export type ListPostCommentsData = {
          * Lists the replies of this comment (its id or its platformCommentId), answered in parentComment.
          */
         parentCommentId?: string;
+        /**
+         * Reddit only.
+         */
+        subreddit?: string;
     };
     url: '/comments';
 };
@@ -121661,7 +121732,7 @@ export type UpdateCommentData = {
          */
         hidden?: boolean;
         /**
-         * Facebook, Instagram, X, Bluesky, LinkedIn and TikTok.
+         * Facebook, Instagram, X, Bluesky, LinkedIn, Reddit and TikTok.
          */
         liked?: boolean;
         /**
@@ -121688,6 +121759,10 @@ export type UpdateCommentData = {
          * YouTube, with moderationStatus: rejected.
          */
         banAuthor?: boolean;
+        /**
+         * Reddit: the new text of the comment.
+         */
+        text?: string;
     };
     path: {
         /**
@@ -133071,7 +133146,7 @@ export type CreateBroadcastErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_billing_address`, `invalid_field_value`, `invalid_json_body`, `invalid_resource_state`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_billing_address`, `invalid_field_value`, `invalid_json_body`, `invalid_resource_state`, `missing_required_field`, `platform_api_error`, `platform_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -133461,7 +133536,7 @@ export type ScheduleBroadcastErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `platform_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -133634,7 +133709,7 @@ export type SendBroadcastErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_billing_address`, `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_billing_address`, `invalid_field_value`, `missing_required_field`, `platform_api_error`, `platform_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -154113,6 +154188,8 @@ export type CreatePostData = {
         } & ThreadsDestination) | ({
             platform?: 'pinterest';
         } & PinterestDestination) | ({
+            platform?: 'reddit';
+        } & RedditDestination) | ({
             platform?: 'bluesky';
         } & BlueskyDestination) | ({
             platform?: 'googlebusiness';
@@ -154166,7 +154243,7 @@ export type CreatePostErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `account_notification_only`, `invalid_field_value`, `invalid_json_body`, `linkedin_mentions_invalid`, `linkedin_mentions_limit_exceeded`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `account_notification_only`, `invalid_field_value`, `invalid_json_body`, `linkedin_mentions_invalid`, `linkedin_mentions_limit_exceeded`, `missing_required_field`, `platform_api_error`, `platform_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -154288,6 +154365,8 @@ export type ValidatePostData = {
         } & ThreadsDestination) | ({
             platform?: 'pinterest';
         } & PinterestDestination) | ({
+            platform?: 'reddit';
+        } & RedditDestination) | ({
             platform?: 'bluesky';
         } & BlueskyDestination) | ({
             platform?: 'googlebusiness';
@@ -154622,6 +154701,8 @@ export type UpdatePostData = {
         } & ThreadsDestination) | ({
             platform?: 'pinterest';
         } & PinterestDestination) | ({
+            platform?: 'reddit';
+        } & RedditDestination) | ({
             platform?: 'bluesky';
         } & BlueskyDestination) | ({
             platform?: 'googlebusiness';
@@ -154873,7 +154954,7 @@ export type CreatePostEditErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `platform_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -155232,7 +155313,7 @@ export type CreatePostReviewErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `platform_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -155326,7 +155407,7 @@ export type CreatePostRetryErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `account_notification_only`, `invalid_field_value`, `invalid_json_body`, `invalid_resource_state`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `account_notification_only`, `invalid_field_value`, `invalid_json_body`, `invalid_resource_state`, `missing_required_field`, `platform_api_error`, `platform_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -155406,7 +155487,7 @@ export type CreatePostRetryResponse = CreatePostRetryResponses[keyof CreatePostR
 
 export type CreatePostPlatformDeletionData = {
     body: {
-        platform: 'tiktok' | 'instagram' | 'facebook' | 'youtube' | 'linkedin' | 'twitter' | 'threads' | 'pinterest' | 'bluesky' | 'googlebusiness' | 'telegram' | 'snapchat' | 'whatsapp' | 'discord' | 'slack';
+        platform: 'tiktok' | 'instagram' | 'facebook' | 'youtube' | 'linkedin' | 'twitter' | 'threads' | 'pinterest' | 'reddit' | 'bluesky' | 'googlebusiness' | 'telegram' | 'snapchat' | 'whatsapp' | 'discord' | 'slack';
         accountId?: string;
     };
     headers: {
@@ -155423,7 +155504,7 @@ export type CreatePostPlatformDeletionErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `platform_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
