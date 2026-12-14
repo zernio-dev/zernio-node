@@ -43505,7 +43505,7 @@ export type ListAccountHealthData = {
         profileId?: string;
         platform?: string;
         /**
-         * Only with profileId. A page keeps the accounts of its slice of the list that have this status, so it can hold fewer than limit: keep following nextCursor.
+         * Only with profileId. Each page is filled with accounts of this status, reading up to 1000 accounts of the profile per request. In a larger profile a page can hold fewer than limit, or none, and still send nextCursor: keep following it until it is null.
          */
         status?: 'healthy' | 'warning' | 'error';
         /**
@@ -64160,7 +64160,9 @@ export type ListAccountLeadFormsResponses = {
      * Success
      */
     200: {
-        data: Array<unknown>;
+        data: Array<{
+            [key: string]: unknown;
+        }>;
         pagination: {
             /**
              * Send it as cursor, with the same query, to read the next page; null on the last page. To go back, send again a cursor received earlier: it reads from that point. Cursors do not expire, except where the list says so (changedSince) and where a list relays a platform cursor the platform expires.
@@ -64493,10 +64495,14 @@ export type GetLeadFormError = GetLeadFormErrors[keyof GetLeadFormErrors];
 
 export type GetLeadFormResponses = {
     /**
-     * The form as the platform returns it: Meta Graph leadgen form fields, or the LinkedIn form Zernio maps.
+     * The form as the platform returns it: Meta Graph leadgen form fields, or the leadForm as LinkedIn returns it.
      */
-    200: unknown;
+    200: {
+        [key: string]: unknown;
+    };
 };
+
+export type GetLeadFormResponse = GetLeadFormResponses[keyof GetLeadFormResponses];
 
 export type DeleteLeadFormTestLeadsData = {
     body?: never;
@@ -68223,7 +68229,9 @@ export type ListAccountCatalogsResponses = {
      */
     200: {
         businessId: string | null;
-        data: Array<unknown>;
+        data: Array<{
+            [key: string]: unknown;
+        }>;
     };
 };
 
@@ -68340,8 +68348,12 @@ export type CreateCatalogResponses = {
     /**
      * The catalog as Meta returns it, normalized.
      */
-    201: unknown;
+    201: {
+        [key: string]: unknown;
+    };
 };
+
+export type CreateCatalogResponse = CreateCatalogResponses[keyof CreateCatalogResponses];
 
 export type DeleteCatalogData = {
     body?: never;
@@ -68538,8 +68550,12 @@ export type GetCatalogResponses = {
     /**
      * The catalog as Meta returns it, normalized.
      */
-    200: unknown;
+    200: {
+        [key: string]: unknown;
+    };
 };
+
+export type GetCatalogResponse = GetCatalogResponses[keyof GetCatalogResponses];
 
 export type ListCatalogProductsData = {
     body?: never;
@@ -68649,7 +68665,9 @@ export type ListCatalogProductsResponses = {
      * Success
      */
     200: {
-        data: Array<unknown>;
+        data: Array<{
+            [key: string]: unknown;
+        }>;
         pagination: {
             /**
              * Send it as cursor, with the same query, to read the next page; null on the last page. To go back, send again a cursor received earlier: it reads from that point. Cursors do not expire, except where the list says so (changedSince) and where a list relays a platform cursor the platform expires.
@@ -68792,8 +68810,12 @@ export type CreateCatalogProductResponses = {
     /**
      * The product as Meta returns it, normalized.
      */
-    201: unknown;
+    201: {
+        [key: string]: unknown;
+    };
 };
+
+export type CreateCatalogProductResponse = CreateCatalogProductResponses[keyof CreateCatalogProductResponses];
 
 export type DeleteCatalogProductData = {
     body?: never;
@@ -68992,8 +69014,12 @@ export type GetCatalogProductResponses = {
     /**
      * The product as Meta returns it, normalized.
      */
-    200: unknown;
+    200: {
+        [key: string]: unknown;
+    };
 };
+
+export type GetCatalogProductResponse = GetCatalogProductResponses[keyof GetCatalogProductResponses];
 
 export type UpdateCatalogProductData = {
     body: {
@@ -69122,8 +69148,12 @@ export type UpdateCatalogProductResponses = {
     /**
      * The product as Meta returns it, normalized.
      */
-    200: unknown;
+    200: {
+        [key: string]: unknown;
+    };
 };
+
+export type UpdateCatalogProductResponse = UpdateCatalogProductResponses[keyof UpdateCatalogProductResponses];
 
 export type ListCatalogProductSetsData = {
     body?: never;
@@ -69221,7 +69251,9 @@ export type ListCatalogProductSetsResponses = {
      * Success
      */
     200: {
-        data: Array<unknown>;
+        data: Array<{
+            [key: string]: unknown;
+        }>;
     };
 };
 
@@ -69323,7 +69355,9 @@ export type ListCatalogFeedsResponses = {
      * Success
      */
     200: {
-        data: Array<unknown>;
+        data: Array<{
+            [key: string]: unknown;
+        }>;
     };
 };
 
@@ -69435,8 +69469,12 @@ export type CreateCatalogFeedResponses = {
     /**
      * The feed as Meta returns it, normalized.
      */
-    201: unknown;
+    201: {
+        [key: string]: unknown;
+    };
 };
+
+export type CreateCatalogFeedResponse = CreateCatalogFeedResponses[keyof CreateCatalogFeedResponses];
 
 export type GetCatalogBatchData = {
     body?: never;
@@ -69532,10 +69570,14 @@ export type GetCatalogBatchError = GetCatalogBatchErrors[keyof GetCatalogBatchEr
 
 export type GetCatalogBatchResponses = {
     /**
-     * The batch status as Meta returns it, normalized.
+     * The batch status as Meta returns it, normalized: handle, status, errorsTotalCount and errors. null when Meta returns no status for the handle.
      */
-    200: unknown;
+    200: {
+        [key: string]: unknown;
+    } | null;
 };
+
+export type GetCatalogBatchResponse = GetCatalogBatchResponses[keyof GetCatalogBatchResponses];
 
 export type CreateCatalogProductOperationsData = {
     body: {
@@ -69789,7 +69831,9 @@ export type ListCatalogFeedUploadsResponses = {
      * Success
      */
     200: {
-        data: Array<unknown>;
+        data: Array<{
+            [key: string]: unknown;
+        }>;
     };
 };
 
@@ -70106,8 +70150,12 @@ export type UpdateCatalogProductSetResponses = {
     /**
      * The product set as Meta returns it, normalized.
      */
-    200: unknown;
+    200: {
+        [key: string]: unknown;
+    };
 };
+
+export type UpdateCatalogProductSetResponse = UpdateCatalogProductSetResponses[keyof UpdateCatalogProductSetResponses];
 
 export type ListAdAccountImagesData = {
     body?: never;
