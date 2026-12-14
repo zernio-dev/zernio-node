@@ -1141,6 +1141,7 @@ export const operations = {
   createPostPin: { method: 'POST', path: '/posts/{postId}/pin' },
   deletePostPin: { method: 'DELETE', path: '/posts/{postId}/pin' },
   updatePostCommentSettings: { method: 'PATCH', path: '/posts/{postId}/comment-settings' },
+  getPostPoll: { method: 'GET', path: '/posts/{postId}/poll' },
   createPostReview: { method: 'POST', path: '/posts/{postId}/reviews' },
   createPostRetry: { method: 'POST', path: '/posts/{postId}/retries' },
   createPostPlatformDeletion: { method: 'POST', path: '/posts/{postId}/platform-deletions', idempotencyRequired: true, job: true },

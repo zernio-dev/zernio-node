@@ -18747,6 +18747,17 @@ export type InstagramPlatformData = {
      *
      */
     locationId?: string;
+    /**
+     * Output only. The poll a post created through API v2 sends under its caption. Create polls with `POST /v2/posts` and read the votes with `GET /v2/posts/{postId}/poll`.
+     */
+    readonly poll?: {
+        options: Array<(string)>;
+        extendedDuration?: boolean;
+    };
+    /**
+     * Output only. Set to true by Zernio when Instagram published the post without the poll it was sent.
+     */
+    readonly pollNotAttached?: boolean;
 };
 
 /**

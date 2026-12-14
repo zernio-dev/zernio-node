@@ -3030,14 +3030,14 @@ export type Account = {
     profilePicture: string | null;
     profileUrl: string | null;
     /**
-     * `disconnected`: the account must be reconnected. It is inactive, it is marked as needing reconnection (v1 `needsReconnection`, for example after the platform refused its token or permissions), or its token expired where expiry counts. `parked`: the owner parked it. It stays connected without billing, its history stays readable, and calls that need the platform answer 409 `account_parked` until it is unparked. `connected` otherwise. `disconnected` wins over `parked`.
+     * Follows v1 `status`. `disconnected`: Zernio holds no working connection. The account is inactive, or its token expired where expiry counts. An active account marked `needsReconnection` stays `connected` (or `parked`): read `needsReconnection` to ask the owner to reconnect it. `parked`: the owner parked it. It stays connected without billing, its history stays readable, and calls that need the platform answer 409 `account_parked` until it is unparked. `connected` otherwise. `disconnected` wins over `parked`.
      */
     status: 'connected' | 'disconnected' | 'parked';
     parkedAt: string | null;
     platformStatus: 'active' | 'restricted';
     parentAccountId: string | null;
     /**
-     * Whether Zernio holds a working connection. `status` also counts `needsReconnection` and an expired token.
+     * Whether Zernio holds a working connection. `status` also counts an expired token where expiry counts.
      */
     isActive: boolean;
     /**
@@ -3150,8 +3150,19 @@ export type AccountHealth = {
     scopeAreas: {
         [key: string]: 'granted' | 'missing' | 'not_requested';
     } | null;
+    /**
+     * False when the stored token expired on a platform where expiry counts. Tokens Zernio refreshes itself, tokens that do not expire and ads accounts on their parent account's token stay valid. `GET /accounts/{accountId}/health` answers v1 `tokenStatus.valid`, the rule of `POST /accounts/{accountId}/health-checks`. `GET /account-health` answers v1 `GET /v1/accounts/health` `tokenValid`, also false for a LinkedIn account without a refresh token. A token the platform revoked shows in `needsReconnect`.
+     */
     tokenValid: boolean;
     tokenExpiresAt: string | null;
+    /**
+     * v1 `tokenStatus.expiresIn`: the time left before the token expires, such as `3 days`, or `Never expires`, `Auto-refreshes`, `No expiry` or `Uses the parent account's token`. Null once a token that expiry counts for has expired.
+     */
+    tokenExpiresIn: string | null;
+    /**
+     * v1 `tokenStatus.needsRefresh`: the token expires within the platform's warning window (4 hours unless the platform sets its own), or already expired. False when the token does not expire or has no stored expiry.
+     */
+    tokenNeedsRefresh: boolean;
     issues: Array<string>;
     messagingRestriction: {
         code: number | null;
@@ -27115,6 +27126,19 @@ export type InstagramPlatformOptions = {
      * ID of a Facebook Page with location data, to tag the post with that location. Not on Stories.
      */
     locationId?: string;
+    /**
+     * Adds a poll under the caption, which is its question, so the post needs a caption. Feed posts, carousels and Reels, not Stories, and the account must be connected through Facebook Login. Cannot be changed after publishing.
+     */
+    poll?: {
+        /**
+         * 2 to 4 choices, 1 to 25 characters each (an emoji counts as one).
+         */
+        options: Array<string>;
+        /**
+         * Set true to keep the poll open longer than the default.
+         */
+        extendedDuration?: boolean;
+    };
 };
 
 export type FacebookDestination = {
@@ -30923,6 +30947,19 @@ export type InstagramPlatformOptionsOutput = {
      */
     locationId?: string;
     /**
+     * Adds a poll under the caption, which is its question, so the post needs a caption. Feed posts, carousels and Reels, not Stories, and the account must be connected through Facebook Login. Cannot be changed after publishing.
+     */
+    poll?: {
+        /**
+         * 2 to 4 choices, 1 to 25 characters each (an emoji counts as one).
+         */
+        options: Array<string>;
+        /**
+         * Set true to keep the poll open longer than the default.
+         */
+        extendedDuration?: boolean;
+    };
+    /**
      * Collaborator usernames Instagram dropped during publishing, with the reason reported by Instagram.
      */
     readonly droppedCollaborators?: Array<{
@@ -30935,6 +30972,10 @@ export type InstagramPlatformOptionsOutput = {
          */
         reason: string;
     }>;
+    /**
+     * True when Instagram published the post without the poll it was sent with. Absent otherwise.
+     */
+    readonly pollNotAttached?: boolean;
 };
 
 export type FacebookPostLeg = {
@@ -32048,6 +32089,33 @@ export type PostCommentSettings = {
     accountId: string;
     platformPostId: string;
     commentsEnabled: boolean;
+};
+
+export type PostPoll = {
+    postId: string;
+    platform: 'instagram';
+    accountId: string;
+    platformPostId: string;
+    /**
+     * Null when the published post has no poll, which includes a poll Instagram did not attach.
+     */
+    poll: {
+        /**
+         * In the order they were sent.
+         */
+        options: Array<{
+            text: string;
+            /**
+             * Share of all votes this option has, from 0 to 1.
+             */
+            votesPercentage: number;
+        }>;
+        totalVotes: number;
+        /**
+         * When voting closes (ISO 8601), or null when the poll does not expire.
+         */
+        expiresAt: string | null;
+    } | null;
 };
 
 export type PublishJob = {
@@ -42890,7 +42958,7 @@ export type ListAccountsData = {
          */
         platforms?: string;
         /**
-         * Only with profileId. `disconnected`: accounts that must be reconnected. `parked`: accounts the owner parked.
+         * Only with profileId. As v1 `status`: `disconnected` lists the inactive accounts and those whose token expired where expiry counts. An active account flagged `needsReconnection` stays under `connected`, or `parked` when the owner parked it.
          */
         status?: 'connected' | 'disconnected' | 'parked';
         /**
@@ -94160,6 +94228,10 @@ export type GetPostMetricsData = {
          * pagination.nextCursor of the previous page, sent with the same query.
          */
         cursor?: string;
+        /**
+         * Lists only, without groupBy. synced: only the posts with stored metrics, in the rows and in include=total, sorted by sort (published-desc by default) and paged by position. Without it a list also holds the posts not synced yet.
+         */
+        syncStatus?: 'synced';
     };
     url: '/metrics/posts';
 };
@@ -157601,6 +157673,96 @@ export type UpdatePostCommentSettingsResponses = {
 };
 
 export type UpdatePostCommentSettingsResponse = UpdatePostCommentSettingsResponses[keyof UpdatePostCommentSettingsResponses];
+
+export type GetPostPollData = {
+    body?: never;
+    path: {
+        postId: string;
+    };
+    query?: {
+        /**
+         * The Instagram account whose copy to read, when the post went to more than one.
+         */
+        accountId?: string;
+    };
+    url: '/posts/{postId}/poll';
+};
+
+export type GetPostPollErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `instagram_poll_requires_facebook_login`, `invalid_field_value`, `platform_api_error`, `platform_not_supported`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `creator_account_read_only`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `account_not_found`, `platform_api_error`, `post_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type GetPostPollError = GetPostPollErrors[keyof GetPostPollErrors];
+
+export type GetPostPollResponses = {
+    /**
+     * Success
+     */
+    200: PostPoll;
+};
+
+export type GetPostPollResponse = GetPostPollResponses[keyof GetPostPollResponses];
 
 export type CreatePostReviewData = {
     body: {
