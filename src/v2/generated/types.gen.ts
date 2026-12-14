@@ -3212,6 +3212,10 @@ export type Account = {
      */
     profile?: AccountProfile | null;
     /**
+     * Only with include=metaAdsSyncEnabled. Facebook accounts: whether Zernio syncs the ads of the ad accounts the connection reaches, as `PATCH /accounts/{accountId}` sets it. Null on every other platform.
+     */
+    metaAdsSyncEnabled?: boolean | null;
+    /**
      * Present only when this Meta ads account needs Facebook authorization or its last sync failed, and the caller can read ads.
      */
     reconnectWarning?: MetaAdsReconnectWarning;
@@ -3247,6 +3251,30 @@ export type MetaAdsReconnectWarning = {
      * The linked Facebook account ID, or null when no linked Facebook account is available.
      */
     facebookAccountId: string | null;
+};
+
+/**
+ * Sent with include=total: counted on the first page and carried by the cursor. atLeast means the list holds at least count rows, because counting stopped at the cap of the list or at its time limit.
+ */
+export type ListTotal = {
+    count: number;
+    precision: 'exact' | 'atLeast';
+};
+
+export type AccountListMeta = {
+    /**
+     * With include=statusCounts, on the first page: how many accounts match every other filter of the request, whatever their status, and how many of those are disconnected. `profileIds` does not narrow it.
+     */
+    statusCounts?: {
+        all: number;
+        disconnected: number;
+    };
+    /**
+     * With perProfile: how many accounts of each profile match the filters, by profile id. A profile with none is left out.
+     */
+    profileTotals?: {
+        [key: string]: number;
+    };
 };
 
 export type AccountHealth = {
@@ -3682,14 +3710,6 @@ export type ExternalPostMediaItem = {
      * platform_withheld when the platform no longer serves the media.
      */
     unavailableReason: string | null;
-};
-
-/**
- * Sent with include=total: counted on the first page and carried by the cursor. atLeast means the list holds at least count rows, because counting stopped at the cap of the list or at its time limit.
- */
-export type ListTotal = {
-    count: number;
-    precision: 'exact' | 'atLeast';
 };
 
 export type PostReaction = {
@@ -44058,7 +44078,7 @@ export type ListAccountsData = {
          */
         search?: string;
         /**
-         * Only with profileId. As v1 `status`: `disconnected` lists the inactive accounts and those whose token expired where expiry counts. An active account flagged `needsReconnection` stays under `connected`, or `parked` when the owner parked it.
+         * As v1 `status`: `disconnected` lists the inactive accounts and those whose token expired where expiry counts. An active account flagged `needsReconnection` stays under `connected`, or `parked` when the owner parked it.
          */
         status?: 'connected' | 'disconnected' | 'parked';
         /**
@@ -44073,6 +44093,29 @@ export type ListAccountsData = {
          * Also list the accounts of profiles beyond the plan profile limit.
          */
         includeOverLimit?: boolean;
+        /**
+         * Also list the accounts creators connected to your creator campaigns, left out by default. A creator profile named in `profileId` lists its accounts either way. On a plan with a profile limit, creator profiles are beyond it: send `includeOverLimit=true` too.
+         */
+        includeCreatorAccounts?: boolean;
+        /**
+         * Add the shared WhatsApp and iMessage sandbox accounts, when they are active, after the accounts of the last page. They follow `platform` and `platforms` and no other filter, can take that page past `limit`, and are not counted. Ignored with perProfile.
+         */
+        includeSandbox?: boolean;
+        /**
+         * By name (`account`: the display name, or the username without one), `platform`, `profile` name, `status` (`status-asc`: the disconnected ones first) or the date the account was connected (`connected`). Ties go by platform, then newest first. Send the same sort with each cursor.
+         */
+        sort?: 'account-asc' | 'account-desc' | 'platform-asc' | 'platform-desc' | 'profile-asc' | 'profile-desc' | 'status-asc' | 'status-desc' | 'connected-asc' | 'connected-desc';
+        /**
+         * Only with perProfile. Comma-separated ids of up to 50 profiles to preview. An id out of reach adds nothing, and with `profileId` only that profile is previewed, when it is among them.
+         */
+        profileIds?: string;
+        /**
+         * Only with profileIds. Answers in one page the newest account of every platform of each profile, topped up to at least this many accounts, and `meta.profileTotals`. `limit` does not apply, and `cursor` and `sort` are refused.
+         */
+        perProfile?: number;
+        /**
+         * total adds `pagination.total`, counted on the first page and carried by the cursor. statusCounts adds `meta.statusCounts` on the first page. Every other value adds that field to each account.
+         */
         include?: string;
     };
     url: '/accounts';
@@ -44151,7 +44194,9 @@ export type ListAccountsResponses = {
              */
             nextCursor: string | null;
             hasMore: boolean;
+            total?: ListTotal;
         };
+        meta?: AccountListMeta;
     };
 };
 
