@@ -88513,7 +88513,12 @@ export type GetCampaignData = {
          */
         campaignId: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * The Meta ads connection that reaches the campaign. With a Meta campaign id that Zernio has not stored, Zernio reads the campaign from Meta through it, stores it as the ads sync would, and answers it. Ignored when Zernio stores the campaign.
+         */
+        accountId?: string;
+    };
     url: '/campaigns/{campaignId}';
 };
 
@@ -88539,15 +88544,27 @@ export type GetCampaignErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `ads_addon_required`, `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `ad_account_not_selected`, `ads_addon_required`, `ads_connection_read_only`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
      * Not found: the resource does not exist, or the caller cannot see it.
      *
-     * Error codes: `platform_api_error`, `resource_not_found`.
+     * Error codes: `account_not_found`, `platform_api_error`, `resource_not_found`.
      */
     404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `ads_connection_required`, `linked_account_required`, `platform_api_error`, `query_too_large`.
+     */
+    422: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -88560,6 +88577,12 @@ export type GetCampaignErrors = {
      * Error codes: `internal_error`.
      */
     500: _Error;
+    /**
+     * Not implemented for this resource.
+     *
+     * Error codes: `feature_not_available`.
+     */
+    501: _Error;
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
@@ -92050,7 +92073,12 @@ export type GetAdSetData = {
          */
         adSetId: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * The Meta ads connection that reaches the ad set. With a Meta ad set id that Zernio has not stored, Zernio reads the ad set from Meta through it, stores it as the ads sync would, and answers it. Ignored when Zernio stores the ad set.
+         */
+        accountId?: string;
+    };
     url: '/ad-sets/{adSetId}';
 };
 
@@ -92076,15 +92104,27 @@ export type GetAdSetErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `ads_addon_required`, `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `ad_account_not_selected`, `ads_addon_required`, `ads_connection_read_only`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
      * Not found: the resource does not exist, or the caller cannot see it.
      *
-     * Error codes: `platform_api_error`, `resource_not_found`.
+     * Error codes: `account_not_found`, `platform_api_error`, `resource_not_found`.
      */
     404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `ads_connection_required`, `linked_account_required`, `platform_api_error`, `query_too_large`.
+     */
+    422: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -92097,6 +92137,12 @@ export type GetAdSetErrors = {
      * Error codes: `internal_error`.
      */
     500: _Error;
+    /**
+     * Not implemented for this resource.
+     *
+     * Error codes: `feature_not_available`.
+     */
+    501: _Error;
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
