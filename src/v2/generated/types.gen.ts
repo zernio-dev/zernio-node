@@ -2,10 +2,10 @@
 
 export type YouTubeVideoEdit = {
     content?: string;
-    platformOptions?: YouTubePostEditOptions;
+    platformOptions?: YouTubeVideoEditOptions;
 };
 
-export type YouTubePostEditOptions = {
+export type YouTubeVideoEditOptions = {
     title?: string;
     /**
      * public (anyone), unlisted (link only) or private. Defaults to the visibility of the post, then public.
@@ -58,6 +58,13 @@ export type YouTubePostEditOptions = {
             description?: string;
         };
     };
+    /**
+     * Caption tracks to add to the video, one per language, each an SRT or WebVTT file under 1 MB by url, up to 20. Tracks already on the video stay; YouTube refuses a second track with the same language and name (Zernio names a track after its language), and the upload stops at the first refused track. Needs a channel connected with the permission YouTube needs for captions. result.subtitles says how many tracks YouTube took.
+     */
+    subtitles?: Array<{
+        url: string;
+        language: string;
+    }>;
 };
 
 export type ParkAccountsRequest = {
@@ -3756,6 +3763,19 @@ export type YouTubeVideoEditJob = {
         accountId: string;
         videoId: string;
         updatedFields: Array<string>;
+        /**
+         * Present when the edit sent subtitles.
+         */
+        subtitles?: {
+            /**
+             * Caption tracks YouTube accepted.
+             */
+            tracks: number;
+            /**
+             * Why a track was not uploaded, null when every track was. A channel connected without the permission YouTube needs for captions gets no track: reconnect it.
+             */
+            error: string | null;
+        };
     } | null;
     errors: Array<{
         code: string;
@@ -28614,6 +28634,61 @@ export type YoutubePostEdit = {
     platformOptions?: YouTubePostEditOptions;
 };
 
+export type YouTubePostEditOptions = {
+    title?: string;
+    /**
+     * public (anyone), unlisted (link only) or private. Defaults to the visibility of the post, then public.
+     */
+    visibility?: 'public' | 'private' | 'unlisted';
+    /**
+     * Tags for this video. Replaces the tags of the post.
+     */
+    tags?: Array<string>;
+    /**
+     * YouTube category ID. Defaults to 22 (People & Blogs). Others: 10 Music, 20 Gaming, 23 Comedy, 24 Entertainment, 25 News, 26 Howto, 27 Education, 28 Science & Tech.
+     */
+    categoryId?: string;
+    /**
+     * Playlist to add the video to after upload. Costs 50 YouTube API units.
+     */
+    playlistId?: string;
+    /**
+     * Custom thumbnail image, on regular videos and Shorts.
+     */
+    thumbnailUrl?: string;
+    /**
+     * COPPA flag for child-directed content, which restricts comments, notifications and ad targeting. Defaults to false.
+     */
+    madeForKids?: boolean;
+    /**
+     * Set true if the video has AI content that could be mistaken for real. YouTube may add a label.
+     */
+    containsSyntheticMedia?: boolean;
+    /**
+     * Language of the title and description, as a BCP-47 code such as en or es-419.
+     */
+    defaultLanguage?: string;
+    /**
+     * Language spoken in the video, as a BCP-47 code. Without it YouTube may set en-US the first time the metadata is updated.
+     */
+    defaultAudioLanguage?: string;
+    /**
+     * Translated title and description per language, keyed by BCP-47 code. A language you send is added or replaced; the other languages on the video stay. Needs defaultLanguage when the video has none.
+     */
+    localizations?: {
+        [key: string]: {
+            /**
+             * Title in this language, cut to 100 characters.
+             */
+            title: string;
+            /**
+             * Description in this language, cut to 5000 characters.
+             */
+            description?: string;
+        };
+    };
+};
+
 export type FacebookPostEdit = {
     platform: 'facebook';
     accountId?: string;
@@ -29828,6 +29903,19 @@ export type FinishedYouTubeVideoEditJob = {
         accountId: string;
         videoId: string;
         updatedFields: Array<string>;
+        /**
+         * Present when the edit sent subtitles.
+         */
+        subtitles?: {
+            /**
+             * Caption tracks YouTube accepted.
+             */
+            tracks: number;
+            /**
+             * Why a track was not uploaded, null when every track was. A channel connected without the permission YouTube needs for captions gets no track: reconnect it.
+             */
+            error: string | null;
+        };
     } | null;
     errors: Array<{
         code: string;
