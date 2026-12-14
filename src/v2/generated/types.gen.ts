@@ -23119,6 +23119,14 @@ export type ConversationParticipantMatch = {
     participantName: string | null;
     participantUsername: string | null;
     participantPicture: string | null;
+    /**
+     * WhatsApp: the id of the contact for your business, when WhatsApp sent one.
+     */
+    businessScopedUserId: string | null;
+    /**
+     * WhatsApp: the username of the contact, when WhatsApp sent one.
+     */
+    whatsappUsername: string | null;
     status: string;
     lastMessage: string | null;
     contentNotRetained?: true;
@@ -86011,7 +86019,7 @@ export type QueryMetaAdsData = {
             value: unknown;
         }>;
         /**
-         * A Meta date preset, such as last_30d. Not with fromDate and toDate.
+         * A Meta date preset, such as last_30d. maximum and data_maximum answer one total for all the history Meta keeps, without timeIncrement. Not with fromDate and toDate.
          */
         datePreset?: string;
         /**
@@ -97171,13 +97179,17 @@ export type CreateMetricReportData = {
             value: unknown;
         }>;
         /**
-         * First day, YYYY-MM-DD, inclusive. A report reads at most 366 days.
+         * A Meta date preset, such as last_30d, or maximum for all the history Meta keeps. Not with fromDate and toDate. Without any of them, Meta reads its own default, the last 30 days.
          */
-        fromDate: string;
+        datePreset?: string;
         /**
-         * Last day, YYYY-MM-DD, inclusive.
+         * First day, YYYY-MM-DD, inclusive, sent with toDate.
          */
-        toDate: string;
+        fromDate?: string;
+        /**
+         * Last day, YYYY-MM-DD, inclusive, sent with fromDate.
+         */
+        toDate?: string;
         /**
          * Days per row, 1 to 90, or monthly or all_days.
          */
@@ -97235,7 +97247,7 @@ export type CreateMetricReportErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `idempotency_key_reused`, `platform_api_error`, `query_too_large`.
+     * Error codes: `idempotency_key_reused`, `platform_api_error`.
      */
     422: _Error;
     /**
@@ -139765,9 +139777,17 @@ export type SearchConversationsData = {
          */
         participant: string;
         /**
-         * Required. Each page looks at up to 5,000 conversations of the account, newest first, so a page can hold fewer matches than limit, or none, while hasMore is true. Follow nextCursor until hasMore is false to search the whole account.
+         * Searches one account. Each page looks at up to 5,000 conversations of the account, newest first, so a page can hold fewer matches than limit, or none, while hasMore is true. Follow nextCursor until hasMore is false to search the whole account.
          */
-        accountId: string;
+        accountId?: string;
+        /**
+         * Searches the accounts of one profile. Without accountId and profileId, the search covers every account you reach.
+         */
+        profileId?: string;
+        /**
+         * Searches only the accounts of this platform.
+         */
+        platform?: 'facebook' | 'instagram' | 'twitter' | 'reddit' | 'telegram' | 'whatsapp' | 'sms' | 'rcs' | 'slack' | 'tiktok' | 'imessage' | 'line' | 'wechat' | 'google' | 'microsoft' | 'imap';
     };
     url: '/conversations/search';
 };
@@ -139839,6 +139859,30 @@ export type SearchConversationsResponses = {
              */
             nextCursor: string | null;
             hasMore: boolean;
+        };
+        meta: {
+            /**
+             * Accounts this page searched, the ones in failedAccounts included.
+             */
+            accountsSearched: number;
+            /**
+             * Accounts that cannot be searched: their platform has no stored messages, or they are X accounts with inbox reads off or TikTok accounts not connected as business. The shared sandboxes are neither searched nor listed.
+             */
+            accountsSkipped: Array<{
+                accountId: string;
+                platform: string;
+            }>;
+            /**
+             * Accounts whose matches are missing from this page. Search each one with accountId.
+             */
+            failedAccounts: Array<{
+                accountId: string;
+                platform: string;
+                /**
+                 * deadline: the 20 seconds of the search ended before this account finished. failed: its search failed or took over 10 seconds.
+                 */
+                reason: 'deadline' | 'failed';
+            }>;
         };
     };
 };
