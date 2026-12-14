@@ -15624,6 +15624,161 @@ export type AutomationRun = {
         nextDueAt: string | null;
         clickedAt: string | null;
         clickCount: number;
+        /**
+         * Present when the content retention of this automation keeps no content: a null commentText then means not kept, not empty.
+         */
+        contentNotRetained?: true;
+    };
+    /**
+     * Workflow runs only, when listed or read: webhooks leave it out.
+     */
+    workflow?: {
+        /**
+         * What a waiting run waits for: a delay to end, or a reply or button tap. Null while it runs and once it ends.
+         */
+        waitingFor: {
+            kind: 'timer' | 'reply';
+            nodeId: string;
+        } | null;
+        /**
+         * When a waiting run goes on by itself.
+         */
+        resumeAt: string | null;
+        /**
+         * What the run has collected so far. Empty once the run finishes when the team does not retain content.
+         */
+        variables: {};
+        /**
+         * The contact on the platform, such as a phone number on WhatsApp.
+         */
+        platformIdentifier: string;
+        updatedAt: string;
+    };
+    /**
+     * Sequence runs only, when listed or read: webhooks leave it out.
+     */
+    sequence?: {
+        /**
+         * When the next message is due. Null once the run ends and while it is paused.
+         */
+        nextStepAt: string | null;
+        /**
+         * When the last message went out.
+         */
+        lastStepAt: string | null;
+        /**
+         * The channel of the contact the messages go to.
+         */
+        channelId: string;
+        /**
+         * The contact on the platform, such as a phone number on WhatsApp.
+         */
+        platformIdentifier: string;
+    };
+    /**
+     * Ad rules, event and scheduled automations only: what the check judged and did.
+     */
+    check?: {
+        outcome: 'running' | 'triggered' | 'no_match' | 'cooldown' | 'daily_limit' | 'failed' | 'paused';
+        /**
+         * How many subjects the check judged.
+         */
+        evaluated: number;
+        actions: Array<{
+            step?: string;
+            type: string;
+            subjectId?: string;
+            postId?: string;
+            status: string;
+            reason: string | null;
+            previous?: {} | null;
+            target?: {} | null;
+        }>;
+        /**
+         * Ad rules: the matched subjects, at most 200. Empty on a check that kept only its counts.
+         */
+        subjects?: Array<{
+            subject: {
+                id: string;
+                name: string;
+                campaignId: string | null;
+                campaignName: string | null;
+            };
+            matched: boolean;
+            /**
+             * Each condition with the value it read (actual, null when it could not be read) and whether it held (met).
+             */
+            conditions: Array<{
+                metric: string;
+                window: string;
+                op: string;
+                value: number;
+                actual: number | null;
+                met: boolean;
+                [key: string]: unknown | string | number | (number | null) | boolean;
+            }>;
+            readings?: Array<{
+                metric: string;
+                window: string;
+                actual: number | null;
+            }>;
+        }>;
+        /**
+         * Ad rules: how many subjects matched, also past the ones listed.
+         */
+        matchedTotal?: number;
+        /**
+         * Ad rules, on a check that matched nothing: the subjects with a condition whose value could not be read.
+         */
+        unreadObjects?: number;
+        /**
+         * Ad rules: whether the notification went out.
+         */
+        notification?: {
+            status: 'done' | 'failed';
+            reason?: string;
+        } | null;
+        /**
+         * Ad rules: the rule as it was when the check ran.
+         */
+        rule?: {
+            name: string;
+            profileId: string;
+            accountId: string;
+            platform: string;
+            platformAdAccountId: string;
+            level: string;
+        };
+        today?: string;
+        timezone?: string;
+        timezoneAssumed?: boolean;
+        currency?: string | null;
+        hourlyThrough?: string | null;
+        /**
+         * Event automations: the event that started the check.
+         */
+        event?: unknown;
+        eventId?: unknown;
+        /**
+         * Event automations: who or what the event is about.
+         */
+        subject?: unknown;
+        /**
+         * Event automations: the values of the event.
+         */
+        facts?: unknown;
+        /**
+         * Event automations: each filter with the value it read.
+         */
+        filter?: unknown;
+        /**
+         * Scheduled automations: how fresh the analytics the check read were.
+         */
+        analyticsSyncedAt?: unknown;
+        /**
+         * Scheduled automations: the posts that matched, with the values read.
+         */
+        matched?: unknown;
     };
     [key: string]: unknown | string | ('ad_rule' | 'event' | 'scheduled' | 'sequence' | 'comment' | 'workflow') | ('live' | 'paused' | 'completed' | 'exited' | 'failed') | ({
         type: string;
@@ -15662,6 +15817,149 @@ export type AutomationRun = {
         nextDueAt: string | null;
         clickedAt: string | null;
         clickCount: number;
+        /**
+         * Present when the content retention of this automation keeps no content: a null commentText then means not kept, not empty.
+         */
+        contentNotRetained?: true;
+    } | {
+        /**
+         * What a waiting run waits for: a delay to end, or a reply or button tap. Null while it runs and once it ends.
+         */
+        waitingFor: {
+            kind: 'timer' | 'reply';
+            nodeId: string;
+        } | null;
+        /**
+         * When a waiting run goes on by itself.
+         */
+        resumeAt: string | null;
+        /**
+         * What the run has collected so far. Empty once the run finishes when the team does not retain content.
+         */
+        variables: {};
+        /**
+         * The contact on the platform, such as a phone number on WhatsApp.
+         */
+        platformIdentifier: string;
+        updatedAt: string;
+    } | {
+        /**
+         * When the next message is due. Null once the run ends and while it is paused.
+         */
+        nextStepAt: string | null;
+        /**
+         * When the last message went out.
+         */
+        lastStepAt: string | null;
+        /**
+         * The channel of the contact the messages go to.
+         */
+        channelId: string;
+        /**
+         * The contact on the platform, such as a phone number on WhatsApp.
+         */
+        platformIdentifier: string;
+    } | {
+        outcome: 'running' | 'triggered' | 'no_match' | 'cooldown' | 'daily_limit' | 'failed' | 'paused';
+        /**
+         * How many subjects the check judged.
+         */
+        evaluated: number;
+        actions: Array<{
+            step?: string;
+            type: string;
+            subjectId?: string;
+            postId?: string;
+            status: string;
+            reason: string | null;
+            previous?: {} | null;
+            target?: {} | null;
+        }>;
+        /**
+         * Ad rules: the matched subjects, at most 200. Empty on a check that kept only its counts.
+         */
+        subjects?: Array<{
+            subject: {
+                id: string;
+                name: string;
+                campaignId: string | null;
+                campaignName: string | null;
+            };
+            matched: boolean;
+            /**
+             * Each condition with the value it read (actual, null when it could not be read) and whether it held (met).
+             */
+            conditions: Array<{
+                metric: string;
+                window: string;
+                op: string;
+                value: number;
+                actual: number | null;
+                met: boolean;
+                [key: string]: unknown | string | number | (number | null) | boolean;
+            }>;
+            readings?: Array<{
+                metric: string;
+                window: string;
+                actual: number | null;
+            }>;
+        }>;
+        /**
+         * Ad rules: how many subjects matched, also past the ones listed.
+         */
+        matchedTotal?: number;
+        /**
+         * Ad rules, on a check that matched nothing: the subjects with a condition whose value could not be read.
+         */
+        unreadObjects?: number;
+        /**
+         * Ad rules: whether the notification went out.
+         */
+        notification?: {
+            status: 'done' | 'failed';
+            reason?: string;
+        } | null;
+        /**
+         * Ad rules: the rule as it was when the check ran.
+         */
+        rule?: {
+            name: string;
+            profileId: string;
+            accountId: string;
+            platform: string;
+            platformAdAccountId: string;
+            level: string;
+        };
+        today?: string;
+        timezone?: string;
+        timezoneAssumed?: boolean;
+        currency?: string | null;
+        hourlyThrough?: string | null;
+        /**
+         * Event automations: the event that started the check.
+         */
+        event?: unknown;
+        eventId?: unknown;
+        /**
+         * Event automations: who or what the event is about.
+         */
+        subject?: unknown;
+        /**
+         * Event automations: the values of the event.
+         */
+        facts?: unknown;
+        /**
+         * Event automations: each filter with the value it read.
+         */
+        filter?: unknown;
+        /**
+         * Scheduled automations: how fresh the analytics the check read were.
+         */
+        analyticsSyncedAt?: unknown;
+        /**
+         * Scheduled automations: the posts that matched, with the values read.
+         */
+        matched?: unknown;
     } | undefined;
 };
 
@@ -16600,6 +16898,161 @@ export type AutomationRunDetail = {
         nextDueAt: string | null;
         clickedAt: string | null;
         clickCount: number;
+        /**
+         * Present when the content retention of this automation keeps no content: a null commentText then means not kept, not empty.
+         */
+        contentNotRetained?: true;
+    };
+    /**
+     * Workflow runs only, when listed or read: webhooks leave it out.
+     */
+    workflow?: {
+        /**
+         * What a waiting run waits for: a delay to end, or a reply or button tap. Null while it runs and once it ends.
+         */
+        waitingFor: {
+            kind: 'timer' | 'reply';
+            nodeId: string;
+        } | null;
+        /**
+         * When a waiting run goes on by itself.
+         */
+        resumeAt: string | null;
+        /**
+         * What the run has collected so far. Empty once the run finishes when the team does not retain content.
+         */
+        variables: {};
+        /**
+         * The contact on the platform, such as a phone number on WhatsApp.
+         */
+        platformIdentifier: string;
+        updatedAt: string;
+    };
+    /**
+     * Sequence runs only, when listed or read: webhooks leave it out.
+     */
+    sequence?: {
+        /**
+         * When the next message is due. Null once the run ends and while it is paused.
+         */
+        nextStepAt: string | null;
+        /**
+         * When the last message went out.
+         */
+        lastStepAt: string | null;
+        /**
+         * The channel of the contact the messages go to.
+         */
+        channelId: string;
+        /**
+         * The contact on the platform, such as a phone number on WhatsApp.
+         */
+        platformIdentifier: string;
+    };
+    /**
+     * Ad rules, event and scheduled automations only: what the check judged and did.
+     */
+    check?: {
+        outcome: 'running' | 'triggered' | 'no_match' | 'cooldown' | 'daily_limit' | 'failed' | 'paused';
+        /**
+         * How many subjects the check judged.
+         */
+        evaluated: number;
+        actions: Array<{
+            step?: string;
+            type: string;
+            subjectId?: string;
+            postId?: string;
+            status: string;
+            reason: string | null;
+            previous?: {} | null;
+            target?: {} | null;
+        }>;
+        /**
+         * Ad rules: the matched subjects, at most 200. Empty on a check that kept only its counts.
+         */
+        subjects?: Array<{
+            subject: {
+                id: string;
+                name: string;
+                campaignId: string | null;
+                campaignName: string | null;
+            };
+            matched: boolean;
+            /**
+             * Each condition with the value it read (actual, null when it could not be read) and whether it held (met).
+             */
+            conditions: Array<{
+                metric: string;
+                window: string;
+                op: string;
+                value: number;
+                actual: number | null;
+                met: boolean;
+                [key: string]: unknown | string | number | (number | null) | boolean;
+            }>;
+            readings?: Array<{
+                metric: string;
+                window: string;
+                actual: number | null;
+            }>;
+        }>;
+        /**
+         * Ad rules: how many subjects matched, also past the ones listed.
+         */
+        matchedTotal?: number;
+        /**
+         * Ad rules, on a check that matched nothing: the subjects with a condition whose value could not be read.
+         */
+        unreadObjects?: number;
+        /**
+         * Ad rules: whether the notification went out.
+         */
+        notification?: {
+            status: 'done' | 'failed';
+            reason?: string;
+        } | null;
+        /**
+         * Ad rules: the rule as it was when the check ran.
+         */
+        rule?: {
+            name: string;
+            profileId: string;
+            accountId: string;
+            platform: string;
+            platformAdAccountId: string;
+            level: string;
+        };
+        today?: string;
+        timezone?: string;
+        timezoneAssumed?: boolean;
+        currency?: string | null;
+        hourlyThrough?: string | null;
+        /**
+         * Event automations: the event that started the check.
+         */
+        event?: unknown;
+        eventId?: unknown;
+        /**
+         * Event automations: who or what the event is about.
+         */
+        subject?: unknown;
+        /**
+         * Event automations: the values of the event.
+         */
+        facts?: unknown;
+        /**
+         * Event automations: each filter with the value it read.
+         */
+        filter?: unknown;
+        /**
+         * Scheduled automations: how fresh the analytics the check read were.
+         */
+        analyticsSyncedAt?: unknown;
+        /**
+         * Scheduled automations: the posts that matched, with the values read.
+         */
+        matched?: unknown;
     };
     /**
      * Each step the run took, where its store keeps them; null otherwise.
@@ -16649,6 +17102,149 @@ export type AutomationRunDetail = {
         nextDueAt: string | null;
         clickedAt: string | null;
         clickCount: number;
+        /**
+         * Present when the content retention of this automation keeps no content: a null commentText then means not kept, not empty.
+         */
+        contentNotRetained?: true;
+    } | {
+        /**
+         * What a waiting run waits for: a delay to end, or a reply or button tap. Null while it runs and once it ends.
+         */
+        waitingFor: {
+            kind: 'timer' | 'reply';
+            nodeId: string;
+        } | null;
+        /**
+         * When a waiting run goes on by itself.
+         */
+        resumeAt: string | null;
+        /**
+         * What the run has collected so far. Empty once the run finishes when the team does not retain content.
+         */
+        variables: {};
+        /**
+         * The contact on the platform, such as a phone number on WhatsApp.
+         */
+        platformIdentifier: string;
+        updatedAt: string;
+    } | {
+        /**
+         * When the next message is due. Null once the run ends and while it is paused.
+         */
+        nextStepAt: string | null;
+        /**
+         * When the last message went out.
+         */
+        lastStepAt: string | null;
+        /**
+         * The channel of the contact the messages go to.
+         */
+        channelId: string;
+        /**
+         * The contact on the platform, such as a phone number on WhatsApp.
+         */
+        platformIdentifier: string;
+    } | {
+        outcome: 'running' | 'triggered' | 'no_match' | 'cooldown' | 'daily_limit' | 'failed' | 'paused';
+        /**
+         * How many subjects the check judged.
+         */
+        evaluated: number;
+        actions: Array<{
+            step?: string;
+            type: string;
+            subjectId?: string;
+            postId?: string;
+            status: string;
+            reason: string | null;
+            previous?: {} | null;
+            target?: {} | null;
+        }>;
+        /**
+         * Ad rules: the matched subjects, at most 200. Empty on a check that kept only its counts.
+         */
+        subjects?: Array<{
+            subject: {
+                id: string;
+                name: string;
+                campaignId: string | null;
+                campaignName: string | null;
+            };
+            matched: boolean;
+            /**
+             * Each condition with the value it read (actual, null when it could not be read) and whether it held (met).
+             */
+            conditions: Array<{
+                metric: string;
+                window: string;
+                op: string;
+                value: number;
+                actual: number | null;
+                met: boolean;
+                [key: string]: unknown | string | number | (number | null) | boolean;
+            }>;
+            readings?: Array<{
+                metric: string;
+                window: string;
+                actual: number | null;
+            }>;
+        }>;
+        /**
+         * Ad rules: how many subjects matched, also past the ones listed.
+         */
+        matchedTotal?: number;
+        /**
+         * Ad rules, on a check that matched nothing: the subjects with a condition whose value could not be read.
+         */
+        unreadObjects?: number;
+        /**
+         * Ad rules: whether the notification went out.
+         */
+        notification?: {
+            status: 'done' | 'failed';
+            reason?: string;
+        } | null;
+        /**
+         * Ad rules: the rule as it was when the check ran.
+         */
+        rule?: {
+            name: string;
+            profileId: string;
+            accountId: string;
+            platform: string;
+            platformAdAccountId: string;
+            level: string;
+        };
+        today?: string;
+        timezone?: string;
+        timezoneAssumed?: boolean;
+        currency?: string | null;
+        hourlyThrough?: string | null;
+        /**
+         * Event automations: the event that started the check.
+         */
+        event?: unknown;
+        eventId?: unknown;
+        /**
+         * Event automations: who or what the event is about.
+         */
+        subject?: unknown;
+        /**
+         * Event automations: the values of the event.
+         */
+        facts?: unknown;
+        /**
+         * Event automations: each filter with the value it read.
+         */
+        filter?: unknown;
+        /**
+         * Scheduled automations: how fresh the analytics the check read were.
+         */
+        analyticsSyncedAt?: unknown;
+        /**
+         * Scheduled automations: the posts that matched, with the values read.
+         */
+        matched?: unknown;
     } | (Array<{
         type: string;
         nodeId: string | null;
@@ -16785,6 +17381,161 @@ export type AutomationRunOutput = {
         nextDueAt: string | null;
         clickedAt: string | null;
         clickCount: number;
+        /**
+         * Present when the content retention of this automation keeps no content: a null commentText then means not kept, not empty.
+         */
+        contentNotRetained?: true;
+    };
+    /**
+     * Workflow runs only, when listed or read: webhooks leave it out.
+     */
+    workflow?: {
+        /**
+         * What a waiting run waits for: a delay to end, or a reply or button tap. Null while it runs and once it ends.
+         */
+        waitingFor: {
+            kind: 'timer' | 'reply';
+            nodeId: string;
+        } | null;
+        /**
+         * When a waiting run goes on by itself.
+         */
+        resumeAt: string | null;
+        /**
+         * What the run has collected so far. Empty once the run finishes when the team does not retain content.
+         */
+        variables: {};
+        /**
+         * The contact on the platform, such as a phone number on WhatsApp.
+         */
+        platformIdentifier: string;
+        updatedAt: string;
+    };
+    /**
+     * Sequence runs only, when listed or read: webhooks leave it out.
+     */
+    sequence?: {
+        /**
+         * When the next message is due. Null once the run ends and while it is paused.
+         */
+        nextStepAt: string | null;
+        /**
+         * When the last message went out.
+         */
+        lastStepAt: string | null;
+        /**
+         * The channel of the contact the messages go to.
+         */
+        channelId: string;
+        /**
+         * The contact on the platform, such as a phone number on WhatsApp.
+         */
+        platformIdentifier: string;
+    };
+    /**
+     * Ad rules, event and scheduled automations only: what the check judged and did.
+     */
+    check?: {
+        outcome: 'running' | 'triggered' | 'no_match' | 'cooldown' | 'daily_limit' | 'failed' | 'paused';
+        /**
+         * How many subjects the check judged.
+         */
+        evaluated: number;
+        actions: Array<{
+            step?: string;
+            type: string;
+            subjectId?: string;
+            postId?: string;
+            status: string;
+            reason: string | null;
+            previous?: {} | null;
+            target?: {} | null;
+        }>;
+        /**
+         * Ad rules: the matched subjects, at most 200. Empty on a check that kept only its counts.
+         */
+        subjects?: Array<{
+            subject: {
+                id: string;
+                name: string;
+                campaignId: string | null;
+                campaignName: string | null;
+            };
+            matched: boolean;
+            /**
+             * Each condition with the value it read (actual, null when it could not be read) and whether it held (met).
+             */
+            conditions: Array<{
+                metric: string;
+                window: string;
+                op: string;
+                value: number;
+                actual: number | null;
+                met: boolean;
+                [key: string]: unknown | string | number | (number | null) | boolean;
+            }>;
+            readings?: Array<{
+                metric: string;
+                window: string;
+                actual: number | null;
+            }>;
+        }>;
+        /**
+         * Ad rules: how many subjects matched, also past the ones listed.
+         */
+        matchedTotal?: number;
+        /**
+         * Ad rules, on a check that matched nothing: the subjects with a condition whose value could not be read.
+         */
+        unreadObjects?: number;
+        /**
+         * Ad rules: whether the notification went out.
+         */
+        notification?: {
+            status: 'done' | 'failed';
+            reason?: string;
+        } | null;
+        /**
+         * Ad rules: the rule as it was when the check ran.
+         */
+        rule?: {
+            name: string;
+            profileId: string;
+            accountId: string;
+            platform: string;
+            platformAdAccountId: string;
+            level: string;
+        };
+        today?: string;
+        timezone?: string;
+        timezoneAssumed?: boolean;
+        currency?: string | null;
+        hourlyThrough?: string | null;
+        /**
+         * Event automations: the event that started the check.
+         */
+        event?: unknown;
+        eventId?: unknown;
+        /**
+         * Event automations: who or what the event is about.
+         */
+        subject?: unknown;
+        /**
+         * Event automations: the values of the event.
+         */
+        facts?: unknown;
+        /**
+         * Event automations: each filter with the value it read.
+         */
+        filter?: unknown;
+        /**
+         * Scheduled automations: how fresh the analytics the check read were.
+         */
+        analyticsSyncedAt?: unknown;
+        /**
+         * Scheduled automations: the posts that matched, with the values read.
+         */
+        matched?: unknown;
     };
     [key: string]: unknown | string | ('ad_rule' | 'event' | 'scheduled' | 'sequence' | 'comment' | 'workflow') | ('live' | 'paused' | 'completed' | 'exited' | 'failed') | ({
         type: string;
@@ -16823,6 +17574,149 @@ export type AutomationRunOutput = {
         nextDueAt: string | null;
         clickedAt: string | null;
         clickCount: number;
+        /**
+         * Present when the content retention of this automation keeps no content: a null commentText then means not kept, not empty.
+         */
+        contentNotRetained?: true;
+    } | {
+        /**
+         * What a waiting run waits for: a delay to end, or a reply or button tap. Null while it runs and once it ends.
+         */
+        waitingFor: {
+            kind: 'timer' | 'reply';
+            nodeId: string;
+        } | null;
+        /**
+         * When a waiting run goes on by itself.
+         */
+        resumeAt: string | null;
+        /**
+         * What the run has collected so far. Empty once the run finishes when the team does not retain content.
+         */
+        variables: {};
+        /**
+         * The contact on the platform, such as a phone number on WhatsApp.
+         */
+        platformIdentifier: string;
+        updatedAt: string;
+    } | {
+        /**
+         * When the next message is due. Null once the run ends and while it is paused.
+         */
+        nextStepAt: string | null;
+        /**
+         * When the last message went out.
+         */
+        lastStepAt: string | null;
+        /**
+         * The channel of the contact the messages go to.
+         */
+        channelId: string;
+        /**
+         * The contact on the platform, such as a phone number on WhatsApp.
+         */
+        platformIdentifier: string;
+    } | {
+        outcome: 'running' | 'triggered' | 'no_match' | 'cooldown' | 'daily_limit' | 'failed' | 'paused';
+        /**
+         * How many subjects the check judged.
+         */
+        evaluated: number;
+        actions: Array<{
+            step?: string;
+            type: string;
+            subjectId?: string;
+            postId?: string;
+            status: string;
+            reason: string | null;
+            previous?: {} | null;
+            target?: {} | null;
+        }>;
+        /**
+         * Ad rules: the matched subjects, at most 200. Empty on a check that kept only its counts.
+         */
+        subjects?: Array<{
+            subject: {
+                id: string;
+                name: string;
+                campaignId: string | null;
+                campaignName: string | null;
+            };
+            matched: boolean;
+            /**
+             * Each condition with the value it read (actual, null when it could not be read) and whether it held (met).
+             */
+            conditions: Array<{
+                metric: string;
+                window: string;
+                op: string;
+                value: number;
+                actual: number | null;
+                met: boolean;
+                [key: string]: unknown | string | number | (number | null) | boolean;
+            }>;
+            readings?: Array<{
+                metric: string;
+                window: string;
+                actual: number | null;
+            }>;
+        }>;
+        /**
+         * Ad rules: how many subjects matched, also past the ones listed.
+         */
+        matchedTotal?: number;
+        /**
+         * Ad rules, on a check that matched nothing: the subjects with a condition whose value could not be read.
+         */
+        unreadObjects?: number;
+        /**
+         * Ad rules: whether the notification went out.
+         */
+        notification?: {
+            status: 'done' | 'failed';
+            reason?: string;
+        } | null;
+        /**
+         * Ad rules: the rule as it was when the check ran.
+         */
+        rule?: {
+            name: string;
+            profileId: string;
+            accountId: string;
+            platform: string;
+            platformAdAccountId: string;
+            level: string;
+        };
+        today?: string;
+        timezone?: string;
+        timezoneAssumed?: boolean;
+        currency?: string | null;
+        hourlyThrough?: string | null;
+        /**
+         * Event automations: the event that started the check.
+         */
+        event?: unknown;
+        eventId?: unknown;
+        /**
+         * Event automations: who or what the event is about.
+         */
+        subject?: unknown;
+        /**
+         * Event automations: the values of the event.
+         */
+        facts?: unknown;
+        /**
+         * Event automations: each filter with the value it read.
+         */
+        filter?: unknown;
+        /**
+         * Scheduled automations: how fresh the analytics the check read were.
+         */
+        analyticsSyncedAt?: unknown;
+        /**
+         * Scheduled automations: the posts that matched, with the values read.
+         */
+        matched?: unknown;
     } | undefined;
 };
 
@@ -61324,7 +62218,7 @@ export type ListAdAccountAdsData = {
     body?: never;
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -61631,7 +62525,7 @@ export type CreateAdAccountAdData = {
     };
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -61837,7 +62731,7 @@ export type SearchAdAccountTargetingData = {
     body?: never;
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -62380,7 +63274,7 @@ export type BrowseAdAccountTargetingData = {
     body?: never;
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -63538,7 +64432,7 @@ export type ListAdAccountCreativesData = {
     body?: never;
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -63671,7 +64565,7 @@ export type CreateAdAccountCreativeData = {
     };
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -64119,7 +65013,7 @@ export type ValidateAdAccountCreativeData = {
     body: CreativeRequest;
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -64239,7 +65133,7 @@ export type ListAdAccountSmartPlusMaterialsData = {
     body?: never;
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -64376,7 +65270,7 @@ export type ListAdAccountSmartPlusReviewsData = {
     body?: never;
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -64629,7 +65523,7 @@ export type CreateAdAccountReachEstimateData = {
     };
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -64772,7 +65666,7 @@ export type CreateAdAccountBidPricingEstimateData = {
     };
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -64938,7 +65832,7 @@ export type CreateAdAccountSupplyForecastData = {
     };
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -65056,7 +65950,7 @@ export type GetAdAccountIosFourteenCampaignLimitsData = {
     body?: never;
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -65185,7 +66079,7 @@ export type CreateAdAccountPreviewData = {
     };
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -65434,7 +66328,7 @@ export type GetAdAccountPartnershipContentData = {
     body?: never;
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -66682,7 +67576,7 @@ export type ListAdAccountInstagramIdentitiesData = {
     body?: never;
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -68822,7 +69716,7 @@ export type ListAdAccountImagesData = {
     body?: never;
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -68945,7 +69839,7 @@ export type CreateAdAccountImageData = {
     };
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -69067,7 +69961,7 @@ export type ListAdAccountVideosData = {
     body?: never;
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -69197,7 +70091,7 @@ export type CreateAdAccountVideoData = {
     };
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -69300,7 +70194,7 @@ export type DeleteAdAccountVideoData = {
     body?: never;
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
         videoId: string;
@@ -69420,7 +70314,7 @@ export type GetAdAccountVideoData = {
     body?: never;
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
         videoId: string;
@@ -70251,7 +71145,7 @@ export type GetAdAccountAppAuthorizationData = {
     body?: never;
     path: {
         /**
-         * The Zernio ad account id of the Meta ad account by Zernio.
+         * The Meta ad account by Zernio: The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
         /**
@@ -70946,7 +71840,7 @@ export type PauseManagedAdAccountData = {
     };
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -71048,7 +71942,7 @@ export type ResumeManagedAdAccountData = {
     };
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -71152,7 +72046,7 @@ export type StopManagedAdAccountSpendData = {
     };
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -71254,7 +72148,7 @@ export type KeepManagedAdAccountData = {
     };
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -71358,7 +72252,7 @@ export type CloseManagedAdAccountData = {
     };
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -71465,7 +72359,7 @@ export type SetAdAccountMonthlyCapData = {
     };
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -71564,7 +72458,7 @@ export type ListAdAccountHighDemandPeriodsData = {
     body?: never;
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -71724,7 +72618,7 @@ export type CreateAdAccountHighDemandPeriodData = {
     };
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -71846,7 +72740,7 @@ export type ListAdAccountLiveCampaignsData = {
     body?: never;
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -71980,7 +72874,7 @@ export type ListAdAccountLiveAdSetsData = {
     body?: never;
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -72114,7 +73008,7 @@ export type ListAdAccountActivityData = {
     body?: never;
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -72248,7 +73142,7 @@ export type ListAdAccountValueRuleSetsData = {
     body?: never;
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -72396,7 +73290,7 @@ export type GetAdAccountValueRuleSetData = {
     body?: never;
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
         /**
@@ -72531,7 +73425,7 @@ export type ListAdAccountStudiesData = {
     body?: never;
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -72657,7 +73551,7 @@ export type ListAdAccountAdvertisableAppsData = {
     body?: never;
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -72777,7 +73671,7 @@ export type GetAdAccountDsaDefaultsData = {
     body?: never;
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -72885,7 +73779,7 @@ export type ListAdAccountDsaRecommendationsData = {
     body?: never;
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -72986,7 +73880,7 @@ export type ListAdAccountPresetsData = {
     body?: never;
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -73091,7 +73985,7 @@ export type ListAdAccountRecommendationsData = {
     body?: never;
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -73241,7 +74135,7 @@ export type ApplyAdAccountRecommendationsData = {
     };
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -73361,7 +74255,7 @@ export type DismissAdAccountRecommendationsData = {
     };
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -73476,7 +74370,7 @@ export type ListAdAccountBidStrategiesData = {
     body?: never;
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -73633,7 +74527,7 @@ export type CreateAdAccountBidStrategyData = {
     };
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -73765,7 +74659,7 @@ export type UpdateAdAccountBidStrategyData = {
     };
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
         /**
@@ -73887,7 +74781,7 @@ export type ListAdAccountSharedBudgetsData = {
     body?: never;
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -74016,7 +74910,7 @@ export type CreateAdAccountSharedBudgetData = {
     };
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -74135,7 +75029,7 @@ export type ListAdAccountConversionActionsData = {
     body?: never;
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -74251,7 +75145,7 @@ export type GetAdAccountData = {
     body?: never;
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -74353,7 +75247,7 @@ export type UpdateAdAccountData = {
     };
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -74477,7 +75371,7 @@ export type CreateAdAccountFinanceRefreshData = {
     body?: never;
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -74582,7 +75476,7 @@ export type GetAdAccountHealthData = {
     body?: never;
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -74726,7 +75620,7 @@ export type CreateAdAccountHealthCheckData = {
     body?: never;
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -74870,7 +75764,7 @@ export type ListAdAccountTikTokIdentitiesData = {
     body?: never;
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -74999,7 +75893,7 @@ export type ListAdAccountKeywordsData = {
     body?: never;
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -75154,7 +76048,7 @@ export type CreateAdAccountKeywordsData = {
     };
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -75284,7 +76178,7 @@ export type GenerateKeywordIdeasData = {
     };
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -75402,7 +76296,7 @@ export type ReadKeywordHistoricalMetricsData = {
     };
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -75510,7 +76404,7 @@ export type ListAdAccountSearchTermsData = {
     body?: never;
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -75648,7 +76542,7 @@ export type ListAdAccountLocalServicesLeadsData = {
     body?: never;
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -75784,7 +76678,7 @@ export type ListAdAccountLocalServicesLeadConversationsData = {
     body?: never;
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
         /**
@@ -76131,7 +77025,7 @@ export type ListAdAccountExtensionAssetsData = {
     body?: never;
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -76305,7 +77199,7 @@ export type UpdateAdAccountExtensionAssetsData = {
     };
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -76470,7 +77364,7 @@ export type CreateAdAccountExtensionAssetsData = {
     };
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -76585,7 +77479,7 @@ export type DeleteAdAccountExtensionAssetData = {
     body?: never;
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
         /**
@@ -76706,7 +77600,7 @@ export type ListAdAccountLabelsData = {
     body?: never;
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -76854,7 +77748,7 @@ export type CreateAdAccountLabelData = {
     };
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -76973,7 +77867,7 @@ export type DeleteAdAccountLabelData = {
     body?: never;
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
         /**
@@ -77103,7 +77997,7 @@ export type UpdateAdAccountLabelData = {
     };
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
         /**
@@ -77232,7 +78126,7 @@ export type DeleteAdAccountLabelAssignmentsData = {
     };
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
         /**
@@ -77367,7 +78261,7 @@ export type CreateAdAccountLabelAssignmentsData = {
     };
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
         /**
@@ -77493,7 +78387,7 @@ export type ListAdAccountNegativeKeywordListsData = {
     body?: never;
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -77634,7 +78528,7 @@ export type CreateAdAccountNegativeKeywordListData = {
     };
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -77751,7 +78645,7 @@ export type DeleteAdAccountNegativeKeywordListData = {
     body?: never;
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
         /**
@@ -77868,7 +78762,7 @@ export type GetAdAccountNegativeKeywordListData = {
     body?: never;
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
         /**
@@ -77979,7 +78873,7 @@ export type UpdateAdAccountNegativeKeywordListData = {
     };
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
         /**
@@ -78126,7 +79020,7 @@ export type UpdateAdAccountNegativeKeywordListKeywordsData = {
     };
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
         /**
@@ -78243,7 +79137,7 @@ export type ListAdAccountUserInvitationsData = {
     body?: never;
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -78382,7 +79276,7 @@ export type CreateAdAccountUserInvitationData = {
     };
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -78499,7 +79393,7 @@ export type DeleteAdAccountUserInvitationData = {
     body?: never;
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
         /**
@@ -78616,7 +79510,7 @@ export type ListAdAccountUserInvitationApprovalsData = {
     body?: never;
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -78748,7 +79642,7 @@ export type DeleteAdAccountUserInvitationApprovalData = {
     body?: never;
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
         /**
@@ -78871,7 +79765,7 @@ export type CreateAdAccountManagerLinkData = {
     };
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -78992,7 +79886,7 @@ export type UpdateAdAccountManagerLinkData = {
     };
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
         /**
@@ -79220,7 +80114,7 @@ export type GetAdAccountBillingData = {
     body?: never;
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -79334,7 +80228,7 @@ export type CreateAdAccountBillingSetupData = {
     };
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -79457,7 +80351,7 @@ export type ValidateAdAccountAdData = {
     body: AdAccountAdRequest;
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -79584,7 +80478,7 @@ export type CreateAdAccountBoostData = {
     };
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -79687,7 +80581,7 @@ export type ValidateAdAccountBoostData = {
     body: AdAccountBoostRequest;
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -79804,7 +80698,7 @@ export type CreateAdAccountMessagingAdData = {
     };
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -79907,7 +80801,7 @@ export type ValidateAdAccountMessagingAdData = {
     body: AdAccountMessagingAdRequest;
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -80919,7 +81813,7 @@ export type ListAdAccountUsersData = {
     body?: never;
     path: {
         /**
-         * A Zernio Meta ad account (GET /v2/ad-accounts). Other platforms answer 422.
+         * A Meta ad account: The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids. Other platforms answer 422.
          */
         adAccountId: string;
     };
@@ -81034,7 +81928,7 @@ export type RemoveAdAccountUserData = {
     body?: never;
     path: {
         /**
-         * A Zernio Meta ad account (GET /v2/ad-accounts). Other platforms answer 422.
+         * A Meta ad account: The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids. Other platforms answer 422.
          */
         adAccountId: string;
         /**
@@ -81153,7 +82047,7 @@ export type AssignAdAccountUserData = {
     };
     path: {
         /**
-         * A Zernio Meta ad account (GET /v2/ad-accounts). Other platforms answer 422.
+         * A Meta ad account: The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids. Other platforms answer 422.
          */
         adAccountId: string;
         /**
@@ -81273,7 +82167,7 @@ export type ListAdAccountCampaignsData = {
     body?: never;
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -81500,7 +82394,7 @@ export type CreateAdAccountCampaignData = {
     };
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -81613,7 +82507,7 @@ export type ValidateAdAccountCampaignData = {
     body: AdAccountCampaignRequest;
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -84822,7 +85716,7 @@ export type ListAdAccountAudiencesData = {
     body?: never;
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -84951,7 +85845,7 @@ export type CreateAdAccountAudienceData = {
     };
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -85554,7 +86448,7 @@ export type ListAdAccountSavedAudiencesData = {
     body?: never;
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -85676,7 +86570,7 @@ export type GetAdAccountSavedAudienceData = {
     body?: never;
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
         /**
@@ -92865,7 +93759,7 @@ export type ListAdAccountAlertsData = {
     body?: never;
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -92980,7 +93874,7 @@ export type DismissAdAccountAlertData = {
     body?: never;
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
         /**
@@ -96951,7 +97845,7 @@ export type UpdateAdAccountAutomationControlsData = {
     };
     path: {
         /**
-         * The Zernio ad account id.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
          */
         adAccountId: string;
     };
@@ -99712,6 +100606,14 @@ export type ListAutomationRunsData = {
          * live: running or waiting. completed: done (for comment automations, the DM went out). exited: stopped early, with the reason in exitReason.
          */
         status?: 'live' | 'paused' | 'completed' | 'exited' | 'failed';
+        /**
+         * Runs started at or after this time. Takes the values v1 took: ISO 8601 such as 2026-12-01T10:00:00Z, a date alone (midnight UTC), or a date and time without Z or an offset, read in UTC.
+         */
+        since?: string;
+        /**
+         * For ad rules, event and scheduled automations. acted: the checks that acted or tried to. all: also the checks that did nothing, with status exited and the reason in exitReason (no_match, cooldown, daily_limit or paused). Every other kind lists the same runs with either.
+         */
+        checks?: 'acted' | 'all';
     };
     url: '/automations/{automationId}/runs';
 };
@@ -148469,7 +149371,10 @@ export type UpdateWebhookData = {
     body: {
         name?: string;
         url?: string;
-        events?: Array<'post.scheduled' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.pending_approval' | 'post.recycled' | 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved' | 'account.connected' | 'account.disconnected' | 'account.recovered' | 'account.restricted' | 'account.rate_limited' | 'account.permissions_changed' | 'account.privacy_request' | 'account.ads.initial_sync_completed' | 'account.ads.sync_failed' | 'account.ads.sync_recovered' | 'message.received' | 'message.sent' | 'message.delivered' | 'message.read' | 'message.failed' | 'message.edited' | 'message.deleted' | 'message.played' | 'message.held' | 'conversation.started' | 'conversation.control_changed' | 'comment.received' | 'reaction.received' | 'referral.received' | 'mention.received' | 'analytics.synced' | 'post.external.created' | 'post.external.updated' | 'post.external.deleted' | 'post.tracking_completed' | 'post.authenticity_changed' | 'review.new' | 'review.updated' | 'review.deleted' | 'review.restored' | 'lead.received' | 'blog.article.published' | 'blog.article.failed' | 'campaign.created' | 'campaign.updated' | 'campaign.status_changed' | 'ad_set.created' | 'ad_set.updated' | 'ad.created' | 'ad.updated' | 'ad.review.approved' | 'ad.review.rejected' | 'ad.delivery_issue' | 'campaign.budget.depleted' | 'ad.video.processed' | 'ad.status_changed' | 'ad_account.status_changed' | 'ad_rule.triggered' | 'whatsapp.template.status_updated' | 'whatsapp.template.category_updated' | 'whatsapp.automatic_event' | 'whatsapp.contact.identity_changed' | 'whatsapp.account.status_updated' | 'whatsapp.account.quality_updated' | 'whatsapp.account.health_updated' | 'whatsapp.account.alert_received' | 'whatsapp.account.name_status_updated' | 'whatsapp.number.kyc_submitted' | 'whatsapp.number.activated' | 'whatsapp.number.declined' | 'whatsapp.number.action_required' | 'whatsapp.number.verification_required' | 'whatsapp.number.suspended' | 'whatsapp.number.reactivated' | 'whatsapp.number.released' | 'file.created' | 'file.updated' | 'file.deleted' | 'file.picked' | 'calendar.event.created' | 'calendar.event.updated' | 'calendar.event.deleted' | 'contact.updated' | 'contact.deleted' | 'contact.tag_added' | 'contact.tag_removed' | 'contact.field_changed' | 'sequence.enrolled' | 'sequence.exited' | 'call.received' | 'call.ended' | 'call.failed' | 'call.transcript_segment' | 'call.recording_ready' | 'call.permission_request' | 'email.sent' | 'email.updated' | 'email.deleted' | 'email.send_failed' | 'email.opened' | 'email.link_clicked' | 'email.thread_replied' | 'email.bounced' | 'workflow.run.started' | 'workflow.run.completed' | 'workflow.run.failed' | 'automation.alert.opened' | 'automation.alert.escalated' | 'automation.alert.resolved' | 'creator_campaign.budget_exhausted' | 'creator_campaign.closed' | 'campaign_participant.joined' | 'campaign_participant.pending' | 'campaign_participant.approved' | 'campaign_participant.denied' | 'campaign_participant.suspended' | 'campaign_participant.removed' | 'campaign_submission.received' | 'campaign_submission.flagged' | 'campaign_submission.pending_review' | 'campaign_submission.approved' | 'campaign_submission.rejected' | 'campaign_draft.submitted' | 'campaign_draft.approved' | 'campaign_draft.revision_requested' | 'campaign_draft.rejected' | 'campaign_payout.payable' | 'campaign_payout.settled' | 'campaign_payout.failed' | 'campaign_sample.requested' | 'campaign_sample.approved' | 'campaign_sample.shipped' | 'campaign_sample.declined' | 'balance.charged' | 'balance.low' | 'balance.empty' | 'billing.publishing_blocked' | 'billing.publishing_unblocked' | 'managed_ads.application.submitted' | 'managed_ads.application.needs_info' | 'managed_ads.application.approved' | 'managed_ads.application.rejected' | 'managed_ads.account.opened' | 'managed_ads.account.ready' | 'managed_ads.account.paused' | 'managed_ads.account.resumed' | 'managed_ads.verification.action_needed' | 'managed_ads.verification.verified' | 'managed_ads.ad.review' | 'sms.registration.action_required' | 'sms.registration.status_updated' | 'rcs.agent.status_updated' | 'branded_calling.identity.action_required' | 'branded_calling.identity.status_updated' | 'branded_calling.number.status_updated' | 'phone_number.stock_available' | 'tracking_site.ready' | 'tracking_site.status_changed' | 'conversion.received' | 'verification.approved' | 'verification.failed' | 'support.run.completed' | 'support.run.failed' | 'commerce.product.created' | 'commerce.product.updated' | 'commerce.product.deleted' | 'commerce.order.created' | 'commerce.order.updated' | 'commerce.order.refunded' | 'api.changelog.published' | 'notification.sent' | 'job.succeeded' | 'job.failed' | 'automation.run.completed' | 'automation.run.exited' | 'automation.run.failed' | 'automation.run.clicked' | 'ad_change.staged' | 'ad_change.confirmed' | 'ad_change.failed' | 'conversation.referred' | 'conversion.delivery_failed' | 'conversion.delivered'>;
+        /**
+         * Events only available on API v1 are accepted only when the webhook already has them, so a webhook read with GET can be sent back as it is. Adding one answers 400.
+         */
+        events?: Array<'post.scheduled' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.pending_approval' | 'post.recycled' | 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved' | 'account.connected' | 'account.disconnected' | 'account.recovered' | 'account.restricted' | 'account.rate_limited' | 'account.permissions_changed' | 'account.privacy_request' | 'account.ads.initial_sync_completed' | 'account.ads.sync_failed' | 'account.ads.sync_recovered' | 'message.received' | 'message.sent' | 'message.delivered' | 'message.read' | 'message.failed' | 'message.edited' | 'message.deleted' | 'message.played' | 'message.held' | 'conversation.started' | 'conversation.control_changed' | 'comment.received' | 'reaction.received' | 'referral.received' | 'mention.received' | 'analytics.synced' | 'post.external.created' | 'post.external.updated' | 'post.external.deleted' | 'post.tracking_completed' | 'post.authenticity_changed' | 'review.new' | 'review.updated' | 'review.deleted' | 'review.restored' | 'lead.received' | 'blog.article.published' | 'blog.article.failed' | 'campaign.created' | 'campaign.updated' | 'campaign.status_changed' | 'ad_set.created' | 'ad_set.updated' | 'ad.created' | 'ad.updated' | 'ad.review.approved' | 'ad.review.rejected' | 'ad.delivery_issue' | 'campaign.budget.depleted' | 'ad.video.processed' | 'ad.status_changed' | 'ad_account.status_changed' | 'ad_rule.triggered' | 'whatsapp.template.status_updated' | 'whatsapp.template.category_updated' | 'whatsapp.automatic_event' | 'whatsapp.contact.identity_changed' | 'whatsapp.account.status_updated' | 'whatsapp.account.quality_updated' | 'whatsapp.account.health_updated' | 'whatsapp.account.alert_received' | 'whatsapp.account.name_status_updated' | 'whatsapp.number.kyc_submitted' | 'whatsapp.number.activated' | 'whatsapp.number.declined' | 'whatsapp.number.action_required' | 'whatsapp.number.verification_required' | 'whatsapp.number.suspended' | 'whatsapp.number.reactivated' | 'whatsapp.number.released' | 'file.created' | 'file.updated' | 'file.deleted' | 'file.picked' | 'calendar.event.created' | 'calendar.event.updated' | 'calendar.event.deleted' | 'contact.updated' | 'contact.deleted' | 'contact.tag_added' | 'contact.tag_removed' | 'contact.field_changed' | 'sequence.enrolled' | 'sequence.exited' | 'call.received' | 'call.ended' | 'call.failed' | 'call.transcript_segment' | 'call.recording_ready' | 'call.permission_request' | 'email.sent' | 'email.updated' | 'email.deleted' | 'email.send_failed' | 'email.opened' | 'email.link_clicked' | 'email.thread_replied' | 'email.bounced' | 'workflow.run.started' | 'workflow.run.completed' | 'workflow.run.failed' | 'automation.alert.opened' | 'automation.alert.escalated' | 'automation.alert.resolved' | 'creator_campaign.budget_exhausted' | 'creator_campaign.closed' | 'campaign_participant.joined' | 'campaign_participant.pending' | 'campaign_participant.approved' | 'campaign_participant.denied' | 'campaign_participant.suspended' | 'campaign_participant.removed' | 'campaign_submission.received' | 'campaign_submission.flagged' | 'campaign_submission.pending_review' | 'campaign_submission.approved' | 'campaign_submission.rejected' | 'campaign_draft.submitted' | 'campaign_draft.approved' | 'campaign_draft.revision_requested' | 'campaign_draft.rejected' | 'campaign_payout.payable' | 'campaign_payout.settled' | 'campaign_payout.failed' | 'campaign_sample.requested' | 'campaign_sample.approved' | 'campaign_sample.shipped' | 'campaign_sample.declined' | 'balance.charged' | 'balance.low' | 'balance.empty' | 'billing.publishing_blocked' | 'billing.publishing_unblocked' | 'managed_ads.application.submitted' | 'managed_ads.application.needs_info' | 'managed_ads.application.approved' | 'managed_ads.application.rejected' | 'managed_ads.account.opened' | 'managed_ads.account.ready' | 'managed_ads.account.paused' | 'managed_ads.account.resumed' | 'managed_ads.verification.action_needed' | 'managed_ads.verification.verified' | 'managed_ads.ad.review' | 'sms.registration.action_required' | 'sms.registration.status_updated' | 'rcs.agent.status_updated' | 'branded_calling.identity.action_required' | 'branded_calling.identity.status_updated' | 'branded_calling.number.status_updated' | 'phone_number.stock_available' | 'tracking_site.ready' | 'tracking_site.status_changed' | 'conversion.received' | 'verification.approved' | 'verification.failed' | 'support.run.completed' | 'support.run.failed' | 'commerce.product.created' | 'commerce.product.updated' | 'commerce.product.deleted' | 'commerce.order.created' | 'commerce.order.updated' | 'commerce.order.refunded' | 'api.changelog.published' | 'notification.sent' | 'job.succeeded' | 'job.failed' | 'automation.run.completed' | 'automation.run.exited' | 'automation.run.failed' | 'automation.run.clicked' | 'ad_change.staged' | 'ad_change.confirmed' | 'ad_change.failed' | 'conversation.referred' | 'conversion.delivery_failed' | 'conversion.delivered' | 'automation.check.completed' | 'automation.action.applied' | 'automation.action.failed' | 'automation.action.unknown' | 'managed_ads.balance.low'>;
         isActive?: boolean;
         customHeaders?: {
             [key: string]: string;
