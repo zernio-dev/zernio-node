@@ -729,6 +729,44 @@ export type FileDeletedWebhook = {
     dataTruncated?: true;
 };
 
+export type FilePickedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'file.picked';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        fileIds: Array<string>;
+        object: FilePick | {
+            id: string;
+            type: 'file_pick';
+            accountId: string;
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the file_pick was too large to send: `data.object` holds only `id`, `type` and `accountId`, and `GET /v2/files/{fileId}` (with `accountId`) returns each file in `data.fileIds`.
+     */
+    dataTruncated?: true;
+};
+
+export type FilePick = {
+    /**
+     * The picker session id, as POST /files/picker-sessions answered it.
+     */
+    id: string;
+    accountId: string;
+    /**
+     * Each picked file as GET /files/{fileId} answers it. Only files the account can open are listed.
+     */
+    files: Array<File>;
+};
+
 export type CalendarEventCreatedWebhook = {
     /**
      * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
@@ -6141,9 +6179,20 @@ export type AdAccountMessagingAdRequest = {
      * Where a click opens the conversation: one to three of messenger (the Page inbox), whatsapp and instagram (Instagram Direct) on one ad set, where Meta picks the app per viewer, or ["call"] alone for a phone call, which needs phoneNumber and linkUrl.
      */
     destinations: Array<'messenger' | 'whatsapp' | 'instagram' | 'call'>;
-    optimizationGoal?: 'CONVERSATIONS' | 'LEAD_GENERATION';
     phoneNumber?: string;
     linkUrl?: string;
+    /**
+     * What the new ad set optimizes for: CONVERSATIONS (default), LEAD_GENERATION (leads, under objective OUTCOME_LEADS) or OFFSITE_CONVERSIONS (a website conversion that pixelId records as conversionEvent, under objective OUTCOME_SALES). LEAD_GENERATION and OFFSITE_CONVERSIONS need destinations ["whatsapp"] alone. Refused with adSetId, whose ad set already owns its goal.
+     */
+    optimizationGoal?: 'CONVERSATIONS' | 'LEAD_GENERATION' | 'OFFSITE_CONVERSIONS';
+    /**
+     * The Meta pixel (dataset) that records the conversion. Required with optimizationGoal OFFSITE_CONVERSIONS, refused otherwise.
+     */
+    pixelId?: string;
+    /**
+     * The standard pixel event the ad set optimizes for. Required with optimizationGoal OFFSITE_CONVERSIONS, refused otherwise.
+     */
+    conversionEvent?: 'PURCHASE' | 'INITIATED_CHECKOUT' | 'ADD_TO_CART' | 'ADD_PAYMENT_INFO' | 'ADD_TO_WISHLIST' | 'COMPLETE_REGISTRATION' | 'START_TRIAL' | 'SUBSCRIBE' | 'CONTENT_VIEW' | 'SEARCH';
     tracking?: {
         pixelId?: string;
         urlTags?: Array<{
@@ -30916,6 +30965,78 @@ export type ConversionReceivedWebhook = {
      * True when the tracking_event was too large to send: `data.object` holds only `id`, `type` and `profileId`, and `GET /v2/tracking/events/{eventId}` (with `profileId`) returns all of it.
      */
     dataTruncated?: true;
+};
+
+export type ConversionDeliveryFailedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'conversion.delivery_failed';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        conversion: {
+            eventId: string;
+            /**
+             * The event name as Zernio stored it.
+             */
+            eventName: string;
+            /**
+             * The name the destination received, after its forwarding rule.
+             */
+            eventNameSent: string;
+            profileId: string;
+            /**
+             * Who sent the conversion, as on GET /tracking/events/{eventId}.
+             */
+            source: string;
+        };
+        destination: {
+            platform: string;
+            accountId: string;
+            destinationId: string;
+        };
+        /**
+         * failed: the platform refused it and Zernio will not send it again. dropped: Zernio left it out before sending, error.code says why (consent_denied, consent_missing, click_expired, braid_one_per_click). Consent drops come with every event sent without consent, so they can be frequent.
+         */
+        status: 'failed' | 'dropped';
+        /**
+         * send: refused or dropped when sent. processing: Google accepted it and refused it later, when it processed the upload.
+         */
+        stage: 'send' | 'processing';
+        /**
+         * The send attempt the verdict came from, 1 for the first.
+         */
+        attempts: number;
+        error: {
+            code: string;
+            message: string;
+        } | null;
+        /**
+         * When Zernio recorded the verdict.
+         */
+        occurredAt: string;
+        object: ConversionDelivery | {
+            id: string;
+            type: 'conversion_delivery';
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the conversion_delivery was too large to send: `data.object` holds only `id` and `type`, and this object has no GET; `GET /v2/tracking/events/{eventId}` (with `profileId`) lists the deliveries of the event.
+     */
+    dataTruncated?: true;
+};
+
+export type ConversionDelivery = {
+    /**
+     * destinationId, eventId and eventName, each URL-encoded and joined by colons. It names the delivery, not the attempt: the envelope id is the one to dedupe on.
+     */
+    id: string;
 };
 
 export type TrackingEvent = {
@@ -61108,7 +61229,7 @@ export type GetAdPreviewsData = {
          */
         accountId?: string;
         /**
-         * Comma-separated Meta ad_format values, up to 10. Defaults to DESKTOP_FEED_STANDARD. Other platforms answer their own placements.
+         * Comma-separated Meta ad_format values, up to 10. Defaults to DESKTOP_FEED_STANDARD. Other platforms answer their own placements. A Reddit ad answers REDDIT_FEED_DESKTOP, REDDIT_FEED_MOBILE, REDDIT_CONVERSATION_DESKTOP and REDDIT_CONVERSATION_MOBILE (all four unless some are named). Reddit has no preview API, so its html is Zernio's approximate rendering of the live ad's post, and its url is Reddit's own preview link while the ad's preview_expiry is set in Reddit, else the post.
          */
         formats?: string;
         /**
@@ -64032,6 +64153,10 @@ export type GetAdAccountPartnershipContentData = {
          * The permalink of the creator's Instagram post, as partnershipPostUrl takes it on a boost.
          */
         postUrl: string;
+        /**
+         * The brand's Instagram account the read acts as, one of the Instagram accounts linked to the ad account. Read only when the connection's Facebook Page has no Instagram account: then, omitted, the ad account's one linked Instagram account is used, and with several linked the read answers 422 instagram_business_account_unresolved listing them. An account not linked to the ad account answers the same 422.
+         */
+        instagramAccountId?: string;
     };
     url: '/ad-accounts/{adAccountId}/partnership-ads/content';
 };
@@ -146630,7 +146755,7 @@ export type CreateWebhookData = {
     body: {
         name: string;
         url: string;
-        events: Array<'post.scheduled' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.pending_approval' | 'post.recycled' | 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved' | 'account.connected' | 'account.disconnected' | 'account.recovered' | 'account.restricted' | 'account.rate_limited' | 'account.permissions_changed' | 'account.privacy_request' | 'account.ads.initial_sync_completed' | 'account.ads.sync_failed' | 'account.ads.sync_recovered' | 'message.received' | 'message.sent' | 'message.delivered' | 'message.read' | 'message.failed' | 'message.edited' | 'message.deleted' | 'message.played' | 'message.held' | 'conversation.started' | 'conversation.control_changed' | 'comment.received' | 'reaction.received' | 'referral.received' | 'mention.received' | 'analytics.synced' | 'post.external.created' | 'post.external.updated' | 'post.external.deleted' | 'post.tracking_completed' | 'post.authenticity_changed' | 'review.new' | 'review.updated' | 'review.deleted' | 'review.restored' | 'lead.received' | 'blog.article.published' | 'blog.article.failed' | 'campaign.created' | 'campaign.updated' | 'campaign.status_changed' | 'ad_set.created' | 'ad_set.updated' | 'ad.created' | 'ad.updated' | 'ad.review.approved' | 'ad.review.rejected' | 'ad.delivery_issue' | 'campaign.budget.depleted' | 'ad.video.processed' | 'ad.status_changed' | 'ad_account.status_changed' | 'whatsapp.template.status_updated' | 'whatsapp.template.category_updated' | 'whatsapp.automatic_event' | 'whatsapp.contact.identity_changed' | 'whatsapp.account.status_updated' | 'whatsapp.account.quality_updated' | 'whatsapp.account.health_updated' | 'whatsapp.account.alert_received' | 'whatsapp.account.name_status_updated' | 'whatsapp.number.kyc_submitted' | 'whatsapp.number.activated' | 'whatsapp.number.declined' | 'whatsapp.number.action_required' | 'whatsapp.number.verification_required' | 'whatsapp.number.suspended' | 'whatsapp.number.reactivated' | 'whatsapp.number.released' | 'file.created' | 'file.updated' | 'file.deleted' | 'calendar.event.created' | 'calendar.event.updated' | 'calendar.event.deleted' | 'contact.updated' | 'contact.deleted' | 'contact.tag_added' | 'contact.tag_removed' | 'contact.field_changed' | 'sequence.enrolled' | 'sequence.exited' | 'call.received' | 'call.ended' | 'call.failed' | 'call.transcript_segment' | 'call.recording_ready' | 'call.permission_request' | 'email.sent' | 'email.updated' | 'email.deleted' | 'email.send_failed' | 'email.opened' | 'email.link_clicked' | 'email.thread_replied' | 'email.bounced' | 'workflow.run.started' | 'workflow.run.completed' | 'workflow.run.failed' | 'automation.alert.opened' | 'automation.alert.escalated' | 'automation.alert.resolved' | 'creator_campaign.budget_exhausted' | 'creator_campaign.closed' | 'campaign_participant.joined' | 'campaign_participant.pending' | 'campaign_participant.approved' | 'campaign_participant.denied' | 'campaign_participant.suspended' | 'campaign_participant.removed' | 'campaign_submission.received' | 'campaign_submission.flagged' | 'campaign_submission.pending_review' | 'campaign_submission.approved' | 'campaign_submission.rejected' | 'campaign_draft.submitted' | 'campaign_draft.approved' | 'campaign_draft.revision_requested' | 'campaign_draft.rejected' | 'campaign_payout.payable' | 'campaign_payout.settled' | 'campaign_payout.failed' | 'campaign_sample.requested' | 'campaign_sample.approved' | 'campaign_sample.shipped' | 'campaign_sample.declined' | 'balance.charged' | 'balance.low' | 'balance.empty' | 'billing.publishing_blocked' | 'billing.publishing_unblocked' | 'managed_ads.application.submitted' | 'managed_ads.application.needs_info' | 'managed_ads.application.approved' | 'managed_ads.application.rejected' | 'managed_ads.account.opened' | 'managed_ads.account.ready' | 'managed_ads.account.paused' | 'managed_ads.account.resumed' | 'managed_ads.verification.action_needed' | 'managed_ads.verification.verified' | 'managed_ads.ad.review' | 'sms.registration.action_required' | 'sms.registration.status_updated' | 'rcs.agent.status_updated' | 'branded_calling.identity.action_required' | 'branded_calling.identity.status_updated' | 'branded_calling.number.status_updated' | 'phone_number.stock_available' | 'tracking_site.ready' | 'tracking_site.status_changed' | 'conversion.received' | 'verification.approved' | 'verification.failed' | 'support.run.completed' | 'support.run.failed' | 'commerce.product.created' | 'commerce.product.updated' | 'commerce.product.deleted' | 'commerce.order.created' | 'commerce.order.updated' | 'commerce.order.refunded' | 'api.changelog.published' | 'job.succeeded' | 'job.failed' | 'automation.run.completed' | 'automation.run.exited' | 'automation.run.failed' | 'automation.run.clicked' | 'ad_change.staged' | 'ad_change.confirmed' | 'ad_change.failed'>;
+        events: Array<'post.scheduled' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.pending_approval' | 'post.recycled' | 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved' | 'account.connected' | 'account.disconnected' | 'account.recovered' | 'account.restricted' | 'account.rate_limited' | 'account.permissions_changed' | 'account.privacy_request' | 'account.ads.initial_sync_completed' | 'account.ads.sync_failed' | 'account.ads.sync_recovered' | 'message.received' | 'message.sent' | 'message.delivered' | 'message.read' | 'message.failed' | 'message.edited' | 'message.deleted' | 'message.played' | 'message.held' | 'conversation.started' | 'conversation.control_changed' | 'comment.received' | 'reaction.received' | 'referral.received' | 'mention.received' | 'analytics.synced' | 'post.external.created' | 'post.external.updated' | 'post.external.deleted' | 'post.tracking_completed' | 'post.authenticity_changed' | 'review.new' | 'review.updated' | 'review.deleted' | 'review.restored' | 'lead.received' | 'blog.article.published' | 'blog.article.failed' | 'campaign.created' | 'campaign.updated' | 'campaign.status_changed' | 'ad_set.created' | 'ad_set.updated' | 'ad.created' | 'ad.updated' | 'ad.review.approved' | 'ad.review.rejected' | 'ad.delivery_issue' | 'campaign.budget.depleted' | 'ad.video.processed' | 'ad.status_changed' | 'ad_account.status_changed' | 'whatsapp.template.status_updated' | 'whatsapp.template.category_updated' | 'whatsapp.automatic_event' | 'whatsapp.contact.identity_changed' | 'whatsapp.account.status_updated' | 'whatsapp.account.quality_updated' | 'whatsapp.account.health_updated' | 'whatsapp.account.alert_received' | 'whatsapp.account.name_status_updated' | 'whatsapp.number.kyc_submitted' | 'whatsapp.number.activated' | 'whatsapp.number.declined' | 'whatsapp.number.action_required' | 'whatsapp.number.verification_required' | 'whatsapp.number.suspended' | 'whatsapp.number.reactivated' | 'whatsapp.number.released' | 'file.created' | 'file.updated' | 'file.deleted' | 'file.picked' | 'calendar.event.created' | 'calendar.event.updated' | 'calendar.event.deleted' | 'contact.updated' | 'contact.deleted' | 'contact.tag_added' | 'contact.tag_removed' | 'contact.field_changed' | 'sequence.enrolled' | 'sequence.exited' | 'call.received' | 'call.ended' | 'call.failed' | 'call.transcript_segment' | 'call.recording_ready' | 'call.permission_request' | 'email.sent' | 'email.updated' | 'email.deleted' | 'email.send_failed' | 'email.opened' | 'email.link_clicked' | 'email.thread_replied' | 'email.bounced' | 'workflow.run.started' | 'workflow.run.completed' | 'workflow.run.failed' | 'automation.alert.opened' | 'automation.alert.escalated' | 'automation.alert.resolved' | 'creator_campaign.budget_exhausted' | 'creator_campaign.closed' | 'campaign_participant.joined' | 'campaign_participant.pending' | 'campaign_participant.approved' | 'campaign_participant.denied' | 'campaign_participant.suspended' | 'campaign_participant.removed' | 'campaign_submission.received' | 'campaign_submission.flagged' | 'campaign_submission.pending_review' | 'campaign_submission.approved' | 'campaign_submission.rejected' | 'campaign_draft.submitted' | 'campaign_draft.approved' | 'campaign_draft.revision_requested' | 'campaign_draft.rejected' | 'campaign_payout.payable' | 'campaign_payout.settled' | 'campaign_payout.failed' | 'campaign_sample.requested' | 'campaign_sample.approved' | 'campaign_sample.shipped' | 'campaign_sample.declined' | 'balance.charged' | 'balance.low' | 'balance.empty' | 'billing.publishing_blocked' | 'billing.publishing_unblocked' | 'managed_ads.application.submitted' | 'managed_ads.application.needs_info' | 'managed_ads.application.approved' | 'managed_ads.application.rejected' | 'managed_ads.account.opened' | 'managed_ads.account.ready' | 'managed_ads.account.paused' | 'managed_ads.account.resumed' | 'managed_ads.verification.action_needed' | 'managed_ads.verification.verified' | 'managed_ads.ad.review' | 'sms.registration.action_required' | 'sms.registration.status_updated' | 'rcs.agent.status_updated' | 'branded_calling.identity.action_required' | 'branded_calling.identity.status_updated' | 'branded_calling.number.status_updated' | 'phone_number.stock_available' | 'tracking_site.ready' | 'tracking_site.status_changed' | 'conversion.received' | 'verification.approved' | 'verification.failed' | 'support.run.completed' | 'support.run.failed' | 'commerce.product.created' | 'commerce.product.updated' | 'commerce.product.deleted' | 'commerce.order.created' | 'commerce.order.updated' | 'commerce.order.refunded' | 'api.changelog.published' | 'job.succeeded' | 'job.failed' | 'automation.run.completed' | 'automation.run.exited' | 'automation.run.failed' | 'automation.run.clicked' | 'ad_change.staged' | 'ad_change.confirmed' | 'ad_change.failed' | 'conversion.delivery_failed'>;
         isActive?: boolean;
         customHeaders?: {
             [key: string]: string;
@@ -146903,7 +147028,7 @@ export type UpdateWebhookData = {
     body: {
         name?: string;
         url?: string;
-        events?: Array<'post.scheduled' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.pending_approval' | 'post.recycled' | 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved' | 'account.connected' | 'account.disconnected' | 'account.recovered' | 'account.restricted' | 'account.rate_limited' | 'account.permissions_changed' | 'account.privacy_request' | 'account.ads.initial_sync_completed' | 'account.ads.sync_failed' | 'account.ads.sync_recovered' | 'message.received' | 'message.sent' | 'message.delivered' | 'message.read' | 'message.failed' | 'message.edited' | 'message.deleted' | 'message.played' | 'message.held' | 'conversation.started' | 'conversation.control_changed' | 'comment.received' | 'reaction.received' | 'referral.received' | 'mention.received' | 'analytics.synced' | 'post.external.created' | 'post.external.updated' | 'post.external.deleted' | 'post.tracking_completed' | 'post.authenticity_changed' | 'review.new' | 'review.updated' | 'review.deleted' | 'review.restored' | 'lead.received' | 'blog.article.published' | 'blog.article.failed' | 'campaign.created' | 'campaign.updated' | 'campaign.status_changed' | 'ad_set.created' | 'ad_set.updated' | 'ad.created' | 'ad.updated' | 'ad.review.approved' | 'ad.review.rejected' | 'ad.delivery_issue' | 'campaign.budget.depleted' | 'ad.video.processed' | 'ad.status_changed' | 'ad_account.status_changed' | 'whatsapp.template.status_updated' | 'whatsapp.template.category_updated' | 'whatsapp.automatic_event' | 'whatsapp.contact.identity_changed' | 'whatsapp.account.status_updated' | 'whatsapp.account.quality_updated' | 'whatsapp.account.health_updated' | 'whatsapp.account.alert_received' | 'whatsapp.account.name_status_updated' | 'whatsapp.number.kyc_submitted' | 'whatsapp.number.activated' | 'whatsapp.number.declined' | 'whatsapp.number.action_required' | 'whatsapp.number.verification_required' | 'whatsapp.number.suspended' | 'whatsapp.number.reactivated' | 'whatsapp.number.released' | 'file.created' | 'file.updated' | 'file.deleted' | 'calendar.event.created' | 'calendar.event.updated' | 'calendar.event.deleted' | 'contact.updated' | 'contact.deleted' | 'contact.tag_added' | 'contact.tag_removed' | 'contact.field_changed' | 'sequence.enrolled' | 'sequence.exited' | 'call.received' | 'call.ended' | 'call.failed' | 'call.transcript_segment' | 'call.recording_ready' | 'call.permission_request' | 'email.sent' | 'email.updated' | 'email.deleted' | 'email.send_failed' | 'email.opened' | 'email.link_clicked' | 'email.thread_replied' | 'email.bounced' | 'workflow.run.started' | 'workflow.run.completed' | 'workflow.run.failed' | 'automation.alert.opened' | 'automation.alert.escalated' | 'automation.alert.resolved' | 'creator_campaign.budget_exhausted' | 'creator_campaign.closed' | 'campaign_participant.joined' | 'campaign_participant.pending' | 'campaign_participant.approved' | 'campaign_participant.denied' | 'campaign_participant.suspended' | 'campaign_participant.removed' | 'campaign_submission.received' | 'campaign_submission.flagged' | 'campaign_submission.pending_review' | 'campaign_submission.approved' | 'campaign_submission.rejected' | 'campaign_draft.submitted' | 'campaign_draft.approved' | 'campaign_draft.revision_requested' | 'campaign_draft.rejected' | 'campaign_payout.payable' | 'campaign_payout.settled' | 'campaign_payout.failed' | 'campaign_sample.requested' | 'campaign_sample.approved' | 'campaign_sample.shipped' | 'campaign_sample.declined' | 'balance.charged' | 'balance.low' | 'balance.empty' | 'billing.publishing_blocked' | 'billing.publishing_unblocked' | 'managed_ads.application.submitted' | 'managed_ads.application.needs_info' | 'managed_ads.application.approved' | 'managed_ads.application.rejected' | 'managed_ads.account.opened' | 'managed_ads.account.ready' | 'managed_ads.account.paused' | 'managed_ads.account.resumed' | 'managed_ads.verification.action_needed' | 'managed_ads.verification.verified' | 'managed_ads.ad.review' | 'sms.registration.action_required' | 'sms.registration.status_updated' | 'rcs.agent.status_updated' | 'branded_calling.identity.action_required' | 'branded_calling.identity.status_updated' | 'branded_calling.number.status_updated' | 'phone_number.stock_available' | 'tracking_site.ready' | 'tracking_site.status_changed' | 'conversion.received' | 'verification.approved' | 'verification.failed' | 'support.run.completed' | 'support.run.failed' | 'commerce.product.created' | 'commerce.product.updated' | 'commerce.product.deleted' | 'commerce.order.created' | 'commerce.order.updated' | 'commerce.order.refunded' | 'api.changelog.published' | 'job.succeeded' | 'job.failed' | 'automation.run.completed' | 'automation.run.exited' | 'automation.run.failed' | 'automation.run.clicked' | 'ad_change.staged' | 'ad_change.confirmed' | 'ad_change.failed'>;
+        events?: Array<'post.scheduled' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.pending_approval' | 'post.recycled' | 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved' | 'account.connected' | 'account.disconnected' | 'account.recovered' | 'account.restricted' | 'account.rate_limited' | 'account.permissions_changed' | 'account.privacy_request' | 'account.ads.initial_sync_completed' | 'account.ads.sync_failed' | 'account.ads.sync_recovered' | 'message.received' | 'message.sent' | 'message.delivered' | 'message.read' | 'message.failed' | 'message.edited' | 'message.deleted' | 'message.played' | 'message.held' | 'conversation.started' | 'conversation.control_changed' | 'comment.received' | 'reaction.received' | 'referral.received' | 'mention.received' | 'analytics.synced' | 'post.external.created' | 'post.external.updated' | 'post.external.deleted' | 'post.tracking_completed' | 'post.authenticity_changed' | 'review.new' | 'review.updated' | 'review.deleted' | 'review.restored' | 'lead.received' | 'blog.article.published' | 'blog.article.failed' | 'campaign.created' | 'campaign.updated' | 'campaign.status_changed' | 'ad_set.created' | 'ad_set.updated' | 'ad.created' | 'ad.updated' | 'ad.review.approved' | 'ad.review.rejected' | 'ad.delivery_issue' | 'campaign.budget.depleted' | 'ad.video.processed' | 'ad.status_changed' | 'ad_account.status_changed' | 'whatsapp.template.status_updated' | 'whatsapp.template.category_updated' | 'whatsapp.automatic_event' | 'whatsapp.contact.identity_changed' | 'whatsapp.account.status_updated' | 'whatsapp.account.quality_updated' | 'whatsapp.account.health_updated' | 'whatsapp.account.alert_received' | 'whatsapp.account.name_status_updated' | 'whatsapp.number.kyc_submitted' | 'whatsapp.number.activated' | 'whatsapp.number.declined' | 'whatsapp.number.action_required' | 'whatsapp.number.verification_required' | 'whatsapp.number.suspended' | 'whatsapp.number.reactivated' | 'whatsapp.number.released' | 'file.created' | 'file.updated' | 'file.deleted' | 'file.picked' | 'calendar.event.created' | 'calendar.event.updated' | 'calendar.event.deleted' | 'contact.updated' | 'contact.deleted' | 'contact.tag_added' | 'contact.tag_removed' | 'contact.field_changed' | 'sequence.enrolled' | 'sequence.exited' | 'call.received' | 'call.ended' | 'call.failed' | 'call.transcript_segment' | 'call.recording_ready' | 'call.permission_request' | 'email.sent' | 'email.updated' | 'email.deleted' | 'email.send_failed' | 'email.opened' | 'email.link_clicked' | 'email.thread_replied' | 'email.bounced' | 'workflow.run.started' | 'workflow.run.completed' | 'workflow.run.failed' | 'automation.alert.opened' | 'automation.alert.escalated' | 'automation.alert.resolved' | 'creator_campaign.budget_exhausted' | 'creator_campaign.closed' | 'campaign_participant.joined' | 'campaign_participant.pending' | 'campaign_participant.approved' | 'campaign_participant.denied' | 'campaign_participant.suspended' | 'campaign_participant.removed' | 'campaign_submission.received' | 'campaign_submission.flagged' | 'campaign_submission.pending_review' | 'campaign_submission.approved' | 'campaign_submission.rejected' | 'campaign_draft.submitted' | 'campaign_draft.approved' | 'campaign_draft.revision_requested' | 'campaign_draft.rejected' | 'campaign_payout.payable' | 'campaign_payout.settled' | 'campaign_payout.failed' | 'campaign_sample.requested' | 'campaign_sample.approved' | 'campaign_sample.shipped' | 'campaign_sample.declined' | 'balance.charged' | 'balance.low' | 'balance.empty' | 'billing.publishing_blocked' | 'billing.publishing_unblocked' | 'managed_ads.application.submitted' | 'managed_ads.application.needs_info' | 'managed_ads.application.approved' | 'managed_ads.application.rejected' | 'managed_ads.account.opened' | 'managed_ads.account.ready' | 'managed_ads.account.paused' | 'managed_ads.account.resumed' | 'managed_ads.verification.action_needed' | 'managed_ads.verification.verified' | 'managed_ads.ad.review' | 'sms.registration.action_required' | 'sms.registration.status_updated' | 'rcs.agent.status_updated' | 'branded_calling.identity.action_required' | 'branded_calling.identity.status_updated' | 'branded_calling.number.status_updated' | 'phone_number.stock_available' | 'tracking_site.ready' | 'tracking_site.status_changed' | 'conversion.received' | 'verification.approved' | 'verification.failed' | 'support.run.completed' | 'support.run.failed' | 'commerce.product.created' | 'commerce.product.updated' | 'commerce.product.deleted' | 'commerce.order.created' | 'commerce.order.updated' | 'commerce.order.refunded' | 'api.changelog.published' | 'job.succeeded' | 'job.failed' | 'automation.run.completed' | 'automation.run.exited' | 'automation.run.failed' | 'automation.run.clicked' | 'ad_change.staged' | 'ad_change.confirmed' | 'ad_change.failed' | 'conversion.delivery_failed'>;
         isActive?: boolean;
         customHeaders?: {
             [key: string]: string;
