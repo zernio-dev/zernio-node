@@ -15734,6 +15734,187 @@ export type PostWindow = {
     } | null;
 };
 
+export type AutomationTriggerField = {
+    type: 'comment.keyword' | 'comment.live' | 'story.reply' | 'story.mention';
+    profileId: string;
+    accountId: string;
+    platformPostId?: string | null;
+    targetType?: 'post' | 'ad';
+    postId?: string | null;
+    postTitle?: string | null;
+    filter: {
+        left: {
+            var: string;
+        };
+        op: 'matches_text';
+        right: {
+            keywords: Array<string>;
+            mode: 'contains' | 'word' | 'exact';
+            exclude?: Array<string> | null;
+            typoTolerance?: boolean | null;
+        };
+    };
+    entry: Array<'like' | 'hide' | 'reply' | 'delay' | 'dm' | 'audience' | 'gate' | 'decline' | 'gate_wait' | 'gate_check' | 'nudge' | 'nudge_end'>;
+} | unknown;
+
+export type AutomationOrTriggersField = Array<{
+    type: 'dm.keyword';
+    filter: {
+        left: {
+            var: string;
+        };
+        op: 'matches_text';
+        right: {
+            keywords: Array<string>;
+            mode: 'contains' | 'word' | 'exact';
+            exclude?: Array<string> | null;
+            typoTolerance?: boolean | null;
+        };
+    };
+    entry: Array<'like' | 'hide' | 'reply' | 'delay' | 'dm' | 'audience' | 'gate' | 'decline' | 'gate_wait' | 'gate_check' | 'nudge' | 'nudge_end'>;
+}> | unknown;
+
+export type AutomationGraphField = {
+    nodes: Array<{
+        id: 'like';
+        type: 'comments.like';
+        config: {
+            [key: string]: never;
+        };
+    } | {
+        id: 'hide';
+        type: 'comments.hide';
+        config: {
+            [key: string]: never;
+        };
+    } | {
+        id: 'reply';
+        type: 'comments.reply';
+        config: {
+            text?: string | null;
+            variations?: Array<string> | null;
+            publicReplyPolicy: 'after_dm' | 'always';
+            secondsAfterTrigger: number;
+        };
+    } | {
+        id: 'delay';
+        type: 'delay';
+        config: {
+            delaySeconds: number;
+        };
+    } | {
+        id: 'dm';
+        type: 'messages.send';
+        config: {
+            via: 'trigger';
+            text: string;
+            variations?: Array<string> | null;
+            buttons?: unknown;
+            template?: unknown;
+            quickReplies?: unknown;
+            media?: unknown;
+            linkTracking?: boolean;
+            clickTag?: string | null;
+        };
+    } | {
+        id: 'audience';
+        type: 'condition';
+        config: {
+            rules: Array<{
+                id: 'not_following';
+                variable: 'contact.isFollower';
+                operator: 'not_equals';
+                value: 'true';
+            } | {
+                id: 'is_follower';
+                variable: 'contact.isFollower';
+                operator: 'is_true';
+            } | {
+                id: 'below_min';
+                variable: 'contact.followerCount';
+                operator: 'less_than';
+                value: string;
+            } | {
+                id: 'below_min';
+                variable: 'contact.followerCount';
+                operator: 'not_exists';
+            }>;
+        };
+    } | {
+        id: 'gate';
+        type: 'messages.send';
+        config: {
+            via: 'trigger';
+            unlock: 'follow' | 'tap';
+            text?: string | null;
+            confirmLabel?: string | null;
+            profileLabel?: string | null;
+        };
+    } | {
+        id: 'decline';
+        type: 'messages.send';
+        config: {
+            via: 'trigger';
+            text: string;
+            confirmLabel?: string | null;
+            profileLabel?: string | null;
+        };
+    } | {
+        id: 'gate_wait';
+        type: 'wait_for_event';
+        config: {
+            event: 'button_tap';
+        };
+    } | {
+        id: 'gate_check';
+        type: 'condition';
+        config: {
+            rules: Array<{
+                id: 'not_following';
+                variable: 'contact.isFollower';
+                operator: 'not_equals';
+                value: 'true';
+            } | {
+                id: 'is_follower';
+                variable: 'contact.isFollower';
+                operator: 'is_true';
+            } | {
+                id: 'below_min';
+                variable: 'contact.followerCount';
+                operator: 'less_than';
+                value: string;
+            } | {
+                id: 'below_min';
+                variable: 'contact.followerCount';
+                operator: 'not_exists';
+            }>;
+            fresh: true;
+        };
+    } | {
+        id: 'nudge';
+        type: 'messages.send';
+        config: {
+            via: 'trigger';
+            text?: string | null;
+            confirmLabel?: string | null;
+            profileLabel?: string | null;
+        };
+    } | {
+        id: 'nudge_end';
+        type: 'messages.send';
+        config: {
+            via: 'trigger';
+            text?: string | null;
+        };
+    }>;
+    edges: Array<{
+        id?: string;
+        source: 'like' | 'hide' | 'reply' | 'delay' | 'dm' | 'audience' | 'gate' | 'decline' | 'gate_wait' | 'gate_check' | 'nudge' | 'nudge_end';
+        target: 'like' | 'hide' | 'reply' | 'delay' | 'dm' | 'audience' | 'gate' | 'decline' | 'gate_wait' | 'gate_check' | 'nudge' | 'nudge_end';
+        sourceHandle?: ('not_following' | 'is_follower' | 'below_min' | 'default' | 'unknown' | 'tapped' | 'sent') | null;
+    }>;
+} | unknown;
+
 export type AutomationRewind = {
     /**
      * Also answer the comments left before this activation.
@@ -92859,7 +93040,7 @@ export type DeleteAdData = {
     body?: never;
     path: {
         /**
-         * The Zernio ad id; the old id of a merged ad answers the ad it was merged into.
+         * The Zernio ad id, or the numeric platform ad id of an ad Zernio stores; the old Zernio id of a merged ad answers the ad it was merged into.
          */
         adId: string;
     };
@@ -93235,7 +93416,7 @@ export type UpdateAdData = {
     };
     path: {
         /**
-         * The Zernio ad id; the old id of a merged ad answers the ad it was merged into.
+         * The Zernio ad id, or the numeric platform ad id of an ad Zernio stores; the old Zernio id of a merged ad answers the ad it was merged into.
          */
         adId: string;
     };
@@ -93338,7 +93519,7 @@ export type GetAdLiveStatusData = {
     body?: never;
     path: {
         /**
-         * The Zernio ad id; the old id of a merged ad answers the ad it was merged into.
+         * The Zernio ad id, or the numeric platform ad id of an ad Zernio stores; the old Zernio id of a merged ad answers the ad it was merged into.
          */
         adId: string;
     };
@@ -93590,7 +93771,7 @@ export type ValidateAdUpdateData = {
     };
     path: {
         /**
-         * The Zernio ad id; the old id of a merged ad answers the ad it was merged into.
+         * The Zernio ad id, or the numeric platform ad id of an ad Zernio stores; the old Zernio id of a merged ad answers the ad it was merged into.
          */
         adId: string;
     };
@@ -93684,7 +93865,7 @@ export type CreateAdReviewCheckData = {
     body?: never;
     path: {
         /**
-         * The Zernio ad id.
+         * The Zernio ad id, or the numeric platform ad id of an ad Zernio stores; the old Zernio id of a merged ad answers the ad it was merged into.
          */
         adId: string;
     };
@@ -98974,15 +99155,21 @@ export type CreateAutomationData = {
         /**
          * What starts it. Its type decides the kind: comment.keyword is comment to DM, enrolled a sequence, schedule an ad rule.
          */
-        trigger?: unknown;
-        orTriggers?: unknown;
+        trigger?: AutomationTriggerField;
+        /**
+         * Comment to DM only: at most one dm.keyword trigger, so a DM with the same keywords starts the automation at its own entry (v1 alsoMatchInDms).
+         */
+        orTriggers?: AutomationOrTriggersField;
         subjects?: unknown;
         filter?: unknown;
         conditions?: unknown;
         alert?: unknown;
         steps?: unknown;
         limits?: unknown;
-        graph?: unknown;
+        /**
+         * The steps and the edges between them. A comment to DM graph uses steps with fixed ids, one shape per id.
+         */
+        graph?: AutomationGraphField;
         /**
          * Comment automations on Instagram and Facebook only: `{ field: email | phone | either, message }` asks for an email or phone number before the DM and sends the DM once a valid one comes back. null turns it off.
          */
@@ -99256,15 +99443,21 @@ export type UpdateAutomationData = {
         /**
          * What starts it. Its type decides the kind: comment.keyword is comment to DM, enrolled a sequence, schedule an ad rule.
          */
-        trigger?: unknown;
-        orTriggers?: unknown;
+        trigger?: AutomationTriggerField;
+        /**
+         * Comment to DM only: at most one dm.keyword trigger, so a DM with the same keywords starts the automation at its own entry (v1 alsoMatchInDms).
+         */
+        orTriggers?: AutomationOrTriggersField;
         subjects?: unknown;
         filter?: unknown;
         conditions?: unknown;
         alert?: unknown;
         steps?: unknown;
         limits?: unknown;
-        graph?: unknown;
+        /**
+         * The steps and the edges between them. A comment to DM graph uses steps with fixed ids, one shape per id.
+         */
+        graph?: AutomationGraphField;
         /**
          * Comment automations on Instagram and Facebook only: `{ field: email | phone | either, message }` asks for an email or phone number before the DM and sends the DM once a valid one comes back. null turns it off.
          */
