@@ -2728,6 +2728,8 @@ export const createPost = <ThrowOnError extends boolean = false>(options: Option
  * List an account's synced posts
  * Lists the posts Zernio synced from one connected account, newest first, with each post's platform ids. Deleted posts are left out. About the last 12 months are kept per account.
  *
+ * Returned `_id` values are external-post record IDs (accepted by `GET /v1/analytics?postId=`, not by `GET /v1/posts/{postId}`, which returns `404` `post_not_found`). Use `POST /v1/posts/sync-external` to confirm or import a single post by `postId` or `url`.
+ *
  * Use `platformPostId` wherever an endpoint asks for the platform's post id, such as `platformPostId` on POST /v1/comment-automations. On Instagram it is the media id, not the code in an instagram.com link.
  *
  * A post published a moment ago may not be listed yet: call POST /v1/posts/sync-external to fetch it on demand.
@@ -2815,7 +2817,9 @@ export const syncExternalPosts = <ThrowOnError extends boolean = false>(options:
 
 /**
  * Get post
- * Fetch a single post by ID. For published posts, this returns platformPostUrl for each platform.
+ * Fetch a single post created through Zernio by ID. For published posts, this returns platformPostUrl for each platform.
+ *
+ * Passing a synced external post `_id` (from `GET /v1/external-posts` or `GET /v1/posts?source=external`) returns `404` `post_not_found`. To look up or import a single external post, call `POST /v1/posts/sync-external` with `accountId` and the platform `postId` or post `url` (requires `posts:write`). To read metrics for a stored external post ID, call `GET /v1/analytics?postId=`.
  *
  * To wait for a post to publish, subscribe to the `post.published`, `post.failed` and `post.partial` webhooks instead of polling this endpoint. Each event carries the post, so no follow-up read is needed.
  *
