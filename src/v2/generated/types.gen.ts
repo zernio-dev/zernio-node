@@ -6028,6 +6028,18 @@ export type AdAccountAdRequest = {
             id?: string;
             thumbnailUrl?: '' | string;
         };
+        /**
+         * TikTok only: the 1 to 35 public image URLs of a carousel ad, in display order. Each creative with imageUrls becomes one TikTok carousel ad in the same ad group, and needs audio. Another network answers 422 platform_not_supported.
+         */
+        imageUrls?: Array<string>;
+        /**
+         * TikTok only: the carousel ad's music, required with imageUrls. url is a public MP3 of at most 10 MB that Zernio uploads to the ad account; musicId (digits only) is a TikTok music id the ad account can already use. Another network answers 422 platform_not_supported.
+         */
+        audio?: {
+            url: string;
+        } | {
+            musicId: string;
+        };
     }>;
     /**
      * Reddit only: the id of the ad account's payment method (funding instrument) the new campaign bills to. Omitted: the ad account's only usable payment method; with none or several, the campaign is created without one, and a campaign create answers the warning `reddit_payment_method_missing` or `reddit_payment_method_ambiguous`. An id that is not a usable payment method of the ad account is refused with invalid_field_value: a campaign create answers 422, while an ad or boost create, which runs as a job, fails the job with that error. If Reddit cannot list the payment methods, the id is sent as given.
