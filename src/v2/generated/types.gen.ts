@@ -872,6 +872,43 @@ export type EmailSentWebhook = {
          * The message it replied to, for source reply or a scheduled reply sent directly; null for a scheduled reply held as a draft.
          */
         replyToMessageId: string | null;
+        /**
+         * The sent mail in brief, also sent when data.object is truncated.
+         */
+        email: {
+            messageId: string;
+            threadId: string;
+            trackingId: string | null;
+            metadata: {
+                [key: string]: string;
+            } | null;
+            subject: string;
+            from: {
+                email: string;
+                name?: string | null;
+            } | null;
+            to: Array<{
+                email: string;
+                name?: string | null;
+            }>;
+            cc: Array<{
+                email: string;
+                name?: string | null;
+            }>;
+            bcc: Array<{
+                email: string;
+                name?: string | null;
+            }>;
+            sentAt: string;
+        };
+        /**
+         * The draft it was, for source draft.
+         */
+        draftId: string | null;
+        /**
+         * The message it forwarded, for source forward.
+         */
+        forwardedFrom: string | null;
         object: EmailMessage | {
             id: string;
             type: 'email_message';
@@ -897,6 +934,20 @@ export type EmailUpdatedWebhook = {
     apiVersion: 2;
     createdAt: string;
     data: {
+        /**
+         * The message state as the change reported it, also sent when data.object is truncated. Null where the provider did not say.
+         */
+        email: {
+            messageId: string;
+            threadId: string | null;
+            folder: string | null;
+            unread: boolean | null;
+            starred: boolean | null;
+            /**
+             * Gmail: the user labels. Outlook: the categories.
+             */
+            labels: Array<string> | null;
+        };
         /**
          * Gmail: what the change did. Outlook: null, the provider does not say.
          */
