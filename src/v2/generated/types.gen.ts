@@ -88021,7 +88021,7 @@ export type DeleteCampaignData = {
     body?: never;
     path: {
         /**
-         * The Zernio campaign id.
+         * The Zernio campaign id, or the platform campaign id as platformCampaignId shows it. A platform id that matches more than one of your campaigns answers 400 with their Zernio ids.
          */
         campaignId: string;
     };
@@ -88130,7 +88130,7 @@ export type GetCampaignData = {
     body?: never;
     path: {
         /**
-         * The Zernio campaign id.
+         * The Zernio campaign id, or the platform campaign id as platformCampaignId shows it. A platform id that matches more than one of your campaigns answers 400 with their Zernio ids.
          */
         campaignId: string;
     };
@@ -88240,7 +88240,7 @@ export type UpdateCampaignData = {
     };
     path: {
         /**
-         * The Zernio campaign id.
+         * The Zernio campaign id, or the platform campaign id as platformCampaignId shows it. A platform id that matches more than one of your campaigns answers 400 with their Zernio ids.
          */
         campaignId: string;
     };
@@ -88349,7 +88349,7 @@ export type GetCampaignTargetingData = {
     body?: never;
     path: {
         /**
-         * The Zernio campaign id.
+         * The Zernio campaign id, or the platform campaign id as platformCampaignId shows it. A platform id that matches more than one of your campaigns answers 400 with their Zernio ids.
          */
         campaignId: string;
     };
@@ -88491,7 +88491,7 @@ export type UpdateCampaignTargetingData = {
     };
     path: {
         /**
-         * The Zernio campaign id.
+         * The Zernio campaign id, or the platform campaign id as platformCampaignId shows it. A platform id that matches more than one of your campaigns answers 400 with their Zernio ids.
          */
         campaignId: string;
     };
@@ -89527,7 +89527,7 @@ export type DeleteAdSetAssetsData = {
     };
     path: {
         /**
-         * The Zernio ad set id.
+         * The Zernio ad set id, or the platform ad set id as platformAdSetId shows it. A platform id that matches more than one of your ad sets answers 400 with their Zernio ids.
          */
         adSetId: string;
     };
@@ -89636,7 +89636,7 @@ export type ListAdSetAssetsData = {
     body?: never;
     path: {
         /**
-         * The Zernio ad set id.
+         * The Zernio ad set id, or the platform ad set id as platformAdSetId shows it. A platform id that matches more than one of your ad sets answers 400 with their Zernio ids.
          */
         adSetId: string;
     };
@@ -89770,7 +89770,7 @@ export type UpdateAdSetAssetsData = {
     };
     path: {
         /**
-         * The Zernio ad set id.
+         * The Zernio ad set id, or the platform ad set id as platformAdSetId shows it. A platform id that matches more than one of your ad sets answers 400 with their Zernio ids.
          */
         adSetId: string;
     };
@@ -89913,7 +89913,7 @@ export type CreateAdSetAssetsData = {
     };
     path: {
         /**
-         * The Zernio ad set id.
+         * The Zernio ad set id, or the platform ad set id as platformAdSetId shows it. A platform id that matches more than one of your ad sets answers 400 with their Zernio ids.
          */
         adSetId: string;
     };
@@ -90022,7 +90022,7 @@ export type GetCampaignAdScheduleData = {
     body?: never;
     path: {
         /**
-         * The Zernio campaign id.
+         * The Zernio campaign id, or the platform campaign id as platformCampaignId shows it. A platform id that matches more than one of your campaigns answers 400 with their Zernio ids.
          */
         campaignId: string;
     };
@@ -90145,7 +90145,7 @@ export type UpdateCampaignAdScheduleData = {
     };
     path: {
         /**
-         * The Zernio campaign id.
+         * The Zernio campaign id, or the platform campaign id as platformCampaignId shows it. A platform id that matches more than one of your campaigns answers 400 with their Zernio ids.
          */
         campaignId: string;
     };
@@ -90248,7 +90248,7 @@ export type GetCampaignBiddingData = {
     body?: never;
     path: {
         /**
-         * The Zernio campaign id.
+         * The Zernio campaign id, or the platform campaign id as platformCampaignId shows it. A platform id that matches more than one of your campaigns answers 400 with their Zernio ids.
          */
         campaignId: string;
     };
@@ -90342,7 +90342,7 @@ export type ListCampaignNegativeKeywordListsData = {
     body?: never;
     path: {
         /**
-         * The Zernio campaign id.
+         * The Zernio campaign id, or the platform campaign id as platformCampaignId shows it. A platform id that matches more than one of your campaigns answers 400 with their Zernio ids.
          */
         campaignId: string;
     };
@@ -90458,7 +90458,7 @@ export type UpdateCampaignNegativeKeywordListsData = {
     };
     path: {
         /**
-         * The Zernio campaign id.
+         * The Zernio campaign id, or the platform campaign id as platformCampaignId shows it. A platform id that matches more than one of your campaigns answers 400 with their Zernio ids.
          */
         campaignId: string;
     };
@@ -90567,7 +90567,7 @@ export type GetCampaignConversionGoalsData = {
     body?: never;
     path: {
         /**
-         * The Zernio campaign id.
+         * The Zernio campaign id, or the platform campaign id as platformCampaignId shows it. A platform id that matches more than one of your campaigns answers 400 with their Zernio ids.
          */
         campaignId: string;
     };
@@ -90675,7 +90675,7 @@ export type UpdateCampaignConversionGoalsData = {
     };
     path: {
         /**
-         * The Zernio campaign id.
+         * The Zernio campaign id, or the platform campaign id as platformCampaignId shows it. A platform id that matches more than one of your campaigns answers 400 with their Zernio ids.
          */
         campaignId: string;
     };
@@ -90793,7 +90793,7 @@ export type DeleteCampaignAssetsData = {
     };
     path: {
         /**
-         * The Zernio campaign id.
+         * The Zernio campaign id, or the platform campaign id as platformCampaignId shows it. A platform id that matches more than one of your campaigns answers 400 with their Zernio ids.
          */
         campaignId: string;
     };
@@ -90902,7 +90902,7 @@ export type ListCampaignAssetsData = {
     body?: never;
     path: {
         /**
-         * The Zernio campaign id.
+         * The Zernio campaign id, or the platform campaign id as platformCampaignId shows it. A platform id that matches more than one of your campaigns answers 400 with their Zernio ids.
          */
         campaignId: string;
     };
@@ -91036,7 +91036,7 @@ export type UpdateCampaignAssetsData = {
     };
     path: {
         /**
-         * The Zernio campaign id.
+         * The Zernio campaign id, or the platform campaign id as platformCampaignId shows it. A platform id that matches more than one of your campaigns answers 400 with their Zernio ids.
          */
         campaignId: string;
     };
@@ -91181,7 +91181,7 @@ export type CreateCampaignAssetsData = {
     };
     path: {
         /**
-         * The Zernio campaign id.
+         * The Zernio campaign id, or the platform campaign id as platformCampaignId shows it. A platform id that matches more than one of your campaigns answers 400 with their Zernio ids.
          */
         campaignId: string;
     };
@@ -91296,7 +91296,7 @@ export type ListCampaignNegativeKeywordsData = {
     body?: never;
     path: {
         /**
-         * The Zernio campaign id.
+         * The Zernio campaign id, or the platform campaign id as platformCampaignId shows it. A platform id that matches more than one of your campaigns answers 400 with their Zernio ids.
          */
         campaignId: string;
     };
@@ -91449,7 +91449,7 @@ export type UpdateCampaignNegativeKeywordsData = {
     };
     path: {
         /**
-         * The Zernio campaign id.
+         * The Zernio campaign id, or the platform campaign id as platformCampaignId shows it. A platform id that matches more than one of your campaigns answers 400 with their Zernio ids.
          */
         campaignId: string;
     };
@@ -91558,7 +91558,7 @@ export type DeleteAdSetData = {
     body?: never;
     path: {
         /**
-         * The Zernio ad set id.
+         * The Zernio ad set id, or the platform ad set id as platformAdSetId shows it. A platform id that matches more than one of your ad sets answers 400 with their Zernio ids.
          */
         adSetId: string;
     };
@@ -91667,7 +91667,7 @@ export type GetAdSetData = {
     body?: never;
     path: {
         /**
-         * The Zernio ad set id.
+         * The Zernio ad set id, or the platform ad set id as platformAdSetId shows it. A platform id that matches more than one of your ad sets answers 400 with their Zernio ids.
          */
         adSetId: string;
     };
@@ -91923,7 +91923,7 @@ export type UpdateAdSetData = {
     };
     path: {
         /**
-         * The Zernio ad set id.
+         * The Zernio ad set id, or the platform ad set id as platformAdSetId shows it. A platform id that matches more than one of your ad sets answers 400 with their Zernio ids.
          */
         adSetId: string;
     };
@@ -92032,7 +92032,7 @@ export type GetAdSetTargetingData = {
     body?: never;
     path: {
         /**
-         * The Zernio ad set id.
+         * The Zernio ad set id, or the platform ad set id as platformAdSetId shows it. A platform id that matches more than one of your ad sets answers 400 with their Zernio ids.
          */
         adSetId: string;
     };
@@ -92132,7 +92132,7 @@ export type GetAdSetAdResultsData = {
     body?: never;
     path: {
         /**
-         * The Zernio ad set id.
+         * The Zernio ad set id, or the platform ad set id as platformAdSetId shows it. A platform id that matches more than one of your ad sets answers 400 with their Zernio ids.
          */
         adSetId: string;
     };
@@ -92413,7 +92413,7 @@ export type ValidateAdSetUpdateData = {
     };
     path: {
         /**
-         * The Zernio ad set id.
+         * The Zernio ad set id, or the platform ad set id as platformAdSetId shows it. A platform id that matches more than one of your ad sets answers 400 with their Zernio ids.
          */
         adSetId: string;
     };
@@ -92513,7 +92513,7 @@ export type GetAdSetAudiencesData = {
     body?: never;
     path: {
         /**
-         * The Zernio ad set id.
+         * The Zernio ad set id, or the platform ad set id as platformAdSetId shows it. A platform id that matches more than one of your ad sets answers 400 with their Zernio ids.
          */
         adSetId: string;
     };
@@ -92616,7 +92616,7 @@ export type UpdateAdSetAudiencesData = {
     };
     path: {
         /**
-         * The Zernio ad set id.
+         * The Zernio ad set id, or the platform ad set id as platformAdSetId shows it. A platform id that matches more than one of your ad sets answers 400 with their Zernio ids.
          */
         adSetId: string;
     };
