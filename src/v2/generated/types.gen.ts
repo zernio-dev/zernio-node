@@ -19407,6 +19407,18 @@ export type WhatsAppFlow = {
     endpointUri?: string;
     previewUrl?: string;
     previewExpiresAt?: string;
+    /**
+     * Meta's health_status as Meta reports it: whether the flow can be sent, and each entity that blocks it with its errors. Only on a single flow read with include=health.
+     */
+    health?: {};
+    /**
+     * The WhatsApp Business Account that owns the flow, as Meta reports it. Only on a single flow read with include=whatsappBusinessAccount.
+     */
+    whatsappBusinessAccount?: {};
+    /**
+     * The Meta app the flow was created with, as Meta reports it. Only on a single flow read with include=application.
+     */
+    application?: {};
 };
 
 export type WhatsAppFlowAsset = {
@@ -34114,6 +34126,22 @@ export type MediaUpload = {
     uploadUrl: string;
     url: string;
     expiresIn: number;
+    /**
+     * Present when the call carried the file: it is stored and url works now, so there is nothing left to PUT or to complete.
+     */
+    status?: 'completed';
+    /**
+     * With a file: the generated name it is stored under.
+     */
+    filename?: string;
+    /**
+     * With a file: the MIME type it is served with.
+     */
+    contentType?: string;
+    /**
+     * With a file: its size in bytes.
+     */
+    size?: number;
 };
 
 export type CompletedMediaUpload = {
@@ -109487,7 +109515,16 @@ export type GetWhatsAppFlowData = {
         accountId: string;
         flowId: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * Comma separated. health, whatsappBusinessAccount and application add that field, read from Meta in the same call.
+         */
+        include?: string;
+        /**
+         * With include=health: the Meta id of a phone number, to check that the flow works with that number.
+         */
+        phoneNumberId?: string;
+    };
     url: '/channels/whatsapp/{accountId}/flows/{flowId}';
 };
 
@@ -124706,6 +124743,10 @@ export type ListImessageAudienceData = {
          * Part of the contact's phone, email or name.
          */
         search?: string;
+        /**
+         * total for pagination.total, the size of the audience under the same filters.
+         */
+        include?: string;
     };
     url: '/channels/imessage/audience';
 };
@@ -124777,6 +124818,7 @@ export type ListImessageAudienceResponses = {
              */
             nextCursor: string | null;
             hasMore: boolean;
+            total?: ListTotal;
         };
     };
 };
@@ -124938,7 +124980,7 @@ export type ListPostCommentsData = {
          */
         parentCommentId?: string;
         /**
-         * Reddit only.
+         * Reddit only: the subreddit of the post, without r/. Needed when the account has no default subreddit, which wins when it has one.
          */
         subreddit?: string;
     };
@@ -159596,6 +159638,10 @@ export type CreateMediaUploadData = {
     };
     headers: {
         'idempotency-key': string;
+        /**
+         * The URL-encoded file name. Required when the body is the bytes of the file, ignored otherwise.
+         */
+        'X-Filename'?: string;
     };
     path?: never;
     query?: never;
@@ -159606,7 +159652,7 @@ export type CreateMediaUploadErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `media_empty_or_corrupt`, `missing_required_field`, `payload_too_large`, `platform_api_error`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -159633,6 +159679,12 @@ export type CreateMediaUploadErrors = {
      * Error codes: `idempotency_conflict`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
