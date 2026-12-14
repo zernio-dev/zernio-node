@@ -2164,6 +2164,10 @@ export type _Error = {
             estimatedWeeks?: string;
             billedWhenActive?: boolean;
             /**
+             * On 403 inbox_required: true while a legacy paid plan can start the 7-day Inbox trial; otherwise switch to usage-based billing, which includes the inbox.
+             */
+            trialAvailable?: boolean;
+            /**
              * On invalid_field_value for a phone number address: corrections Telnyx or Zernio suggests; a regional_street one must be confirmed by the customer.
              */
             addressSuggestions?: Array<{
@@ -43776,7 +43780,7 @@ export type GetBusinessAgentErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `business_agent_terms_not_accepted`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `business_agent_terms_not_accepted`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -43870,7 +43874,7 @@ export type CreateBusinessAgentOnboardingErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `business_agent_terms_not_accepted`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `business_agent_terms_not_accepted`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -43971,7 +43975,7 @@ export type GetBusinessAgentSettingsErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `business_agent_terms_not_accepted`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `business_agent_terms_not_accepted`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -44080,7 +44084,7 @@ export type UpdateBusinessAgentSettingsErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `business_agent_terms_not_accepted`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `business_agent_terms_not_accepted`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -44171,7 +44175,7 @@ export type GetBusinessAgentBudgetErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `business_agent_terms_not_accepted`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `business_agent_terms_not_accepted`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -44269,7 +44273,7 @@ export type UpdateBusinessAgentBudgetErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `business_agent_terms_not_accepted`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `business_agent_terms_not_accepted`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -44360,7 +44364,7 @@ export type DeleteBusinessAgentBusinessInformationErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `business_agent_terms_not_accepted`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `business_agent_terms_not_accepted`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -44453,7 +44457,7 @@ export type GetBusinessAgentBusinessInformationErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `business_agent_terms_not_accepted`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `business_agent_terms_not_accepted`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -44555,7 +44559,7 @@ export type UpdateBusinessAgentBusinessInformationErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `business_agent_terms_not_accepted`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `business_agent_terms_not_accepted`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -46976,7 +46980,7 @@ export type ListBusinessAgentFaqsErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `business_agent_terms_not_accepted`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `business_agent_terms_not_accepted`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -47078,7 +47082,7 @@ export type CreateBusinessAgentFaqErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `business_agent_terms_not_accepted`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `business_agent_terms_not_accepted`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -47182,7 +47186,7 @@ export type DeleteBusinessAgentFaqErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `business_agent_terms_not_accepted`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `business_agent_terms_not_accepted`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -47276,7 +47280,7 @@ export type GetBusinessAgentFaqErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `business_agent_terms_not_accepted`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `business_agent_terms_not_accepted`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -47374,7 +47378,7 @@ export type UpdateBusinessAgentFaqErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `business_agent_terms_not_accepted`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `business_agent_terms_not_accepted`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -47465,7 +47469,7 @@ export type ListBusinessAgentWebsitesErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `business_agent_terms_not_accepted`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `business_agent_terms_not_accepted`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -47568,7 +47572,7 @@ export type CreateBusinessAgentWebsiteErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `business_agent_terms_not_accepted`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `business_agent_terms_not_accepted`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -47672,7 +47676,7 @@ export type DeleteBusinessAgentWebsiteErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `business_agent_terms_not_accepted`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `business_agent_terms_not_accepted`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -47766,7 +47770,7 @@ export type GetBusinessAgentWebsiteErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `business_agent_terms_not_accepted`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `business_agent_terms_not_accepted`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -47865,7 +47869,7 @@ export type UpdateBusinessAgentWebsiteErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `business_agent_terms_not_accepted`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `business_agent_terms_not_accepted`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -47956,7 +47960,7 @@ export type ListBusinessAgentFilesErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `business_agent_terms_not_accepted`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `business_agent_terms_not_accepted`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -48058,7 +48062,7 @@ export type CreateBusinessAgentFileErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `business_agent_terms_not_accepted`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `business_agent_terms_not_accepted`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -48162,7 +48166,7 @@ export type DeleteBusinessAgentFileErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `business_agent_terms_not_accepted`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `business_agent_terms_not_accepted`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -48256,7 +48260,7 @@ export type GetBusinessAgentFileErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `business_agent_terms_not_accepted`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `business_agent_terms_not_accepted`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -48347,7 +48351,7 @@ export type ListBusinessAgentSkillsErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `business_agent_terms_not_accepted`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `business_agent_terms_not_accepted`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -48447,7 +48451,7 @@ export type CreateBusinessAgentSkillErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `business_agent_terms_not_accepted`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `business_agent_terms_not_accepted`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -48551,7 +48555,7 @@ export type DeleteBusinessAgentSkillErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `business_agent_terms_not_accepted`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `business_agent_terms_not_accepted`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -48645,7 +48649,7 @@ export type GetBusinessAgentSkillErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `business_agent_terms_not_accepted`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `business_agent_terms_not_accepted`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -48741,7 +48745,7 @@ export type UpdateBusinessAgentSkillErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `business_agent_terms_not_accepted`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `business_agent_terms_not_accepted`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -48841,7 +48845,7 @@ export type ListBusinessAgentUiSkillsErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `business_agent_terms_not_accepted`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `business_agent_terms_not_accepted`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -48950,7 +48954,7 @@ export type CreateBusinessAgentUiSkillErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `business_agent_terms_not_accepted`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `business_agent_terms_not_accepted`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -49054,7 +49058,7 @@ export type DeleteBusinessAgentUiSkillErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `business_agent_terms_not_accepted`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `business_agent_terms_not_accepted`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -49148,7 +49152,7 @@ export type GetBusinessAgentUiSkillErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `business_agent_terms_not_accepted`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `business_agent_terms_not_accepted`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -49246,7 +49250,7 @@ export type UpdateBusinessAgentUiSkillErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `business_agent_terms_not_accepted`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `business_agent_terms_not_accepted`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -49337,7 +49341,7 @@ export type ListBusinessAgentAllowlistErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `business_agent_terms_not_accepted`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `business_agent_terms_not_accepted`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -49438,7 +49442,7 @@ export type CreateBusinessAgentAllowlistEntryErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `business_agent_terms_not_accepted`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `business_agent_terms_not_accepted`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -49542,7 +49546,7 @@ export type DeleteBusinessAgentAllowlistEntryErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `business_agent_terms_not_accepted`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `business_agent_terms_not_accepted`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -49635,7 +49639,7 @@ export type ListBusinessAgentConnectorsErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `business_agent_terms_not_accepted`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `business_agent_terms_not_accepted`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -49769,7 +49773,7 @@ export type CreateBusinessAgentConnectorErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `business_agent_terms_not_accepted`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `business_agent_terms_not_accepted`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -49873,7 +49877,7 @@ export type DeleteBusinessAgentConnectorErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `business_agent_terms_not_accepted`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `business_agent_terms_not_accepted`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -49967,7 +49971,7 @@ export type GetBusinessAgentConnectorErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `business_agent_terms_not_accepted`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `business_agent_terms_not_accepted`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -50097,7 +50101,7 @@ export type UpdateBusinessAgentConnectorErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `business_agent_terms_not_accepted`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `business_agent_terms_not_accepted`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -50189,7 +50193,7 @@ export type ListBusinessAgentConnectorToolsErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `business_agent_terms_not_accepted`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `business_agent_terms_not_accepted`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -50293,7 +50297,7 @@ export type CreateBusinessAgentConnectorToolErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `business_agent_terms_not_accepted`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `business_agent_terms_not_accepted`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -50398,7 +50402,7 @@ export type DeleteBusinessAgentConnectorToolErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `business_agent_terms_not_accepted`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `business_agent_terms_not_accepted`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -50493,7 +50497,7 @@ export type GetBusinessAgentConnectorToolErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `business_agent_terms_not_accepted`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `business_agent_terms_not_accepted`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -50593,7 +50597,7 @@ export type UpdateBusinessAgentConnectorToolErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `business_agent_terms_not_accepted`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `business_agent_terms_not_accepted`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -50718,7 +50722,7 @@ export type CreateBusinessAgentConnectorCredentialsErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `business_agent_terms_not_accepted`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `business_agent_terms_not_accepted`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -50810,7 +50814,7 @@ export type CreateBusinessAgentConnectorToolRefreshErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `business_agent_terms_not_accepted`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `business_agent_terms_not_accepted`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -50910,7 +50914,7 @@ export type GetBusinessAgentConnectorLogsErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `business_agent_terms_not_accepted`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `business_agent_terms_not_accepted`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -51005,7 +51009,7 @@ export type CreateBusinessAgentConnectorToolRunErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `business_agent_terms_not_accepted`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `business_agent_terms_not_accepted`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -51099,7 +51103,7 @@ export type CreateBusinessAgentTestMessageErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `business_agent_terms_not_accepted`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `business_agent_terms_not_accepted`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -51198,7 +51202,7 @@ export type CreateBusinessAgentEventErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `business_agent_terms_not_accepted`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `business_agent_terms_not_accepted`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -51296,7 +51300,7 @@ export type GetBusinessAgentEventErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `business_agent_terms_not_accepted`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `business_agent_terms_not_accepted`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -51387,7 +51391,7 @@ export type ListBusinessAgentEvalCasesErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `business_agent_terms_not_accepted`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `business_agent_terms_not_accepted`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -51483,7 +51487,7 @@ export type CreateBusinessAgentEvalRunErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `business_agent_terms_not_accepted`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `business_agent_terms_not_accepted`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -51581,7 +51585,7 @@ export type GetBusinessAgentEvalRunErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `business_agent_terms_not_accepted`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `business_agent_terms_not_accepted`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -51677,7 +51681,7 @@ export type ListBusinessAgentEvalSummariesErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `business_agent_terms_not_accepted`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `business_agent_terms_not_accepted`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -51773,7 +51777,7 @@ export type ListBusinessAgentEvaluationsErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `business_agent_terms_not_accepted`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `business_agent_terms_not_accepted`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -96432,7 +96436,7 @@ export type ExportCollectedContactsErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -96751,7 +96755,7 @@ export type ListAutomationsErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -97048,7 +97052,7 @@ export type GetAutomationErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -98380,7 +98384,7 @@ export type ListAutomationRunsErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -98664,7 +98668,7 @@ export type StartAutomationRunErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -98780,7 +98784,7 @@ export type StartAutomationManualRunErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -98879,7 +98883,7 @@ export type CreateAutomationEnrollmentErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -98971,7 +98975,7 @@ export type DeleteAutomationEnrollmentErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -99058,7 +99062,7 @@ export type ListAutomationVersionsErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -99146,7 +99150,7 @@ export type GetAutomationVersionErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -99232,7 +99236,7 @@ export type RestoreAutomationVersionErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -103833,7 +103837,7 @@ export type ListWhatsAppSandboxSessionsErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -103934,7 +103938,7 @@ export type StartWhatsAppSandboxSessionErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -104032,7 +104036,7 @@ export type DeleteWhatsAppSandboxSessionErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -104141,7 +104145,7 @@ export type ListWhatsAppTemplatesErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -104409,7 +104413,7 @@ export type CreateWhatsAppTemplateErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -104510,7 +104514,7 @@ export type DeleteWhatsAppTemplateErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -104602,7 +104606,7 @@ export type GetWhatsAppTemplateErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -104843,7 +104847,7 @@ export type UpdateWhatsAppTemplateErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -104943,7 +104947,7 @@ export type GetWhatsAppLibraryTemplateErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -105031,7 +105035,7 @@ export type GetWhatsAppFlowsEncryptionKeyErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -105124,7 +105128,7 @@ export type UpdateWhatsAppFlowsEncryptionKeyErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -105221,7 +105225,7 @@ export type ListWhatsAppFlowsErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -105336,7 +105340,7 @@ export type CreateWhatsAppFlowErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -105431,7 +105435,7 @@ export type DeleteWhatsAppFlowErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -105523,7 +105527,7 @@ export type GetWhatsAppFlowErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -105627,7 +105631,7 @@ export type UpdateWhatsAppFlowErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -105716,7 +105720,7 @@ export type ListWhatsAppFlowAssetsErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -105812,7 +105816,7 @@ export type GetWhatsAppFlowPreviewErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -105901,7 +105905,7 @@ export type ListWhatsAppFlowVersionsErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -105991,7 +105995,7 @@ export type ListWhatsAppUsernameSuggestionsErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -106086,7 +106090,7 @@ export type GetWhatsAppBusinessProfileErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `whatsapp_username_ineligible`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `whatsapp_username_ineligible`.
      */
     403: _Error;
     /**
@@ -106215,7 +106219,7 @@ export type UpdateWhatsAppBusinessProfileErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `whatsapp_username_ineligible`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `whatsapp_username_ineligible`.
      */
     403: _Error;
     /**
@@ -106342,7 +106346,7 @@ export type GetWhatsAppPricingAnalyticsErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -106457,7 +106461,7 @@ export type ListWhatsAppFlowResponsesErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -106559,7 +106563,7 @@ export type UnblockWhatsAppUsersErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -106668,7 +106672,7 @@ export type ListWhatsAppBlockedUsersErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -106772,7 +106776,7 @@ export type BlockWhatsAppUsersErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -106876,7 +106880,7 @@ export type GetWhatsAppBlockedUserErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -107519,7 +107523,7 @@ export type ListWhatsAppAccountEventsErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -107626,7 +107630,7 @@ export type ClearWhatsAppConversationalAutomationErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -107730,7 +107734,7 @@ export type GetWhatsAppConversationalAutomationErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -107841,7 +107845,7 @@ export type UpdateWhatsAppConversationalAutomationErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -107945,7 +107949,7 @@ export type GetWhatsAppAccountErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -108078,7 +108082,7 @@ export type DisableWhatsAppCallingErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -108206,7 +108210,7 @@ export type GetWhatsAppCallingErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -108343,7 +108347,7 @@ export type UpdateWhatsAppCallingErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -108492,7 +108496,7 @@ export type EnableWhatsAppCallingErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -108631,7 +108635,7 @@ export type StartWhatsAppCallerIdVerificationErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -108725,7 +108729,7 @@ export type VerifyWhatsAppCallerIdErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -109138,7 +109142,7 @@ export type DownloadWhatsAppMediaErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -109235,7 +109239,7 @@ export type ListWhatsAppGroupsErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -109346,7 +109350,7 @@ export type CreateWhatsAppGroupErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -109447,7 +109451,7 @@ export type DeleteWhatsAppGroupErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -109542,7 +109546,7 @@ export type GetWhatsAppGroupErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -109653,7 +109657,7 @@ export type UpdateWhatsAppGroupErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -109757,7 +109761,7 @@ export type CreateWhatsAppGroupInviteLinkErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -109859,7 +109863,7 @@ export type RejectWhatsAppGroupJoinRequestsErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -109953,7 +109957,7 @@ export type ListWhatsAppGroupJoinRequestsErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -110052,7 +110056,7 @@ export type ApproveWhatsAppGroupJoinRequestsErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -110148,7 +110152,7 @@ export type RemoveWhatsAppGroupParticipantsErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -110244,7 +110248,7 @@ export type AddWhatsAppGroupParticipantsErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -110343,7 +110347,7 @@ export type ListPhoneNumbersErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -110467,7 +110471,7 @@ export type PurchasePhoneNumberErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -110691,7 +110695,7 @@ export type GetPhoneNumberAvailabilityErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -110833,7 +110837,7 @@ export type SearchPhoneNumbersErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -110923,7 +110927,7 @@ export type ListPhoneNumberPortInsErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -111067,7 +111071,7 @@ export type CreatePhoneNumberPortInErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -111168,7 +111172,7 @@ export type CancelPhoneNumberPortInErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -111256,7 +111260,7 @@ export type GetPhoneNumberPortInRequirementsErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -111345,7 +111349,7 @@ export type GetPhoneNumberPortInCountryRequirementsErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -111439,7 +111443,7 @@ export type CheckPhoneNumberPortabilityErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -111537,7 +111541,7 @@ export type UploadPhoneNumberPortInDocumentErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -112547,7 +112551,7 @@ export type GetPhoneNumberRemediationErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -112741,7 +112745,7 @@ export type RespondToPhoneNumberRemediationErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -114773,7 +114777,7 @@ export type GetPhoneNumberKycFormErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -114934,7 +114938,7 @@ export type CheckPhoneNumberKycAddressErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -115039,7 +115043,7 @@ export type UploadPhoneNumberKycDocumentErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -115126,7 +115130,7 @@ export type DownloadPhoneNumberKycDocumentErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -115225,7 +115229,7 @@ export type ReviewPhoneNumberKycErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -115417,7 +115421,7 @@ export type SubmitPhoneNumberKycErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -115730,7 +115734,7 @@ export type GetPhoneNumberErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -115824,7 +115828,7 @@ export type UpdatePhoneNumberErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -115914,7 +115918,7 @@ export type RequestPhoneNumberWhatsAppCodeErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -116577,7 +116581,7 @@ export type ListRcsBrandsErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -116661,7 +116665,7 @@ export type ListRcsAgentsErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -116802,7 +116806,7 @@ export type CreateRcsAgentErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `profile_over_limit`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `profile_over_limit`.
      */
     403: _Error;
     /**
@@ -116893,7 +116897,7 @@ export type DeactivateRcsAgentErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -116978,7 +116982,7 @@ export type GetRcsAgentErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -117111,7 +117115,7 @@ export type UpdateRcsAgentErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -117220,7 +117224,7 @@ export type RequestRcsAgentLaunchErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -117305,7 +117309,7 @@ export type ListRcsTestDevicesErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -117394,7 +117398,7 @@ export type AddRcsTestDeviceErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -117480,7 +117484,7 @@ export type RemoveRcsTestDeviceErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -117569,7 +117573,7 @@ export type CheckRcsCapabilitiesErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -117660,7 +117664,7 @@ export type UploadRcsAssetErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -117758,7 +117762,7 @@ export type ListSmsCarrierOptOutsErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -119475,7 +119479,7 @@ export type OrderImessageSenderErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `imessage_sender_limit`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `profile_over_limit`.
+     * Error codes: `imessage_sender_limit`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `profile_over_limit`.
      */
     403: _Error;
     /**
@@ -120026,7 +120030,7 @@ export type ListImessageAvailableNumbersErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -120113,7 +120117,7 @@ export type ReserveImessageAvailableNumberErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -120205,7 +120209,7 @@ export type CreateImessageGroupErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -120294,7 +120298,7 @@ export type GetImessageGroupErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -120389,7 +120393,7 @@ export type UpdateImessageGroupErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -120482,7 +120486,7 @@ export type AddImessageGroupParticipantErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -120579,7 +120583,7 @@ export type RemoveImessageGroupParticipantErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -120665,7 +120669,7 @@ export type ListImessageSandboxContactsErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -120747,7 +120751,7 @@ export type AddImessageSandboxContactErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -120826,7 +120830,7 @@ export type RemoveImessageSandboxContactErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -120929,7 +120933,7 @@ export type ListImessageAudienceErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -121036,7 +121040,7 @@ export type ListCommentedPostsErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -121170,7 +121174,7 @@ export type ListPostCommentsErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `ad_not_commentable`, `ads_addon_required`, `ads_connection_read_only`, `feature_not_available`, `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `ad_not_commentable`, `ads_addon_required`, `ads_connection_read_only`, `feature_not_available`, `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -121304,7 +121308,7 @@ export type CreateCommentErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `account_read_only`, `creator_account_read_only`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_read_only`, `creator_account_read_only`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -121424,7 +121428,7 @@ export type CreateCommentReplyErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `account_read_only`, `ads_addon_required`, `ads_connection_read_only`, `creator_account_read_only`, `feature_not_available`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_read_only`, `ads_addon_required`, `ads_connection_read_only`, `creator_account_read_only`, `feature_not_available`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -121553,7 +121557,7 @@ export type CreateCommentPrivateReplyErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `account_read_only`, `creator_account_read_only`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_read_only`, `creator_account_read_only`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -121662,7 +121666,7 @@ export type DeleteCommentErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `account_read_only`, `ads_addon_required`, `ads_connection_read_only`, `creator_account_read_only`, `feature_not_available`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_read_only`, `ads_addon_required`, `ads_connection_read_only`, `creator_account_read_only`, `feature_not_available`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -121805,7 +121809,7 @@ export type UpdateCommentErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `account_read_only`, `ads_addon_required`, `ads_connection_read_only`, `creator_account_read_only`, `feature_not_available`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_read_only`, `ads_addon_required`, `ads_connection_read_only`, `creator_account_read_only`, `feature_not_available`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -121908,7 +121912,7 @@ export type UnlikePostErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `account_read_only`, `creator_account_read_only`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `account_read_only`, `creator_account_read_only`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -122009,7 +122013,7 @@ export type LikePostErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `account_read_only`, `creator_account_read_only`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `account_read_only`, `creator_account_read_only`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -122110,7 +122114,7 @@ export type ListMentionsErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -122211,7 +122215,7 @@ export type SyncMentionsErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -122307,7 +122311,7 @@ export type CreateMentionReplyErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `account_read_only`, `creator_account_read_only`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_read_only`, `creator_account_read_only`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -122431,7 +122435,7 @@ export type ListReviewsErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -122539,7 +122543,7 @@ export type GetReviewErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -122630,7 +122634,7 @@ export type DeleteReviewReplyErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `account_read_only`, `creator_account_read_only`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_read_only`, `creator_account_read_only`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -122726,7 +122730,7 @@ export type CreateReviewReplyErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `account_read_only`, `creator_account_read_only`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_read_only`, `creator_account_read_only`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -131579,7 +131583,7 @@ export type ListContactsErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -131693,7 +131697,7 @@ export type CreateContactErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -131784,7 +131788,7 @@ export type ListContactTagsErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -131871,7 +131875,7 @@ export type ListContactFieldsErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -131965,7 +131969,7 @@ export type CreateContactFieldErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -132059,7 +132063,7 @@ export type DeleteCustomFieldErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -132153,7 +132157,7 @@ export type UpdateContactFieldErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -132253,7 +132257,7 @@ export type CreateContactImportErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -132351,7 +132355,7 @@ export type DeleteContactOptOutErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -132448,7 +132452,7 @@ export type ListContactOptOutsErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -132543,7 +132547,7 @@ export type CreateContactOptOutErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -132634,7 +132638,7 @@ export type DeleteContactErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -132722,7 +132726,7 @@ export type GetContactErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -132823,7 +132827,7 @@ export type UpdateContactErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -132908,7 +132912,7 @@ export type ListContactChannelsErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -133012,7 +133016,7 @@ export type ListBroadcastsErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -133164,7 +133168,7 @@ export type CreateBroadcastErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -133259,7 +133263,7 @@ export type DeleteBroadcastErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -133347,7 +133351,7 @@ export type GetBroadcastErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -133467,7 +133471,7 @@ export type UpdateBroadcastErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -133554,7 +133558,7 @@ export type ScheduleBroadcastErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -133639,7 +133643,7 @@ export type CancelBroadcastErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -133727,7 +133731,7 @@ export type SendBroadcastErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -133828,7 +133832,7 @@ export type ListBroadcastRecipientsErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -133937,7 +133941,7 @@ export type AddBroadcastRecipientsErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -134029,7 +134033,7 @@ export type CreateBroadcastRecipientImportErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -134750,7 +134754,7 @@ export type GetCallPermissionsErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -134855,7 +134859,7 @@ export type CreateCallPermissionRequestErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -134964,7 +134968,7 @@ export type CreateWhatsAppCallErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -135076,7 +135080,7 @@ export type EstimateWhatsAppCallErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -136630,7 +136634,7 @@ export type ListConversationsErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -136750,7 +136754,7 @@ export type SearchConversationsErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -136852,7 +136856,7 @@ export type PurgeConversationsErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `workspace_forbidden`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `workspace_forbidden`.
      */
     403: _Error;
     /**
@@ -136946,7 +136950,7 @@ export type DeleteConversationErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -137034,7 +137038,7 @@ export type GetConversationErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -137127,7 +137131,7 @@ export type UpdateConversationErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -137215,7 +137219,7 @@ export type GetMessengerContactErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -137329,7 +137333,7 @@ export type ListConversationMessagesErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -137434,7 +137438,7 @@ export type CreateConversationReadErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -137528,7 +137532,7 @@ export type CreateTypingIndicatorErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -137627,7 +137631,7 @@ export type CreateThreadControlChangeErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -137725,7 +137729,7 @@ export type DeleteMessageErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `account_read_only`, `creator_account_read_only`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_read_only`, `creator_account_read_only`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -137833,7 +137837,7 @@ export type UpdateMessageErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `account_read_only`, `creator_account_read_only`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_read_only`, `creator_account_read_only`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -137931,7 +137935,7 @@ export type DeleteMessageReactionErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `account_read_only`, `creator_account_read_only`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_read_only`, `creator_account_read_only`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -138028,7 +138032,7 @@ export type CreateMessageReactionErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `account_read_only`, `creator_account_read_only`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_read_only`, `creator_account_read_only`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -138124,7 +138128,7 @@ export type GetMessageAttachmentErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -138212,7 +138216,7 @@ export type ListConversationLabelsErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -138319,7 +138323,7 @@ export type CreateConversationLabelErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -138423,7 +138427,7 @@ export type DeleteConversationLabelErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -138523,7 +138527,7 @@ export type ListAccountConversationLabelsErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -138627,7 +138631,7 @@ export type CreateAccountConversationLabelErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -138731,7 +138735,7 @@ export type DeleteAccountConversationLabelErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -138850,7 +138854,7 @@ export type SearchMessagesErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -139198,7 +139202,7 @@ export type SendMessageErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `account_read_only`, `account_suspended`, `creator_account_read_only`, `insufficient_permissions`, `invalid_resource_state`, `metered_billing_required`, `platform_api_error`, `profile_over_limit`.
+     * Error codes: `account_read_only`, `account_suspended`, `creator_account_read_only`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `metered_billing_required`, `platform_api_error`, `profile_over_limit`.
      */
     403: _Error;
     /**
@@ -162689,7 +162693,7 @@ export type ListTrackingDestinationsErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `ad_account_not_selected`, `ads_addon_required`, `ads_connection_read_only`, `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `ad_account_not_selected`, `ads_addon_required`, `ads_connection_read_only`, `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -162863,7 +162867,7 @@ export type CreateTrackingDestinationErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `ad_account_not_selected`, `ads_addon_required`, `ads_connection_read_only`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `ad_account_not_selected`, `ads_addon_required`, `ads_connection_read_only`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -163824,7 +163828,7 @@ export type GetTrackingMetricsErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `ad_account_not_selected`, `ads_addon_required`, `ads_connection_read_only`, `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `ad_account_not_selected`, `ads_addon_required`, `ads_connection_read_only`, `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
