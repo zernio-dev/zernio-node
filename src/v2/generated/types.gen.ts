@@ -9889,7 +9889,7 @@ export type AdKeyword = {
     id: string;
     platformCriterionId: string;
     /**
-     * Google's criterion resource name; on Amazon, {adGroupId}~{keywordId}.
+     * Google's criterion resource name; on Amazon and Apple, {adGroupId}~{keywordId}.
      */
     resourceName: string;
     /**
@@ -9905,6 +9905,9 @@ export type AdKeyword = {
     platformCampaignId: string;
     campaignName: string | null;
     campaignStatus: string | null;
+    /**
+     * The platform ad set (ad group) of the keyword; empty for an Apple Ads campaign negative keyword.
+     */
     platformAdSetId: string;
     adSetName: string | null;
     adSetStatus: string | null;
@@ -77626,7 +77629,7 @@ export type ListAdAccountKeywordsData = {
          */
         campaignId?: string;
         /**
-         * Only the keywords of this platform ad set (Google ad group, Amazon ad group).
+         * Only the keywords of this platform ad set (Google, Amazon or Apple ad group).
          */
         adSetId?: string;
         /**
@@ -77634,17 +77637,21 @@ export type ListAdAccountKeywordsData = {
          */
         status?: 'active' | 'paused';
         /**
-         * Only the keywords with this match type.
+         * Only the keywords with this match type, in any letter case. unknown finds the keywords whose match type Zernio does not recognise.
          */
-        matchType?: 'exact' | 'phrase' | 'broad';
+        matchType?: 'exact' | 'phrase' | 'broad' | 'unknown';
         /**
          * true for negative keywords only, false for positive ones only.
          */
         negative?: boolean;
         /**
-         * Only keywords whose text contains this, case-insensitive. Needs adSetId.
+         * Only keywords whose text contains this, case-insensitive.
          */
         search?: string;
+        /**
+         * Only the keywords with this platform id (Google criterion id, Amazon or Apple keyword id). On Google it is unique only within its ad group: send adSetId too to name one keyword.
+         */
+        platformCriterionId?: string;
     };
     url: '/ad-accounts/{adAccountId}/keywords';
 };
@@ -77737,7 +77744,7 @@ export type ListAdAccountKeywordsResponse = ListAdAccountKeywordsResponses[keyof
 export type CreateAdAccountKeywordsData = {
     body: {
         /**
-         * The platform ad set (Google ad group, Amazon ad group) the keywords go into.
+         * The platform ad set (Google, Amazon or Apple ad group) the keywords go into.
          */
         adSetId: string;
         /**
