@@ -3204,6 +3204,10 @@ export type Account = {
      * Only with include=profile. The profile `profileId` names; null when it no longer exists.
      */
     profile?: AccountProfile | null;
+    /**
+     * Present only when this Meta ads account needs Facebook authorization or its last sync failed, and the caller can read ads.
+     */
+    reconnectWarning?: MetaAdsReconnectWarning;
 };
 
 export type AccountXCapabilities = {
@@ -3225,6 +3229,17 @@ export type AccountProfile = {
      * Your own id set on the profile; null when it has none.
      */
     externalId: string | null;
+};
+
+export type MetaAdsReconnectWarning = {
+    /**
+     * Only meta_ads_reauthorization_required calls for a new login. A failed sync can be temporary.
+     */
+    code: 'meta_ads_reauthorization_required' | 'meta_ads_sync_failed';
+    /**
+     * The linked Facebook account ID, or null when no linked Facebook account is available.
+     */
+    facebookAccountId: string | null;
 };
 
 export type AccountHealth = {
