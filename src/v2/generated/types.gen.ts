@@ -83405,12 +83405,6 @@ export type DeleteLeadErrors = {
      */
     404: _Error;
     /**
-     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
-     *
-     * Error codes: `account_parked`, `platform_api_error`.
-     */
-    409: _Error;
-    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -83450,9 +83444,9 @@ export type DeleteLeadResponses = {
             leadgenId: string;
         };
         /**
-         * What Meta did: deleted, not_found (Meta had no such lead), kept (Meta refused), failed (Meta could not be reached, see metaError).
+         * What Meta did: deleted, not_found (Meta had no such lead), kept (Meta refused), failed (Meta could not be reached, see metaError), not_requested (the lead's connection is parked, so Zernio did not ask Meta, see metaError).
          */
-        metaDeletion: 'deleted' | 'not_found' | 'kept' | 'failed';
+        metaDeletion: 'deleted' | 'not_found' | 'kept' | 'failed' | 'not_requested';
         metaError?: string;
     };
 };
