@@ -234,6 +234,7 @@ export function createNamespaces(transport: Transport<OperationId>) {
       getPublishingLimits: (options: OperationInput<T.GetPublishingLimitsData>) => transport.send<T.GetPublishingLimitsResponse>('getPublishingLimits', options),
       getAccountDailyPostUsage: (options: OperationInput<T.GetAccountDailyPostUsageData>) => transport.send<T.GetAccountDailyPostUsageResponse>('getAccountDailyPostUsage', options),
       getProfileLookup: (options: OperationInput<T.GetProfileLookupData>) => transport.send<T.GetProfileLookupResponse>('getProfileLookup', options),
+      getProfileLookupAll: (options: OperationInput<T.GetProfileLookupData>) => transport.paginate<T.GetProfileLookupResponse>('getProfileLookup', options),
       listSounds: (options: OperationInput<T.ListSoundsData>) => transport.send<T.ListSoundsResponse>('listSounds', options),
       getSound: (options: OperationInput<T.GetSoundData>) => transport.send<T.GetSoundResponse>('getSound', options),
       searchPlaces: (options: OperationInput<T.SearchPlacesData>) => transport.send<T.SearchPlacesResponse>('searchPlaces', options),

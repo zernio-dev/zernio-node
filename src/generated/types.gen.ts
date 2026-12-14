@@ -30719,7 +30719,7 @@ export type WebhookPayloadCampaignUpdated = {
 export type event48 = 'campaign.updated';
 
 /**
- * Webhook payload for comment received events (Instagram, Facebook, Threads, YouTube, LinkedIn, Bluesky, Reddit, TikTok). X/Twitter does NOT fire this event. TikTok events carry only the author id: the comment.update webhook has no username, picture or owner flag.
+ * Webhook payload for comment received events (Instagram, Facebook, Threads, YouTube, LinkedIn, Bluesky, Reddit, TikTok). X/Twitter does NOT fire this event. TikTok events add author username, name and picture when TikTok's comment list already has the comment (best-effort, read right after the event); otherwise they carry only the author id.
  */
 export type WebhookPayloadComment = {
     /**
@@ -45977,7 +45977,7 @@ export type GetTikTokCreatorInfoResponse = ({
          */
         isVerified?: boolean;
         /**
-         * Whether the creator can publish more posts right now
+         * False while a recorded restriction blocks publishing now: the last 3 publishes failed with the same account-level error (such as a ban) and the latest was under 24 hours ago. When TikTok itself says the creator cannot post more, the request fails with rate_limited instead.
          */
         canPostMore?: boolean;
     };
@@ -68689,7 +68689,7 @@ export type EditInboxCommentError = (unknown | ErrorResponse | {
      * Only with `PAYMENT_REQUIRED`: the billing page where the overdue bill is paid.
      */
     billingUrl?: string;
-} | (ApiKeyRateLimitError | ErrorResponse));
+} | (ErrorResponse | ApiKeyRateLimitError));
 
 export type SetCommentModerationData = {
     body: {
@@ -68731,7 +68731,7 @@ export type SetCommentModerationError = (unknown | ErrorResponse | {
      * Only with `PAYMENT_REQUIRED`: the billing page where the overdue bill is paid.
      */
     billingUrl?: string;
-} | (ApiKeyRateLimitError | ErrorResponse));
+} | (ErrorResponse | ApiKeyRateLimitError));
 
 export type HideInboxCommentData = {
     body: {
@@ -68763,7 +68763,7 @@ export type HideInboxCommentError = (unknown | ErrorResponse | {
      * Only with `PAYMENT_REQUIRED`: the billing page where the overdue bill is paid.
      */
     billingUrl?: string;
-} | (ApiKeyRateLimitError | ErrorResponse));
+} | (ErrorResponse | ApiKeyRateLimitError));
 
 export type UnhideInboxCommentData = {
     path: {
@@ -68792,7 +68792,7 @@ export type UnhideInboxCommentError = (unknown | ErrorResponse | {
      * Only with `PAYMENT_REQUIRED`: the billing page where the overdue bill is paid.
      */
     billingUrl?: string;
-} | (ApiKeyRateLimitError | ErrorResponse));
+} | (ErrorResponse | ApiKeyRateLimitError));
 
 export type PinInboxCommentData = {
     body: {
@@ -68824,7 +68824,7 @@ export type PinInboxCommentError = (ErrorResponse | {
      * Only with `PAYMENT_REQUIRED`: the billing page where the overdue bill is paid.
      */
     billingUrl?: string;
-} | unknown | (ApiKeyRateLimitError | ErrorResponse));
+} | unknown | (ErrorResponse | ApiKeyRateLimitError));
 
 export type UnpinInboxCommentData = {
     path: {
@@ -68853,7 +68853,7 @@ export type UnpinInboxCommentError = (ErrorResponse | {
      * Only with `PAYMENT_REQUIRED`: the billing page where the overdue bill is paid.
      */
     billingUrl?: string;
-} | unknown | (ApiKeyRateLimitError | ErrorResponse));
+} | unknown | (ErrorResponse | ApiKeyRateLimitError));
 
 export type LikeInboxCommentData = {
     body: {
@@ -68905,7 +68905,7 @@ export type LikeInboxCommentError = (unknown | ErrorResponse | {
      * Only with `PAYMENT_REQUIRED`: the billing page where the overdue bill is paid.
      */
     billingUrl?: string;
-} | (ApiKeyRateLimitError | ErrorResponse));
+} | (ErrorResponse | ApiKeyRateLimitError));
 
 export type UnlikeInboxCommentData = {
     path: {
@@ -68938,7 +68938,7 @@ export type UnlikeInboxCommentError = (unknown | ErrorResponse | {
      * Only with `PAYMENT_REQUIRED`: the billing page where the overdue bill is paid.
      */
     billingUrl?: string;
-} | (ApiKeyRateLimitError | ErrorResponse));
+} | (ErrorResponse | ApiKeyRateLimitError));
 
 export type LikePostData = {
     body: {

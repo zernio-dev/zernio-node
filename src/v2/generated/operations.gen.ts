@@ -126,7 +126,7 @@ export const operations = {
   getAccountCapabilities: { method: 'GET', path: '/accounts/{accountId}/capabilities' },
   getPublishingLimits: { method: 'GET', path: '/accounts/{accountId}/publishing-limits' },
   getAccountDailyPostUsage: { method: 'GET', path: '/accounts/{accountId}/daily-post-usage' },
-  getProfileLookup: { method: 'GET', path: '/accounts/{accountId}/profile-lookups' },
+  getProfileLookup: { method: 'GET', path: '/accounts/{accountId}/profile-lookups', cursor: 'query' },
   listSounds: { method: 'GET', path: '/accounts/{accountId}/sounds' },
   getSound: { method: 'GET', path: '/accounts/{accountId}/sounds/{soundId}' },
   searchPlaces: { method: 'GET', path: '/accounts/{accountId}/places' },

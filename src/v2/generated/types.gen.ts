@@ -43,6 +43,21 @@ export type YouTubePostEditOptions = {
      * Language spoken in the video, as a BCP-47 code. Without it YouTube may set en-US the first time the metadata is updated.
      */
     defaultAudioLanguage?: string;
+    /**
+     * Translated title and description per language, keyed by BCP-47 code. A language you send is added or replaced; the other languages on the video stay. Needs defaultLanguage when the video has none.
+     */
+    localizations?: {
+        [key: string]: {
+            /**
+             * Title in this language, cut to 100 characters.
+             */
+            title: string;
+            /**
+             * Description in this language, cut to 5000 characters.
+             */
+            description?: string;
+        };
+    };
 };
 
 export type ParkAccountsRequest = {
@@ -3038,6 +3053,14 @@ export type Account = {
      */
     rateLimitedUntil: string | null;
     /**
+     * The follower count Zernio last stored for the account; null when none is known. Only when the caller has the analytics add-on, as in v1. A history of follower counts is GET /metrics/accounts with metrics=followers.
+     */
+    followersCount?: number | null;
+    /**
+     * When followersCount was last stored, or when the account was connected if it was never refreshed; null when neither is known. Only with followersCount.
+     */
+    followersLastUpdated?: string | null;
+    /**
      * Facebook, Instagram and WhatsApp: the messaging restriction Meta last answered with. `pausedUntil` is when held automated messages are tried again. Null when none is recorded, and on every other platform.
      */
     messagingRestriction: {
@@ -3048,6 +3071,14 @@ export type Account = {
         lastSeenAt: string;
         pausedUntil: string | null;
     } | null;
+    /**
+     * X accounts: which X features billed per call are on, `analytics` (analytics syncs) and `inbox` (DM and comment polling), in the shape `PATCH /accounts/{accountId}` takes. A missing flag is off. They only gate accounts billed per X call. Null on every other platform.
+     */
+    xCapabilities: AccountXCapabilities | null;
+    /**
+     * X accounts: the features the monthly X spend cap turned off, which Zernio turns back on, on accounts that are still active, when the billing period rolls over or the cap is raised above the spend or removed. Setting a feature with `PATCH /accounts/{accountId}` clears its flag. A missing flag is off. Null on every other platform.
+     */
+    xCapabilitiesAutoDisabled: AccountXCapabilities | null;
     createdAt: string;
     updatedAt: string;
     metadata?: {};
@@ -3062,6 +3093,11 @@ export type Account = {
      * Only with include=profile. The profile `profileId` names; null when it no longer exists.
      */
     profile?: AccountProfile | null;
+};
+
+export type AccountXCapabilities = {
+    analytics?: boolean;
+    inbox?: boolean;
 };
 
 export type AccountInboundActivity = {
@@ -4357,6 +4393,9 @@ export type PublishingLimits = {
     quotaDurationSeconds: number;
 } | {
     platform: 'tiktok';
+    /**
+     * False while a recorded restriction blocks publishing now: the last 3 publishes failed with the same account-level error (such as a ban) and the latest was under 24 hours ago. When TikTok itself says the creator cannot post more, the request fails with rate_limited instead.
+     */
     canPostMore: boolean;
     creator: {
         nickname: string;
@@ -4412,6 +4451,16 @@ export type ProfileLookup = {
         id: string;
         [key: string]: unknown | string;
     }>;
+    /**
+     * Instagram: send nextCursor as cursor, with the same username and limit, to read the older media after this page. null when Instagram gives no further page.
+     */
+    pagination: {
+        /**
+         * Send it as cursor, with the same query, to read the next page; null on the last page. To go back, send again a cursor received earlier: it reads from that point. Cursors do not expire, except where the list says so (changedSince) and where a list relays a platform cursor the platform expires.
+         */
+        nextCursor: string | null;
+        hasMore: boolean;
+    };
     [key: string]: unknown | 'instagram' | {
         id: string;
         username: string;
@@ -4419,7 +4468,13 @@ export type ProfileLookup = {
     } | Array<{
         id: string;
         [key: string]: unknown | string;
-    }>;
+    }> | {
+        /**
+         * Send it as cursor, with the same query, to read the next page; null on the last page. To go back, send again a cursor received earlier: it reads from that point. Cursors do not expire, except where the list says so (changedSince) and where a list relays a platform cursor the platform expires.
+         */
+        nextCursor: string | null;
+        hasMore: boolean;
+    };
 } | {
     platform: 'linkedin';
     urn: string;
@@ -13690,8 +13745,18 @@ export type CampaignTargeting = {
      * False on campaign types with no audience setting (Performance Max, Demand Gen, App, Smart, Local, Local Services, Hotel, Travel).
      */
     audienceModeEditable: boolean;
+    /**
+     * On a read: the same time as `syncedAt`. On a change: when Zernio read the answer back from Google, or null.
+     */
     cachedAt: string | null;
+    /**
+     * On a read: always false. On a change: true when Google refused the read back for its quota and the last known values are answered.
+     */
     stale: boolean;
+    /**
+     * On a read: when Zernio last stored this from Google, on the Google sync or right after a change made through Zernio. A change leaves it out: it answers what Google holds right after the change.
+     */
+    syncedAt?: string;
 };
 
 export type AssetGroup = {
@@ -14041,13 +14106,17 @@ export type CampaignBidding = {
         name: string;
     } | null;
     /**
-     * When Zernio read and stored the answer, null when it could not store it. A stored copy is reused up to 10 minutes and dropped after every write through Zernio.
+     * On a read: the same time as `syncedAt`. On a change: when Zernio read the answer back from Google, or null.
      */
     cachedAt: string | null;
     /**
-     * True when Google refused the read for its quota and the last stored copy is answered instead.
+     * On a read: always false. On a change: true when Google refused the read back for its quota and the last known values are answered.
      */
     stale: boolean;
+    /**
+     * On a read: when Zernio last stored this from Google, on the Google sync or right after a change made through Zernio. A change leaves it out: it answers what Google holds right after the change.
+     */
+    syncedAt?: string;
 };
 
 export type CampaignNegativeKeywordListsChanged = {
@@ -14425,13 +14494,17 @@ export type AdSetAudiences = {
         usedElsewhere: number;
     } | null;
     /**
-     * When Google was read, for an answer served from the 10 minute cache; null for a live read.
+     * On a read: the same time as `syncedAt`. On a change: when Zernio read the answer back from Google, or null.
      */
     cachedAt: string | null;
     /**
-     * True when Google was out of quota and the last known lists were served.
+     * On a read: always false. On a change: true when Google refused the read back for its quota and the last known values are answered.
      */
     stale: boolean;
+    /**
+     * On a read: when Zernio last stored this from Google, on the Google sync or right after a change made through Zernio. A change leaves it out: it answers what Google holds right after the change.
+     */
+    syncedAt?: string;
 };
 
 export type Ad = {
@@ -15895,6 +15968,121 @@ export type AutomationAlertResolvedWebhook = {
     dataTruncated?: true;
 };
 
+export type AdRuleTriggeredWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'ad_rule.triggered';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        object: AdRuleTrigger | {
+            id: string;
+            type: 'ad_rule_trigger';
+            automationId: string;
+            accountId: string;
+            platformAdAccountId: string;
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the ad_rule_trigger was too large to send: `data.object` holds only `id`, `type`, `automationId`, `accountId` and `platformAdAccountId`, and `GET /v2/automations/{automationId}/runs/{runId}` (with `id` as `runId`) returns the check and its actions.
+     */
+    dataTruncated?: true;
+};
+
+export type AdRuleTrigger = {
+    /**
+     * The check that triggered: the checkId the automation.alert events carry, and the runId GET /automations/{automationId}/runs/{runId} reads it under.
+     */
+    id: string;
+    /**
+     * The ad rule, as GET /automations/{automationId} answers it.
+     */
+    automationId: string;
+    automationName: string;
+    level: 'campaign' | 'adset' | 'ad' | 'keyword' | 'search_term';
+    /**
+     * The ads connection the rule runs on.
+     */
+    accountId: string;
+    platformAdAccountId: string;
+    ranAt: string;
+    /**
+     * The ad account's calendar date the windows were resolved against.
+     */
+    today: string;
+    timezone: string;
+    /**
+     * True when the ad account has no known timezone and UTC was used.
+     */
+    timezoneAssumed: boolean;
+    currency: string | null;
+    /**
+     * The objects the check acted on (notified about, or changed), plus those whose action failed. Each object is announced at most once per rule cooldown; a failed one gets no cooldown and is reported again by the next check.
+     */
+    objects: Array<{
+        /**
+         * The platform's id of the campaign, ad set, ad, keyword or search term.
+         */
+        platformId: string;
+        name: string;
+        platformCampaignId: string | null;
+        /**
+         * The conditions it matched, with the value each metric had.
+         */
+        conditions: Array<{
+            metric: string;
+            window: string;
+            op: string;
+            value: number;
+            actual: number | null;
+        }>;
+        /**
+         * What the rule did to it. Empty on a rule that only notifies.
+         */
+        actions: Array<{
+            type: 'pause' | 'activate' | 'adjust_budget' | 'adjust_bid' | 'adjust_target' | 'reallocate_budget' | 'duplicate' | 'edit_name';
+            status: 'done' | 'skipped' | 'failed';
+            reason: string | null;
+            /**
+             * The daily budget before an adjust_budget or a reallocate_budget.
+             */
+            previousDailyBudget: number | null;
+            /**
+             * The daily budget after an adjust_budget or a reallocate_budget.
+             */
+            newDailyBudget: number | null;
+            /**
+             * The name before an edit_name.
+             */
+            previousName: string | null;
+            /**
+             * The name after an edit_name.
+             */
+            newName: string | null;
+            /**
+             * The bid cap or cost cap before an adjust_bid.
+             */
+            previousBidAmount: number | null;
+            /**
+             * The bid cap or cost cap after an adjust_bid.
+             */
+            newBidAmount: number | null;
+            /**
+             * On an adjust_target, which target moved.
+             */
+            targetMetric: ('cpa' | 'roas') | null;
+            previousTarget: number | null;
+            newTarget: number | null;
+        }>;
+    }>;
+};
+
 /**
  * A template without its automations: GET /automations/templates/{templateId} answers them.
  */
@@ -16086,6 +16274,23 @@ export type Automation = {
         }>;
     };
     /**
+     * Flows only: v1 totalStarted, totalCompleted and totalExited. A sequence counts its contacts in enrollments, a comment to DM automation in stats; other kinds have none.
+     */
+    runCounts?: {
+        /**
+         * Runs started, since the flow was created.
+         */
+        started: number;
+        /**
+         * Runs that reached the end of the flow, an end step included.
+         */
+        completed: number;
+        /**
+         * Runs that left early: a handoff step, an agent step that hands off with handoffPolicy end_run, a newer run in the same conversation, or a wait that expired. A failed run counts as started only.
+         */
+        exited: number;
+    };
+    /**
      * Comment automations only: the Kit, Klaviyo or Mailchimp connections the email collected by contactGate is sent to after the DM, with double opt-in. A failure there never holds the DM.
      */
     contactDestinations?: Array<{
@@ -16116,6 +16321,19 @@ export type Automation = {
             excludedBy?: string;
             at?: string;
         }>;
+    } | {
+        /**
+         * Runs started, since the flow was created.
+         */
+        started: number;
+        /**
+         * Runs that reached the end of the flow, an end step included.
+         */
+        completed: number;
+        /**
+         * Runs that left early: a handoff step, an agent step that hands off with handoffPolicy end_run, a newer run in the same conversation, or a wait that expired. A failed run counts as started only.
+         */
+        exited: number;
     } | Array<{
         accountId: string;
         targetType: 'form' | 'list' | 'audience';
@@ -16162,6 +16380,23 @@ export type ActivatedAutomation = {
         }>;
     };
     /**
+     * Flows only: v1 totalStarted, totalCompleted and totalExited. A sequence counts its contacts in enrollments, a comment to DM automation in stats; other kinds have none.
+     */
+    runCounts?: {
+        /**
+         * Runs started, since the flow was created.
+         */
+        started: number;
+        /**
+         * Runs that reached the end of the flow, an end step included.
+         */
+        completed: number;
+        /**
+         * Runs that left early: a handoff step, an agent step that hands off with handoffPolicy end_run, a newer run in the same conversation, or a wait that expired. A failed run counts as started only.
+         */
+        exited: number;
+    };
+    /**
      * Comment automations only: the Kit, Klaviyo or Mailchimp connections the email collected by contactGate is sent to after the DM, with double opt-in. A failure there never holds the DM.
      */
     contactDestinations?: Array<{
@@ -16202,6 +16437,19 @@ export type ActivatedAutomation = {
             excludedBy?: string;
             at?: string;
         }>;
+    } | {
+        /**
+         * Runs started, since the flow was created.
+         */
+        started: number;
+        /**
+         * Runs that reached the end of the flow, an end step included.
+         */
+        completed: number;
+        /**
+         * Runs that left early: a handoff step, an agent step that hands off with handoffPolicy end_run, a newer run in the same conversation, or a wait that expired. A failed run counts as started only.
+         */
+        exited: number;
     } | Array<{
         accountId: string;
         targetType: 'form' | 'list' | 'audience';
@@ -21423,6 +21671,14 @@ export type Conversation = {
      */
     updatedAt?: string;
     status: 'active' | 'archived';
+    /**
+     * Present once a handover has touched the thread (WhatsApp, Facebook, Instagram). ai_agent: Meta Business Agent answers (WhatsApp) and new inbound messages arrive flagged metadata.standby. app: you hold control. other: another app does, such as a WhatsApp partner or a Messenger or Instagram receiver like Page Inbox. Change it with POST /v2/conversations/{conversationId}/thread-control.
+     */
+    threadControl?: 'app' | 'ai_agent' | 'other';
+    /**
+     * Present only on items listed with folder=requests: a message request the account has not accepted yet.
+     */
+    folder?: 'requests';
     pageId: string | null;
     url?: string | null;
     /**
@@ -21437,7 +21693,7 @@ export type Conversation = {
      * Only with include=referral.
      */
     referral?: ConversationReferralOutput | null;
-    [key: string]: unknown | (string | null) | string | (string | null) | (string | null) | (string | null) | (string | null) | true | ('active' | 'archived') | (string | null) | (string | null) | number | (ConversationReferralOutput | null) | undefined;
+    [key: string]: unknown | (string | null) | string | (string | null) | (string | null) | (string | null) | (string | null) | true | ('active' | 'archived') | ('app' | 'ai_agent' | 'other') | 'requests' | (string | null) | (string | null) | number | (ConversationReferralOutput | null) | undefined;
 };
 
 export type ConversationParticipantMatch = {
@@ -26095,6 +26351,21 @@ export type YouTubePlatformOptions = {
      * Language spoken in the video, as a BCP-47 code. Without it YouTube may set en-US the first time the metadata is updated.
      */
     defaultAudioLanguage?: string;
+    /**
+     * Translated title and description per language, keyed by BCP-47 code such as fr or pt-BR. Needs defaultLanguage.
+     */
+    localizations?: {
+        [key: string]: {
+            /**
+             * Title in this language, cut to 100 characters.
+             */
+            title: string;
+            /**
+             * Description in this language, cut to 5000 characters.
+             */
+            description?: string;
+        };
+    };
 };
 
 export type LinkedinDestination = {
@@ -29499,6 +29770,35 @@ export type TiktokPostLeg = {
         source: string | null;
     } | null;
     /**
+     * Times the publishing pipeline claimed this leg to publish it since it was created or last retried with retryPost (a retry resets it, except on TikTok). A claim the pipeline gives back, because the leg is held or deferred before it is sent, does not count. Not the number of retries (see publishRetries).
+     */
+    publishAttempts: number;
+    /**
+     * Instagram only: automatic re-sends of media_publish on the same container after Meta answered a transient error, 30 min, 2 h and 6 h after each failure, at most 3. 0 when none was scheduled. Not reset by a retry.
+     */
+    publishRetries: number;
+    /**
+     * Set when a published leg later disappears from the platform (deleted there or taken down), null while it is live and again if it reappears. status stays published. The analytics sync detects it, up to a few hours late, and on TikTok also its no_longer_publicly_available webhook, at once.
+     */
+    removedFromPlatformAt: string | null;
+    /**
+     * The platform's own error for the last failed attempt (Instagram and Facebook), access tokens redacted. Cleared when the leg publishes or is retried. error.message stays the summary.
+     */
+    platformError: {
+        code: number | null;
+        subcode: number | null;
+        message: string | null;
+    } | null;
+    /**
+     * Returned by getPost and listPosts on a pending leg of a scheduled, publishing or partial post that the publisher holds because of its account: nothing is sent while it is held. Reconnect or unpark the account to publish it. Absent otherwise, also once the leg, or a partial post, is more than 7 days past due: the publisher no longer takes it.
+     */
+    hold?: {
+        /**
+         * account_inactive: the account lost its connection and the leg waits for a reconnect. account_parked: the owner parked the account and the leg waits for an unpark.
+         */
+        reason: 'account_inactive' | 'account_parked';
+    };
+    /**
      * Set while the leg waits on a platform posting limit: it stays pending and publishes on its own, with no time limit. Null otherwise.
      */
     deferral: {
@@ -29538,6 +29838,35 @@ export type InstagramPostLeg = {
         category: string | null;
         source: string | null;
     } | null;
+    /**
+     * Times the publishing pipeline claimed this leg to publish it since it was created or last retried with retryPost (a retry resets it, except on TikTok). A claim the pipeline gives back, because the leg is held or deferred before it is sent, does not count. Not the number of retries (see publishRetries).
+     */
+    publishAttempts: number;
+    /**
+     * Instagram only: automatic re-sends of media_publish on the same container after Meta answered a transient error, 30 min, 2 h and 6 h after each failure, at most 3. 0 when none was scheduled. Not reset by a retry.
+     */
+    publishRetries: number;
+    /**
+     * Set when a published leg later disappears from the platform (deleted there or taken down), null while it is live and again if it reappears. status stays published. The analytics sync detects it, up to a few hours late, and on TikTok also its no_longer_publicly_available webhook, at once.
+     */
+    removedFromPlatformAt: string | null;
+    /**
+     * The platform's own error for the last failed attempt (Instagram and Facebook), access tokens redacted. Cleared when the leg publishes or is retried. error.message stays the summary.
+     */
+    platformError: {
+        code: number | null;
+        subcode: number | null;
+        message: string | null;
+    } | null;
+    /**
+     * Returned by getPost and listPosts on a pending leg of a scheduled, publishing or partial post that the publisher holds because of its account: nothing is sent while it is held. Reconnect or unpark the account to publish it. Absent otherwise, also once the leg, or a partial post, is more than 7 days past due: the publisher no longer takes it.
+     */
+    hold?: {
+        /**
+         * account_inactive: the account lost its connection and the leg waits for a reconnect. account_parked: the owner parked the account and the leg waits for an unpark.
+         */
+        reason: 'account_inactive' | 'account_parked';
+    };
     /**
      * Set while the leg waits on a platform posting limit: it stays pending and publishes on its own, with no time limit. Null otherwise.
      */
@@ -29718,6 +30047,35 @@ export type FacebookPostLeg = {
         source: string | null;
     } | null;
     /**
+     * Times the publishing pipeline claimed this leg to publish it since it was created or last retried with retryPost (a retry resets it, except on TikTok). A claim the pipeline gives back, because the leg is held or deferred before it is sent, does not count. Not the number of retries (see publishRetries).
+     */
+    publishAttempts: number;
+    /**
+     * Instagram only: automatic re-sends of media_publish on the same container after Meta answered a transient error, 30 min, 2 h and 6 h after each failure, at most 3. 0 when none was scheduled. Not reset by a retry.
+     */
+    publishRetries: number;
+    /**
+     * Set when a published leg later disappears from the platform (deleted there or taken down), null while it is live and again if it reappears. status stays published. The analytics sync detects it, up to a few hours late, and on TikTok also its no_longer_publicly_available webhook, at once.
+     */
+    removedFromPlatformAt: string | null;
+    /**
+     * The platform's own error for the last failed attempt (Instagram and Facebook), access tokens redacted. Cleared when the leg publishes or is retried. error.message stays the summary.
+     */
+    platformError: {
+        code: number | null;
+        subcode: number | null;
+        message: string | null;
+    } | null;
+    /**
+     * Returned by getPost and listPosts on a pending leg of a scheduled, publishing or partial post that the publisher holds because of its account: nothing is sent while it is held. Reconnect or unpark the account to publish it. Absent otherwise, also once the leg, or a partial post, is more than 7 days past due: the publisher no longer takes it.
+     */
+    hold?: {
+        /**
+         * account_inactive: the account lost its connection and the leg waits for a reconnect. account_parked: the owner parked the account and the leg waits for an unpark.
+         */
+        reason: 'account_inactive' | 'account_parked';
+    };
+    /**
      * Set while the leg waits on a platform posting limit: it stays pending and publishes on its own, with no time limit. Null otherwise.
      */
     deferral: {
@@ -29835,6 +30193,35 @@ export type YoutubePostLeg = {
         source: string | null;
     } | null;
     /**
+     * Times the publishing pipeline claimed this leg to publish it since it was created or last retried with retryPost (a retry resets it, except on TikTok). A claim the pipeline gives back, because the leg is held or deferred before it is sent, does not count. Not the number of retries (see publishRetries).
+     */
+    publishAttempts: number;
+    /**
+     * Instagram only: automatic re-sends of media_publish on the same container after Meta answered a transient error, 30 min, 2 h and 6 h after each failure, at most 3. 0 when none was scheduled. Not reset by a retry.
+     */
+    publishRetries: number;
+    /**
+     * Set when a published leg later disappears from the platform (deleted there or taken down), null while it is live and again if it reappears. status stays published. The analytics sync detects it, up to a few hours late, and on TikTok also its no_longer_publicly_available webhook, at once.
+     */
+    removedFromPlatformAt: string | null;
+    /**
+     * The platform's own error for the last failed attempt (Instagram and Facebook), access tokens redacted. Cleared when the leg publishes or is retried. error.message stays the summary.
+     */
+    platformError: {
+        code: number | null;
+        subcode: number | null;
+        message: string | null;
+    } | null;
+    /**
+     * Returned by getPost and listPosts on a pending leg of a scheduled, publishing or partial post that the publisher holds because of its account: nothing is sent while it is held. Reconnect or unpark the account to publish it. Absent otherwise, also once the leg, or a partial post, is more than 7 days past due: the publisher no longer takes it.
+     */
+    hold?: {
+        /**
+         * account_inactive: the account lost its connection and the leg waits for a reconnect. account_parked: the owner parked the account and the leg waits for an unpark.
+         */
+        reason: 'account_inactive' | 'account_parked';
+    };
+    /**
      * Set while the leg waits on a platform posting limit: it stays pending and publishes on its own, with no time limit. Null otherwise.
      */
     deferral: {
@@ -29874,6 +30261,35 @@ export type LinkedinPostLeg = {
         category: string | null;
         source: string | null;
     } | null;
+    /**
+     * Times the publishing pipeline claimed this leg to publish it since it was created or last retried with retryPost (a retry resets it, except on TikTok). A claim the pipeline gives back, because the leg is held or deferred before it is sent, does not count. Not the number of retries (see publishRetries).
+     */
+    publishAttempts: number;
+    /**
+     * Instagram only: automatic re-sends of media_publish on the same container after Meta answered a transient error, 30 min, 2 h and 6 h after each failure, at most 3. 0 when none was scheduled. Not reset by a retry.
+     */
+    publishRetries: number;
+    /**
+     * Set when a published leg later disappears from the platform (deleted there or taken down), null while it is live and again if it reappears. status stays published. The analytics sync detects it, up to a few hours late, and on TikTok also its no_longer_publicly_available webhook, at once.
+     */
+    removedFromPlatformAt: string | null;
+    /**
+     * The platform's own error for the last failed attempt (Instagram and Facebook), access tokens redacted. Cleared when the leg publishes or is retried. error.message stays the summary.
+     */
+    platformError: {
+        code: number | null;
+        subcode: number | null;
+        message: string | null;
+    } | null;
+    /**
+     * Returned by getPost and listPosts on a pending leg of a scheduled, publishing or partial post that the publisher holds because of its account: nothing is sent while it is held. Reconnect or unpark the account to publish it. Absent otherwise, also once the leg, or a partial post, is more than 7 days past due: the publisher no longer takes it.
+     */
+    hold?: {
+        /**
+         * account_inactive: the account lost its connection and the leg waits for a reconnect. account_parked: the owner parked the account and the leg waits for an unpark.
+         */
+        reason: 'account_inactive' | 'account_parked';
+    };
     /**
      * Set while the leg waits on a platform posting limit: it stays pending and publishes on its own, with no time limit. Null otherwise.
      */
@@ -29915,6 +30331,35 @@ export type TwitterPostLeg = {
         source: string | null;
     } | null;
     /**
+     * Times the publishing pipeline claimed this leg to publish it since it was created or last retried with retryPost (a retry resets it, except on TikTok). A claim the pipeline gives back, because the leg is held or deferred before it is sent, does not count. Not the number of retries (see publishRetries).
+     */
+    publishAttempts: number;
+    /**
+     * Instagram only: automatic re-sends of media_publish on the same container after Meta answered a transient error, 30 min, 2 h and 6 h after each failure, at most 3. 0 when none was scheduled. Not reset by a retry.
+     */
+    publishRetries: number;
+    /**
+     * Set when a published leg later disappears from the platform (deleted there or taken down), null while it is live and again if it reappears. status stays published. The analytics sync detects it, up to a few hours late, and on TikTok also its no_longer_publicly_available webhook, at once.
+     */
+    removedFromPlatformAt: string | null;
+    /**
+     * The platform's own error for the last failed attempt (Instagram and Facebook), access tokens redacted. Cleared when the leg publishes or is retried. error.message stays the summary.
+     */
+    platformError: {
+        code: number | null;
+        subcode: number | null;
+        message: string | null;
+    } | null;
+    /**
+     * Returned by getPost and listPosts on a pending leg of a scheduled, publishing or partial post that the publisher holds because of its account: nothing is sent while it is held. Reconnect or unpark the account to publish it. Absent otherwise, also once the leg, or a partial post, is more than 7 days past due: the publisher no longer takes it.
+     */
+    hold?: {
+        /**
+         * account_inactive: the account lost its connection and the leg waits for a reconnect. account_parked: the owner parked the account and the leg waits for an unpark.
+         */
+        reason: 'account_inactive' | 'account_parked';
+    };
+    /**
      * Set while the leg waits on a platform posting limit: it stays pending and publishes on its own, with no time limit. Null otherwise.
      */
     deferral: {
@@ -29954,6 +30399,35 @@ export type ThreadsPostLeg = {
         category: string | null;
         source: string | null;
     } | null;
+    /**
+     * Times the publishing pipeline claimed this leg to publish it since it was created or last retried with retryPost (a retry resets it, except on TikTok). A claim the pipeline gives back, because the leg is held or deferred before it is sent, does not count. Not the number of retries (see publishRetries).
+     */
+    publishAttempts: number;
+    /**
+     * Instagram only: automatic re-sends of media_publish on the same container after Meta answered a transient error, 30 min, 2 h and 6 h after each failure, at most 3. 0 when none was scheduled. Not reset by a retry.
+     */
+    publishRetries: number;
+    /**
+     * Set when a published leg later disappears from the platform (deleted there or taken down), null while it is live and again if it reappears. status stays published. The analytics sync detects it, up to a few hours late, and on TikTok also its no_longer_publicly_available webhook, at once.
+     */
+    removedFromPlatformAt: string | null;
+    /**
+     * The platform's own error for the last failed attempt (Instagram and Facebook), access tokens redacted. Cleared when the leg publishes or is retried. error.message stays the summary.
+     */
+    platformError: {
+        code: number | null;
+        subcode: number | null;
+        message: string | null;
+    } | null;
+    /**
+     * Returned by getPost and listPosts on a pending leg of a scheduled, publishing or partial post that the publisher holds because of its account: nothing is sent while it is held. Reconnect or unpark the account to publish it. Absent otherwise, also once the leg, or a partial post, is more than 7 days past due: the publisher no longer takes it.
+     */
+    hold?: {
+        /**
+         * account_inactive: the account lost its connection and the leg waits for a reconnect. account_parked: the owner parked the account and the leg waits for an unpark.
+         */
+        reason: 'account_inactive' | 'account_parked';
+    };
     /**
      * Set while the leg waits on a platform posting limit: it stays pending and publishes on its own, with no time limit. Null otherwise.
      */
@@ -29995,6 +30469,35 @@ export type PinterestPostLeg = {
         source: string | null;
     } | null;
     /**
+     * Times the publishing pipeline claimed this leg to publish it since it was created or last retried with retryPost (a retry resets it, except on TikTok). A claim the pipeline gives back, because the leg is held or deferred before it is sent, does not count. Not the number of retries (see publishRetries).
+     */
+    publishAttempts: number;
+    /**
+     * Instagram only: automatic re-sends of media_publish on the same container after Meta answered a transient error, 30 min, 2 h and 6 h after each failure, at most 3. 0 when none was scheduled. Not reset by a retry.
+     */
+    publishRetries: number;
+    /**
+     * Set when a published leg later disappears from the platform (deleted there or taken down), null while it is live and again if it reappears. status stays published. The analytics sync detects it, up to a few hours late, and on TikTok also its no_longer_publicly_available webhook, at once.
+     */
+    removedFromPlatformAt: string | null;
+    /**
+     * The platform's own error for the last failed attempt (Instagram and Facebook), access tokens redacted. Cleared when the leg publishes or is retried. error.message stays the summary.
+     */
+    platformError: {
+        code: number | null;
+        subcode: number | null;
+        message: string | null;
+    } | null;
+    /**
+     * Returned by getPost and listPosts on a pending leg of a scheduled, publishing or partial post that the publisher holds because of its account: nothing is sent while it is held. Reconnect or unpark the account to publish it. Absent otherwise, also once the leg, or a partial post, is more than 7 days past due: the publisher no longer takes it.
+     */
+    hold?: {
+        /**
+         * account_inactive: the account lost its connection and the leg waits for a reconnect. account_parked: the owner parked the account and the leg waits for an unpark.
+         */
+        reason: 'account_inactive' | 'account_parked';
+    };
+    /**
      * Set while the leg waits on a platform posting limit: it stays pending and publishes on its own, with no time limit. Null otherwise.
      */
     deferral: {
@@ -30034,6 +30537,35 @@ export type RedditPostLeg = {
         category: string | null;
         source: string | null;
     } | null;
+    /**
+     * Times the publishing pipeline claimed this leg to publish it since it was created or last retried with retryPost (a retry resets it, except on TikTok). A claim the pipeline gives back, because the leg is held or deferred before it is sent, does not count. Not the number of retries (see publishRetries).
+     */
+    publishAttempts: number;
+    /**
+     * Instagram only: automatic re-sends of media_publish on the same container after Meta answered a transient error, 30 min, 2 h and 6 h after each failure, at most 3. 0 when none was scheduled. Not reset by a retry.
+     */
+    publishRetries: number;
+    /**
+     * Set when a published leg later disappears from the platform (deleted there or taken down), null while it is live and again if it reappears. status stays published. The analytics sync detects it, up to a few hours late, and on TikTok also its no_longer_publicly_available webhook, at once.
+     */
+    removedFromPlatformAt: string | null;
+    /**
+     * The platform's own error for the last failed attempt (Instagram and Facebook), access tokens redacted. Cleared when the leg publishes or is retried. error.message stays the summary.
+     */
+    platformError: {
+        code: number | null;
+        subcode: number | null;
+        message: string | null;
+    } | null;
+    /**
+     * Returned by getPost and listPosts on a pending leg of a scheduled, publishing or partial post that the publisher holds because of its account: nothing is sent while it is held. Reconnect or unpark the account to publish it. Absent otherwise, also once the leg, or a partial post, is more than 7 days past due: the publisher no longer takes it.
+     */
+    hold?: {
+        /**
+         * account_inactive: the account lost its connection and the leg waits for a reconnect. account_parked: the owner parked the account and the leg waits for an unpark.
+         */
+        reason: 'account_inactive' | 'account_parked';
+    };
     /**
      * Set while the leg waits on a platform posting limit: it stays pending and publishes on its own, with no time limit. Null otherwise.
      */
@@ -30075,6 +30607,35 @@ export type BlueskyPostLeg = {
         source: string | null;
     } | null;
     /**
+     * Times the publishing pipeline claimed this leg to publish it since it was created or last retried with retryPost (a retry resets it, except on TikTok). A claim the pipeline gives back, because the leg is held or deferred before it is sent, does not count. Not the number of retries (see publishRetries).
+     */
+    publishAttempts: number;
+    /**
+     * Instagram only: automatic re-sends of media_publish on the same container after Meta answered a transient error, 30 min, 2 h and 6 h after each failure, at most 3. 0 when none was scheduled. Not reset by a retry.
+     */
+    publishRetries: number;
+    /**
+     * Set when a published leg later disappears from the platform (deleted there or taken down), null while it is live and again if it reappears. status stays published. The analytics sync detects it, up to a few hours late, and on TikTok also its no_longer_publicly_available webhook, at once.
+     */
+    removedFromPlatformAt: string | null;
+    /**
+     * The platform's own error for the last failed attempt (Instagram and Facebook), access tokens redacted. Cleared when the leg publishes or is retried. error.message stays the summary.
+     */
+    platformError: {
+        code: number | null;
+        subcode: number | null;
+        message: string | null;
+    } | null;
+    /**
+     * Returned by getPost and listPosts on a pending leg of a scheduled, publishing or partial post that the publisher holds because of its account: nothing is sent while it is held. Reconnect or unpark the account to publish it. Absent otherwise, also once the leg, or a partial post, is more than 7 days past due: the publisher no longer takes it.
+     */
+    hold?: {
+        /**
+         * account_inactive: the account lost its connection and the leg waits for a reconnect. account_parked: the owner parked the account and the leg waits for an unpark.
+         */
+        reason: 'account_inactive' | 'account_parked';
+    };
+    /**
      * Set while the leg waits on a platform posting limit: it stays pending and publishes on its own, with no time limit. Null otherwise.
      */
     deferral: {
@@ -30114,6 +30675,35 @@ export type GooglebusinessPostLeg = {
         category: string | null;
         source: string | null;
     } | null;
+    /**
+     * Times the publishing pipeline claimed this leg to publish it since it was created or last retried with retryPost (a retry resets it, except on TikTok). A claim the pipeline gives back, because the leg is held or deferred before it is sent, does not count. Not the number of retries (see publishRetries).
+     */
+    publishAttempts: number;
+    /**
+     * Instagram only: automatic re-sends of media_publish on the same container after Meta answered a transient error, 30 min, 2 h and 6 h after each failure, at most 3. 0 when none was scheduled. Not reset by a retry.
+     */
+    publishRetries: number;
+    /**
+     * Set when a published leg later disappears from the platform (deleted there or taken down), null while it is live and again if it reappears. status stays published. The analytics sync detects it, up to a few hours late, and on TikTok also its no_longer_publicly_available webhook, at once.
+     */
+    removedFromPlatformAt: string | null;
+    /**
+     * The platform's own error for the last failed attempt (Instagram and Facebook), access tokens redacted. Cleared when the leg publishes or is retried. error.message stays the summary.
+     */
+    platformError: {
+        code: number | null;
+        subcode: number | null;
+        message: string | null;
+    } | null;
+    /**
+     * Returned by getPost and listPosts on a pending leg of a scheduled, publishing or partial post that the publisher holds because of its account: nothing is sent while it is held. Reconnect or unpark the account to publish it. Absent otherwise, also once the leg, or a partial post, is more than 7 days past due: the publisher no longer takes it.
+     */
+    hold?: {
+        /**
+         * account_inactive: the account lost its connection and the leg waits for a reconnect. account_parked: the owner parked the account and the leg waits for an unpark.
+         */
+        reason: 'account_inactive' | 'account_parked';
+    };
     /**
      * Set while the leg waits on a platform posting limit: it stays pending and publishes on its own, with no time limit. Null otherwise.
      */
@@ -30155,6 +30745,35 @@ export type TelegramPostLeg = {
         source: string | null;
     } | null;
     /**
+     * Times the publishing pipeline claimed this leg to publish it since it was created or last retried with retryPost (a retry resets it, except on TikTok). A claim the pipeline gives back, because the leg is held or deferred before it is sent, does not count. Not the number of retries (see publishRetries).
+     */
+    publishAttempts: number;
+    /**
+     * Instagram only: automatic re-sends of media_publish on the same container after Meta answered a transient error, 30 min, 2 h and 6 h after each failure, at most 3. 0 when none was scheduled. Not reset by a retry.
+     */
+    publishRetries: number;
+    /**
+     * Set when a published leg later disappears from the platform (deleted there or taken down), null while it is live and again if it reappears. status stays published. The analytics sync detects it, up to a few hours late, and on TikTok also its no_longer_publicly_available webhook, at once.
+     */
+    removedFromPlatformAt: string | null;
+    /**
+     * The platform's own error for the last failed attempt (Instagram and Facebook), access tokens redacted. Cleared when the leg publishes or is retried. error.message stays the summary.
+     */
+    platformError: {
+        code: number | null;
+        subcode: number | null;
+        message: string | null;
+    } | null;
+    /**
+     * Returned by getPost and listPosts on a pending leg of a scheduled, publishing or partial post that the publisher holds because of its account: nothing is sent while it is held. Reconnect or unpark the account to publish it. Absent otherwise, also once the leg, or a partial post, is more than 7 days past due: the publisher no longer takes it.
+     */
+    hold?: {
+        /**
+         * account_inactive: the account lost its connection and the leg waits for a reconnect. account_parked: the owner parked the account and the leg waits for an unpark.
+         */
+        reason: 'account_inactive' | 'account_parked';
+    };
+    /**
      * Set while the leg waits on a platform posting limit: it stays pending and publishes on its own, with no time limit. Null otherwise.
      */
     deferral: {
@@ -30194,6 +30813,35 @@ export type SnapchatPostLeg = {
         category: string | null;
         source: string | null;
     } | null;
+    /**
+     * Times the publishing pipeline claimed this leg to publish it since it was created or last retried with retryPost (a retry resets it, except on TikTok). A claim the pipeline gives back, because the leg is held or deferred before it is sent, does not count. Not the number of retries (see publishRetries).
+     */
+    publishAttempts: number;
+    /**
+     * Instagram only: automatic re-sends of media_publish on the same container after Meta answered a transient error, 30 min, 2 h and 6 h after each failure, at most 3. 0 when none was scheduled. Not reset by a retry.
+     */
+    publishRetries: number;
+    /**
+     * Set when a published leg later disappears from the platform (deleted there or taken down), null while it is live and again if it reappears. status stays published. The analytics sync detects it, up to a few hours late, and on TikTok also its no_longer_publicly_available webhook, at once.
+     */
+    removedFromPlatformAt: string | null;
+    /**
+     * The platform's own error for the last failed attempt (Instagram and Facebook), access tokens redacted. Cleared when the leg publishes or is retried. error.message stays the summary.
+     */
+    platformError: {
+        code: number | null;
+        subcode: number | null;
+        message: string | null;
+    } | null;
+    /**
+     * Returned by getPost and listPosts on a pending leg of a scheduled, publishing or partial post that the publisher holds because of its account: nothing is sent while it is held. Reconnect or unpark the account to publish it. Absent otherwise, also once the leg, or a partial post, is more than 7 days past due: the publisher no longer takes it.
+     */
+    hold?: {
+        /**
+         * account_inactive: the account lost its connection and the leg waits for a reconnect. account_parked: the owner parked the account and the leg waits for an unpark.
+         */
+        reason: 'account_inactive' | 'account_parked';
+    };
     /**
      * Set while the leg waits on a platform posting limit: it stays pending and publishes on its own, with no time limit. Null otherwise.
      */
@@ -30235,6 +30883,35 @@ export type WhatsappPostLeg = {
         source: string | null;
     } | null;
     /**
+     * Times the publishing pipeline claimed this leg to publish it since it was created or last retried with retryPost (a retry resets it, except on TikTok). A claim the pipeline gives back, because the leg is held or deferred before it is sent, does not count. Not the number of retries (see publishRetries).
+     */
+    publishAttempts: number;
+    /**
+     * Instagram only: automatic re-sends of media_publish on the same container after Meta answered a transient error, 30 min, 2 h and 6 h after each failure, at most 3. 0 when none was scheduled. Not reset by a retry.
+     */
+    publishRetries: number;
+    /**
+     * Set when a published leg later disappears from the platform (deleted there or taken down), null while it is live and again if it reappears. status stays published. The analytics sync detects it, up to a few hours late, and on TikTok also its no_longer_publicly_available webhook, at once.
+     */
+    removedFromPlatformAt: string | null;
+    /**
+     * The platform's own error for the last failed attempt (Instagram and Facebook), access tokens redacted. Cleared when the leg publishes or is retried. error.message stays the summary.
+     */
+    platformError: {
+        code: number | null;
+        subcode: number | null;
+        message: string | null;
+    } | null;
+    /**
+     * Returned by getPost and listPosts on a pending leg of a scheduled, publishing or partial post that the publisher holds because of its account: nothing is sent while it is held. Reconnect or unpark the account to publish it. Absent otherwise, also once the leg, or a partial post, is more than 7 days past due: the publisher no longer takes it.
+     */
+    hold?: {
+        /**
+         * account_inactive: the account lost its connection and the leg waits for a reconnect. account_parked: the owner parked the account and the leg waits for an unpark.
+         */
+        reason: 'account_inactive' | 'account_parked';
+    };
+    /**
      * Set while the leg waits on a platform posting limit: it stays pending and publishes on its own, with no time limit. Null otherwise.
      */
     deferral: {
@@ -30275,6 +30952,35 @@ export type DiscordPostLeg = {
         source: string | null;
     } | null;
     /**
+     * Times the publishing pipeline claimed this leg to publish it since it was created or last retried with retryPost (a retry resets it, except on TikTok). A claim the pipeline gives back, because the leg is held or deferred before it is sent, does not count. Not the number of retries (see publishRetries).
+     */
+    publishAttempts: number;
+    /**
+     * Instagram only: automatic re-sends of media_publish on the same container after Meta answered a transient error, 30 min, 2 h and 6 h after each failure, at most 3. 0 when none was scheduled. Not reset by a retry.
+     */
+    publishRetries: number;
+    /**
+     * Set when a published leg later disappears from the platform (deleted there or taken down), null while it is live and again if it reappears. status stays published. The analytics sync detects it, up to a few hours late, and on TikTok also its no_longer_publicly_available webhook, at once.
+     */
+    removedFromPlatformAt: string | null;
+    /**
+     * The platform's own error for the last failed attempt (Instagram and Facebook), access tokens redacted. Cleared when the leg publishes or is retried. error.message stays the summary.
+     */
+    platformError: {
+        code: number | null;
+        subcode: number | null;
+        message: string | null;
+    } | null;
+    /**
+     * Returned by getPost and listPosts on a pending leg of a scheduled, publishing or partial post that the publisher holds because of its account: nothing is sent while it is held. Reconnect or unpark the account to publish it. Absent otherwise, also once the leg, or a partial post, is more than 7 days past due: the publisher no longer takes it.
+     */
+    hold?: {
+        /**
+         * account_inactive: the account lost its connection and the leg waits for a reconnect. account_parked: the owner parked the account and the leg waits for an unpark.
+         */
+        reason: 'account_inactive' | 'account_parked';
+    };
+    /**
      * Set while the leg waits on a platform posting limit: it stays pending and publishes on its own, with no time limit. Null otherwise.
      */
     deferral: {
@@ -30314,6 +31020,35 @@ export type SlackPostLeg = {
         category: string | null;
         source: string | null;
     } | null;
+    /**
+     * Times the publishing pipeline claimed this leg to publish it since it was created or last retried with retryPost (a retry resets it, except on TikTok). A claim the pipeline gives back, because the leg is held or deferred before it is sent, does not count. Not the number of retries (see publishRetries).
+     */
+    publishAttempts: number;
+    /**
+     * Instagram only: automatic re-sends of media_publish on the same container after Meta answered a transient error, 30 min, 2 h and 6 h after each failure, at most 3. 0 when none was scheduled. Not reset by a retry.
+     */
+    publishRetries: number;
+    /**
+     * Set when a published leg later disappears from the platform (deleted there or taken down), null while it is live and again if it reappears. status stays published. The analytics sync detects it, up to a few hours late, and on TikTok also its no_longer_publicly_available webhook, at once.
+     */
+    removedFromPlatformAt: string | null;
+    /**
+     * The platform's own error for the last failed attempt (Instagram and Facebook), access tokens redacted. Cleared when the leg publishes or is retried. error.message stays the summary.
+     */
+    platformError: {
+        code: number | null;
+        subcode: number | null;
+        message: string | null;
+    } | null;
+    /**
+     * Returned by getPost and listPosts on a pending leg of a scheduled, publishing or partial post that the publisher holds because of its account: nothing is sent while it is held. Reconnect or unpark the account to publish it. Absent otherwise, also once the leg, or a partial post, is more than 7 days past due: the publisher no longer takes it.
+     */
+    hold?: {
+        /**
+         * account_inactive: the account lost its connection and the leg waits for a reconnect. account_parked: the owner parked the account and the leg waits for an unpark.
+         */
+        reason: 'account_inactive' | 'account_parked';
+    };
     /**
      * Set while the leg waits on a platform posting limit: it stays pending and publishes on its own, with no time limit. Null otherwise.
      */
@@ -46283,9 +47018,13 @@ export type GetProfileLookupData = {
          */
         displayName?: string;
         /**
-         * Newest media to include, 1 to 25. Defaults to 12.
+         * Instagram: media per page, newest first, 1 to 25. Defaults to 12.
          */
         limit?: number;
+        /**
+         * Instagram: pagination.nextCursor of the previous lookup, sent with the same username and limit, to read the older media.
+         */
+        cursor?: string;
     };
     url: '/accounts/{accountId}/profile-lookups';
 };
@@ -82141,6 +82880,22 @@ export type GetCampaignMetricsResponses = {
                  * spend divided by follows, to 4 decimals like costPerAction. null without follows.
                  */
                 costPerFollow?: number | null;
+                /**
+                 * conversions counted with Meta's 7-day click attribution window, same conversion event as conversions. Meta only, null on other networks and on days synced without Meta windows (before they were stored). A total over a range that includes such days sums only the days that carry the window, so it is partial.
+                 */
+                conversions7dClick?: number | null;
+                /**
+                 * conversions counted with Meta's 1-day view attribution window, same conversion event as conversions. Meta only, null on other networks and on days synced without Meta windows (before they were stored). A total over a range that includes such days sums only the days that carry the window, so it is partial.
+                 */
+                conversions1dView?: number | null;
+                /**
+                 * purchaseValue counted with Meta's 7-day click attribution window. Meta only, null on other networks and on days synced without Meta windows (before they were stored). A total over a range that includes such days sums only the days that carry the window, so it is partial.
+                 */
+                conversionValue7dClick?: number | null;
+                /**
+                 * purchaseValue counted with Meta's 1-day view attribution window. Meta only, null on other networks and on days synced without Meta windows (before they were stored). A total over a range that includes such days sums only the days that carry the window, so it is partial.
+                 */
+                conversionValue1dView?: number | null;
             };
             /**
              * With granularity=day: one point per day with delivery.
@@ -82221,6 +82976,22 @@ export type GetCampaignMetricsResponses = {
                  * spend divided by follows, to 4 decimals like costPerAction. null without follows.
                  */
                 costPerFollow?: number | null;
+                /**
+                 * conversions counted with Meta's 7-day click attribution window, same conversion event as conversions. Meta only, null on other networks and on days synced without Meta windows (before they were stored). A total over a range that includes such days sums only the days that carry the window, so it is partial.
+                 */
+                conversions7dClick?: number | null;
+                /**
+                 * conversions counted with Meta's 1-day view attribution window, same conversion event as conversions. Meta only, null on other networks and on days synced without Meta windows (before they were stored). A total over a range that includes such days sums only the days that carry the window, so it is partial.
+                 */
+                conversions1dView?: number | null;
+                /**
+                 * purchaseValue counted with Meta's 7-day click attribution window. Meta only, null on other networks and on days synced without Meta windows (before they were stored). A total over a range that includes such days sums only the days that carry the window, so it is partial.
+                 */
+                conversionValue7dClick?: number | null;
+                /**
+                 * purchaseValue counted with Meta's 1-day view attribution window. Meta only, null on other networks and on days synced without Meta windows (before they were stored). A total over a range that includes such days sums only the days that carry the window, so it is partial.
+                 */
+                conversionValue1dView?: number | null;
                 date: string;
             }>;
             /**
@@ -86811,7 +87582,7 @@ export type GetCampaignTargetingErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -86829,27 +87600,21 @@ export type GetCampaignTargetingErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `ad_account_not_selected`, `ads_addon_required`, `ads_connection_read_only`, `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `ads_addon_required`, `ads_connection_read_only`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
      * Not found: the resource does not exist, or the caller cannot see it.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`, `resource_not_found`.
+     * Error codes: `platform_api_error`, `resource_not_found`.
      */
     404: _Error;
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
-    /**
-     * Unprocessable: the request is well formed, but its content was refused.
-     *
-     * Error codes: `ads_connection_required`, `platform_api_error`.
-     */
-    422: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -88716,7 +89481,7 @@ export type GetCampaignBiddingErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -88734,25 +89499,25 @@ export type GetCampaignBiddingErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `ad_account_not_selected`, `ads_addon_required`, `ads_connection_read_only`, `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `ads_addon_required`, `ads_connection_read_only`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
      * Not found: the resource does not exist, or the caller cannot see it.
      *
-     * Error codes: `account_not_found`, `ad_not_found`, `platform_api_error`, `resource_not_found`.
+     * Error codes: `platform_api_error`, `resource_not_found`.
      */
     404: _Error;
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `ads_connection_required`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
+     * Error codes: `platform_api_error`, `platform_not_supported`.
      */
     422: _Error;
     /**
@@ -88767,12 +89532,6 @@ export type GetCampaignBiddingErrors = {
      * Error codes: `internal_error`.
      */
     500: _Error;
-    /**
-     * Not implemented for this resource.
-     *
-     * Error codes: `feature_not_available`.
-     */
-    501: _Error;
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
@@ -90993,7 +91752,7 @@ export type GetAdSetAudiencesErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -91011,25 +91770,25 @@ export type GetAdSetAudiencesErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `ad_account_not_selected`, `ads_addon_required`, `ads_connection_read_only`, `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `ads_addon_required`, `ads_connection_read_only`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
      * Not found: the resource does not exist, or the caller cannot see it.
      *
-     * Error codes: `ad_not_found`, `invalid_resource_state`, `platform_api_error`, `resource_not_found`.
+     * Error codes: `platform_api_error`, `resource_not_found`.
      */
     404: _Error;
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `ads_connection_required`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
      */
     422: _Error;
     /**
@@ -92467,6 +93226,10 @@ export type GetPostMetricsData = {
          * Lists only. Defaults to all.
          */
         origin?: 'all' | 'zernio' | 'external';
+        /**
+         * Lists only. Comma-separated tags, up to 20: only posts created through Zernio that carry every listed tag, matched exactly and case-sensitively. Up to 200 published posts can match in the date range; more answers 400 asking to narrow fromDate and toDate.
+         */
+        tags?: string;
         /**
          * A sort from the catalog, such as published-desc or likes-desc. Values: published-desc, published-asc, impressions-desc, reach-desc, likes-desc, comments-desc, shares-desc, saves-desc, clicks-desc, views-desc, engagement-desc, follows-desc, profileViews-desc, websiteClicks-desc, reposts-desc, averageWatchTime-desc, totalWatchTime-desc, skipRate-desc, completionRate-desc.
          */
@@ -121842,10 +122605,18 @@ export type ListPostCommentsResponses = {
              */
             adId?: string;
             /**
+             * Ad comments on the Facebook placement: the connected Facebook Page account these comments were read through. Use it as `accountId` to reply to, hide or delete them. Null when no connected Page was used, and then they cannot be moderated.
+             */
+            facebookAccountId?: string | null;
+            /**
+             * Ad comments on the Instagram placement: the connected Instagram account these comments were read through. Use it as `accountId` to reply to, hide or delete them.
+             */
+            instagramAccountId?: string;
+            /**
              * When Zernio read this page from the platform. A page served from the cache keeps the time of that read.
              */
             lastUpdated?: string;
-            [key: string]: unknown | string | undefined;
+            [key: string]: unknown | string | (string | null) | undefined;
         };
     };
 };
@@ -147425,7 +148196,7 @@ export type CreateWebhookData = {
     body: {
         name: string;
         url: string;
-        events: Array<'post.scheduled' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.pending_approval' | 'post.recycled' | 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved' | 'account.connected' | 'account.disconnected' | 'account.recovered' | 'account.restricted' | 'account.rate_limited' | 'account.permissions_changed' | 'account.privacy_request' | 'account.ads.initial_sync_completed' | 'account.ads.sync_failed' | 'account.ads.sync_recovered' | 'message.received' | 'message.sent' | 'message.delivered' | 'message.read' | 'message.failed' | 'message.edited' | 'message.deleted' | 'message.played' | 'message.held' | 'conversation.started' | 'conversation.control_changed' | 'comment.received' | 'reaction.received' | 'referral.received' | 'mention.received' | 'analytics.synced' | 'post.external.created' | 'post.external.updated' | 'post.external.deleted' | 'post.tracking_completed' | 'post.authenticity_changed' | 'review.new' | 'review.updated' | 'review.deleted' | 'review.restored' | 'lead.received' | 'blog.article.published' | 'blog.article.failed' | 'campaign.created' | 'campaign.updated' | 'campaign.status_changed' | 'ad_set.created' | 'ad_set.updated' | 'ad.created' | 'ad.updated' | 'ad.review.approved' | 'ad.review.rejected' | 'ad.delivery_issue' | 'campaign.budget.depleted' | 'ad.video.processed' | 'ad.status_changed' | 'ad_account.status_changed' | 'whatsapp.template.status_updated' | 'whatsapp.template.category_updated' | 'whatsapp.automatic_event' | 'whatsapp.contact.identity_changed' | 'whatsapp.account.status_updated' | 'whatsapp.account.quality_updated' | 'whatsapp.account.health_updated' | 'whatsapp.account.alert_received' | 'whatsapp.account.name_status_updated' | 'whatsapp.number.kyc_submitted' | 'whatsapp.number.activated' | 'whatsapp.number.declined' | 'whatsapp.number.action_required' | 'whatsapp.number.verification_required' | 'whatsapp.number.suspended' | 'whatsapp.number.reactivated' | 'whatsapp.number.released' | 'file.created' | 'file.updated' | 'file.deleted' | 'file.picked' | 'calendar.event.created' | 'calendar.event.updated' | 'calendar.event.deleted' | 'contact.updated' | 'contact.deleted' | 'contact.tag_added' | 'contact.tag_removed' | 'contact.field_changed' | 'sequence.enrolled' | 'sequence.exited' | 'call.received' | 'call.ended' | 'call.failed' | 'call.transcript_segment' | 'call.recording_ready' | 'call.permission_request' | 'email.sent' | 'email.updated' | 'email.deleted' | 'email.send_failed' | 'email.opened' | 'email.link_clicked' | 'email.thread_replied' | 'email.bounced' | 'workflow.run.started' | 'workflow.run.completed' | 'workflow.run.failed' | 'automation.alert.opened' | 'automation.alert.escalated' | 'automation.alert.resolved' | 'creator_campaign.budget_exhausted' | 'creator_campaign.closed' | 'campaign_participant.joined' | 'campaign_participant.pending' | 'campaign_participant.approved' | 'campaign_participant.denied' | 'campaign_participant.suspended' | 'campaign_participant.removed' | 'campaign_submission.received' | 'campaign_submission.flagged' | 'campaign_submission.pending_review' | 'campaign_submission.approved' | 'campaign_submission.rejected' | 'campaign_draft.submitted' | 'campaign_draft.approved' | 'campaign_draft.revision_requested' | 'campaign_draft.rejected' | 'campaign_payout.payable' | 'campaign_payout.settled' | 'campaign_payout.failed' | 'campaign_sample.requested' | 'campaign_sample.approved' | 'campaign_sample.shipped' | 'campaign_sample.declined' | 'balance.charged' | 'balance.low' | 'balance.empty' | 'billing.publishing_blocked' | 'billing.publishing_unblocked' | 'managed_ads.application.submitted' | 'managed_ads.application.needs_info' | 'managed_ads.application.approved' | 'managed_ads.application.rejected' | 'managed_ads.account.opened' | 'managed_ads.account.ready' | 'managed_ads.account.paused' | 'managed_ads.account.resumed' | 'managed_ads.verification.action_needed' | 'managed_ads.verification.verified' | 'managed_ads.ad.review' | 'sms.registration.action_required' | 'sms.registration.status_updated' | 'rcs.agent.status_updated' | 'branded_calling.identity.action_required' | 'branded_calling.identity.status_updated' | 'branded_calling.number.status_updated' | 'phone_number.stock_available' | 'tracking_site.ready' | 'tracking_site.status_changed' | 'conversion.received' | 'verification.approved' | 'verification.failed' | 'support.run.completed' | 'support.run.failed' | 'commerce.product.created' | 'commerce.product.updated' | 'commerce.product.deleted' | 'commerce.order.created' | 'commerce.order.updated' | 'commerce.order.refunded' | 'api.changelog.published' | 'notification.sent' | 'job.succeeded' | 'job.failed' | 'automation.run.completed' | 'automation.run.exited' | 'automation.run.failed' | 'automation.run.clicked' | 'ad_change.staged' | 'ad_change.confirmed' | 'ad_change.failed' | 'conversation.referred' | 'conversion.delivery_failed' | 'conversion.delivered'>;
+        events: Array<'post.scheduled' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.pending_approval' | 'post.recycled' | 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved' | 'account.connected' | 'account.disconnected' | 'account.recovered' | 'account.restricted' | 'account.rate_limited' | 'account.permissions_changed' | 'account.privacy_request' | 'account.ads.initial_sync_completed' | 'account.ads.sync_failed' | 'account.ads.sync_recovered' | 'message.received' | 'message.sent' | 'message.delivered' | 'message.read' | 'message.failed' | 'message.edited' | 'message.deleted' | 'message.played' | 'message.held' | 'conversation.started' | 'conversation.control_changed' | 'comment.received' | 'reaction.received' | 'referral.received' | 'mention.received' | 'analytics.synced' | 'post.external.created' | 'post.external.updated' | 'post.external.deleted' | 'post.tracking_completed' | 'post.authenticity_changed' | 'review.new' | 'review.updated' | 'review.deleted' | 'review.restored' | 'lead.received' | 'blog.article.published' | 'blog.article.failed' | 'campaign.created' | 'campaign.updated' | 'campaign.status_changed' | 'ad_set.created' | 'ad_set.updated' | 'ad.created' | 'ad.updated' | 'ad.review.approved' | 'ad.review.rejected' | 'ad.delivery_issue' | 'campaign.budget.depleted' | 'ad.video.processed' | 'ad.status_changed' | 'ad_account.status_changed' | 'ad_rule.triggered' | 'whatsapp.template.status_updated' | 'whatsapp.template.category_updated' | 'whatsapp.automatic_event' | 'whatsapp.contact.identity_changed' | 'whatsapp.account.status_updated' | 'whatsapp.account.quality_updated' | 'whatsapp.account.health_updated' | 'whatsapp.account.alert_received' | 'whatsapp.account.name_status_updated' | 'whatsapp.number.kyc_submitted' | 'whatsapp.number.activated' | 'whatsapp.number.declined' | 'whatsapp.number.action_required' | 'whatsapp.number.verification_required' | 'whatsapp.number.suspended' | 'whatsapp.number.reactivated' | 'whatsapp.number.released' | 'file.created' | 'file.updated' | 'file.deleted' | 'file.picked' | 'calendar.event.created' | 'calendar.event.updated' | 'calendar.event.deleted' | 'contact.updated' | 'contact.deleted' | 'contact.tag_added' | 'contact.tag_removed' | 'contact.field_changed' | 'sequence.enrolled' | 'sequence.exited' | 'call.received' | 'call.ended' | 'call.failed' | 'call.transcript_segment' | 'call.recording_ready' | 'call.permission_request' | 'email.sent' | 'email.updated' | 'email.deleted' | 'email.send_failed' | 'email.opened' | 'email.link_clicked' | 'email.thread_replied' | 'email.bounced' | 'workflow.run.started' | 'workflow.run.completed' | 'workflow.run.failed' | 'automation.alert.opened' | 'automation.alert.escalated' | 'automation.alert.resolved' | 'creator_campaign.budget_exhausted' | 'creator_campaign.closed' | 'campaign_participant.joined' | 'campaign_participant.pending' | 'campaign_participant.approved' | 'campaign_participant.denied' | 'campaign_participant.suspended' | 'campaign_participant.removed' | 'campaign_submission.received' | 'campaign_submission.flagged' | 'campaign_submission.pending_review' | 'campaign_submission.approved' | 'campaign_submission.rejected' | 'campaign_draft.submitted' | 'campaign_draft.approved' | 'campaign_draft.revision_requested' | 'campaign_draft.rejected' | 'campaign_payout.payable' | 'campaign_payout.settled' | 'campaign_payout.failed' | 'campaign_sample.requested' | 'campaign_sample.approved' | 'campaign_sample.shipped' | 'campaign_sample.declined' | 'balance.charged' | 'balance.low' | 'balance.empty' | 'billing.publishing_blocked' | 'billing.publishing_unblocked' | 'managed_ads.application.submitted' | 'managed_ads.application.needs_info' | 'managed_ads.application.approved' | 'managed_ads.application.rejected' | 'managed_ads.account.opened' | 'managed_ads.account.ready' | 'managed_ads.account.paused' | 'managed_ads.account.resumed' | 'managed_ads.verification.action_needed' | 'managed_ads.verification.verified' | 'managed_ads.ad.review' | 'sms.registration.action_required' | 'sms.registration.status_updated' | 'rcs.agent.status_updated' | 'branded_calling.identity.action_required' | 'branded_calling.identity.status_updated' | 'branded_calling.number.status_updated' | 'phone_number.stock_available' | 'tracking_site.ready' | 'tracking_site.status_changed' | 'conversion.received' | 'verification.approved' | 'verification.failed' | 'support.run.completed' | 'support.run.failed' | 'commerce.product.created' | 'commerce.product.updated' | 'commerce.product.deleted' | 'commerce.order.created' | 'commerce.order.updated' | 'commerce.order.refunded' | 'api.changelog.published' | 'notification.sent' | 'job.succeeded' | 'job.failed' | 'automation.run.completed' | 'automation.run.exited' | 'automation.run.failed' | 'automation.run.clicked' | 'ad_change.staged' | 'ad_change.confirmed' | 'ad_change.failed' | 'conversation.referred' | 'conversion.delivery_failed' | 'conversion.delivered'>;
         isActive?: boolean;
         customHeaders?: {
             [key: string]: string;
@@ -147698,7 +148469,7 @@ export type UpdateWebhookData = {
     body: {
         name?: string;
         url?: string;
-        events?: Array<'post.scheduled' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.pending_approval' | 'post.recycled' | 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved' | 'account.connected' | 'account.disconnected' | 'account.recovered' | 'account.restricted' | 'account.rate_limited' | 'account.permissions_changed' | 'account.privacy_request' | 'account.ads.initial_sync_completed' | 'account.ads.sync_failed' | 'account.ads.sync_recovered' | 'message.received' | 'message.sent' | 'message.delivered' | 'message.read' | 'message.failed' | 'message.edited' | 'message.deleted' | 'message.played' | 'message.held' | 'conversation.started' | 'conversation.control_changed' | 'comment.received' | 'reaction.received' | 'referral.received' | 'mention.received' | 'analytics.synced' | 'post.external.created' | 'post.external.updated' | 'post.external.deleted' | 'post.tracking_completed' | 'post.authenticity_changed' | 'review.new' | 'review.updated' | 'review.deleted' | 'review.restored' | 'lead.received' | 'blog.article.published' | 'blog.article.failed' | 'campaign.created' | 'campaign.updated' | 'campaign.status_changed' | 'ad_set.created' | 'ad_set.updated' | 'ad.created' | 'ad.updated' | 'ad.review.approved' | 'ad.review.rejected' | 'ad.delivery_issue' | 'campaign.budget.depleted' | 'ad.video.processed' | 'ad.status_changed' | 'ad_account.status_changed' | 'whatsapp.template.status_updated' | 'whatsapp.template.category_updated' | 'whatsapp.automatic_event' | 'whatsapp.contact.identity_changed' | 'whatsapp.account.status_updated' | 'whatsapp.account.quality_updated' | 'whatsapp.account.health_updated' | 'whatsapp.account.alert_received' | 'whatsapp.account.name_status_updated' | 'whatsapp.number.kyc_submitted' | 'whatsapp.number.activated' | 'whatsapp.number.declined' | 'whatsapp.number.action_required' | 'whatsapp.number.verification_required' | 'whatsapp.number.suspended' | 'whatsapp.number.reactivated' | 'whatsapp.number.released' | 'file.created' | 'file.updated' | 'file.deleted' | 'file.picked' | 'calendar.event.created' | 'calendar.event.updated' | 'calendar.event.deleted' | 'contact.updated' | 'contact.deleted' | 'contact.tag_added' | 'contact.tag_removed' | 'contact.field_changed' | 'sequence.enrolled' | 'sequence.exited' | 'call.received' | 'call.ended' | 'call.failed' | 'call.transcript_segment' | 'call.recording_ready' | 'call.permission_request' | 'email.sent' | 'email.updated' | 'email.deleted' | 'email.send_failed' | 'email.opened' | 'email.link_clicked' | 'email.thread_replied' | 'email.bounced' | 'workflow.run.started' | 'workflow.run.completed' | 'workflow.run.failed' | 'automation.alert.opened' | 'automation.alert.escalated' | 'automation.alert.resolved' | 'creator_campaign.budget_exhausted' | 'creator_campaign.closed' | 'campaign_participant.joined' | 'campaign_participant.pending' | 'campaign_participant.approved' | 'campaign_participant.denied' | 'campaign_participant.suspended' | 'campaign_participant.removed' | 'campaign_submission.received' | 'campaign_submission.flagged' | 'campaign_submission.pending_review' | 'campaign_submission.approved' | 'campaign_submission.rejected' | 'campaign_draft.submitted' | 'campaign_draft.approved' | 'campaign_draft.revision_requested' | 'campaign_draft.rejected' | 'campaign_payout.payable' | 'campaign_payout.settled' | 'campaign_payout.failed' | 'campaign_sample.requested' | 'campaign_sample.approved' | 'campaign_sample.shipped' | 'campaign_sample.declined' | 'balance.charged' | 'balance.low' | 'balance.empty' | 'billing.publishing_blocked' | 'billing.publishing_unblocked' | 'managed_ads.application.submitted' | 'managed_ads.application.needs_info' | 'managed_ads.application.approved' | 'managed_ads.application.rejected' | 'managed_ads.account.opened' | 'managed_ads.account.ready' | 'managed_ads.account.paused' | 'managed_ads.account.resumed' | 'managed_ads.verification.action_needed' | 'managed_ads.verification.verified' | 'managed_ads.ad.review' | 'sms.registration.action_required' | 'sms.registration.status_updated' | 'rcs.agent.status_updated' | 'branded_calling.identity.action_required' | 'branded_calling.identity.status_updated' | 'branded_calling.number.status_updated' | 'phone_number.stock_available' | 'tracking_site.ready' | 'tracking_site.status_changed' | 'conversion.received' | 'verification.approved' | 'verification.failed' | 'support.run.completed' | 'support.run.failed' | 'commerce.product.created' | 'commerce.product.updated' | 'commerce.product.deleted' | 'commerce.order.created' | 'commerce.order.updated' | 'commerce.order.refunded' | 'api.changelog.published' | 'notification.sent' | 'job.succeeded' | 'job.failed' | 'automation.run.completed' | 'automation.run.exited' | 'automation.run.failed' | 'automation.run.clicked' | 'ad_change.staged' | 'ad_change.confirmed' | 'ad_change.failed' | 'conversation.referred' | 'conversion.delivery_failed' | 'conversion.delivered'>;
+        events?: Array<'post.scheduled' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.pending_approval' | 'post.recycled' | 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved' | 'account.connected' | 'account.disconnected' | 'account.recovered' | 'account.restricted' | 'account.rate_limited' | 'account.permissions_changed' | 'account.privacy_request' | 'account.ads.initial_sync_completed' | 'account.ads.sync_failed' | 'account.ads.sync_recovered' | 'message.received' | 'message.sent' | 'message.delivered' | 'message.read' | 'message.failed' | 'message.edited' | 'message.deleted' | 'message.played' | 'message.held' | 'conversation.started' | 'conversation.control_changed' | 'comment.received' | 'reaction.received' | 'referral.received' | 'mention.received' | 'analytics.synced' | 'post.external.created' | 'post.external.updated' | 'post.external.deleted' | 'post.tracking_completed' | 'post.authenticity_changed' | 'review.new' | 'review.updated' | 'review.deleted' | 'review.restored' | 'lead.received' | 'blog.article.published' | 'blog.article.failed' | 'campaign.created' | 'campaign.updated' | 'campaign.status_changed' | 'ad_set.created' | 'ad_set.updated' | 'ad.created' | 'ad.updated' | 'ad.review.approved' | 'ad.review.rejected' | 'ad.delivery_issue' | 'campaign.budget.depleted' | 'ad.video.processed' | 'ad.status_changed' | 'ad_account.status_changed' | 'ad_rule.triggered' | 'whatsapp.template.status_updated' | 'whatsapp.template.category_updated' | 'whatsapp.automatic_event' | 'whatsapp.contact.identity_changed' | 'whatsapp.account.status_updated' | 'whatsapp.account.quality_updated' | 'whatsapp.account.health_updated' | 'whatsapp.account.alert_received' | 'whatsapp.account.name_status_updated' | 'whatsapp.number.kyc_submitted' | 'whatsapp.number.activated' | 'whatsapp.number.declined' | 'whatsapp.number.action_required' | 'whatsapp.number.verification_required' | 'whatsapp.number.suspended' | 'whatsapp.number.reactivated' | 'whatsapp.number.released' | 'file.created' | 'file.updated' | 'file.deleted' | 'file.picked' | 'calendar.event.created' | 'calendar.event.updated' | 'calendar.event.deleted' | 'contact.updated' | 'contact.deleted' | 'contact.tag_added' | 'contact.tag_removed' | 'contact.field_changed' | 'sequence.enrolled' | 'sequence.exited' | 'call.received' | 'call.ended' | 'call.failed' | 'call.transcript_segment' | 'call.recording_ready' | 'call.permission_request' | 'email.sent' | 'email.updated' | 'email.deleted' | 'email.send_failed' | 'email.opened' | 'email.link_clicked' | 'email.thread_replied' | 'email.bounced' | 'workflow.run.started' | 'workflow.run.completed' | 'workflow.run.failed' | 'automation.alert.opened' | 'automation.alert.escalated' | 'automation.alert.resolved' | 'creator_campaign.budget_exhausted' | 'creator_campaign.closed' | 'campaign_participant.joined' | 'campaign_participant.pending' | 'campaign_participant.approved' | 'campaign_participant.denied' | 'campaign_participant.suspended' | 'campaign_participant.removed' | 'campaign_submission.received' | 'campaign_submission.flagged' | 'campaign_submission.pending_review' | 'campaign_submission.approved' | 'campaign_submission.rejected' | 'campaign_draft.submitted' | 'campaign_draft.approved' | 'campaign_draft.revision_requested' | 'campaign_draft.rejected' | 'campaign_payout.payable' | 'campaign_payout.settled' | 'campaign_payout.failed' | 'campaign_sample.requested' | 'campaign_sample.approved' | 'campaign_sample.shipped' | 'campaign_sample.declined' | 'balance.charged' | 'balance.low' | 'balance.empty' | 'billing.publishing_blocked' | 'billing.publishing_unblocked' | 'managed_ads.application.submitted' | 'managed_ads.application.needs_info' | 'managed_ads.application.approved' | 'managed_ads.application.rejected' | 'managed_ads.account.opened' | 'managed_ads.account.ready' | 'managed_ads.account.paused' | 'managed_ads.account.resumed' | 'managed_ads.verification.action_needed' | 'managed_ads.verification.verified' | 'managed_ads.ad.review' | 'sms.registration.action_required' | 'sms.registration.status_updated' | 'rcs.agent.status_updated' | 'branded_calling.identity.action_required' | 'branded_calling.identity.status_updated' | 'branded_calling.number.status_updated' | 'phone_number.stock_available' | 'tracking_site.ready' | 'tracking_site.status_changed' | 'conversion.received' | 'verification.approved' | 'verification.failed' | 'support.run.completed' | 'support.run.failed' | 'commerce.product.created' | 'commerce.product.updated' | 'commerce.product.deleted' | 'commerce.order.created' | 'commerce.order.updated' | 'commerce.order.refunded' | 'api.changelog.published' | 'notification.sent' | 'job.succeeded' | 'job.failed' | 'automation.run.completed' | 'automation.run.exited' | 'automation.run.failed' | 'automation.run.clicked' | 'ad_change.staged' | 'ad_change.confirmed' | 'ad_change.failed' | 'conversation.referred' | 'conversion.delivery_failed' | 'conversion.delivered'>;
         isActive?: boolean;
         customHeaders?: {
             [key: string]: string;
