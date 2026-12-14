@@ -8951,6 +8951,23 @@ export type AdChange = {
          */
         removed?: Array<unknown>;
     }> | null;
+    /**
+     * The objects a failed create made on the ad network and did not remove, as the failure recorded them. Staging the change again would make them a second time. Empty for every other change, and when the failure recorded none.
+     */
+    leftBehind: Array<{
+        /**
+         * The kind of object, such as campaign, ad_set, ad, creative or budget.
+         */
+        type: string;
+        /**
+         * Its id on the ad network.
+         */
+        id: string;
+    }>;
+    /**
+     * True when this failed or expired change was already staged again as a new change.
+     */
+    restaged: boolean;
 };
 
 export type AdCreateJob = {
@@ -10015,6 +10032,14 @@ export type GoogleNegativeKeywordListDetail = {
         text: string;
         matchType: 'exact' | 'phrase' | 'broad';
     }>;
+    /**
+     * When Zernio read and stored the list, null when it could not store it. A stored copy is reused up to 10 minutes and dropped after every write to the list through Zernio.
+     */
+    cachedAt: string | null;
+    /**
+     * True when Google refused the read for its quota or rate limit and the last stored copy is answered instead.
+     */
+    platformStale: boolean;
 };
 
 export type NegativeKeywordsChange = {
@@ -10309,6 +10334,25 @@ export type CampaignListItem = {
     adCount: number;
     adSetCount: number;
     currency?: string | null;
+    /**
+     * The review of the campaign, from its platform status, its issues and its ads: with_issues, rejected (an ad was rejected), in_review or approved. Null when none applies, such as a paused campaign whose ads are all reviewed.
+     */
+    reviewStatus?: ('with_issues' | 'rejected' | 'in_review' | 'approved') | null;
+    /**
+     * Meta only: the issues of the campaign in the last read Zernio stored. Null when none is stored. Called `issuesInfo` on GET /campaigns/{campaignId}.
+     */
+    campaignIssuesInfo?: Array<{
+        level?: string;
+        error_code?: number;
+        error_type?: string;
+        error_message?: string;
+        error_summary?: string;
+        [key: string]: unknown | string | number | undefined;
+    }> | null;
+    /**
+     * What the campaign promotes, as the platform names it, such as a Meta pixel_id with its custom_event_type or a page_id. It is the one of the newest ad of the campaign. Null when none is stored.
+     */
+    promotedObject?: {} | null;
     /**
      * Meta only: the special ad categories the campaign declares (for example ["HOUSING"]), as the sync last read them from Meta, or from the ad that created it before the first sync. Absent when none is declared.
      */
@@ -11889,7 +11933,14 @@ export type CampaignListItem = {
             }> | undefined;
         }> | undefined;
     }>;
-    [key: string]: unknown | string | number | (string | null) | Array<string> | {
+    [key: string]: unknown | string | number | (string | null) | (('with_issues' | 'rejected' | 'in_review' | 'approved') | null) | (Array<{
+        level?: string;
+        error_code?: number;
+        error_type?: string;
+        error_message?: string;
+        error_summary?: string;
+        [key: string]: unknown | string | number | undefined;
+    }> | null) | ({} | null) | Array<string> | {
         spend: number;
         impressions: number;
         /**
@@ -13954,6 +14005,25 @@ export type Campaign = {
      */
     deliveryStatus: string | null;
     deliveryStatusReasons: Array<string>;
+    /**
+     * The review of the campaign, from its platform status, its issues and its ads: with_issues, rejected (an ad was rejected), in_review or approved. Null when none applies, such as a paused campaign whose ads are all reviewed.
+     */
+    reviewStatus: ('with_issues' | 'rejected' | 'in_review' | 'approved') | null;
+    /**
+     * Meta only: the issues of the campaign in the last read Zernio stored. Null when none is stored.
+     */
+    issuesInfo: Array<{
+        level?: string;
+        error_code?: number;
+        error_type?: string;
+        error_message?: string;
+        error_summary?: string;
+        [key: string]: unknown | string | number | undefined;
+    }> | null;
+    /**
+     * What the campaign promotes, as the platform names it, such as a Meta pixel_id with its custom_event_type or a page_id. It is the one of the newest ad of the campaign. Null when none is stored.
+     */
+    promotedObject: {} | null;
     objective: string | null;
     buyingType: string | null;
     specialAdCategories: Array<string>;
@@ -15040,7 +15110,14 @@ export type AdValidation = {
 };
 
 export type AdReviewCheck = {
+    /**
+     * The Zernio ad id. For an ad Zernio has not synced, the Meta ad id you sent.
+     */
     adId: string;
+    /**
+     * False for an ad Zernio has not synced, read with accountId.
+     */
+    synced: boolean;
     platform: string;
     platformAdId: string | null;
     /**
@@ -84101,6 +84178,10 @@ export type ListLeadsData = {
          */
         formId?: string;
         /**
+         * The Facebook Page the Meta form belongs to, when it is not the default Page of the connection. The form must be on that Page. Only with formId and accountId of a Meta form, and without status, campaignId and q.
+         */
+        pageId?: string;
+        /**
          * Comma-separated lead statuses. A page examines at most 2,000 stored leads, so with this filter it can hold fewer than limit, or none: keep following nextCursor.
          */
         status?: string;
@@ -84588,6 +84669,10 @@ export type ListFormLeadsData = {
          */
         accountId: string;
         /**
+         * The Facebook Page the form belongs to, when it is not the default Page of the connection. The form must be on that Page.
+         */
+        pageId?: string;
+        /**
          * Unix seconds: only leads created on the platform at or after this time. Without until, at most 366 days ago. A page examines at most 2,000 stored leads, so with this filter it can hold fewer than limit, or none: keep following nextCursor.
          */
         since?: number;
@@ -85039,7 +85124,7 @@ export type GetCampaignMetricsData = {
          */
         campaignId?: string;
         /**
-         * Comma-separated delivery metrics (spend, impressions, clicks...) summed over every ad of each campaign. Without metrics, each campaign carries its uploaded results.
+         * Comma-separated delivery metrics (spend, impressions, clicks...) summed over every ad of each campaign. The five search...ImpressionShare metrics are read live from Google Ads for a single campaignId. Without metrics, each campaign carries its uploaded results.
          */
         metrics?: string;
         /**
@@ -85252,6 +85337,26 @@ export type GetCampaignMetricsResponses = {
                  * purchaseValue counted with Meta's 1-day view attribution window. Meta only, null on other networks and on days synced without Meta windows (before they were stored). A total over a range that includes such days sums only the days that carry the window, so it is partial.
                  */
                 conversionValue1dView?: number | null;
+                /**
+                 * Google Ads only, null on other networks and when Google has no value. The search impressions received out of those the campaign was eligible for over the whole range, as a ratio from 0 to 1 and not a percentage. Google's threshold values are kept as it sends them, such as 0.0999 for less than 10%.
+                 */
+                searchImpressionShare?: number | null;
+                /**
+                 * Google Ads only, null on other networks and when Google has no value. The eligible search impressions lost to a low budget over the whole range, as a ratio from 0 to 1 and not a percentage. Google's threshold values are kept as it sends them, such as 0.0999 for less than 10%.
+                 */
+                searchBudgetLostImpressionShare?: number | null;
+                /**
+                 * Google Ads only, null on other networks and when Google has no value. The eligible search impressions lost to a low ad rank over the whole range, as a ratio from 0 to 1 and not a percentage. Google's threshold values are kept as it sends them, such as 0.0999 for less than 10%.
+                 */
+                searchRankLostImpressionShare?: number | null;
+                /**
+                 * Google Ads only, null on other networks and when Google has no value. The impressions at the top of the search results out of those eligible for the top over the whole range, as a ratio from 0 to 1 and not a percentage. Google's threshold values are kept as it sends them, such as 0.0999 for less than 10%.
+                 */
+                searchTopImpressionShare?: number | null;
+                /**
+                 * Google Ads only, null on other networks and when Google has no value. The impressions as the first search ad out of those eligible for that position over the whole range, as a ratio from 0 to 1 and not a percentage. Google's threshold values are kept as it sends them, such as 0.0999 for less than 10%.
+                 */
+                searchAbsoluteTopImpressionShare?: number | null;
             };
             /**
              * With granularity=day: one point per day with delivery.
@@ -85395,6 +85500,19 @@ export type GetCampaignMetricsResponses = {
              * With metrics: true while older metrics for the window are still being fetched from the platform, for the ad account of any campaign returned. False without metrics.
              */
             backfillPending: boolean;
+            /**
+             * With an impression share metric on a Google Ads campaign: how fresh those values are, apart from the stored metrics.
+             */
+            impressionShareCache?: {
+                /**
+                 * When Zernio read and stored the values, null when it could not store them. A stored copy is reused up to 10 minutes.
+                 */
+                cachedAt: string | null;
+                /**
+                 * True when Google refused the read for its quota or rate limit and the last stored copy is answered instead.
+                 */
+                stale: boolean;
+            };
         };
     };
 };
@@ -95128,7 +95246,12 @@ export type CreateAdReviewCheckData = {
          */
         adId: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * The Meta ads, Facebook or Instagram connection that reaches the ad. With the Meta id of an ad Zernio has not synced, the review is read through it and nothing is stored. Ignored when Zernio stores the ad.
+         */
+        accountId?: string;
+    };
     url: '/ads/{adId}/review-checks';
 };
 
@@ -95160,19 +95283,19 @@ export type CreateAdReviewCheckErrors = {
     /**
      * Not found: the resource does not exist, or the caller cannot see it.
      *
-     * Error codes: `account_not_found`, `ad_not_found`, `platform_api_error`.
+     * Error codes: `account_not_found`, `ad_not_found`, `invalid_resource_state`, `platform_api_error`.
      */
     404: _Error;
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `ads_connection_required`, `platform_api_error`, `query_too_large`.
+     * Error codes: `ads_connection_required`, `linked_account_required`, `platform_api_error`, `query_too_large`.
      */
     422: _Error;
     /**
