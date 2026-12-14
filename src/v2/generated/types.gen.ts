@@ -2251,17 +2251,33 @@ export type _Error = {
                 source?: 'regional_street';
             }>;
             /**
-             * On 402 invalid_resource_state from a billing gate: which gate refused the request.
+             * On 402 payment_required from a billing gate: which gate refused the request. Absent on a paused account and on other payment refusals.
              */
             paymentReason?: 'free_tier_exceeded' | 'twitter_passthrough' | 'card_verification_required' | 'enterprise_required' | 'workspace_billing_required';
             /**
-             * On 402 invalid_resource_state from a billing gate: the dashboard page that resolves it (add or verify a card, set up workspace billing, or the enterprise form). On payment_method_required for a reactivation: where a person adds the card in Billing.
+             * On 402 payment_required: the dashboard page that resolves it (add or verify a card, set up workspace billing, the enterprise form, or Billing for a paused account). On payment_method_required for a reactivation: where a person adds the card in Billing.
              */
             dashboardUrl?: string;
             /**
-             * On 402 invalid_resource_state from the connect gate: whether the caller may add the card in the dashboard.
+             * On 402 payment_required from the connect gate: whether the caller may add the card in the dashboard.
              */
             canAddCard?: boolean;
+            /**
+             * On 402 payment_required with paymentReason free_tier_exceeded, twitter_passthrough or card_verification_required: whether the billing account has a card.
+             */
+            hasPaymentMethod?: boolean;
+            /**
+             * On 402 payment_required with paymentReason free_tier_exceeded: how many accounts connect free.
+             */
+            freeTierAccountLimit?: number;
+            /**
+             * On 402 payment_required with paymentReason free_tier_exceeded or enterprise_required: the accounts connected now.
+             */
+            currentAccountCount?: number;
+            /**
+             * On 402 payment_required with paymentReason enterprise_required: the account limit on the contract.
+             */
+            effectiveAccountLimit?: number;
             /**
              * What fixes it, on free_tier_exceeded, twitter_passthrough, card_verification_required and workspace_billing_required. create_setup_link: the setup-link answers this caller for this billing account: call it and give the person its url. open_dashboard: send the person to url (dashboardUrl). ask_billing_manager: only the workspace owner or a billing admin can fix it.
              */
@@ -33103,7 +33119,7 @@ export type ConversionDeliveryFailedWebhook = {
             destinationId: string;
         };
         /**
-         * failed: the platform refused it and Zernio will not send it again. dropped: Zernio left it out before sending, error.code says why (consent_denied, consent_missing, click_expired, braid_one_per_click). Consent drops come with every event sent without consent, so they can be frequent.
+         * failed: the platform refused it and Zernio will not send it again, or Zernio gave up after its last attempt (error.code dead_lettered). dropped: Zernio left it out before sending, error.code says why (consent_denied, consent_missing, click_expired, braid_one_per_click). Consent drops come with every event sent without consent, so they can be frequent.
          */
         status: 'failed' | 'dropped';
         /**
@@ -42360,7 +42376,7 @@ export type CreateConnectionErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `ads_addon_required`, `byok_addon_required`, `feature_not_available`, `insufficient_permissions`, `invalid_resource_state`, `platform_account_limit`, `platform_api_error`, `platform_beta_restricted`, `platform_not_available_yet`, `profile_over_limit`.
+     * Error codes: `ads_addon_required`, `byok_addon_required`, `feature_not_available`, `insufficient_permissions`, `invalid_resource_state`, `platform_account_limit`, `platform_api_error`, `platform_beta_restricted`, `platform_not_available_yet`, `profile_limit_exceeded`, `profile_over_limit`.
      */
     403: _Error;
     /**
@@ -42695,7 +42711,7 @@ export type CompleteConnectionErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `feature_not_available`, `insufficient_permissions`, `invalid_resource_state`, `platform_account_limit`, `platform_api_error`, `profile_over_limit`.
+     * Error codes: `feature_not_available`, `insufficient_permissions`, `invalid_resource_state`, `platform_account_limit`, `platform_api_error`, `profile_limit_exceeded`, `profile_over_limit`.
      */
     403: _Error;
     /**
@@ -42801,7 +42817,7 @@ export type CreateConnectionCodeErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `byok_addon_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_account_limit`, `platform_api_error`, `platform_beta_restricted`, `profile_over_limit`.
+     * Error codes: `byok_addon_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_account_limit`, `platform_api_error`, `platform_beta_restricted`, `profile_limit_exceeded`, `profile_over_limit`.
      */
     403: _Error;
     /**
