@@ -93025,7 +93025,7 @@ export type GetAdErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `linked_account_required`, `platform_api_error`, `query_too_large`.
+     * Error codes: `ads_connection_required`, `linked_account_required`, `platform_api_error`, `query_too_large`.
      */
     422: _Error;
     /**
