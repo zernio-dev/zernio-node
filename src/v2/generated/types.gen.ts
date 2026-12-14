@@ -20658,6 +20658,12 @@ export type MessageReceivedWebhook = {
     createdAt: string;
     data: {
         /**
+         * Zernio's id of the message. `data.object.id` is the platform's id.
+         */
+        zernioMessageId: string;
+        conversation: MessageEventConversation;
+        attribution: MessageSendAttribution;
+        /**
          * What the platform sent beside the message: quick reply and postback payloads, an ad referral, a WhatsApp order or location.
          */
         metadata?: {};
@@ -20676,6 +20682,36 @@ export type MessageReceivedWebhook = {
      * True when the message was too large to send: `data.object` holds only `id`, `type`, `conversationId` and `accountId`, and `GET /v2/conversations/{conversationId}/messages` returns it.
      */
     dataTruncated?: true;
+};
+
+export type MessageEventConversation = {
+    id: string;
+    platformConversationId: string;
+    /**
+     * The other side of the conversation on the platform, whichever side sent the message.
+     */
+    participantId: string | null;
+    /**
+     * The Zernio contact of the participant, as `GET /contacts/{contactId}` reads it. null when no contact matches.
+     */
+    contactId: string | null;
+};
+
+/**
+ * What in Zernio sent the message. Every id is null on a message nothing in Zernio sent, such as every received message.
+ */
+export type MessageSendAttribution = {
+    /**
+     * The comment automation that sent the message.
+     */
+    automationId: string | null;
+    workflowId: string | null;
+    /**
+     * The workflow run that sent the message.
+     */
+    executionId: string | null;
+    broadcastId: string | null;
+    sequenceId: string | null;
 };
 
 export type Message = {
@@ -20757,6 +20793,12 @@ export type MessageSentWebhook = {
     createdAt: string;
     data: {
         /**
+         * Zernio's id of the message. `data.object.id` is the platform's id.
+         */
+        zernioMessageId: string;
+        conversation: MessageEventConversation;
+        attribution: MessageSendAttribution;
+        /**
          * The sent content that is not text: the reply it quotes, a location, contact cards, interactive buttons or a WhatsApp template.
          */
         metadata?: {};
@@ -20795,6 +20837,11 @@ export type MessageDeliveredWebhook = {
     createdAt: string;
     data: {
         /**
+         * Zernio's id of the message. `data.object.id` is the platform's id.
+         */
+        zernioMessageId: string;
+        conversation: MessageEventConversation;
+        /**
          * WhatsApp: how Meta prices this message, as its status webhook reports it.
          */
         pricing?: unknown;
@@ -20829,6 +20876,11 @@ export type MessageReadWebhook = {
     createdAt: string;
     data: {
         /**
+         * Zernio's id of the message. `data.object.id` is the platform's id.
+         */
+        zernioMessageId: string;
+        conversation: MessageEventConversation;
+        /**
          * WhatsApp: how Meta prices this message, as its status webhook reports it.
          */
         pricing?: unknown;
@@ -20862,6 +20914,11 @@ export type MessagePlayedWebhook = {
     apiVersion: 2;
     createdAt: string;
     data: {
+        /**
+         * Zernio's id of the message. `data.object.id` is the platform's id.
+         */
+        zernioMessageId: string;
+        conversation: MessageEventConversation;
         playedAt: string;
         /**
          * WhatsApp: how Meta prices this message, as its status webhook reports it.
@@ -20897,6 +20954,11 @@ export type MessageHeldWebhook = {
     apiVersion: 2;
     createdAt: string;
     data: {
+        /**
+         * Zernio's id of the message. `data.object.id` is the platform's id.
+         */
+        zernioMessageId: string;
+        conversation: MessageEventConversation;
         heldAt: string;
         object: Message | {
             id: string;
@@ -20924,6 +20986,11 @@ export type MessageFailedWebhook = {
     apiVersion: 2;
     createdAt: string;
     data: {
+        /**
+         * Zernio's id of the message. `data.object.id` is the platform's id.
+         */
+        zernioMessageId: string;
+        conversation: MessageEventConversation;
         /**
          * WhatsApp: how Meta prices this message, as its status webhook reports it.
          */
@@ -20958,6 +21025,11 @@ export type MessageEditedWebhook = {
     apiVersion: 2;
     createdAt: string;
     data: {
+        /**
+         * Zernio's id of the message. `data.object.id` is the platform's id.
+         */
+        zernioMessageId: string;
+        conversation: MessageEventConversation;
         object: Message | {
             id: string;
             type: 'message';
@@ -20984,6 +21056,11 @@ export type MessageDeletedWebhook = {
     apiVersion: 2;
     createdAt: string;
     data: {
+        /**
+         * Zernio's id of the message. `data.object.id` is the platform's id.
+         */
+        zernioMessageId: string;
+        conversation: MessageEventConversation;
         object: Message | {
             id: string;
             type: 'message';
@@ -139267,7 +139344,7 @@ export type SendMessageData = {
             draft?: boolean;
         };
         /**
-         * SMS only: up to 10 public media URLs, sent as one MMS. A start may send them without message.
+         * Up to 10 public media URLs. SMS: sent as one MMS, and a start may send them without message. Facebook and Instagram, in a conversation: image URLs only, sent as one message with the images grouped, and message, when given, follows as a second message. Not with attachmentUrl, buttons, template, sharedMediaId or sticker.
          */
         mediaUrls?: Array<string>;
         /**
