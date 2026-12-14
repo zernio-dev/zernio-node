@@ -44871,7 +44871,7 @@ export type CreateExternalPostsSyncErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `feature_not_available`, `insufficient_permissions`, `payment_required`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -44889,7 +44889,7 @@ export type CreateExternalPostsSyncErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `idempotency_key_reused`, `platform_api_error`, `platform_not_supported`.
+     * Error codes: `idempotency_key_reused`, `platform_api_error`.
      */
     422: _Error;
     /**
@@ -96657,7 +96657,7 @@ export type CreatePostWindowErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `idempotency_key_reused`, `platform_api_error`, `platform_not_supported`.
+     * Error codes: `idempotency_key_reused`, `platform_api_error`.
      */
     422: _Error;
     /**
