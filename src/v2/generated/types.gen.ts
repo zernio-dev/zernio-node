@@ -2994,7 +2994,7 @@ export type Connection = {
         metadata: ConnectionOptionMetadata;
     }> | null;
     /**
-     * Why a failed connection failed. A connection awaiting_selection carries `options_truncated` when a Facebook, Instagram, Google Business, Pinterest, Google Analytics or Slack listing stopped at the Zernio cap while the platform had more: `options` holds the first ones, and the connection can still be completed (the error is informational). A connected one can carry an error too: after a selection, `some_options_failed` names the options that were refused. After an ads login through a sign-in page (`authUrl`), `some_options_failed` names the ad accounts that could not get their own account, or the error names a step that failed after the account was saved.
+     * Why a failed connection failed. A connection awaiting_selection carries `options_truncated` when a Facebook, Instagram, Google Business, Pinterest, Google Analytics or Slack listing stopped at the Zernio cap while the platform had more: `options` holds the first ones, and the connection can still be completed (the error is informational). A connected one can carry an error too: after a selection, `some_options_failed` names the options that were refused. After an ads login through a sign-in page (`authUrl`), `some_options_failed` names the ad accounts that could not get their own account, or the error names a step that failed after the account was saved. `some_options_failed` also names the ad accounts refused when an ads connection is used again without a login.
      */
     error: {
         code: string;
@@ -42156,7 +42156,7 @@ export type ListConnectionOrganizationUsersResponse = ListConnectionOrganization
 
 export type CreateConnectionData = {
     /**
-     * The platform and what it needs: a site URL, username and Application Password for WordPress, a site token for Webflow, a store domain and Admin API access token for Shopify (or its store domain and a redirectUrl to open the Shopify login), an API key for OpenAI Ads and Whop Ads (which need ads access), a handle and app password for Bluesky, a token, WABA id and phone number id for WhatsApp, and the keys each conversion destination asks for (Awin, Klaviyo, Impact, Attentive, Snapchat Ads, The Trade Desk, Outbrain, Criteo, Taboola; ads access required), a Conversions API token and connection ID for Spotify Ads (spotifyads, ads access required), an account ID and Conversion API token for Quora Ads (quoraads, ads access required), a pixel ID and Conversions API access token for Nextdoor Ads (nextdoorads, ads access required), an Advertisable EID, Pixel EID and Server Access Token for AdRoll (adrollads, ads access required), a partner ID and API token for a Trade Desk partner (tradedeskdsp, ads access required), a url and signingSecret (and optional headers) for a webhook blog (webhook: Zernio POSTs each article there once due; a test article is sent first and must answer 2xx), an API key for Paddle, a site and API key for Chargebee, a Channel ID and secret for LINE, an App ID and secret for WeChat, the chat id of a Telegram channel or group where the Zernio bot is an admin. Each of those connects at once. Instagram, TikTok, YouTube, X, Threads, Reddit (with the oauthAppId of your own Reddit app), Google, Microsoft, Google Business, LinkedIn, Facebook, Snapchat, Pinterest, Slack, Discord, WhatsApp, Google Analytics, Search Console, Campaign Manager 360, Tag Manager, Amazon Ads (with region and access), HubSpot, Stripe, Wix, WordPress.com, Webflow (by login: WordPress and Webflow also take their pasted credentials), Salesforce (with environment) and LeadConnector (gohighlevel) take a redirectUrl and answer awaiting_authorization with the authUrl to send the user to; GET /v2/connections/{connectionId} reads how it ended. A LeadConnector agency install ends connected with no accountIds: its locations connect after the response, each sending an account.connected webhook. A Google Business, LinkedIn, Facebook, Snapchat, Pinterest, WhatsApp, Google Analytics, Search Console or Campaign Manager 360 login that can reach several accounts, numbers, properties, sites or profiles, and every Slack or Discord install, ends awaiting_selection, with its options, and POST /v2/connections/{connectionId}/complete connects the ones picked. An Instagram connection with loginMethod facebook_login opens the Facebook login instead and ends awaiting_selection with the Instagram professional accounts linked to its Pages. An email connection answers awaiting_authorization with the authUrl of a Zernio page where the user enters any mailbox: Gmail and Microsoft addresses go on to their sign-in, every other address to IMAP with the provider's app password steps. A Google or Microsoft connection with fromOrgConnectionId and email adds a mailbox of an active organization connection (see /v2/connections/organizations) at once, with no login. A Slack connection with fromAccountId reuses the workspace install of that Slack account, with no redirect, and answers awaiting_selection with the channels the bot can post in. WhatsApp also connects at once from the code Meta's JavaScript SDK hands back after Embedded Signup (see GET /v2/connections/whatsapp/sdk-config), though Meta's FB.login only opens Embedded Signup on domains allowlisted on Zernio's Meta app (zernio.com) and Zernio does not allowlist third-party domains. External integrators should use a WhatsApp login with signup hosted instead: it answers awaiting_authorization with the authUrl of a Zernio page on zernio.com that runs Meta's Embedded Signup popup itself, skinned with brandName, primaryColor and language, returning to any production or dev redirectUrl with no domain allowlisting and connecting the number picked in Meta's popup with no number picker; onboarding picks the coexistence or the standard screen on either login. WeChat with loginMethod qr_code takes a redirectUrl and answers awaiting_authorization with the authUrl of a Zernio page that opens the WeChat QR code authorization (open only to some accounts for now; the others get 403 platform_not_available_yet). A Google Business location that a Google login of the team already manages connects at once, with no redirect, from fromAccountId and locationId. A Facebook Page that a Facebook login of the team already manages connects the same way, as its own account, from fromAccountId and pageId, and the source account keeps its own Page. Meta Ads (metaads), LinkedIn Ads (linkedinads) and Pinterest Ads (pinterestads) connect at once from the login of the profile's Facebook or Instagram, LinkedIn or Pinterest account (ads access required), reusing the profile's ads account when it has one; when that login cannot reach ads the answer is 409 reconnect_required, naming the account to reconnect through this same operation, or, with a redirectUrl, awaiting_authorization with the authUrl of a login that asks for the ads permissions and connects both accounts. access picks full or read-only ads (and ads_only on metaads), force opens that login even when the connection works, and rebind (metaads, with accountId) moves the connection to another Facebook user: only the workspace owner or an admin can. TikTok Ads (tiktokads), X Ads (xads, with the accountId of the X account), Meta Ads with loginMode business, Google Ads (googleads), Reddit Ads (redditads), Microsoft Ads (microsoftads, with identityProvider) and Snapchat Ads (snapchatads, which also connects at once with its accessToken and pixelId) take a redirectUrl and answer awaiting_authorization with the authUrl (ads access required). welcome true shows your brand before any ads login. A successful login makes the connection connected, with no selection step.
+     * The platform and what it needs: a site URL, username and Application Password for WordPress, a site token for Webflow, a store domain and Admin API access token for Shopify (or its store domain and a redirectUrl to open the Shopify login), an API key for OpenAI Ads and Whop Ads (which need ads access), a handle and app password for Bluesky, a token, WABA id and phone number id for WhatsApp, and the keys each conversion destination asks for (Awin, Klaviyo, Impact, Attentive, Snapchat Ads, The Trade Desk, Outbrain, Criteo, Taboola; ads access required), a Conversions API token and connection ID for Spotify Ads (spotifyads, ads access required), an account ID and Conversion API token for Quora Ads (quoraads, ads access required), a pixel ID and Conversions API access token for Nextdoor Ads (nextdoorads, ads access required), an Advertisable EID, Pixel EID and Server Access Token for AdRoll (adrollads, ads access required), a partner ID and API token for a Trade Desk partner (tradedeskdsp, ads access required), a url and signingSecret (and optional headers) for a webhook blog (webhook: Zernio POSTs each article there once due; a test article is sent first and must answer 2xx), an API key for Paddle, a site and API key for Chargebee, a Channel ID and secret for LINE, an App ID and secret for WeChat, the chat id of a Telegram channel or group where the Zernio bot is an admin. Each of those connects at once. Instagram, TikTok, YouTube, X, Threads, Reddit (with the oauthAppId of your own Reddit app), Google, Microsoft, Google Business, LinkedIn, Facebook, Snapchat, Pinterest, Slack, Discord, WhatsApp, Google Analytics, Search Console, Campaign Manager 360, Tag Manager, Amazon Ads (with region and access), HubSpot, Stripe, Wix, WordPress.com, Webflow (by login: WordPress and Webflow also take their pasted credentials), Salesforce (with environment) and LeadConnector (gohighlevel) take a redirectUrl and answer awaiting_authorization with the authUrl to send the user to; GET /v2/connections/{connectionId} reads how it ended. A LeadConnector agency install ends connected with no accountIds: its locations connect after the response, each sending an account.connected webhook. A Google Business, LinkedIn, Facebook, Snapchat, Pinterest, WhatsApp, Google Analytics, Search Console or Campaign Manager 360 login that can reach several accounts, numbers, properties, sites or profiles, and every Slack or Discord install, ends awaiting_selection, with its options, and POST /v2/connections/{connectionId}/complete connects the ones picked. An Instagram connection with loginMethod facebook_login opens the Facebook login instead and ends awaiting_selection with the Instagram professional accounts linked to its Pages. An email connection answers awaiting_authorization with the authUrl of a Zernio page where the user enters any mailbox: Gmail and Microsoft addresses go on to their sign-in, every other address to IMAP with the provider's app password steps. A Google or Microsoft connection with fromOrgConnectionId and email adds a mailbox of an active organization connection (see /v2/connections/organizations) at once, with no login. A Slack connection with fromAccountId reuses the workspace install of that Slack account, with no redirect, and answers awaiting_selection with the channels the bot can post in. WhatsApp also connects at once from the code Meta's JavaScript SDK hands back after Embedded Signup (see GET /v2/connections/whatsapp/sdk-config), though Meta's FB.login only opens Embedded Signup on domains allowlisted on Zernio's Meta app (zernio.com) and Zernio does not allowlist third-party domains. External integrators should use a WhatsApp login with signup hosted instead: it answers awaiting_authorization with the authUrl of a Zernio page on zernio.com that runs Meta's Embedded Signup popup itself, skinned with brandName, primaryColor and language, returning to any production or dev redirectUrl with no domain allowlisting and connecting the number picked in Meta's popup with no number picker; onboarding picks the coexistence or the standard screen on either login. WeChat with loginMethod qr_code takes a redirectUrl and answers awaiting_authorization with the authUrl of a Zernio page that opens the WeChat QR code authorization (open only to some accounts for now; the others get 403 platform_not_available_yet). A Google Business location that a Google login of the team already manages connects at once, with no redirect, from fromAccountId and locationId. A Facebook Page that a Facebook login of the team already manages connects the same way, as its own account, from fromAccountId and pageId, and the source account keeps its own Page. Meta Ads (metaads), LinkedIn Ads (linkedinads) and Pinterest Ads (pinterestads) connect at once from the login of the profile's Facebook or Instagram, LinkedIn or Pinterest account (ads access required), reusing the profile's ads account when it has one; when that login cannot reach ads the answer is 409 reconnect_required, naming the account to reconnect through this same operation, or, with a redirectUrl, awaiting_authorization with the authUrl of a login that asks for the ads permissions and connects both accounts. access picks full or read-only ads (and ads_only on metaads), force opens that login even when the connection works, and rebind (metaads, with accountId) moves the connection to another Facebook user: only the workspace owner or an admin can. TikTok Ads (tiktokads), X Ads (xads, with the accountId of the X account), Meta Ads with loginMode business, Google Ads (googleads), Reddit Ads (redditads), Microsoft Ads (microsoftads, with identityProvider) and Snapchat Ads (snapchatads, which also connects at once with its accessToken and pixelId) take a redirectUrl and answer awaiting_authorization with the authUrl (ads access required). Without redirectUrl, all of these but Meta Ads with loginMode business use the ads connection the profile already has and apply adAccountIds to it, with no login. welcome true shows your brand before any ads login. A successful login makes the connection connected, with no selection step.
      */
     body: {
         platform: 'openaiads';
@@ -42996,7 +42996,7 @@ export type CreateConnectionData = {
          */
         accountId?: string;
         /**
-         * The ad accounts to connect, up to 25: act_<digits> for metaads, digits for linkedinads. Leave it out to connect every ad account the login reaches. Not accepted for pinterestads. A linkedinads login (awaiting_authorization) connects every ad account it reaches whatever this says: send it again once connected.
+         * The ad accounts to connect, up to 25: act_<digits> for metaads, digits for linkedinads. Leave it out to connect every ad account the login reaches, or to keep the selection of a connection that works. On a connection that works they replace its selection, so send every ad account to keep; when each ad account is an account of its own, they are added beside the others. Not accepted for pinterestads. A linkedinads login (awaiting_authorization) connects every ad account it reaches whatever this says: send it again once connected.
          */
         adAccountIds?: Array<string>;
         /**
@@ -43070,7 +43070,7 @@ export type CreateConnectionData = {
          */
         accountId?: string;
         /**
-         * The ad accounts to connect, up to 25: act_<digits> for metaads, digits for linkedinads. Leave it out to connect every ad account the login reaches. Not accepted for pinterestads. A linkedinads login (awaiting_authorization) connects every ad account it reaches whatever this says: send it again once connected.
+         * The ad accounts to connect, up to 25: act_<digits> for metaads, digits for linkedinads. Leave it out to connect every ad account the login reaches, or to keep the selection of a connection that works. On a connection that works they replace its selection, so send every ad account to keep; when each ad account is an account of its own, they are added beside the others. Not accepted for pinterestads. A linkedinads login (awaiting_authorization) connects every ad account it reaches whatever this says: send it again once connected.
          */
         adAccountIds?: Array<string>;
         /**
@@ -43078,7 +43078,7 @@ export type CreateConnectionData = {
          */
         reconnectAccountId?: string;
         /**
-         * Required with loginMode business, force, rebind or welcome. Without loginMode it opens a Facebook login that asks for the ads permissions when the Facebook or Instagram account it would use is missing, inactive, needs reconnecting or lacks them, and the ads connect at once, with no login, when it has them. That login ends awaiting_selection with the Pages, or the Instagram accounts with postingPlatform instagram, and connects the one picked and its Meta Ads account. Without redirectUrl, an account that cannot be used answers 409 reconnect_required. An active account with no stored token that does not need reconnecting answers 409 reconnect_required, unless force is true. With loginMode business, the user lands here after the login with `connected`, `accountId` and `profileId`, or `error` and, when there are, `error_message` and `error_reason` (such as page_not_granted or ad_accounts_not_granted), added to it.
+         * Required with loginMode business, force, rebind or welcome. Without loginMode it opens a Facebook login that asks for the ads permissions when the Facebook or Instagram account it would use is missing, inactive, needs reconnecting or lacks them, and the ads connect at once, with no login, when it has them. That login ends awaiting_selection with the Pages, or the Instagram accounts with postingPlatform instagram, and connects the one picked and its Meta Ads account. Without redirectUrl, an account that cannot be used answers 409 reconnect_required. An active account with no stored token that does not need reconnecting answers 409 reconnect_required, unless force is true. A working Business Login connection is used as it is, with or without redirectUrl. With loginMode business, the user lands here after the login with `connected`, `accountId` and `profileId`, or `error` and, when there are, `error_message` and `error_reason` (such as page_not_granted or ad_accounts_not_granted), added to it.
          */
         redirectUrl?: string;
         /**
@@ -43160,301 +43160,7 @@ export type CreateConnectionData = {
         platform: 'tiktokads';
         profileId: string;
         /**
-         * Where the user lands after the TikTok login. A successful login adds nothing to a URL on your own site: GET /connections/{connectionId} names the account. A failed one adds `error`, and `error_message` when there is one.
-         */
-        redirectUrl: string;
-        /**
-         * true shows a Zernio welcome screen with your brand before the ads login; it needs redirectUrl. Defaults to false: an ads login ignores the workspace setting. No effect when the ads connect at once, with no login.
-         */
-        welcome?: boolean;
-        /**
-         * The brand the welcome screen shows, instead of the one saved in the workspace settings. 1 to 60 characters, trimmed. 400 when the connection opens without the welcome screen.
-         */
-        brandName?: string;
-        /**
-         * The main colour of the welcome screen, as #RRGGBB, instead of the saved one; a primaryColor inside welcomeTheme wins over it. 400 when the connection opens without the welcome screen.
-         */
-        primaryColor?: string;
-        /**
-         * An https URL of the logo the welcome screen shows, instead of the saved one. 400 when the connection opens without the welcome screen.
-         */
-        logoUrl?: string;
-        /**
-         * The copy, colours, font and links of the welcome screen, over the saved theme field by field. Write the copy fields in the language of the account owner; they accept the placeholders {brand} and {platform}. successHeading, successBody, errorHeading and errorBody have no effect here: they belong to the Zernio result screen, and this login ends on your redirectUrl. 400 when the connection opens without the welcome screen.
-         */
-        welcomeTheme?: {
-            heading?: string;
-            trustLine?: string;
-            consentLine?: string;
-            statusLine?: string;
-            buttonLabel?: string;
-            successHeading?: string;
-            successBody?: string;
-            errorHeading?: string;
-            errorBody?: string;
-            primaryColor?: string;
-            accentColor?: string;
-            pageColor?: string;
-            cardColor?: string;
-            textColor?: string;
-            cornerRadius?: number;
-            font?: 'sans' | 'serif' | 'mono';
-            bannerStyle?: 'waves' | 'solid' | 'plain' | 'halftone';
-            trustLineIcon?: 'shield' | 'lock' | 'link' | 'check' | 'user' | 'sparkles' | 'none';
-            consentLineIcon?: 'shield' | 'lock' | 'link' | 'check' | 'user' | 'sparkles' | 'none';
-            hide?: Array<'heading' | 'trustLine' | 'consentLine' | 'statusLine' | 'successBody' | 'errorBody'>;
-            termsUrl?: string;
-            privacyUrl?: string;
-        };
-        /**
-         * TikTok Ads only: the TikTok account on the profile to link the ads connection to. Without it, the connection stands on its own.
-         */
-        accountId?: string;
-        /**
-         * TikTok Ads only: the advertisers to use. Those the login does not reach are dropped. If it reaches none of them, every advertiser it reaches is used.
-         */
-        adAccountIds?: Array<string>;
-        /**
-         * ads_read makes a new connection read-only: Zernio refuses its ad writes. It never narrows a connection that already has full access. Left out, a reconnect keeps the access it has.
-         */
-        access?: 'ads' | 'ads_read';
-    } | {
-        platform: 'xads';
-        profileId: string;
-        /**
-         * Where the user lands after the X login, with `connected`, `accountId`, `profileId` and `username`, or `error` and, when there is one, `error_message`, added to it.
-         */
-        redirectUrl: string;
-        /**
-         * true shows a Zernio welcome screen with your brand before the ads login; it needs redirectUrl. Defaults to false: an ads login ignores the workspace setting. No effect when the ads connect at once, with no login.
-         */
-        welcome?: boolean;
-        /**
-         * The brand the welcome screen shows, instead of the one saved in the workspace settings. 1 to 60 characters, trimmed. 400 when the connection opens without the welcome screen.
-         */
-        brandName?: string;
-        /**
-         * The main colour of the welcome screen, as #RRGGBB, instead of the saved one; a primaryColor inside welcomeTheme wins over it. 400 when the connection opens without the welcome screen.
-         */
-        primaryColor?: string;
-        /**
-         * An https URL of the logo the welcome screen shows, instead of the saved one. 400 when the connection opens without the welcome screen.
-         */
-        logoUrl?: string;
-        /**
-         * The copy, colours, font and links of the welcome screen, over the saved theme field by field. Write the copy fields in the language of the account owner; they accept the placeholders {brand} and {platform}. successHeading, successBody, errorHeading and errorBody have no effect here: they belong to the Zernio result screen, and this login ends on your redirectUrl. 400 when the connection opens without the welcome screen.
-         */
-        welcomeTheme?: {
-            heading?: string;
-            trustLine?: string;
-            consentLine?: string;
-            statusLine?: string;
-            buttonLabel?: string;
-            successHeading?: string;
-            successBody?: string;
-            errorHeading?: string;
-            errorBody?: string;
-            primaryColor?: string;
-            accentColor?: string;
-            pageColor?: string;
-            cardColor?: string;
-            textColor?: string;
-            cornerRadius?: number;
-            font?: 'sans' | 'serif' | 'mono';
-            bannerStyle?: 'waves' | 'solid' | 'plain' | 'halftone';
-            trustLineIcon?: 'shield' | 'lock' | 'link' | 'check' | 'user' | 'sparkles' | 'none';
-            consentLineIcon?: 'shield' | 'lock' | 'link' | 'check' | 'user' | 'sparkles' | 'none';
-            hide?: Array<'heading' | 'trustLine' | 'consentLine' | 'statusLine' | 'successBody' | 'errorBody'>;
-            termsUrl?: string;
-            privacyUrl?: string;
-        };
-        /**
-         * X Ads only: the X account on the profile to link the ads connection to. It holds one pending login: starting another replaces it, and the earlier connection expires.
-         */
-        accountId: string;
-        /**
-         * ads_read makes a new connection read-only: Zernio refuses its ad writes. It never narrows a connection that already has full access. Left out, a reconnect keeps the access it has.
-         */
-        access?: 'ads' | 'ads_read';
-    } | {
-        platform: 'googleads';
-        profileId: string;
-        /**
-         * Where the user lands after the login, with `connected`, `accountId`, `profileId` and, when there is one, `username` added to it. A failed login adds `error` and, when there is one, `error_message`.
-         */
-        redirectUrl: string;
-        /**
-         * true shows a Zernio welcome screen with your brand before the ads login; it needs redirectUrl. Defaults to false: an ads login ignores the workspace setting. No effect when the ads connect at once, with no login.
-         */
-        welcome?: boolean;
-        /**
-         * The brand the welcome screen shows, instead of the one saved in the workspace settings. 1 to 60 characters, trimmed. 400 when the connection opens without the welcome screen.
-         */
-        brandName?: string;
-        /**
-         * The main colour of the welcome screen, as #RRGGBB, instead of the saved one; a primaryColor inside welcomeTheme wins over it. 400 when the connection opens without the welcome screen.
-         */
-        primaryColor?: string;
-        /**
-         * An https URL of the logo the welcome screen shows, instead of the saved one. 400 when the connection opens without the welcome screen.
-         */
-        logoUrl?: string;
-        /**
-         * The copy, colours, font and links of the welcome screen, over the saved theme field by field. Write the copy fields in the language of the account owner; they accept the placeholders {brand} and {platform}. successHeading, successBody, errorHeading and errorBody have no effect here: they belong to the Zernio result screen, and this login ends on your redirectUrl. 400 when the connection opens without the welcome screen.
-         */
-        welcomeTheme?: {
-            heading?: string;
-            trustLine?: string;
-            consentLine?: string;
-            statusLine?: string;
-            buttonLabel?: string;
-            successHeading?: string;
-            successBody?: string;
-            errorHeading?: string;
-            errorBody?: string;
-            primaryColor?: string;
-            accentColor?: string;
-            pageColor?: string;
-            cardColor?: string;
-            textColor?: string;
-            cornerRadius?: number;
-            font?: 'sans' | 'serif' | 'mono';
-            bannerStyle?: 'waves' | 'solid' | 'plain' | 'halftone';
-            trustLineIcon?: 'shield' | 'lock' | 'link' | 'check' | 'user' | 'sparkles' | 'none';
-            consentLineIcon?: 'shield' | 'lock' | 'link' | 'check' | 'user' | 'sparkles' | 'none';
-            hide?: Array<'heading' | 'trustLine' | 'consentLine' | 'statusLine' | 'successBody' | 'errorBody'>;
-            termsUrl?: string;
-            privacyUrl?: string;
-        };
-        /**
-         * The ad accounts to use. googleads takes customer ids as digits only, redditads a2_<id> or t2_<id>, microsoftads the numeric account id (not the account number) and snapchatads the ad account UUID. Left out, the connection is not limited to any.
-         */
-        adAccountIds?: Array<string>;
-        /**
-         * ads_read makes a new connection read-only: Zernio refuses its ad writes. It never narrows a connection that already has full access. Left out, a reconnect keeps the access it has.
-         */
-        access?: 'ads' | 'ads_read';
-    } | {
-        platform: 'redditads';
-        profileId: string;
-        /**
-         * Where the user lands after the login, with `connected`, `accountId`, `profileId` and, when there is one, `username` added to it. A failed login adds `error` and, when there is one, `error_message`.
-         */
-        redirectUrl: string;
-        /**
-         * true shows a Zernio welcome screen with your brand before the ads login; it needs redirectUrl. Defaults to false: an ads login ignores the workspace setting. No effect when the ads connect at once, with no login.
-         */
-        welcome?: boolean;
-        /**
-         * The brand the welcome screen shows, instead of the one saved in the workspace settings. 1 to 60 characters, trimmed. 400 when the connection opens without the welcome screen.
-         */
-        brandName?: string;
-        /**
-         * The main colour of the welcome screen, as #RRGGBB, instead of the saved one; a primaryColor inside welcomeTheme wins over it. 400 when the connection opens without the welcome screen.
-         */
-        primaryColor?: string;
-        /**
-         * An https URL of the logo the welcome screen shows, instead of the saved one. 400 when the connection opens without the welcome screen.
-         */
-        logoUrl?: string;
-        /**
-         * The copy, colours, font and links of the welcome screen, over the saved theme field by field. Write the copy fields in the language of the account owner; they accept the placeholders {brand} and {platform}. successHeading, successBody, errorHeading and errorBody have no effect here: they belong to the Zernio result screen, and this login ends on your redirectUrl. 400 when the connection opens without the welcome screen.
-         */
-        welcomeTheme?: {
-            heading?: string;
-            trustLine?: string;
-            consentLine?: string;
-            statusLine?: string;
-            buttonLabel?: string;
-            successHeading?: string;
-            successBody?: string;
-            errorHeading?: string;
-            errorBody?: string;
-            primaryColor?: string;
-            accentColor?: string;
-            pageColor?: string;
-            cardColor?: string;
-            textColor?: string;
-            cornerRadius?: number;
-            font?: 'sans' | 'serif' | 'mono';
-            bannerStyle?: 'waves' | 'solid' | 'plain' | 'halftone';
-            trustLineIcon?: 'shield' | 'lock' | 'link' | 'check' | 'user' | 'sparkles' | 'none';
-            consentLineIcon?: 'shield' | 'lock' | 'link' | 'check' | 'user' | 'sparkles' | 'none';
-            hide?: Array<'heading' | 'trustLine' | 'consentLine' | 'statusLine' | 'successBody' | 'errorBody'>;
-            termsUrl?: string;
-            privacyUrl?: string;
-        };
-        /**
-         * The ad accounts to use. googleads takes customer ids as digits only, redditads a2_<id> or t2_<id>, microsoftads the numeric account id (not the account number) and snapchatads the ad account UUID. Left out, the connection is not limited to any.
-         */
-        adAccountIds?: Array<string>;
-    } | {
-        platform: 'microsoftads';
-        profileId: string;
-        /**
-         * Where the user lands after the login, with `connected`, `accountId`, `profileId` and, when there is one, `username` added to it. A failed login adds `error` and, when there is one, `error_message`.
-         */
-        redirectUrl: string;
-        /**
-         * true shows a Zernio welcome screen with your brand before the ads login; it needs redirectUrl. Defaults to false: an ads login ignores the workspace setting. No effect when the ads connect at once, with no login.
-         */
-        welcome?: boolean;
-        /**
-         * The brand the welcome screen shows, instead of the one saved in the workspace settings. 1 to 60 characters, trimmed. 400 when the connection opens without the welcome screen.
-         */
-        brandName?: string;
-        /**
-         * The main colour of the welcome screen, as #RRGGBB, instead of the saved one; a primaryColor inside welcomeTheme wins over it. 400 when the connection opens without the welcome screen.
-         */
-        primaryColor?: string;
-        /**
-         * An https URL of the logo the welcome screen shows, instead of the saved one. 400 when the connection opens without the welcome screen.
-         */
-        logoUrl?: string;
-        /**
-         * The copy, colours, font and links of the welcome screen, over the saved theme field by field. Write the copy fields in the language of the account owner; they accept the placeholders {brand} and {platform}. successHeading, successBody, errorHeading and errorBody have no effect here: they belong to the Zernio result screen, and this login ends on your redirectUrl. 400 when the connection opens without the welcome screen.
-         */
-        welcomeTheme?: {
-            heading?: string;
-            trustLine?: string;
-            consentLine?: string;
-            statusLine?: string;
-            buttonLabel?: string;
-            successHeading?: string;
-            successBody?: string;
-            errorHeading?: string;
-            errorBody?: string;
-            primaryColor?: string;
-            accentColor?: string;
-            pageColor?: string;
-            cardColor?: string;
-            textColor?: string;
-            cornerRadius?: number;
-            font?: 'sans' | 'serif' | 'mono';
-            bannerStyle?: 'waves' | 'solid' | 'plain' | 'halftone';
-            trustLineIcon?: 'shield' | 'lock' | 'link' | 'check' | 'user' | 'sparkles' | 'none';
-            consentLineIcon?: 'shield' | 'lock' | 'link' | 'check' | 'user' | 'sparkles' | 'none';
-            hide?: Array<'heading' | 'trustLine' | 'consentLine' | 'statusLine' | 'successBody' | 'errorBody'>;
-            termsUrl?: string;
-            privacyUrl?: string;
-        };
-        /**
-         * The ad accounts to use. googleads takes customer ids as digits only, redditads a2_<id> or t2_<id>, microsoftads the numeric account id (not the account number) and snapchatads the ad account UUID. Left out, the connection is not limited to any.
-         */
-        adAccountIds?: Array<string>;
-        /**
-         * Microsoft Ads only: google opens the login for users who sign in to Microsoft Advertising with Google. Defaults to microsoft.
-         */
-        identityProvider?: 'microsoft' | 'google';
-        /**
-         * ads_read makes a new connection read-only: Zernio refuses its ad writes. It never narrows a connection that already has full access. Left out, a reconnect keeps the access it has.
-         */
-        access?: 'ads' | 'ads_read';
-    } | {
-        platform: 'snapchatads';
-        profileId: string;
-        /**
-         * Required unless accessToken and pixelId are sent: where the user lands after the login, with `connected`, `accountId`, `profileId` and, when there is one, `username` added to it. A failed login adds `error` and, when there is one, `error_message`.
+         * Where the user lands after the TikTok login, which always opens when this is sent. Left out, no login opens: the ads connection the profile already has is used, with adAccountIds and access applied to it, and the answer is connected. With no working connection to use, the answer is 409 reconnect_required. A successful login adds nothing to a URL on your own site: GET /connections/{connectionId} names the account. A failed one adds `error`, and `error_message` when there is one.
          */
         redirectUrl?: string;
         /**
@@ -43501,11 +43207,309 @@ export type CreateConnectionData = {
             privacyUrl?: string;
         };
         /**
-         * The ad accounts to use. googleads takes customer ids as digits only, redditads a2_<id> or t2_<id>, microsoftads the numeric account id (not the account number) and snapchatads the ad account UUID. Left out, the connection is not limited to any.
+         * TikTok Ads only: the TikTok account on the profile to link the ads connection to. Without it, the connection stands on its own. It only applies with redirectUrl.
+         */
+        accountId?: string;
+        /**
+         * TikTok Ads only: the advertisers to use. Those the login does not reach are dropped. If it reaches none of them, a login uses every advertiser it reaches, and a connection without redirectUrl answers 400 and changes nothing. Without redirectUrl they apply to the connection the profile already has: send every ad account to keep, because one left out leaves the selection and Zernio deletes its synced ads. When each ad account is an account of its own, they are added beside the others instead.
          */
         adAccountIds?: Array<string>;
         /**
-         * ads_read makes a new connection read-only: Zernio refuses its ad writes. It never narrows a connection that already has full access. Left out, a reconnect keeps the access it has.
+         * ads_read makes a new connection read-only: Zernio refuses its ad writes. It never narrows a connection that already has full access. Left out, a reconnect keeps the access it has. Without redirectUrl, ads makes the connection it uses full, and when each ad account is an account of its own only the first one in accountIds.
+         */
+        access?: 'ads' | 'ads_read';
+    } | {
+        platform: 'xads';
+        profileId: string;
+        /**
+         * Left out, no login opens: the ads connection the profile already has is used, with adAccountIds and access applied to it, and the answer is connected. With no working connection to use, the answer is 409 reconnect_required. When sent, the X login always opens, and the user lands here after it, with `connected`, `accountId`, `profileId` and `username`, or `error` and, when there is one, `error_message`, added to it.
+         */
+        redirectUrl?: string;
+        /**
+         * true shows a Zernio welcome screen with your brand before the ads login; it needs redirectUrl. Defaults to false: an ads login ignores the workspace setting. No effect when the ads connect at once, with no login.
+         */
+        welcome?: boolean;
+        /**
+         * The brand the welcome screen shows, instead of the one saved in the workspace settings. 1 to 60 characters, trimmed. 400 when the connection opens without the welcome screen.
+         */
+        brandName?: string;
+        /**
+         * The main colour of the welcome screen, as #RRGGBB, instead of the saved one; a primaryColor inside welcomeTheme wins over it. 400 when the connection opens without the welcome screen.
+         */
+        primaryColor?: string;
+        /**
+         * An https URL of the logo the welcome screen shows, instead of the saved one. 400 when the connection opens without the welcome screen.
+         */
+        logoUrl?: string;
+        /**
+         * The copy, colours, font and links of the welcome screen, over the saved theme field by field. Write the copy fields in the language of the account owner; they accept the placeholders {brand} and {platform}. successHeading, successBody, errorHeading and errorBody have no effect here: they belong to the Zernio result screen, and this login ends on your redirectUrl. 400 when the connection opens without the welcome screen.
+         */
+        welcomeTheme?: {
+            heading?: string;
+            trustLine?: string;
+            consentLine?: string;
+            statusLine?: string;
+            buttonLabel?: string;
+            successHeading?: string;
+            successBody?: string;
+            errorHeading?: string;
+            errorBody?: string;
+            primaryColor?: string;
+            accentColor?: string;
+            pageColor?: string;
+            cardColor?: string;
+            textColor?: string;
+            cornerRadius?: number;
+            font?: 'sans' | 'serif' | 'mono';
+            bannerStyle?: 'waves' | 'solid' | 'plain' | 'halftone';
+            trustLineIcon?: 'shield' | 'lock' | 'link' | 'check' | 'user' | 'sparkles' | 'none';
+            consentLineIcon?: 'shield' | 'lock' | 'link' | 'check' | 'user' | 'sparkles' | 'none';
+            hide?: Array<'heading' | 'trustLine' | 'consentLine' | 'statusLine' | 'successBody' | 'errorBody'>;
+            termsUrl?: string;
+            privacyUrl?: string;
+        };
+        /**
+         * X Ads only: the X account on the profile to link the ads connection to. Required with redirectUrl, and it only applies with it. It holds one pending login: starting another replaces it, and the earlier connection expires.
+         */
+        accountId?: string;
+        /**
+         * X Ads only: the ad accounts to use, by their base36 id. Left out, a new connection is not limited to any. Without redirectUrl they apply to the connection the profile already has: send every ad account to keep, because one left out leaves the selection and Zernio deletes its synced ads. When each ad account is an account of its own, they are added beside the others instead.
+         */
+        adAccountIds?: Array<string>;
+        /**
+         * ads_read makes a new connection read-only: Zernio refuses its ad writes. It never narrows a connection that already has full access. Left out, a reconnect keeps the access it has. Without redirectUrl, ads makes the connection it uses full, and when each ad account is an account of its own only the first one in accountIds.
+         */
+        access?: 'ads' | 'ads_read';
+    } | {
+        platform: 'googleads';
+        profileId: string;
+        /**
+         * Left out, no login opens: the ads connection the profile already has is used, with adAccountIds and access applied to it, and the answer is connected. With no working connection to use, the answer is 409 reconnect_required. When sent, the login always opens, and the user lands here after it, with `connected`, `accountId`, `profileId` and, when there is one, `username` added to it. A failed login adds `error` and, when there is one, `error_message`.
+         */
+        redirectUrl?: string;
+        /**
+         * true shows a Zernio welcome screen with your brand before the ads login; it needs redirectUrl. Defaults to false: an ads login ignores the workspace setting. No effect when the ads connect at once, with no login.
+         */
+        welcome?: boolean;
+        /**
+         * The brand the welcome screen shows, instead of the one saved in the workspace settings. 1 to 60 characters, trimmed. 400 when the connection opens without the welcome screen.
+         */
+        brandName?: string;
+        /**
+         * The main colour of the welcome screen, as #RRGGBB, instead of the saved one; a primaryColor inside welcomeTheme wins over it. 400 when the connection opens without the welcome screen.
+         */
+        primaryColor?: string;
+        /**
+         * An https URL of the logo the welcome screen shows, instead of the saved one. 400 when the connection opens without the welcome screen.
+         */
+        logoUrl?: string;
+        /**
+         * The copy, colours, font and links of the welcome screen, over the saved theme field by field. Write the copy fields in the language of the account owner; they accept the placeholders {brand} and {platform}. successHeading, successBody, errorHeading and errorBody have no effect here: they belong to the Zernio result screen, and this login ends on your redirectUrl. 400 when the connection opens without the welcome screen.
+         */
+        welcomeTheme?: {
+            heading?: string;
+            trustLine?: string;
+            consentLine?: string;
+            statusLine?: string;
+            buttonLabel?: string;
+            successHeading?: string;
+            successBody?: string;
+            errorHeading?: string;
+            errorBody?: string;
+            primaryColor?: string;
+            accentColor?: string;
+            pageColor?: string;
+            cardColor?: string;
+            textColor?: string;
+            cornerRadius?: number;
+            font?: 'sans' | 'serif' | 'mono';
+            bannerStyle?: 'waves' | 'solid' | 'plain' | 'halftone';
+            trustLineIcon?: 'shield' | 'lock' | 'link' | 'check' | 'user' | 'sparkles' | 'none';
+            consentLineIcon?: 'shield' | 'lock' | 'link' | 'check' | 'user' | 'sparkles' | 'none';
+            hide?: Array<'heading' | 'trustLine' | 'consentLine' | 'statusLine' | 'successBody' | 'errorBody'>;
+            termsUrl?: string;
+            privacyUrl?: string;
+        };
+        /**
+         * The ad accounts to use. googleads takes customer ids as digits only, redditads a2_<id> or t2_<id>, microsoftads the numeric account id (not the account number) and snapchatads the ad account UUID. Left out, a new connection is not limited to any. Without redirectUrl they apply to the connection the profile already has: send every ad account to keep, because one left out leaves the selection and Zernio deletes its synced ads. When each ad account is an account of its own, they are added beside the others instead.
+         */
+        adAccountIds?: Array<string>;
+        /**
+         * ads_read makes a new connection read-only: Zernio refuses its ad writes. It never narrows a connection that already has full access. Left out, a reconnect keeps the access it has. Without redirectUrl, ads makes the connection it uses full, and when each ad account is an account of its own only the first one in accountIds.
+         */
+        access?: 'ads' | 'ads_read';
+    } | {
+        platform: 'redditads';
+        profileId: string;
+        /**
+         * Left out, no login opens: the ads connection the profile already has is used, with adAccountIds and access applied to it, and the answer is connected. With no working connection to use, the answer is 409 reconnect_required. When sent, the login always opens, and the user lands here after it, with `connected`, `accountId`, `profileId` and, when there is one, `username` added to it. A failed login adds `error` and, when there is one, `error_message`.
+         */
+        redirectUrl?: string;
+        /**
+         * true shows a Zernio welcome screen with your brand before the ads login; it needs redirectUrl. Defaults to false: an ads login ignores the workspace setting. No effect when the ads connect at once, with no login.
+         */
+        welcome?: boolean;
+        /**
+         * The brand the welcome screen shows, instead of the one saved in the workspace settings. 1 to 60 characters, trimmed. 400 when the connection opens without the welcome screen.
+         */
+        brandName?: string;
+        /**
+         * The main colour of the welcome screen, as #RRGGBB, instead of the saved one; a primaryColor inside welcomeTheme wins over it. 400 when the connection opens without the welcome screen.
+         */
+        primaryColor?: string;
+        /**
+         * An https URL of the logo the welcome screen shows, instead of the saved one. 400 when the connection opens without the welcome screen.
+         */
+        logoUrl?: string;
+        /**
+         * The copy, colours, font and links of the welcome screen, over the saved theme field by field. Write the copy fields in the language of the account owner; they accept the placeholders {brand} and {platform}. successHeading, successBody, errorHeading and errorBody have no effect here: they belong to the Zernio result screen, and this login ends on your redirectUrl. 400 when the connection opens without the welcome screen.
+         */
+        welcomeTheme?: {
+            heading?: string;
+            trustLine?: string;
+            consentLine?: string;
+            statusLine?: string;
+            buttonLabel?: string;
+            successHeading?: string;
+            successBody?: string;
+            errorHeading?: string;
+            errorBody?: string;
+            primaryColor?: string;
+            accentColor?: string;
+            pageColor?: string;
+            cardColor?: string;
+            textColor?: string;
+            cornerRadius?: number;
+            font?: 'sans' | 'serif' | 'mono';
+            bannerStyle?: 'waves' | 'solid' | 'plain' | 'halftone';
+            trustLineIcon?: 'shield' | 'lock' | 'link' | 'check' | 'user' | 'sparkles' | 'none';
+            consentLineIcon?: 'shield' | 'lock' | 'link' | 'check' | 'user' | 'sparkles' | 'none';
+            hide?: Array<'heading' | 'trustLine' | 'consentLine' | 'statusLine' | 'successBody' | 'errorBody'>;
+            termsUrl?: string;
+            privacyUrl?: string;
+        };
+        /**
+         * The ad accounts to use. googleads takes customer ids as digits only, redditads a2_<id> or t2_<id>, microsoftads the numeric account id (not the account number) and snapchatads the ad account UUID. Left out, a new connection is not limited to any. Without redirectUrl they apply to the connection the profile already has: send every ad account to keep, because one left out leaves the selection and Zernio deletes its synced ads. When each ad account is an account of its own, they are added beside the others instead.
+         */
+        adAccountIds?: Array<string>;
+    } | {
+        platform: 'microsoftads';
+        profileId: string;
+        /**
+         * Left out, no login opens: the ads connection the profile already has is used, with adAccountIds and access applied to it, and the answer is connected. With no working connection to use, the answer is 409 reconnect_required. When sent, the login always opens, and the user lands here after it, with `connected`, `accountId`, `profileId` and, when there is one, `username` added to it. A failed login adds `error` and, when there is one, `error_message`.
+         */
+        redirectUrl?: string;
+        /**
+         * true shows a Zernio welcome screen with your brand before the ads login; it needs redirectUrl. Defaults to false: an ads login ignores the workspace setting. No effect when the ads connect at once, with no login.
+         */
+        welcome?: boolean;
+        /**
+         * The brand the welcome screen shows, instead of the one saved in the workspace settings. 1 to 60 characters, trimmed. 400 when the connection opens without the welcome screen.
+         */
+        brandName?: string;
+        /**
+         * The main colour of the welcome screen, as #RRGGBB, instead of the saved one; a primaryColor inside welcomeTheme wins over it. 400 when the connection opens without the welcome screen.
+         */
+        primaryColor?: string;
+        /**
+         * An https URL of the logo the welcome screen shows, instead of the saved one. 400 when the connection opens without the welcome screen.
+         */
+        logoUrl?: string;
+        /**
+         * The copy, colours, font and links of the welcome screen, over the saved theme field by field. Write the copy fields in the language of the account owner; they accept the placeholders {brand} and {platform}. successHeading, successBody, errorHeading and errorBody have no effect here: they belong to the Zernio result screen, and this login ends on your redirectUrl. 400 when the connection opens without the welcome screen.
+         */
+        welcomeTheme?: {
+            heading?: string;
+            trustLine?: string;
+            consentLine?: string;
+            statusLine?: string;
+            buttonLabel?: string;
+            successHeading?: string;
+            successBody?: string;
+            errorHeading?: string;
+            errorBody?: string;
+            primaryColor?: string;
+            accentColor?: string;
+            pageColor?: string;
+            cardColor?: string;
+            textColor?: string;
+            cornerRadius?: number;
+            font?: 'sans' | 'serif' | 'mono';
+            bannerStyle?: 'waves' | 'solid' | 'plain' | 'halftone';
+            trustLineIcon?: 'shield' | 'lock' | 'link' | 'check' | 'user' | 'sparkles' | 'none';
+            consentLineIcon?: 'shield' | 'lock' | 'link' | 'check' | 'user' | 'sparkles' | 'none';
+            hide?: Array<'heading' | 'trustLine' | 'consentLine' | 'statusLine' | 'successBody' | 'errorBody'>;
+            termsUrl?: string;
+            privacyUrl?: string;
+        };
+        /**
+         * The ad accounts to use. googleads takes customer ids as digits only, redditads a2_<id> or t2_<id>, microsoftads the numeric account id (not the account number) and snapchatads the ad account UUID. Left out, a new connection is not limited to any. Without redirectUrl they apply to the connection the profile already has: send every ad account to keep, because one left out leaves the selection and Zernio deletes its synced ads. When each ad account is an account of its own, they are added beside the others instead.
+         */
+        adAccountIds?: Array<string>;
+        /**
+         * Microsoft Ads only: google opens the login for users who sign in to Microsoft Advertising with Google. Without redirectUrl, it must be the one the connection signed in with. Defaults to microsoft.
+         */
+        identityProvider?: 'microsoft' | 'google';
+        /**
+         * ads_read makes a new connection read-only: Zernio refuses its ad writes. It never narrows a connection that already has full access. Left out, a reconnect keeps the access it has. Without redirectUrl, ads makes the connection it uses full, and when each ad account is an account of its own only the first one in accountIds.
+         */
+        access?: 'ads' | 'ads_read';
+    } | {
+        platform: 'snapchatads';
+        profileId: string;
+        /**
+         * Left out, no login opens: the ads connection the profile already has is used, with adAccountIds and access applied to it, and the answer is connected. With no working connection to use, the answer is 409 reconnect_required. When sent, the login always opens, and the user lands here after it, with `connected`, `accountId`, `profileId` and, when there is one, `username` added to it. A failed login adds `error` and, when there is one, `error_message`. Not accepted with accessToken and pixelId, which connect at once.
+         */
+        redirectUrl?: string;
+        /**
+         * true shows a Zernio welcome screen with your brand before the ads login; it needs redirectUrl. Defaults to false: an ads login ignores the workspace setting. No effect when the ads connect at once, with no login.
+         */
+        welcome?: boolean;
+        /**
+         * The brand the welcome screen shows, instead of the one saved in the workspace settings. 1 to 60 characters, trimmed. 400 when the connection opens without the welcome screen.
+         */
+        brandName?: string;
+        /**
+         * The main colour of the welcome screen, as #RRGGBB, instead of the saved one; a primaryColor inside welcomeTheme wins over it. 400 when the connection opens without the welcome screen.
+         */
+        primaryColor?: string;
+        /**
+         * An https URL of the logo the welcome screen shows, instead of the saved one. 400 when the connection opens without the welcome screen.
+         */
+        logoUrl?: string;
+        /**
+         * The copy, colours, font and links of the welcome screen, over the saved theme field by field. Write the copy fields in the language of the account owner; they accept the placeholders {brand} and {platform}. successHeading, successBody, errorHeading and errorBody have no effect here: they belong to the Zernio result screen, and this login ends on your redirectUrl. 400 when the connection opens without the welcome screen.
+         */
+        welcomeTheme?: {
+            heading?: string;
+            trustLine?: string;
+            consentLine?: string;
+            statusLine?: string;
+            buttonLabel?: string;
+            successHeading?: string;
+            successBody?: string;
+            errorHeading?: string;
+            errorBody?: string;
+            primaryColor?: string;
+            accentColor?: string;
+            pageColor?: string;
+            cardColor?: string;
+            textColor?: string;
+            cornerRadius?: number;
+            font?: 'sans' | 'serif' | 'mono';
+            bannerStyle?: 'waves' | 'solid' | 'plain' | 'halftone';
+            trustLineIcon?: 'shield' | 'lock' | 'link' | 'check' | 'user' | 'sparkles' | 'none';
+            consentLineIcon?: 'shield' | 'lock' | 'link' | 'check' | 'user' | 'sparkles' | 'none';
+            hide?: Array<'heading' | 'trustLine' | 'consentLine' | 'statusLine' | 'successBody' | 'errorBody'>;
+            termsUrl?: string;
+            privacyUrl?: string;
+        };
+        /**
+         * The ad accounts to use. googleads takes customer ids as digits only, redditads a2_<id> or t2_<id>, microsoftads the numeric account id (not the account number) and snapchatads the ad account UUID. Left out, a new connection is not limited to any. Without redirectUrl they apply to the connection the profile already has: send every ad account to keep, because one left out leaves the selection and Zernio deletes its synced ads. When each ad account is an account of its own, they are added beside the others instead.
+         */
+        adAccountIds?: Array<string>;
+        /**
+         * ads_read makes a new connection read-only: Zernio refuses its ad writes. It never narrows a connection that already has full access. Left out, a reconnect keeps the access it has. Without redirectUrl, ads makes the connection it uses full, and when each ad account is an account of its own only the first one in accountIds.
          */
         access?: 'ads' | 'ads_read';
         accessToken?: string;
@@ -43539,7 +43543,7 @@ export type CreateConnectionErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `ads_addon_required`, `byok_addon_required`, `feature_not_available`, `insufficient_permissions`, `invalid_resource_state`, `platform_account_limit`, `platform_api_error`, `platform_beta_restricted`, `platform_not_available_yet`, `profile_limit_exceeded`, `profile_over_limit`.
+     * Error codes: `ads_addon_required`, `ads_connection_read_only`, `byok_addon_required`, `feature_not_available`, `insufficient_permissions`, `invalid_resource_state`, `platform_account_limit`, `platform_api_error`, `platform_beta_restricted`, `platform_not_available_yet`, `profile_limit_exceeded`, `profile_over_limit`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -43554,6 +43558,12 @@ export type CreateConnectionErrors = {
      * Error codes: `account_parked`, `ambiguous_account`, `custom_hostname_taken`, `invalid_resource_state`, `org_grant_incomplete`, `platform_api_error`, `profile_platform_conflict`, `reconnect_account_mismatch`, `reconnect_required`.
      */
     409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `ads_connection_required`, `invalid_field_value`, `platform_api_error`.
+     */
+    422: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
