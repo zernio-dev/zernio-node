@@ -17729,7 +17729,7 @@ export type SequenceEnrollmentJob = {
         enrolled: number;
         failed: Array<{
             index: number;
-            reason: 'no_subscribed_channel' | 'already_enrolled' | 'unsubscribed' | 'enroll_failed';
+            reason: 'no_subscribed_channel' | 'already_enrolled' | 'unsubscribed' | 'channel_not_found' | 'enroll_failed';
         }>;
     } | null;
     errors: Array<{
@@ -29243,7 +29243,7 @@ export type FinishedSequenceEnrollmentJob = {
         enrolled: number;
         failed: Array<{
             index: number;
-            reason: 'no_subscribed_channel' | 'already_enrolled' | 'unsubscribed' | 'enroll_failed';
+            reason: 'no_subscribed_channel' | 'already_enrolled' | 'unsubscribed' | 'channel_not_found' | 'enroll_failed';
         }>;
     } | null;
     errors: Array<{
@@ -71003,6 +71003,23 @@ export type GetAdMediaResponses = {
              */
             index?: number;
         }>;
+        /**
+         * The ad's creative and the posts it runs as, read live with the media.
+         */
+        creative: {
+            /**
+             * The Meta creative id, for GET /creatives/{creativeId}.
+             */
+            id: string | null;
+            /**
+             * The Instagram post the ad runs as, when it runs on Instagram.
+             */
+            effectiveInstagramMediaId: string | null;
+            /**
+             * The Facebook Page post the ad runs as (pageId_postId).
+             */
+            effectiveObjectStoryId: string | null;
+        };
     };
 };
 
@@ -101411,6 +101428,10 @@ export type StartAutomationManualRunResponse = StartAutomationManualRunResponses
 export type CreateAutomationEnrollmentData = {
     body: {
         contactIds: Array<string>;
+        /**
+         * The channel to write to each contact on, in the order of contactIds. A contact without one uses its subscribed channel on the sequence account.
+         */
+        channelIds?: Array<string>;
     };
     headers: {
         'idempotency-key': string;
@@ -101444,7 +101465,7 @@ export type CreateAutomationEnrollmentErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `automation_runs_allowance_exceeded`, `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
