@@ -161898,6 +161898,10 @@ export type CreateConversionsData = {
                 instagramScopedUserId?: string;
                 instagramBusinessAccountId?: string;
                 ctwaClid?: string;
+                /**
+                 * A Zernio Messenger or Instagram Direct conversation on this account: its participant and Page fill pageScopedUserId or instagramScopedUserId and pageId when they are left out. A conversation that is not on the account (404), on the other channel or without a participant id (422) refuses the whole request.
+                 */
+                conversationId?: string;
             };
             /**
              * Platform fields Zernio does not map, forwarded as they are.
