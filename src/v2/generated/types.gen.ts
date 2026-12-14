@@ -21602,12 +21602,12 @@ export type ConversationReferredWebhook = {
 };
 
 /**
- * The ad or link that brought this person to the conversation: the first one on Facebook and Instagram, the latest click on WhatsApp. null when none did.
+ * The ad or link that brought this person to the conversation: the first one on Facebook, Instagram and TikTok, the latest click on WhatsApp. null when none did.
  */
 export type ConversationReferral = {
-    platform: 'facebook' | 'instagram' | 'whatsapp';
+    platform: 'facebook' | 'instagram' | 'whatsapp' | 'tiktok';
     /**
-     * ad: an ad click. link: a link with no ad (an m.me or ig.me ref link, or a WhatsApp click with no source type). post: a WhatsApp click from a post.
+     * ad: an ad click. link: a link with no ad (an m.me, ig.me or TikTok short link with a ref, or a WhatsApp click with no source type). post: a WhatsApp click from a post.
      */
     kind: 'ad' | 'link' | 'post';
     /**
@@ -21615,19 +21615,19 @@ export type ConversationReferral = {
      */
     adId: string | null;
     /**
-     * Facebook and Instagram: the ref parameter of the link or ad.
+     * Facebook, Instagram and TikTok: the ref parameter of the link or ad.
      */
     ref: string | null;
     /**
-     * Where the platform says the click came from. Facebook and Instagram: ADS, SHORTLINK and the like. WhatsApp: the source type, ad or post.
+     * Where the platform says the click came from. Facebook and Instagram: ADS, SHORTLINK and the like. WhatsApp: the source type, ad or post. TikTok: the referral source as TikTok sends it.
      */
     source: string | null;
     /**
-     * WhatsApp: the URL of the ad or post.
+     * WhatsApp: the URL of the ad or post. TikTok: the embed URL of the ad.
      */
     sourceUrl: string | null;
     /**
-     * The ad title or headline the person saw.
+     * The ad title or headline the person saw. TikTok: the ad name.
      */
     headline: string | null;
     /**
@@ -21635,7 +21635,7 @@ export type ConversationReferral = {
      */
     clickId: string | null;
     /**
-     * When Zernio stored the referral.
+     * When the referral happened: the ad click time TikTok sends when plausible, otherwise when Zernio stored the referral.
      */
     capturedAt: string;
 };
@@ -21930,12 +21930,12 @@ export type SentMessage = {
 };
 
 /**
- * The ad or link that brought this person to the conversation: the first one on Facebook and Instagram, the latest click on WhatsApp. null when none did.
+ * The ad or link that brought this person to the conversation: the first one on Facebook, Instagram and TikTok, the latest click on WhatsApp. null when none did.
  */
 export type ConversationReferralOutput = {
-    platform: 'facebook' | 'instagram' | 'whatsapp';
+    platform: 'facebook' | 'instagram' | 'whatsapp' | 'tiktok';
     /**
-     * ad: an ad click. link: a link with no ad (an m.me or ig.me ref link, or a WhatsApp click with no source type). post: a WhatsApp click from a post.
+     * ad: an ad click. link: a link with no ad (an m.me, ig.me or TikTok short link with a ref, or a WhatsApp click with no source type). post: a WhatsApp click from a post.
      */
     kind: 'ad' | 'link' | 'post';
     /**
@@ -21943,19 +21943,19 @@ export type ConversationReferralOutput = {
      */
     adId: string | null;
     /**
-     * Facebook and Instagram: the ref parameter of the link or ad.
+     * Facebook, Instagram and TikTok: the ref parameter of the link or ad.
      */
     ref: string | null;
     /**
-     * Where the platform says the click came from. Facebook and Instagram: ADS, SHORTLINK and the like. WhatsApp: the source type, ad or post.
+     * Where the platform says the click came from. Facebook and Instagram: ADS, SHORTLINK and the like. WhatsApp: the source type, ad or post. TikTok: the referral source as TikTok sends it.
      */
     source: string | null;
     /**
-     * WhatsApp: the URL of the ad or post.
+     * WhatsApp: the URL of the ad or post. TikTok: the embed URL of the ad.
      */
     sourceUrl: string | null;
     /**
-     * The ad title or headline the person saw.
+     * The ad title or headline the person saw. TikTok: the ad name.
      */
     headline: string | null;
     /**
@@ -21963,7 +21963,7 @@ export type ConversationReferralOutput = {
      */
     clickId: string | null;
     /**
-     * When Zernio stored the referral.
+     * When the referral happened: the ad click time TikTok sends when plausible, otherwise when Zernio stored the referral.
      */
     capturedAt: string;
 };
