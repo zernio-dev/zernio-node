@@ -123559,7 +123559,7 @@ export type UpdateCommentData = {
          */
         banAuthor?: boolean;
         /**
-         * Reddit: the new text of the comment.
+         * Reddit and Facebook: the new text of a comment the account wrote.
          */
         text?: string;
     };
@@ -124496,6 +124496,9 @@ export type CreateReviewReplyData = {
          */
         text: string;
     };
+    headers?: {
+        'idempotency-key'?: string;
+    };
     path: {
         reviewId: string;
     };
@@ -124537,13 +124540,13 @@ export type CreateReviewReplyErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `platform_api_error`, `platform_not_supported`.
+     * Error codes: `idempotency_key_reused`, `platform_api_error`, `platform_not_supported`.
      */
     422: _Error;
     /**
