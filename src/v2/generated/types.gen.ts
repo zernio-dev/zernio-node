@@ -122189,7 +122189,7 @@ export type ListReviewsData = {
          */
         accountId?: string;
         /**
-         * Google Business locations to list besides the account's own, as accounts/{accountId}/locations/{locationId}, comma separated, up to 50. Needs accountId of a Google Business account, whose Google user must manage them: each new location is checked with Google once. An account holds up to 50 extra locations, and one unread for 30 days frees its slot. Reviews of these locations are read only (no replies) and fire no webhooks.
+         * Google Business locations to list besides the account's own, as accounts/{accountId}/locations/{locationId}, comma separated, up to 50. Needs accountId of a Google Business account, whose Google user must manage them: each new location is checked with Google once. An account holds up to 50 extra locations, and one unread for 30 days frees its slot. Replies to their reviews work as on the account's own location, and a reply fires review.updated. No other webhook fires for these locations.
          */
         locations?: string;
         profileId?: string;
