@@ -95767,9 +95767,9 @@ export type GetPostMetricsData = {
          */
         toDate?: string;
         /**
-         * Only with profileId.
+         * Comma-separated platforms: tiktok, instagram, facebook, youtube, linkedin, twitter, threads, pinterest, reddit, bluesky, googlebusiness, telegram, snapchat, whatsapp, discord, slack. Only with profileId.
          */
-        platform?: 'tiktok' | 'instagram' | 'facebook' | 'youtube' | 'linkedin' | 'twitter' | 'threads' | 'pinterest' | 'reddit' | 'bluesky' | 'googlebusiness' | 'telegram' | 'snapchat' | 'whatsapp' | 'discord' | 'slack';
+        platform?: string;
         /**
          * day reads one post.
          */
@@ -95783,11 +95783,11 @@ export type GetPostMetricsData = {
          */
         tags?: string;
         /**
-         * A sort from the catalog, such as published-desc or likes-desc. Values: published-desc, published-asc, impressions-desc, reach-desc, likes-desc, comments-desc, shares-desc, saves-desc, clicks-desc, views-desc, engagement-desc, follows-desc, profileViews-desc, websiteClicks-desc, reposts-desc, averageWatchTime-desc, totalWatchTime-desc, skipRate-desc, completionRate-desc.
+         * A sort from the catalog, such as published-desc or likes-desc. Values: published-desc, published-asc, impressions-desc, reach-desc, likes-desc, comments-desc, shares-desc, saves-desc, clicks-desc, views-desc, engagement-desc, follows-desc, profileViews-desc, websiteClicks-desc, reposts-desc, averageWatchTime-desc, totalWatchTime-desc, skipRate-desc, completionRate-desc, impressions-asc, reach-asc, likes-asc, comments-asc, shares-asc, saves-asc, clicks-asc, views-asc, engagement-asc, follows-asc, profileViews-asc, websiteClicks-asc, reposts-asc, averageWatchTime-asc, totalWatchTime-asc, skipRate-asc, completionRate-asc, engagementWithViews-desc, engagementWithViews-asc.
          */
         sort?: string;
         /**
-         * Comma-separated includes from the catalog. Values: post: Content, media and publishing details of each post. total: Number of posts the list holds, counted on the first page and carried in the cursor. Ranges of up to 92 days. authenticity: The stored authenticity score of each post with its confidence, reasons, model version, sample count and when it was computed; null until the post has been scored. samples: The raw readings behind each post, one per analytics sync, oldest first: the newest 500 per post, narrowed by fromDate and toDate on the sync time. Posts read by postId or platformPostId, up to 10, with granularity=total and no groupBy. impressionSources (tiktok): Where views came from, in percent. audienceTypes (tiktok): Viewer types, in percent. audienceCountries (tiktok): Viewer countries, in percent. retentionCurve (tiktok, facebook): Share of viewers still watching at each second.
+         * Comma-separated includes from the catalog. Values: post: Content, media and publishing details of each post. total: Number of posts the list holds, counted on the first page and carried in the cursor. Ranges of up to 92 days. authenticity: The stored authenticity score of each post with its confidence, reasons, model version, sample count and when it was computed; null until the post has been scored. samples: The raw readings behind each post, one per analytics sync, oldest first: the newest 500 per post, or samplesLimit (up to 2,000 for one post), narrowed by fromDate and toDate on the sync time. Posts read by postId or platformPostId, up to 10, with granularity=total and no groupBy. impressionSources (tiktok): Where views came from, in percent. audienceTypes (tiktok): Viewer types, in percent. audienceCountries (tiktok): Viewer countries, in percent. retentionCurve (tiktok, facebook): Share of viewers still watching at each second.
          */
         include?: string;
         /**
@@ -95806,6 +95806,10 @@ export type GetPostMetricsData = {
          * Lists only, without groupBy. synced: only the posts with stored metrics, in the rows and in include=total, sorted by sort (published-desc by default) and paged by position. Without it a list also holds the posts not synced yet.
          */
         syncStatus?: 'synced';
+        /**
+         * With include=samples: the newest readings kept per publication, 500 by default. Up to 500 with several ids, up to 2000 with exactly one postId or platformPostId.
+         */
+        samplesLimit?: number;
     };
     url: '/metrics/posts';
 };
@@ -95955,9 +95959,9 @@ export type GetAccountMetricsData = {
          */
         toDate?: string;
         /**
-         * Only with profileId.
+         * Comma-separated platforms: tiktok, instagram, facebook, youtube, linkedin, twitter, threads, pinterest, reddit, bluesky, googlebusiness, telegram, snapchat, whatsapp, discord, slack. Only with profileId.
          */
-        platform?: 'tiktok' | 'instagram' | 'facebook' | 'youtube' | 'linkedin' | 'twitter' | 'threads' | 'pinterest' | 'reddit' | 'bluesky' | 'googlebusiness' | 'telegram' | 'snapchat' | 'whatsapp' | 'discord' | 'slack';
+        platform?: string;
         /**
          * total: one row per group for the whole range. day, week (from Monday) or month: one row per group and period.
          */
@@ -126092,6 +126096,14 @@ export type ListReviewsData = {
          * Google Business locations to list besides the account's own, as accounts/{accountId}/locations/{locationId}, comma separated, up to 50. Needs accountId of a Google Business account, whose Google user must manage them: each new location is checked with Google once. An account holds up to 50 extra locations, and one unread for 30 days frees its slot. Replies to their reviews work as on the account's own location, and a reply fires review.updated. No other webhook fires for these locations.
          */
         locations?: string;
+        /**
+         * true lists only the reviews of locations, so the account's own location is left out unless locations names it. Needs locations.
+         */
+        locationsOnly?: boolean;
+        /**
+         * The rating sorts read one Google Business account or Facebook page at a time, or one named location with locationsOnly=true. They list equal ratings newest first and reviews without a rating last.
+         */
+        sort?: 'created-desc' | 'created-asc' | 'rating-desc' | 'rating-asc';
         profileId?: string;
         minRating?: number;
         maxRating?: number;
@@ -126302,6 +126314,9 @@ export type GetReviewResponse = GetReviewResponses[keyof GetReviewResponses];
 export type DeleteReviewReplyData = {
     body?: never;
     path: {
+        /**
+         * The id a review listing answers. For a Google review Zernio never listed, {accountId}: followed by Google's full review name, accounts/{id}/locations/{id}/reviews/{id}, URL encoded.
+         */
         reviewId: string;
     };
     query?: never;
@@ -126401,6 +126416,9 @@ export type CreateReviewReplyData = {
         'idempotency-key'?: string;
     };
     path: {
+        /**
+         * The id a review listing answers. For a Google review Zernio never listed, {accountId}: followed by Google's full review name, accounts/{id}/locations/{id}/reviews/{id}, URL encoded.
+         */
         reviewId: string;
     };
     query?: never;
