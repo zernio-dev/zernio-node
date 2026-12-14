@@ -1542,6 +1542,18 @@ export type adRelevance = 'BELOW_AVERAGE' | 'AVERAGE' | 'ABOVE_AVERAGE';
  */
 export type landingPageExperience = 'BELOW_AVERAGE' | 'AVERAGE' | 'ABOVE_AVERAGE';
 
+/**
+ * A keyword as the listing returns it: an AdKeyword whose metrics also carry revenue on Apple Ads bidding keywords.
+ */
+export type AdKeywordListItem = AdKeyword & {
+    metrics?: {
+        /**
+         * Apple Ads bidding keywords only: the revenue RevenueCat attributes to the keyword over the same window, in the account currency; null without a RevenueCat row.
+         */
+        revenue?: (number) | null;
+    } | null;
+};
+
 export type AdLead = {
     /**
      * Zernio lead id.
@@ -84397,7 +84409,7 @@ export type ListAdKeywordsData = {
 };
 
 export type ListAdKeywordsResponse = ({
-    keywords?: Array<AdKeyword>;
+    keywords?: Array<AdKeywordListItem>;
     pagination?: Pagination;
 });
 

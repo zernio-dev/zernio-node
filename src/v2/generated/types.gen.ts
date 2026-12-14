@@ -9829,6 +9829,10 @@ export type AdKeyword = {
         conversions: number;
         firstPageCpc: number | null;
         firstPositionCpc: number | null;
+        /**
+         * Apple Ads bidding keywords only: the revenue RevenueCat attributes to the keyword over the same window, in the ad account currency; null without a RevenueCat row.
+         */
+        revenue?: number | null;
     } | null;
 };
 
