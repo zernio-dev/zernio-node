@@ -65096,7 +65096,7 @@ export type CreateAdAccountAdData = {
     };
     query?: {
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
         /**
@@ -65446,7 +65446,7 @@ export type SearchAdAccountTargetingData = {
         locale?: string;
         limit?: number;
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
     };
@@ -65944,7 +65944,7 @@ export type BrowseAdAccountTargetingData = {
     };
     query?: {
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
         /**
@@ -67129,7 +67129,7 @@ export type ListAdAccountCreativesData = {
          */
         cursor?: string;
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
         /**
@@ -67254,7 +67254,7 @@ export type CreateAdAccountCreativeData = {
     };
     query?: {
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
         /**
@@ -67702,7 +67702,7 @@ export type ValidateAdAccountCreativeData = {
     };
     query?: {
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
     };
@@ -68240,7 +68240,7 @@ export type CreateAdAccountReachEstimateData = {
     };
     query?: {
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
     };
@@ -68667,7 +68667,7 @@ export type GetAdAccountIosFourteenCampaignLimitsData = {
     };
     query: {
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
         /**
@@ -68796,7 +68796,7 @@ export type CreateAdAccountPreviewData = {
     };
     query?: {
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
     };
@@ -69045,7 +69045,7 @@ export type GetAdAccountPartnershipContentData = {
     };
     query: {
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
         /**
@@ -70293,7 +70293,7 @@ export type ListAdAccountInstagramIdentitiesData = {
     };
     query?: {
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
     };
@@ -72483,7 +72483,7 @@ export type ListAdAccountImagesData = {
          */
         cursor?: string;
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
         fields?: string;
@@ -72598,7 +72598,7 @@ export type CreateAdAccountImageData = {
     };
     query?: {
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
     };
@@ -72728,7 +72728,7 @@ export type ListAdAccountVideosData = {
          */
         cursor?: string;
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
         fields?: string;
@@ -72850,7 +72850,7 @@ export type CreateAdAccountVideoData = {
     };
     query?: {
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
         /**
@@ -72954,7 +72954,7 @@ export type DeleteAdAccountVideoData = {
     };
     query?: {
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
         /**
@@ -73074,7 +73074,7 @@ export type GetAdAccountVideoData = {
     };
     query?: {
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
     };
@@ -75242,7 +75242,7 @@ export type ListAdAccountHighDemandPeriodsData = {
          */
         cursor?: string;
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
         /**
@@ -75394,7 +75394,7 @@ export type CreateAdAccountHighDemandPeriodData = {
     };
     query?: {
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
         /**
@@ -75524,7 +75524,7 @@ export type ListAdAccountLiveCampaignsData = {
          */
         cursor?: string;
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
         /**
@@ -75658,7 +75658,7 @@ export type ListAdAccountLiveAdSetsData = {
          */
         cursor?: string;
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
         /**
@@ -75792,7 +75792,7 @@ export type ListAdAccountActivityData = {
          */
         cursor?: string;
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
         /**
@@ -75926,7 +75926,7 @@ export type ListAdAccountValueRuleSetsData = {
          */
         cursor?: string;
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
     };
@@ -76070,7 +76070,7 @@ export type GetAdAccountValueRuleSetData = {
     };
     query?: {
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
     };
@@ -76209,7 +76209,7 @@ export type ListAdAccountStudiesData = {
          */
         cursor?: string;
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
         /**
@@ -76327,7 +76327,7 @@ export type ListAdAccountAdvertisableAppsData = {
     };
     query?: {
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
     };
@@ -76447,7 +76447,7 @@ export type GetAdAccountDsaDefaultsData = {
     };
     query?: {
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
     };
@@ -76555,7 +76555,7 @@ export type ListAdAccountDsaRecommendationsData = {
     };
     query?: {
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
     };
@@ -76656,7 +76656,7 @@ export type ListAdAccountPresetsData = {
     };
     query?: {
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
         /**
@@ -78017,7 +78017,7 @@ export type UpdateAdAccountData = {
     };
     query?: {
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
         /**
@@ -78141,7 +78141,7 @@ export type CreateAdAccountFinanceRefreshData = {
     };
     query?: {
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
     };
@@ -78246,7 +78246,7 @@ export type GetAdAccountHealthData = {
     };
     query?: {
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
     };
@@ -78390,7 +78390,7 @@ export type CreateAdAccountHealthCheckData = {
     };
     query?: {
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
     };
@@ -80386,7 +80386,7 @@ export type ListAdAccountLabelsData = {
          */
         cursor?: string;
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
     };
@@ -83129,7 +83129,7 @@ export type ValidateAdAccountAdData = {
     };
     query?: {
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
     };
@@ -83272,7 +83272,7 @@ export type CreateAdAccountBoostData = {
     };
     query?: {
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
         /**
@@ -83375,7 +83375,7 @@ export type ValidateAdAccountBoostData = {
     };
     query?: {
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
     };
@@ -83492,7 +83492,7 @@ export type CreateAdAccountMessagingAdData = {
     };
     query?: {
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
         /**
@@ -83595,7 +83595,7 @@ export type ValidateAdAccountMessagingAdData = {
     };
     query?: {
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
     };
@@ -83810,7 +83810,7 @@ export type ListConnectionAdAccountsResponses = {
     200: {
         data: Array<{
             /**
-             * The Zernio ad account id, used by every /v2/ad-accounts/{adAccountId} route. Null for an ad account Zernio holds no row for, such as a Meta or TikTok ad account outside the selection.
+             * The Zernio ad account id, used by every /v2/ad-accounts/{adAccountId} route. Null for an ad account Zernio holds no row for, such as a Meta or TikTok ad account outside the selection, or one read through an Instagram account before a Facebook account or a Meta Ads connection read it.
              */
             id: string | null;
             platformAdAccountId: string;
@@ -84829,7 +84829,7 @@ export type ListAdAccountUsersData = {
          */
         businessId: string;
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
     };
@@ -84944,7 +84944,7 @@ export type RemoveAdAccountUserData = {
     };
     query?: {
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
         /**
@@ -85063,7 +85063,7 @@ export type AssignAdAccountUserData = {
     };
     query?: {
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
         /**
@@ -85410,7 +85410,7 @@ export type CreateAdAccountCampaignData = {
     };
     query?: {
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
         /**
@@ -85523,7 +85523,7 @@ export type ValidateAdAccountCampaignData = {
     };
     query?: {
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
     };
@@ -87357,7 +87357,7 @@ export type GetAdAccountMetricsData = {
          */
         breakdowns?: string;
         /**
-         * With granularity=day and no adAccountId: the ads connection to read whole, every ad account it reaches. With an adAccountId: the connection to read it through, only needed when several connections on the key's profiles reach it (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, stands for the Meta ads connection on that account's profile.
+         * With granularity=day and no adAccountId: the ads connection to read whole, every ad account it reaches. With an adAccountId: the connection to read it through, only needed when several connections on the key's profiles reach it (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, stands for the Meta ads connection on that account's profile. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
     };
@@ -88796,7 +88796,7 @@ export type ListAdAccountAudiencesData = {
          */
         cursor?: string;
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
         /**
@@ -88917,7 +88917,7 @@ export type CreateAdAccountAudienceData = {
     };
     query?: {
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
         /**
@@ -89528,7 +89528,7 @@ export type ListAdAccountSavedAudiencesData = {
          */
         cursor?: string;
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
     };
@@ -89646,7 +89646,7 @@ export type GetAdAccountSavedAudienceData = {
     };
     query?: {
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
     };
@@ -97075,7 +97075,7 @@ export type ListAdAccountAlertsData = {
     };
     query?: {
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
         /**
@@ -97194,7 +97194,7 @@ export type DismissAdAccountAlertData = {
     };
     query?: {
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
     };
@@ -168395,7 +168395,7 @@ export type ListTrackingDestinationsData = {
          */
         accountId?: string;
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
     };
@@ -169554,7 +169554,7 @@ export type GetTrackingMetricsData = {
          */
         accountId?: string;
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
         /**
@@ -172321,7 +172321,7 @@ export type ListTrackingCustomConversionsData = {
          */
         adAccountId: string;
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
     };
@@ -172444,7 +172444,7 @@ export type CreateTrackingCustomConversionData = {
          */
         adAccountId: string;
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
         name: string;
@@ -172585,7 +172585,7 @@ export type DeleteTrackingCustomConversionData = {
          */
         adAccountId: string;
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
     };
@@ -172688,7 +172688,7 @@ export type GetTrackingCustomConversionData = {
          */
         adAccountId: string;
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
     };
@@ -172812,7 +172812,7 @@ export type UpdateTrackingCustomConversionData = {
          */
         adAccountId: string;
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
     };
@@ -172936,7 +172936,7 @@ export type ListTrackingTagsData = {
          */
         adAccountId: string;
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
         /**
@@ -173114,7 +173114,7 @@ export type CreateTrackingTagData = {
          */
         adAccountId: string;
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
         name: string;
@@ -173297,7 +173297,7 @@ export type GetTrackingTagData = {
          */
         adAccountId: string;
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
     };
@@ -173477,7 +173477,7 @@ export type UpdateTrackingTagData = {
          */
         adAccountId: string;
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
     };
@@ -173649,7 +173649,7 @@ export type GetTrackingTagStatsData = {
          */
         adAccountId: string;
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
         /**
@@ -174327,7 +174327,7 @@ export type GetTrackingTagDiagnosticsData = {
          */
         adAccountId: string;
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
     };
@@ -174447,7 +174447,7 @@ export type GetTrackingTagAuditData = {
          */
         adAccountId: string;
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
     };
@@ -174556,7 +174556,7 @@ export type ListTrackingTagPartnersData = {
          */
         adAccountId: string;
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
     };
@@ -174673,7 +174673,7 @@ export type ListTrackingTagUsersData = {
          */
         adAccountId: string;
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
     };
@@ -174795,7 +174795,7 @@ export type RemoveTrackingTagUserData = {
          */
         adAccountId: string;
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
     };
@@ -174913,7 +174913,7 @@ export type AssignTrackingTagUserData = {
          */
         adAccountId: string;
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
     };
@@ -175025,7 +175025,7 @@ export type ListTrackingTagSharedAccountsData = {
          */
         adAccountId: string;
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
     };
@@ -175149,7 +175149,7 @@ export type ShareTrackingTagData = {
          */
         adAccountId: string;
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
     };
@@ -175262,7 +175262,7 @@ export type UnshareTrackingTagData = {
          */
         adAccountId: string;
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
     };
@@ -175364,7 +175364,7 @@ export type InstallTrackingTagData = {
          */
         adAccountId: string;
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
         /**
@@ -175538,7 +175538,7 @@ export type RemoveTrackingTagInstallData = {
          */
         adAccountId: string;
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
     };
@@ -175693,7 +175693,7 @@ export type GetTrackingTagInstallData = {
          */
         adAccountId: string;
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
     };
