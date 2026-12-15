@@ -29066,6 +29066,10 @@ export type TwitterPlatformOptions = {
      */
     quoteTweetId?: string;
     /**
+     * ID of the X Community to post to. In a thread, applies to the first tweet.
+     */
+    communityId?: string;
+    /**
      * Who can reply. Leave it out to let everyone reply. Cannot be combined with replyToTweetId. In a thread, applies to the first tweet.
      */
     replySettings?: 'following' | 'mentionedUsers' | 'subscribers' | 'verified';
