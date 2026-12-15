@@ -44329,6 +44329,10 @@ export type CreateConnectionData = {
          * With loginMode business: advertise asks to manage campaigns only, without full control of the ad accounts. Defaults to full.
          */
         permissionLevel?: 'full' | 'advertise';
+        /**
+         * true ends the login on a Zernio page with your brand where the user ticks the ad accounts to use, then sends them to redirectUrl, or to the Zernio result page without one. The connection reads connected when the login ends; its ads sync once the user picks, or skips the page. Left out or false, every ad account the login reaches is used. Not with adAccountIds. No effect when the ads connect at once, with no login. Not on metaads without loginMode business, linkedinads or pinterestads.
+         */
+        pickAdAccounts?: boolean;
     } | {
         platform: 'tiktokads';
         profileId: string;
@@ -44379,6 +44383,10 @@ export type CreateConnectionData = {
             termsUrl?: string;
             privacyUrl?: string;
         };
+        /**
+         * true ends the login on a Zernio page with your brand where the user ticks the ad accounts to use, then sends them to redirectUrl, or to the Zernio result page without one. The connection reads connected when the login ends; its ads sync once the user picks, or skips the page. Left out or false, every ad account the login reaches is used. Not with adAccountIds. No effect when the ads connect at once, with no login. Not on metaads without loginMode business, linkedinads or pinterestads.
+         */
+        pickAdAccounts?: boolean;
         /**
          * true opens the login without redirectUrl, even when the profile has a working ads connection. It ends on a Zernio result page. With redirectUrl the login always opens and this changes nothing. Defaults to false.
          */
@@ -44446,6 +44454,10 @@ export type CreateConnectionData = {
             privacyUrl?: string;
         };
         /**
+         * true ends the login on a Zernio page with your brand where the user ticks the ad accounts to use, then sends them to redirectUrl, or to the Zernio result page without one. The connection reads connected when the login ends; its ads sync once the user picks, or skips the page. Left out or false, every ad account the login reaches is used. Not with adAccountIds. No effect when the ads connect at once, with no login. Not on metaads without loginMode business, linkedinads or pinterestads.
+         */
+        pickAdAccounts?: boolean;
+        /**
          * true opens the login without redirectUrl, even when the profile has a working ads connection. It ends on a Zernio result page. With redirectUrl the login always opens and this changes nothing. Defaults to false.
          */
         force?: boolean;
@@ -44512,6 +44524,10 @@ export type CreateConnectionData = {
             privacyUrl?: string;
         };
         /**
+         * true ends the login on a Zernio page with your brand where the user ticks the ad accounts to use, then sends them to redirectUrl, or to the Zernio result page without one. The connection reads connected when the login ends; its ads sync once the user picks, or skips the page. Left out or false, every ad account the login reaches is used. Not with adAccountIds. No effect when the ads connect at once, with no login. Not on metaads without loginMode business, linkedinads or pinterestads.
+         */
+        pickAdAccounts?: boolean;
+        /**
          * true opens the login without redirectUrl, even when the profile has a working ads connection. It ends on a Zernio result page. With redirectUrl the login always opens and this changes nothing. Defaults to false.
          */
         force?: boolean;
@@ -44574,6 +44590,10 @@ export type CreateConnectionData = {
             privacyUrl?: string;
         };
         /**
+         * true ends the login on a Zernio page with your brand where the user ticks the ad accounts to use, then sends them to redirectUrl, or to the Zernio result page without one. The connection reads connected when the login ends; its ads sync once the user picks, or skips the page. Left out or false, every ad account the login reaches is used. Not with adAccountIds. No effect when the ads connect at once, with no login. Not on metaads without loginMode business, linkedinads or pinterestads.
+         */
+        pickAdAccounts?: boolean;
+        /**
          * true opens the login without redirectUrl, even when the profile has a working ads connection. It ends on a Zernio result page. With redirectUrl the login always opens and this changes nothing. Defaults to false.
          */
         force?: boolean;
@@ -44631,6 +44651,10 @@ export type CreateConnectionData = {
             termsUrl?: string;
             privacyUrl?: string;
         };
+        /**
+         * true ends the login on a Zernio page with your brand where the user ticks the ad accounts to use, then sends them to redirectUrl, or to the Zernio result page without one. The connection reads connected when the login ends; its ads sync once the user picks, or skips the page. Left out or false, every ad account the login reaches is used. Not with adAccountIds. No effect when the ads connect at once, with no login. Not on metaads without loginMode business, linkedinads or pinterestads.
+         */
+        pickAdAccounts?: boolean;
         /**
          * true opens the login without redirectUrl, even when the profile has a working ads connection. It ends on a Zernio result page. With redirectUrl the login always opens and this changes nothing. Defaults to false.
          */
@@ -44697,6 +44721,10 @@ export type CreateConnectionData = {
             termsUrl?: string;
             privacyUrl?: string;
         };
+        /**
+         * true ends the login on a Zernio page with your brand where the user ticks the ad accounts to use, then sends them to redirectUrl, or to the Zernio result page without one. The connection reads connected when the login ends; its ads sync once the user picks, or skips the page. Left out or false, every ad account the login reaches is used. Not with adAccountIds. No effect when the ads connect at once, with no login. Not on metaads without loginMode business, linkedinads or pinterestads.
+         */
+        pickAdAccounts?: boolean;
         /**
          * true opens the login without redirectUrl, even when the profile has a working ads connection. It ends on a Zernio result page. With redirectUrl the login always opens and this changes nothing. Defaults to false.
          */
@@ -45148,6 +45176,10 @@ export type CompleteConnectionData = {
          * With an empty optionIds: the Google account to connect without a location ("accounts/123"), one the sign-in reaches. Left out, the personal account of the sign-in, or its first one. Ignored when optionIds picks a location.
          */
         googleAccountId?: string;
+        /**
+         * WhatsApp only, for a number that is live on another app. false: answer 409 before connecting it, so the user can confirm first. true: the user confirmed, connect it. Left out: connect it and answer the WHATSAPP_NUMBER_LIVE_ON_ANOTHER_APP warning.
+         */
+        acknowledgeLiveOnAnotherApp?: boolean;
     };
     path: {
         connectionId: string;
