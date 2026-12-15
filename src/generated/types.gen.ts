@@ -65086,7 +65086,7 @@ export type ListInboxConversationsData = {
          */
         unread?: boolean;
         /**
-         * ISO 8601 date-time with a timezone (e.g. `2026-11-19T10:00:00Z`). Turns the list into a change feed: only conversations written at or after this instant, ordered by `updatedAt` ascending. Feed `sync.nextUpdatedSince` from the last page back here. See Incremental sync above.
+         * ISO 8601 date-time with a timezone (e.g. `2026-11-19T10:00:00Z`). Does not filter the list on this operation, and `sync` is not returned, but it cannot be combined with `unread=true` or `folder=requests` (400). `GET /v2/conversations` filters by it. See Staying in sync above.
          */
         updatedSince?: string;
     };
@@ -65130,7 +65130,7 @@ export type ListInboxConversationsResponse = ({
         lastMessage?: (string) | null;
         updatedTime?: string;
         /**
-         * When Zernio last wrote this conversation (a new message, a status change, participant details). The key `updatedSince` filters and orders on. Absent on a conversation read live from the platform.
+         * When Zernio last wrote this conversation (a new message, a status change, participant details). Absent on a conversation read live from the platform.
          */
         updatedAt?: string;
         status?: 'active' | 'archived';
@@ -65187,11 +65187,11 @@ export type ListInboxConversationsResponse = ({
         nextCursor?: (string) | null;
     };
     /**
-     * Present only when `updatedSince` was passed.
+     * Never returned by this operation. `GET /v2/conversations` answers it when `updatedSince` is sent.
      */
     sync?: {
         /**
-         * Pass as `updatedSince` on your next sync. Null while `pagination.hasMore` is true: page with `cursor` first.
+         * Never returned by this operation.
          */
         nextUpdatedSince?: (string) | null;
     };

@@ -6631,9 +6631,13 @@ export type AdAccountBoostRequest = {
 
 export type AdAccountMessagingAdRequest = {
     /**
-     * Where a click opens the conversation: one to three of messenger (the Page inbox), whatsapp and instagram (Instagram Direct) on one ad set, where Meta picks the app per viewer, or ["call"] alone for a phone call, which needs phoneNumber and linkUrl.
+     * Where a click opens the conversation: one to three of messenger (the Page inbox), whatsapp and instagram (Instagram Direct) on one ad set, where Meta picks the app per viewer, or ["call"] alone for a phone call, which needs phoneNumber and linkUrl. Required unless preset is sent, which opens ["whatsapp"].
      */
-    destinations: Array<'messenger' | 'whatsapp' | 'instagram' | 'call'>;
+    destinations?: Array<'messenger' | 'whatsapp' | 'instagram' | 'call'>;
+    /**
+     * click_to_whatsapp: a click-to-WhatsApp ad optimized for CONVERSATIONS. destinations defaults to ["whatsapp"], each creative without welcomeMessage gets the default welcome message and prefilled text, and without whatsappPhoneNumber the ad opens a workspace WhatsApp number linked to the Page or reachable through the Business Manager of the ad account or the Page. Refused with other destinations, an optimizationGoal other than CONVERSATIONS, and adSetId. GET /ad-accounts/{adAccountId}/presets says whether the ad account can use it.
+     */
+    preset?: 'click_to_whatsapp';
     phoneNumber?: string;
     linkUrl?: string;
     /**
@@ -27732,6 +27736,10 @@ export type Billing = {
         uploads: number;
         profiles: number;
     } | null;
+    /**
+     * When the user who pays for this account signed up (ISO 8601).
+     */
+    signupDate: string;
 };
 
 export type BillingAutoUpgrade = {
@@ -171897,6 +171905,10 @@ export type ListTrackingTagsData = {
          * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
          */
         connectionId?: string;
+        /**
+         * Only the tags whose siteTagId is this value, such as a TikTok pixel code. Meta ad accounts answer 422: their pixels are listed in Meta's own pages, and a Meta pixel's siteTagId is its id, so read it with GET /tracking/tags/{tagId}.
+         */
+        siteTagId?: string;
     };
     url: '/tracking/tags';
 };

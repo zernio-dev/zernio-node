@@ -9757,17 +9757,11 @@ export const addOrgConnectionMailbox = <ThrowOnError extends boolean = false>(op
  * - Threads that Meta refuses to serve are skipped.
  * - An account whose Instagram "connected tools" message access is turned off is not replayed at all.
  *
- * ### Incremental sync (recommended over polling the full list)
+ * ### Staying in sync
  *
- * Subscribe to the `message.received` webhook for real-time delivery, and use `updatedSince` to reconcile instead of re-reading every conversation:
+ * Subscribe to the `message.received` webhook for real-time delivery.
  *
- * 1. Call with `updatedSince` set to the last time you synced. Only conversations written at or after it are returned (a new message, a status change, participant details), oldest change first, each with its `updatedAt`.
- * 2. While `pagination.hasMore` is true, call again with the same `updatedSince` plus `cursor` set to `pagination.nextCursor`.
- * 3. On the last page, store `sync.nextUpdatedSince` and pass it as `updatedSince` next time.
- *
- * `sync.nextUpdatedSince` trails the read by one minute, so a conversation can be returned again on the next call. Upsert by `id` and refresh the latest messages of every returned conversation (`GET /v1/inbox/conversations/{conversationId}/messages?sortOrder=desc&limit=N`). Nothing is missed at page or call boundaries, including conversations written at the same instant.
- *
- * With `updatedSince`, `sortOrder` is ignored. Conversations are read only from Zernio's store, never live from a platform, and `folder=requests` cannot be combined with it. When `meta.accountsFailed` is above zero, re-run the same window for each failed account with `accountId`.
+ * On this operation `updatedSince` does not filter the list, and `sync` is not returned. It is still checked: an invalid date, or `updatedSince` with `unread=true` or `folder=requests`, answers 400. To read only the conversations that changed, call `GET /v2/conversations` with `updatedSince`, which answers `sync.nextUpdatedSince` for the next call.
  *
  */
 export const listInboxConversations = <ThrowOnError extends boolean = false>(options?: OptionsLegacyParser<ListInboxConversationsData, ThrowOnError>) => {
@@ -10034,7 +10028,9 @@ export const deleteInboxConversation = <ThrowOnError extends boolean = false>(op
  *
  * ### Staying in sync
  *
- * Do not poll every conversation on a timer. Subscribe to the `message.received` webhook, and reconcile with `GET /v1/inbox/conversations?updatedSince=...`, which returns only the conversations that changed. Then fetch the newest messages of those conversations here with `sortOrder=desc&limit=N`.
+ * Do not poll every conversation on a timer. Subscribe to the `message.received` webhook, and reconcile with `GET /v2/conversations?updatedSince=...`, which returns only the conversations that changed. Then fetch the newest messages of those conversations here with `sortOrder=desc&limit=N`.
+ *
+ * On `GET /v1/inbox/conversations`, `updatedSince` does not filter the list, and it still answers 400 with `unread=true` or `folder=requests`.
  *
  */
 export const getInboxConversationMessages = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<GetInboxConversationMessagesData, ThrowOnError>) => {
