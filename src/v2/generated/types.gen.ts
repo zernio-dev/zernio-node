@@ -17552,7 +17552,7 @@ export type AutomationDraftPreview = {};
 export type AutomationBacktest = {};
 
 /**
- * One automation of any kind, in the shape POST and PATCH take: its trigger, graph, limits and the fields of its kind. Lists leave graph out.
+ * One automation of any kind, in the shape POST and PATCH take: its trigger, graph, limits and the fields of its kind. Lists add graph with include=graph.
  */
 export type Automation = {
     id: string;
@@ -102461,6 +102461,10 @@ export type ListAutomationsData = {
          * Only automations whose name contains this text, case ignored.
          */
         q?: string;
+        /**
+         * graph adds each automation's graph, as getAutomation answers it.
+         */
+        include?: string;
     };
     url: '/automations';
 };
