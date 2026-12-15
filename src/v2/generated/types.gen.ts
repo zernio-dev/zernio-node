@@ -16154,6 +16154,10 @@ export type MetricReportJob = {
         source: 'meta-ads';
         accountId: string;
         adAccountId: string;
+        /**
+         * The campaign, ad set or ad the report covers. Absent when it covers the whole ad account.
+         */
+        objectId?: string;
         reportRunId: string;
         dateStart: string | null;
         dateStop: string | null;
@@ -31299,6 +31303,10 @@ export type FinishedMetricReportJob = {
         source: 'meta-ads';
         accountId: string;
         adAccountId: string;
+        /**
+         * The campaign, ad set or ad the report covers. Absent when it covers the whole ad account.
+         */
+        objectId?: string;
         reportRunId: string;
         dateStart: string | null;
         dateStop: string | null;
@@ -97074,6 +97082,10 @@ export type GetAccountMetricsData = {
          * pagination.nextCursor of the previous page, sent with the same query.
          */
         cursor?: string;
+        /**
+         * Which posts the post totals count: zernio, those published through Zernio; external, those published outside it. Defaults to all. Followers and account counters are of the whole account either way.
+         */
+        origin?: 'all' | 'zernio' | 'external';
     };
     url: '/metrics/accounts';
 };
@@ -98671,9 +98683,9 @@ export type CreateMetricReportData = {
          */
         accountId: string;
         /**
-         * The Meta ad account, act_<n>. Read its campaigns, ad sets or ads with level and filtering.
+         * The Meta ad account, act_<n>. Required without objectId. With objectId, the ad account Meta names as its owner is used, and a different one here fails the job.
          */
-        adAccountId: string;
+        adAccountId?: string;
         /**
          * The level of each row. Defaults to the ad account.
          */
@@ -98730,6 +98742,10 @@ export type CreateMetricReportData = {
          * Where the report runs. Meta async insights reports only.
          */
         source: 'meta-ads';
+        /**
+         * A campaign, ad set or ad, by its Meta id: the report covers that object instead of a whole ad account. The job fails with resource_not_found when this connection cannot read the object, or when adAccountId names another ad account.
+         */
+        objectId?: string;
     };
     headers: {
         'idempotency-key': string;
