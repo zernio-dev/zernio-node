@@ -97464,7 +97464,7 @@ export type UpdateAdErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `ads_connection_required`, `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
+     * Error codes: `ads_connection_required`, `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `mutually_exclusive_fields`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -97500,7 +97500,7 @@ export type UpdateAdErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `linked_account_required`, `platform_api_error`.
+     * Error codes: `feature_not_available`, `invalid_field_value`, `linked_account_required`, `platform_api_error`.
      */
     422: _Error;
     /**
@@ -97515,6 +97515,12 @@ export type UpdateAdErrors = {
      * Error codes: `internal_error`.
      */
     500: _Error;
+    /**
+     * Not implemented for this resource.
+     *
+     * Error codes: `feature_not_available`.
+     */
+    501: _Error;
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
