@@ -22007,6 +22007,10 @@ export type StoreOrder = {
     billingAddress: StoreAddress | null;
     shippingAddress: StoreAddress | null;
     buyerNote: string | null;
+    /**
+     * The tags the merchant set on the order. Always empty on WooCommerce, whose orders have no tags.
+     */
+    tags: Array<string>;
     attribution: {
         ready: boolean;
         firstVisit: {
@@ -136255,7 +136259,7 @@ export type GetStoreOrderResponse = GetStoreOrderResponses[keyof GetStoreOrderRe
 
 export type UpdateStoreOrderData = {
     body: {
-        shippingAddress: {
+        shippingAddress?: {
             firstName?: string | null;
             lastName?: string | null;
             company?: string | null;
@@ -136266,6 +136270,13 @@ export type UpdateStoreOrderData = {
             region?: string | null;
             postalCode?: string | null;
             countryCode: string;
+        };
+        /**
+         * Tags to add to or remove from the order. Tags not named stay as they are.
+         */
+        tags?: {
+            add?: Array<string>;
+            remove?: Array<string>;
         };
     };
     path: {
