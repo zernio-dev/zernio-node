@@ -22645,6 +22645,10 @@ export type ContactWithChannels = {
     notes: string | null;
     createdAt: string;
     updatedAt: string;
+    /**
+     * Our ids of every conversation the contact was linked to, oldest first, the ids /conversations/{conversationId} takes. It can hold conversations no channel of the contact points to any more, and an id stays after its conversation is deleted.
+     */
+    conversationIds: Array<string>;
     channels: Array<ActiveContactChannel>;
 };
 
