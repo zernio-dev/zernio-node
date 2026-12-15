@@ -87429,7 +87429,7 @@ export type GetAdAccountMetricsData = {
          */
         breakdowns?: string;
         /**
-         * With granularity=day and no adAccountId: the ads connection to read whole, every ad account it reaches. With an adAccountId: the connection to read it through, only needed when several connections on the key's profiles reach it (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, stands for the Meta ads connection on that account's profile. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
+         * With granularity=day and no adAccountId: the ads connection to read whole, every ad account it reaches. With an adAccountId: the connection to read it through. The daily series reads only stored data, the same through every connection that reaches the ad account, so it never answers 409 ambiguous_account: without connectionId, the lowest id among the connections on the key's profiles that reach the ad account reads, preferring one that needs no reconnect. An ads connection id that reaches the ad account reads itself; one that does not answers 422. A Facebook or Instagram account id, as v1 took in accountId, reads through the Meta ads connection on its profile that reaches the ad account (the one linked to that account first). When its profile has none that reaches it, it reads through any reaching connection, chosen the same way. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
     };
