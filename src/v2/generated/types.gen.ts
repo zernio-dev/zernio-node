@@ -85291,11 +85291,11 @@ export type ListAdAccountCampaignsData = {
          */
         adSetId?: string;
         /**
-         * Only campaigns in this status.
+         * Only campaigns whose `status` in this answer is this one. It comes from their ads, with a live one shown as paused when the campaign is switched off, and from the campaign itself when it has no ads. not_deleted keeps every status but cancelled.
          */
         status?: string;
         /**
-         * Matches the campaign name, or its platform id exactly.
+         * Matches part of the campaign, ad set or ad name, or exactly one of their platform ids. A campaign that matches through an ad set or an ad is answered whole.
          */
         search?: string;
         /**
@@ -85311,7 +85311,11 @@ export type ListAdAccountCampaignsData = {
          */
         profileId?: string;
         /**
-         * Only campaigns changed since then.
+         * Only the campaigns of this connection, read together with the account it pairs with on its profile (a Facebook or Instagram account with the Meta ads connection). When one of them reaches the ad account, its campaigns; when none does, only those whose campaign or ads they stored. Campaigns created through Zernio on other connections are left out, and the nested ads and metrics narrow the same way.
+         */
+        accountId?: string;
+        /**
+         * Only campaigns that changed since then, or that hold an ad added or changed since then.
          */
         updatedSince?: string;
         /**
@@ -85358,7 +85362,7 @@ export type ListAdAccountCampaignsErrors = {
     /**
      * Not found: the resource does not exist, or the caller cannot see it.
      *
-     * Error codes: `platform_api_error`, `resource_not_found`.
+     * Error codes: `account_not_found`, `platform_api_error`, `resource_not_found`.
      */
     404: _Error;
     /**
@@ -90609,6 +90613,18 @@ export type ListAdChangesData = {
          * Only the changes to this Zernio ad account.
          */
         adAccountId?: string;
+        /**
+         * Only the changes that go through this connection. A change that spans several connections has none, so it is left out.
+         */
+        accountId?: string;
+        /**
+         * Only the changes with this `platform`, as each change names it, such as facebook or google.
+         */
+        platform?: string;
+        /**
+         * Comma-separated, up to 20: only the changes whose `operation` is one of these, such as updateCampaign.
+         */
+        operation?: string;
         /**
          * Only the changes in this status. Every status when absent.
          */
