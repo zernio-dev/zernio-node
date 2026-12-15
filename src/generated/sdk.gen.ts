@@ -3318,6 +3318,10 @@ export const listProfiles = <ThrowOnError extends boolean = false>(options?: Opt
  * Create profile
  * Creates a new profile with a name, optional description, and color.
  *
+ * A key limited to selected profiles needs write access and the Accounts permission group. During the [transition](https://docs.zernio.com/changelog/profile-creation-permission), a request can succeed with `canCreateProfiles: false`. A successful create returns 201, sets `canCreateProfiles` to `true` and grants access to the new profile.
+ *
+ * After the transition, a key limited to selected profiles must have `canCreateProfiles: true` or the API returns 403 `insufficient_permissions`, even if the workspace owner issued the key. See [Profile creation permissions](https://docs.zernio.com/guides/profiles#create-a-profile).
+ *
  * ### Uniqueness
  *
  * - Names are unique per team: a duplicate returns a 409 whose details.existingProfileId carries the id of the existing profile.

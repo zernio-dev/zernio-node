@@ -4818,6 +4818,10 @@ export type ApiKey = {
         color?: string;
     }>;
     /**
+     * Additional creation permission for keys limited to selected profiles. Full-access keys do not need this permission.
+     */
+    canCreateProfiles?: boolean;
+    /**
      * Listed keys only. How many of the profiles this key is limited to were deleted: they are left out of profileIds but still limit the key, so a key with scope 'profiles' and an empty profileIds reaches no profile.
      */
     deletedProfileCount?: number;
@@ -46336,6 +46340,10 @@ export type CreateApiKeyData = {
          * Profile IDs this key can access. Required when scope is 'profiles'.
          */
         profileIds?: Array<(string)>;
+        /**
+         * Allow a profile-scoped write key with the accounts group to create profiles and access the profiles it creates.
+         */
+        canCreateProfiles?: boolean;
         /**
          * 'read-write' allows all operations (default), 'read' restricts to GET requests only
          */

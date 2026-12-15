@@ -28155,6 +28155,10 @@ export type ApiKey = {
     isActive: boolean;
     scope: ('full' | 'profiles') | null;
     profileIds: Array<string>;
+    /**
+     * Additional profile creation permission for profile-scoped keys. Does not limit full-access keys.
+     */
+    canCreateProfiles?: boolean;
     permission: ('read-write' | 'read') | null;
     disabledResourceGroups: Array<string>;
     lastUsedAt: string | null;
@@ -28184,6 +28188,10 @@ export type CreatedApiKey = {
     isActive: boolean;
     scope: ('full' | 'profiles') | null;
     profileIds: Array<string>;
+    /**
+     * Additional profile creation permission for profile-scoped keys. Does not limit full-access keys.
+     */
+    canCreateProfiles?: boolean;
     permission: ('read-write' | 'read') | null;
     disabledResourceGroups: Array<string>;
     lastUsedAt: string | null;
@@ -157560,6 +157568,10 @@ export type CreateApiKeyData = {
         expiresIn?: number;
         scope?: 'full' | 'profiles';
         profileIds?: Array<string>;
+        /**
+         * Allow a profile-scoped write key to create profiles and access the profiles it creates. Off by default. Requires the accounts group.
+         */
+        canCreateProfiles?: boolean;
         permission?: 'read-write' | 'read';
         disabledResourceGroups?: Array<'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'calendar' | 'files' | 'creator_campaigns' | 'money'>;
         /**
