@@ -8936,7 +8936,7 @@ export type OpenedManagedAdAccount = {
          * The ads connection's account id once the account is open; null until then.
          */
         accountId: string | null;
-        platform: 'metaads' | 'googleads';
+        platform: 'metaads' | 'googleads' | 'microsoftads';
         /**
          * The network's ad account id (act_<n> on Meta); null until the network confirms the account.
          */
@@ -9016,7 +9016,7 @@ export type OpenedManagedAdAccount = {
          * The ads connection's account id once the account is open; null until then.
          */
         accountId: string | null;
-        platform: 'metaads' | 'googleads';
+        platform: 'metaads' | 'googleads' | 'microsoftads';
         /**
          * The network's ad account id (act_<n> on Meta); null until the network confirms the account.
          */
@@ -9094,7 +9094,7 @@ export type ManagedAdAccountResource = {
      */
     accountId: string | null;
     profileId: string | null;
-    platform: 'metaads' | 'googleads';
+    platform: 'metaads' | 'googleads' | 'microsoftads';
     name: string;
     platformAdAccountId: string | null;
     /**
@@ -9194,7 +9194,7 @@ export type ManagedAdBudget = {
          */
         accountId: string | null;
         profileId: string | null;
-        platform: 'metaads' | 'googleads';
+        platform: 'metaads' | 'googleads' | 'microsoftads';
         name: string;
         platformAdAccountId: string | null;
         /**
@@ -10131,7 +10131,7 @@ export type ManagedAdAccount = {
      * The ads connection of the account (the connectionId of other ad account operations), not its adAccountId. Null until the account is open.
      */
     accountId: string | null;
-    platform: 'metaads' | 'googleads';
+    platform: 'metaads' | 'googleads' | 'microsoftads';
     /**
      * The ad account id on the network. Null until it is created.
      */
@@ -45751,7 +45751,7 @@ export type CreateConnectionErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `feature_not_available`, `internal_error`, `invalid_resource_state`, `oauth_apps_unavailable`, `platform_disabled`, `temporarily_unavailable`.
+     * Error codes: `feature_not_available`, `internal_error`, `invalid_resource_state`, `oauth_apps_unavailable`, `platform_api_error`, `platform_disabled`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -50491,7 +50491,7 @@ export type CreateAudienceSyncErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `feature_not_available`, `temporarily_unavailable`.
+     * Error codes: `feature_not_available`, `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -64712,9 +64712,9 @@ export type ListManagedAdAccountsResponse = ListManagedAdAccountsResponses[keyof
 export type OpenManagedAdAccountData = {
     body: {
         /**
-         * The network the account opens on.
+         * The network the account opens on. microsoftads only where Zernio offers Microsoft: 404 elsewhere.
          */
-        platform: 'metaads' | 'googleads';
+        platform: 'metaads' | 'googleads' | 'microsoftads';
         /**
          * The profile the account opens in.
          */
@@ -64778,7 +64778,7 @@ export type OpenManagedAdAccountErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `ads_connection_read_only`, `insufficient_permissions`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -64820,7 +64820,7 @@ export type OpenManagedAdAccountErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `feature_not_available`, `invalid_resource_state`, `platform_disabled`, `temporarily_unavailable`.
+     * Error codes: `feature_not_available`, `invalid_resource_state`, `platform_api_error`, `platform_disabled`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -65185,7 +65185,7 @@ export type GetAdUrlTagsErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `feature_not_available`, `temporarily_unavailable`.
+     * Error codes: `feature_not_available`, `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -65319,7 +65319,7 @@ export type UpdateAdUrlTagsErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `feature_not_available`, `temporarily_unavailable`.
+     * Error codes: `feature_not_available`, `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -67048,7 +67048,7 @@ export type GetAdPreviewsErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `feature_not_available`, `temporarily_unavailable`.
+     * Error codes: `feature_not_available`, `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -67184,7 +67184,7 @@ export type SearchAdLibraryErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `feature_not_available`, `platform_disabled`, `temporarily_unavailable`.
+     * Error codes: `feature_not_available`, `platform_api_error`, `platform_disabled`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -69083,7 +69083,7 @@ export type GetAdSmartPlusReviewErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `feature_not_available`, `temporarily_unavailable`.
+     * Error codes: `feature_not_available`, `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -74414,7 +74414,7 @@ export type GetManagedAdAccountPageErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `ads_connection_read_only`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -74444,7 +74444,7 @@ export type GetManagedAdAccountPageErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `feature_not_available`, `invalid_resource_state`, `temporarily_unavailable`.
+     * Error codes: `feature_not_available`, `invalid_resource_state`, `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -74510,7 +74510,7 @@ export type StartManagedAdAccountPageShareErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `ads_connection_read_only`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -74546,7 +74546,7 @@ export type StartManagedAdAccountPageShareErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `feature_not_available`, `invalid_resource_state`, `platform_disabled`, `temporarily_unavailable`.
+     * Error codes: `feature_not_available`, `invalid_resource_state`, `platform_api_error`, `platform_disabled`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -75136,7 +75136,7 @@ export type CreateManagedAdAccountPageCheckErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `ads_connection_read_only`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -75166,7 +75166,7 @@ export type CreateManagedAdAccountPageCheckErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `feature_not_available`, `invalid_resource_state`, `platform_disabled`, `temporarily_unavailable`.
+     * Error codes: `feature_not_available`, `invalid_resource_state`, `platform_api_error`, `platform_disabled`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -75236,7 +75236,7 @@ export type CreateManagedAdAccountPagePortfolioErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `ads_connection_read_only`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -75272,7 +75272,7 @@ export type CreateManagedAdAccountPagePortfolioErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `feature_not_available`, `invalid_resource_state`, `platform_disabled`, `temporarily_unavailable`.
+     * Error codes: `feature_not_available`, `invalid_resource_state`, `platform_api_error`, `platform_disabled`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -75639,7 +75639,7 @@ export type ResumeManagedAdAccountErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `ad_account_not_selected`, `ads_addon_required`, `ads_connection_read_only`, `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `ad_account_not_selected`, `ads_addon_required`, `ads_connection_read_only`, `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -75675,7 +75675,7 @@ export type ResumeManagedAdAccountErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `temporarily_unavailable`.
+     * Error codes: `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -75845,7 +75845,7 @@ export type KeepManagedAdAccountErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `ad_account_not_selected`, `ads_addon_required`, `ads_connection_read_only`, `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `ad_account_not_selected`, `ads_addon_required`, `ads_connection_read_only`, `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -75881,7 +75881,7 @@ export type KeepManagedAdAccountErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `temporarily_unavailable`.
+     * Error codes: `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -76056,7 +76056,7 @@ export type SetAdAccountMonthlyCapErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `ad_account_not_selected`, `ads_connection_read_only`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `ad_account_not_selected`, `ads_connection_read_only`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -76092,7 +76092,7 @@ export type SetAdAccountMonthlyCapErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `invalid_resource_state`, `temporarily_unavailable`.
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -79789,7 +79789,7 @@ export type CreateAdAccountKeywordsErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `feature_not_available`, `temporarily_unavailable`.
+     * Error codes: `feature_not_available`, `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -84680,7 +84680,7 @@ export type ListConnectionAdAccountsErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `feature_not_available`, `temporarily_unavailable`.
+     * Error codes: `feature_not_available`, `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -87577,7 +87577,7 @@ export type GetCampaignMetricsErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `feature_not_available`, `temporarily_unavailable`.
+     * Error codes: `feature_not_available`, `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -89439,7 +89439,7 @@ export type CreateAdSetCopyErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `feature_not_available`, `temporarily_unavailable`.
+     * Error codes: `feature_not_available`, `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -89650,7 +89650,7 @@ export type CreateCampaignCopyErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `feature_not_available`, `temporarily_unavailable`.
+     * Error codes: `feature_not_available`, `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -89767,7 +89767,7 @@ export type ListAdAccountAudiencesErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `temporarily_unavailable`.
+     * Error codes: `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -89888,7 +89888,7 @@ export type CreateAdAccountAudienceErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `temporarily_unavailable`.
+     * Error codes: `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -89997,7 +89997,7 @@ export type DeleteAudienceErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `temporarily_unavailable`.
+     * Error codes: `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -90107,7 +90107,7 @@ export type GetAudienceErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `temporarily_unavailable`.
+     * Error codes: `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -90819,7 +90819,7 @@ export type CreateTargetingPresetErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `temporarily_unavailable`.
+     * Error codes: `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -90919,7 +90919,7 @@ export type DeleteTargetingPresetErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `temporarily_unavailable`.
+     * Error codes: `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -91244,7 +91244,7 @@ export type RemoveAudienceUsersErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `temporarily_unavailable`.
+     * Error codes: `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -91392,7 +91392,7 @@ export type AddAudienceUsersErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `temporarily_unavailable`.
+     * Error codes: `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -92156,7 +92156,7 @@ export type DeleteCampaignErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `feature_not_available`, `temporarily_unavailable`.
+     * Error codes: `feature_not_available`, `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -92402,7 +92402,7 @@ export type UpdateCampaignErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `feature_not_available`, `temporarily_unavailable`.
+     * Error codes: `feature_not_available`, `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -92741,7 +92741,7 @@ export type UpdateCampaignTargetingErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `feature_not_available`, `temporarily_unavailable`.
+     * Error codes: `feature_not_available`, `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -92845,7 +92845,7 @@ export type ListAssetGroupsErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `feature_not_available`, `temporarily_unavailable`.
+     * Error codes: `feature_not_available`, `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -92982,7 +92982,7 @@ export type CreateAssetGroupErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `feature_not_available`, `temporarily_unavailable`.
+     * Error codes: `feature_not_available`, `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -93096,7 +93096,7 @@ export type DeleteAssetGroupErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `feature_not_available`, `temporarily_unavailable`.
+     * Error codes: `feature_not_available`, `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -93200,7 +93200,7 @@ export type GetAssetGroupErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `feature_not_available`, `temporarily_unavailable`.
+     * Error codes: `feature_not_available`, `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -93313,7 +93313,7 @@ export type UpdateAssetGroupErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `feature_not_available`, `temporarily_unavailable`.
+     * Error codes: `feature_not_available`, `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -93438,7 +93438,7 @@ export type CreateAssetGroupAssetsErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `feature_not_available`, `temporarily_unavailable`.
+     * Error codes: `feature_not_available`, `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -93552,7 +93552,7 @@ export type UpdateAssetGroupListingGroupFiltersErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `feature_not_available`, `temporarily_unavailable`.
+     * Error codes: `feature_not_available`, `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -94295,7 +94295,7 @@ export type GetCampaignAdScheduleErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `feature_not_available`, `temporarily_unavailable`.
+     * Error codes: `feature_not_available`, `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -94406,7 +94406,7 @@ export type UpdateCampaignAdScheduleErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `feature_not_available`, `temporarily_unavailable`.
+     * Error codes: `feature_not_available`, `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -94604,7 +94604,7 @@ export type ListCampaignNegativeKeywordListsErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `feature_not_available`, `temporarily_unavailable`.
+     * Error codes: `feature_not_available`, `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -94725,7 +94725,7 @@ export type UpdateCampaignNegativeKeywordListsErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `feature_not_available`, `temporarily_unavailable`.
+     * Error codes: `feature_not_available`, `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -94829,7 +94829,7 @@ export type GetCampaignConversionGoalsErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `feature_not_available`, `temporarily_unavailable`.
+     * Error codes: `feature_not_available`, `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -94942,7 +94942,7 @@ export type UpdateCampaignConversionGoalsErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `feature_not_available`, `temporarily_unavailable`.
+     * Error codes: `feature_not_available`, `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -95584,7 +95584,7 @@ export type ListCampaignNegativeKeywordsErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `feature_not_available`, `temporarily_unavailable`.
+     * Error codes: `feature_not_available`, `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -95733,7 +95733,7 @@ export type UpdateCampaignNegativeKeywordsErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `feature_not_available`, `temporarily_unavailable`.
+     * Error codes: `feature_not_available`, `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -95842,7 +95842,7 @@ export type DeleteAdSetErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `feature_not_available`, `temporarily_unavailable`.
+     * Error codes: `feature_not_available`, `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -96250,7 +96250,7 @@ export type UpdateAdSetErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `feature_not_available`, `temporarily_unavailable`.
+     * Error codes: `feature_not_available`, `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -96442,7 +96442,7 @@ export type GetAdSetTargetingErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `feature_not_available`, `temporarily_unavailable`.
+     * Error codes: `feature_not_available`, `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -96823,7 +96823,7 @@ export type ValidateAdSetUpdateErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `feature_not_available`, `temporarily_unavailable`.
+     * Error codes: `feature_not_available`, `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -97031,7 +97031,7 @@ export type UpdateAdSetAudiencesErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `feature_not_available`, `temporarily_unavailable`.
+     * Error codes: `feature_not_available`, `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -97140,7 +97140,7 @@ export type DeleteAdErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `feature_not_available`, `temporarily_unavailable`.
+     * Error codes: `feature_not_available`, `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -97608,7 +97608,7 @@ export type GetAdLiveStatusErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `feature_not_available`, `temporarily_unavailable`.
+     * Error codes: `feature_not_available`, `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -97965,7 +97965,7 @@ export type CreateAdReviewCheckErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `feature_not_available`, `temporarily_unavailable`.
+     * Error codes: `feature_not_available`, `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -102007,7 +102007,7 @@ export type UndoAutomationActionErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `feature_not_available`, `temporarily_unavailable`.
+     * Error codes: `feature_not_available`, `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
