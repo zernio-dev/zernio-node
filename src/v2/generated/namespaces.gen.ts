@@ -1125,6 +1125,7 @@ export function createNamespaces(transport: Transport<OperationId>) {
       listMentionsAll: (options?: OperationInput<T.ListMentionsData>) => transport.paginate<T.ListMentionsResponse>('listMentions', options),
       syncMentions: (options: OperationInput<T.SyncMentionsData>) => transport.send<T.SyncMentionsResponse>('syncMentions', options),
       createMentionReply: (options: OperationInput<T.CreateMentionReplyData>) => transport.send<T.CreateMentionReplyResponse>('createMentionReply', options),
+      createMediaMentionReply: (options: OperationInput<T.CreateMediaMentionReplyData>) => transport.send<T.CreateMediaMentionReplyResponse>('createMediaMentionReply', options),
     },
     reviews: {
       listReviews: (options?: OperationInput<T.ListReviewsData>) => transport.send<T.ListReviewsResponse>('listReviews', options),

@@ -818,6 +818,7 @@ export const operations = {
   listMentions: { method: 'GET', path: '/mentions', cursor: 'query' },
   syncMentions: { method: 'POST', path: '/mentions/syncs', idempotencyRequired: true, job: true },
   createMentionReply: { method: 'POST', path: '/mentions/{mentionId}/replies', idempotencyRequired: true },
+  createMediaMentionReply: { method: 'POST', path: '/mentions/replies', idempotencyRequired: true },
   listReviews: { method: 'GET', path: '/reviews', cursor: 'query' },
   getReview: { method: 'GET', path: '/reviews/{reviewId}' },
   createReviewReply: { method: 'POST', path: '/reviews/{reviewId}/replies' },
