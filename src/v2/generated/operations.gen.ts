@@ -1092,6 +1092,8 @@ export const operations = {
   listTeamJoinRequests: { method: 'GET', path: '/team/join-requests', cursor: 'query' },
   approveTeamJoinRequest: { method: 'POST', path: '/team/join-requests/{requestId}/approve', idempotencyRequired: true },
   declineTeamJoinRequest: { method: 'POST', path: '/team/join-requests/{requestId}/decline', idempotencyRequired: true },
+  getContentRetention: { method: 'GET', path: '/content-retention' },
+  updateContentRetention: { method: 'PATCH', path: '/content-retention' },
   listApiKeys: { method: 'GET', path: '/api-keys', cursor: 'query' },
   createApiKey: { method: 'POST', path: '/api-keys' },
   getApiKey: { method: 'GET', path: '/api-keys/{keyId}' },

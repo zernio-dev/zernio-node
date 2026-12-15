@@ -7397,6 +7397,10 @@ export type AdSetCreateRequest = {
      * The Zernio id of the campaign the ad set is created in. Its connection, network and ad account are the ad set's.
      */
     campaignId: string;
+    /**
+     * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+     */
+    connectionId?: string;
 };
 
 export type AdChangeStagedWebhook = {
@@ -27154,6 +27158,17 @@ export type DecidedJoinRequest = {
     status: 'approved' | 'declined';
 };
 
+export type ContentRetention = {
+    /**
+     * standard stores content. none is zero content retention: identifiers and metadata only.
+     */
+    mode: 'standard' | 'none';
+    /**
+     * The profiles that have zero content retention on by themselves, whatever the mode of the team.
+     */
+    profileIds: Array<string>;
+};
+
 export type ApiKey = {
     id: string;
     userId: string;
@@ -34761,7 +34776,14 @@ export type ListedProfile = {
     timezone: string | null;
     externalId: string | null;
     isDefault: boolean;
+    /**
+     * The profile's own mode.
+     */
     contentRetention: 'standard' | 'none';
+    /**
+     * none when the profile, or the team of the user it belongs to, has zero content retention on.
+     */
+    effectiveContentRetention: 'standard' | 'none';
     maxOutboundCallsPerHour: number | null;
     maxDailyCallSpendUsd: number | null;
     maxForwardedMinutesPerDay: number | null;
@@ -34813,7 +34835,14 @@ export type Profile = {
     timezone: string | null;
     externalId: string | null;
     isDefault: boolean;
+    /**
+     * The profile's own mode.
+     */
     contentRetention: 'standard' | 'none';
+    /**
+     * none when the profile, or the team of the user it belongs to, has zero content retention on.
+     */
+    effectiveContentRetention: 'standard' | 'none';
     maxOutboundCallsPerHour: number | null;
     maxDailyCallSpendUsd: number | null;
     maxForwardedMinutesPerDay: number | null;
@@ -92460,7 +92489,7 @@ export type CreateAdSetErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `platform_api_error`, `platform_not_supported`.
+     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_field_value`, `platform_api_error`, `platform_not_supported`.
      */
     422: _Error;
     /**
@@ -92514,6 +92543,10 @@ export type CreateAdSetResponse = CreateAdSetResponses[keyof CreateAdSetResponse
 
 export type DeleteAdSetAssetsData = {
     body: {
+        /**
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         */
+        connectionId?: string;
         /**
          * The assets to detach, as GET /ad-sets/{adSetId}/assets lists them in assetResourceName.
          */
@@ -92578,7 +92611,7 @@ export type DeleteAdSetAssetsErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `ads_connection_required`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
+     * Error codes: `ads_connection_required`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
      */
     422: _Error;
     /**
@@ -92638,7 +92671,12 @@ export type ListAdSetAssetsData = {
          */
         adSetId: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         */
+        connectionId?: string;
+    };
     url: '/ad-sets/{adSetId}/assets';
 };
 
@@ -92682,7 +92720,7 @@ export type ListAdSetAssetsErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `ads_connection_required`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
+     * Error codes: `ads_connection_required`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
      */
     422: _Error;
     /**
@@ -92732,6 +92770,10 @@ export type ListAdSetAssetsResponse = ListAdSetAssetsResponses[keyof ListAdSetAs
 
 export type UpdateAdSetAssetsData = {
     body: {
+        /**
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         */
+        connectionId?: string;
         /**
          * Up to 20 edits, each to one asset by its assetResourceName.
          */
@@ -92821,7 +92863,7 @@ export type UpdateAdSetAssetsErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `ads_connection_required`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
+     * Error codes: `ads_connection_required`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
      */
     422: _Error;
     /**
@@ -92905,6 +92947,10 @@ export type CreateAdSetAssetsData = {
             }>;
         }>;
         images?: Array<string>;
+        /**
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         */
+        connectionId?: string;
     };
     headers: {
         'idempotency-key': string;
@@ -92964,7 +93010,7 @@ export type CreateAdSetAssetsErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
+     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
      */
     422: _Error;
     /**
@@ -93781,6 +93827,10 @@ export type UpdateCampaignConversionGoalsResponse = UpdateCampaignConversionGoal
 export type DeleteCampaignAssetsData = {
     body: {
         /**
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         */
+        connectionId?: string;
+        /**
          * The assets to detach, as GET /campaigns/{campaignId}/assets lists them in assetResourceName.
          */
         assetResourceNames: Array<string>;
@@ -93844,7 +93894,7 @@ export type DeleteCampaignAssetsErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `ads_connection_required`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
+     * Error codes: `ads_connection_required`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
      */
     422: _Error;
     /**
@@ -93904,7 +93954,12 @@ export type ListCampaignAssetsData = {
          */
         campaignId: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         */
+        connectionId?: string;
+    };
     url: '/campaigns/{campaignId}/assets';
 };
 
@@ -93948,7 +94003,7 @@ export type ListCampaignAssetsErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `ads_connection_required`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
+     * Error codes: `ads_connection_required`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
      */
     422: _Error;
     /**
@@ -93998,6 +94053,10 @@ export type ListCampaignAssetsResponse = ListCampaignAssetsResponses[keyof ListC
 
 export type UpdateCampaignAssetsData = {
     body: {
+        /**
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         */
+        connectionId?: string;
         /**
          * Up to 20 edits, each to one asset by its assetResourceName.
          */
@@ -94087,7 +94146,7 @@ export type UpdateCampaignAssetsErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `ads_connection_required`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
+     * Error codes: `ads_connection_required`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
      */
     422: _Error;
     /**
@@ -94173,6 +94232,10 @@ export type CreateCampaignAssetsData = {
         images?: Array<string>;
         businessName?: string;
         businessLogo?: string;
+        /**
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         */
+        connectionId?: string;
     };
     headers: {
         'idempotency-key': string;
@@ -154346,7 +154409,7 @@ export type ListTeamInvitationsErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `workspace_forbidden`.
      */
     403: _Error;
     /**
@@ -154742,7 +154805,7 @@ export type CancelTeamInvitationErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `workspace_forbidden`.
      */
     403: _Error;
     /**
@@ -155102,6 +155165,159 @@ export type DeclineTeamJoinRequestResponses = {
 };
 
 export type DeclineTeamJoinRequestResponse = DeclineTeamJoinRequestResponses[keyof DeclineTeamJoinRequestResponses];
+
+export type GetContentRetentionData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/content-retention';
+};
+
+export type GetContentRetentionErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type GetContentRetentionError = GetContentRetentionErrors[keyof GetContentRetentionErrors];
+
+export type GetContentRetentionResponses = {
+    /**
+     * Success
+     */
+    200: ContentRetention;
+};
+
+export type GetContentRetentionResponse = GetContentRetentionResponses[keyof GetContentRetentionResponses];
+
+export type UpdateContentRetentionData = {
+    body: {
+        /**
+         * standard stores content. none is zero content retention: identifiers and metadata only.
+         */
+        mode: 'standard' | 'none';
+    };
+    path?: never;
+    query?: never;
+    url: '/content-retention';
+};
+
+export type UpdateContentRetentionErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`, `workspace_forbidden`.
+     */
+    403: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type UpdateContentRetentionError = UpdateContentRetentionErrors[keyof UpdateContentRetentionErrors];
+
+export type UpdateContentRetentionResponses = {
+    /**
+     * Success
+     */
+    200: ContentRetention;
+};
+
+export type UpdateContentRetentionResponse = UpdateContentRetentionResponses[keyof UpdateContentRetentionResponses];
 
 export type ListApiKeysData = {
     body?: never;

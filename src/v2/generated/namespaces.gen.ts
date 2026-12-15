@@ -1467,6 +1467,8 @@ export function createNamespaces(transport: Transport<OperationId>) {
       listTeamJoinRequestsAll: (options?: OperationInput<T.ListTeamJoinRequestsData>) => transport.paginate<T.ListTeamJoinRequestsResponse>('listTeamJoinRequests', options),
       approveTeamJoinRequest: (options: OperationInput<T.ApproveTeamJoinRequestData>) => transport.send<T.ApproveTeamJoinRequestResponse>('approveTeamJoinRequest', options),
       declineTeamJoinRequest: (options: OperationInput<T.DeclineTeamJoinRequestData>) => transport.send<T.DeclineTeamJoinRequestResponse>('declineTeamJoinRequest', options),
+      getContentRetention: (options?: OperationInput<T.GetContentRetentionData>) => transport.send<T.GetContentRetentionResponse>('getContentRetention', options),
+      updateContentRetention: (options: OperationInput<T.UpdateContentRetentionData>) => transport.send<T.UpdateContentRetentionResponse>('updateContentRetention', options),
     },
     apiKeys: {
       listApiKeys: (options?: OperationInput<T.ListApiKeysData>) => transport.send<T.ListApiKeysResponse>('listApiKeys', options),
