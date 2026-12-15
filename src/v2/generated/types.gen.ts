@@ -14146,9 +14146,47 @@ export type Campaign = {
     createdAt: string;
     updatedAt: string;
     /**
-     * When Zernio last read the campaign from the platform. The live configuration is POST /v2/metrics/platform-queries/meta-ads with the campaign as objectId.
+     * When Zernio last read the campaign from the platform. GET /v2/campaigns/{campaignId}/live-status reads its status from the platform now, and fields on GET /v2/campaigns/{campaignId} reads its Meta configuration.
      */
     syncedAt: string | null;
+    /**
+     * The Meta fields named in fields on the read by id, as Meta answers them now. Left out of every other answer.
+     */
+    platformFields?: {};
+};
+
+export type CampaignLiveStatus = {
+    platform: string;
+    platformCampaignId: string;
+    campaignId: string;
+    /**
+     * AppLovin only: the goal the read returned. Null on every other network.
+     */
+    optimizationGoal: string | null;
+    /**
+     * The status the platform reports now, or the one Zernio last stored when statusReadAt is null.
+     */
+    platformStatus: string | null;
+    /**
+     * The budget the read returned (X, and campaigns of Amazon Ads, Apple Ads and AppLovin), or the stored one.
+     */
+    budget: {
+        amount?: number;
+        type?: 'daily' | 'lifetime';
+        [key: string]: unknown | number | ('daily' | 'lifetime') | undefined;
+    } | null;
+    /**
+     * TikTok, Amazon Ads, Apple Ads and AppLovin: the settings as the platform names them, read now. Null on every other network and when configReadAt is null.
+     */
+    nativeSettings: {} | null;
+    /**
+     * When Zernio read the status from the platform. Null when nothing could be read (no usable credentials, no live read on the network, or a failed platform call): every other field then holds the value Zernio last stored.
+     */
+    statusReadAt: string | null;
+    /**
+     * When Zernio read nativeSettings. Null when they were not read.
+     */
+    configReadAt: string | null;
 };
 
 export type CampaignTargeting = {
@@ -14817,9 +14855,45 @@ export type AdSet = {
     createdAt: string;
     updatedAt: string;
     /**
-     * When Zernio last read the ad set from the platform. The live configuration is POST /v2/metrics/platform-queries/meta-ads with the ad set as objectId.
+     * When Zernio last read the ad set from the platform. GET /v2/ad-sets/{adSetId}/live-status reads its status from the platform now, and fields on GET /v2/ad-sets/{adSetId} reads its Meta configuration.
      */
     syncedAt: string | null;
+    /**
+     * The Meta fields named in fields on the read by id, as Meta answers them now. Left out of every other answer.
+     */
+    platformFields?: {};
+};
+
+export type AdSetLiveStatus = {
+    platform: string;
+    platformAdSetId: string;
+    optimizationGoal: string | null;
+    billingEvent: string | null;
+    adSetId: string;
+    /**
+     * The status the platform reports now, or the one Zernio last stored when statusReadAt is null.
+     */
+    platformStatus: string | null;
+    /**
+     * The budget the read returned (X, and campaigns of Amazon Ads, Apple Ads and AppLovin), or the stored one.
+     */
+    budget: {
+        amount?: number;
+        type?: 'daily' | 'lifetime';
+        [key: string]: unknown | number | ('daily' | 'lifetime') | undefined;
+    } | null;
+    /**
+     * TikTok, Amazon Ads, Apple Ads and AppLovin: the settings as the platform names them, read now. Null on every other network and when configReadAt is null.
+     */
+    nativeSettings: {} | null;
+    /**
+     * When Zernio read the status from the platform. Null when nothing could be read (no usable credentials, no live read on the network, or a failed platform call): every other field then holds the value Zernio last stored.
+     */
+    statusReadAt: string | null;
+    /**
+     * When Zernio read nativeSettings. Null when they were not read.
+     */
+    configReadAt: string | null;
 };
 
 export type AdSetTargeting = {
@@ -90447,9 +90521,13 @@ export type GetCampaignData = {
     };
     query?: {
         /**
-         * The Meta ads connection that reaches the campaign. With a Meta campaign id that Zernio has not stored, Zernio reads the campaign from Meta through it, stores it as the ads sync would, and answers it. Ignored when Zernio stores the campaign.
+         * The Meta ads connection that reaches the campaign. With a Meta campaign id that Zernio has not stored, Zernio reads the campaign from Meta through it, stores it as the ads sync would, and answers it. Without fields, ignored when Zernio stores the campaign; with fields, the connection that reads Meta, instead of the one that synced it.
          */
         accountId?: string;
+        /**
+         * Meta only: comma-separated Graph API field names, with nested {} projections and .modifier() calls, such as name,effective_status,ads.limit(10){id,name}. Zernio reads them from Meta now and answers them in platformFields.
+         */
+        fields?: string;
     };
     url: '/campaigns/{campaignId}';
 };
@@ -90678,6 +90756,94 @@ export type UpdateCampaignResponses = {
 };
 
 export type UpdateCampaignResponse = UpdateCampaignResponses[keyof UpdateCampaignResponses];
+
+export type GetCampaignLiveStatusData = {
+    body?: never;
+    path: {
+        /**
+         * The Zernio campaign id, or the platform campaign id as platformCampaignId shows it. A platform id that matches more than one of your campaigns answers 400 with their Zernio ids.
+         */
+        campaignId: string;
+    };
+    query?: never;
+    url: '/campaigns/{campaignId}/live-status';
+};
+
+export type GetCampaignLiveStatusErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `ads_addon_required`, `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type GetCampaignLiveStatusError = GetCampaignLiveStatusErrors[keyof GetCampaignLiveStatusErrors];
+
+export type GetCampaignLiveStatusResponses = {
+    /**
+     * Success
+     */
+    200: CampaignLiveStatus;
+};
+
+export type GetCampaignLiveStatusResponse = GetCampaignLiveStatusResponses[keyof GetCampaignLiveStatusResponses];
 
 export type GetCampaignTargetingData = {
     body?: never;
@@ -94007,9 +94173,13 @@ export type GetAdSetData = {
     };
     query?: {
         /**
-         * The Meta ads connection that reaches the ad set. With a Meta ad set id that Zernio has not stored, Zernio reads the ad set from Meta through it, stores it as the ads sync would, and answers it. Ignored when Zernio stores the ad set.
+         * The Meta ads connection that reaches the ad set. With a Meta ad set id that Zernio has not stored, Zernio reads the ad set from Meta through it, stores it as the ads sync would, and answers it. Without fields, ignored when Zernio stores the ad set; with fields, the connection that reads Meta, instead of the one that synced it.
          */
         accountId?: string;
+        /**
+         * Meta only: comma-separated Graph API field names, with nested {} projections and .modifier() calls, such as name,effective_status,ads.limit(10){id,name}. Zernio reads them from Meta now and answers them in platformFields.
+         */
+        fields?: string;
     };
     url: '/ad-sets/{adSetId}';
 };
@@ -94384,6 +94554,94 @@ export type UpdateAdSetResponses = {
 };
 
 export type UpdateAdSetResponse = UpdateAdSetResponses[keyof UpdateAdSetResponses];
+
+export type GetAdSetLiveStatusData = {
+    body?: never;
+    path: {
+        /**
+         * The Zernio ad set id, or the platform ad set id as platformAdSetId shows it. A platform id that matches more than one of your ad sets answers 400 with their Zernio ids.
+         */
+        adSetId: string;
+    };
+    query?: never;
+    url: '/ad-sets/{adSetId}/live-status';
+};
+
+export type GetAdSetLiveStatusErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `ads_addon_required`, `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type GetAdSetLiveStatusError = GetAdSetLiveStatusErrors[keyof GetAdSetLiveStatusErrors];
+
+export type GetAdSetLiveStatusResponses = {
+    /**
+     * Success
+     */
+    200: AdSetLiveStatus;
+};
+
+export type GetAdSetLiveStatusResponse = GetAdSetLiveStatusResponses[keyof GetAdSetLiveStatusResponses];
 
 export type GetAdSetTargetingData = {
     body?: never;
