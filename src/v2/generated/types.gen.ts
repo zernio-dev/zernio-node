@@ -21204,6 +21204,10 @@ export type Review = {
          * Null when the team keeps no content.
          */
         text: string | null;
+        /**
+         * Present in the answer of a reply Zernio did not keep because the team keeps no content: text is then null although the reply was sent.
+         */
+        contentNotRetained?: true;
         updatedAt: string;
     } | null;
     /**
