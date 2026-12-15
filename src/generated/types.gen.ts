@@ -4887,17 +4887,48 @@ export type ApiKeyRateLimitError = {
 };
 
 /**
- * Apple Ads options in platformSpecificData on POST /v1/ads/campaigns: the app the campaign promotes. The ad group fields (`defaultBid`, `searchMatch`, `devices`, `customerType`) belong to POST /v1/ads/create.
+ * Apple Ads options in platformSpecificData on POST /v1/ads/campaigns: the app the campaign promotes, its Sapin Law answer and its invoice contacts. The ad group fields (`defaultBid`, `searchMatch`, `devices`, `customerType`) belong to POST /v1/ads/create.
  */
 export type AppleAdsCampaignPlatformData = {
     /**
      * The App Store id of the app: the digits after `id` in its App Store URL.
      */
     appId: string;
+    /**
+     * The new campaign's Sapin Law answer: `true` when the advertiser is a French business, `false` when not, unanswered when omitted. Apple may limit or pause delivery in France while it is unanswered, and takes it only at creation (change it later in Apple Ads).
+     */
+    frenchBusiness?: boolean;
+    invoiceDetail?: AppleAdsInvoiceDetail;
 };
 
 /**
- * Apple Ads options in platformSpecificData on POST /v1/ads/create. `appId` names the app of a new campaign and is refused with `existingCampaignId`, whose campaign keeps its own; the other fields set the new ad group.
+ * The invoice contacts of a new Apple Ads campaign. Apple requires them on ad accounts billed on a line of credit (monthly invoice) and refuses them on pay-as-you-go ones (400).
+ */
+export type AppleAdsInvoiceDetail = {
+    /**
+     * The name of the primary buyer.
+     */
+    primaryBuyerName: string;
+    /**
+     * The email address of the primary buyer.
+     */
+    primaryBuyerEmail: string;
+    /**
+     * The email address invoices go to.
+     */
+    billingEmail: string;
+    /**
+     * The advertiser or product the campaign is for.
+     */
+    clientName?: string;
+    /**
+     * The purchase order number.
+     */
+    orderNumber?: string;
+};
+
+/**
+ * Apple Ads options in platformSpecificData on POST /v1/ads/create. `appId`, `frenchBusiness` and `invoiceDetail` belong to a new campaign and are refused with `existingCampaignId`, whose campaign keeps its own; the other fields set the new ad group.
  */
 export type AppleAdsPlatformData = {
     /**
@@ -4920,6 +4951,11 @@ export type AppleAdsPlatformData = {
      * Who the new ad group reaches: `all` (the default), `new` (people who never downloaded the campaign's app) or `returning` (people who already did).
      */
     customerType?: 'all' | 'new' | 'returning';
+    /**
+     * The new campaign's Sapin Law answer: `true` when the advertiser is a French business, `false` when not, unanswered when omitted. Apple may limit or pause delivery in France while it is unanswered, and takes it only at creation (change it later in Apple Ads).
+     */
+    frenchBusiness?: boolean;
+    invoiceDetail?: AppleAdsInvoiceDetail;
 };
 
 /**
@@ -87337,7 +87373,7 @@ export type CreateAdCampaignData = {
          *
          * - Amazon Ads (required): the ad product and its campaign settings.
          * - AppLovin: the campaign type, app or website, goal, bidding and tracking; its creative set fields do not apply here.
-         * - Apple Ads (required): `appId`, the App Store id of the app (`AppleAdsCampaignPlatformData`); the ad group fields do not apply here.
+         * - Apple Ads (required): `appId`, the App Store id of the app, plus the optional Sapin Law answer `frenchBusiness` and invoice contacts `invoiceDetail` (`AppleAdsCampaignPlatformData`); the ad group fields do not apply here.
          */
         platformSpecificData?: (AmazonAdsCampaignPlatformData | AppLovinAdsPlatformData | AppleAdsCampaignPlatformData);
         /**
