@@ -16898,6 +16898,10 @@ export type AutomationRun = {
      */
     workflow?: {
         /**
+         * While the run is live: running (on a step now) or waiting (for a delay, a reply or a button tap, see waitingFor). Null once it ends and while it is paused. The status filter takes both values.
+         */
+        state: ('running' | 'waiting') | null;
+        /**
          * What a waiting run waits for: a delay to end, or a reply or button tap. Null while it runs and once it ends.
          */
         waitingFor: {
@@ -17086,6 +17090,10 @@ export type AutomationRun = {
          */
         contentNotRetained?: true;
     } | {
+        /**
+         * While the run is live: running (on a step now) or waiting (for a delay, a reply or a button tap, see waitingFor). Null once it ends and while it is paused. The status filter takes both values.
+         */
+        state: ('running' | 'waiting') | null;
         /**
          * What a waiting run waits for: a delay to end, or a reply or button tap. Null while it runs and once it ends.
          */
@@ -18466,6 +18474,10 @@ export type AutomationRunDetail = {
      */
     workflow?: {
         /**
+         * While the run is live: running (on a step now) or waiting (for a delay, a reply or a button tap, see waitingFor). Null once it ends and while it is paused. The status filter takes both values.
+         */
+        state: ('running' | 'waiting') | null;
+        /**
          * What a waiting run waits for: a delay to end, or a reply or button tap. Null while it runs and once it ends.
          */
         waitingFor: {
@@ -18665,6 +18677,10 @@ export type AutomationRunDetail = {
          */
         contentNotRetained?: true;
     } | {
+        /**
+         * While the run is live: running (on a step now) or waiting (for a delay, a reply or a button tap, see waitingFor). Null once it ends and while it is paused. The status filter takes both values.
+         */
+        state: ('running' | 'waiting') | null;
         /**
          * What a waiting run waits for: a delay to end, or a reply or button tap. Null while it runs and once it ends.
          */
@@ -18949,6 +18965,10 @@ export type AutomationRunOutput = {
      */
     workflow?: {
         /**
+         * While the run is live: running (on a step now) or waiting (for a delay, a reply or a button tap, see waitingFor). Null once it ends and while it is paused. The status filter takes both values.
+         */
+        state: ('running' | 'waiting') | null;
+        /**
          * What a waiting run waits for: a delay to end, or a reply or button tap. Null while it runs and once it ends.
          */
         waitingFor: {
@@ -19137,6 +19157,10 @@ export type AutomationRunOutput = {
          */
         contentNotRetained?: true;
     } | {
+        /**
+         * While the run is live: running (on a step now) or waiting (for a delay, a reply or a button tap, see waitingFor). Null once it ends and while it is paused. The status filter takes both values.
+         */
+        state: ('running' | 'waiting') | null;
         /**
          * What a waiting run waits for: a delay to end, or a reply or button tap. Null while it runs and once it ends.
          */
@@ -104820,9 +104844,9 @@ export type ListAutomationRunsData = {
          */
         cursor?: string;
         /**
-         * live: running or waiting. completed: done (for comment automations, the DM went out). exited: stopped early, with the reason in exitReason.
+         * live: running or waiting. running and waiting: workflow runs only, as workflow.state says. completed: done (for comment automations, the DM went out). exited: stopped early, with the reason in exitReason.
          */
-        status?: 'live' | 'paused' | 'completed' | 'exited' | 'failed';
+        status?: 'live' | 'paused' | 'completed' | 'exited' | 'failed' | 'running' | 'waiting';
         /**
          * Runs started at or after this time. ISO 8601 such as 2026-12-01T10:00:00Z, a date alone (midnight UTC), or a date and time without Z or an offset, read in UTC.
          */
@@ -104831,6 +104855,10 @@ export type ListAutomationRunsData = {
          * For ad rules, event and scheduled automations. acted: the checks that acted or tried to. all: also the checks that did nothing, with status exited and the reason in exitReason (no_match, cooldown, daily_limit or paused). Every other kind lists the same runs with either.
          */
         checks?: 'acted' | 'all';
+        /**
+         * total adds pagination.total, for workflow and sequence runs only: counted on the first page with the same filters (a workflow across both of its run stores) and carried by the cursor.
+         */
+        include?: string;
     };
     url: '/automations/{automationId}/runs';
 };
@@ -104908,6 +104936,7 @@ export type ListAutomationRunsResponses = {
              */
             nextCursor: string | null;
             hasMore: boolean;
+            total?: ListTotal;
         };
     };
 };
