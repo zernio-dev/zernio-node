@@ -22990,7 +22990,7 @@ export type Profile = {
      */
     contentRetention?: 'standard' | 'none';
     /**
-     * The mode that applies to this profile: `none` when the profile or the whole team uses zero content retention.
+     * The mode that applies to this profile: `none` when the profile, its workspace or the whole team uses zero content retention.
      */
     effectiveContentRetention?: 'standard' | 'none';
     /**
@@ -23023,7 +23023,7 @@ export type Profile = {
 export type contentRetention = 'standard' | 'none';
 
 /**
- * The mode that applies to this profile: `none` when the profile or the whole team uses zero content retention.
+ * The mode that applies to this profile: `none` when the profile, its workspace or the whole team uses zero content retention.
  */
 export type effectiveContentRetention = 'standard' | 'none';
 
