@@ -63309,6 +63309,10 @@ export type AnswerManagedBusinessInfoRequestData = {
          * The question answered (`infoRequest.id`); an answer to a question since replaced answers 409.
          */
         requestId?: string;
+        /**
+         * Up to 3 documents sent with the answer, each the `documentKey` of a file uploaded through `createManagedAdsDocumentUpload` by this workspace. They are added to the application for the reviewer and replace nothing on file.
+         */
+        documentKeys?: Array<string>;
     };
     path: {
         /**
