@@ -10591,6 +10591,22 @@ export type AdMessagingJob = {
     }>;
 };
 
+export type ConnectionMetaCampaign = {
+    platformCampaignId: string;
+    /**
+     * The fields as Meta answers them now. Nothing is stored.
+     */
+    platformFields: {};
+};
+
+export type ConnectionMetaAdSet = {
+    platformAdSetId: string;
+    /**
+     * The fields as Meta answers them now. Nothing is stored.
+     */
+    platformFields: {};
+};
+
 export type CampaignListItem = {
     /**
      * The Zernio campaign id that GET /campaigns/{campaignId} takes.
@@ -83833,6 +83849,224 @@ export type ListConnectionAdAccountsResponses = {
 };
 
 export type ListConnectionAdAccountsResponse = ListConnectionAdAccountsResponses[keyof ListConnectionAdAccountsResponses];
+
+export type GetConnectionMetaCampaignData = {
+    body?: never;
+    path: {
+        /**
+         * The Meta ads connection, or the Facebook or Instagram account, that reaches the object.
+         */
+        accountId: string;
+        /**
+         * The Meta campaign id.
+         */
+        campaignId: string;
+    };
+    query?: {
+        /**
+         * Comma-separated Graph API field names, with nested {} projections and .modifier() calls, such as name,effective_status,ads.limit(10){id,name}. Without it, Meta's default fields of the object, as v1 reads them.
+         */
+        fields?: string;
+    };
+    url: '/accounts/{accountId}/meta-campaigns/{campaignId}';
+};
+
+export type GetConnectionMetaCampaignErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `ad_account_not_selected`, `ads_addon_required`, `ads_connection_read_only`, `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `account_not_found`, `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `linked_account_required`, `platform_api_error`, `query_too_large`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Not implemented for this resource.
+     *
+     * Error codes: `feature_not_available`.
+     */
+    501: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type GetConnectionMetaCampaignError = GetConnectionMetaCampaignErrors[keyof GetConnectionMetaCampaignErrors];
+
+export type GetConnectionMetaCampaignResponses = {
+    /**
+     * Success
+     */
+    200: ConnectionMetaCampaign;
+};
+
+export type GetConnectionMetaCampaignResponse = GetConnectionMetaCampaignResponses[keyof GetConnectionMetaCampaignResponses];
+
+export type GetConnectionMetaAdSetData = {
+    body?: never;
+    path: {
+        /**
+         * The Meta ads connection, or the Facebook or Instagram account, that reaches the object.
+         */
+        accountId: string;
+        /**
+         * The Meta ad set id.
+         */
+        adSetId: string;
+    };
+    query?: {
+        /**
+         * Comma-separated Graph API field names, with nested {} projections and .modifier() calls, such as name,effective_status,ads.limit(10){id,name}. Without it, Meta's default fields of the object, as v1 reads them.
+         */
+        fields?: string;
+    };
+    url: '/accounts/{accountId}/meta-ad-sets/{adSetId}';
+};
+
+export type GetConnectionMetaAdSetErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `ad_account_not_selected`, `ads_addon_required`, `ads_connection_read_only`, `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `account_not_found`, `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `linked_account_required`, `platform_api_error`, `query_too_large`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Not implemented for this resource.
+     *
+     * Error codes: `feature_not_available`.
+     */
+    501: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type GetConnectionMetaAdSetError = GetConnectionMetaAdSetErrors[keyof GetConnectionMetaAdSetErrors];
+
+export type GetConnectionMetaAdSetResponses = {
+    /**
+     * Success
+     */
+    200: ConnectionMetaAdSet;
+};
+
+export type GetConnectionMetaAdSetResponse = GetConnectionMetaAdSetResponses[keyof GetConnectionMetaAdSetResponses];
 
 export type ValidateAdAccountData = {
     body: {

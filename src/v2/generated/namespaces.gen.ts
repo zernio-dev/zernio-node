@@ -638,6 +638,8 @@ export function createNamespaces(transport: Transport<OperationId>) {
       createAdAccountMessagingAd: (options: OperationInput<T.CreateAdAccountMessagingAdData>) => transport.send<T.CreateAdAccountMessagingAdResponse>('createAdAccountMessagingAd', options),
       validateAdAccountMessagingAd: (options: OperationInput<T.ValidateAdAccountMessagingAdData>) => transport.send<T.ValidateAdAccountMessagingAdResponse>('validateAdAccountMessagingAd', options),
       listConnectionAdAccounts: (options: OperationInput<T.ListConnectionAdAccountsData>) => transport.send<T.ListConnectionAdAccountsResponse>('listConnectionAdAccounts', options),
+      getConnectionMetaCampaign: (options: OperationInput<T.GetConnectionMetaCampaignData>) => transport.send<T.GetConnectionMetaCampaignResponse>('getConnectionMetaCampaign', options),
+      getConnectionMetaAdSet: (options: OperationInput<T.GetConnectionMetaAdSetData>) => transport.send<T.GetConnectionMetaAdSetResponse>('getConnectionMetaAdSet', options),
       validateAdAccount: (options: OperationInput<T.ValidateAdAccountData>) => transport.send<T.ValidateAdAccountResponse>('validateAdAccount', options),
       listBusinesses: (options: OperationInput<T.ListBusinessesData>) => transport.send<T.ListBusinessesResponse>('listBusinesses', options),
       listBusinessesAll: (options: OperationInput<T.ListBusinessesData>) => transport.paginate<T.ListBusinessesResponse>('listBusinesses', options),

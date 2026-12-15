@@ -424,6 +424,8 @@ export const operations = {
   createAdAccountMessagingAd: { method: 'POST', path: '/ad-accounts/{adAccountId}/messaging-ads', idempotencyRequired: true, job: true },
   validateAdAccountMessagingAd: { method: 'POST', path: '/ad-accounts/{adAccountId}/messaging-ads/validations' },
   listConnectionAdAccounts: { method: 'GET', path: '/accounts/{accountId}/ad-accounts' },
+  getConnectionMetaCampaign: { method: 'GET', path: '/accounts/{accountId}/meta-campaigns/{campaignId}' },
+  getConnectionMetaAdSet: { method: 'GET', path: '/accounts/{accountId}/meta-ad-sets/{adSetId}' },
   validateAdAccount: { method: 'POST', path: '/ad-accounts/validations' },
   listBusinesses: { method: 'GET', path: '/accounts/{accountId}/businesses', cursor: 'query' },
   listBusinessUsers: { method: 'GET', path: '/accounts/{accountId}/businesses/{businessId}/users' },
