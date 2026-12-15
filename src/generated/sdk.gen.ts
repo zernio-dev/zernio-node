@@ -6900,6 +6900,10 @@ export const getInstagramPublishingLimit = <ThrowOnError extends boolean = false
  * `platformSpecificData.audioConfiguration.audioId` when creating a Reel
  * to publish it with that track.
  *
+ * The catalog is narrower than the Instagram app's: Meta's API only
+ * offers tracks licensed for third-party apps, for every account type.
+ * A song you can pick in the app may be missing from the results.
+ *
  * Requires an Instagram account connected via **Facebook Login**. Meta
  * hosts this catalog on graph.facebook.com only, so accounts connected
  * with classic Instagram Login receive a 400
@@ -6919,6 +6923,10 @@ export const searchInstagramAudio = <ThrowOnError extends boolean = false>(optio
  * Fetch one audio asset's metadata by ID. Use it to re-validate a stored
  * `audioId` before a scheduled Reel publishes, or to refresh the preview
  * `downloadUrl` (Meta expires preview URLs after roughly 1.5 days).
+ *
+ * Only tracks Meta licenses for third-party apps resolve. The id of a
+ * song picked in the Instagram app that is not in that catalog returns
+ * a 400 naming `audioId`, as a removed track does.
  *
  * Same connection requirement as the search endpoint: Facebook-Login
  * Instagram accounts only.
