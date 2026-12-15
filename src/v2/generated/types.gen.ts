@@ -22099,6 +22099,10 @@ export type Product = {
             name: string;
             value: string;
         }>;
+        /**
+         * What one unit costs the merchant, in the store currency, as Shopify records it. Null when the variant has no cost, the store does not let Zernio read costs, or the store is not on Shopify. Returned by product reads (list and get), absent on write answers.
+         */
+        unitCost?: StoreMoney | null;
     }>;
     totalInventory: number | null;
     url: string | null;
@@ -22475,6 +22479,10 @@ export type StoreOrder = {
     accountId: string;
     platform: 'shopify' | 'woocommerce';
     number: string;
+    /**
+     * Whether the order is a test order, placed through Shopify's Bogus Gateway or a payment provider in test mode. Null on WooCommerce, which does not mark test orders.
+     */
+    test: boolean | null;
     status: 'pending_payment' | 'on_hold' | 'awaiting_fulfillment' | 'partially_fulfilled' | 'in_transit' | 'delivered' | 'completed' | 'cancelled';
     platformStatus: string;
     paymentStatus: ('pending' | 'authorized' | 'partially_paid' | 'paid' | 'partially_refunded' | 'refunded' | 'voided' | 'failed') | null;
@@ -22551,6 +22559,10 @@ export type StoreOrder = {
         title: string;
         variantTitle: string | null;
         quantity: number;
+        /**
+         * Whether the line is the purchase of a gift card. Null on WooCommerce, which does not mark gift card lines.
+         */
+        giftCard: boolean | null;
         unitPrice: StoreMoney;
         subtotal: StoreMoney;
         discountTotal: StoreMoney;
