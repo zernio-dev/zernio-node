@@ -449,6 +449,8 @@ export function createNamespaces(transport: Transport<OperationId>) {
       listAdAccountAds: (options: OperationInput<T.ListAdAccountAdsData>) => transport.send<T.ListAdAccountAdsResponse>('listAdAccountAds', options),
       listAdAccountAdsAll: (options: OperationInput<T.ListAdAccountAdsData>) => transport.paginate<T.ListAdAccountAdsResponse>('listAdAccountAds', options),
       createAdAccountAd: (options: OperationInput<T.CreateAdAccountAdData>) => transport.send<T.CreateAdAccountAdResponse>('createAdAccountAd', options),
+      listAdAccountAdSets: (options: OperationInput<T.ListAdAccountAdSetsData>) => transport.send<T.ListAdAccountAdSetsResponse>('listAdAccountAdSets', options),
+      listAdAccountAdSetsAll: (options: OperationInput<T.ListAdAccountAdSetsData>) => transport.paginate<T.ListAdAccountAdSetsResponse>('listAdAccountAdSets', options),
       searchAdAccountTargeting: (options: OperationInput<T.SearchAdAccountTargetingData>) => transport.send<T.SearchAdAccountTargetingResponse>('searchAdAccountTargeting', options),
       getResultsSettings: (options?: OperationInput<T.GetResultsSettingsData>) => transport.send<T.GetResultsSettingsResponse>('getResultsSettings', options),
       updateResultsSettings: (options: OperationInput<T.UpdateResultsSettingsData>) => transport.send<T.UpdateResultsSettingsResponse>('updateResultsSettings', options),

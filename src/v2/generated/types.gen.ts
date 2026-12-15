@@ -9107,6 +9107,94 @@ export type AdCreateJob = {
     }>;
 };
 
+export type AdSetListItem = {
+    id: string;
+    name: string | null;
+    platform: string;
+    platformAdSetId: string;
+    platformCampaignId: string | null;
+    platformAdAccountId: string;
+    /**
+     * The connection that synced the ad set.
+     */
+    accountId: string | null;
+    status: string | null;
+    platformStatus: string | null;
+    /**
+     * LinkedIn: the campaign's own objective (objectiveType), such as WEBSITE_CONVERSION or LEAD_GENERATION; null on other platforms, whose objective is the campaign's.
+     */
+    objective: string | null;
+    /**
+     * Where the ad set stores none, the value its most recently synced ad carries, such as the bid strategy of a Meta campaign budget.
+     */
+    optimizationGoal: string | null;
+    billingEvent: string | null;
+    /**
+     * Where the ad set stores none, the value its most recently synced ad carries, such as the bid strategy of a Meta campaign budget.
+     */
+    bidStrategy: string | null;
+    /**
+     * Where the ad set stores none, the value its most recently synced ad carries, such as the bid strategy of a Meta campaign budget.
+     */
+    bidAmount: number | null;
+    /**
+     * As the platform stores it, in the ad account currency; Google Ads adds amountMicros and the shared budget.
+     */
+    budget: {
+        amount?: number;
+        type?: 'daily' | 'lifetime';
+        [key: string]: unknown | number | ('daily' | 'lifetime') | undefined;
+    } | null;
+    schedule: {
+        startDate?: string;
+        endDate?: string;
+    } | null;
+    /**
+     * With include=targeting: the targeting as the platform stores it.
+     */
+    targeting?: unknown;
+    /**
+     * Meta: the learning phase, and when Zernio last checked it.
+     */
+    learning: {
+        status?: string;
+        lastSigEditAt?: string;
+        checkedAt?: string;
+    } | null;
+    destinationType: string | null;
+    attributionSpec: Array<{
+        eventType: string;
+        windowDays: number;
+    }>;
+    /**
+     * Meta only: the regulated categories synced on the ad set, or null when none.
+     */
+    regionalRegulatedCategories: Array<string> | null;
+    /**
+     * Meta only: the Verified identity IDs synced on the ad set (such as universal_beneficiary and universal_payer), or null when none.
+     */
+    regionalRegulationIdentities: {
+        [key: string]: string;
+    } | null;
+    currency: string | null;
+    origin: 'zernio' | 'external';
+    platformCreatedAt: string | null;
+    createdAt: string;
+    updatedAt: string;
+    /**
+     * When Zernio last read the ad set from the platform. The live configuration is POST /v2/metrics/platform-queries/meta-ads with the ad set as objectId.
+     */
+    syncedAt: string | null;
+    /**
+     * The profile of the connection that reaches the ad set.
+     */
+    profileId: string | null;
+    /**
+     * What the ad set promotes, as the platform names it, such as a Meta pixel_id with its custom_event_type or a page_id. It comes from the most recently synced ad of the ad set, so it is null on an ad set with no ads.
+     */
+    promotedObject: {} | null;
+};
+
 export type CampaignResultsUploadJob = {
     id: string;
     status: 'queued' | 'running' | 'succeeded' | 'failed';
@@ -64379,6 +64467,10 @@ export type ListAdAccountAdsData = {
          */
         cursor?: string;
         /**
+         * created-desc lists every ad, newest created first. The metric sorts rank the ads that delivered over fromDate to toDate, highest first, up to rank 1,000; they combine with platform and profileId only, and not with include=total.
+         */
+        sort?: 'created-desc' | 'spend-desc' | 'impressions-desc' | 'clicks-desc' | 'conversions-desc' | 'roas-desc';
+        /**
          * Only the ads this profile sees in the ad account.
          */
         profileId?: string;
@@ -64417,7 +64509,7 @@ export type ListAdAccountAdsData = {
          */
         fromDate?: string;
         /**
-         * End of the metrics window. Without fromDate, the 90 days ending here. The range is at most 366 days.
+         * End of the metrics window. Without fromDate, the 90 days ending here. The range is at most 366 days. With a metric sort, at most 731 days.
          */
         toDate?: string;
         /**
@@ -64630,6 +64722,12 @@ export type ListAdAccountAdsResponses = {
                  * spend divided by follows, to 4 decimals like costPerAction. null without follows.
                  */
                 costPerFollow: number | null;
+                /**
+                 * With a metric sort: the conversions over the window by type.
+                 */
+                conversionsByType?: {
+                    [key: string]: number;
+                };
             };
             /**
              * With include=details: every other stored field of the ad, as v1 returns them (creative, targeting, budgets, schedule, tracking, sync state).
@@ -64770,6 +64868,135 @@ export type CreateAdAccountAdResponses = {
 };
 
 export type CreateAdAccountAdResponse = CreateAdAccountAdResponses[keyof CreateAdAccountAdResponses];
+
+export type ListAdAccountAdSetsData = {
+    body?: never;
+    path: {
+        /**
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
+         */
+        adAccountId: string;
+    };
+    query?: {
+        /**
+         * Rows per page, 1 to 100. Defaults to 50.
+         */
+        limit?: number;
+        /**
+         * pagination.nextCursor of the previous page, sent with the same query.
+         */
+        cursor?: string;
+        /**
+         * platform-id-asc orders by the network's ad set id, as text. created-desc lists the ad sets the network created last first, then those with no creation date; it needs campaignId or adSetId.
+         */
+        sort?: 'platform-id-asc' | 'created-desc';
+        /**
+         * Only the ad sets this profile sees in the ad account.
+         */
+        profileId?: string;
+        /**
+         * On Meta ad accounts: facebook or instagram.
+         */
+        platform?: 'facebook' | 'instagram' | 'google' | 'tiktok' | 'linkedin' | 'pinterest' | 'twitter' | 'openai' | 'reddit' | 'microsoft' | 'amazon' | 'tradedesk' | 'applovin' | 'snapchat' | 'taboola' | 'apple';
+        /**
+         * The platform campaign id.
+         */
+        campaignId?: string;
+        /**
+         * Comma-separated platform ad set ids, up to 100.
+         */
+        adSetId?: string;
+        /**
+         * not_deleted keeps every ad set except cancelled ones.
+         */
+        status?: 'active' | 'pending_review' | 'paused' | 'rejected' | 'error' | 'completed' | 'cancelled' | 'not_deleted';
+        /**
+         * Comma-separated: targeting (the targeting as the platform stores it), total (the ad sets in the list in pagination.total, counted on the first page up to 10,000).
+         */
+        include?: string;
+    };
+    url: '/ad-accounts/{adAccountId}/ad-sets';
+};
+
+export type ListAdAccountAdSetsErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`, `unsupported_filter_combination`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `ads_addon_required`, `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type ListAdAccountAdSetsError = ListAdAccountAdSetsErrors[keyof ListAdAccountAdSetsErrors];
+
+export type ListAdAccountAdSetsResponses = {
+    /**
+     * Success
+     */
+    200: {
+        data: Array<AdSetListItem>;
+        pagination: {
+            /**
+             * Send it as cursor, with the same query, to read the next page; null on the last page. To go back, send again a cursor received earlier: it reads from that point. Cursors do not expire, except where the list says so (changedSince) and where a list relays a platform cursor the platform expires.
+             */
+            nextCursor: string | null;
+            hasMore: boolean;
+            total?: ListTotal;
+        };
+    };
+};
+
+export type ListAdAccountAdSetsResponse = ListAdAccountAdSetsResponses[keyof ListAdAccountAdSetsResponses];
 
 export type CreateCampaignResultsUploadData = {
     body: {

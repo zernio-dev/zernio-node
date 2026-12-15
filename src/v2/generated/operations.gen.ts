@@ -266,6 +266,7 @@ export const operations = {
   createAdAccount: { method: 'POST', path: '/ad-accounts', idempotencyRequired: true },
   listAdAccountAds: { method: 'GET', path: '/ad-accounts/{adAccountId}/ads', cursor: 'query' },
   createAdAccountAd: { method: 'POST', path: '/ad-accounts/{adAccountId}/ads', idempotencyRequired: true, job: true },
+  listAdAccountAdSets: { method: 'GET', path: '/ad-accounts/{adAccountId}/ad-sets', cursor: 'query' },
   createCampaignResultsUpload: { method: 'POST', path: '/campaign-results', idempotencyRequired: true },
   searchAdAccountTargeting: { method: 'GET', path: '/ad-accounts/{adAccountId}/targeting/search' },
   getResultsSettings: { method: 'GET', path: '/ads/results-settings' },
