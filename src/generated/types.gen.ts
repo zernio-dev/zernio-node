@@ -79822,7 +79822,7 @@ export type CreateWhatsAppFlowData = {
          */
         categories: Array<('SIGN_UP' | 'SIGN_IN' | 'APPOINTMENT_BOOKING' | 'LEAD_GENERATION' | 'CONTACT_US' | 'CUSTOMER_SUPPORT' | 'SURVEY' | 'OTHER')>;
         /**
-         * Optional: ID of an existing flow to clone the Flow JSON from
+         * Optional: ID of an existing flow to clone the Flow JSON from. The flow must be in the same WhatsApp Business Account as accountId.
          */
         cloneFlowId?: string;
         /**
@@ -79881,7 +79881,7 @@ export type GetWhatsAppFlowData = {
          */
         accountId: string;
         /**
-         * Comma-separated fields to return (default: id,name,status,categories,validation_errors,json_version,preview,data_api_version,endpoint_uri)
+         * Comma-separated fields of the flow to return (default: id,name,status,categories,validation_errors,json_version,preview,data_api_version,endpoint_uri). Subfields can be one level deep, such as preview{preview_url}; deeper nesting answers 400.
          */
         fields?: string;
     };

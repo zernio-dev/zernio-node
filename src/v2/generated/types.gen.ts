@@ -110067,7 +110067,7 @@ export type CreateWhatsAppTemplateErrors = {
     /**
      * Bad gateway: the platform behind this request answered with an error.
      *
-     * Error codes: `invalid_resource_state`.
+     * Error codes: `invalid_resource_state`, `platform_api_error`.
      */
     502: _Error;
     /**
@@ -110495,7 +110495,7 @@ export type UpdateWhatsAppTemplateErrors = {
     /**
      * Bad gateway: the platform behind this request answered with an error.
      *
-     * Error codes: `invalid_resource_state`.
+     * Error codes: `invalid_resource_state`, `platform_api_error`.
      */
     502: _Error;
     /**
@@ -110911,7 +110911,7 @@ export type CreateWhatsAppFlowData = {
         name: string;
         categories: Array<'SIGN_UP' | 'SIGN_IN' | 'APPOINTMENT_BOOKING' | 'LEAD_GENERATION' | 'CONTACT_US' | 'CUSTOMER_SUPPORT' | 'SURVEY' | 'OTHER'>;
         /**
-         * Copy this flow's Flow JSON into the new one.
+         * Copy this flow's Flow JSON into the new one. It must be a flow of the same WhatsApp Business Account.
          */
         cloneFlowId?: string;
         /**
@@ -110991,6 +110991,12 @@ export type CreateWhatsAppFlowErrors = {
      * Error codes: `internal_error`.
      */
     500: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
@@ -111080,6 +111086,12 @@ export type DeleteWhatsAppFlowErrors = {
      * Error codes: `internal_error`.
      */
     500: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
@@ -111181,6 +111193,12 @@ export type GetWhatsAppFlowErrors = {
      * Error codes: `internal_error`.
      */
     500: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
@@ -111286,6 +111304,12 @@ export type UpdateWhatsAppFlowErrors = {
      */
     500: _Error;
     /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
+    /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
      * Error codes: `temporarily_unavailable`.
@@ -111374,6 +111398,12 @@ export type ListWhatsAppFlowAssetsErrors = {
      * Error codes: `internal_error`.
      */
     500: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
@@ -111471,6 +111501,12 @@ export type GetWhatsAppFlowPreviewErrors = {
      */
     500: _Error;
     /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
+    /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
      * Error codes: `temporarily_unavailable`.
@@ -111559,6 +111595,12 @@ export type ListWhatsAppFlowVersionsErrors = {
      * Error codes: `internal_error`.
      */
     500: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
