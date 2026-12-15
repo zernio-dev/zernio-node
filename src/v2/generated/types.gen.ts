@@ -23948,6 +23948,10 @@ export type Conversation = {
      */
     participantUsername?: string | null;
     participantPicture: string | null;
+    /**
+     * X only: the participant's verified badge as X reports it (blue, government or business), or none when the participant is not verified. Absent on other platforms, and on an X conversation whose verification Zernio has not stored.
+     */
+    participantVerifiedType?: string;
     lastMessage: string | null;
     contentNotRetained?: true;
     updatedTime: string;
@@ -24042,6 +24046,10 @@ export type ConversationDetail = {
     participantName?: string | null;
     participantUsername: string | null;
     participantPicture: string | null;
+    /**
+     * X only: the participant's verified badge as X reports it (blue, government or business), or none when the participant is not verified. Absent on other platforms, and on an X conversation whose verification Zernio has not stored.
+     */
+    participantVerifiedType?: string;
     /**
      * Facebook: read live from the Graph API. Other platforms: the stored participant.
      */
