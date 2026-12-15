@@ -6367,6 +6367,35 @@ export type AdAccountAdRequest = {
          */
         appId?: string;
         /**
+         * The campaign's answer to France's Sapin Law: true when the advertiser is a French business, false when it is not. Apple asks it of every campaign and may limit or pause delivery in France while it is unanswered. Apple takes it only when the campaign is created; afterwards it changes in Apple Ads. Unanswered when omitted.
+         */
+        frenchBusiness?: boolean;
+        /**
+         * The invoice contacts of a new campaign. Apple requires them on ad accounts billed on a line of credit (monthly invoice) and refuses them on pay-as-you-go ones.
+         */
+        invoiceDetail?: {
+            /**
+             * The name of the primary buyer.
+             */
+            primaryBuyerName: string;
+            /**
+             * The email address of the primary buyer.
+             */
+            primaryBuyerEmail: string;
+            /**
+             * The email address invoices go to.
+             */
+            billingEmail: string;
+            /**
+             * The advertiser or product the campaign is for.
+             */
+            clientName?: string;
+            /**
+             * The purchase order number.
+             */
+            orderNumber?: string;
+        };
+        /**
          * The ad group's max cost per tap, in the ad account currency. Required.
          */
         defaultBid?: number;
