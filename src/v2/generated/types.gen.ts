@@ -115198,7 +115198,7 @@ export type DeleteWhatsAppGroupErrors = {
     /**
      * Not found: the resource does not exist, or the caller cannot see it.
      *
-     * Error codes: `account_not_found`, `platform_api_error`.
+     * Error codes: `account_not_found`, `platform_api_error`, `resource_not_found`.
      */
     404: _Error;
     /**
@@ -115219,6 +115219,12 @@ export type DeleteWhatsAppGroupErrors = {
      * Error codes: `internal_error`.
      */
     500: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
@@ -115293,7 +115299,7 @@ export type GetWhatsAppGroupErrors = {
     /**
      * Not found: the resource does not exist, or the caller cannot see it.
      *
-     * Error codes: `account_not_found`, `platform_api_error`.
+     * Error codes: `account_not_found`, `platform_api_error`, `resource_not_found`.
      */
     404: _Error;
     /**
@@ -115314,6 +115320,12 @@ export type GetWhatsAppGroupErrors = {
      * Error codes: `internal_error`.
      */
     500: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
@@ -115404,7 +115416,7 @@ export type UpdateWhatsAppGroupErrors = {
     /**
      * Not found: the resource does not exist, or the caller cannot see it.
      *
-     * Error codes: `account_not_found`, `platform_api_error`.
+     * Error codes: `account_not_found`, `platform_api_error`, `resource_not_found`.
      */
     404: _Error;
     /**
@@ -115425,6 +115437,12 @@ export type UpdateWhatsAppGroupErrors = {
      * Error codes: `internal_error`.
      */
     500: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
@@ -115508,7 +115526,7 @@ export type CreateWhatsAppGroupInviteLinkErrors = {
     /**
      * Not found: the resource does not exist, or the caller cannot see it.
      *
-     * Error codes: `account_not_found`, `platform_api_error`.
+     * Error codes: `account_not_found`, `platform_api_error`, `resource_not_found`.
      */
     404: _Error;
     /**
@@ -115610,7 +115628,7 @@ export type RejectWhatsAppGroupJoinRequestsErrors = {
     /**
      * Not found: the resource does not exist, or the caller cannot see it.
      *
-     * Error codes: `account_not_found`, `platform_api_error`.
+     * Error codes: `account_not_found`, `platform_api_error`, `resource_not_found`.
      */
     404: _Error;
     /**
@@ -115631,6 +115649,12 @@ export type RejectWhatsAppGroupJoinRequestsErrors = {
      * Error codes: `internal_error`.
      */
     500: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
@@ -115704,7 +115728,7 @@ export type ListWhatsAppGroupJoinRequestsErrors = {
     /**
      * Not found: the resource does not exist, or the caller cannot see it.
      *
-     * Error codes: `account_not_found`, `platform_api_error`.
+     * Error codes: `account_not_found`, `platform_api_error`, `resource_not_found`.
      */
     404: _Error;
     /**
@@ -115725,6 +115749,12 @@ export type ListWhatsAppGroupJoinRequestsErrors = {
      * Error codes: `internal_error`.
      */
     500: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
@@ -115803,7 +115833,7 @@ export type ApproveWhatsAppGroupJoinRequestsErrors = {
     /**
      * Not found: the resource does not exist, or the caller cannot see it.
      *
-     * Error codes: `account_not_found`, `platform_api_error`.
+     * Error codes: `account_not_found`, `platform_api_error`, `resource_not_found`.
      */
     404: _Error;
     /**
@@ -115824,6 +115854,12 @@ export type ApproveWhatsAppGroupJoinRequestsErrors = {
      * Error codes: `internal_error`.
      */
     500: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
@@ -115899,7 +115935,7 @@ export type RemoveWhatsAppGroupParticipantsErrors = {
     /**
      * Not found: the resource does not exist, or the caller cannot see it.
      *
-     * Error codes: `account_not_found`, `platform_api_error`.
+     * Error codes: `account_not_found`, `platform_api_error`, `resource_not_found`.
      */
     404: _Error;
     /**
@@ -115920,6 +115956,12 @@ export type RemoveWhatsAppGroupParticipantsErrors = {
      * Error codes: `internal_error`.
      */
     500: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
@@ -115995,7 +116037,7 @@ export type AddWhatsAppGroupParticipantsErrors = {
     /**
      * Not found: the resource does not exist, or the caller cannot see it.
      *
-     * Error codes: `account_not_found`, `platform_api_error`.
+     * Error codes: `account_not_found`, `platform_api_error`, `resource_not_found`.
      */
     404: _Error;
     /**
@@ -116016,6 +116058,12 @@ export type AddWhatsAppGroupParticipantsErrors = {
      * Error codes: `internal_error`.
      */
     500: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
