@@ -8936,7 +8936,7 @@ export type OpenedManagedAdAccount = {
          * The ads connection's account id once the account is open; null until then.
          */
         accountId: string | null;
-        platform: 'metaads' | 'googleads' | 'microsoftads';
+        platform: 'metaads' | 'googleads' | 'microsoftads' | 'linkedinads';
         /**
          * The network's ad account id (act_<n> on Meta); null until the network confirms the account.
          */
@@ -9016,7 +9016,7 @@ export type OpenedManagedAdAccount = {
          * The ads connection's account id once the account is open; null until then.
          */
         accountId: string | null;
-        platform: 'metaads' | 'googleads' | 'microsoftads';
+        platform: 'metaads' | 'googleads' | 'microsoftads' | 'linkedinads';
         /**
          * The network's ad account id (act_<n> on Meta); null until the network confirms the account.
          */
@@ -9094,7 +9094,7 @@ export type ManagedAdAccountResource = {
      */
     accountId: string | null;
     profileId: string | null;
-    platform: 'metaads' | 'googleads' | 'microsoftads';
+    platform: 'metaads' | 'googleads' | 'microsoftads' | 'linkedinads';
     name: string;
     platformAdAccountId: string | null;
     /**
@@ -9194,7 +9194,7 @@ export type ManagedAdBudget = {
          */
         accountId: string | null;
         profileId: string | null;
-        platform: 'metaads' | 'googleads' | 'microsoftads';
+        platform: 'metaads' | 'googleads' | 'microsoftads' | 'linkedinads';
         name: string;
         platformAdAccountId: string | null;
         /**
@@ -10131,7 +10131,7 @@ export type ManagedAdAccount = {
      * The ads connection of the account (the connectionId of other ad account operations), not its adAccountId. Null until the account is open.
      */
     accountId: string | null;
-    platform: 'metaads' | 'googleads' | 'microsoftads';
+    platform: 'metaads' | 'googleads' | 'microsoftads' | 'linkedinads';
     /**
      * The ad account id on the network. Null until it is created.
      */
@@ -64720,9 +64720,9 @@ export type ListManagedAdAccountsResponse = ListManagedAdAccountsResponses[keyof
 export type OpenManagedAdAccountData = {
     body: {
         /**
-         * The network the account opens on. microsoftads only where Zernio offers Microsoft: 404 elsewhere.
+         * The network the account opens on. microsoftads and linkedinads only where Zernio offers them: 404 elsewhere.
          */
-        platform: 'metaads' | 'googleads' | 'microsoftads';
+        platform: 'metaads' | 'googleads' | 'microsoftads' | 'linkedinads';
         /**
          * The profile the account opens in.
          */
@@ -66417,7 +66417,7 @@ export type SearchAdAccountTargetingErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `temporarily_unavailable`.
+     * Error codes: `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -67283,7 +67283,7 @@ export type ListAccountLeadFormsErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `ad_account_not_selected`, `ads_addon_required`, `ads_connection_read_only`, `feature_not_available`, `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `ad_account_not_selected`, `ads_addon_required`, `ads_connection_read_only`, `feature_not_available`, `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -67295,7 +67295,7 @@ export type ListAccountLeadFormsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_disconnected`, `account_parked`, `ads_connection_required`, `ambiguous_account`, `platform_api_error`.
+     * Error codes: `account_disconnected`, `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -67313,7 +67313,7 @@ export type ListAccountLeadFormsErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `temporarily_unavailable`.
+     * Error codes: `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -67397,7 +67397,7 @@ export type CreateAccountLeadFormErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `ad_account_not_selected`, `ads_addon_required`, `ads_connection_read_only`, `feature_not_available`, `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `ad_account_not_selected`, `ads_addon_required`, `ads_connection_read_only`, `feature_not_available`, `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -67433,7 +67433,7 @@ export type CreateAccountLeadFormErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `temporarily_unavailable`.
+     * Error codes: `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -67520,7 +67520,7 @@ export type DeleteLeadFormErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `ad_account_not_selected`, `ads_addon_required`, `ads_connection_read_only`, `feature_not_available`, `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `ad_account_not_selected`, `ads_addon_required`, `ads_connection_read_only`, `feature_not_available`, `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -67556,7 +67556,7 @@ export type DeleteLeadFormErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `temporarily_unavailable`.
+     * Error codes: `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -67628,7 +67628,7 @@ export type GetLeadFormErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `ads_addon_required`, `feature_not_available`, `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `ads_addon_required`, `ads_connection_read_only`, `feature_not_available`, `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -67640,7 +67640,7 @@ export type GetLeadFormErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_disconnected`, `account_parked`, `ads_connection_required`, `ambiguous_account`, `platform_api_error`.
+     * Error codes: `account_disconnected`, `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -67658,7 +67658,7 @@ export type GetLeadFormErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `temporarily_unavailable`.
+     * Error codes: `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -69211,7 +69211,7 @@ export type CreateAdAccountReachEstimateErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `temporarily_unavailable`.
+     * Error codes: `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -69312,7 +69312,7 @@ export type CreateAdAccountBidPricingEstimateErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `ad_account_not_selected`, `ads_addon_required`, `ads_connection_read_only`, `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `ad_account_not_selected`, `ads_addon_required`, `ads_connection_read_only`, `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -69348,7 +69348,7 @@ export type CreateAdAccountBidPricingEstimateErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `temporarily_unavailable`.
+     * Error codes: `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -69478,7 +69478,7 @@ export type CreateAdAccountSupplyForecastErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `ad_account_not_selected`, `ads_addon_required`, `ads_connection_read_only`, `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `ad_account_not_selected`, `ads_addon_required`, `ads_connection_read_only`, `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -69514,7 +69514,7 @@ export type CreateAdAccountSupplyForecastErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `temporarily_unavailable`.
+     * Error codes: `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -86623,7 +86623,7 @@ export type ListLeadsErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `ads_addon_required`, `feature_not_available`, `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `ads_addon_required`, `ads_connection_read_only`, `feature_not_available`, `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -86635,7 +86635,7 @@ export type ListLeadsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_disconnected`, `account_parked`, `ads_connection_required`, `ambiguous_account`, `platform_api_error`.
+     * Error codes: `account_disconnected`, `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -86659,7 +86659,7 @@ export type ListLeadsErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `temporarily_unavailable`.
+     * Error codes: `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -87232,7 +87232,7 @@ export type GetAdMetricsErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `ads_addon_required`, `ads_connection_read_only`, `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `ads_addon_required`, `ads_connection_read_only`, `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -87262,7 +87262,7 @@ export type GetAdMetricsErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `temporarily_unavailable`.
+     * Error codes: `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -90345,7 +90345,7 @@ export type ReplaceAudienceCompaniesErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `ad_account_not_selected`, `ads_addon_required`, `ads_connection_read_only`, `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `ad_account_not_selected`, `ads_addon_required`, `ads_connection_read_only`, `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -90381,7 +90381,7 @@ export type ReplaceAudienceCompaniesErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `temporarily_unavailable`.
+     * Error codes: `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
