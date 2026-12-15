@@ -419,6 +419,8 @@ export const operations = {
   getAdAccountBilling: { method: 'GET', path: '/ad-accounts/{adAccountId}/billing' },
   createAdAccountBillingSetup: { method: 'POST', path: '/ad-accounts/{adAccountId}/billing-setups', idempotencyRequired: true },
   validateAdAccountAd: { method: 'POST', path: '/ad-accounts/{adAccountId}/ads/validations' },
+  createAdAccountCreativeTest: { method: 'POST', path: '/ad-accounts/{adAccountId}/creative-tests', idempotencyRequired: true, job: true },
+  getAdAccountCreativeTest: { method: 'GET', path: '/ad-accounts/{adAccountId}/creative-tests/{testId}' },
   createAdAccountBoost: { method: 'POST', path: '/ad-accounts/{adAccountId}/boosts', idempotencyRequired: true, job: true },
   validateAdAccountBoost: { method: 'POST', path: '/ad-accounts/{adAccountId}/boosts/validations' },
   createAdAccountMessagingAd: { method: 'POST', path: '/ad-accounts/{adAccountId}/messaging-ads', idempotencyRequired: true, job: true },

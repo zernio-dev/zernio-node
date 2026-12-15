@@ -633,6 +633,8 @@ export function createNamespaces(transport: Transport<OperationId>) {
       getAdAccountBilling: (options: OperationInput<T.GetAdAccountBillingData>) => transport.send<T.GetAdAccountBillingResponse>('getAdAccountBilling', options),
       createAdAccountBillingSetup: (options: OperationInput<T.CreateAdAccountBillingSetupData>) => transport.send<T.CreateAdAccountBillingSetupResponse>('createAdAccountBillingSetup', options),
       validateAdAccountAd: (options: OperationInput<T.ValidateAdAccountAdData>) => transport.send<T.ValidateAdAccountAdResponse>('validateAdAccountAd', options),
+      createAdAccountCreativeTest: (options: OperationInput<T.CreateAdAccountCreativeTestData>) => transport.send<T.CreateAdAccountCreativeTestResponse>('createAdAccountCreativeTest', options),
+      getAdAccountCreativeTest: (options: OperationInput<T.GetAdAccountCreativeTestData>) => transport.send<T.GetAdAccountCreativeTestResponse>('getAdAccountCreativeTest', options),
       createAdAccountBoost: (options: OperationInput<T.CreateAdAccountBoostData>) => transport.send<T.CreateAdAccountBoostResponse>('createAdAccountBoost', options),
       validateAdAccountBoost: (options: OperationInput<T.ValidateAdAccountBoostData>) => transport.send<T.ValidateAdAccountBoostResponse>('validateAdAccountBoost', options),
       createAdAccountMessagingAd: (options: OperationInput<T.CreateAdAccountMessagingAdData>) => transport.send<T.CreateAdAccountMessagingAdResponse>('createAdAccountMessagingAd', options),
