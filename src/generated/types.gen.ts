@@ -24452,8 +24452,8 @@ export type SocialAccount = {
     /**
      * TikTok accounts only. The account type TikTok reported when the account was connected.
      *
-     * - `personal`: TikTok reported a personal account. TikTok limits Business Messaging to Business Accounts, so sends usually fail with 400 `PLATFORM_LIMITATION`; the send still goes to TikTok, which decides. The fix is switching to a Business Account in the TikTok app, then reconnecting.
-     * - `business`: the prerequisite, not a guarantee. Messaging also needs the messaging scopes granted and TikTok's regional availability.
+     * - `personal`: TikTok reported a personal account. Business Messaging needs Advanced Access (the account linked to TikTok for Business or a Business Center) or a Verified Business Account, so sends usually fail with 400 `PLATFORM_LIMITATION`. The send still goes to TikTok, which decides.
+     * - `business`: TikTok reported a Business Account. That alone does not open messaging: it also needs Advanced Access or a Verified Business Account, the messaging scopes granted and TikTok's regional availability.
      * - `unknown`: accounts connected before this was captured, or whose grant left out the account-type scope.
      *
      */
@@ -24581,8 +24581,8 @@ export type platform21 = 'tiktok' | 'instagram' | 'facebook' | 'youtube' | 'link
 /**
  * TikTok accounts only. The account type TikTok reported when the account was connected.
  *
- * - `personal`: TikTok reported a personal account. TikTok limits Business Messaging to Business Accounts, so sends usually fail with 400 `PLATFORM_LIMITATION`; the send still goes to TikTok, which decides. The fix is switching to a Business Account in the TikTok app, then reconnecting.
- * - `business`: the prerequisite, not a guarantee. Messaging also needs the messaging scopes granted and TikTok's regional availability.
+ * - `personal`: TikTok reported a personal account. Business Messaging needs Advanced Access (the account linked to TikTok for Business or a Business Center) or a Verified Business Account, so sends usually fail with 400 `PLATFORM_LIMITATION`. The send still goes to TikTok, which decides.
+ * - `business`: TikTok reported a Business Account. That alone does not open messaging: it also needs Advanced Access or a Verified Business Account, the messaging scopes granted and TikTok's regional availability.
  * - `unknown`: accounts connected before this was captured, or whose grant left out the account-type scope.
  *
  */
@@ -43099,7 +43099,7 @@ export type ListPostsData = {
          */
         platform?: string;
         /**
-         * Filter posts to a specific profile (24-char hex ObjectId), including drafts filed under it without platforms. Omit it, or send `all` or an empty value, to list posts across every profile.
+         * Filter posts to these profiles, drafts filed under them included. Send one profile id (24-char hex ObjectId) or up to 100 comma-separated. A profile you cannot access returns 403. Omit it, or send `all` or an empty value, for every profile.
          */
         profileId?: string;
         /**
@@ -43114,7 +43114,10 @@ export type ListPostsData = {
          * Which collection to read. `zernio` (default) returns posts authored through Zernio. `external` returns posts synced from the platform (existing/historical posts that were published outside Zernio). Combine with `accountId` and paginate via `page`/`limit` to walk the full synced history (we keep up to the last ~12 months per account).
          */
         source?: 'zernio' | 'external';
-        status?: 'draft' | 'pending_approval' | 'scheduled' | 'publishing' | 'published' | 'partial' | 'failed' | 'cancelled';
+        /**
+         * Filter posts to those in one of these statuses. Send one status or a comma-separated list of `draft`, `pending_approval`, `scheduled`, `publishing`, `published`, `partial`, `failed` and `cancelled`.
+         */
+        status?: string;
         /**
          * Comma-separated tags (at most 20). Returns only posts carrying every listed tag, matched exactly and case-sensitively against the tags set when the post was created. An empty value means no tag filter. `tag` is accepted as an alias.
          */
@@ -43661,10 +43664,13 @@ export type BulkDeletePostsData = {
          */
         filters?: {
             /**
-             * A post status, such as `draft`, `scheduled` or `failed`.
+             * A post status, such as `draft`, `scheduled` or `failed`, or a comma-separated list of them.
              */
             status?: string;
             platform?: string;
+            /**
+             * A profile id, or a comma-separated list of them.
+             */
             profileId?: string;
             /**
              * The user ID that created the posts.
