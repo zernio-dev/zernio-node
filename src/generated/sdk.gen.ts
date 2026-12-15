@@ -18461,7 +18461,7 @@ export const deleteAdSet = <ThrowOnError extends boolean = false>(options: Optio
  *
  * ### Apple Ads
  *
- * On Apple Ads `targeting` is the ad group's `ageMin`, `ageMax`, `gender`, `devices`, `customerType` and `searchMatch`, in the shape `PUT /v1/ads/ad-sets/{adSetId}` takes them (`ageMin`, `ageMax` and `gender` in `targeting`, `devices`, `customerType` and `searchMatch` in `platformSpecificData`).
+ * On Apple Ads `targeting` is the ad group's `ageMin`, `ageMax`, `gender`, `regions`, `cities`, `devices`, `customerType` and `searchMatch`, in the shape `PUT /v1/ads/ad-sets/{adSetId}` takes them (`ageMin`, `ageMax`, `gender`, `regions` and `cities` in `targeting`, the rest in `platformSpecificData`).
  *
  * `customerType` reads `custom` for a set Zernio cannot map to the campaign's app, such as the users of another app made in Apple Ads. `custom` cannot be sent back: leave `customerType` out of the update to keep it.
  *
@@ -23100,6 +23100,12 @@ export const searchAdInterests = <ThrowOnError extends boolean = false>(options:
  * `countryCode` scopes every geo search. Each result's id is Reddit's geolocation id, usable as a `regions`/`metros`/`cities`/`zips` `key` (country ids go in `countries`).
  *
  * `interest` matches Reddit's interest catalog in Zernio, with the category as `path`.
+ *
+ * ### Apple Ads
+ *
+ * Apple Ads (`appleads` connection) searches `geo` only, for the states and cities an ad group narrows its campaign's countries to. `geoType` is `region` (states and provinces) or `city`; other values return 400.
+ *
+ * `countryCode` scopes the search (the US when omitted) and `adAccountId` is required. A one-letter `q` returns no results. Each result's id is Apple's location id, usable as a `regions`/`cities` `key` on the ad group. Apple has no targetable cities in some countries, such as Brazil.
  *
  * ### Meta language
  *
