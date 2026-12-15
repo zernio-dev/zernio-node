@@ -2982,17 +2982,7 @@ export type Connection = {
     /**
      * What the user can connect from this login, while the connection is awaiting_selection: Google Business locations, the LinkedIn member and the organizations they admin, Facebook Pages, Snapchat Public Profiles, Pinterest boards, Slack and Discord channels, WhatsApp phone numbers, Google Analytics properties, Search Console sites or Campaign Manager 360 profiles.
      */
-    options: Array<{
-        id: string;
-        name: string;
-        kind: 'location' | 'member' | 'organization' | 'page' | 'profile' | 'board' | 'channel' | 'phone_number' | 'property' | 'site';
-        detail: string | null;
-        /**
-         * The picture of a Facebook Page, an Instagram account, a Snapchat Public Profile or the LinkedIn member, the logo of a LinkedIn organization, or the cover of a Pinterest board. Platform picture links can expire.
-         */
-        pictureUrl: string | null;
-        metadata: ConnectionOptionMetadata;
-    }> | null;
+    options: Array<ConnectionOption> | null;
     /**
      * Why a failed connection failed. A connection awaiting_selection carries `options_truncated` when a Facebook, Instagram, Google Business, Pinterest, Google Analytics or Slack listing stopped at the Zernio cap while the platform had more: `options` holds the first ones, and the connection can still be completed (the error is informational). A connected one can carry an error too: after a selection, `some_options_failed` names the options that were refused. After an ads login through a sign-in page (`authUrl`), `some_options_failed` names the ad accounts that could not get their own account, or the error names a step that failed after the account was saved. `some_options_failed` also names the ad accounts refused when an ads connection is used again without a login.
      */
@@ -3039,6 +3029,34 @@ export type Connection = {
          */
         openedAt: string | null;
     };
+    /**
+     * What to tell the user about an account that did connect. Only in the answer of the call that connected it, and left out when there is nothing to say.
+     */
+    warnings?: Array<ConnectionWarning>;
+    /**
+     * LINE and WeChat: what the user still has to do on the platform before messages arrive. Only in the answer that connects the account.
+     */
+    nextSteps?: Array<string>;
+    /**
+     * LINE: how the webhook of the channel was left. Only in the answer that connects the account.
+     */
+    lineWebhook?: LineWebhookSetup;
+    /**
+     * WeChat with an App ID and secret: the server configuration to paste. Only in the answer that connects the account.
+     */
+    wechatServer?: WeChatServerSetup;
+};
+
+export type ConnectionOption = {
+    id: string;
+    name: string;
+    kind: 'location' | 'member' | 'organization' | 'page' | 'profile' | 'board' | 'channel' | 'phone_number' | 'property' | 'site';
+    detail: string | null;
+    /**
+     * The picture of a Facebook Page, an Instagram account, a Snapchat Public Profile or the LinkedIn member, the logo of a LinkedIn organization, or the cover of a Pinterest board. Platform picture links can expire.
+     */
+    pictureUrl: string | null;
+    metadata: ConnectionOptionMetadata;
 };
 
 /**
@@ -3129,6 +3147,59 @@ export type ConnectionOptionMetadata = {
      * Where the WhatsApp phone number runs, such as `CLOUD_API`.
      */
     platformType?: string;
+    /**
+     * True on the WhatsApp phone number the profile already had connected when the login listed them. Picking another one replaces it.
+     */
+    connectedOnProfile?: boolean;
+};
+
+export type ConnectionWarning = {
+    /**
+     * `whatsapp_registration_failed`, `whatsapp_webhook_overridden`, `WHATSAPP_NUMBER_LIVE_ON_ANOTHER_APP`, `whatsapp_number_replaced`, `klaviyo_test_account`, `taboola_metrics_not_synced` or `whop_sales_webhook_not_registered`. More can be added.
+     */
+    code: string;
+    message: string;
+};
+
+export type LineWebhookSetup = {
+    /**
+     * The address LINE has to send events to.
+     */
+    url: string;
+    /**
+     * Whether Zernio could set that address on the channel. When false, paste it into the LINE Developers Console.
+     */
+    configured: boolean;
+    /**
+     * Whether LINE's own test of the address passed.
+     */
+    testSucceeded: boolean;
+    /**
+     * Whether webhooks are turned on in LINE Official Account Manager, which only the customer can do. Null when LINE did not say.
+     */
+    active: boolean | null;
+    /**
+     * Why the address could not be set, or why its test failed.
+     */
+    detail?: string;
+    /**
+     * The address the channel had before. It no longer receives events: LINE allows one per channel.
+     */
+    previousUrl?: string;
+};
+
+/**
+ * What to paste into Server configuration in the WeChat Official Account platform. The token and the key are secrets.
+ */
+export type WeChatServerSetup = {
+    url: string;
+    token: string;
+    encodingAESKey: string;
+    encryptionMode: 'safe';
+    /**
+     * The addresses Zernio calls WeChat from.
+     */
+    ipAllowlist: Array<string>;
 };
 
 /**
@@ -44956,10 +45027,121 @@ export type GetConnectionResponses = {
 
 export type GetConnectionResponse = GetConnectionResponses[keyof GetConnectionResponses];
 
+export type ListConnectionOptionsData = {
+    body?: never;
+    path: {
+        connectionId: string;
+    };
+    query?: {
+        /**
+         * Rows per page, 1 to 100. Defaults to 50.
+         */
+        limit?: number;
+        /**
+         * pagination.nextCursor of the previous page, sent with the same query.
+         */
+        cursor?: string;
+        /**
+         * Locations whose title matches.
+         */
+        search?: string;
+        /**
+         * A filter in Google's own syntax, such as storeCode="BCN-1", passed to Google as sent. With search too, filter is the one used.
+         */
+        filter?: string;
+    };
+    url: '/connections/{connectionId}/options';
+};
+
+export type ListConnectionOptionsErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `platform_api_error`, `platform_not_supported`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `internal_error`, `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type ListConnectionOptionsError = ListConnectionOptionsErrors[keyof ListConnectionOptionsErrors];
+
+export type ListConnectionOptionsResponses = {
+    /**
+     * Success
+     */
+    200: {
+        data: Array<ConnectionOption>;
+        pagination: {
+            /**
+             * Send it as cursor, with the same query, to read the next page; null on the last page. To go back, send again a cursor received earlier: it reads from that point. Cursors do not expire, except where the list says so (changedSince) and where a list relays a platform cursor the platform expires.
+             */
+            nextCursor: string | null;
+            hasMore: boolean;
+        };
+    };
+};
+
+export type ListConnectionOptionsResponse = ListConnectionOptionsResponses[keyof ListConnectionOptionsResponses];
+
 export type CompleteConnectionData = {
     body: {
         /**
-         * The ids of the options to connect, from `options` of the connection. One account is connected per option. Send at least one, except on a Google Business connection opened with allowNoLocation whose `options` came back empty: an empty array there connects the Google account with no location.
+         * The ids of the options to connect, from `options` of the connection, or from GET /v2/connections/{connectionId}/options on Google Business. One account is connected per option. Send at least one, except on a Google Business connection opened with allowNoLocation whose `options` came back empty: an empty array there connects the Google account with no location.
          */
         optionIds: Array<string>;
         /**

@@ -72,6 +72,7 @@ export const operations = {
   getWhatsAppSdkConfig: { method: 'GET', path: '/connections/whatsapp/sdk-config' },
   getWeChatIpAllowlist: { method: 'GET', path: '/connections/wechat/ip-allowlist' },
   getConnection: { method: 'GET', path: '/connections/{connectionId}' },
+  listConnectionOptions: { method: 'GET', path: '/connections/{connectionId}/options', cursor: 'query' },
   completeConnection: { method: 'POST', path: '/connections/{connectionId}/complete' },
   createConnectionCode: { method: 'POST', path: '/connections/{connectionId}/code' },
   listAccounts: { method: 'GET', path: '/accounts', cursor: 'query' },

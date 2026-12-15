@@ -142,6 +142,8 @@ export function createNamespaces(transport: Transport<OperationId>) {
       getWhatsAppSdkConfig: (options?: OperationInput<T.GetWhatsAppSdkConfigData>) => transport.send<T.GetWhatsAppSdkConfigResponse>('getWhatsAppSdkConfig', options),
       getWeChatIpAllowlist: (options?: OperationInput<T.GetWeChatIpAllowlistData>) => transport.send<T.GetWeChatIpAllowlistResponse>('getWeChatIpAllowlist', options),
       getConnection: (options: OperationInput<T.GetConnectionData>) => transport.send<T.GetConnectionResponse>('getConnection', options),
+      listConnectionOptions: (options: OperationInput<T.ListConnectionOptionsData>) => transport.send<T.ListConnectionOptionsResponse>('listConnectionOptions', options),
+      listConnectionOptionsAll: (options: OperationInput<T.ListConnectionOptionsData>) => transport.paginate<T.ListConnectionOptionsResponse>('listConnectionOptions', options),
       completeConnection: (options: OperationInput<T.CompleteConnectionData>) => transport.send<T.CompleteConnectionResponse>('completeConnection', options),
       createConnectionCode: (options: OperationInput<T.CreateConnectionCodeData>) => transport.send<T.CreateConnectionCodeResponse>('createConnectionCode', options),
     },
