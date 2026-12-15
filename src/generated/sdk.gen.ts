@@ -18461,7 +18461,11 @@ export const deleteAdSet = <ThrowOnError extends boolean = false>(options: Optio
  *
  * ### Apple Ads
  *
- * On Apple Ads `targeting` is the ad group's `ageMin`, `ageMax`, `gender`, `devices` and `searchMatch`, in the shape `PUT /v1/ads/ad-sets/{adSetId}` takes them (`ageMin`, `ageMax` and `gender` in `targeting`, `devices` and `searchMatch` in `platformSpecificData`). An ad group with no age bound reads 18 and 65. Its countries are the campaign's.
+ * On Apple Ads `targeting` is the ad group's `ageMin`, `ageMax`, `gender`, `devices`, `customerType` and `searchMatch`, in the shape `PUT /v1/ads/ad-sets/{adSetId}` takes them (`ageMin`, `ageMax` and `gender` in `targeting`, `devices`, `customerType` and `searchMatch` in `platformSpecificData`).
+ *
+ * `customerType` reads `custom` for a set Zernio cannot map to the campaign's app, such as the users of another app made in Apple Ads. `custom` cannot be sent back: leave `customerType` out of the update to keep it.
+ *
+ * An ad group with no age bound reads 18 and 65. Its countries are the campaign's.
  *
  */
 export const getAdSetTargeting = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<GetAdSetTargetingData, ThrowOnError>) => {

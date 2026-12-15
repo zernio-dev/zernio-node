@@ -6210,7 +6210,31 @@ export type AdAccountAdRequest = {
     };
     valueRuleSetId?: string;
     valueRulesApplied?: boolean;
-    platformSpecificData?: {};
+    /**
+     * Options for the ad account's network. Apple Ads takes the fields of the first shape; every other network takes its own fields, as its platform pages describe.
+     */
+    platformSpecificData?: {
+        /**
+         * The App Store id (adamId) of the app a new campaign promotes. Refused with existingCampaignId, whose campaign keeps its own.
+         */
+        appId?: string;
+        /**
+         * The ad group's max cost per tap, in the ad account currency. Required.
+         */
+        defaultBid?: number;
+        /**
+         * Lets Apple match the ad group to searches from the app's metadata. Off when omitted.
+         */
+        searchMatch?: boolean;
+        /**
+         * The devices the ad group shows on: IPHONE, IPAD or both.
+         */
+        devices?: Array<'IPHONE' | 'IPAD'>;
+        /**
+         * Who the ad group reaches: all (the default), new (people who never downloaded the campaign's app) or returning (people who already did).
+         */
+        customerType?: 'all' | 'new' | 'returning';
+    } | {};
     dsaBeneficiary?: string;
     dsaPayor?: string;
     brandIdentity?: {
@@ -20992,10 +21016,17 @@ export type CommentedPost = {
     accountId: string;
     accountUsername: string;
     platform: string;
+    /**
+     * With view=summary, cut to 280 characters, and then contentTruncated is true.
+     */
     content: string;
+    contentTruncated?: true;
     createdTime: string;
     permalink: string | null;
-    picture: string | null;
+    /**
+     * Absent with view=summary.
+     */
+    picture?: string | null;
     commentCount: number;
     likeCount: number;
     subreddit?: string;
@@ -21003,7 +21034,7 @@ export type CommentedPost = {
     isAd?: boolean;
     adId?: string;
     placement?: 'facebook' | 'instagram';
-    [key: string]: unknown | string | (string | null) | (string | null) | number | boolean | ('facebook' | 'instagram') | undefined;
+    [key: string]: unknown | string | true | (string | null) | (string | null) | number | boolean | ('facebook' | 'instagram') | undefined;
 };
 
 export type Comment = {
@@ -21017,6 +21048,9 @@ export type Comment = {
     platformCommentId?: string;
     message: string;
     createdTime: string;
+    /**
+     * With view=summary, only id, name, username, and isOwner when true.
+     */
     from: {
         id?: string | null;
         name?: string | null;
@@ -21027,18 +21061,24 @@ export type Comment = {
     };
     likeCount: number;
     replyCount: number;
-    platform: string;
+    /**
+     * Absent with view=summary.
+     */
+    platform?: string;
     url?: string | null;
     /**
-     * Replies the platform returned with the comment, in the same shape. Empty when the platform lists replies on their own.
+     * Replies the platform returned with the comment, in the same shape. Empty when the platform lists replies on their own. With view=summary, at most 3, each without its own replies, and absent when there are none.
      */
-    replies: Array<Comment>;
-    isHidden: boolean;
-    canReply: boolean;
-    canDelete: boolean;
-    canHide: boolean;
-    canLike: boolean;
-    isLiked: boolean;
+    replies?: Array<Comment>;
+    /**
+     * This flag and the other is and can flags are absent with view=summary when false.
+     */
+    isHidden?: boolean;
+    canReply?: boolean;
+    canDelete?: boolean;
+    canHide?: boolean;
+    canLike?: boolean;
+    isLiked?: boolean;
     /**
      * True when PATCH /comments/{commentId} can pin it: top-level comments on TikTok for Business accounts.
      */
@@ -21048,7 +21088,7 @@ export type Comment = {
      */
     isPinned?: boolean;
     /**
-     * Facebook and Instagram: whether the platform holds more replies than `replies` carries. Absent means unknown, not false.
+     * Facebook and Instagram: whether the platform holds more replies than `replies` carries. Absent means unknown, not false. With view=summary, true whenever the comment has more replies than it carries.
      */
     repliesHasMore?: boolean;
     /**
@@ -95120,7 +95160,23 @@ export type UpdateAdSetData = {
         regionalRegulationIdentities?: {
             [key: string]: number;
         };
-        platformSpecificData?: {};
+        /**
+         * Options for the ad account's network. Apple Ads takes the fields of the first shape; every other network takes its own fields, as its platform pages describe.
+         */
+        platformSpecificData?: {
+            /**
+             * Lets Apple match the ad group to searches from the app's metadata. Off when omitted.
+             */
+            searchMatch?: boolean;
+            /**
+             * The devices the ad group shows on: IPHONE, IPAD or both.
+             */
+            devices?: Array<'IPHONE' | 'IPAD'>;
+            /**
+             * Who the ad group reaches: all (the default), new (people who never downloaded the campaign's app) or returning (people who already did).
+             */
+            customerType?: 'all' | 'new' | 'returning';
+        } | {};
         smartTargeting?: {
             audience?: boolean;
             interestsBehaviors?: boolean;
@@ -126673,6 +126729,10 @@ export type ListCommentedPostsData = {
         minComments?: number;
         since?: string;
         sort?: 'created-desc' | 'created-asc' | 'comments-desc' | 'comments-asc';
+        /**
+         * summary leaves out `picture` and cuts `content` to 280 characters, as v1 did.
+         */
+        view?: 'full' | 'summary';
     };
     url: '/comments/posts';
 };
@@ -126803,6 +126863,10 @@ export type ListPostCommentsData = {
          * Lists the replies of this comment (its id or its platformCommentId), answered in parentComment.
          */
         parentCommentId?: string;
+        /**
+         * With postId. summary, as v1 answered it: no author pictures, comment url or platform, only the flags that are true, at most 3 replies per comment, and the post without its media urls. full by default.
+         */
+        view?: 'full' | 'summary';
         /**
          * Reddit only: the subreddit of the post, without r/. Needed when the account has no default subreddit, which wins when it has one.
          */

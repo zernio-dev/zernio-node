@@ -4887,7 +4887,7 @@ export type ApiKeyRateLimitError = {
 };
 
 /**
- * Apple Ads options in platformSpecificData on POST /v1/ads/campaigns: the app the campaign promotes. The ad group fields (`defaultBid`, `searchMatch`, `devices`) belong to POST /v1/ads/create.
+ * Apple Ads options in platformSpecificData on POST /v1/ads/campaigns: the app the campaign promotes. The ad group fields (`defaultBid`, `searchMatch`, `devices`, `customerType`) belong to POST /v1/ads/create.
  */
 export type AppleAdsCampaignPlatformData = {
     /**
@@ -4916,7 +4916,16 @@ export type AppleAdsPlatformData = {
      * The devices the ad group shows on.
      */
     devices?: Array<('IPHONE' | 'IPAD')>;
+    /**
+     * Who the new ad group reaches: `all` (the default), `new` (people who never downloaded the campaign's app) or `returning` (people who already did).
+     */
+    customerType?: 'all' | 'new' | 'returning';
 };
+
+/**
+ * Who the new ad group reaches: `all` (the default), `new` (people who never downloaded the campaign's app) or `returning` (people who already did).
+ */
+export type customerType = 'all' | 'new' | 'returning';
 
 /**
  * Not available yet: an AppLovin create answers 403 `platform_not_available_yet`. AppLovin options in platformSpecificData. Campaign fields apply to a new campaign; assets, languages and brandInfo to the creative set (the ad).
@@ -89422,7 +89431,7 @@ export type UpdateAdSetData = {
         valueRulesApplied?: boolean;
         /**
          * Platform-specific post-launch delivery settings. The platform is implied by the
-         * `platform` body param. Meta, TikTok (`placements` only) and Apple Ads (`searchMatch` and `devices` only); other platforms return 400. Unknown keys are rejected.
+         * `platform` body param. Meta, TikTok (`placements` only) and Apple Ads (`searchMatch`, `devices` and `customerType` only); other platforms return 400. Unknown keys are rejected.
          *
          */
         platformSpecificData?: {
@@ -89434,6 +89443,10 @@ export type UpdateAdSetData = {
              * Apple Ads only. The devices the ad group shows on.
              */
             devices?: Array<('IPHONE' | 'IPAD')>;
+            /**
+             * Apple Ads only. Who the ad group reaches: `all`, `new` (people who never downloaded the campaign's app) or `returning` (people who already did).
+             */
+            customerType?: 'all' | 'new' | 'returning';
             /**
              * TikTok only. Changes the ad group's placements with TikTok's `/adgroup/update/`.
              *
