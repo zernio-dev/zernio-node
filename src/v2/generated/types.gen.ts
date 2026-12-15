@@ -9302,7 +9302,7 @@ export type AdSetListItem = {
     createdAt: string;
     updatedAt: string;
     /**
-     * When Zernio last read the ad set from the platform. GET /v2/ad-sets/{adSetId}/live-status reads its status from the platform now, and fields on GET /v2/ad-sets/{adSetId} reads its Meta configuration.
+     * When a sync last stored a change to the ad set's fields from the platform. A sync that finds nothing new leaves it as it was, so an old value does not mean the sync stopped. Edits made through Zernio, and a sync that finds the ad set deleted, move updatedAt and not syncedAt. GET /v2/ad-sets/{adSetId}/live-status reads its status from the platform now, and fields on GET /v2/ad-sets/{adSetId} reads its Meta configuration.
      */
     syncedAt: string | null;
     /**
@@ -14378,7 +14378,7 @@ export type Campaign = {
     createdAt: string;
     updatedAt: string;
     /**
-     * When Zernio last read the campaign from the platform. GET /v2/campaigns/{campaignId}/live-status reads its status from the platform now, and fields on GET /v2/campaigns/{campaignId} reads its Meta configuration.
+     * When a sync last stored a change to the campaign's fields from the platform. A sync that finds nothing new leaves it as it was, so an old value does not mean the sync stopped. Edits made through Zernio, and a sync that finds the campaign deleted, move updatedAt and not syncedAt. GET /v2/campaigns/{campaignId}/live-status reads its status from the platform now, and fields on GET /v2/campaigns/{campaignId} reads its Meta configuration.
      */
     syncedAt: string | null;
     /**
@@ -15087,7 +15087,7 @@ export type AdSet = {
     createdAt: string;
     updatedAt: string;
     /**
-     * When Zernio last read the ad set from the platform. GET /v2/ad-sets/{adSetId}/live-status reads its status from the platform now, and fields on GET /v2/ad-sets/{adSetId} reads its Meta configuration.
+     * When a sync last stored a change to the ad set's fields from the platform. A sync that finds nothing new leaves it as it was, so an old value does not mean the sync stopped. Edits made through Zernio, and a sync that finds the ad set deleted, move updatedAt and not syncedAt. GET /v2/ad-sets/{adSetId}/live-status reads its status from the platform now, and fields on GET /v2/ad-sets/{adSetId} reads its Meta configuration.
      */
     syncedAt: string | null;
     /**
