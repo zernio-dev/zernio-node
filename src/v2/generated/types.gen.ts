@@ -64744,7 +64744,7 @@ export type ListAdAccountAdsData = {
          */
         fromDate?: string;
         /**
-         * End of the metrics window. Without fromDate, the 90 days ending here. The range is at most 366 days. With a metric sort, at most 731 days.
+         * End of the metrics window. Without fromDate, the 90 days ending here. toDate is at most 730 days after fromDate. Without toDate, fromDate can be any day, read to today.
          */
         toDate?: string;
         /**
@@ -84888,13 +84888,13 @@ export type ListAdAccountCampaignsData = {
          */
         fromDate?: string;
         /**
-         * End of the metrics window. Without fromDate, the 90 days ending here. The range is at most 366 days.
+         * End of the metrics window. Without fromDate, the 90 days ending here. toDate is at most 730 days after fromDate. Without toDate, fromDate can be any day, read to today.
          */
         toDate?: string;
         /**
-         * created sorts by when the campaign was created on the platform. spend sorts the campaigns that delivered over the window by their spend, up to rank 1,000: a cursor past that rank answers 400.
+         * created sorts by when the campaign was created on the platform. spend sorts the campaigns that delivered over the window by their spend. results and cost-per-result sort the campaigns with ads by the results of their objective over the window (conversions, leads, link clicks, reach...) and the spend per result, each platform row of a campaign ranked on its own. A campaign with no result comes first with results-asc and last with the other three.
          */
-        sort?: 'created-desc' | 'created-asc' | 'spend-desc' | 'spend-asc';
+        sort?: 'created-desc' | 'created-asc' | 'spend-desc' | 'spend-asc' | 'results-desc' | 'results-asc' | 'cost-per-result-asc' | 'cost-per-result-desc';
         /**
          * Comma-separated: adSets, ads (implies adSets), creative (the whole creative of each ad), results (uploaded results and formulas), total (the campaigns in the list in pagination.total, counted on the first page up to 10,000).
          */
@@ -86279,7 +86279,7 @@ export type GetAdMetricsResponse = GetAdMetricsResponses[keyof GetAdMetricsRespo
 export type GetCampaignMetricsData = {
     body?: never;
     path?: never;
-    query: {
+    query?: {
         /**
          * Rows per page, 1 to 100. Defaults to 50.
          */
@@ -86289,13 +86289,13 @@ export type GetCampaignMetricsData = {
          */
         cursor?: string;
         /**
-         * First day, inclusive.
+         * First day, inclusive. Without fromDate and toDate, the 90 days before today and today. Without fromDate, the 90 days ending at toDate.
          */
-        fromDate: string;
+        fromDate?: string;
         /**
-         * Last day, inclusive. The range is at most 366 days. With metrics, at most 9,200 campaign days (100 campaigns for 92 days, 25 for 366).
+         * Last day, inclusive. Defaults to today. toDate is at most 730 days after fromDate. Without toDate, fromDate can be any day, read to today. With metrics, more than 23 campaigns read at most 9,200 campaign days (100 campaigns for 92 days); 23 or fewer have no such limit.
          */
-        toDate: string;
+        toDate?: string;
         /**
          * Comma-separated platform campaign ids. Required with metrics, up to 100.
          */
@@ -86713,7 +86713,7 @@ export type GetAdSetMetricsData = {
          */
         fromDate: string;
         /**
-         * Last day, inclusive. The range is at most 366 days. At most 9,200 ad set days (100 ad sets for 92 days, 25 for 366).
+         * Last day, inclusive. toDate is at most 730 days after fromDate. More than 23 ad sets read at most 9,200 ad set days (100 ad sets for 92 days); 23 or fewer have no such limit. With campaignId, limit counts as the number of ad sets.
          */
         toDate: string;
         /**
@@ -87016,15 +87016,15 @@ export type GetAdSetMetricsResponse = GetAdSetMetricsResponses[keyof GetAdSetMet
 export type GetAdAccountMetricsData = {
     body?: never;
     path?: never;
-    query: {
+    query?: {
         /**
-         * First day, inclusive.
+         * First day, inclusive. Without fromDate and toDate, the 90 days before today and today. Without fromDate, the 90 days ending at toDate.
          */
-        fromDate: string;
+        fromDate?: string;
         /**
-         * Last day, inclusive. The range is at most 366 days.
+         * Last day, inclusive. Defaults to today. toDate is at most 730 days after fromDate. Without toDate, fromDate can be any day, read to today.
          */
-        toDate: string;
+        toDate?: string;
         /**
          * Comma-separated Zernio ad account ids, up to 100. Defaults to every ad account the key sees. With granularity=day, exactly one, or none with connectionId.
          */
@@ -95223,7 +95223,7 @@ export type GetAdSetAdResultsData = {
          */
         fromDate?: string;
         /**
-         * Last day, inclusive. Without fromDate, the 90 days ending here. The range is at most 366 days.
+         * Last day, inclusive. Without fromDate, the 90 days ending here. toDate is at most 730 days after fromDate. Without toDate, fromDate can be any day, read to today.
          */
         toDate?: string;
     };
