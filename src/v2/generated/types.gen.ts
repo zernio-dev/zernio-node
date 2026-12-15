@@ -102896,7 +102896,7 @@ export type ListAutomationRunsData = {
          */
         status?: 'live' | 'paused' | 'completed' | 'exited' | 'failed';
         /**
-         * Runs started at or after this time. Takes the values v1 took: ISO 8601 such as 2026-12-01T10:00:00Z, a date alone (midnight UTC), or a date and time without Z or an offset, read in UTC.
+         * Runs started at or after this time. ISO 8601 such as 2026-12-01T10:00:00Z, a date alone (midnight UTC), or a date and time without Z or an offset, read in UTC.
          */
         since?: string;
         /**
@@ -138394,6 +138394,14 @@ export type ListCallsData = {
          * The calls of the numbers on one profile.
          */
         profileId?: string;
+        /**
+         * The same as `profileId`, by the externalId you gave the profile. Send one of the two.
+         */
+        externalId?: string;
+        /**
+         * The calls of this account: your team's, and, on an active WhatsApp account and with inbox access, the WhatsApp calls of people outside your team. With profileId or externalId, only when the account is on that profile.
+         */
+        accountId?: string;
         channel?: 'pstn' | 'whatsapp';
         status?: 'ringing' | 'answered' | 'ended' | 'failed';
         direction?: 'inbound' | 'outbound';
@@ -138401,6 +138409,18 @@ export type ListCallsData = {
          * Calls from or to this exact number.
          */
         number?: string;
+        /**
+         * Calls whose from or to contains these digits. Every other character is ignored, and a search without a digit does not filter.
+         */
+        search?: string;
+        /**
+         * Calls started at or after this time. ISO 8601 such as 2026-12-01T10:00:00Z, a date alone (midnight UTC), or a date and time without Z or an offset, read in UTC.
+         */
+        fromDate?: string;
+        /**
+         * Calls started at or before this time. ISO 8601 such as 2026-12-01T10:00:00Z, a date alone (midnight UTC), or a date and time without Z or an offset, read in UTC.
+         */
+        toDate?: string;
     };
     url: '/calls';
 };
@@ -138430,6 +138450,12 @@ export type ListCallsErrors = {
      * Error codes: `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     */
+    404: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -139432,7 +139458,7 @@ export type GetCallErrors = {
     /**
      * Not found: the resource does not exist, or the caller cannot see it.
      *
-     * Error codes: `platform_api_error`, `resource_not_found`.
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `resource_not_found`.
      */
     404: _Error;
     /**
@@ -139511,7 +139537,7 @@ export type GetCallRecordingErrors = {
     /**
      * Not found: the resource does not exist, or the caller cannot see it.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `resource_not_found`.
+     * Error codes: `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `resource_not_found`.
      */
     404: _Error;
     /**
