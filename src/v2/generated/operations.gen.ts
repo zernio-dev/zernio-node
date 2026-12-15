@@ -1043,6 +1043,7 @@ export const operations = {
   cancelBalanceTopUp: { method: 'POST', path: '/balance/top-ups/{topupId}/cancel', idempotencyRequired: true },
   getBalanceTopUpInvoice: { method: 'GET', path: '/balance/top-ups/{topupId}/invoice' },
   getBalanceTopUpReceipt: { method: 'GET', path: '/balance/top-ups/{topupId}/receipt' },
+  downloadBalanceTopUpReceipt: { method: 'GET', path: '/balance/top-ups/{topupId}/receipt/pdf', binary: true },
   getBalanceAutoRecharge: { method: 'GET', path: '/balance/auto-recharge' },
   updateBalanceAutoRecharge: { method: 'PATCH', path: '/balance/auto-recharge', idempotencyRequired: true },
   createCreatorPortalLinkRecovery: { method: 'POST', path: '/creator-portal/link-recoveries', idempotencyRequired: true },

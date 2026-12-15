@@ -1402,6 +1402,7 @@ export function createNamespaces(transport: Transport<OperationId>) {
       cancelBalanceTopUp: (options: OperationInput<T.CancelBalanceTopUpData>) => transport.send<T.CancelBalanceTopUpResponse>('cancelBalanceTopUp', options),
       getBalanceTopUpInvoice: (options: OperationInput<T.GetBalanceTopUpInvoiceData>) => transport.send<T.GetBalanceTopUpInvoiceResponse>('getBalanceTopUpInvoice', options),
       getBalanceTopUpReceipt: (options: OperationInput<T.GetBalanceTopUpReceiptData>) => transport.send<T.GetBalanceTopUpReceiptResponse>('getBalanceTopUpReceipt', options),
+      downloadBalanceTopUpReceipt: (options: OperationInput<T.DownloadBalanceTopUpReceiptData>) => transport.send<T.DownloadBalanceTopUpReceiptResponse>('downloadBalanceTopUpReceipt', options),
       getBalanceAutoRecharge: (options?: OperationInput<T.GetBalanceAutoRechargeData>) => transport.send<T.GetBalanceAutoRechargeResponse>('getBalanceAutoRecharge', options),
       updateBalanceAutoRecharge: (options: OperationInput<T.UpdateBalanceAutoRechargeData>) => transport.send<T.UpdateBalanceAutoRechargeResponse>('updateBalanceAutoRecharge', options),
     },

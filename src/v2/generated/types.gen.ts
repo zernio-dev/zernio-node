@@ -25826,11 +25826,15 @@ export type CreatorPayable = {
         [key: string]: unknown | string;
     };
     payableCents: number;
+    /**
+     * Ids of the newest ledger entries into payable that add up to payableCents, newest first, at most 200.
+     */
+    entries: Array<string>;
     [key: string]: unknown | string | {
         id: string;
         displayName: string;
         [key: string]: unknown | string;
-    } | number;
+    } | number | Array<string>;
 };
 
 export type PayoutBatch = {
@@ -107018,6 +107022,10 @@ export type CreateDiscordEventData = {
          * A public https URL of a JPEG or PNG under 5 MB, used as the cover.
          */
         imageUrl?: string;
+        /**
+         * The cover itself, as a base64 data URI of a PNG, JPEG or GIF (data:image/png;base64,...). The whole request body may weigh up to 4,485,000 bytes (413 past it); for a larger cover, send its public URL as imageUrl. Discord checks the format and its own size limit.
+         */
+        imageDataUri?: string;
     };
     path: {
         /**
@@ -107066,6 +107074,12 @@ export type CreateDiscordEventErrors = {
      * Error codes: `account_parked`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -107303,6 +107317,10 @@ export type UpdateDiscordEventData = {
          * A public https URL of a JPEG or PNG under 5 MB, used as the cover.
          */
         imageUrl?: string;
+        /**
+         * The cover itself, as a base64 data URI of a PNG, JPEG or GIF (data:image/png;base64,...). The whole request body may weigh up to 4,485,000 bytes (413 past it); for a larger cover, send its public URL as imageUrl. Discord checks the format and its own size limit.
+         */
+        imageDataUri?: string;
     };
     path: {
         /**
@@ -107352,6 +107370,12 @@ export type UpdateDiscordEventErrors = {
      * Error codes: `account_parked`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -111223,9 +111247,13 @@ export type UpdateWhatsAppBusinessProfileData = {
          */
         vertical?: string | null;
         /**
-         * A public JPEG or PNG under 5 MB. It is downloaded and set as the profile picture.
+         * A public JPEG or PNG under 5 MB. It is downloaded and set as the profile picture. To send the image itself, send it as multipart form-data under `file`.
          */
         photoUrl?: string;
+        /**
+         * A handle from Meta's resumable upload, set as the profile picture.
+         */
+        profilePictureHandle?: string;
         /**
          * Requests a new display name. Meta reviews it; displayName.pendingName shows it until then.
          */
@@ -111286,6 +111314,12 @@ export type UpdateWhatsAppBusinessProfileErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -122546,7 +122580,7 @@ export type UploadRcsAssetData = {
     body: {
         kind: 'logo' | 'banner';
         /**
-         * A public JPEG or PNG up to 5 MB. It is cropped and compressed to the carrier rules.
+         * A public JPEG or PNG up to 5 MB. It is cropped and compressed to the carrier rules. To send the image itself, send it as multipart form-data under `file`.
          */
         imageUrl: string;
     };
@@ -122580,6 +122614,12 @@ export type UploadRcsAssetErrors = {
      * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -150075,6 +150115,91 @@ export type GetBalanceTopUpReceiptResponses = {
 };
 
 export type GetBalanceTopUpReceiptResponse = GetBalanceTopUpReceiptResponses[keyof GetBalanceTopUpReceiptResponses];
+
+export type DownloadBalanceTopUpReceiptData = {
+    body?: never;
+    path: {
+        topupId: string;
+    };
+    query?: never;
+    url: '/balance/top-ups/{topupId}/receipt/pdf';
+};
+
+export type DownloadBalanceTopUpReceiptErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `missing_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `feature_not_available`, `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `platform_api_error`, `resource_not_found`, `user_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `invalid_resource_state`, `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type DownloadBalanceTopUpReceiptError = DownloadBalanceTopUpReceiptErrors[keyof DownloadBalanceTopUpReceiptErrors];
+
+export type DownloadBalanceTopUpReceiptResponses = {
+    /**
+     * Success
+     */
+    200: Blob | File;
+};
+
+export type DownloadBalanceTopUpReceiptResponse = DownloadBalanceTopUpReceiptResponses[keyof DownloadBalanceTopUpReceiptResponses];
 
 export type GetBalanceAutoRechargeData = {
     body?: never;
