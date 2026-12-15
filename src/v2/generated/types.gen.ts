@@ -137908,6 +137908,82 @@ export type CreateContactOptOutResponses = {
 
 export type CreateContactOptOutResponse = CreateContactOptOutResponses[keyof CreateContactOptOutResponses];
 
+export type ExportContactOptOutsData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * At most this many recipients, in the order of GET /contacts/opt-outs.
+         */
+        limit?: number;
+    };
+    url: '/contacts/opt-outs/export';
+};
+
+export type ExportContactOptOutsErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type ExportContactOptOutsError = ExportContactOptOutsErrors[keyof ExportContactOptOutsErrors];
+
+export type ExportContactOptOutsResponses = {
+    /**
+     * Success
+     */
+    200: Blob | File;
+};
+
+export type ExportContactOptOutsResponse = ExportContactOptOutsResponses[keyof ExportContactOptOutsResponses];
+
 export type DeleteContactData = {
     body?: never;
     path: {
@@ -153932,6 +154008,130 @@ export type CreateLogExportResponses = {
 };
 
 export type CreateLogExportResponse = CreateLogExportResponses[keyof CreateLogExportResponses];
+
+export type ExportLogsData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * One or more of publishing, connections, messaging, workflow_event, api_request, post, connection, token_refresh, message, broadcast_message, sequence_message, comment_automation, comma separated. Defaults to every type.
+         */
+        type?: string;
+        /**
+         * One or more statuses, comma separated.
+         */
+        status?: string;
+        /**
+         * One or more statuses to leave out; ignored when status is set, comma separated.
+         */
+        excludeStatus?: string;
+        /**
+         * One or more platforms, comma separated.
+         */
+        platform?: string;
+        /**
+         * One or more platforms to leave out; ignored when platform is set, comma separated.
+         */
+        excludePlatform?: string;
+        /**
+         * Logs of the last this many days.
+         */
+        days?: number;
+        /**
+         * Logs at or after this instant, inside days.
+         */
+        fromDate?: string;
+        /**
+         * Logs at or before this instant.
+         */
+        toDate?: string;
+        /**
+         * A route with its id segments as `{id}`, e.g. `GET /v1/inbox/conversations/{id}/messages`.
+         */
+        route?: string;
+        errorMessage?: string;
+        accountId?: string;
+        statusCode?: number;
+        apiKeyId?: string;
+        /**
+         * Only this profile's logs. Required for a key limited to several profiles; a key limited to one profile reads that one.
+         */
+        profileId?: string;
+        search?: string;
+        includeReadReceipts?: boolean;
+    };
+    url: '/logs/export';
+};
+
+export type ExportLogsErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `platform_api_error`, `profile_not_found`.
+     */
+    404: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type ExportLogsError = ExportLogsErrors[keyof ExportLogsErrors];
+
+export type ExportLogsResponses = {
+    /**
+     * Success
+     */
+    200: Blob | File;
+};
+
+export type ExportLogsResponse = ExportLogsResponses[keyof ExportLogsResponses];
 
 export type GetLogExportLinkData = {
     body?: never;

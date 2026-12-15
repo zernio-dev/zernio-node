@@ -1246,6 +1246,7 @@ export function createNamespaces(transport: Transport<OperationId>) {
       listContactOptOutsAll: (options?: OperationInput<T.ListContactOptOutsData>) => transport.paginate<T.ListContactOptOutsResponse>('listContactOptOuts', options),
       createContactOptOut: (options: OperationInput<T.CreateContactOptOutData>) => transport.send<T.CreateContactOptOutResponse>('createContactOptOut', options),
       deleteContactOptOut: (options: OperationInput<T.DeleteContactOptOutData>) => transport.send<T.DeleteContactOptOutResponse>('deleteContactOptOut', options),
+      exportContactOptOuts: (options?: OperationInput<T.ExportContactOptOutsData>) => transport.send<T.ExportContactOptOutsResponse>('exportContactOptOuts', options),
       getContact: (options: OperationInput<T.GetContactData>) => transport.send<T.GetContactResponse>('getContact', options),
       updateContact: (options: OperationInput<T.UpdateContactData>) => transport.send<T.UpdateContactResponse>('updateContact', options),
       deleteContact: (options: OperationInput<T.DeleteContactData>) => transport.send<T.DeleteContactResponse>('deleteContact', options),
@@ -1446,6 +1447,7 @@ export function createNamespaces(transport: Transport<OperationId>) {
       listPostLogs: (options: OperationInput<T.ListPostLogsData>) => transport.send<T.ListPostLogsResponse>('listPostLogs', options),
       listPostLogsAll: (options: OperationInput<T.ListPostLogsData>) => transport.paginate<T.ListPostLogsResponse>('listPostLogs', options),
       createLogExport: (options: OperationInput<T.CreateLogExportData>) => transport.send<T.CreateLogExportResponse>('createLogExport', options),
+      exportLogs: (options?: OperationInput<T.ExportLogsData>) => transport.send<T.ExportLogsResponse>('exportLogs', options),
       getLogExportLink: (options: OperationInput<T.GetLogExportLinkData>) => transport.send<T.GetLogExportLinkResponse>('getLogExportLink', options),
     },
     auth: {
