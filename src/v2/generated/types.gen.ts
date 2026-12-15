@@ -9182,7 +9182,7 @@ export type AdSetListItem = {
     createdAt: string;
     updatedAt: string;
     /**
-     * When Zernio last read the ad set from the platform. The live configuration is POST /v2/metrics/platform-queries/meta-ads with the ad set as objectId.
+     * When Zernio last read the ad set from the platform. GET /v2/ad-sets/{adSetId}/live-status reads its status from the platform now, and fields on GET /v2/ad-sets/{adSetId} reads its Meta configuration.
      */
     syncedAt: string | null;
     /**
