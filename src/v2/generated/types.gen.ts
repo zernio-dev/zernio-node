@@ -104,6 +104,10 @@ export type AccountConnectedWebhook = {
      * True when the account was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/accounts/{accountId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type AccountDisconnectedWebhook = {
@@ -165,6 +169,10 @@ export type AccountDisconnectedWebhook = {
      * True when the account was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/accounts/{accountId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type AccountRestrictedWebhook = {
@@ -207,6 +215,10 @@ export type AccountRestrictedWebhook = {
      * True when the account was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/accounts/{accountId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type AccountRecoveredWebhook = {
@@ -240,6 +252,10 @@ export type AccountRecoveredWebhook = {
      * True when the account was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/accounts/{accountId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type AccountRateLimitedWebhook = {
@@ -277,6 +293,10 @@ export type AccountRateLimitedWebhook = {
      * True when the account was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/accounts/{accountId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type AccountPermissionsChangedWebhook = {
@@ -304,6 +324,10 @@ export type AccountPermissionsChangedWebhook = {
      * True when the account was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/accounts/{accountId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type AccountPrivacyRequestWebhook = {
@@ -346,6 +370,10 @@ export type AccountPrivacyRequestWebhook = {
      * True when the account was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/accounts/{accountId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type AccountAdsInitialSyncCompletedWebhook = {
@@ -394,6 +422,10 @@ export type AccountAdsInitialSyncCompletedWebhook = {
      * True when the account was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/accounts/{accountId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type AccountAdsSyncFailedWebhook = {
@@ -431,6 +463,10 @@ export type AccountAdsSyncFailedWebhook = {
      * True when the account was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/accounts/{accountId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type AccountAdsSyncRecoveredWebhook = {
@@ -463,6 +499,10 @@ export type AccountAdsSyncRecoveredWebhook = {
      * True when the account was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/accounts/{accountId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type AnalyticsSyncedWebhook = {
@@ -488,6 +528,10 @@ export type AnalyticsSyncedWebhook = {
      * True when the account_sync was too large to send: `data.object` holds only `id`, `type` and `accountId`, and this object has no GET; read metrics from `GET /v2/metrics/accounts` or `GET /v2/metrics/posts`.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type AccountSync = {
@@ -530,6 +574,10 @@ export type ExternalPostCreatedWebhook = {
      * True when the external_post was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/accounts/{accountId}/external-posts` lists it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type ExternalPostUpdatedWebhook = {
@@ -559,6 +607,10 @@ export type ExternalPostUpdatedWebhook = {
      * True when the external_post was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/accounts/{accountId}/external-posts` lists it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type ExternalPostDeletedWebhook = {
@@ -589,6 +641,10 @@ export type ExternalPostDeletedWebhook = {
      * True when the external_post was too large to send: `data.object` holds only `id` and `type`, and the deleted post has no GET.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type PostTrackingCompletedWebhook = {
@@ -637,6 +693,10 @@ export type PostTrackingCompletedWebhook = {
      * True when the external_post was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/accounts/{accountId}/external-posts` lists it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type PostAuthenticityChangedWebhook = {
@@ -675,6 +735,10 @@ export type PostAuthenticityChangedWebhook = {
      * True when the external_post was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/accounts/{accountId}/external-posts` lists it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type FileCreatedWebhook = {
@@ -700,6 +764,10 @@ export type FileCreatedWebhook = {
      * True when the file was too large to send: `data.object` holds only `id`, `type` and `accountId`, and `GET /v2/files/{fileId}` (with `accountId`) returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type FileUpdatedWebhook = {
@@ -725,6 +793,10 @@ export type FileUpdatedWebhook = {
      * True when the file was too large to send: `data.object` holds only `id`, `type` and `accountId`, and `GET /v2/files/{fileId}` (with `accountId`) returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type FileDeletedWebhook = {
@@ -749,6 +821,10 @@ export type FileDeletedWebhook = {
      * True when the file was too large to send: `data.object` holds only `id` and `type`, and the deleted file has no GET.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type FilePickedWebhook = {
@@ -775,6 +851,10 @@ export type FilePickedWebhook = {
      * True when the file_pick was too large to send: `data.object` holds only `id`, `type` and `accountId`, and `GET /v2/files/{fileId}` (with `accountId`) returns each file in `data.fileIds`.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type FilePick = {
@@ -813,6 +893,10 @@ export type CalendarEventCreatedWebhook = {
      * True when the calendar_event was too large to send: `data.object` holds only `id`, `type`, `accountId` and `calendarId`, and `GET /v2/calendars/events/{eventId}` (with `accountId`) returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type CalendarEventUpdatedWebhook = {
@@ -839,6 +923,10 @@ export type CalendarEventUpdatedWebhook = {
      * True when the calendar_event was too large to send: `data.object` holds only `id`, `type`, `accountId` and `calendarId`, and `GET /v2/calendars/events/{eventId}` (with `accountId`) returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type CalendarEventDeletedWebhook = {
@@ -871,6 +959,10 @@ export type CalendarEventDeletedWebhook = {
      * True when the calendar_event was too large to send: `data.object` holds only `id` and `type`, and the deleted event has no GET.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type EmailSentWebhook = {
@@ -945,6 +1037,10 @@ export type EmailSentWebhook = {
      * True when the email_message was too large to send: `data.object` holds only `id`, `type` and `accountId`, and `GET /v2/email/messages/{messageId}` (with `accountId`) returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type EmailUpdatedWebhook = {
@@ -997,6 +1093,10 @@ export type EmailUpdatedWebhook = {
      * True when the email_message was too large to send: `data.object` holds only `id`, `type` and `accountId`, and `GET /v2/email/messages/{messageId}` (with `accountId`) returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type EmailDeletedWebhook = {
@@ -1022,6 +1122,10 @@ export type EmailDeletedWebhook = {
      * True when the email_message was too large to send: `data.object` holds only `id` and `type`, and the deleted message has no GET.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type EmailSendFailedWebhook = {
@@ -1047,6 +1151,10 @@ export type EmailSendFailedWebhook = {
      * True when the scheduled_email was too large to send: `data.object` holds only `id`, `type` and `accountId`, and `GET /v2/email/scheduled-messages/{scheduleId}` (with `accountId`) returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type EmailOpenedWebhook = {
@@ -1072,6 +1180,10 @@ export type EmailOpenedWebhook = {
      * True when the email_tracking was too large to send: `data.object` holds only `id`, `type` and `accountId`, and `GET /v2/email/tracking/{trackingId}` (with `accountId`) returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type EmailLinkClickedWebhook = {
@@ -1108,6 +1220,10 @@ export type EmailLinkClickedWebhook = {
      * True when the email_tracking was too large to send: `data.object` holds only `id`, `type` and `accountId`, and `GET /v2/email/tracking/{trackingId}` (with `accountId`) returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type EmailThreadRepliedWebhook = {
@@ -1151,6 +1267,10 @@ export type EmailThreadRepliedWebhook = {
      * True when the email_tracking was too large to send: `data.object` holds only `id`, `type` and `accountId`, and `GET /v2/email/tracking/{trackingId}` (with `accountId`) returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type EmailBouncedWebhook = {
@@ -1228,6 +1348,10 @@ export type EmailBouncedWebhook = {
      * True when the email_message was too large to send: `data.object` holds only `id`, `type` and `accountId`, and `GET /v2/email/messages/{messageId}` (with `accountId`) returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type WhatsAppAccountStatusUpdatedWebhook = {
@@ -1267,6 +1391,10 @@ export type WhatsAppAccountStatusUpdatedWebhook = {
      * True when the account was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/accounts/{accountId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type WhatsAppAccountQualityUpdatedWebhook = {
@@ -1303,6 +1431,10 @@ export type WhatsAppAccountQualityUpdatedWebhook = {
      * True when the account was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/accounts/{accountId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type WhatsAppAccountHealthUpdatedWebhook = {
@@ -1361,6 +1493,10 @@ export type WhatsAppAccountHealthUpdatedWebhook = {
      * True when the account was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/accounts/{accountId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type WhatsAppAccountAlertReceivedWebhook = {
@@ -1393,6 +1529,10 @@ export type WhatsAppAccountAlertReceivedWebhook = {
      * True when the account was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/accounts/{accountId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type WhatsAppAccountNameStatusUpdatedWebhook = {
@@ -1426,6 +1566,10 @@ export type WhatsAppAccountNameStatusUpdatedWebhook = {
      * True when the account was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/accounts/{accountId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type WhatsAppContactIdentityChangedWebhook = {
@@ -1453,6 +1597,10 @@ export type WhatsAppContactIdentityChangedWebhook = {
      * True when the whatsapp_contact_identity_change was too large to send: `data.object` holds only `id`, `type`, `accountId`, `contactId` and `conversationId`, and this object has no GET.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type WhatsAppContactIdentityChange = {
@@ -7449,6 +7597,10 @@ export type AdChangeStagedWebhook = {
      * True when the ad_change was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/ads/changes/{changeId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type AdChangeSummary = {
@@ -7543,6 +7695,10 @@ export type AdChangeConfirmedWebhook = {
      * True when the ad_change was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/ads/changes/{changeId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type AdChangeFailedWebhook = {
@@ -7567,6 +7723,10 @@ export type AdChangeFailedWebhook = {
      * True when the ad_change was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/ads/changes/{changeId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type CampaignCreatedWebhook = {
@@ -7595,6 +7755,10 @@ export type CampaignCreatedWebhook = {
      * True when the campaign was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/campaigns/{campaignId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type CampaignUpdatedWebhook = {
@@ -7627,6 +7791,10 @@ export type CampaignUpdatedWebhook = {
      * True when the campaign was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/campaigns/{campaignId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type CampaignStatusChangedWebhook = {
@@ -7659,6 +7827,10 @@ export type CampaignStatusChangedWebhook = {
      * True when the campaign was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/campaigns/{campaignId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type CampaignBudgetDepletedWebhook = {
@@ -7689,6 +7861,10 @@ export type CampaignBudgetDepletedWebhook = {
      * True when the campaign was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/campaigns/{campaignId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type AdSetCreatedWebhook = {
@@ -7717,6 +7893,10 @@ export type AdSetCreatedWebhook = {
      * True when the ad_set was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/ad-sets/{adSetId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type AdSetUpdatedWebhook = {
@@ -7749,6 +7929,10 @@ export type AdSetUpdatedWebhook = {
      * True when the ad_set was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/ad-sets/{adSetId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type AdCreatedWebhook = {
@@ -7777,6 +7961,10 @@ export type AdCreatedWebhook = {
      * True when the ad was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/ads/{adId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type AdUpdatedWebhook = {
@@ -7809,6 +7997,10 @@ export type AdUpdatedWebhook = {
      * True when the ad was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/ads/{adId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type AdReviewApprovedWebhook = {
@@ -7846,6 +8038,10 @@ export type AdReviewApprovedWebhook = {
      * True when the ad was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/ads/{adId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type AdReviewRejectedWebhook = {
@@ -7883,6 +8079,10 @@ export type AdReviewRejectedWebhook = {
      * True when the ad was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/ads/{adId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type AdDeliveryIssueWebhook = {
@@ -7916,6 +8116,10 @@ export type AdDeliveryIssueWebhook = {
      * True when the ad was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/ads/{adId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type AdStatusChangedWebhook = {
@@ -7947,6 +8151,10 @@ export type AdStatusChangedWebhook = {
      * True when the ad_status_change was too large to send: `data.object` holds only `id`, `type`, `platformAdAccountId`, `platformId` and `adId`, and this object has no GET (for a stored ad, `GET /v2/ads/{adId}` returns the ad).
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type AdStatusChange = {
@@ -8004,6 +8212,10 @@ export type AdAccountStatusChangedWebhook = {
      * True when the ad_account was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/ad-accounts/{adAccountId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type AdVideoProcessedWebhook = {
@@ -8033,6 +8245,10 @@ export type AdVideoProcessedWebhook = {
      * True when the ad_video was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/ad-accounts/{adAccountId}/videos/{videoId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type LeadReceivedWebhook = {
@@ -8059,6 +8275,10 @@ export type LeadReceivedWebhook = {
      * True when the lead was too large to send: `data.object` holds only `id`, `type`, `accountId` and `formId`, and `GET /v2/leads` (filtered by `accountId`, and by `formId` when it is set) lists it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type ManagedAdsApplicationSubmittedWebhook = {
@@ -8083,6 +8303,10 @@ export type ManagedAdsApplicationSubmittedWebhook = {
      * True when the managed_business was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/ads/managed-businesses/{enrollmentId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type ManagedAdsApplicationNeedsInfoWebhook = {
@@ -8111,6 +8335,10 @@ export type ManagedAdsApplicationNeedsInfoWebhook = {
      * True when the managed_business was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/ads/managed-businesses/{enrollmentId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type ManagedAdsApplicationApprovedWebhook = {
@@ -8135,6 +8363,10 @@ export type ManagedAdsApplicationApprovedWebhook = {
      * True when the managed_business was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/ads/managed-businesses/{enrollmentId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type ManagedAdsApplicationRejectedWebhook = {
@@ -8159,6 +8391,10 @@ export type ManagedAdsApplicationRejectedWebhook = {
      * True when the managed_business was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/ads/managed-businesses/{enrollmentId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type ManagedAdsAccountOpenedWebhook = {
@@ -8183,6 +8419,10 @@ export type ManagedAdsAccountOpenedWebhook = {
      * True when the managed_ad_account was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/ads/managed-ad-accounts/{managedAdAccountId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type ManagedAdsAccountReadyWebhook = {
@@ -8207,6 +8447,10 @@ export type ManagedAdsAccountReadyWebhook = {
      * True when the managed_ad_account was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/ads/managed-ad-accounts/{managedAdAccountId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type ManagedAdsAccountPausedWebhook = {
@@ -8239,6 +8483,10 @@ export type ManagedAdsAccountPausedWebhook = {
      * True when the managed_ad_account was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/ads/managed-ad-accounts/{managedAdAccountId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type ManagedAdsAccountResumedWebhook = {
@@ -8267,6 +8515,10 @@ export type ManagedAdsAccountResumedWebhook = {
      * True when the managed_ad_account was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/ads/managed-ad-accounts/{managedAdAccountId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type ManagedAdsVerificationActionNeededWebhook = {
@@ -8310,6 +8562,10 @@ export type ManagedAdsVerificationActionNeededWebhook = {
      * True when the managed_ad_account was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/ads/managed-ad-accounts/{managedAdAccountId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type ManagedAdsVerificationVerifiedWebhook = {
@@ -8353,6 +8609,10 @@ export type ManagedAdsVerificationVerifiedWebhook = {
      * True when the managed_ad_account was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/ads/managed-ad-accounts/{managedAdAccountId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type ManagedAdsAdReviewWebhook = {
@@ -8395,6 +8655,10 @@ export type ManagedAdsAdReviewWebhook = {
      * True when the ad was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/ads/{adId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type Schema0 = {
@@ -16564,6 +16828,10 @@ export type AutomationRunCompletedWebhook = {
      * True when the automation_run was too large to send: `data.object` holds only `id`, `type` and `automationId`, and `GET /v2/automations/{automationId}/runs/{runId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 /**
@@ -16982,6 +17250,10 @@ export type AutomationRunExitedWebhook = {
      * True when the automation_run was too large to send: `data.object` holds only `id`, `type` and `automationId`, and `GET /v2/automations/{automationId}/runs/{runId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type AutomationRunFailedWebhook = {
@@ -17007,6 +17279,10 @@ export type AutomationRunFailedWebhook = {
      * True when the automation_run was too large to send: `data.object` holds only `id`, `type` and `automationId`, and `GET /v2/automations/{automationId}/runs/{runId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type AutomationRunClickedWebhook = {
@@ -17032,6 +17308,10 @@ export type AutomationRunClickedWebhook = {
      * True when the automation_run was too large to send: `data.object` holds only `id`, `type` and `automationId`, and `GET /v2/automations/{automationId}/runs/{runId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type SequenceEnrolledWebhook = {
@@ -17057,6 +17337,10 @@ export type SequenceEnrolledWebhook = {
      * True when the automation_run was too large to send: `data.object` holds only `id`, `type` and `automationId`, and `GET /v2/automations/{automationId}/runs/{runId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type SequenceExitedWebhook = {
@@ -17086,6 +17370,10 @@ export type SequenceExitedWebhook = {
      * True when the automation_run was too large to send: `data.object` holds only `id`, `type` and `automationId`, and `GET /v2/automations/{automationId}/runs/{runId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type WorkflowRunStartedWebhook = {
@@ -17115,6 +17403,10 @@ export type WorkflowRunStartedWebhook = {
      * True when the automation_run was too large to send: `data.object` holds only `id`, `type` and `automationId`, and `GET /v2/automations/{automationId}/runs/{runId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type WorkflowRunCompletedWebhook = {
@@ -17144,6 +17436,10 @@ export type WorkflowRunCompletedWebhook = {
      * True when the automation_run was too large to send: `data.object` holds only `id`, `type` and `automationId`, and `GET /v2/automations/{automationId}/runs/{runId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type WorkflowRunFailedWebhook = {
@@ -17173,6 +17469,10 @@ export type WorkflowRunFailedWebhook = {
      * True when the automation_run was too large to send: `data.object` holds only `id`, `type` and `automationId`, and `GET /v2/automations/{automationId}/runs/{runId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type AutomationAlertOpenedWebhook = {
@@ -17202,6 +17502,10 @@ export type AutomationAlertOpenedWebhook = {
      * True when the automation_alert was too large to send: `data.object` holds only `id`, `type` and `automationId`, and `GET /v2/automations/alerts` (filtered by `automationId`) lists it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type AutomationAlertEscalatedWebhook = {
@@ -17231,6 +17535,10 @@ export type AutomationAlertEscalatedWebhook = {
      * True when the automation_alert was too large to send: `data.object` holds only `id`, `type` and `automationId`, and `GET /v2/automations/alerts` (filtered by `automationId`) lists it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type AutomationAlertResolvedWebhook = {
@@ -17260,6 +17568,10 @@ export type AutomationAlertResolvedWebhook = {
      * True when the automation_alert was too large to send: `data.object` holds only `id`, `type` and `automationId`, and `GET /v2/automations/alerts` (filtered by `automationId`) lists it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type AdRuleTriggeredWebhook = {
@@ -17287,6 +17599,10 @@ export type AdRuleTriggeredWebhook = {
      * True when the ad_rule_trigger was too large to send: `data.object` holds only `id`, `type`, `automationId`, `accountId` and `platformAdAccountId`, and `GET /v2/automations/{automationId}/runs/{runId}` (with `id` as `runId`) returns the check and its actions.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type AdRuleTrigger = {
@@ -18985,6 +19301,10 @@ export type BlogArticlePublishedWebhook = {
      * True when the blog_article was too large to send: `data.object` holds only `id`, `type` and `blogId`, and `GET /v2/blogs/{blogId}/articles/{articleId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type AnnouncedBlogArticle = {
@@ -19043,6 +19363,10 @@ export type BlogArticleFailedWebhook = {
      * True when the blog_article was too large to send: `data.object` holds only `id`, `type` and `blogId`, and `GET /v2/blogs/{blogId}/articles/{articleId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type Blog = {
@@ -19194,6 +19518,10 @@ export type WhatsAppTemplateStatusUpdatedWebhook = {
      * True when the whatsapp_template was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/channels/whatsapp/{accountId}/templates/{templateId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type WhatsAppTemplateCategoryUpdatedWebhook = {
@@ -19232,6 +19560,10 @@ export type WhatsAppTemplateCategoryUpdatedWebhook = {
      * True when the whatsapp_template was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/channels/whatsapp/{accountId}/templates/{templateId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type WhatsAppAutomaticEventWebhook = {
@@ -19259,6 +19591,10 @@ export type WhatsAppAutomaticEventWebhook = {
      * True when the whatsapp_automatic_event was too large to send: `data.object` holds only `id`, `type`, `accountId`, `conversationId` and `messageId`, and this object has no GET.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type WhatsAppAutomaticEvent = {
@@ -19320,6 +19656,10 @@ export type SmsRegistrationActionRequiredWebhook = {
      * True when the sms_registration was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/channels/sms/registrations/{registrationId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type SmsRegistrationStatusUpdatedWebhook = {
@@ -19352,6 +19692,10 @@ export type SmsRegistrationStatusUpdatedWebhook = {
      * True when the sms_registration was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/channels/sms/registrations/{registrationId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type RcsAgentStatusUpdatedWebhook = {
@@ -19384,6 +19728,10 @@ export type RcsAgentStatusUpdatedWebhook = {
      * True when the rcs_agent was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/channels/rcs/agents/{agentId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type BrandedCallingIdentityActionRequiredWebhook = {
@@ -19413,6 +19761,10 @@ export type BrandedCallingIdentityActionRequiredWebhook = {
      * True when the branded_calling_identity was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/branded-calling/identities/{identityId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type BrandedCallingIdentityStatusUpdatedWebhook = {
@@ -19445,6 +19797,10 @@ export type BrandedCallingIdentityStatusUpdatedWebhook = {
      * True when the branded_calling_identity was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/branded-calling/identities/{identityId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type BrandedCallingNumberStatusUpdatedWebhook = {
@@ -19478,6 +19834,10 @@ export type BrandedCallingNumberStatusUpdatedWebhook = {
      * True when the branded_calling_identity was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/branded-calling/identities/{identityId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type PhoneNumberStockAvailableWebhook = {
@@ -19513,6 +19873,10 @@ export type PhoneNumberStockAvailableWebhook = {
      * True when the stock_watch was too large to send: `data.object` holds only `id` and `type`, and a fired watch is deleted and has no GET.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type WhatsappNumberKycSubmittedWebhook = {
@@ -19541,6 +19905,10 @@ export type WhatsappNumberKycSubmittedWebhook = {
      * True when the phone_number was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/phone-numbers/{phoneNumberId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 /**
@@ -19576,6 +19944,10 @@ export type WhatsappNumberActivatedWebhook = {
      * True when the phone_number was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/phone-numbers/{phoneNumberId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type WhatsappNumberDeclinedWebhook = {
@@ -19608,6 +19980,10 @@ export type WhatsappNumberDeclinedWebhook = {
      * True when the phone_number was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/phone-numbers/{phoneNumberId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type WhatsappNumberActionRequiredWebhook = {
@@ -19655,6 +20031,10 @@ export type WhatsappNumberActionRequiredWebhook = {
      * True when the phone_number was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/phone-numbers/{phoneNumberId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type WhatsappNumberVerificationRequiredWebhook = {
@@ -19687,6 +20067,10 @@ export type WhatsappNumberVerificationRequiredWebhook = {
      * True when the phone_number was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/phone-numbers/{phoneNumberId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type WhatsappNumberSuspendedWebhook = {
@@ -19719,6 +20103,10 @@ export type WhatsappNumberSuspendedWebhook = {
      * True when the phone_number was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/phone-numbers/{phoneNumberId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type WhatsappNumberReactivatedWebhook = {
@@ -19747,6 +20135,10 @@ export type WhatsappNumberReactivatedWebhook = {
      * True when the phone_number was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/phone-numbers/{phoneNumberId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type WhatsappNumberReleasedWebhook = {
@@ -19779,6 +20171,10 @@ export type WhatsappNumberReleasedWebhook = {
      * True when the phone_number was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/phone-numbers/{phoneNumberId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 /**
@@ -20859,6 +21255,10 @@ export type CommentReceivedWebhook = {
      * True when the comment was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/comments` lists it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type ReviewNewWebhook = {
@@ -20883,6 +21283,10 @@ export type ReviewNewWebhook = {
      * True when the review was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/reviews/{reviewId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type ReviewUpdatedWebhook = {
@@ -20907,6 +21311,10 @@ export type ReviewUpdatedWebhook = {
      * True when the review was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/reviews/{reviewId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type ReviewRestoredWebhook = {
@@ -20931,6 +21339,10 @@ export type ReviewRestoredWebhook = {
      * True when the review was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/reviews/{reviewId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type ReviewDeletedWebhook = {
@@ -20959,6 +21371,10 @@ export type ReviewDeletedWebhook = {
      * True when the review was too large to send: `data.object` holds only `id` and `type`, and the deleted review has no GET.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type DeletedReview = {
@@ -21006,6 +21422,10 @@ export type MentionReceivedWebhook = {
      * True when the mention was too large to send: `data.object` holds only `id`, `type` and `accountId`, and `GET /v2/mentions` (filtered by `accountId`) lists it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type CommentedPost = {
@@ -21351,6 +21771,10 @@ export type CommerceProductCreatedWebhook = {
      * True when the product was too large to send: `data.object` holds only `id`, `type` and `accountId`, and `GET /v2/stores/{accountId}/products/{productId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type CommerceProductEvent = {
@@ -21400,6 +21824,10 @@ export type CommerceProductUpdatedWebhook = {
      * True when the product was too large to send: `data.object` holds only `id`, `type` and `accountId`, and `GET /v2/stores/{accountId}/products/{productId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type CommerceProductDeletedWebhook = {
@@ -21425,6 +21853,10 @@ export type CommerceProductDeletedWebhook = {
      * True when the product was too large to send: `data.object` holds only `id`, `type` and `accountId`, and the deleted product has no GET.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type CommerceOrderCreatedWebhook = {
@@ -21450,6 +21882,10 @@ export type CommerceOrderCreatedWebhook = {
      * True when the order was too large to send: `data.object` holds only `id`, `type` and `accountId`, and `GET /v2/stores/{accountId}/orders/{orderId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type CommerceOrderEvent = {
@@ -21495,6 +21931,10 @@ export type CommerceOrderUpdatedWebhook = {
      * True when the order was too large to send: `data.object` holds only `id`, `type` and `accountId`, and `GET /v2/stores/{accountId}/orders/{orderId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type CommerceOrderRefundedWebhook = {
@@ -21520,6 +21960,10 @@ export type CommerceOrderRefundedWebhook = {
      * True when the order was too large to send: `data.object` holds only `id`, `type` and `accountId`, and `GET /v2/stores/{accountId}/orders/{orderId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type Store = {
@@ -22323,6 +22767,10 @@ export type CallReceivedWebhook = {
      * True when the call was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/calls/{callId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type CallEndedWebhook = {
@@ -22347,6 +22795,10 @@ export type CallEndedWebhook = {
      * True when the call was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/calls/{callId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type CallFailedWebhook = {
@@ -22378,6 +22830,10 @@ export type CallFailedWebhook = {
      * True when the call was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/calls/{callId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type CallTranscriptSegmentWebhook = {
@@ -22407,6 +22863,10 @@ export type CallTranscriptSegmentWebhook = {
      * True when the call was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/calls/{callId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type CallRecordingReadyWebhook = {
@@ -22438,6 +22898,10 @@ export type CallRecordingReadyWebhook = {
      * True when the call was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/calls/{callId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type CallPermissionRequestWebhook = {
@@ -22464,6 +22928,10 @@ export type CallPermissionRequestWebhook = {
      * True when the call_permission_reply was too large to send: `data.object` holds only `id`, `type`, `accountId` and `from`, and this object has no GET; `GET /v2/calls/permissions` reads the live permission state.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type CallPermissionReply = {
@@ -22513,6 +22981,10 @@ export type ContactUpdatedWebhook = {
      * True when the contact was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/contacts/{contactId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type ContactDeletedWebhook = {
@@ -22541,6 +23013,10 @@ export type ContactDeletedWebhook = {
      * True when the contact was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/contacts/{contactId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type ContactTagAddedWebhook = {
@@ -22570,6 +23046,10 @@ export type ContactTagAddedWebhook = {
      * True when the contact was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/contacts/{contactId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type ContactTagRemovedWebhook = {
@@ -22599,6 +23079,10 @@ export type ContactTagRemovedWebhook = {
      * True when the contact was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/contacts/{contactId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type ContactFieldChangedWebhook = {
@@ -22639,6 +23123,10 @@ export type ContactFieldChangedWebhook = {
      * True when the contact was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/contacts/{contactId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type ListedContact = {
@@ -23380,6 +23868,10 @@ export type MessageReceivedWebhook = {
      * True when the message was too large to send: `data.object` holds only `id`, `type`, `conversationId` and `accountId`, and `GET /v2/conversations/{conversationId}/messages` returns it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type MessageEventConversation = {
@@ -23523,6 +24015,10 @@ export type MessageSentWebhook = {
      * True when the message was too large to send: `data.object` holds only `id`, `type`, `conversationId` and `accountId`, and `GET /v2/conversations/{conversationId}/messages` returns it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type MessageDeliveredWebhook = {
@@ -23562,6 +24058,10 @@ export type MessageDeliveredWebhook = {
      * True when the message was too large to send: `data.object` holds only `id`, `type`, `conversationId` and `accountId`, and `GET /v2/conversations/{conversationId}/messages` returns it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type MessageReadWebhook = {
@@ -23601,6 +24101,10 @@ export type MessageReadWebhook = {
      * True when the message was too large to send: `data.object` holds only `id`, `type`, `conversationId` and `accountId`, and `GET /v2/conversations/{conversationId}/messages` returns it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type MessagePlayedWebhook = {
@@ -23641,6 +24145,10 @@ export type MessagePlayedWebhook = {
      * True when the message was too large to send: `data.object` holds only `id`, `type`, `conversationId` and `accountId`, and `GET /v2/conversations/{conversationId}/messages` returns it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type MessageHeldWebhook = {
@@ -23673,6 +24181,10 @@ export type MessageHeldWebhook = {
      * True when the message was too large to send: `data.object` holds only `id`, `type`, `conversationId` and `accountId`, and `GET /v2/conversations/{conversationId}/messages` returns it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type MessageFailedWebhook = {
@@ -23712,6 +24224,10 @@ export type MessageFailedWebhook = {
      * True when the message was too large to send: `data.object` holds only `id`, `type`, `conversationId` and `accountId`, and `GET /v2/conversations/{conversationId}/messages` returns it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type MessageEditedWebhook = {
@@ -23743,6 +24259,10 @@ export type MessageEditedWebhook = {
      * True when the message was too large to send: `data.object` holds only `id`, `type`, `conversationId` and `accountId`, and `GET /v2/conversations/{conversationId}/messages` returns it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type MessageDeletedWebhook = {
@@ -23774,6 +24294,10 @@ export type MessageDeletedWebhook = {
      * True when the message was too large to send: `data.object` holds only `id`, `type`, `conversationId` and `accountId`, and `GET /v2/conversations/{conversationId}/messages` returns it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type ConversationStartedWebhook = {
@@ -23798,6 +24322,10 @@ export type ConversationStartedWebhook = {
      * True when the conversation was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/conversations/{conversationId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type ConversationControlChangedWebhook = {
@@ -23828,6 +24356,10 @@ export type ConversationControlChangedWebhook = {
      * True when the conversation was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/conversations/{conversationId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type ReactionReceivedWebhook = {
@@ -23855,6 +24387,10 @@ export type ReactionReceivedWebhook = {
      * True when the reaction was too large to send: `data.object` holds only `id`, `type`, `messageId`, `conversationId` and `accountId`, and this object has no GET; read the message from `GET /v2/conversations/{conversationId}/messages`.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type Reaction = {
@@ -23905,6 +24441,10 @@ export type ReferralReceivedWebhook = {
      * True when the conversation was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/conversations/{conversationId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type ConversationReferredWebhook = {
@@ -23936,6 +24476,10 @@ export type ConversationReferredWebhook = {
      * True when the conversation was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/conversations/{conversationId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 /**
@@ -24412,6 +24956,10 @@ export type CreatorCampaignBudgetExhaustedWebhook = {
      * True when the creator_campaign was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/creator-campaigns/{campaignId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type CreatorCampaignClosedWebhook = {
@@ -24436,6 +24984,10 @@ export type CreatorCampaignClosedWebhook = {
      * True when the creator_campaign was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/creator-campaigns/{campaignId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type CampaignParticipantJoinedWebhook = {
@@ -24461,6 +25013,10 @@ export type CampaignParticipantJoinedWebhook = {
      * True when the campaign_participant was too large to send: `data.object` holds only `id`, `type` and `campaignId`, and `GET /v2/creator-campaigns/{campaignId}/participants/{participantId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type CampaignParticipantPendingWebhook = {
@@ -24486,6 +25042,10 @@ export type CampaignParticipantPendingWebhook = {
      * True when the campaign_participant was too large to send: `data.object` holds only `id`, `type` and `campaignId`, and `GET /v2/creator-campaigns/{campaignId}/participants/{participantId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type CampaignParticipantApprovedWebhook = {
@@ -24511,6 +25071,10 @@ export type CampaignParticipantApprovedWebhook = {
      * True when the campaign_participant was too large to send: `data.object` holds only `id`, `type` and `campaignId`, and `GET /v2/creator-campaigns/{campaignId}/participants/{participantId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type CampaignParticipantDeniedWebhook = {
@@ -24536,6 +25100,10 @@ export type CampaignParticipantDeniedWebhook = {
      * True when the campaign_participant was too large to send: `data.object` holds only `id`, `type` and `campaignId`, and `GET /v2/creator-campaigns/{campaignId}/participants/{participantId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type CampaignParticipantSuspendedWebhook = {
@@ -24561,6 +25129,10 @@ export type CampaignParticipantSuspendedWebhook = {
      * True when the campaign_participant was too large to send: `data.object` holds only `id`, `type` and `campaignId`, and `GET /v2/creator-campaigns/{campaignId}/participants/{participantId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type CampaignParticipantRemovedWebhook = {
@@ -24590,6 +25162,10 @@ export type CampaignParticipantRemovedWebhook = {
      * True when the campaign_participant was too large to send: `data.object` holds only `id`, `type` and `campaignId`, and `GET /v2/creator-campaigns/{campaignId}/participants/{participantId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type CampaignSubmissionReceivedWebhook = {
@@ -24615,6 +25191,10 @@ export type CampaignSubmissionReceivedWebhook = {
      * True when the campaign_submission was too large to send: `data.object` holds only `id`, `type` and `campaignId`, and `GET /v2/creator-campaigns/{campaignId}/submissions/{submissionId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type CampaignSubmissionFlaggedWebhook = {
@@ -24640,6 +25220,10 @@ export type CampaignSubmissionFlaggedWebhook = {
      * True when the campaign_submission was too large to send: `data.object` holds only `id`, `type` and `campaignId`, and `GET /v2/creator-campaigns/{campaignId}/submissions/{submissionId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type CampaignSubmissionPendingReviewWebhook = {
@@ -24665,6 +25249,10 @@ export type CampaignSubmissionPendingReviewWebhook = {
      * True when the campaign_submission was too large to send: `data.object` holds only `id`, `type` and `campaignId`, and `GET /v2/creator-campaigns/{campaignId}/submissions/{submissionId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type CampaignSubmissionApprovedWebhook = {
@@ -24690,6 +25278,10 @@ export type CampaignSubmissionApprovedWebhook = {
      * True when the campaign_submission was too large to send: `data.object` holds only `id`, `type` and `campaignId`, and `GET /v2/creator-campaigns/{campaignId}/submissions/{submissionId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type CampaignSubmissionRejectedWebhook = {
@@ -24715,6 +25307,10 @@ export type CampaignSubmissionRejectedWebhook = {
      * True when the campaign_submission was too large to send: `data.object` holds only `id`, `type` and `campaignId`, and `GET /v2/creator-campaigns/{campaignId}/submissions/{submissionId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type CampaignDraftSubmittedWebhook = {
@@ -24740,6 +25336,10 @@ export type CampaignDraftSubmittedWebhook = {
      * True when the campaign_draft was too large to send: `data.object` holds only `id`, `type` and `campaignId`, and `GET /v2/creator-campaigns/{campaignId}/drafts/{draftId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type CampaignDraftApprovedWebhook = {
@@ -24765,6 +25365,10 @@ export type CampaignDraftApprovedWebhook = {
      * True when the campaign_draft was too large to send: `data.object` holds only `id`, `type` and `campaignId`, and `GET /v2/creator-campaigns/{campaignId}/drafts/{draftId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type CampaignDraftRevisionRequestedWebhook = {
@@ -24790,6 +25394,10 @@ export type CampaignDraftRevisionRequestedWebhook = {
      * True when the campaign_draft was too large to send: `data.object` holds only `id`, `type` and `campaignId`, and `GET /v2/creator-campaigns/{campaignId}/drafts/{draftId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type CampaignDraftRejectedWebhook = {
@@ -24815,6 +25423,10 @@ export type CampaignDraftRejectedWebhook = {
      * True when the campaign_draft was too large to send: `data.object` holds only `id`, `type` and `campaignId`, and `GET /v2/creator-campaigns/{campaignId}/drafts/{draftId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type CampaignPayoutPayableWebhook = {
@@ -24846,6 +25458,10 @@ export type CampaignPayoutPayableWebhook = {
      * True when the campaign_participant was too large to send: `data.object` holds only `id`, `type` and `campaignId`, and `GET /v2/creator-campaigns/{campaignId}/participants/{participantId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type CampaignPayoutSettledWebhook = {
@@ -24904,6 +25520,10 @@ export type CampaignPayoutSettledWebhook = {
      * True when the campaign_participant was too large to send: `data.object` holds only `id`, `type` and `campaignId`, and `GET /v2/creator-campaigns/{campaignId}/participants/{participantId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type CampaignPayoutFailedWebhook = {
@@ -24943,6 +25563,10 @@ export type CampaignPayoutFailedWebhook = {
      * True when the campaign_participant was too large to send: `data.object` holds only `id`, `type` and `campaignId`, and `GET /v2/creator-campaigns/{campaignId}/participants/{participantId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type CampaignSampleRequestedWebhook = {
@@ -24968,6 +25592,10 @@ export type CampaignSampleRequestedWebhook = {
      * True when the campaign_sample was too large to send: `data.object` holds only `id`, `type` and `campaignId`, and `GET /v2/creator-campaigns/{campaignId}/samples/{sampleId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type CampaignSampleApprovedWebhook = {
@@ -24993,6 +25621,10 @@ export type CampaignSampleApprovedWebhook = {
      * True when the campaign_sample was too large to send: `data.object` holds only `id`, `type` and `campaignId`, and `GET /v2/creator-campaigns/{campaignId}/samples/{sampleId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type CampaignSampleShippedWebhook = {
@@ -25018,6 +25650,10 @@ export type CampaignSampleShippedWebhook = {
      * True when the campaign_sample was too large to send: `data.object` holds only `id`, `type` and `campaignId`, and `GET /v2/creator-campaigns/{campaignId}/samples/{sampleId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type CampaignSampleDeclinedWebhook = {
@@ -25043,6 +25679,10 @@ export type CampaignSampleDeclinedWebhook = {
      * True when the campaign_sample was too large to send: `data.object` holds only `id`, `type` and `campaignId`, and `GET /v2/creator-campaigns/{campaignId}/samples/{sampleId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type BalanceChargedWebhook = {
@@ -25084,6 +25724,10 @@ export type BalanceChargedWebhook = {
      * True when the balance_top_up was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/balance/top-ups` lists it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type BalanceLowWebhook = {
@@ -25112,6 +25756,10 @@ export type BalanceLowWebhook = {
      * True when the balance_alert was too large to send: `data.object` holds only `id` and `type`, and this object has no GET; `GET /v2/balance` returns the current balance.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type BalanceAlert = {
@@ -25159,6 +25807,10 @@ export type BalanceEmptyWebhook = {
      * True when the balance_alert was too large to send: `data.object` holds only `id` and `type`, and this object has no GET; `GET /v2/balance` returns the current balance.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type CreatorCampaign = {
@@ -26448,6 +27100,10 @@ export type VerificationApprovedWebhook = {
      * True when the verification was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/verifications/{verificationId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type VerificationFailedWebhook = {
@@ -26472,6 +27128,10 @@ export type VerificationFailedWebhook = {
      * True when the verification was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/verifications/{verificationId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type SupportRunCompletedWebhook = {
@@ -26496,6 +27156,10 @@ export type SupportRunCompletedWebhook = {
      * True when the support_run was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/support/runs/{runId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type SupportRunFailedWebhook = {
@@ -26520,6 +27184,10 @@ export type SupportRunFailedWebhook = {
      * True when the support_run was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/support/runs/{runId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type BillingPublishingBlockedWebhook = {
@@ -26548,6 +27216,10 @@ export type BillingPublishingBlockedWebhook = {
      * True when the publishing_suspension was too large to send: `data.object` holds only `id` and `type`, and this object has no GET; `GET /v2/billing` returns the billing snapshot.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type PublishingSuspension = {
@@ -26599,6 +27271,10 @@ export type BillingPublishingUnblockedWebhook = {
      * True when the publishing_suspension was too large to send: `data.object` holds only `id` and `type`, and this object has no GET; `GET /v2/billing` returns the billing snapshot.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type ApiChangelogPublishedWebhook = {
@@ -26623,6 +27299,10 @@ export type ApiChangelogPublishedWebhook = {
      * True when the api_changelog_entry was too large to send: `data.object` holds only `id` and `type`, and GET https://zernio.com/api/v1/changelog (public, no API key) lists the whole entry under the same id, newest first.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type ApiChangelogEntry = {
@@ -26735,6 +27415,10 @@ export type NotificationSentWebhook = {
      * True when the notification was too large to send: `data.object` holds only `id`, `type`, `category`, `subject` and `url`, and a notification has no GET.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type Notification = {
@@ -26860,6 +27544,9 @@ export type WebhookCredentials = {
 
 export type WebhookTest = {
     webhookId: string;
+    /**
+     * The event delivered: the one asked for when it has a sample, `webhook.test` otherwise.
+     */
     event: string;
     delivered: boolean;
 };
@@ -26875,7 +27562,7 @@ export type TeamWebhookDelivery = {
     attemptNumber: number;
     responseTimeMs: number | null;
     /**
-     * True when the stored payload carries `test: true`, as the sample events of POST /webhooks/{webhookId}/tests do on a webhook that gets v1 payloads. A `webhook.test` event does not carry it.
+     * True when the stored payload carries `test: true`, as the sample events of POST /webhooks/{webhookId}/tests do. A `webhook.test` event does not carry it.
      */
     test: boolean;
     createdAt: string;
@@ -30075,6 +30762,10 @@ export type PostScheduledWebhook = {
      * True when the post was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/posts/{postId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type PostPublishedWebhook = {
@@ -30099,6 +30790,10 @@ export type PostPublishedWebhook = {
      * True when the post was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/posts/{postId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type PostFailedWebhook = {
@@ -30123,6 +30818,10 @@ export type PostFailedWebhook = {
      * True when the post was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/posts/{postId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type PostPartialWebhook = {
@@ -30147,6 +30846,10 @@ export type PostPartialWebhook = {
      * True when the post was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/posts/{postId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type PostCancelledWebhook = {
@@ -30171,6 +30874,10 @@ export type PostCancelledWebhook = {
      * True when the post was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/posts/{postId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type PostPendingApprovalWebhook = {
@@ -30195,6 +30902,10 @@ export type PostPendingApprovalWebhook = {
      * True when the post was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/posts/{postId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type PostRecycledWebhook = {
@@ -30219,6 +30930,10 @@ export type PostRecycledWebhook = {
      * True when the post was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/posts/{postId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type PostPlatformPublishedWebhook = {
@@ -30243,6 +30958,10 @@ export type PostPlatformPublishedWebhook = {
      * True when the post was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/posts/{postId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type PostPlatformFailedWebhook = {
@@ -30267,6 +30986,10 @@ export type PostPlatformFailedWebhook = {
      * True when the post was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/posts/{postId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type PostPlatformDeletedWebhook = {
@@ -30291,6 +31014,10 @@ export type PostPlatformDeletedWebhook = {
      * True when the post was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/posts/{postId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type PostTiktokUrlResolvedWebhook = {
@@ -30315,6 +31042,10 @@ export type PostTiktokUrlResolvedWebhook = {
      * True when the post was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/posts/{postId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type JobSucceededWebhook = {
@@ -30339,6 +31070,10 @@ export type JobSucceededWebhook = {
      * True when the job was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/jobs/{jobId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type FinishedJob = FinishedExternalPostsSyncJob | FinishedMediaPreparationJob | FinishedBroadcastRecipientImportJob | FinishedContactImportJob | FinishedCustomFieldDeleteJob | FinishedSequenceEnrollmentJob | FinishedAccountDisconnectJob | FinishedAccountProfileMoveJob | FinishedProfileDeleteJob | FinishedPostEditJob | FinishedPostUnpublishJob | FinishedQueueDeleteJob | FinishedQueueDeleteAllJob | FinishedAdCopyJob | FinishedAdSetCopyJob | FinishedCampaignCopyJob | FinishedCampaignStatusChangeJob | FinishedAdChangeConfirmationsJob | FinishedAdsSyncJob | FinishedPostBulkUploadJob | FinishedPostBulkDeleteJob | FinishedQueueReshuffleJob | FinishedYouTubeVideoEditJob | FinishedProductStateChangeJob | FinishedProductTagsChangeJob | FinishedCollectionProductsChangeJob | FinishedOrderEditJob | FinishedOrderCancelJob | FinishedMetricReportJob | FinishedAdCreateJob | FinishedAdBoostJob | FinishedAdMessagingJob | FinishedAdVideoUploadJob | FinishedCreatorAdsLaunchJob | FinishedTeamMemberRemovalJob | FinishedSupportRunJob | FinishedConversionAuditScanJob | FinishedAutomationApprovalJob | FinishedMentionsSyncJob | FinishedConversionsSendJob | FinishedNegativeKeywordsWriteJob | FinishedWonDealsBackfillJob | FinishedPostBulkValidationJob | FinishedManagedAdAccountStopDeliveryJob | FinishedManagedAdReviewRecheckJob | FinishedCommentAutomationRewindJob | FinishedLogExportJob;
@@ -32506,6 +33241,10 @@ export type JobFailedWebhook = {
      * True when the job was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/jobs/{jobId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type Post = {
@@ -35110,6 +35849,10 @@ export type TrackingSiteReadyWebhook = {
      * True when the tracking_site was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/tracking/sites/{siteId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type TrackingSiteStatusChangedWebhook = {
@@ -35138,6 +35881,10 @@ export type TrackingSiteStatusChangedWebhook = {
      * True when the tracking_site was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/tracking/sites/{siteId}` returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type ConversionReceivedWebhook = {
@@ -35175,6 +35922,10 @@ export type ConversionReceivedWebhook = {
      * True when the tracking_event was too large to send: `data.object` holds only `id`, `type` and `profileId`, and `GET /v2/tracking/events/{eventId}` (with `profileId`) returns all of it.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type ConversionDeliveryFailedWebhook = {
@@ -35240,6 +35991,10 @@ export type ConversionDeliveryFailedWebhook = {
      * True when the conversion_delivery was too large to send: `data.object` holds only `id` and `type`, and this object has no GET; `GET /v2/tracking/events/{eventId}` (with `profileId`) lists the deliveries of the event.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type ConversionDelivery = {
@@ -35306,6 +36061,10 @@ export type ConversionDeliveredWebhook = {
      * True when the conversion_delivery was too large to send: `data.object` holds only `id` and `type`, and this object has no GET; `GET /v2/tracking/events/{eventId}` (with `profileId`) lists the deliveries of the event.
      */
     dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
 };
 
 export type TrackingEvent = {
@@ -142880,11 +143639,16 @@ export type DeleteConversationData = {
     body?: never;
     path: {
         /**
-         * Our conversation id, or the conversation's platformConversationId (on Instagram and Facebook, the person's platform-scoped id). A platformConversationId that matches conversations on more than one of your accounts answers 400.
+         * Our conversation id, or the conversation's platformConversationId (on Instagram and Facebook, the person's platform-scoped id). A platformConversationId that matches conversations on more than one of your accounts answers 400 unless accountId names the account.
          */
         conversationId: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * The account the conversation is on. It only narrows: a platformConversationId resolves to that account's conversation with that platformConversationId, or else to the one that had it as an earlier id (400 when two did), and our conversation id of a conversation on another account answers 404 conversation_not_found. An account outside your key answers 404 account_not_found.
+         */
+        accountId?: string;
+    };
     url: '/conversations/{conversationId}';
 };
 
@@ -142968,11 +143732,16 @@ export type GetConversationData = {
     body?: never;
     path: {
         /**
-         * Our conversation id, or the conversation's platformConversationId (on Instagram and Facebook, the person's platform-scoped id). A platformConversationId that matches conversations on more than one of your accounts answers 400.
+         * Our conversation id, or the conversation's platformConversationId (on Instagram and Facebook, the person's platform-scoped id). A platformConversationId that matches conversations on more than one of your accounts answers 400 unless accountId names the account.
          */
         conversationId: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * The account the conversation is on. It only narrows: a platformConversationId resolves to that account's conversation with that platformConversationId, or else to the one that had it as an earlier id (400 when two did), and our conversation id of a conversation on another account answers 404 conversation_not_found. An account outside your key answers 404 account_not_found.
+         */
+        accountId?: string;
+    };
     url: '/conversations/{conversationId}';
 };
 
@@ -143061,11 +143830,16 @@ export type UpdateConversationData = {
     };
     path: {
         /**
-         * Our conversation id, or the conversation's platformConversationId (on Instagram and Facebook, the person's platform-scoped id). A platformConversationId that matches conversations on more than one of your accounts answers 400.
+         * Our conversation id, or the conversation's platformConversationId (on Instagram and Facebook, the person's platform-scoped id). A platformConversationId that matches conversations on more than one of your accounts answers 400 unless accountId names the account.
          */
         conversationId: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * The account the conversation is on. It only narrows: a platformConversationId resolves to that account's conversation with that platformConversationId, or else to the one that had it as an earlier id (400 when two did), and our conversation id of a conversation on another account answers 404 conversation_not_found. An account outside your key answers 404 account_not_found.
+         */
+        accountId?: string;
+    };
     url: '/conversations/{conversationId}';
 };
 
@@ -143167,11 +143941,16 @@ export type GetMessengerContactData = {
     body?: never;
     path: {
         /**
-         * Our conversation id, or the conversation's platformConversationId (on Instagram and Facebook, the person's platform-scoped id). A platformConversationId that matches conversations on more than one of your accounts answers 400.
+         * Our conversation id, or the conversation's platformConversationId (on Instagram and Facebook, the person's platform-scoped id). A platformConversationId that matches conversations on more than one of your accounts answers 400 unless accountId names the account.
          */
         conversationId: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * The account the conversation is on. It only narrows: a platformConversationId resolves to that account's conversation with that platformConversationId, or else to the one that had it as an earlier id (400 when two did), and our conversation id of a conversation on another account answers 404 conversation_not_found. An account outside your key answers 404 account_not_found.
+         */
+        accountId?: string;
+    };
     url: '/conversations/{conversationId}/messenger-contact';
 };
 
@@ -143267,7 +144046,7 @@ export type ListConversationMessagesData = {
     body?: never;
     path: {
         /**
-         * Our conversation id, or the conversation's platformConversationId (on Instagram and Facebook, the person's platform-scoped id). A platformConversationId that matches conversations on more than one of your accounts answers 400.
+         * Our conversation id, or the conversation's platformConversationId (on Instagram and Facebook, the person's platform-scoped id). A platformConversationId that matches conversations on more than one of your accounts answers 400 unless accountId names the account.
          */
         conversationId: string;
     };
@@ -143280,6 +144059,10 @@ export type ListConversationMessagesData = {
          * pagination.nextCursor of the previous page, sent with the same query.
          */
         cursor?: string;
+        /**
+         * The account the conversation is on. It only narrows: a platformConversationId resolves to that account's conversation with that platformConversationId, or else to the one that had it as an earlier id (400 when two did), and our conversation id of a conversation on another account answers 404 conversation_not_found. An account outside your key answers 404 account_not_found.
+         */
+        accountId?: string;
         /**
          * By the time the platform sent the message, oldest first by default as in a chat. sent-desc pages newest first. A Facebook thread read live from the platform always pages newest first: sortApplied says so.
          */
@@ -143317,13 +144100,13 @@ export type ListConversationMessagesErrors = {
     /**
      * Not found: the resource does not exist, or the caller cannot see it.
      *
-     * Error codes: `conversation_not_found`, `platform_api_error`.
+     * Error codes: `account_not_found`, `conversation_not_found`, `platform_api_error`.
      */
     404: _Error;
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     409: _Error;
     /**
@@ -143386,11 +144169,16 @@ export type CreateConversationReadData = {
     body?: never;
     path: {
         /**
-         * Our conversation id, or the conversation's platformConversationId (on Instagram and Facebook, the person's platform-scoped id). A platformConversationId that matches conversations on more than one of your accounts answers 400.
+         * Our conversation id, or the conversation's platformConversationId (on Instagram and Facebook, the person's platform-scoped id). A platformConversationId that matches conversations on more than one of your accounts answers 400 unless accountId names the account.
          */
         conversationId: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * The account the conversation is on. It only narrows: a platformConversationId resolves to that account's conversation with that platformConversationId, or else to the one that had it as an earlier id (400 when two did), and our conversation id of a conversation on another account answers 404 conversation_not_found. An account outside your key answers 404 account_not_found.
+         */
+        accountId?: string;
+    };
     url: '/conversations/{conversationId}/reads';
 };
 
@@ -143422,13 +144210,13 @@ export type CreateConversationReadErrors = {
     /**
      * Not found: the resource does not exist, or the caller cannot see it.
      *
-     * Error codes: `conversation_not_found`, `platform_api_error`.
+     * Error codes: `account_not_found`, `conversation_not_found`, `platform_api_error`.
      */
     404: _Error;
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `ads_connection_required`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -143480,11 +144268,16 @@ export type CreateTypingIndicatorData = {
     body?: never;
     path: {
         /**
-         * Our conversation id, or the conversation's platformConversationId (on Instagram and Facebook, the person's platform-scoped id). A platformConversationId that matches conversations on more than one of your accounts answers 400.
+         * Our conversation id, or the conversation's platformConversationId (on Instagram and Facebook, the person's platform-scoped id). A platformConversationId that matches conversations on more than one of your accounts answers 400 unless accountId names the account.
          */
         conversationId: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * The account the conversation is on. It only narrows: a platformConversationId resolves to that account's conversation with that platformConversationId, or else to the one that had it as an earlier id (400 when two did), and our conversation id of a conversation on another account answers 404 conversation_not_found. An account outside your key answers 404 account_not_found.
+         */
+        accountId?: string;
+    };
     url: '/conversations/{conversationId}/typing-indicators';
 };
 
@@ -143579,11 +144372,16 @@ export type CreateThreadControlChangeData = {
     };
     path: {
         /**
-         * Our conversation id, or the conversation's platformConversationId (on Instagram and Facebook, the person's platform-scoped id). A platformConversationId that matches conversations on more than one of your accounts answers 400.
+         * Our conversation id, or the conversation's platformConversationId (on Instagram and Facebook, the person's platform-scoped id). A platformConversationId that matches conversations on more than one of your accounts answers 400 unless accountId names the account.
          */
         conversationId: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * The account the conversation is on. It only narrows: a platformConversationId resolves to that account's conversation with that platformConversationId, or else to the one that had it as an earlier id (400 when two did), and our conversation id of a conversation on another account answers 404 conversation_not_found. An account outside your key answers 404 account_not_found.
+         */
+        accountId?: string;
+    };
     url: '/conversations/{conversationId}/thread-control';
 };
 
@@ -143673,7 +144471,7 @@ export type DeleteMessageData = {
     body?: never;
     path: {
         /**
-         * Our conversation id, or the conversation's platformConversationId (on Instagram and Facebook, the person's platform-scoped id). A platformConversationId that matches conversations on more than one of your accounts answers 400.
+         * Our conversation id, or the conversation's platformConversationId (on Instagram and Facebook, the person's platform-scoped id). A platformConversationId that matches conversations on more than one of your accounts answers 400 unless accountId names the account.
          */
         conversationId: string;
         /**
@@ -143681,7 +144479,12 @@ export type DeleteMessageData = {
          */
         messageId: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * The account the conversation is on. It only narrows: a platformConversationId resolves to that account's conversation with that platformConversationId, or else to the one that had it as an earlier id (400 when two did), and our conversation id of a conversation on another account answers 404 conversation_not_found. An account outside your key answers 404 account_not_found.
+         */
+        accountId?: string;
+    };
     url: '/conversations/{conversationId}/messages/{messageId}';
 };
 
@@ -143781,7 +144584,7 @@ export type UpdateMessageData = {
     };
     path: {
         /**
-         * Our conversation id, or the conversation's platformConversationId (on Instagram and Facebook, the person's platform-scoped id). A platformConversationId that matches conversations on more than one of your accounts answers 400.
+         * Our conversation id, or the conversation's platformConversationId (on Instagram and Facebook, the person's platform-scoped id). A platformConversationId that matches conversations on more than one of your accounts answers 400 unless accountId names the account.
          */
         conversationId: string;
         /**
@@ -143789,7 +144592,12 @@ export type UpdateMessageData = {
          */
         messageId: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * The account the conversation is on. It only narrows: a platformConversationId resolves to that account's conversation with that platformConversationId, or else to the one that had it as an earlier id (400 when two did), and our conversation id of a conversation on another account answers 404 conversation_not_found. An account outside your key answers 404 account_not_found.
+         */
+        accountId?: string;
+    };
     url: '/conversations/{conversationId}/messages/{messageId}';
 };
 
@@ -143879,7 +144687,7 @@ export type DeleteMessageReactionData = {
     body?: never;
     path: {
         /**
-         * Our conversation id, or the conversation's platformConversationId (on Instagram and Facebook, the person's platform-scoped id). A platformConversationId that matches conversations on more than one of your accounts answers 400.
+         * Our conversation id, or the conversation's platformConversationId (on Instagram and Facebook, the person's platform-scoped id). A platformConversationId that matches conversations on more than one of your accounts answers 400 unless accountId names the account.
          */
         conversationId: string;
         /**
@@ -143887,7 +144695,12 @@ export type DeleteMessageReactionData = {
          */
         messageId: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * The account the conversation is on. It only narrows: a platformConversationId resolves to that account's conversation with that platformConversationId, or else to the one that had it as an earlier id (400 when two did), and our conversation id of a conversation on another account answers 404 conversation_not_found. An account outside your key answers 404 account_not_found.
+         */
+        accountId?: string;
+    };
     url: '/conversations/{conversationId}/messages/{messageId}/reactions';
 };
 
@@ -143976,7 +144789,7 @@ export type CreateMessageReactionData = {
     };
     path: {
         /**
-         * Our conversation id, or the conversation's platformConversationId (on Instagram and Facebook, the person's platform-scoped id). A platformConversationId that matches conversations on more than one of your accounts answers 400.
+         * Our conversation id, or the conversation's platformConversationId (on Instagram and Facebook, the person's platform-scoped id). A platformConversationId that matches conversations on more than one of your accounts answers 400 unless accountId names the account.
          */
         conversationId: string;
         /**
@@ -143984,7 +144797,12 @@ export type CreateMessageReactionData = {
          */
         messageId: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * The account the conversation is on. It only narrows: a platformConversationId resolves to that account's conversation with that platformConversationId, or else to the one that had it as an earlier id (400 when two did), and our conversation id of a conversation on another account answers 404 conversation_not_found. An account outside your key answers 404 account_not_found.
+         */
+        accountId?: string;
+    };
     url: '/conversations/{conversationId}/messages/{messageId}/reactions';
 };
 
@@ -144068,7 +144886,7 @@ export type GetMessageAttachmentData = {
     body?: never;
     path: {
         /**
-         * Our conversation id, or the conversation's platformConversationId (on Instagram and Facebook, the person's platform-scoped id). A platformConversationId that matches conversations on more than one of your accounts answers 400.
+         * Our conversation id, or the conversation's platformConversationId (on Instagram and Facebook, the person's platform-scoped id). A platformConversationId that matches conversations on more than one of your accounts answers 400 unless accountId names the account.
          */
         conversationId: string;
         /**
@@ -144080,7 +144898,12 @@ export type GetMessageAttachmentData = {
          */
         index: number;
     };
-    query?: never;
+    query?: {
+        /**
+         * The account the conversation is on. It only narrows: a platformConversationId resolves to that account's conversation with that platformConversationId, or else to the one that had it as an earlier id (400 when two did), and our conversation id of a conversation on another account answers 404 conversation_not_found. An account outside your key answers 404 account_not_found.
+         */
+        accountId?: string;
+    };
     url: '/conversations/{conversationId}/messages/{messageId}/attachments/{index}';
 };
 
@@ -144164,11 +144987,16 @@ export type ListConversationLabelsData = {
     body?: never;
     path: {
         /**
-         * Our conversation id, or the conversation's platformConversationId (on Instagram and Facebook, the person's platform-scoped id). A platformConversationId that matches conversations on more than one of your accounts answers 400.
+         * Our conversation id, or the conversation's platformConversationId (on Instagram and Facebook, the person's platform-scoped id). A platformConversationId that matches conversations on more than one of your accounts answers 400 unless accountId names the account.
          */
         conversationId: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * The account the conversation is on. It only narrows: a platformConversationId resolves to that account's conversation with that platformConversationId, or else to the one that had it as an earlier id (400 when two did), and our conversation id of a conversation on another account answers 404 conversation_not_found. An account outside your key answers 404 account_not_found.
+         */
+        accountId?: string;
+    };
     url: '/conversations/{conversationId}/labels';
 };
 
@@ -144271,11 +145099,16 @@ export type CreateConversationLabelData = {
     };
     path: {
         /**
-         * Our conversation id, or the conversation's platformConversationId (on Instagram and Facebook, the person's platform-scoped id). A platformConversationId that matches conversations on more than one of your accounts answers 400.
+         * Our conversation id, or the conversation's platformConversationId (on Instagram and Facebook, the person's platform-scoped id). A platformConversationId that matches conversations on more than one of your accounts answers 400 unless accountId names the account.
          */
         conversationId: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * The account the conversation is on. It only narrows: a platformConversationId resolves to that account's conversation with that platformConversationId, or else to the one that had it as an earlier id (400 when two did), and our conversation id of a conversation on another account answers 404 conversation_not_found. An account outside your key answers 404 account_not_found.
+         */
+        accountId?: string;
+    };
     url: '/conversations/{conversationId}/labels';
 };
 
@@ -144371,7 +145204,7 @@ export type DeleteConversationLabelData = {
     body?: never;
     path: {
         /**
-         * Our conversation id, or the conversation's platformConversationId (on Instagram and Facebook, the person's platform-scoped id). A platformConversationId that matches conversations on more than one of your accounts answers 400.
+         * Our conversation id, or the conversation's platformConversationId (on Instagram and Facebook, the person's platform-scoped id). A platformConversationId that matches conversations on more than one of your accounts answers 400 unless accountId names the account.
          */
         conversationId: string;
         /**
@@ -144379,7 +145212,12 @@ export type DeleteConversationLabelData = {
          */
         labelId: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * The account the conversation is on. It only narrows: a platformConversationId resolves to that account's conversation with that platformConversationId, or else to the one that had it as an earlier id (400 when two did), and our conversation id of a conversation on another account answers 404 conversation_not_found. An account outside your key answers 404 account_not_found.
+         */
+        accountId?: string;
+    };
     url: '/conversations/{conversationId}/labels/{labelId}';
 };
 
@@ -144910,11 +145748,11 @@ export type SearchMessagesResponse = SearchMessagesResponses[keyof SearchMessage
 export type SendMessageData = {
     body: {
         /**
-         * Our conversation id, or the conversation's platformConversationId when it matches one conversation of yours. To reply, send it without accountId: the account is read from the conversation, and both together answer 400. A reply to an Instagram or Facebook message request accepts it. To start a conversation instead, pass accountId with to or toUsername; to answer a message request listed with id null, pass accountId with platformConversationId.
+         * Our conversation id, or the conversation's platformConversationId when it matches one conversation of yours. To reply, send it alone: the account is read from the conversation. A platformConversationId on more than one of your accounts needs accountId beside it, which picks that account's conversation. A reply to an Instagram or Facebook message request accepts it. To start a conversation instead, pass accountId with to or toUsername; to answer a message request listed with id null, pass accountId with platformConversationId.
          */
         conversationId?: string;
         /**
-         * With to or toUsername: the account that sends. WhatsApp, SMS, RCS, iMessage, X, Bluesky, Slack, Gmail, Outlook and IMAP accounts can start a conversation. An SMS sender ID is an SMS account: pass the id that GET /v2/channels/sms/sender-ids lists. On WhatsApp the conversation with that number is used and every message field applies; a number with no conversation yet needs template or category (Direct Send), or answers 400 template_required. On SMS the start takes message, mediaUrls and sendAt, on RCS message and rcs, and on the other platforms message (and subject and cc on email) only.
+         * With conversationId: the account the conversation is on, which picks it when its platformConversationId is on more than one of your accounts. Our id of a conversation on another account answers 404 conversation_not_found, and an account outside your key 404 account_not_found. With to or toUsername: the account that sends. WhatsApp, SMS, RCS, iMessage, X, Bluesky, Slack, Gmail, Outlook and IMAP accounts can start a conversation. An SMS sender ID is an SMS account: pass the id that GET /v2/channels/sms/sender-ids lists. On WhatsApp the conversation with that number is used and every message field applies; a number with no conversation yet needs template or category (Direct Send), or answers 400 template_required. On SMS the start takes message, mediaUrls and sendAt, on RCS message and rcs, and on the other platforms message (and subject and cc on email) only.
          */
         accountId?: string;
         /**
@@ -153214,7 +154052,10 @@ export type GetWebhookCredentialsResponse = GetWebhookCredentialsResponses[keyof
 
 export type CreateWebhookTestData = {
     body: {
-        event?: 'post.scheduled' | 'post.pending_approval' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.recycled' | 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved' | 'post.external.created' | 'post.external.updated' | 'post.external.deleted' | 'blog.article.published' | 'blog.article.failed' | 'account.connected' | 'account.disconnected' | 'account.permissions_changed' | 'account.rate_limited' | 'account.restricted' | 'account.recovered' | 'account.privacy_request' | 'account.ads.initial_sync_completed' | 'account.ads.sync_failed' | 'account.ads.sync_recovered' | 'calendar.event.created' | 'calendar.event.updated' | 'calendar.event.deleted' | 'file.created' | 'file.updated' | 'file.deleted' | 'file.picked' | 'email.sent' | 'email.opened' | 'email.link_clicked' | 'email.thread_replied' | 'email.send_failed' | 'email.bounced' | 'email.updated' | 'email.deleted' | 'contact.updated' | 'contact.deleted' | 'analytics.synced' | 'post.tracking_completed' | 'post.authenticity_changed' | 'message.received' | 'message.sent' | 'message.edited' | 'message.deleted' | 'message.delivered' | 'message.read' | 'message.played' | 'message.held' | 'message.failed' | 'reaction.received' | 'referral.received' | 'conversation.started' | 'conversation.control_changed' | 'contact.tag_added' | 'contact.tag_removed' | 'contact.field_changed' | 'sequence.enrolled' | 'sequence.exited' | 'workflow.run.started' | 'workflow.run.completed' | 'workflow.run.failed' | 'automation.check.completed' | 'automation.action.applied' | 'automation.action.failed' | 'automation.action.unknown' | 'automation.alert.opened' | 'automation.alert.escalated' | 'automation.alert.resolved' | 'support.run.completed' | 'support.run.failed' | 'call.received' | 'call.ended' | 'call.failed' | 'call.permission_request' | 'call.transcript_segment' | 'call.recording_ready' | 'comment.received' | 'mention.received' | 'review.new' | 'review.updated' | 'review.deleted' | 'review.restored' | 'ad.status_changed' | 'ad.created' | 'ad.updated' | 'ad.review.approved' | 'ad.review.rejected' | 'ad.delivery_issue' | 'campaign.created' | 'campaign.updated' | 'ad_set.created' | 'ad_set.updated' | 'campaign.budget.depleted' | 'ad_account.status_changed' | 'campaign.status_changed' | 'ad.video.processed' | 'ad_rule.triggered' | 'lead.received' | 'conversion.received' | 'tracking_site.ready' | 'tracking_site.status_changed' | 'managed_ads.application.submitted' | 'managed_ads.application.needs_info' | 'managed_ads.application.approved' | 'managed_ads.application.rejected' | 'managed_ads.account.opened' | 'managed_ads.account.ready' | 'managed_ads.account.paused' | 'managed_ads.account.resumed' | 'managed_ads.verification.action_needed' | 'managed_ads.verification.verified' | 'managed_ads.balance.low' | 'managed_ads.ad.review' | 'whatsapp.template.status_updated' | 'whatsapp.template.category_updated' | 'whatsapp.account.name_status_updated' | 'whatsapp.account.quality_updated' | 'whatsapp.account.health_updated' | 'whatsapp.account.status_updated' | 'whatsapp.account.alert_received' | 'whatsapp.contact.identity_changed' | 'whatsapp.number.activated' | 'whatsapp.number.declined' | 'whatsapp.number.action_required' | 'whatsapp.automatic_event' | 'whatsapp.number.verification_required' | 'whatsapp.number.suspended' | 'whatsapp.number.reactivated' | 'whatsapp.number.released' | 'whatsapp.number.kyc_submitted' | 'phone_number.stock_available' | 'sms.registration.action_required' | 'sms.registration.status_updated' | 'branded_calling.identity.status_updated' | 'branded_calling.identity.action_required' | 'branded_calling.number.status_updated' | 'rcs.agent.status_updated' | 'verification.approved' | 'verification.failed' | 'commerce.product.created' | 'commerce.product.updated' | 'commerce.product.deleted' | 'commerce.order.created' | 'commerce.order.updated' | 'commerce.order.refunded' | 'campaign_submission.received' | 'campaign_submission.flagged' | 'campaign_submission.pending_review' | 'campaign_submission.approved' | 'campaign_submission.rejected' | 'creator_campaign.budget_exhausted' | 'creator_campaign.closed' | 'campaign_payout.payable' | 'campaign_payout.settled' | 'campaign_payout.failed' | 'campaign_participant.joined' | 'campaign_participant.pending' | 'campaign_participant.approved' | 'campaign_participant.denied' | 'campaign_participant.suspended' | 'campaign_participant.removed' | 'campaign_draft.submitted' | 'campaign_draft.approved' | 'campaign_draft.revision_requested' | 'campaign_draft.rejected' | 'campaign_sample.requested' | 'campaign_sample.approved' | 'campaign_sample.shipped' | 'campaign_sample.declined' | 'balance.low' | 'balance.empty' | 'balance.charged' | 'billing.publishing_blocked' | 'billing.publishing_unblocked' | 'notification.sent' | 'api.changelog.published';
+        /**
+         * The event to send a sample of. On a webhook with `payloadVersion: 2`, a `message.*` event, or a `post.*` event whose `data.object` is a post, sends that event's envelope built from sample data and marked `test: true`; any other event sends `webhook.test` (`post.external.*`, `post.tracking_completed` and `post.authenticity_changed` included). On a webhook with `payloadVersion: 1`, every v1 event sends its v1 sample, marked `test: true`. 400 when the webhook cannot get a sample of the event: on `payloadVersion: 1` an event only API v2 offers (`job.*`, `automation.run.*`, `ad_change.*`, `conversation.referred`, `conversion.delivered`, `conversion.delivery_failed`), on `payloadVersion: 2` an event only API v1 offers. Without it, the webhook receives `webhook.test`.
+         */
+        event?: 'post.scheduled' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.pending_approval' | 'post.recycled' | 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved' | 'account.connected' | 'account.disconnected' | 'account.recovered' | 'account.restricted' | 'account.rate_limited' | 'account.permissions_changed' | 'account.privacy_request' | 'account.ads.initial_sync_completed' | 'account.ads.sync_failed' | 'account.ads.sync_recovered' | 'message.received' | 'message.sent' | 'message.delivered' | 'message.read' | 'message.failed' | 'message.edited' | 'message.deleted' | 'message.played' | 'message.held' | 'conversation.started' | 'conversation.control_changed' | 'comment.received' | 'reaction.received' | 'referral.received' | 'mention.received' | 'analytics.synced' | 'post.external.created' | 'post.external.updated' | 'post.external.deleted' | 'post.tracking_completed' | 'post.authenticity_changed' | 'review.new' | 'review.updated' | 'review.deleted' | 'review.restored' | 'lead.received' | 'blog.article.published' | 'blog.article.failed' | 'campaign.created' | 'campaign.updated' | 'campaign.status_changed' | 'ad_set.created' | 'ad_set.updated' | 'ad.created' | 'ad.updated' | 'ad.review.approved' | 'ad.review.rejected' | 'ad.delivery_issue' | 'campaign.budget.depleted' | 'ad.video.processed' | 'ad.status_changed' | 'ad_account.status_changed' | 'ad_rule.triggered' | 'whatsapp.template.status_updated' | 'whatsapp.template.category_updated' | 'whatsapp.automatic_event' | 'whatsapp.contact.identity_changed' | 'whatsapp.account.status_updated' | 'whatsapp.account.quality_updated' | 'whatsapp.account.health_updated' | 'whatsapp.account.alert_received' | 'whatsapp.account.name_status_updated' | 'whatsapp.number.kyc_submitted' | 'whatsapp.number.activated' | 'whatsapp.number.declined' | 'whatsapp.number.action_required' | 'whatsapp.number.verification_required' | 'whatsapp.number.suspended' | 'whatsapp.number.reactivated' | 'whatsapp.number.released' | 'file.created' | 'file.updated' | 'file.deleted' | 'file.picked' | 'calendar.event.created' | 'calendar.event.updated' | 'calendar.event.deleted' | 'contact.updated' | 'contact.deleted' | 'contact.tag_added' | 'contact.tag_removed' | 'contact.field_changed' | 'sequence.enrolled' | 'sequence.exited' | 'call.received' | 'call.ended' | 'call.failed' | 'call.transcript_segment' | 'call.recording_ready' | 'call.permission_request' | 'email.sent' | 'email.updated' | 'email.deleted' | 'email.send_failed' | 'email.opened' | 'email.link_clicked' | 'email.thread_replied' | 'email.bounced' | 'workflow.run.started' | 'workflow.run.completed' | 'workflow.run.failed' | 'automation.alert.opened' | 'automation.alert.escalated' | 'automation.alert.resolved' | 'creator_campaign.budget_exhausted' | 'creator_campaign.closed' | 'campaign_participant.joined' | 'campaign_participant.pending' | 'campaign_participant.approved' | 'campaign_participant.denied' | 'campaign_participant.suspended' | 'campaign_participant.removed' | 'campaign_submission.received' | 'campaign_submission.flagged' | 'campaign_submission.pending_review' | 'campaign_submission.approved' | 'campaign_submission.rejected' | 'campaign_draft.submitted' | 'campaign_draft.approved' | 'campaign_draft.revision_requested' | 'campaign_draft.rejected' | 'campaign_payout.payable' | 'campaign_payout.settled' | 'campaign_payout.failed' | 'campaign_sample.requested' | 'campaign_sample.approved' | 'campaign_sample.shipped' | 'campaign_sample.declined' | 'balance.charged' | 'balance.low' | 'balance.empty' | 'billing.publishing_blocked' | 'billing.publishing_unblocked' | 'managed_ads.application.submitted' | 'managed_ads.application.needs_info' | 'managed_ads.application.approved' | 'managed_ads.application.rejected' | 'managed_ads.account.opened' | 'managed_ads.account.ready' | 'managed_ads.account.paused' | 'managed_ads.account.resumed' | 'managed_ads.verification.action_needed' | 'managed_ads.verification.verified' | 'managed_ads.ad.review' | 'sms.registration.action_required' | 'sms.registration.status_updated' | 'rcs.agent.status_updated' | 'branded_calling.identity.action_required' | 'branded_calling.identity.status_updated' | 'branded_calling.number.status_updated' | 'phone_number.stock_available' | 'tracking_site.ready' | 'tracking_site.status_changed' | 'conversion.received' | 'verification.approved' | 'verification.failed' | 'support.run.completed' | 'support.run.failed' | 'commerce.product.created' | 'commerce.product.updated' | 'commerce.product.deleted' | 'commerce.order.created' | 'commerce.order.updated' | 'commerce.order.refunded' | 'api.changelog.published' | 'notification.sent' | 'job.succeeded' | 'job.failed' | 'automation.run.completed' | 'automation.run.exited' | 'automation.run.failed' | 'automation.run.clicked' | 'ad_change.staged' | 'ad_change.confirmed' | 'ad_change.failed' | 'conversation.referred' | 'conversion.delivery_failed' | 'conversion.delivered' | 'automation.check.completed' | 'automation.action.applied' | 'automation.action.failed' | 'automation.action.unknown' | 'managed_ads.balance.low';
     };
     path: {
         webhookId: string;
@@ -153517,7 +154358,7 @@ export type ListWebhookDeliveriesResponses = {
             attemptNumber: number;
             responseTimeMs: number | null;
             /**
-             * True when the stored payload carries `test: true`, as the sample events of POST /webhooks/{webhookId}/tests do on a webhook that gets v1 payloads. A `webhook.test` event does not carry it.
+             * True when the stored payload carries `test: true`, as the sample events of POST /webhooks/{webhookId}/tests do. A `webhook.test` event does not carry it.
              */
             test: boolean;
             createdAt: string;
