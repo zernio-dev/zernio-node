@@ -24004,6 +24004,10 @@ export type Message = {
     storyReply?: {
         storyId?: string;
         storyUrl?: string;
+        /**
+         * Instagram: the URL of the link sticker on the story, when it has one.
+         */
+        linkStickerUrl?: string;
     };
     isStoryMention?: boolean;
     noRenderableContent?: boolean;
@@ -24965,6 +24969,10 @@ export type MessageOutput = {
     storyReply?: {
         storyId?: string;
         storyUrl?: string;
+        /**
+         * Instagram: the URL of the link sticker on the story, when it has one.
+         */
+        linkStickerUrl?: string;
     };
     isStoryMention?: boolean;
     noRenderableContent?: boolean;
