@@ -10138,6 +10138,14 @@ export type AdKeyword = {
          * Apple Ads bidding keywords only: the revenue RevenueCat attributes to the keyword over the same window, in the ad account currency; null without a RevenueCat row.
          */
         revenue?: number | null;
+        /**
+         * Apple Ads bidding keywords only: new trials RevenueCat attributes to the keyword over the same window; null without a RevenueCat row.
+         */
+        trials?: number | null;
+        /**
+         * Apple Ads bidding keywords only: new paid subscriptions (trial conversions, direct subscriptions and intro offers) RevenueCat attributes to the keyword over the same window; null without a RevenueCat row.
+         */
+        paidSubscriptions?: number | null;
     } | null;
 };
 

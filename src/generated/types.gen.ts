@@ -1543,7 +1543,7 @@ export type adRelevance = 'BELOW_AVERAGE' | 'AVERAGE' | 'ABOVE_AVERAGE';
 export type landingPageExperience = 'BELOW_AVERAGE' | 'AVERAGE' | 'ABOVE_AVERAGE';
 
 /**
- * A keyword as the listing returns it: an AdKeyword whose metrics also carry revenue on Apple Ads bidding keywords.
+ * A keyword as the listing returns it: an AdKeyword whose metrics also carry RevenueCat revenue, trials and paid subscriptions on Apple Ads bidding keywords.
  */
 export type AdKeywordListItem = AdKeyword & {
     metrics?: {
@@ -1551,6 +1551,14 @@ export type AdKeywordListItem = AdKeyword & {
          * Apple Ads bidding keywords only: the revenue RevenueCat attributes to the keyword over the same window, in the account currency; null without a RevenueCat row.
          */
         revenue?: (number) | null;
+        /**
+         * Apple Ads bidding keywords only: new trials RevenueCat attributes to the keyword over the same window; null without a RevenueCat row.
+         */
+        trials?: (number) | null;
+        /**
+         * Apple Ads bidding keywords only: new paid subscriptions (trial conversions, direct subscriptions and intro offers) RevenueCat attributes to the keyword over the same window; null without a RevenueCat row.
+         */
+        paidSubscriptions?: (number) | null;
     } | null;
 };
 
