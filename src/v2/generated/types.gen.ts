@@ -3010,6 +3010,23 @@ export type Connection = {
      */
     authUrl?: string;
     /**
+     * Telegram without chatId: how the user connects a chat. Only in the answer that opens the connection. Opening it again while the code is unused and live answers the same connection and code.
+     */
+    accessCode?: {
+        /**
+         * The code the user sends to the bot. It works once, until expiresAt.
+         */
+        code: string;
+        /**
+         * The username of the Zernio bot, without @.
+         */
+        botUsername: string;
+        /**
+         * The steps to show the user, with the code in them.
+         */
+        instructions: Array<string>;
+    };
+    /**
      * The phone link of a connection opened with phoneHandoff true, while it waits for the login.
      */
     phoneHandoff?: {
@@ -43129,7 +43146,7 @@ export type ListConnectionOrganizationUsersResponse = ListConnectionOrganization
 
 export type CreateConnectionData = {
     /**
-     * The platform and what it needs: a site URL, username and Application Password for WordPress, a site token for Webflow, a store domain and Admin API access token for Shopify (or its store domain and a redirectUrl to open the Shopify login), an API key for OpenAI Ads and Whop Ads (which need ads access), a handle and app password for Bluesky, a token, WABA id and phone number id for WhatsApp, and the keys each conversion destination asks for (Awin, Klaviyo, Impact, Attentive, Snapchat Ads, The Trade Desk, Outbrain, Criteo, Taboola; ads access required), a Conversions API token and connection ID for Spotify Ads (spotifyads, ads access required), an account ID and Conversion API token for Quora Ads (quoraads, ads access required), a pixel ID and Conversions API access token for Nextdoor Ads (nextdoorads, ads access required), an Advertisable EID, Pixel EID and Server Access Token for AdRoll (adrollads, ads access required), a partner ID and API token for a Trade Desk partner (tradedeskdsp, ads access required), a url and signingSecret (and optional headers) for a webhook blog (webhook: Zernio POSTs each article there once due; a test article is sent first and must answer 2xx), an API key for Paddle, a site and API key for Chargebee, a Channel ID and secret for LINE, an App ID and secret for WeChat, the chat id of a Telegram channel or group where the Zernio bot is an admin. Each of those connects at once. Instagram, TikTok, YouTube, X, Threads, Reddit (with the oauthAppId of your own Reddit app), Google, Microsoft, Google Business, LinkedIn, Facebook, Snapchat, Pinterest, Slack, Discord, WhatsApp, Google Analytics, Search Console, Campaign Manager 360, Tag Manager, Amazon Ads (with region and access), HubSpot, Stripe, Wix, WordPress.com, Webflow (by login: WordPress and Webflow also take their pasted credentials), Salesforce (with environment) and LeadConnector (gohighlevel) open a login and answer awaiting_authorization with the authUrl to send the user to, and with no redirectUrl the user ends on a Zernio result page (Slack, Discord, email, WordPress.com and Webflow need a redirectUrl); GET /v2/connections/{connectionId} reads how it ended. A LeadConnector agency install ends connected with no accountIds: its locations connect after the response, each sending an account.connected webhook. A Google Business, LinkedIn, Facebook, Snapchat, Pinterest, WhatsApp, Google Analytics, Search Console or Campaign Manager 360 login that can reach several accounts, numbers, properties, sites or profiles, and every Slack or Discord install, ends awaiting_selection, with its options, and POST /v2/connections/{connectionId}/complete connects the ones picked. An Instagram connection with loginMethod facebook_login opens the Facebook login instead and ends awaiting_selection with the Instagram professional accounts linked to its Pages. An email connection answers awaiting_authorization with the authUrl of a Zernio page where the user enters any mailbox: Gmail and Microsoft addresses go on to their sign-in, every other address to IMAP with the provider's app password steps. A Google or Microsoft connection with fromOrgConnectionId and email adds a mailbox of an active organization connection (see /v2/connections/organizations) at once, with no login. A Slack connection with fromAccountId reuses the workspace install of that Slack account, with no redirect, and answers awaiting_selection with the channels the bot can post in. WhatsApp also connects at once from the code Meta's JavaScript SDK hands back after Embedded Signup (see GET /v2/connections/whatsapp/sdk-config), though Meta's FB.login only opens Embedded Signup on domains allowlisted on Zernio's Meta app (zernio.com) and Zernio does not allowlist third-party domains. External integrators should use a WhatsApp login with signup hosted instead: it answers awaiting_authorization with the authUrl of a Zernio page on zernio.com that runs Meta's Embedded Signup popup itself, skinned with brandName, primaryColor and language, returning to any production or dev redirectUrl with no domain allowlisting and connecting the number picked in Meta's popup with no number picker; onboarding picks the coexistence or the standard screen on either login. WeChat with loginMethod qr_code takes a redirectUrl and answers awaiting_authorization with the authUrl of a Zernio page that opens the WeChat QR code authorization (open only to some accounts for now; the others get 403 platform_not_available_yet). A Google Business location that a Google login of the team already manages connects at once, with no redirect, from fromAccountId and locationId. A Facebook Page that a Facebook login of the team already manages connects the same way, as its own account, from fromAccountId and pageId, and the source account keeps its own Page. Meta Ads (metaads), LinkedIn Ads (linkedinads) and Pinterest Ads (pinterestads) connect at once from the login of the profile's Facebook or Instagram, LinkedIn or Pinterest account (ads access required), reusing the profile's ads account when it has one; when that login cannot reach ads the answer is 409 reconnect_required, naming the account to reconnect through this same operation, or, with a redirectUrl, awaiting_authorization with the authUrl of a login that asks for the ads permissions and connects both accounts. access picks full or read-only ads (and ads_only on metaads), force opens that login even when the connection works, and rebind (metaads, with accountId) moves the connection to another Facebook user: only the workspace owner or an admin can. TikTok Ads (tiktokads), X Ads (xads, with the accountId of the X account), Meta Ads with loginMode business, Google Ads (googleads), Reddit Ads (redditads), Microsoft Ads (microsoftads, with identityProvider) and Snapchat Ads (snapchatads, which also connects at once with its accessToken and pixelId) take a redirectUrl and answer awaiting_authorization with the authUrl (ads access required). Without redirectUrl, all of these but Meta Ads with loginMode business use the ads connection the profile already has and apply adAccountIds to it, with no login. welcome true shows your brand before any ads login. A successful login makes the connection connected, with no selection step.
+     * The platform and what it needs: a site URL, username and Application Password for WordPress, a site token for Webflow, a store domain and Admin API access token for Shopify (or its store domain alone to open the Shopify login), an API key for OpenAI Ads and Whop Ads (which need ads access), a handle and app password for Bluesky, a token, WABA id and phone number id for WhatsApp, and the keys each conversion destination asks for (Awin, Klaviyo, Impact, Attentive, Snapchat Ads, The Trade Desk, Outbrain, Criteo, Taboola; ads access required), a Conversions API token and connection ID for Spotify Ads (spotifyads, ads access required), an account ID and Conversion API token for Quora Ads (quoraads, ads access required), a pixel ID and Conversions API access token for Nextdoor Ads (nextdoorads, ads access required), an Advertisable EID, Pixel EID and Server Access Token for AdRoll (adrollads, ads access required), a partner ID and API token for a Trade Desk partner (tradedeskdsp, ads access required), a url and signingSecret (and optional headers) for a webhook blog (webhook: Zernio POSTs each article there once due; a test article is sent first and must answer 2xx), an API key for Paddle, a site and API key for Chargebee, a Channel ID and secret for LINE, an App ID and secret for WeChat, the chat id of a Telegram channel or group where the Zernio bot is an admin. Each of those connects at once. Telegram without a chat id answers awaiting_authorization with an accessCode for the user to send to the Zernio bot. Instagram, TikTok, YouTube, X, Threads, Reddit (with the oauthAppId of your own Reddit app), Google, Microsoft, Google Business, LinkedIn, Facebook, Snapchat, Pinterest, Slack, Discord, WhatsApp, Google Analytics, Search Console, Campaign Manager 360, Tag Manager, Amazon Ads (with region and access), HubSpot, Stripe, Wix, WordPress.com, Webflow (by login: WordPress and Webflow also take their pasted credentials), Salesforce (with environment) and LeadConnector (gohighlevel) open a login and answer awaiting_authorization with the authUrl to send the user to, and with no redirectUrl the user ends on a Zernio result page; GET /v2/connections/{connectionId} reads how it ended. A LeadConnector agency install ends connected with no accountIds: its locations connect after the response, each sending an account.connected webhook. A Google Business, LinkedIn, Facebook, Snapchat, Pinterest, WhatsApp, Google Analytics, Search Console or Campaign Manager 360 login that can reach several accounts, numbers, properties, sites or profiles, and every Slack or Discord install, ends awaiting_selection, with its options, and POST /v2/connections/{connectionId}/complete connects the ones picked. An Instagram connection with loginMethod facebook_login opens the Facebook login instead and ends awaiting_selection with the Instagram professional accounts linked to its Pages. An email connection answers awaiting_authorization with the authUrl of a Zernio page where the user enters any mailbox: Gmail and Microsoft addresses go on to their sign-in, every other address to IMAP with the provider's app password steps. A Google or Microsoft connection with fromOrgConnectionId and email adds a mailbox of an active organization connection (see /v2/connections/organizations) at once, with no login. A Slack or Discord connection with fromAccountId reuses the workspace install or the server of that account, with no redirect, and answers awaiting_selection with the channels the bot can post in. WhatsApp also connects at once from the code Meta's JavaScript SDK hands back after Embedded Signup (see GET /v2/connections/whatsapp/sdk-config), though Meta's FB.login only opens Embedded Signup on domains allowlisted on Zernio's Meta app (zernio.com) and Zernio does not allowlist third-party domains. External integrators should use a WhatsApp login with signup hosted instead: it answers awaiting_authorization with the authUrl of a Zernio page on zernio.com that runs Meta's Embedded Signup popup itself, skinned with brandName, primaryColor and language, returning to any production or dev redirectUrl with no domain allowlisting and connecting the number picked in Meta's popup with no number picker; onboarding picks the coexistence or the standard screen on either login. WeChat with loginMethod qr_code answers awaiting_authorization with the authUrl of a Zernio page that opens the WeChat QR code authorization (open only to some accounts for now; the others get 403 platform_not_available_yet). A Google Business location that a Google login of the team already manages connects at once, with no redirect, from fromAccountId and locationId. A Facebook Page that a Facebook login of the team already manages connects the same way, as its own account, from fromAccountId and pageId, and the source account keeps its own Page. Meta Ads (metaads), LinkedIn Ads (linkedinads) and Pinterest Ads (pinterestads) connect at once from the login of the profile's Facebook or Instagram, LinkedIn or Pinterest account (ads access required), reusing the profile's ads account when it has one; when that login cannot reach ads the answer is 409 reconnect_required, naming the account to reconnect through this same operation, or, with a redirectUrl, awaiting_authorization with the authUrl of a login that asks for the ads permissions and connects both accounts. access picks full or read-only ads (and ads_only on metaads), force opens that login even when the connection works, and rebind (metaads, with accountId) moves the connection to another Facebook user: only the workspace owner or an admin can. TikTok Ads (tiktokads), X Ads (xads, with the accountId of the X account), Meta Ads with loginMode business, Google Ads (googleads), Reddit Ads (redditads), Microsoft Ads (microsoftads, with identityProvider) and Snapchat Ads (snapchatads, which also connects at once with its accessToken and pixelId) take a redirectUrl and answer awaiting_authorization with the authUrl (ads access required). Without redirectUrl, all of these but Meta Ads with loginMode business use the ads connection the profile already has and apply adAccountIds to it, with no login. welcome true shows your brand before any ads login. A successful login makes the connection connected, with no selection step.
      */
     body: {
         platform: 'openaiads';
@@ -43269,13 +43286,6 @@ export type CreateConnectionData = {
         profileId: string;
         channelId: string;
         channelSecret: string;
-    } | {
-        platform: 'telegram';
-        profileId: string;
-        /**
-         * The chat or channel id (-100...) or @username of a channel or group where the Zernio bot is an admin.
-         */
-        chatId: string;
     } | {
         platform: 'applovinads';
         profileId: string;
@@ -43430,13 +43440,24 @@ export type CreateConnectionData = {
          */
         phoneHandoff?: boolean;
     } | {
+        platform: 'telegram';
+        profileId: string;
+        /**
+         * The chat or channel id (-100...) or @username of a channel or group where the Zernio bot is an admin, to connect at once. Left out, the answer carries an accessCode for the user to send to the bot.
+         */
+        chatId?: string;
+        /**
+         * Telegram only: notifications connects the chat only to receive notifications, as a free account. Left out, the chat is a posting account.
+         */
+        purpose?: 'notifications';
+    } | {
         platform: 'discord';
         profileId: string;
         reconnectAccountId?: string;
         /**
-         * Where the user lands after the platform login, with `connectionId` and `connected`, `accountId` and `username`, or `error` and `error_message`, added to it. A hosted WhatsApp signup adds no `connectionId`.
+         * Where the user lands after the platform login, with `connectionId` and `connected`, `accountId` and `username`, or `error` and `error_message`, added to it. A hosted WhatsApp signup adds no `connectionId`. Left out, the login ends on a Zernio page that shows the result with your brand, and Zernio always shows its own picker when there is something to pick, as with hostedSelection true. Follow the connection with GET /v2/connections/{connectionId}.
          */
-        redirectUrl: string;
+        redirectUrl?: string;
         /**
          * The areas to ask for. Required for google and microsoft; leave it out elsewhere to ask for every permission.
          */
@@ -43449,6 +43470,10 @@ export type CreateConnectionData = {
          * When the login can reach several Pages, organizations, locations, boards, channels, numbers, properties, sites or profiles, Zernio shows its own picker to the user instead of sending them to redirectUrl with connection_status=awaiting_selection. After the pick the user lands on redirectUrl with connectionId, connection_status=connected, connected and accountId. Defaults to false: you show the options yourself and call POST /v2/connections/{connectionId}/complete.
          */
         hostedSelection?: boolean;
+        /**
+         * An active account of the team on the same platform. The connection reuses its Slack workspace install or its Discord server, with no redirect, and ends awaiting_selection with the channels the bot can post in, to complete with the ones picked.
+         */
+        fromAccountId?: string;
     } | {
         platform: 'googlebusiness';
         profileId: string;
@@ -43890,7 +43915,7 @@ export type CreateConnectionData = {
         profileId: string;
         reconnectAccountId?: string;
         /**
-         * Where the user lands after the platform login, with `connectionId` and `connected`, `accountId` and `username`, or `error` and `error_message`, added to it. A hosted WhatsApp signup adds no `connectionId`.
+         * Where the user lands after the platform login, with `connectionId` and `connected`, `accountId` and `username`, or `error` and `error_message`, added to it. A hosted WhatsApp signup adds no `connectionId`. Left out, the login ends on a Zernio page that shows the result with your brand, and Zernio always shows its own picker when there is something to pick, as with hostedSelection true. Follow the connection with GET /v2/connections/{connectionId}.
          */
         redirectUrl?: string;
         /**
@@ -43906,9 +43931,13 @@ export type CreateConnectionData = {
          */
         hostedSelection?: boolean;
         /**
-         * Slack only: a Slack account of the team. The connection reuses its workspace install, with no redirect, and ends awaiting_selection with the channels the bot can post in, to complete with the ones picked.
+         * An active account of the team on the same platform. The connection reuses its Slack workspace install or its Discord server, with no redirect, and ends awaiting_selection with the channels the bot can post in, to complete with the ones picked.
          */
         fromAccountId?: string;
+        /**
+         * Slack only: notifications connects the channels only to receive notifications, as free accounts. Left out, they are posting accounts. Not with fromAccountId, whose channels keep the purpose of the source account.
+         */
+        purpose?: 'notifications';
     } | {
         platform: 'googleanalytics' | 'googlesearchconsole' | 'campaignmanager360' | 'googletagmanager' | 'amazonads' | 'hubspot' | 'stripe' | 'wix' | 'salesforce' | 'gohighlevel';
         profileId: string;
@@ -43981,7 +44010,7 @@ export type CreateConnectionData = {
         profileId: string;
         reconnectAccountId?: string;
         /**
-         * Where the user lands after the platform login, with `connectionId` and `connected`, `accountId` and `username`, or `error` and `error_message`, added to it. A hosted WhatsApp signup adds no `connectionId`.
+         * Where the user lands after the platform login, with `connectionId` and `connected`, `accountId` and `username`, or `error` and `error_message`, added to it. A hosted WhatsApp signup adds no `connectionId`. Left out, the login ends on a Zernio page that shows the result with your brand, and Zernio always shows its own picker when there is something to pick, as with hostedSelection true. Follow the connection with GET /v2/connections/{connectionId}.
          */
         redirectUrl?: string;
         siteUrl?: string;
@@ -43992,7 +44021,7 @@ export type CreateConnectionData = {
         profileId: string;
         reconnectAccountId?: string;
         /**
-         * Where the user lands after the platform login, with `connectionId` and `connected`, `accountId` and `username`, or `error` and `error_message`, added to it. A hosted WhatsApp signup adds no `connectionId`.
+         * Where the user lands after the platform login, with `connectionId` and `connected`, `accountId` and `username`, or `error` and `error_message`, added to it. A hosted WhatsApp signup adds no `connectionId`. Left out, the login ends on a Zernio page that shows the result with your brand, and Zernio always shows its own picker when there is something to pick, as with hostedSelection true. Follow the connection with GET /v2/connections/{connectionId}.
          */
         redirectUrl?: string;
         siteToken?: string;
@@ -44008,7 +44037,7 @@ export type CreateConnectionData = {
          */
         accessToken?: string;
         /**
-         * Where the user lands after the platform login, with `connectionId` and `connected`, `accountId` and `username`, or `error` and `error_message`, added to it. A hosted WhatsApp signup adds no `connectionId`.
+         * Where the user lands after the platform login, with `connectionId` and `connected`, `accountId` and `username`, or `error` and `error_message`, added to it. A hosted WhatsApp signup adds no `connectionId`. Left out, the login ends on a Zernio page that shows the result with your brand, and Zernio always shows its own picker when there is something to pick, as with hostedSelection true. Follow the connection with GET /v2/connections/{connectionId}.
          */
         redirectUrl?: string;
     } | {
@@ -44016,11 +44045,11 @@ export type CreateConnectionData = {
         profileId: string;
         reconnectAccountId?: string;
         /**
-         * qr_code opens the WeChat QR code authorization and answers awaiting_authorization with the authUrl; it takes a redirectUrl and no appId or appSecret. Without it, appId and appSecret connect at once.
+         * qr_code opens the WeChat QR code authorization and answers awaiting_authorization with the authUrl; it takes no appId or appSecret. Without it, appId and appSecret connect at once.
          */
         loginMethod?: 'qr_code';
         /**
-         * Where the user lands after the platform login, with `connectionId` and `connected`, `accountId` and `username`, or `error` and `error_message`, added to it. A hosted WhatsApp signup adds no `connectionId`.
+         * Where the user lands after the platform login, with `connectionId` and `connected`, `accountId` and `username`, or `error` and `error_message`, added to it. A hosted WhatsApp signup adds no `connectionId`. Left out, the login ends on a Zernio page that shows the result with your brand, and Zernio always shows its own picker when there is something to pick, as with hostedSelection true. Follow the connection with GET /v2/connections/{connectionId}.
          */
         redirectUrl?: string;
         appId?: string;
@@ -44034,9 +44063,9 @@ export type CreateConnectionData = {
          */
         reconnectAccountId?: string;
         /**
-         * Where the user lands after the mailbox connects or they leave the page.
+         * Where the user lands after the mailbox connects or they leave the page. Left out, they end on a Zernio result page, which offers the link again after most failures; the connection then keeps waiting for them.
          */
-        redirectUrl: string;
+        redirectUrl?: string;
         /**
          * The address to fill in on the page.
          */
