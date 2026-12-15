@@ -44230,6 +44230,10 @@ export type CreateConnectionData = {
          */
         hostedSelection?: boolean;
         /**
+         * true ends the login on a Zernio page with your brand where the user ticks the ad accounts to use, then sends them to redirectUrl, or to the Zernio result page without one. On metaads and linkedinads it needs hostedSelection true: the user picks the Page or organization on Zernio first. The connection reads connected once the login (and that pick) ends; its ads sync once the user picks ad accounts, or skips the page. Left out or false, every ad account the login reaches is used. Not with adAccountIds; pinterestads refuses true. No effect when the ads connect at once, with no login.
+         */
+        pickAdAccounts?: boolean;
+        /**
          * true opens the login even when the ads connection works. Without redirectUrl it ends on a Zernio result page. With an accountId, the login must land on that account; when that account is disconnected and the ads connection still hangs from it, the answer is 409 reconnect_required. On metaads it also moves a Business Login connection to the standard Facebook login.
          */
         force?: boolean;
@@ -44304,6 +44308,10 @@ export type CreateConnectionData = {
          */
         hostedSelection?: boolean;
         /**
+         * true ends the login on a Zernio page with your brand where the user ticks the ad accounts to use, then sends them to redirectUrl, or to the Zernio result page without one. On metaads and linkedinads it needs hostedSelection true: the user picks the Page or organization on Zernio first. The connection reads connected once the login (and that pick) ends; its ads sync once the user picks ad accounts, or skips the page. Left out or false, every ad account the login reaches is used. Not with adAccountIds; pinterestads refuses true. No effect when the ads connect at once, with no login.
+         */
+        pickAdAccounts?: boolean;
+        /**
          * true opens the login even when the ads connection works. Without redirectUrl it ends on a Zernio result page. With an accountId, the login must land on that account; when that account is disconnected and the ads connection still hangs from it, the answer is 409 reconnect_required. On metaads it also moves a Business Login connection to the standard Facebook login.
          */
         force?: boolean;
@@ -44374,10 +44382,6 @@ export type CreateConnectionData = {
          * With loginMode business: advertise asks to manage campaigns only, without full control of the ad accounts. Defaults to full.
          */
         permissionLevel?: 'full' | 'advertise';
-        /**
-         * true ends the login on a Zernio page with your brand where the user ticks the ad accounts to use, then sends them to redirectUrl, or to the Zernio result page without one. The connection reads connected when the login ends; its ads sync once the user picks, or skips the page. Left out or false, every ad account the login reaches is used. Not with adAccountIds. No effect when the ads connect at once, with no login. Not on metaads without loginMode business, linkedinads or pinterestads.
-         */
-        pickAdAccounts?: boolean;
     } | {
         platform: 'tiktokads';
         profileId: string;
@@ -44429,7 +44433,7 @@ export type CreateConnectionData = {
             privacyUrl?: string;
         };
         /**
-         * true ends the login on a Zernio page with your brand where the user ticks the ad accounts to use, then sends them to redirectUrl, or to the Zernio result page without one. The connection reads connected when the login ends; its ads sync once the user picks, or skips the page. Left out or false, every ad account the login reaches is used. Not with adAccountIds. No effect when the ads connect at once, with no login. Not on metaads without loginMode business, linkedinads or pinterestads.
+         * true ends the login on a Zernio page with your brand where the user ticks the ad accounts to use, then sends them to redirectUrl, or to the Zernio result page without one. On metaads and linkedinads it needs hostedSelection true: the user picks the Page or organization on Zernio first. The connection reads connected once the login (and that pick) ends; its ads sync once the user picks ad accounts, or skips the page. Left out or false, every ad account the login reaches is used. Not with adAccountIds; pinterestads refuses true. No effect when the ads connect at once, with no login.
          */
         pickAdAccounts?: boolean;
         /**
@@ -44499,7 +44503,7 @@ export type CreateConnectionData = {
             privacyUrl?: string;
         };
         /**
-         * true ends the login on a Zernio page with your brand where the user ticks the ad accounts to use, then sends them to redirectUrl, or to the Zernio result page without one. The connection reads connected when the login ends; its ads sync once the user picks, or skips the page. Left out or false, every ad account the login reaches is used. Not with adAccountIds. No effect when the ads connect at once, with no login. Not on metaads without loginMode business, linkedinads or pinterestads.
+         * true ends the login on a Zernio page with your brand where the user ticks the ad accounts to use, then sends them to redirectUrl, or to the Zernio result page without one. On metaads and linkedinads it needs hostedSelection true: the user picks the Page or organization on Zernio first. The connection reads connected once the login (and that pick) ends; its ads sync once the user picks ad accounts, or skips the page. Left out or false, every ad account the login reaches is used. Not with adAccountIds; pinterestads refuses true. No effect when the ads connect at once, with no login.
          */
         pickAdAccounts?: boolean;
         /**
@@ -44569,7 +44573,7 @@ export type CreateConnectionData = {
             privacyUrl?: string;
         };
         /**
-         * true ends the login on a Zernio page with your brand where the user ticks the ad accounts to use, then sends them to redirectUrl, or to the Zernio result page without one. The connection reads connected when the login ends; its ads sync once the user picks, or skips the page. Left out or false, every ad account the login reaches is used. Not with adAccountIds. No effect when the ads connect at once, with no login. Not on metaads without loginMode business, linkedinads or pinterestads.
+         * true ends the login on a Zernio page with your brand where the user ticks the ad accounts to use, then sends them to redirectUrl, or to the Zernio result page without one. On metaads and linkedinads it needs hostedSelection true: the user picks the Page or organization on Zernio first. The connection reads connected once the login (and that pick) ends; its ads sync once the user picks ad accounts, or skips the page. Left out or false, every ad account the login reaches is used. Not with adAccountIds; pinterestads refuses true. No effect when the ads connect at once, with no login.
          */
         pickAdAccounts?: boolean;
         /**
@@ -44635,7 +44639,7 @@ export type CreateConnectionData = {
             privacyUrl?: string;
         };
         /**
-         * true ends the login on a Zernio page with your brand where the user ticks the ad accounts to use, then sends them to redirectUrl, or to the Zernio result page without one. The connection reads connected when the login ends; its ads sync once the user picks, or skips the page. Left out or false, every ad account the login reaches is used. Not with adAccountIds. No effect when the ads connect at once, with no login. Not on metaads without loginMode business, linkedinads or pinterestads.
+         * true ends the login on a Zernio page with your brand where the user ticks the ad accounts to use, then sends them to redirectUrl, or to the Zernio result page without one. On metaads and linkedinads it needs hostedSelection true: the user picks the Page or organization on Zernio first. The connection reads connected once the login (and that pick) ends; its ads sync once the user picks ad accounts, or skips the page. Left out or false, every ad account the login reaches is used. Not with adAccountIds; pinterestads refuses true. No effect when the ads connect at once, with no login.
          */
         pickAdAccounts?: boolean;
         /**
@@ -44697,7 +44701,7 @@ export type CreateConnectionData = {
             privacyUrl?: string;
         };
         /**
-         * true ends the login on a Zernio page with your brand where the user ticks the ad accounts to use, then sends them to redirectUrl, or to the Zernio result page without one. The connection reads connected when the login ends; its ads sync once the user picks, or skips the page. Left out or false, every ad account the login reaches is used. Not with adAccountIds. No effect when the ads connect at once, with no login. Not on metaads without loginMode business, linkedinads or pinterestads.
+         * true ends the login on a Zernio page with your brand where the user ticks the ad accounts to use, then sends them to redirectUrl, or to the Zernio result page without one. On metaads and linkedinads it needs hostedSelection true: the user picks the Page or organization on Zernio first. The connection reads connected once the login (and that pick) ends; its ads sync once the user picks ad accounts, or skips the page. Left out or false, every ad account the login reaches is used. Not with adAccountIds; pinterestads refuses true. No effect when the ads connect at once, with no login.
          */
         pickAdAccounts?: boolean;
         /**
@@ -44767,7 +44771,7 @@ export type CreateConnectionData = {
             privacyUrl?: string;
         };
         /**
-         * true ends the login on a Zernio page with your brand where the user ticks the ad accounts to use, then sends them to redirectUrl, or to the Zernio result page without one. The connection reads connected when the login ends; its ads sync once the user picks, or skips the page. Left out or false, every ad account the login reaches is used. Not with adAccountIds. No effect when the ads connect at once, with no login. Not on metaads without loginMode business, linkedinads or pinterestads.
+         * true ends the login on a Zernio page with your brand where the user ticks the ad accounts to use, then sends them to redirectUrl, or to the Zernio result page without one. On metaads and linkedinads it needs hostedSelection true: the user picks the Page or organization on Zernio first. The connection reads connected once the login (and that pick) ends; its ads sync once the user picks ad accounts, or skips the page. Left out or false, every ad account the login reaches is used. Not with adAccountIds; pinterestads refuses true. No effect when the ads connect at once, with no login.
          */
         pickAdAccounts?: boolean;
         /**
@@ -116053,6 +116057,10 @@ export type PurchasePhoneNumberData = {
          * Confirms a second purchase within 10 minutes of the last one, which answers 409 otherwise.
          */
         allowMultiple?: boolean;
+        /**
+         * Accepted and ignored, as in v1: send the claim's country, numberType, areaCode and phoneNumber, which GET /v2/phone-numbers/claims/{claimId} answers.
+         */
+        claimId?: string;
     };
     headers: {
         'idempotency-key': string;
@@ -116492,6 +116500,164 @@ export type SearchPhoneNumbersResponses = {
 };
 
 export type SearchPhoneNumbersResponse = SearchPhoneNumbersResponses[keyof SearchPhoneNumbersResponses];
+
+export type SearchMaskedPhoneNumbersData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * ISO 3166-1 alpha-2 country code, or auto for the country the request comes from (US when it sells none). Defaults to US.
+         */
+        country?: string;
+        /**
+         * Every type the country sells when left out.
+         */
+        numberType?: 'local' | 'mobile' | 'national' | 'toll_free';
+        /**
+         * An area code or a city.
+         */
+        areaCode?: string;
+        /**
+         * A city, used when areaCode is left out.
+         */
+        locality?: string;
+        contains?: string;
+        /**
+         * Only numbers that can also send SMS.
+         */
+        sms?: boolean;
+    };
+    url: '/phone-numbers/masked-search';
+};
+
+export type SearchMaskedPhoneNumbersErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `internal_error`, `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type SearchMaskedPhoneNumbersError = SearchMaskedPhoneNumbersErrors[keyof SearchMaskedPhoneNumbersErrors];
+
+export type SearchMaskedPhoneNumbersResponses = {
+    /**
+     * Success
+     */
+    200: {
+        country: string;
+        numberType: string | null;
+        /**
+         * The city guessed from where the request came from, with country auto and no area or digits.
+         */
+        near: string | null;
+        /**
+         * digits: nothing matched contains, so the numbers listed ignore it.
+         */
+        widened: 'digits' | null;
+        area: {
+            name: string;
+            ndc: string;
+            ndcs: Array<string>;
+            state: 'in_stock' | 'pre_order' | 'out_of_stock';
+            count: number;
+            matchedBy: 'ndc' | 'name' | 'alias';
+            claimUrl: string;
+            nearby: Array<{
+                name: string;
+                ndc: string;
+            }> | null;
+        } | null;
+        numbersFrom: ('area' | 'nearby' | 'country') | null;
+        numbers: Array<{
+            maskedNumber: string;
+            match: {
+                start: number;
+                end: number;
+            } | null;
+            numberType: string;
+            memorable: boolean;
+            locality: string | null;
+            features: Array<string>;
+            /**
+             * Resolves with GET /v2/phone-numbers/claims/{claimId} for 7 days.
+             */
+            claimId: string;
+            /**
+             * A signup link that opens the confirm step with this choice.
+             */
+            claimUrl: string;
+        }>;
+        preOrders: Array<{
+            numberType: string;
+            /**
+             * Resolves with GET /v2/phone-numbers/claims/{claimId} for 7 days.
+             */
+            claimId: string;
+            /**
+             * A signup link that opens the confirm step with this choice.
+             */
+            claimUrl: string;
+        }>;
+        /**
+         * Resolves with GET /v2/phone-numbers/claims/{claimId} for 7 days.
+         */
+        claimId: string;
+        /**
+         * A signup link that opens the confirm step with this choice.
+         */
+        claimUrl: string;
+        masked: true;
+        requireSms: boolean;
+    };
+};
+
+export type SearchMaskedPhoneNumbersResponse = SearchMaskedPhoneNumbersResponses[keyof SearchMaskedPhoneNumbersResponses];
 
 export type ListPhoneNumberPortInsData = {
     body?: never;

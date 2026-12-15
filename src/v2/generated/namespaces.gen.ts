@@ -1000,6 +1000,7 @@ export function createNamespaces(transport: Transport<OperationId>) {
       listPhoneNumberCountries: (options?: OperationInput<T.ListPhoneNumberCountriesData>) => transport.send<T.ListPhoneNumberCountriesResponse>('listPhoneNumberCountries', options),
       getPhoneNumberAvailability: (options: OperationInput<T.GetPhoneNumberAvailabilityData>) => transport.send<T.GetPhoneNumberAvailabilityResponse>('getPhoneNumberAvailability', options),
       searchPhoneNumbers: (options?: OperationInput<T.SearchPhoneNumbersData>) => transport.send<T.SearchPhoneNumbersResponse>('searchPhoneNumbers', options),
+      searchMaskedPhoneNumbers: (options?: OperationInput<T.SearchMaskedPhoneNumbersData>) => transport.send<T.SearchMaskedPhoneNumbersResponse>('searchMaskedPhoneNumbers', options),
       listPhoneNumberPortIns: (options?: OperationInput<T.ListPhoneNumberPortInsData>) => transport.send<T.ListPhoneNumberPortInsResponse>('listPhoneNumberPortIns', options),
       createPhoneNumberPortIn: (options: OperationInput<T.CreatePhoneNumberPortInData>) => transport.send<T.CreatePhoneNumberPortInResponse>('createPhoneNumberPortIn', options),
       cancelPhoneNumberPortIn: (options: OperationInput<T.CancelPhoneNumberPortInData>) => transport.send<T.CancelPhoneNumberPortInResponse>('cancelPhoneNumberPortIn', options),

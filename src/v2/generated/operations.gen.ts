@@ -709,6 +709,7 @@ export const operations = {
   listPhoneNumberCountries: { method: 'GET', path: '/phone-numbers/countries' },
   getPhoneNumberAvailability: { method: 'GET', path: '/phone-numbers/availability' },
   searchPhoneNumbers: { method: 'GET', path: '/phone-numbers/search' },
+  searchMaskedPhoneNumbers: { method: 'GET', path: '/phone-numbers/masked-search' },
   listPhoneNumberPortIns: { method: 'GET', path: '/phone-numbers/port-ins' },
   createPhoneNumberPortIn: { method: 'POST', path: '/phone-numbers/port-ins' },
   cancelPhoneNumberPortIn: { method: 'DELETE', path: '/phone-numbers/port-ins/{portInId}' },
