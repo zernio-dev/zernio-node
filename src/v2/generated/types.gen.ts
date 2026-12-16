@@ -164066,7 +164066,7 @@ export type ListPostsData = {
          */
         cursor?: string;
         /**
-         * With accountId or profileId, also send fromDate and toDate at most 31 days apart.
+         * With accountId or profileId and a scheduled sort, also send fromDate and toDate at most 31 days apart.
          */
         status?: 'draft' | 'pending_approval' | 'scheduled' | 'publishing' | 'published' | 'partial' | 'failed' | 'cancelled';
         profileId?: string;
@@ -164078,15 +164078,15 @@ export type ListPostsData = {
          */
         externalId?: string;
         /**
-         * Comma-separated platforms. A post matches when one of its platforms is listed. Takes accountId, profileId or externalId.
+         * Comma-separated platforms. A post matches when one of its platforms is listed. With the scheduled sorts, also send accountId, profileId, externalId, search, tags or updatedSince.
          */
         platform?: string;
         /**
-         * The scheduled sorts take every filter. created-desc and created-asc take createdBy and includeHidden, and every filter but externalId when search, tags or updatedSince is sent. status-asc and platform-asc order by status or by the first platform, then newest scheduled first. platform-asc orders at most 30,000 posts, and so does status-asc with any filter but status, fromDate, toDate and includeHidden: over that, narrow the list with fromDate and toDate, or with accountId, profileId, status or createdBy.
+         * The scheduled sorts take every filter. The others take every filter but externalId. status-asc and platform-asc order by status or by the first platform, then newest scheduled first. platform-asc orders at most 50,000 posts of an account or profile, or 40,000 of a team: over that, narrow the list with fromDate and toDate, or with accountId, profileId, status or createdBy. With a filter, a page of these sorts can hold fewer posts than `limit`, or none, while `pagination.hasMore` is true: follow `pagination.nextCursor`.
          */
         sort?: 'scheduled-desc' | 'scheduled-asc' | 'created-desc' | 'created-asc' | 'status-asc' | 'platform-asc';
         /**
-         * Only the posts this team member created (the `createdBy` of a post). With accountId or profileId, also send fromDate and toDate at most 31 days apart.
+         * Only the posts this team member created (the `createdBy` of a post). With accountId or profileId and a scheduled sort, also send fromDate and toDate at most 31 days apart.
          */
         createdBy?: string;
         /**
@@ -164106,7 +164106,7 @@ export type ListPostsData = {
          */
         tags?: string;
         /**
-         * Only the posts changed since this instant, or with a platform that changed since. When more than 5,000 posts of the team changed, pages work as with `search`.
+         * Only the posts changed since this instant, or with a platform that changed since. When more than 5,000 posts of the team changed, or the team has more than 40,000 accounts, pages work as with `search`.
          */
         updatedSince?: string;
         /**
