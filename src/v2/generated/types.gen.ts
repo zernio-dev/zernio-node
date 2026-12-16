@@ -2510,7 +2510,133 @@ export type MailDiscovery = {
     preflight: Array<unknown>;
     reason?: string | null;
     suggestedEmail: string | null;
-    [key: string]: unknown | string | ('imap' | 'google_oauth' | 'microsoft_oauth' | 'unsupported') | ('high' | 'medium' | 'low') | Array<unknown> | (string | null) | (string | null) | undefined;
+    /**
+     * Who runs the mailbox. Null when it is not known.
+     */
+    provider: {
+        id: string | null;
+        name: string | null;
+        [key: string]: unknown | (string | null) | (string | null);
+    } | null;
+    /**
+     * Where the settings came from: preset, mx, autoconfig, ispdb, srv, probe, or none when nothing was found.
+     */
+    source: string;
+    /**
+     * Server names changed to the one their certificate is issued for, as on shared hosting. Only when the settings were found.
+     */
+    hostReplacements?: Array<{
+        /**
+         * imap or smtp.
+         */
+        server: string;
+        from: string;
+        to: string;
+        [key: string]: unknown | string;
+    }>;
+    /**
+     * What usually makes this provider ask for a new password later. Only when the settings were found.
+     */
+    reconnectCause?: string | null;
+    /**
+     * With the unsupported route: proton_requires_bridge, forwarding_only, domain_typo (see suggestedEmail) or no_mail_domain. Null on any other route.
+     */
+    unsupportedReason: string | null;
+    /**
+     * Google only: Gmail over IMAP with an app password, when the admin of the account blocks Google sign-in for other apps.
+     */
+    appPasswordFallback?: {
+        imap: {
+            host: string;
+            port: number;
+            security: 'tls' | 'starttls';
+            [key: string]: unknown | string | number | ('tls' | 'starttls');
+        };
+        smtp: {
+            host: string;
+            port: number;
+            security: 'tls' | 'starttls';
+            [key: string]: unknown | string | number | ('tls' | 'starttls');
+        };
+        auth: {
+            kind: string;
+            label: string;
+            why: string;
+            helpUrl: string;
+            steps: Array<string>;
+            [key: string]: unknown | string | Array<string>;
+        };
+        [key: string]: unknown | {
+            host: string;
+            port: number;
+            security: 'tls' | 'starttls';
+            [key: string]: unknown | string | number | ('tls' | 'starttls');
+        } | {
+            host: string;
+            port: number;
+            security: 'tls' | 'starttls';
+            [key: string]: unknown | string | number | ('tls' | 'starttls');
+        } | {
+            kind: string;
+            label: string;
+            why: string;
+            helpUrl: string;
+            steps: Array<string>;
+            [key: string]: unknown | string | Array<string>;
+        };
+    };
+    [key: string]: unknown | string | ('imap' | 'google_oauth' | 'microsoft_oauth' | 'unsupported') | ('high' | 'medium' | 'low') | Array<unknown> | (string | null) | (string | null) | ({
+        id: string | null;
+        name: string | null;
+        [key: string]: unknown | (string | null) | (string | null);
+    } | null) | Array<{
+        /**
+         * imap or smtp.
+         */
+        server: string;
+        from: string;
+        to: string;
+        [key: string]: unknown | string;
+    }> | (string | null) | (string | null) | {
+        imap: {
+            host: string;
+            port: number;
+            security: 'tls' | 'starttls';
+            [key: string]: unknown | string | number | ('tls' | 'starttls');
+        };
+        smtp: {
+            host: string;
+            port: number;
+            security: 'tls' | 'starttls';
+            [key: string]: unknown | string | number | ('tls' | 'starttls');
+        };
+        auth: {
+            kind: string;
+            label: string;
+            why: string;
+            helpUrl: string;
+            steps: Array<string>;
+            [key: string]: unknown | string | Array<string>;
+        };
+        [key: string]: unknown | {
+            host: string;
+            port: number;
+            security: 'tls' | 'starttls';
+            [key: string]: unknown | string | number | ('tls' | 'starttls');
+        } | {
+            host: string;
+            port: number;
+            security: 'tls' | 'starttls';
+            [key: string]: unknown | string | number | ('tls' | 'starttls');
+        } | {
+            kind: string;
+            label: string;
+            why: string;
+            helpUrl: string;
+            steps: Array<string>;
+            [key: string]: unknown | string | Array<string>;
+        };
+    } | undefined;
 };
 
 export type ImapConnection = {
@@ -9928,6 +10054,134 @@ export type PartnershipContent = {
      * What blocks the post or needs attention, in Meta's words. Empty when Meta flags nothing.
      */
     eligibilityErrors: Array<string>;
+};
+
+/**
+ * A Meta product catalog, read from Meta.
+ */
+export type MetaCatalog = {
+    id: string;
+    name: string;
+    /**
+     * The kind of items it holds, as Meta names it, such as commerce or hotels.
+     */
+    vertical: string | null;
+    productCount: number;
+    /**
+     * The Meta business that owns it. Absent when you list the catalogs of an ad account.
+     */
+    businessId?: string | null;
+    [key: string]: unknown | string | (string | null) | number | (string | null) | undefined;
+};
+
+/**
+ * A product of a Meta catalog, read from Meta.
+ */
+export type MetaCatalogProduct = {
+    /**
+     * The Meta id of the product, to use as productId.
+     */
+    id: string;
+    /**
+     * The shop's own SKU.
+     */
+    retailerId: string | null;
+    name: string;
+    description: string | null;
+    url: string | null;
+    imageUrl: string | null;
+    additionalImageUrls: Array<string>;
+    /**
+     * Formatted by Meta with its currency, not a number.
+     */
+    price: string | null;
+    /**
+     * Formatted by Meta, like price.
+     */
+    salePrice: string | null;
+    currency: string | null;
+    availability: string | null;
+    condition: string | null;
+    brand: string | null;
+    category: string | null;
+    productType: string | null;
+    gtin: string | null;
+    inventory: number | null;
+    visibility: string | null;
+    color: string | null;
+    size: string | null;
+    gender: string | null;
+    material: string | null;
+    pattern: string | null;
+    /**
+     * The five custom labels of the product, in order, null where one is not set.
+     */
+    customLabels: Array<string | null>;
+    /**
+     * The status of Meta's review, such as approved, pending or rejected.
+     */
+    reviewStatus: string | null;
+    reviewRejectionReasons: Array<string>;
+    [key: string]: unknown | string | (string | null) | (string | null) | (string | null) | (string | null) | Array<string> | (string | null) | (string | null) | (string | null) | (string | null) | (string | null) | (string | null) | (string | null) | (string | null) | (string | null) | (number | null) | (string | null) | (string | null) | (string | null) | (string | null) | (string | null) | (string | null) | Array<string | null> | (string | null) | Array<string>;
+};
+
+/**
+ * A product set of a Meta catalog, read from Meta.
+ */
+export type MetaProductSet = {
+    /**
+     * The Meta product set id, to send as promotedObject.productSetId of a catalog ad.
+     */
+    id: string;
+    name: string;
+    productCount: number;
+    [key: string]: unknown | string | number;
+};
+
+/**
+ * A product feed of a Meta catalog, read from Meta.
+ */
+export type MetaProductFeed = {
+    id: string;
+    name: string;
+    productCount: number;
+    /**
+     * When Meta fetches the feed file. Null for a feed without a schedule.
+     */
+    schedule: {
+        interval: string;
+        url: string;
+        hour: number | null;
+        dayOfWeek: string | null;
+        [key: string]: unknown | string | (number | null) | (string | null);
+    } | null;
+    createdTime: string | null;
+    latestUpload: MetaFeedUpload | null;
+    [key: string]: unknown | string | number | ({
+        interval: string;
+        url: string;
+        hour: number | null;
+        dayOfWeek: string | null;
+        [key: string]: unknown | string | (number | null) | (string | null);
+    } | null) | (string | null) | (MetaFeedUpload | null);
+};
+
+/**
+ * One upload of a product feed, read from Meta.
+ */
+export type MetaFeedUpload = {
+    id: string;
+    url: string | null;
+    startTime: string | null;
+    /**
+     * Null while Meta still processes it.
+     */
+    endTime: string | null;
+    errorCount: number;
+    warningCount: number;
+    itemsDetected: number;
+    itemsDeleted: number;
+    [key: string]: unknown | string | (string | null) | (string | null) | (string | null) | number;
 };
 
 export type AdVideoUploadJob = {
@@ -18264,10 +18518,28 @@ export type AutomationTemplateSummary = {
     publisher: {
         type: 'team' | 'zernio';
     };
+    /**
+     * team: only your team. link: anyone with the share link can read and install it. public: one of the templates of Zernio.
+     */
     visibility: string;
     version: number;
     automationCount: number;
+    /**
+     * Installs over every team. Always 0 on the templates of Zernio.
+     */
     installs: number;
+    /**
+     * The automations your team made from it. Absent on a shared template and on the ones of Zernio.
+     */
+    installedInTeam?: number;
+    /**
+     * Absent on the templates of Zernio.
+     */
+    createdAt?: string;
+    /**
+     * Absent on the templates of Zernio.
+     */
+    updatedAt?: string;
     /**
      * Zernio's ad rule templates only: stop waste, grow what works, act at set times, or only tell.
      */
@@ -18295,9 +18567,45 @@ export type AutomationTemplate = {
     publisher: {
         type: 'team' | 'zernio';
     };
+    /**
+     * team: only your team. link: anyone with the share link can read and install it. public: one of the templates of Zernio.
+     */
+    visibility: string;
     version: number;
+    /**
+     * What its automations work on.
+     */
+    areas: Array<string>;
     inputs: Array<unknown>;
     automations: Array<unknown>;
+    /**
+     * Installs over every team. Always 0 on the templates of Zernio.
+     */
+    installs: number;
+    /**
+     * Your own templates, while shared by link: the token and the dashboard page that opens it. Null otherwise.
+     */
+    share: {
+        token: string;
+        path: string;
+        [key: string]: unknown | string;
+    } | null;
+    /**
+     * The id of the user who saved it. Only on the templates of your team.
+     */
+    createdBy?: string;
+    /**
+     * The automations your team made from it. Absent on a shared template and on the ones of Zernio.
+     */
+    installedInTeam?: number;
+    /**
+     * Absent on the templates of Zernio.
+     */
+    createdAt?: string;
+    /**
+     * Absent on the templates of Zernio.
+     */
+    updatedAt?: string;
     /**
      * Zernio's ad rule templates only: stop waste, grow what works, act at set times, or only tell.
      */
@@ -18312,20 +18620,1174 @@ export type AutomationTemplate = {
     asksForCampaigns?: boolean;
     [key: string]: unknown | string | {
         type: 'team' | 'zernio';
-    } | number | Array<unknown> | Array<unknown> | ('protect' | 'scale' | 'schedule' | 'alert') | (Array<string> | null) | boolean | undefined;
+    } | number | Array<string> | Array<unknown> | Array<unknown> | ({
+        token: string;
+        path: string;
+        [key: string]: unknown | string;
+    } | null) | ('protect' | 'scale' | 'schedule' | 'alert') | (Array<string> | null) | boolean | undefined;
 };
 
 /**
  * installation, or installations with one result per target (each created or failed): 207 when some targets failed.
  */
-export type AutomationTemplateInstall = {};
+export type AutomationTemplateInstall = {
+    /**
+     * Without targets: what was created.
+     */
+    installation?: {
+        templateId: string;
+        /**
+         * The version of the template it was made from.
+         */
+        templateVersion: number;
+        /**
+         * The automations it created.
+         */
+        automations: Array<Automation>;
+        [key: string]: unknown | string | number | Array<Automation>;
+    };
+    /**
+     * With targets: one result per target, in the order sent.
+     */
+    installations?: Array<{
+        /**
+         * The position of the target in targets, from 0.
+         */
+        target: number;
+        status: 'created' | 'failed';
+        /**
+         * When created.
+         */
+        installation?: {
+            templateId: string;
+            /**
+             * The version of the template it was made from.
+             */
+            templateVersion: number;
+            /**
+             * The automations it created.
+             */
+            automations: Array<Automation>;
+            [key: string]: unknown | string | number | Array<Automation>;
+        };
+        /**
+         * When failed.
+         */
+        error?: {
+            code: string;
+            message: string;
+            param?: string;
+            details?: unknown;
+            [key: string]: unknown | string | undefined;
+        };
+        [key: string]: unknown | number | ('created' | 'failed') | {
+            templateId: string;
+            /**
+             * The version of the template it was made from.
+             */
+            templateVersion: number;
+            /**
+             * The automations it created.
+             */
+            automations: Array<Automation>;
+            [key: string]: unknown | string | number | Array<Automation>;
+        } | {
+            code: string;
+            message: string;
+            param?: string;
+            details?: unknown;
+            [key: string]: unknown | string | undefined;
+        } | undefined;
+    }>;
+    [key: string]: unknown | {
+        templateId: string;
+        /**
+         * The version of the template it was made from.
+         */
+        templateVersion: number;
+        /**
+         * The automations it created.
+         */
+        automations: Array<Automation>;
+        [key: string]: unknown | string | number | Array<Automation>;
+    } | Array<{
+        /**
+         * The position of the target in targets, from 0.
+         */
+        target: number;
+        status: 'created' | 'failed';
+        /**
+         * When created.
+         */
+        installation?: {
+            templateId: string;
+            /**
+             * The version of the template it was made from.
+             */
+            templateVersion: number;
+            /**
+             * The automations it created.
+             */
+            automations: Array<Automation>;
+            [key: string]: unknown | string | number | Array<Automation>;
+        };
+        /**
+         * When failed.
+         */
+        error?: {
+            code: string;
+            message: string;
+            param?: string;
+            details?: unknown;
+            [key: string]: unknown | string | undefined;
+        };
+        [key: string]: unknown | number | ('created' | 'failed') | {
+            templateId: string;
+            /**
+             * The version of the template it was made from.
+             */
+            templateVersion: number;
+            /**
+             * The automations it created.
+             */
+            automations: Array<Automation>;
+            [key: string]: unknown | string | number | Array<Automation>;
+        } | {
+            code: string;
+            message: string;
+            param?: string;
+            details?: unknown;
+            [key: string]: unknown | string | undefined;
+        } | undefined;
+    }> | undefined;
+};
+
+/**
+ * One automation of any kind, in the shape POST and PATCH take: its trigger, graph, limits and the fields of its kind. Lists add graph with include=graph.
+ */
+export type Automation = {
+    id: string;
+    kind: 'ad_rule' | 'event' | 'scheduled' | 'sequence' | 'comment' | 'workflow';
+    name: string;
+    /**
+     * active, paused or draft.
+     */
+    status: string;
+    /**
+     * Send it back as If-Match on PATCH so two editors never overwrite each other.
+     */
+    version: string;
+    createdAt: string;
+    updatedAt: string;
+    /**
+     * What starts it. type decides which of the other fields are there.
+     */
+    trigger: {
+        /**
+         * What starts it, such as schedule, comment.keyword, enrollment or a Zernio event. Absent on a flow whose graph has no trigger step yet.
+         */
+        type?: string;
+        /**
+         * Event automations, sequences and comment to DM.
+         */
+        profileId?: string;
+        /**
+         * Flows, sequences and comment to DM: the account it runs on.
+         */
+        accountId?: string;
+        /**
+         * Event automations: the accounts it is narrowed to. Absent when it watches the whole profile.
+         */
+        accountIds?: Array<string>;
+        /**
+         * Event automations: the facts the event must have. Comment to DM: the keywords.
+         */
+        filter?: {};
+        /**
+         * schedule: the interval, such as 15m or 1d. Absent when it runs at set times.
+         */
+        every?: string;
+        /**
+         * schedule, ad rules only: the weekly times, each with its days (mon to sun) and at (HH:MM, 24-hour).
+         */
+        times?: Array<{
+            days: Array<string>;
+            at: string;
+            [key: string]: unknown | Array<string> | string;
+        }>;
+        startsAt?: string;
+        endsAt?: string;
+        /**
+         * schedule, ad rules only: the daily window with no checks.
+         */
+        quietHours?: {
+            from: string;
+            to: string;
+            [key: string]: unknown | string;
+        };
+        /**
+         * Comment to DM: the post or story it answers. Null answers every one.
+         */
+        platformPostId?: string | null;
+        /**
+         * Comment to DM: post, or ad when platformPostId is a Meta ad id.
+         */
+        targetType?: string;
+        /**
+         * Comment to DM: the Zernio post it waits for or answers.
+         */
+        postId?: string | null;
+        /**
+         * Comment to DM.
+         */
+        postTitle?: string | null;
+        /**
+         * Comment to DM: the ids of the graph steps a run starts at.
+         */
+        entry?: Array<string>;
+        [key: string]: unknown | string | Array<string> | {} | Array<{
+            days: Array<string>;
+            at: string;
+            [key: string]: unknown | Array<string> | string;
+        }> | {
+            from: string;
+            to: string;
+            [key: string]: unknown | string;
+        } | (string | null) | (string | null) | (string | null) | Array<string> | undefined;
+    };
+    /**
+     * Comment to DM only: the dm.keyword trigger, when a DM with the same keywords also starts it. Empty without one.
+     */
+    orTriggers?: Array<{
+        type: string;
+        filter: {};
+        entry: Array<string>;
+        [key: string]: unknown | string | {} | Array<string>;
+    }>;
+    /**
+     * Ad rules and scheduled automations: what each check judges.
+     */
+    subjects?: {
+        /**
+         * campaign, adset, ad, keyword or search_term on an ad rule; post on a scheduled automation.
+         */
+        each: string;
+        /**
+         * Ad rules: the ad account it checks, with the connection that reaches it.
+         */
+        adAccounts?: Array<{
+            accountId: string;
+            adAccountId: string;
+            [key: string]: unknown | string;
+        }>;
+        /**
+         * Ad rules: the only campaigns it checks. Absent when it checks them all.
+         */
+        campaignIds?: Array<string>;
+        /**
+         * Ad rules: narrows what is checked before any metric is read.
+         */
+        filters?: Array<{
+            field: string;
+            op: string;
+            [key: string]: unknown | string;
+        }>;
+        /**
+         * Ad rules: subjects judged together, by their totals.
+         */
+        groups?: Array<{
+            name: string;
+            filters: Array<{
+                field: string;
+                op: string;
+                [key: string]: unknown | string;
+            }>;
+            [key: string]: unknown | string | Array<{
+                field: string;
+                op: string;
+                [key: string]: unknown | string;
+            }>;
+        }>;
+        /**
+         * Scheduled automations: the profile whose posts it checks.
+         */
+        profileId?: string;
+        /**
+         * Scheduled automations: the accounts it is narrowed to.
+         */
+        accountIds?: Array<string>;
+        /**
+         * Scheduled automations: how far back posts are checked, such as 7d.
+         */
+        publishedWithin?: string;
+        [key: string]: unknown | string | Array<{
+            accountId: string;
+            adAccountId: string;
+            [key: string]: unknown | string;
+        }> | Array<string> | Array<{
+            field: string;
+            op: string;
+            [key: string]: unknown | string;
+        }> | Array<{
+            name: string;
+            filters: Array<{
+                field: string;
+                op: string;
+                [key: string]: unknown | string;
+            }>;
+            [key: string]: unknown | string | Array<{
+                field: string;
+                op: string;
+                [key: string]: unknown | string;
+            }>;
+        }> | Array<string> | undefined;
+    };
+    /**
+     * Ad rules only: what a subject must meet. One of all or any, a list whose items are a condition ({ metric, window, op, value }) or another group.
+     */
+    conditions?: {
+        all?: Array<unknown>;
+        any?: Array<unknown>;
+        [key: string]: unknown | Array<unknown> | Array<unknown> | undefined;
+    };
+    /**
+     * Scheduled automations only: the facts a post must have. Absent when it has no filter.
+     */
+    filter?: {};
+    /**
+     * Ad rules only: matches become alerts. Absent when they do not.
+     */
+    alert?: {
+        /**
+         * Matching checks in a row before it acts.
+         */
+        confirmChecks?: number;
+        /**
+         * The alert stays open while these hold.
+         */
+        hold?: {
+            all?: Array<unknown>;
+            any?: Array<unknown>;
+            [key: string]: unknown | Array<unknown> | Array<unknown> | undefined;
+        };
+        /**
+         * The alert is critical while these hold.
+         */
+        critical?: {
+            all?: Array<unknown>;
+            any?: Array<unknown>;
+            [key: string]: unknown | Array<unknown> | Array<unknown> | undefined;
+        };
+        [key: string]: unknown | number | {
+            all?: Array<unknown>;
+            any?: Array<unknown>;
+            [key: string]: unknown | Array<unknown> | Array<unknown> | undefined;
+        } | {
+            all?: Array<unknown>;
+            any?: Array<unknown>;
+            [key: string]: unknown | Array<unknown> | Array<unknown> | undefined;
+        } | undefined;
+    };
+    /**
+     * Ad rules, sequences, event and scheduled automations: what it does, in order. The other fields of a step depend on its type. A flow and a comment to DM automation have them in graph.
+     */
+    steps?: Array<{
+        /**
+         * The step, such as ads.pause, notify.send, approval.request or messages.send.
+         */
+        type: string;
+        id?: string;
+        /**
+         * Sequences: how long it waits after the step before, such as 1d.
+         */
+        after?: string;
+        /**
+         * Sequences: the message it sends, with text and attachments.
+         */
+        message?: {};
+        /**
+         * Sequences: the WhatsApp template it sends.
+         */
+        template?: {};
+        [key: string]: unknown | string | {} | {} | undefined;
+    }>;
+    /**
+     * Every kind but flows.
+     */
+    limits?: {
+        /**
+         * Ad rules, event and scheduled automations: how long a subject is left alone after an action, such as 24h.
+         */
+        cooldown?: string;
+        /**
+         * Ad rules, event and scheduled automations.
+         */
+        maxChangesPerDay?: number;
+        /**
+         * Ad rules: how often it may change one object, over its whole history.
+         */
+        maxChangesPerObject?: number;
+        /**
+         * Sequences: what ends an enrollment early, reply and unsubscribe.
+         */
+        stopOn?: Array<string>;
+        /**
+         * Comment to DM: whether a person is answered once or on every comment.
+         */
+        repeat?: {
+            mode: string;
+            cooldownHours?: number;
+            [key: string]: unknown | string | number | undefined;
+        };
+        /**
+         * Comment to DM.
+         */
+        sameTextDedupeHours?: number | null;
+        [key: string]: unknown | string | number | Array<string> | {
+            mode: string;
+            cooldownHours?: number;
+            [key: string]: unknown | string | number | undefined;
+        } | (number | null) | undefined;
+    };
+    /**
+     * The steps and the edges between them. Lists leave it out unless you send include=graph.
+     */
+    graph?: {
+        nodes: Array<{
+            id: string;
+            type: string;
+            /**
+             * The settings of the step. Absent on some steps saved by older flows.
+             */
+            config?: {};
+            [key: string]: unknown | string | {} | undefined;
+        }>;
+        edges: Array<{
+            id?: string;
+            source: string;
+            target: string;
+            /**
+             * The outcome of the source step this edge follows. Null or absent follows any.
+             */
+            sourceHandle?: string | null;
+            [key: string]: unknown | string | (string | null) | undefined;
+        }>;
+        /**
+         * Flows: the step a run starts at. Absent while it has none.
+         */
+        entryNodeId?: string;
+        /**
+         * Ad rules, sequences, event and scheduled automations: the steps a run starts at.
+         */
+        entry?: Array<string>;
+        /**
+         * Ad rules, sequences, event and scheduled automations: the trigger as the graph holds it.
+         */
+        triggers?: Array<{
+            type: string;
+            config: {};
+            [key: string]: unknown | string | {};
+        }>;
+        [key: string]: unknown | Array<{
+            id: string;
+            type: string;
+            /**
+             * The settings of the step. Absent on some steps saved by older flows.
+             */
+            config?: {};
+            [key: string]: unknown | string | {} | undefined;
+        }> | Array<{
+            id?: string;
+            source: string;
+            target: string;
+            /**
+             * The outcome of the source step this edge follows. Null or absent follows any.
+             */
+            sourceHandle?: string | null;
+            [key: string]: unknown | string | (string | null) | undefined;
+        }> | string | Array<string> | Array<{
+            type: string;
+            config: {};
+            [key: string]: unknown | string | {};
+        }> | undefined;
+    };
+    /**
+     * Flows, sequences and comment to DM: the platform of its account. An ad rule has it on the account in subjects.adAccounts.
+     */
+    platform?: string;
+    /**
+     * Ad rules only: the IANA timezone of trigger.times and trigger.quietHours. Null when the trigger has neither.
+     */
+    timezone?: string | null;
+    /**
+     * Ad rules only: default_utc when the timezone of the ad account is unknown. Null when timezone is.
+     */
+    timezoneSource?: ('ad_account' | 'default_utc') | null;
+    /**
+     * Sequences only: the contacts ever enrolled, how many finished and how many left early.
+     */
+    enrollments?: {
+        total: number;
+        completed: number;
+        exited: number;
+        [key: string]: unknown | number;
+    };
+    /**
+     * Comment to DM only. Automations from before a counter existed can lack it.
+     */
+    stats?: {
+        /**
+         * Comments and DMs that started it.
+         */
+        triggered?: number;
+        /**
+         * DMs sent.
+         */
+        dmsSent?: number;
+        /**
+         * DMs that could not be sent.
+         */
+        dmsFailed?: number;
+        /**
+         * People reached.
+         */
+        uniqueContacts?: number;
+        /**
+         * DMs sent with a tracked link.
+         */
+        trackedSends?: number;
+        /**
+         * Clicks on the tracked links.
+         */
+        linkClicks?: number;
+        /**
+         * People who clicked.
+         */
+        uniqueClicks?: number;
+        /**
+         * DMs delivered.
+         */
+        delivered?: number;
+        /**
+         * DMs read.
+         */
+        read?: number;
+        /**
+         * People left out by the audience rules.
+         */
+        audienceSkipped?: number;
+        /**
+         * Times the follow gate asked.
+         */
+        followGateSent?: number;
+        /**
+         * Times the follow gate let the person through.
+         */
+        followGatePassed?: number;
+        /**
+         * Times the follow gate did not.
+         */
+        followGateFailed?: number;
+        [key: string]: unknown | number | undefined;
+    };
+    /**
+     * Comment to DM only: present when the graph only comes near what the automation does.
+     */
+    readOnly?: true;
+    /**
+     * When an ad rule last checked. Null before its first check and on every other kind, whose runs say when they started.
+     */
+    lastCheckAt: string | null;
+    /**
+     * When an ad rule checks next. Null while it is paused and on every other kind.
+     */
+    nextCheckAt: string | null;
+    /**
+     * Flows, sequences and comment automations. Absent when unset; send null on a comment automation to clear it.
+     */
+    description?: string;
+    contactGate?: {
+        /**
+         * What the DM asks for. Phone numbers need their country code.
+         */
+        field: 'email' | 'phone' | 'either';
+        /**
+         * The question the DM asks before the reward.
+         */
+        message: string;
+    } | null;
+    /**
+     * Comment automations only, with include=keywordMisses: comments that reached the automation and matched no keyword, by day.
+     */
+    keywordMisses?: {
+        total: number;
+        retentionDays: number;
+        samples: Array<{
+            commentText?: string | null;
+            commenterName?: string | null;
+            excludedBy?: string;
+            at?: string;
+        }>;
+    };
+    /**
+     * Flows only, read-only: the profile the flow was saved in. It stays the same when the account of the flow moves to another profile.
+     */
+    profileId?: string;
+    /**
+     * For an automation of any kind installed from a saved template, when you read that one automation: lists, create and update leave it out. The message template of a comment to DM automation is in graph.
+     */
+    template?: {
+        id: string;
+        /**
+         * Null once the template is deleted or no longer shared with you.
+         */
+        name: string | null;
+        /**
+         * The version the automation was installed from.
+         */
+        version: number;
+        /**
+         * The version of the template now. Null once the template is deleted or no longer shared with you.
+         */
+        latestVersion: number | null;
+    };
+    /**
+     * Flows only: v1 totalStarted, totalCompleted and totalExited. A sequence counts its contacts in enrollments, a comment to DM automation in stats; other kinds have none.
+     */
+    runCounts?: {
+        /**
+         * Runs started, since the flow was created.
+         */
+        started: number;
+        /**
+         * Runs that reached the end of the flow, an end step included.
+         */
+        completed: number;
+        /**
+         * Runs that left early: a handoff step, an agent step that hands off with handoffPolicy end_run, a newer run in the same conversation, or a wait that expired. A failed run counts as started only.
+         */
+        exited: number;
+    };
+    /**
+     * Comment automations only: the Kit, Klaviyo or Mailchimp connections the email collected by contactGate is sent to after the DM, with double opt-in. A failure there never holds the DM.
+     */
+    contactDestinations?: Array<{
+        accountId: string;
+        targetType: 'form' | 'list' | 'audience';
+        targetId: string;
+        targetName?: string;
+    }>;
+    /**
+     * On create and update only: settings that were saved but will not take effect, such as liking Instagram comments, or comments of a YouTube channel connected without comment permission.
+     */
+    warnings?: Array<string>;
+    [key: string]: unknown | string | ('ad_rule' | 'event' | 'scheduled' | 'sequence' | 'comment' | 'workflow') | {
+        /**
+         * What starts it, such as schedule, comment.keyword, enrollment or a Zernio event. Absent on a flow whose graph has no trigger step yet.
+         */
+        type?: string;
+        /**
+         * Event automations, sequences and comment to DM.
+         */
+        profileId?: string;
+        /**
+         * Flows, sequences and comment to DM: the account it runs on.
+         */
+        accountId?: string;
+        /**
+         * Event automations: the accounts it is narrowed to. Absent when it watches the whole profile.
+         */
+        accountIds?: Array<string>;
+        /**
+         * Event automations: the facts the event must have. Comment to DM: the keywords.
+         */
+        filter?: {};
+        /**
+         * schedule: the interval, such as 15m or 1d. Absent when it runs at set times.
+         */
+        every?: string;
+        /**
+         * schedule, ad rules only: the weekly times, each with its days (mon to sun) and at (HH:MM, 24-hour).
+         */
+        times?: Array<{
+            days: Array<string>;
+            at: string;
+            [key: string]: unknown | Array<string> | string;
+        }>;
+        startsAt?: string;
+        endsAt?: string;
+        /**
+         * schedule, ad rules only: the daily window with no checks.
+         */
+        quietHours?: {
+            from: string;
+            to: string;
+            [key: string]: unknown | string;
+        };
+        /**
+         * Comment to DM: the post or story it answers. Null answers every one.
+         */
+        platformPostId?: string | null;
+        /**
+         * Comment to DM: post, or ad when platformPostId is a Meta ad id.
+         */
+        targetType?: string;
+        /**
+         * Comment to DM: the Zernio post it waits for or answers.
+         */
+        postId?: string | null;
+        /**
+         * Comment to DM.
+         */
+        postTitle?: string | null;
+        /**
+         * Comment to DM: the ids of the graph steps a run starts at.
+         */
+        entry?: Array<string>;
+        [key: string]: unknown | string | Array<string> | {} | Array<{
+            days: Array<string>;
+            at: string;
+            [key: string]: unknown | Array<string> | string;
+        }> | {
+            from: string;
+            to: string;
+            [key: string]: unknown | string;
+        } | (string | null) | (string | null) | (string | null) | Array<string> | undefined;
+    } | Array<{
+        type: string;
+        filter: {};
+        entry: Array<string>;
+        [key: string]: unknown | string | {} | Array<string>;
+    }> | {
+        /**
+         * campaign, adset, ad, keyword or search_term on an ad rule; post on a scheduled automation.
+         */
+        each: string;
+        /**
+         * Ad rules: the ad account it checks, with the connection that reaches it.
+         */
+        adAccounts?: Array<{
+            accountId: string;
+            adAccountId: string;
+            [key: string]: unknown | string;
+        }>;
+        /**
+         * Ad rules: the only campaigns it checks. Absent when it checks them all.
+         */
+        campaignIds?: Array<string>;
+        /**
+         * Ad rules: narrows what is checked before any metric is read.
+         */
+        filters?: Array<{
+            field: string;
+            op: string;
+            [key: string]: unknown | string;
+        }>;
+        /**
+         * Ad rules: subjects judged together, by their totals.
+         */
+        groups?: Array<{
+            name: string;
+            filters: Array<{
+                field: string;
+                op: string;
+                [key: string]: unknown | string;
+            }>;
+            [key: string]: unknown | string | Array<{
+                field: string;
+                op: string;
+                [key: string]: unknown | string;
+            }>;
+        }>;
+        /**
+         * Scheduled automations: the profile whose posts it checks.
+         */
+        profileId?: string;
+        /**
+         * Scheduled automations: the accounts it is narrowed to.
+         */
+        accountIds?: Array<string>;
+        /**
+         * Scheduled automations: how far back posts are checked, such as 7d.
+         */
+        publishedWithin?: string;
+        [key: string]: unknown | string | Array<{
+            accountId: string;
+            adAccountId: string;
+            [key: string]: unknown | string;
+        }> | Array<string> | Array<{
+            field: string;
+            op: string;
+            [key: string]: unknown | string;
+        }> | Array<{
+            name: string;
+            filters: Array<{
+                field: string;
+                op: string;
+                [key: string]: unknown | string;
+            }>;
+            [key: string]: unknown | string | Array<{
+                field: string;
+                op: string;
+                [key: string]: unknown | string;
+            }>;
+        }> | Array<string> | undefined;
+    } | {
+        all?: Array<unknown>;
+        any?: Array<unknown>;
+        [key: string]: unknown | Array<unknown> | Array<unknown> | undefined;
+    } | {} | {
+        /**
+         * Matching checks in a row before it acts.
+         */
+        confirmChecks?: number;
+        /**
+         * The alert stays open while these hold.
+         */
+        hold?: {
+            all?: Array<unknown>;
+            any?: Array<unknown>;
+            [key: string]: unknown | Array<unknown> | Array<unknown> | undefined;
+        };
+        /**
+         * The alert is critical while these hold.
+         */
+        critical?: {
+            all?: Array<unknown>;
+            any?: Array<unknown>;
+            [key: string]: unknown | Array<unknown> | Array<unknown> | undefined;
+        };
+        [key: string]: unknown | number | {
+            all?: Array<unknown>;
+            any?: Array<unknown>;
+            [key: string]: unknown | Array<unknown> | Array<unknown> | undefined;
+        } | {
+            all?: Array<unknown>;
+            any?: Array<unknown>;
+            [key: string]: unknown | Array<unknown> | Array<unknown> | undefined;
+        } | undefined;
+    } | Array<{
+        /**
+         * The step, such as ads.pause, notify.send, approval.request or messages.send.
+         */
+        type: string;
+        id?: string;
+        /**
+         * Sequences: how long it waits after the step before, such as 1d.
+         */
+        after?: string;
+        /**
+         * Sequences: the message it sends, with text and attachments.
+         */
+        message?: {};
+        /**
+         * Sequences: the WhatsApp template it sends.
+         */
+        template?: {};
+        [key: string]: unknown | string | {} | {} | undefined;
+    }> | {
+        /**
+         * Ad rules, event and scheduled automations: how long a subject is left alone after an action, such as 24h.
+         */
+        cooldown?: string;
+        /**
+         * Ad rules, event and scheduled automations.
+         */
+        maxChangesPerDay?: number;
+        /**
+         * Ad rules: how often it may change one object, over its whole history.
+         */
+        maxChangesPerObject?: number;
+        /**
+         * Sequences: what ends an enrollment early, reply and unsubscribe.
+         */
+        stopOn?: Array<string>;
+        /**
+         * Comment to DM: whether a person is answered once or on every comment.
+         */
+        repeat?: {
+            mode: string;
+            cooldownHours?: number;
+            [key: string]: unknown | string | number | undefined;
+        };
+        /**
+         * Comment to DM.
+         */
+        sameTextDedupeHours?: number | null;
+        [key: string]: unknown | string | number | Array<string> | {
+            mode: string;
+            cooldownHours?: number;
+            [key: string]: unknown | string | number | undefined;
+        } | (number | null) | undefined;
+    } | {
+        nodes: Array<{
+            id: string;
+            type: string;
+            /**
+             * The settings of the step. Absent on some steps saved by older flows.
+             */
+            config?: {};
+            [key: string]: unknown | string | {} | undefined;
+        }>;
+        edges: Array<{
+            id?: string;
+            source: string;
+            target: string;
+            /**
+             * The outcome of the source step this edge follows. Null or absent follows any.
+             */
+            sourceHandle?: string | null;
+            [key: string]: unknown | string | (string | null) | undefined;
+        }>;
+        /**
+         * Flows: the step a run starts at. Absent while it has none.
+         */
+        entryNodeId?: string;
+        /**
+         * Ad rules, sequences, event and scheduled automations: the steps a run starts at.
+         */
+        entry?: Array<string>;
+        /**
+         * Ad rules, sequences, event and scheduled automations: the trigger as the graph holds it.
+         */
+        triggers?: Array<{
+            type: string;
+            config: {};
+            [key: string]: unknown | string | {};
+        }>;
+        [key: string]: unknown | Array<{
+            id: string;
+            type: string;
+            /**
+             * The settings of the step. Absent on some steps saved by older flows.
+             */
+            config?: {};
+            [key: string]: unknown | string | {} | undefined;
+        }> | Array<{
+            id?: string;
+            source: string;
+            target: string;
+            /**
+             * The outcome of the source step this edge follows. Null or absent follows any.
+             */
+            sourceHandle?: string | null;
+            [key: string]: unknown | string | (string | null) | undefined;
+        }> | string | Array<string> | Array<{
+            type: string;
+            config: {};
+            [key: string]: unknown | string | {};
+        }> | undefined;
+    } | (string | null) | (('ad_account' | 'default_utc') | null) | {
+        total: number;
+        completed: number;
+        exited: number;
+        [key: string]: unknown | number;
+    } | {
+        /**
+         * Comments and DMs that started it.
+         */
+        triggered?: number;
+        /**
+         * DMs sent.
+         */
+        dmsSent?: number;
+        /**
+         * DMs that could not be sent.
+         */
+        dmsFailed?: number;
+        /**
+         * People reached.
+         */
+        uniqueContacts?: number;
+        /**
+         * DMs sent with a tracked link.
+         */
+        trackedSends?: number;
+        /**
+         * Clicks on the tracked links.
+         */
+        linkClicks?: number;
+        /**
+         * People who clicked.
+         */
+        uniqueClicks?: number;
+        /**
+         * DMs delivered.
+         */
+        delivered?: number;
+        /**
+         * DMs read.
+         */
+        read?: number;
+        /**
+         * People left out by the audience rules.
+         */
+        audienceSkipped?: number;
+        /**
+         * Times the follow gate asked.
+         */
+        followGateSent?: number;
+        /**
+         * Times the follow gate let the person through.
+         */
+        followGatePassed?: number;
+        /**
+         * Times the follow gate did not.
+         */
+        followGateFailed?: number;
+        [key: string]: unknown | number | undefined;
+    } | true | (string | null) | (string | null) | ({
+        /**
+         * What the DM asks for. Phone numbers need their country code.
+         */
+        field: 'email' | 'phone' | 'either';
+        /**
+         * The question the DM asks before the reward.
+         */
+        message: string;
+    } | null) | {
+        total: number;
+        retentionDays: number;
+        samples: Array<{
+            commentText?: string | null;
+            commenterName?: string | null;
+            excludedBy?: string;
+            at?: string;
+        }>;
+    } | {
+        id: string;
+        /**
+         * Null once the template is deleted or no longer shared with you.
+         */
+        name: string | null;
+        /**
+         * The version the automation was installed from.
+         */
+        version: number;
+        /**
+         * The version of the template now. Null once the template is deleted or no longer shared with you.
+         */
+        latestVersion: number | null;
+    } | {
+        /**
+         * Runs started, since the flow was created.
+         */
+        started: number;
+        /**
+         * Runs that reached the end of the flow, an end step included.
+         */
+        completed: number;
+        /**
+         * Runs that left early: a handoff step, an agent step that hands off with handoffPolicy end_run, a newer run in the same conversation, or a wait that expired. A failed run counts as started only.
+         */
+        exited: number;
+    } | Array<{
+        accountId: string;
+        targetType: 'form' | 'list' | 'audience';
+        targetId: string;
+        targetName?: string;
+    }> | Array<string> | undefined;
+};
 
 /**
  * One action an ad rule took or held back, in the shape of GET /v1/automations/actions.
  */
 export type AutomationAction = {
     id: string;
-    [key: string]: unknown | string;
+    automationId: string;
+    /**
+     * The name the ad rule had when it acted.
+     */
+    automationName: string;
+    /**
+     * The check that took it: the id of its run.
+     */
+    checkId: string;
+    /**
+     * The id of the step that made it, such as budget.
+     */
+    step: string;
+    /**
+     * What it did, as an absolute change: a budget raised by a percent reads ads.set_budget.
+     */
+    type: string;
+    /**
+     * applied, skipped or failed.
+     */
+    status: string;
+    /**
+     * Why it was skipped or failed, such as already_paused or daily_limit_reached.
+     */
+    reason: string | null;
+    /**
+     * The object it acted on. kind is campaign, adset, ad, keyword or search_term.
+     */
+    subject: {
+        kind: string;
+        id: string;
+        name: string | null;
+        [key: string]: unknown | string | (string | null);
+    };
+    /**
+     * The one value it moved, as it was. Null when it moved none, as for a pause.
+     */
+    previous: {
+        dailyBudget?: number;
+        name?: string;
+        bidAmount?: number;
+        targetCpa?: number;
+        targetRoas?: number;
+        [key: string]: unknown | number | string | undefined;
+    } | null;
+    /**
+     * The value it set, under the same name as in previous.
+     */
+    target: {
+        dailyBudget?: number;
+        name?: string;
+        bidAmount?: number;
+        targetCpa?: number;
+        targetRoas?: number;
+        [key: string]: unknown | number | string | undefined;
+    } | null;
+    /**
+     * The ad platform of the rule.
+     */
+    platform: string;
+    adAccount: {
+        accountId: string;
+        adAccountId: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * The currency of the amounts. Null when it is not known.
+     */
+    currency: string | null;
+    createdAt: string;
+    [key: string]: unknown | string | (string | null) | {
+        kind: string;
+        id: string;
+        name: string | null;
+        [key: string]: unknown | string | (string | null);
+    } | ({
+        dailyBudget?: number;
+        name?: string;
+        bidAmount?: number;
+        targetCpa?: number;
+        targetRoas?: number;
+        [key: string]: unknown | number | string | undefined;
+    } | null) | ({
+        dailyBudget?: number;
+        name?: string;
+        bidAmount?: number;
+        targetCpa?: number;
+        targetRoas?: number;
+        [key: string]: unknown | number | string | undefined;
+    } | null) | {
+        accountId: string;
+        adAccountId: string;
+        [key: string]: unknown | string;
+    } | (string | null);
 };
 
 export type AutomationActionUndo = {
@@ -18421,160 +19883,488 @@ export type AutomationCatalog = {
 /**
  * What the unsaved ad rule would match and do now, in the shape of POST /v1/automations/preview.
  */
-export type AutomationDraftPreview = {};
+export type AutomationDraftPreview = {
+    evaluatedAt: string;
+    /**
+     * The date the windows count from, in timezone.
+     */
+    today: string;
+    timezone: string;
+    /**
+     * True when the ad account has no known timezone and the one shown stands in for it.
+     */
+    timezoneAssumed: boolean;
+    currency: string | null;
+    hourlyThrough: string | null;
+    /**
+     * How many objects the rule judged.
+     */
+    evaluated: number;
+    /**
+     * How many of them matched, also past the ones listed in subjects.
+     */
+    matched: number;
+    /**
+     * True when subjects leaves some out because of limit.
+     */
+    truncated: boolean;
+    /**
+     * The judged objects, matches first, up to limit.
+     */
+    subjects: Array<{
+        subject: {
+            kind: string;
+            id: string;
+            name: string;
+            campaignId: string | null;
+            [key: string]: unknown | string | (string | null);
+        };
+        /**
+         * Rules with groups only: the group the campaign was judged in.
+         */
+        group?: string;
+        matched: boolean;
+        /**
+         * Each condition with the value it read (actual, null when it could not be read) and whether it held (met).
+         */
+        conditions: Array<{
+            path: string;
+            metric: string;
+            window: string;
+            op: string;
+            value: number;
+            actual: number | null;
+            met: boolean;
+            [key: string]: unknown | string | number | (number | null) | boolean;
+        }>;
+        /**
+         * The steps it would run on this subject now. Empty when it did not match.
+         */
+        wouldRun: Array<{
+            step?: string;
+            type: string;
+        }>;
+        [key: string]: unknown | {
+            kind: string;
+            id: string;
+            name: string;
+            campaignId: string | null;
+            [key: string]: unknown | string | (string | null);
+        } | string | boolean | Array<{
+            path: string;
+            metric: string;
+            window: string;
+            op: string;
+            value: number;
+            actual: number | null;
+            met: boolean;
+            [key: string]: unknown | string | number | (number | null) | boolean;
+        }> | Array<{
+            step?: string;
+            type: string;
+        }> | undefined;
+    }>;
+    /**
+     * Rules with groups only: each group with its result.
+     */
+    groups?: Array<{
+        name: string;
+        matched: boolean;
+        conditions: Array<{
+            path: string;
+            metric: string;
+            window: string;
+            op: string;
+            value: number;
+            actual: number | null;
+            met: boolean;
+            [key: string]: unknown | string | number | (number | null) | boolean;
+        }>;
+        campaignIds: Array<string>;
+        [key: string]: unknown | string | boolean | Array<{
+            path: string;
+            metric: string;
+            window: string;
+            op: string;
+            value: number;
+            actual: number | null;
+            met: boolean;
+            [key: string]: unknown | string | number | (number | null) | boolean;
+        }> | Array<string>;
+    }>;
+    [key: string]: unknown | string | boolean | (string | null) | (string | null) | number | Array<{
+        subject: {
+            kind: string;
+            id: string;
+            name: string;
+            campaignId: string | null;
+            [key: string]: unknown | string | (string | null);
+        };
+        /**
+         * Rules with groups only: the group the campaign was judged in.
+         */
+        group?: string;
+        matched: boolean;
+        /**
+         * Each condition with the value it read (actual, null when it could not be read) and whether it held (met).
+         */
+        conditions: Array<{
+            path: string;
+            metric: string;
+            window: string;
+            op: string;
+            value: number;
+            actual: number | null;
+            met: boolean;
+            [key: string]: unknown | string | number | (number | null) | boolean;
+        }>;
+        /**
+         * The steps it would run on this subject now. Empty when it did not match.
+         */
+        wouldRun: Array<{
+            step?: string;
+            type: string;
+        }>;
+        [key: string]: unknown | {
+            kind: string;
+            id: string;
+            name: string;
+            campaignId: string | null;
+            [key: string]: unknown | string | (string | null);
+        } | string | boolean | Array<{
+            path: string;
+            metric: string;
+            window: string;
+            op: string;
+            value: number;
+            actual: number | null;
+            met: boolean;
+            [key: string]: unknown | string | number | (number | null) | boolean;
+        }> | Array<{
+            step?: string;
+            type: string;
+        }> | undefined;
+    }> | Array<{
+        name: string;
+        matched: boolean;
+        conditions: Array<{
+            path: string;
+            metric: string;
+            window: string;
+            op: string;
+            value: number;
+            actual: number | null;
+            met: boolean;
+            [key: string]: unknown | string | number | (number | null) | boolean;
+        }>;
+        campaignIds: Array<string>;
+        [key: string]: unknown | string | boolean | Array<{
+            path: string;
+            metric: string;
+            window: string;
+            op: string;
+            value: number;
+            actual: number | null;
+            met: boolean;
+            [key: string]: unknown | string | number | (number | null) | boolean;
+        }> | Array<string>;
+    }> | undefined;
+};
 
 /**
  * Each check the ad rule's schedule would have run over the replayed days and what it would have done, in the shape of POST /v1/automations/backtest.
  */
-export type AutomationBacktest = {};
-
-/**
- * One automation of any kind, in the shape POST and PATCH take: its trigger, graph, limits and the fields of its kind. Lists add graph with include=graph.
- */
-export type Automation = {
-    id: string;
-    kind: 'ad_rule' | 'event' | 'scheduled' | 'sequence' | 'comment' | 'workflow';
-    name: string;
+export type AutomationBacktest = {
     /**
-     * active, paused or draft.
+     * The first day replayed, in timezone.
      */
-    status: string;
+    from: string;
     /**
-     * Send it back as If-Match on PATCH so two editors never overwrite each other.
+     * The last day replayed: yesterday in timezone.
      */
-    version: string;
-    createdAt: string;
-    updatedAt: string;
+    to: string;
+    timezone: string;
     /**
-     * Flows, sequences and comment automations. Absent when unset; send null on a comment automation to clear it.
+     * True when the ad account has no known timezone and the one shown stands in for it.
      */
-    description?: string;
-    contactGate?: {
+    timezoneAssumed: boolean;
+    currency: string | null;
+    totals: {
         /**
-         * What the DM asks for. Phone numbers need their country code.
+         * Actions it would have taken, without the skipped ones.
          */
-        field: 'email' | 'phone' | 'either';
+        actions: number;
+        pauses: number;
+        activations: number;
         /**
-         * The question the DM asks before the reward.
+         * Changes that raised a budget.
          */
-        message: string;
-    } | null;
+        budgetRaised: number;
+        /**
+         * Changes that lowered a budget.
+         */
+        budgetLowered: number;
+        /**
+         * The net change over every budget action, in currency.
+         */
+        budgetChange: number;
+        notifications: number;
+        skipped: number;
+        /**
+         * Distinct objects it would have acted on.
+         */
+        subjects: number;
+        /**
+         * Matches left alone by the cooldown or a cap, over all the days.
+         */
+        heldBack: number;
+        daysWithActions: number;
+        [key: string]: unknown | number;
+    };
     /**
-     * Comment automations only, with include=keywordMisses: comments that reached the automation and matched no keyword, by day.
+     * Every replayed day, oldest first.
      */
-    keywordMisses?: {
-        total: number;
-        retentionDays: number;
-        samples: Array<{
-            commentText?: string | null;
-            commenterName?: string | null;
-            excludedBy?: string;
-            at?: string;
+    days: Array<{
+        date: string;
+        /**
+         * The checks its schedule would have run that day. 0 on a day it skips.
+         */
+        checks: number;
+        /**
+         * The most objects any check of the day judged.
+         */
+        evaluated: number;
+        /**
+         * The most objects any check of the day matched.
+         */
+        matched: number;
+        /**
+         * Matches left alone all day by the cooldown or a cap.
+         */
+        heldBack: number;
+        actions: Array<{
+            subject: {
+                kind: string;
+                id: string;
+                name: string;
+                campaignId: string | null;
+                [key: string]: unknown | string | (string | null);
+            };
+            /**
+             * Rules with groups only: the group the campaign was judged in.
+             */
+            group?: string;
+            /**
+             * The action, such as ads.pause, ads.set_budget or notify.send.
+             */
+            type: string;
+            /**
+             * Budget changes only: the daily budget before and after.
+             */
+            budget?: {
+                from: number;
+                to: number;
+                [key: string]: unknown | number;
+            };
+            /**
+             * Why it would have been skipped, such as at_limit. Absent when it would have acted.
+             */
+            skipped?: string;
+            [key: string]: unknown | {
+                kind: string;
+                id: string;
+                name: string;
+                campaignId: string | null;
+                [key: string]: unknown | string | (string | null);
+            } | string | {
+                from: number;
+                to: number;
+                [key: string]: unknown | number;
+            } | undefined;
         }>;
-    };
-    /**
-     * Flows only, read-only: the profile the flow was saved in. It stays the same when the account of the flow moves to another profile.
-     */
-    profileId?: string;
-    /**
-     * For an automation of any kind installed from a saved template, when you read that one automation: lists, create and update leave it out. The message template of a comment to DM automation is in graph.
-     */
-    template?: {
-        id: string;
-        /**
-         * Null once the template is deleted or no longer shared with you.
-         */
-        name: string | null;
-        /**
-         * The version the automation was installed from.
-         */
-        version: number;
-        /**
-         * The version of the template now. Null once the template is deleted or no longer shared with you.
-         */
-        latestVersion: number | null;
-    };
-    /**
-     * Flows only: v1 totalStarted, totalCompleted and totalExited. A sequence counts its contacts in enrollments, a comment to DM automation in stats; other kinds have none.
-     */
-    runCounts?: {
-        /**
-         * Runs started, since the flow was created.
-         */
-        started: number;
-        /**
-         * Runs that reached the end of the flow, an end step included.
-         */
-        completed: number;
-        /**
-         * Runs that left early: a handoff step, an agent step that hands off with handoffPolicy end_run, a newer run in the same conversation, or a wait that expired. A failed run counts as started only.
-         */
-        exited: number;
-    };
-    /**
-     * Comment automations only: the Kit, Klaviyo or Mailchimp connections the email collected by contactGate is sent to after the DM, with double opt-in. A failure there never holds the DM.
-     */
-    contactDestinations?: Array<{
-        accountId: string;
-        targetType: 'form' | 'list' | 'audience';
-        targetId: string;
-        targetName?: string;
+        [key: string]: unknown | string | number | Array<{
+            subject: {
+                kind: string;
+                id: string;
+                name: string;
+                campaignId: string | null;
+                [key: string]: unknown | string | (string | null);
+            };
+            /**
+             * Rules with groups only: the group the campaign was judged in.
+             */
+            group?: string;
+            /**
+             * The action, such as ads.pause, ads.set_budget or notify.send.
+             */
+            type: string;
+            /**
+             * Budget changes only: the daily budget before and after.
+             */
+            budget?: {
+                from: number;
+                to: number;
+                [key: string]: unknown | number;
+            };
+            /**
+             * Why it would have been skipped, such as at_limit. Absent when it would have acted.
+             */
+            skipped?: string;
+            [key: string]: unknown | {
+                kind: string;
+                id: string;
+                name: string;
+                campaignId: string | null;
+                [key: string]: unknown | string | (string | null);
+            } | string | {
+                from: number;
+                to: number;
+                [key: string]: unknown | number;
+            } | undefined;
+        }>;
     }>;
     /**
-     * On create and update only: settings that were saved but will not take effect, such as liking Instagram comments, or comments of a YouTube channel connected without comment permission.
+     * What this replay could not know, for example that budgets have no history (budget_assumed).
      */
-    warnings?: Array<string>;
-    [key: string]: unknown | string | ('ad_rule' | 'event' | 'scheduled' | 'sequence' | 'comment' | 'workflow') | ({
-        /**
-         * What the DM asks for. Phone numbers need their country code.
-         */
-        field: 'email' | 'phone' | 'either';
-        /**
-         * The question the DM asks before the reward.
-         */
+    notes: Array<{
+        code: string;
         message: string;
-    } | null) | {
-        total: number;
-        retentionDays: number;
-        samples: Array<{
-            commentText?: string | null;
-            commenterName?: string | null;
-            excludedBy?: string;
-            at?: string;
-        }>;
-    } | {
-        id: string;
+        [key: string]: unknown | string;
+    }>;
+    [key: string]: unknown | string | boolean | (string | null) | {
         /**
-         * Null once the template is deleted or no longer shared with you.
+         * Actions it would have taken, without the skipped ones.
          */
-        name: string | null;
+        actions: number;
+        pauses: number;
+        activations: number;
         /**
-         * The version the automation was installed from.
+         * Changes that raised a budget.
          */
-        version: number;
+        budgetRaised: number;
         /**
-         * The version of the template now. Null once the template is deleted or no longer shared with you.
+         * Changes that lowered a budget.
          */
-        latestVersion: number | null;
-    } | {
+        budgetLowered: number;
         /**
-         * Runs started, since the flow was created.
+         * The net change over every budget action, in currency.
          */
-        started: number;
+        budgetChange: number;
+        notifications: number;
+        skipped: number;
         /**
-         * Runs that reached the end of the flow, an end step included.
+         * Distinct objects it would have acted on.
          */
-        completed: number;
+        subjects: number;
         /**
-         * Runs that left early: a handoff step, an agent step that hands off with handoffPolicy end_run, a newer run in the same conversation, or a wait that expired. A failed run counts as started only.
+         * Matches left alone by the cooldown or a cap, over all the days.
          */
-        exited: number;
+        heldBack: number;
+        daysWithActions: number;
+        [key: string]: unknown | number;
     } | Array<{
-        accountId: string;
-        targetType: 'form' | 'list' | 'audience';
-        targetId: string;
-        targetName?: string;
-    }> | Array<string> | undefined;
+        date: string;
+        /**
+         * The checks its schedule would have run that day. 0 on a day it skips.
+         */
+        checks: number;
+        /**
+         * The most objects any check of the day judged.
+         */
+        evaluated: number;
+        /**
+         * The most objects any check of the day matched.
+         */
+        matched: number;
+        /**
+         * Matches left alone all day by the cooldown or a cap.
+         */
+        heldBack: number;
+        actions: Array<{
+            subject: {
+                kind: string;
+                id: string;
+                name: string;
+                campaignId: string | null;
+                [key: string]: unknown | string | (string | null);
+            };
+            /**
+             * Rules with groups only: the group the campaign was judged in.
+             */
+            group?: string;
+            /**
+             * The action, such as ads.pause, ads.set_budget or notify.send.
+             */
+            type: string;
+            /**
+             * Budget changes only: the daily budget before and after.
+             */
+            budget?: {
+                from: number;
+                to: number;
+                [key: string]: unknown | number;
+            };
+            /**
+             * Why it would have been skipped, such as at_limit. Absent when it would have acted.
+             */
+            skipped?: string;
+            [key: string]: unknown | {
+                kind: string;
+                id: string;
+                name: string;
+                campaignId: string | null;
+                [key: string]: unknown | string | (string | null);
+            } | string | {
+                from: number;
+                to: number;
+                [key: string]: unknown | number;
+            } | undefined;
+        }>;
+        [key: string]: unknown | string | number | Array<{
+            subject: {
+                kind: string;
+                id: string;
+                name: string;
+                campaignId: string | null;
+                [key: string]: unknown | string | (string | null);
+            };
+            /**
+             * Rules with groups only: the group the campaign was judged in.
+             */
+            group?: string;
+            /**
+             * The action, such as ads.pause, ads.set_budget or notify.send.
+             */
+            type: string;
+            /**
+             * Budget changes only: the daily budget before and after.
+             */
+            budget?: {
+                from: number;
+                to: number;
+                [key: string]: unknown | number;
+            };
+            /**
+             * Why it would have been skipped, such as at_limit. Absent when it would have acted.
+             */
+            skipped?: string;
+            [key: string]: unknown | {
+                kind: string;
+                id: string;
+                name: string;
+                campaignId: string | null;
+                [key: string]: unknown | string | (string | null);
+            } | string | {
+                from: number;
+                to: number;
+                [key: string]: unknown | number;
+            } | undefined;
+        }>;
+    }> | Array<{
+        code: string;
+        message: string;
+        [key: string]: unknown | string;
+    }>;
 };
 
 export type ActivatedAutomation = {
@@ -18591,6 +20381,429 @@ export type ActivatedAutomation = {
     version: string;
     createdAt: string;
     updatedAt: string;
+    /**
+     * What starts it. type decides which of the other fields are there.
+     */
+    trigger: {
+        /**
+         * What starts it, such as schedule, comment.keyword, enrollment or a Zernio event. Absent on a flow whose graph has no trigger step yet.
+         */
+        type?: string;
+        /**
+         * Event automations, sequences and comment to DM.
+         */
+        profileId?: string;
+        /**
+         * Flows, sequences and comment to DM: the account it runs on.
+         */
+        accountId?: string;
+        /**
+         * Event automations: the accounts it is narrowed to. Absent when it watches the whole profile.
+         */
+        accountIds?: Array<string>;
+        /**
+         * Event automations: the facts the event must have. Comment to DM: the keywords.
+         */
+        filter?: {};
+        /**
+         * schedule: the interval, such as 15m or 1d. Absent when it runs at set times.
+         */
+        every?: string;
+        /**
+         * schedule, ad rules only: the weekly times, each with its days (mon to sun) and at (HH:MM, 24-hour).
+         */
+        times?: Array<{
+            days: Array<string>;
+            at: string;
+            [key: string]: unknown | Array<string> | string;
+        }>;
+        startsAt?: string;
+        endsAt?: string;
+        /**
+         * schedule, ad rules only: the daily window with no checks.
+         */
+        quietHours?: {
+            from: string;
+            to: string;
+            [key: string]: unknown | string;
+        };
+        /**
+         * Comment to DM: the post or story it answers. Null answers every one.
+         */
+        platformPostId?: string | null;
+        /**
+         * Comment to DM: post, or ad when platformPostId is a Meta ad id.
+         */
+        targetType?: string;
+        /**
+         * Comment to DM: the Zernio post it waits for or answers.
+         */
+        postId?: string | null;
+        /**
+         * Comment to DM.
+         */
+        postTitle?: string | null;
+        /**
+         * Comment to DM: the ids of the graph steps a run starts at.
+         */
+        entry?: Array<string>;
+        [key: string]: unknown | string | Array<string> | {} | Array<{
+            days: Array<string>;
+            at: string;
+            [key: string]: unknown | Array<string> | string;
+        }> | {
+            from: string;
+            to: string;
+            [key: string]: unknown | string;
+        } | (string | null) | (string | null) | (string | null) | Array<string> | undefined;
+    };
+    /**
+     * Comment to DM only: the dm.keyword trigger, when a DM with the same keywords also starts it. Empty without one.
+     */
+    orTriggers?: Array<{
+        type: string;
+        filter: {};
+        entry: Array<string>;
+        [key: string]: unknown | string | {} | Array<string>;
+    }>;
+    /**
+     * Ad rules and scheduled automations: what each check judges.
+     */
+    subjects?: {
+        /**
+         * campaign, adset, ad, keyword or search_term on an ad rule; post on a scheduled automation.
+         */
+        each: string;
+        /**
+         * Ad rules: the ad account it checks, with the connection that reaches it.
+         */
+        adAccounts?: Array<{
+            accountId: string;
+            adAccountId: string;
+            [key: string]: unknown | string;
+        }>;
+        /**
+         * Ad rules: the only campaigns it checks. Absent when it checks them all.
+         */
+        campaignIds?: Array<string>;
+        /**
+         * Ad rules: narrows what is checked before any metric is read.
+         */
+        filters?: Array<{
+            field: string;
+            op: string;
+            [key: string]: unknown | string;
+        }>;
+        /**
+         * Ad rules: subjects judged together, by their totals.
+         */
+        groups?: Array<{
+            name: string;
+            filters: Array<{
+                field: string;
+                op: string;
+                [key: string]: unknown | string;
+            }>;
+            [key: string]: unknown | string | Array<{
+                field: string;
+                op: string;
+                [key: string]: unknown | string;
+            }>;
+        }>;
+        /**
+         * Scheduled automations: the profile whose posts it checks.
+         */
+        profileId?: string;
+        /**
+         * Scheduled automations: the accounts it is narrowed to.
+         */
+        accountIds?: Array<string>;
+        /**
+         * Scheduled automations: how far back posts are checked, such as 7d.
+         */
+        publishedWithin?: string;
+        [key: string]: unknown | string | Array<{
+            accountId: string;
+            adAccountId: string;
+            [key: string]: unknown | string;
+        }> | Array<string> | Array<{
+            field: string;
+            op: string;
+            [key: string]: unknown | string;
+        }> | Array<{
+            name: string;
+            filters: Array<{
+                field: string;
+                op: string;
+                [key: string]: unknown | string;
+            }>;
+            [key: string]: unknown | string | Array<{
+                field: string;
+                op: string;
+                [key: string]: unknown | string;
+            }>;
+        }> | Array<string> | undefined;
+    };
+    /**
+     * Ad rules only: what a subject must meet. One of all or any, a list whose items are a condition ({ metric, window, op, value }) or another group.
+     */
+    conditions?: {
+        all?: Array<unknown>;
+        any?: Array<unknown>;
+        [key: string]: unknown | Array<unknown> | Array<unknown> | undefined;
+    };
+    /**
+     * Scheduled automations only: the facts a post must have. Absent when it has no filter.
+     */
+    filter?: {};
+    /**
+     * Ad rules only: matches become alerts. Absent when they do not.
+     */
+    alert?: {
+        /**
+         * Matching checks in a row before it acts.
+         */
+        confirmChecks?: number;
+        /**
+         * The alert stays open while these hold.
+         */
+        hold?: {
+            all?: Array<unknown>;
+            any?: Array<unknown>;
+            [key: string]: unknown | Array<unknown> | Array<unknown> | undefined;
+        };
+        /**
+         * The alert is critical while these hold.
+         */
+        critical?: {
+            all?: Array<unknown>;
+            any?: Array<unknown>;
+            [key: string]: unknown | Array<unknown> | Array<unknown> | undefined;
+        };
+        [key: string]: unknown | number | {
+            all?: Array<unknown>;
+            any?: Array<unknown>;
+            [key: string]: unknown | Array<unknown> | Array<unknown> | undefined;
+        } | {
+            all?: Array<unknown>;
+            any?: Array<unknown>;
+            [key: string]: unknown | Array<unknown> | Array<unknown> | undefined;
+        } | undefined;
+    };
+    /**
+     * Ad rules, sequences, event and scheduled automations: what it does, in order. The other fields of a step depend on its type. A flow and a comment to DM automation have them in graph.
+     */
+    steps?: Array<{
+        /**
+         * The step, such as ads.pause, notify.send, approval.request or messages.send.
+         */
+        type: string;
+        id?: string;
+        /**
+         * Sequences: how long it waits after the step before, such as 1d.
+         */
+        after?: string;
+        /**
+         * Sequences: the message it sends, with text and attachments.
+         */
+        message?: {};
+        /**
+         * Sequences: the WhatsApp template it sends.
+         */
+        template?: {};
+        [key: string]: unknown | string | {} | {} | undefined;
+    }>;
+    /**
+     * Every kind but flows.
+     */
+    limits?: {
+        /**
+         * Ad rules, event and scheduled automations: how long a subject is left alone after an action, such as 24h.
+         */
+        cooldown?: string;
+        /**
+         * Ad rules, event and scheduled automations.
+         */
+        maxChangesPerDay?: number;
+        /**
+         * Ad rules: how often it may change one object, over its whole history.
+         */
+        maxChangesPerObject?: number;
+        /**
+         * Sequences: what ends an enrollment early, reply and unsubscribe.
+         */
+        stopOn?: Array<string>;
+        /**
+         * Comment to DM: whether a person is answered once or on every comment.
+         */
+        repeat?: {
+            mode: string;
+            cooldownHours?: number;
+            [key: string]: unknown | string | number | undefined;
+        };
+        /**
+         * Comment to DM.
+         */
+        sameTextDedupeHours?: number | null;
+        [key: string]: unknown | string | number | Array<string> | {
+            mode: string;
+            cooldownHours?: number;
+            [key: string]: unknown | string | number | undefined;
+        } | (number | null) | undefined;
+    };
+    /**
+     * The steps and the edges between them. Lists leave it out unless you send include=graph.
+     */
+    graph?: {
+        nodes: Array<{
+            id: string;
+            type: string;
+            /**
+             * The settings of the step. Absent on some steps saved by older flows.
+             */
+            config?: {};
+            [key: string]: unknown | string | {} | undefined;
+        }>;
+        edges: Array<{
+            id?: string;
+            source: string;
+            target: string;
+            /**
+             * The outcome of the source step this edge follows. Null or absent follows any.
+             */
+            sourceHandle?: string | null;
+            [key: string]: unknown | string | (string | null) | undefined;
+        }>;
+        /**
+         * Flows: the step a run starts at. Absent while it has none.
+         */
+        entryNodeId?: string;
+        /**
+         * Ad rules, sequences, event and scheduled automations: the steps a run starts at.
+         */
+        entry?: Array<string>;
+        /**
+         * Ad rules, sequences, event and scheduled automations: the trigger as the graph holds it.
+         */
+        triggers?: Array<{
+            type: string;
+            config: {};
+            [key: string]: unknown | string | {};
+        }>;
+        [key: string]: unknown | Array<{
+            id: string;
+            type: string;
+            /**
+             * The settings of the step. Absent on some steps saved by older flows.
+             */
+            config?: {};
+            [key: string]: unknown | string | {} | undefined;
+        }> | Array<{
+            id?: string;
+            source: string;
+            target: string;
+            /**
+             * The outcome of the source step this edge follows. Null or absent follows any.
+             */
+            sourceHandle?: string | null;
+            [key: string]: unknown | string | (string | null) | undefined;
+        }> | string | Array<string> | Array<{
+            type: string;
+            config: {};
+            [key: string]: unknown | string | {};
+        }> | undefined;
+    };
+    /**
+     * Flows, sequences and comment to DM: the platform of its account. An ad rule has it on the account in subjects.adAccounts.
+     */
+    platform?: string;
+    /**
+     * Ad rules only: the IANA timezone of trigger.times and trigger.quietHours. Null when the trigger has neither.
+     */
+    timezone?: string | null;
+    /**
+     * Ad rules only: default_utc when the timezone of the ad account is unknown. Null when timezone is.
+     */
+    timezoneSource?: ('ad_account' | 'default_utc') | null;
+    /**
+     * Sequences only: the contacts ever enrolled, how many finished and how many left early.
+     */
+    enrollments?: {
+        total: number;
+        completed: number;
+        exited: number;
+        [key: string]: unknown | number;
+    };
+    /**
+     * Comment to DM only. Automations from before a counter existed can lack it.
+     */
+    stats?: {
+        /**
+         * Comments and DMs that started it.
+         */
+        triggered?: number;
+        /**
+         * DMs sent.
+         */
+        dmsSent?: number;
+        /**
+         * DMs that could not be sent.
+         */
+        dmsFailed?: number;
+        /**
+         * People reached.
+         */
+        uniqueContacts?: number;
+        /**
+         * DMs sent with a tracked link.
+         */
+        trackedSends?: number;
+        /**
+         * Clicks on the tracked links.
+         */
+        linkClicks?: number;
+        /**
+         * People who clicked.
+         */
+        uniqueClicks?: number;
+        /**
+         * DMs delivered.
+         */
+        delivered?: number;
+        /**
+         * DMs read.
+         */
+        read?: number;
+        /**
+         * People left out by the audience rules.
+         */
+        audienceSkipped?: number;
+        /**
+         * Times the follow gate asked.
+         */
+        followGateSent?: number;
+        /**
+         * Times the follow gate let the person through.
+         */
+        followGatePassed?: number;
+        /**
+         * Times the follow gate did not.
+         */
+        followGateFailed?: number;
+        [key: string]: unknown | number | undefined;
+    };
+    /**
+     * Comment to DM only: present when the graph only comes near what the automation does.
+     */
+    readOnly?: true;
+    /**
+     * When an ad rule last checked. Null before its first check and on every other kind, whose runs say when they started.
+     */
+    lastCheckAt: string | null;
+    /**
+     * When an ad rule checks next. Null while it is paused and on every other kind.
+     */
+    nextCheckAt: string | null;
     /**
      * Flows, sequences and comment automations. Absent when unset; send null on a comment automation to clear it.
      */
@@ -18680,7 +20893,362 @@ export type ActivatedAutomation = {
         jobId: string;
         windowHours: number;
     };
-    [key: string]: unknown | string | ('ad_rule' | 'event' | 'scheduled' | 'sequence' | 'comment' | 'workflow') | ({
+    [key: string]: unknown | string | ('ad_rule' | 'event' | 'scheduled' | 'sequence' | 'comment' | 'workflow') | {
+        /**
+         * What starts it, such as schedule, comment.keyword, enrollment or a Zernio event. Absent on a flow whose graph has no trigger step yet.
+         */
+        type?: string;
+        /**
+         * Event automations, sequences and comment to DM.
+         */
+        profileId?: string;
+        /**
+         * Flows, sequences and comment to DM: the account it runs on.
+         */
+        accountId?: string;
+        /**
+         * Event automations: the accounts it is narrowed to. Absent when it watches the whole profile.
+         */
+        accountIds?: Array<string>;
+        /**
+         * Event automations: the facts the event must have. Comment to DM: the keywords.
+         */
+        filter?: {};
+        /**
+         * schedule: the interval, such as 15m or 1d. Absent when it runs at set times.
+         */
+        every?: string;
+        /**
+         * schedule, ad rules only: the weekly times, each with its days (mon to sun) and at (HH:MM, 24-hour).
+         */
+        times?: Array<{
+            days: Array<string>;
+            at: string;
+            [key: string]: unknown | Array<string> | string;
+        }>;
+        startsAt?: string;
+        endsAt?: string;
+        /**
+         * schedule, ad rules only: the daily window with no checks.
+         */
+        quietHours?: {
+            from: string;
+            to: string;
+            [key: string]: unknown | string;
+        };
+        /**
+         * Comment to DM: the post or story it answers. Null answers every one.
+         */
+        platformPostId?: string | null;
+        /**
+         * Comment to DM: post, or ad when platformPostId is a Meta ad id.
+         */
+        targetType?: string;
+        /**
+         * Comment to DM: the Zernio post it waits for or answers.
+         */
+        postId?: string | null;
+        /**
+         * Comment to DM.
+         */
+        postTitle?: string | null;
+        /**
+         * Comment to DM: the ids of the graph steps a run starts at.
+         */
+        entry?: Array<string>;
+        [key: string]: unknown | string | Array<string> | {} | Array<{
+            days: Array<string>;
+            at: string;
+            [key: string]: unknown | Array<string> | string;
+        }> | {
+            from: string;
+            to: string;
+            [key: string]: unknown | string;
+        } | (string | null) | (string | null) | (string | null) | Array<string> | undefined;
+    } | Array<{
+        type: string;
+        filter: {};
+        entry: Array<string>;
+        [key: string]: unknown | string | {} | Array<string>;
+    }> | {
+        /**
+         * campaign, adset, ad, keyword or search_term on an ad rule; post on a scheduled automation.
+         */
+        each: string;
+        /**
+         * Ad rules: the ad account it checks, with the connection that reaches it.
+         */
+        adAccounts?: Array<{
+            accountId: string;
+            adAccountId: string;
+            [key: string]: unknown | string;
+        }>;
+        /**
+         * Ad rules: the only campaigns it checks. Absent when it checks them all.
+         */
+        campaignIds?: Array<string>;
+        /**
+         * Ad rules: narrows what is checked before any metric is read.
+         */
+        filters?: Array<{
+            field: string;
+            op: string;
+            [key: string]: unknown | string;
+        }>;
+        /**
+         * Ad rules: subjects judged together, by their totals.
+         */
+        groups?: Array<{
+            name: string;
+            filters: Array<{
+                field: string;
+                op: string;
+                [key: string]: unknown | string;
+            }>;
+            [key: string]: unknown | string | Array<{
+                field: string;
+                op: string;
+                [key: string]: unknown | string;
+            }>;
+        }>;
+        /**
+         * Scheduled automations: the profile whose posts it checks.
+         */
+        profileId?: string;
+        /**
+         * Scheduled automations: the accounts it is narrowed to.
+         */
+        accountIds?: Array<string>;
+        /**
+         * Scheduled automations: how far back posts are checked, such as 7d.
+         */
+        publishedWithin?: string;
+        [key: string]: unknown | string | Array<{
+            accountId: string;
+            adAccountId: string;
+            [key: string]: unknown | string;
+        }> | Array<string> | Array<{
+            field: string;
+            op: string;
+            [key: string]: unknown | string;
+        }> | Array<{
+            name: string;
+            filters: Array<{
+                field: string;
+                op: string;
+                [key: string]: unknown | string;
+            }>;
+            [key: string]: unknown | string | Array<{
+                field: string;
+                op: string;
+                [key: string]: unknown | string;
+            }>;
+        }> | Array<string> | undefined;
+    } | {
+        all?: Array<unknown>;
+        any?: Array<unknown>;
+        [key: string]: unknown | Array<unknown> | Array<unknown> | undefined;
+    } | {} | {
+        /**
+         * Matching checks in a row before it acts.
+         */
+        confirmChecks?: number;
+        /**
+         * The alert stays open while these hold.
+         */
+        hold?: {
+            all?: Array<unknown>;
+            any?: Array<unknown>;
+            [key: string]: unknown | Array<unknown> | Array<unknown> | undefined;
+        };
+        /**
+         * The alert is critical while these hold.
+         */
+        critical?: {
+            all?: Array<unknown>;
+            any?: Array<unknown>;
+            [key: string]: unknown | Array<unknown> | Array<unknown> | undefined;
+        };
+        [key: string]: unknown | number | {
+            all?: Array<unknown>;
+            any?: Array<unknown>;
+            [key: string]: unknown | Array<unknown> | Array<unknown> | undefined;
+        } | {
+            all?: Array<unknown>;
+            any?: Array<unknown>;
+            [key: string]: unknown | Array<unknown> | Array<unknown> | undefined;
+        } | undefined;
+    } | Array<{
+        /**
+         * The step, such as ads.pause, notify.send, approval.request or messages.send.
+         */
+        type: string;
+        id?: string;
+        /**
+         * Sequences: how long it waits after the step before, such as 1d.
+         */
+        after?: string;
+        /**
+         * Sequences: the message it sends, with text and attachments.
+         */
+        message?: {};
+        /**
+         * Sequences: the WhatsApp template it sends.
+         */
+        template?: {};
+        [key: string]: unknown | string | {} | {} | undefined;
+    }> | {
+        /**
+         * Ad rules, event and scheduled automations: how long a subject is left alone after an action, such as 24h.
+         */
+        cooldown?: string;
+        /**
+         * Ad rules, event and scheduled automations.
+         */
+        maxChangesPerDay?: number;
+        /**
+         * Ad rules: how often it may change one object, over its whole history.
+         */
+        maxChangesPerObject?: number;
+        /**
+         * Sequences: what ends an enrollment early, reply and unsubscribe.
+         */
+        stopOn?: Array<string>;
+        /**
+         * Comment to DM: whether a person is answered once or on every comment.
+         */
+        repeat?: {
+            mode: string;
+            cooldownHours?: number;
+            [key: string]: unknown | string | number | undefined;
+        };
+        /**
+         * Comment to DM.
+         */
+        sameTextDedupeHours?: number | null;
+        [key: string]: unknown | string | number | Array<string> | {
+            mode: string;
+            cooldownHours?: number;
+            [key: string]: unknown | string | number | undefined;
+        } | (number | null) | undefined;
+    } | {
+        nodes: Array<{
+            id: string;
+            type: string;
+            /**
+             * The settings of the step. Absent on some steps saved by older flows.
+             */
+            config?: {};
+            [key: string]: unknown | string | {} | undefined;
+        }>;
+        edges: Array<{
+            id?: string;
+            source: string;
+            target: string;
+            /**
+             * The outcome of the source step this edge follows. Null or absent follows any.
+             */
+            sourceHandle?: string | null;
+            [key: string]: unknown | string | (string | null) | undefined;
+        }>;
+        /**
+         * Flows: the step a run starts at. Absent while it has none.
+         */
+        entryNodeId?: string;
+        /**
+         * Ad rules, sequences, event and scheduled automations: the steps a run starts at.
+         */
+        entry?: Array<string>;
+        /**
+         * Ad rules, sequences, event and scheduled automations: the trigger as the graph holds it.
+         */
+        triggers?: Array<{
+            type: string;
+            config: {};
+            [key: string]: unknown | string | {};
+        }>;
+        [key: string]: unknown | Array<{
+            id: string;
+            type: string;
+            /**
+             * The settings of the step. Absent on some steps saved by older flows.
+             */
+            config?: {};
+            [key: string]: unknown | string | {} | undefined;
+        }> | Array<{
+            id?: string;
+            source: string;
+            target: string;
+            /**
+             * The outcome of the source step this edge follows. Null or absent follows any.
+             */
+            sourceHandle?: string | null;
+            [key: string]: unknown | string | (string | null) | undefined;
+        }> | string | Array<string> | Array<{
+            type: string;
+            config: {};
+            [key: string]: unknown | string | {};
+        }> | undefined;
+    } | (string | null) | (('ad_account' | 'default_utc') | null) | {
+        total: number;
+        completed: number;
+        exited: number;
+        [key: string]: unknown | number;
+    } | {
+        /**
+         * Comments and DMs that started it.
+         */
+        triggered?: number;
+        /**
+         * DMs sent.
+         */
+        dmsSent?: number;
+        /**
+         * DMs that could not be sent.
+         */
+        dmsFailed?: number;
+        /**
+         * People reached.
+         */
+        uniqueContacts?: number;
+        /**
+         * DMs sent with a tracked link.
+         */
+        trackedSends?: number;
+        /**
+         * Clicks on the tracked links.
+         */
+        linkClicks?: number;
+        /**
+         * People who clicked.
+         */
+        uniqueClicks?: number;
+        /**
+         * DMs delivered.
+         */
+        delivered?: number;
+        /**
+         * DMs read.
+         */
+        read?: number;
+        /**
+         * People left out by the audience rules.
+         */
+        audienceSkipped?: number;
+        /**
+         * Times the follow gate asked.
+         */
+        followGateSent?: number;
+        /**
+         * Times the follow gate let the person through.
+         */
+        followGatePassed?: number;
+        /**
+         * Times the follow gate did not.
+         */
+        followGateFailed?: number;
+        [key: string]: unknown | number | undefined;
+    } | true | (string | null) | (string | null) | ({
         /**
          * What the DM asks for. Phone numbers need their country code.
          */
@@ -18972,15 +21540,34 @@ export type AutomationPreview = {
 export type AutomationApproval = {
     id: string;
     automationId: string;
+    /**
+     * The check that found the matches and sent the request.
+     */
+    checkId: string;
     status: 'pending' | 'approved' | 'rejected' | 'expired' | 'cancelled';
+    /**
+     * The emails the request was sent to.
+     */
+    to: Array<string>;
     /**
      * The key's owner is one of the approvers and the request is still pending.
      */
     canDecide: boolean;
     expiresAt: string;
     createdAt: string;
+    /**
+     * Who approved or rejected it. Null while undecided.
+     */
+    decidedBy: {
+        email: string;
+        [key: string]: unknown | string;
+    } | null;
+    decidedAt: string | null;
     changes: Array<unknown>;
-    [key: string]: unknown | string | ('pending' | 'approved' | 'rejected' | 'expired' | 'cancelled') | boolean | Array<unknown>;
+    [key: string]: unknown | string | ('pending' | 'approved' | 'rejected' | 'expired' | 'cancelled') | Array<string> | boolean | ({
+        email: string;
+        [key: string]: unknown | string;
+    } | null) | (string | null) | Array<unknown>;
 };
 
 export type AutomationApprovalJob = {
@@ -20925,7 +23512,27 @@ export type DiscordScheduledEvent = {
     entity_type: number;
     channel_id?: string | null;
     user_count?: number;
-    [key: string]: unknown | string | (string | null) | (string | null) | number | (string | null) | undefined;
+    creator_id?: string | null;
+    /**
+     * Always 2: only the members of the server see it.
+     */
+    privacy_level?: number;
+    entity_id?: string | null;
+    /**
+     * An external event has its location here.
+     */
+    entity_metadata?: {
+        location?: string;
+        [key: string]: unknown | string | undefined;
+    } | null;
+    /**
+     * The hash of the cover, to build its URL on cdn.discordapp.com.
+     */
+    image?: string | null;
+    [key: string]: unknown | string | (string | null) | (string | null) | number | (string | null) | (string | null) | (string | null) | ({
+        location?: string;
+        [key: string]: unknown | string | undefined;
+    } | null) | (string | null) | undefined;
 };
 
 /**
@@ -20943,13 +23550,21 @@ export type DiscordMessage = {
         [key: string]: unknown | string | (string | null) | (string | null) | undefined;
     };
     timestamp: string;
+    /**
+     * Discord attachment objects.
+     */
+    attachments?: Array<{}>;
+    /**
+     * Discord embed objects.
+     */
+    embeds?: Array<{}>;
     [key: string]: unknown | string | {
         id: string;
         username?: string;
         global_name?: string | null;
         avatar?: string | null;
         [key: string]: unknown | string | (string | null) | (string | null) | undefined;
-    } | undefined;
+    } | Array<{}> | Array<{}> | undefined;
 };
 
 export type DiscordPin = {
@@ -21043,7 +23658,25 @@ export type WhatsAppLibraryTemplate = {
     name: string;
     language: string;
     availableLanguages: Array<string>;
-    [key: string]: unknown | string | Array<string>;
+    category?: string;
+    body?: string;
+    /**
+     * A sample of each variable of the body, in order.
+     */
+    body_params?: Array<string>;
+    /**
+     * type is as Meta names it, such as QUICK_REPLY, URL, PHONE_NUMBER or OTP.
+     */
+    buttons?: Array<{
+        type?: string;
+        text?: string;
+        [key: string]: unknown | string | undefined;
+    }>;
+    [key: string]: unknown | string | Array<string> | Array<string> | Array<{
+        type?: string;
+        text?: string;
+        [key: string]: unknown | string | undefined;
+    }> | undefined;
 };
 
 export type WhatsAppFlowsEncryptionKey = {
@@ -21353,6 +23986,51 @@ export type SharedWhatsAppSandbox = {
     };
 } | null;
 
+export type PhoneNumberClaim = {
+    /**
+     * In E.164. Null when the link is for any number.
+     */
+    phoneNumber: string | null;
+    country: {
+        code: string;
+        needsKyc: boolean;
+        monthlyCents: number;
+        /**
+         * Every number type of the country.
+         */
+        types: Array<{}>;
+        [key: string]: unknown | string | boolean | number | Array<{}>;
+    };
+    /**
+     * The number type of the link, as one of country.types.
+     */
+    type: {};
+    /**
+     * The area code of the link, its name and how many numbers it has. Null when the link names none.
+     */
+    area: {
+        ndc: string;
+        name: string;
+        count: number;
+        [key: string]: unknown | string | number;
+    } | null;
+    [key: string]: unknown | (string | null) | {
+        code: string;
+        needsKyc: boolean;
+        monthlyCents: number;
+        /**
+         * Every number type of the country.
+         */
+        types: Array<{}>;
+        [key: string]: unknown | string | boolean | number | Array<{}>;
+    } | {} | ({
+        ndc: string;
+        name: string;
+        count: number;
+        [key: string]: unknown | string | number;
+    } | null);
+};
+
 export type StockWatch = {
     id: string;
     country: string;
@@ -21573,7 +24251,11 @@ export type RcsAgent = {
 export type RcsTestDevice = {
     testDeviceId: string;
     phoneNumber: string;
-    [key: string]: unknown | string;
+    /**
+     * PENDING, ACCEPTED or DECLINED. The phone gets messages once it accepts the invite.
+     */
+    inviteStatus?: string;
+    [key: string]: unknown | string | undefined;
 };
 
 export type RcsCapability = {
@@ -24180,7 +26862,7 @@ export type BroadcastRecipientImportJob = {
 };
 
 /**
- * A phone or WhatsApp call. Timing, routing, recording and transcription flags and billing come as on the call record; transcript only on GET /v2/calls/{callId}.
+ * A phone or WhatsApp call.
  */
 export type Call = {
     id: string;
@@ -24193,7 +26875,160 @@ export type Call = {
     contactId?: string | null;
     contactName?: string | null;
     contentNotRetained?: true;
-    [key: string]: unknown | string | ('pstn' | 'whatsapp') | ('inbound' | 'outbound') | ('ringing' | 'answered' | 'ended' | 'failed') | (string | null) | (string | null) | (string | null) | (string | null) | true | undefined;
+    /**
+     * The inbox conversation with the other party. Null when there is none.
+     */
+    conversationId: string | null;
+    /**
+     * Where the call was routed (tel:, sip: or wss:), as it was when it was routed.
+     */
+    forwardTo: string | null;
+    /**
+     * Outbound phone calls only: what the person hears on answering, before the bridge.
+     */
+    greeting: string | null;
+    /**
+     * True when an inbound call went to voicemail.
+     */
+    isVoicemail: boolean | null;
+    /**
+     * Whether answering machine detection was asked for on this outbound call.
+     */
+    amd: boolean;
+    /**
+     * With amd, whether a machine answered. Null until it is known.
+     */
+    answeredMachine: boolean | null;
+    /**
+     * The caller ID shown on the forwarded leg.
+     */
+    forwardCallerId: 'business' | 'caller';
+    /**
+     * Whether this call was set to be recorded.
+     */
+    recordingEnabled: boolean | null;
+    /**
+     * Whether this call was set to be transcribed.
+     */
+    transcriptionEnabled: boolean | null;
+    transcriptionLanguage: 'auto' | 'en' | 'es';
+    startedAt: string | null;
+    answeredAt: string | null;
+    /**
+     * When the call was transferred to another number.
+     */
+    transferredAt: string | null;
+    endedAt: string | null;
+    durationSeconds: number | null;
+    /**
+     * Why it ended, null until it does. meta_rejected: WhatsApp refused to place the call, usually because the person has not allowed calls from your business.
+     */
+    endReason: ('hangup' | 'no_answer' | 'rejected' | 'meta_rejected' | 'error') | null;
+    /**
+     * The carrier's own cause behind endReason, such as normal_clearing.
+     */
+    hangupCause: string | null;
+    /**
+     * The SIP response code that ended the call, such as 486.
+     */
+    sipHangupCause: string | null;
+    /**
+     * What failed during the call, such as the dial, the bridge or the recording. Null when nothing did.
+     */
+    callErrors: Array<{
+        code?: number | null;
+        message?: string | null;
+        [key: string]: unknown | (number | null) | (string | null) | undefined;
+    }> | null;
+    /**
+     * The latest piece of the transcript.
+     */
+    lastTranscriptSnippet: string | null;
+    /**
+     * The whole transcript, on GET /v2/calls/{callId} only: lists leave it out. Null when the call has none.
+     */
+    transcript?: Array<{
+        text?: string | null;
+        confidence?: number | null;
+        at?: string | null;
+        [key: string]: unknown | (string | null) | (number | null) | (string | null) | undefined;
+    }> | null;
+    /**
+     * What the call cost, null until it is known. Each amount is there only when it applies.
+     */
+    billing: {
+        /**
+         * WhatsApp calls: the minutes Meta charges.
+         */
+        metaMinutes?: number | null;
+        /**
+         * The seconds of the phone leg.
+         */
+        telnyxSeconds?: number | null;
+        transcriptionSeconds?: number | null;
+        /**
+         * WhatsApp calls: what Meta charges your WhatsApp Business account. Zernio does not bill it.
+         */
+        metaCostUSD?: number | null;
+        /**
+         * The cost of the phone leg.
+         */
+        telnyxCostUSD?: number | null;
+        recordingCostUSD?: number | null;
+        transcriptionCostUSD?: number | null;
+        /**
+         * What Zernio charges you for the call. Read it instead of adding up the other amounts. What Meta charges you directly is not in it.
+         */
+        billableCostUSD?: number | null;
+        /**
+         * billableCostUSD plus metaCostUSD.
+         */
+        totalCostUSD?: number | null;
+        currency?: string | null;
+        [key: string]: unknown | (number | null) | (number | null) | (number | null) | (number | null) | (number | null) | (number | null) | (number | null) | (number | null) | (number | null) | (string | null) | undefined;
+    } | null;
+    createdAt: string;
+    updatedAt: string;
+    [key: string]: unknown | string | ('pstn' | 'whatsapp') | ('inbound' | 'outbound') | ('ringing' | 'answered' | 'ended' | 'failed') | (string | null) | (string | null) | (string | null) | (string | null) | true | (string | null) | (string | null) | (string | null) | (boolean | null) | boolean | (boolean | null) | ('business' | 'caller') | (boolean | null) | (boolean | null) | ('auto' | 'en' | 'es') | (string | null) | (string | null) | (string | null) | (string | null) | (number | null) | (('hangup' | 'no_answer' | 'rejected' | 'meta_rejected' | 'error') | null) | (string | null) | (string | null) | (Array<{
+        code?: number | null;
+        message?: string | null;
+        [key: string]: unknown | (number | null) | (string | null) | undefined;
+    }> | null) | (string | null) | (Array<{
+        text?: string | null;
+        confidence?: number | null;
+        at?: string | null;
+        [key: string]: unknown | (string | null) | (number | null) | (string | null) | undefined;
+    }> | null) | ({
+        /**
+         * WhatsApp calls: the minutes Meta charges.
+         */
+        metaMinutes?: number | null;
+        /**
+         * The seconds of the phone leg.
+         */
+        telnyxSeconds?: number | null;
+        transcriptionSeconds?: number | null;
+        /**
+         * WhatsApp calls: what Meta charges your WhatsApp Business account. Zernio does not bill it.
+         */
+        metaCostUSD?: number | null;
+        /**
+         * The cost of the phone leg.
+         */
+        telnyxCostUSD?: number | null;
+        recordingCostUSD?: number | null;
+        transcriptionCostUSD?: number | null;
+        /**
+         * What Zernio charges you for the call. Read it instead of adding up the other amounts. What Meta charges you directly is not in it.
+         */
+        billableCostUSD?: number | null;
+        /**
+         * billableCostUSD plus metaCostUSD.
+         */
+        totalCostUSD?: number | null;
+        currency?: string | null;
+        [key: string]: unknown | (number | null) | (number | null) | (number | null) | (number | null) | (number | null) | (number | null) | (number | null) | (number | null) | (number | null) | (string | null) | undefined;
+    } | null) | undefined;
 };
 
 export type DialedCall = {
@@ -27608,7 +30443,19 @@ export type BalanceTopUpPayment = {
     taxCents: number;
     chargedCents: number;
     totalCents: number;
-    [key: string]: unknown | string | ('succeeded' | 'processing' | 'requires_action') | (string | null) | number;
+    /**
+     * The tax and its rate, such as VAT 21%. Null when no tax is charged.
+     */
+    taxLabel: string | null;
+    /**
+     * True for an EU business whose VAT id is confirmed: no VAT is charged and the invoice says reverse charge.
+     */
+    reverseCharge: boolean;
+    /**
+     * Always true, as feeCents is always 0: there is no card fee.
+     */
+    feeIsExact: boolean;
+    [key: string]: unknown | string | ('succeeded' | 'processing' | 'requires_action') | (string | null) | number | (string | null) | boolean;
 };
 
 export type Payee = {
@@ -27695,6 +30542,14 @@ export type BalanceAutoRecharge = {
     retryCount: number;
     nextRetryAt: string | null;
     monthRechargedCents: number;
+    /**
+     * True while auto top-up is on but charges nothing until the billing owner adds funds once.
+     */
+    awaitsFirstPayment: boolean;
+    /**
+     * True while the rule is the one every account starts with, which nobody chose or agreed to yet. awaitsFirstPayment is true too.
+     */
+    untouchedDefault: boolean;
     [key: string]: unknown | boolean | number | (number | null) | (number | null) | (string | null) | (string | null) | (string | null);
 };
 
@@ -73173,9 +76028,7 @@ export type ListAccountCatalogsResponses = {
      */
     200: {
         businessId: string | null;
-        data: Array<{
-            [key: string]: unknown;
-        }>;
+        data: Array<MetaCatalog>;
     };
 };
 
@@ -73290,11 +76143,9 @@ export type CreateCatalogError = CreateCatalogErrors[keyof CreateCatalogErrors];
 
 export type CreateCatalogResponses = {
     /**
-     * The catalog as Meta returns it, normalized.
+     * Success
      */
-    201: {
-        [key: string]: unknown;
-    };
+    201: MetaCatalog;
 };
 
 export type CreateCatalogResponse = CreateCatalogResponses[keyof CreateCatalogResponses];
@@ -73492,11 +76343,9 @@ export type GetCatalogError = GetCatalogErrors[keyof GetCatalogErrors];
 
 export type GetCatalogResponses = {
     /**
-     * The catalog as Meta returns it, normalized.
+     * Success
      */
-    200: {
-        [key: string]: unknown;
-    };
+    200: MetaCatalog;
 };
 
 export type GetCatalogResponse = GetCatalogResponses[keyof GetCatalogResponses];
@@ -73609,9 +76458,7 @@ export type ListCatalogProductsResponses = {
      * Success
      */
     200: {
-        data: Array<{
-            [key: string]: unknown;
-        }>;
+        data: Array<MetaCatalogProduct>;
         pagination: {
             /**
              * Send it as cursor, with the same query, to read the next page; null on the last page. To go back, send again a cursor received earlier: it reads from that point. Cursors do not expire, except where the list says so (changedSince) and where a list relays a platform cursor the platform expires.
@@ -73752,11 +76599,9 @@ export type CreateCatalogProductError = CreateCatalogProductErrors[keyof CreateC
 
 export type CreateCatalogProductResponses = {
     /**
-     * The product as Meta returns it, normalized.
+     * Success
      */
-    201: {
-        [key: string]: unknown;
-    };
+    201: MetaCatalogProduct;
 };
 
 export type CreateCatalogProductResponse = CreateCatalogProductResponses[keyof CreateCatalogProductResponses];
@@ -73956,11 +76801,9 @@ export type GetCatalogProductError = GetCatalogProductErrors[keyof GetCatalogPro
 
 export type GetCatalogProductResponses = {
     /**
-     * The product as Meta returns it, normalized.
+     * Success
      */
-    200: {
-        [key: string]: unknown;
-    };
+    200: MetaCatalogProduct;
 };
 
 export type GetCatalogProductResponse = GetCatalogProductResponses[keyof GetCatalogProductResponses];
@@ -74090,11 +76933,9 @@ export type UpdateCatalogProductError = UpdateCatalogProductErrors[keyof UpdateC
 
 export type UpdateCatalogProductResponses = {
     /**
-     * The product as Meta returns it, normalized.
+     * Success
      */
-    200: {
-        [key: string]: unknown;
-    };
+    200: MetaCatalogProduct;
 };
 
 export type UpdateCatalogProductResponse = UpdateCatalogProductResponses[keyof UpdateCatalogProductResponses];
@@ -74195,9 +77036,7 @@ export type ListCatalogProductSetsResponses = {
      * Success
      */
     200: {
-        data: Array<{
-            [key: string]: unknown;
-        }>;
+        data: Array<MetaProductSet>;
     };
 };
 
@@ -74419,9 +77258,7 @@ export type ListCatalogFeedsResponses = {
      * Success
      */
     200: {
-        data: Array<{
-            [key: string]: unknown;
-        }>;
+        data: Array<MetaProductFeed>;
     };
 };
 
@@ -74531,11 +77368,9 @@ export type CreateCatalogFeedError = CreateCatalogFeedErrors[keyof CreateCatalog
 
 export type CreateCatalogFeedResponses = {
     /**
-     * The feed as Meta returns it, normalized.
+     * Success
      */
-    201: {
-        [key: string]: unknown;
-    };
+    201: MetaProductFeed;
 };
 
 export type CreateCatalogFeedResponse = CreateCatalogFeedResponses[keyof CreateCatalogFeedResponses];
@@ -74895,9 +77730,7 @@ export type ListCatalogFeedUploadsResponses = {
      * Success
      */
     200: {
-        data: Array<{
-            [key: string]: unknown;
-        }>;
+        data: Array<MetaFeedUpload>;
     };
 };
 
@@ -75212,10 +78045,22 @@ export type UpdateCatalogProductSetError = UpdateCatalogProductSetErrors[keyof U
 
 export type UpdateCatalogProductSetResponses = {
     /**
-     * The product set as Meta returns it, normalized.
+     * Success
      */
     200: {
-        [key: string]: unknown;
+        /**
+         * The Meta product set id, to send as promotedObject.productSetId of a catalog ad.
+         */
+        id: string;
+        name: string;
+        /**
+         * How many products match the filter, as Meta counts them when it answers.
+         */
+        productCount: number;
+        /**
+         * The filter as Meta stores it.
+         */
+        filter: {} | null;
     };
 };
 
@@ -105970,7 +108815,7 @@ export type PreviewAutomationDraftData = {
         description?: unknown;
         status?: unknown;
         /**
-         * What starts it. Its type decides the kind: comment.keyword is comment to DM, enrolled a sequence, schedule an ad rule.
+         * What starts it. Its type decides the kind: comment.keyword is comment to DM, enrollment a sequence, schedule an ad rule.
          */
         trigger?: unknown;
         orTriggers?: unknown;
@@ -106082,7 +108927,7 @@ export type BacktestAutomationDraftData = {
         description?: unknown;
         status?: unknown;
         /**
-         * What starts it. Its type decides the kind: comment.keyword is comment to DM, enrolled a sequence, schedule an ad rule.
+         * What starts it. Its type decides the kind: comment.keyword is comment to DM, enrollment a sequence, schedule an ad rule.
          */
         trigger?: unknown;
         orTriggers?: unknown;
@@ -106308,7 +109153,7 @@ export type CreateAutomationData = {
         description?: unknown;
         status?: unknown;
         /**
-         * What starts it. Its type decides the kind: comment.keyword is comment to DM, enrolled a sequence, schedule an ad rule.
+         * What starts it. Its type decides the kind: comment.keyword is comment to DM, enrollment a sequence, schedule an ad rule.
          */
         trigger?: AutomationTriggerField;
         /**
@@ -106599,7 +109444,7 @@ export type UpdateAutomationData = {
         description?: unknown;
         status?: unknown;
         /**
-         * What starts it. Its type decides the kind: comment.keyword is comment to DM, enrolled a sequence, schedule an ad rule.
+         * What starts it. Its type decides the kind: comment.keyword is comment to DM, enrollment a sequence, schedule an ad rule.
          */
         trigger?: AutomationTriggerField;
         /**
@@ -121457,7 +124302,7 @@ export type GetPhoneNumberClaimResponses = {
     /**
      * Success
      */
-    200: {};
+    200: PhoneNumberClaim;
 };
 
 export type GetPhoneNumberClaimResponse = GetPhoneNumberClaimResponses[keyof GetPhoneNumberClaimResponses];
