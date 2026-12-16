@@ -66302,7 +66302,7 @@ export type ListAdAccountAdSetsData = {
          */
         cursor?: string;
         /**
-         * platform-id-asc orders by the network's ad set id, as text. created-desc lists the ad sets the network created last first, then those with no creation date; it needs campaignId or adSetId.
+         * platform-id-asc orders by the network's ad set id, as text. created-desc lists the ad sets the network created last first, then those with no creation date.
          */
         sort?: 'platform-id-asc' | 'created-desc';
         /**
