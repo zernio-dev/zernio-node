@@ -15870,7 +15870,8 @@ export const listCommentAutomations = <ThrowOnError extends boolean = false>(opt
  * How fast the reply follows the comment:
  *
  * - TikTok (business accounts only) and Threads: within seconds, since their comments arrive by webhook.
- * - LinkedIn and YouTube: up to the comment poll interval, 10 minutes on posts from the last 24 hours and longer on older posts.
+ * - A LinkedIn Page connected by a Page administrator: within seconds, by webhook.
+ * - Other LinkedIn accounts and YouTube: about 20 minutes on a post under 24 hours old, up to a few hours on a quiet account. Full schedule: https://docs.zernio.com/products/comments#how-often-youtube-and-linkedin-are-polled
  *
  * `repeatPolicy` applies there too: with the default `once`, a person gets one public reply per automation, and their later comments get none.
  *
