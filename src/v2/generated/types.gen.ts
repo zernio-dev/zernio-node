@@ -10552,6 +10552,94 @@ export type AdSearchTerm = {
     conversionsValue: number;
 };
 
+export type AppleImpressionShareRow = {
+    /**
+     * The day (daily), or the Sunday that starts the week (weekly), in UTC.
+     */
+    period: string;
+    /**
+     * The App Store id of the app.
+     */
+    appId: string;
+    appName: string | null;
+    /**
+     * ISO 3166-1 alpha-2 country or region code.
+     */
+    country: string;
+    /**
+     * Null when Apple hides the term for privacy (fewer than 10 impressions).
+     */
+    searchTerm: string | null;
+    /**
+     * Lower bound of the app's share of impressions for the term, from 0 to 1.
+     */
+    lowImpressionShare: number;
+    /**
+     * Upper bound of the share, from 0 to 1. Equal to lowImpressionShare when Apple gives an exact value; 1 means more than 90%.
+     */
+    highImpressionShare: number;
+    /**
+     * The app's position among the apps shown for the term in the country, by impression share (1 = highest).
+     */
+    rank: number | null;
+    /**
+     * How searched the term is in the country, from 1 to 5 (5 = most searched), the scale Apple Ads shows.
+     */
+    popularityLevel: number | null;
+};
+
+export type AppleSearchTermPopularityRow = {
+    /**
+     * The Sunday that starts the week (weekly) or the month (monthly, YYYY-MM).
+     */
+    period: string;
+    country: string;
+    /**
+     * The App Store genre the term ranks in, such as PRODUCTIVITY_UTILITIES.
+     */
+    genre: string;
+    searchTerm: string;
+    /**
+     * Rank of the term by search volume within its genre and country (1 = most searched; up to 500 per genre).
+     */
+    rankInGenre: number | null;
+    /**
+     * Popularity within the genre and country, from 1 to 100.
+     */
+    popularityInGenre: number | null;
+    /**
+     * Popularity across every genre in the country, from 1 to 100.
+     */
+    popularity: number | null;
+    /**
+     * How searched the term is in the country, from 1 to 5 (5 = most searched), the scale Apple Ads shows.
+     */
+    popularityLevel: number | null;
+};
+
+export type AppleLowVolumeSearchTermRow = {
+    /**
+     * The Sunday that starts the week, in UTC.
+     */
+    week: string;
+    appId: string;
+    appName: string | null;
+    country: string;
+    searchTerm: string;
+    /**
+     * Spend on the term that week, in currency.
+     */
+    spend: number | null;
+    currency: string | null;
+    impressions: number | null;
+    /**
+     * Whole percent (0 to 100) of the impressions the search terms report hides because they fell on an ad group and day with fewer than 10.
+     */
+    lowVolumeImpressionsPercent: number | null;
+    taps: number | null;
+    tapInstalls: number | null;
+};
+
 export type LocalServicesLead = {
     id: string | null;
     leadType: string | null;
@@ -80404,6 +80492,418 @@ export type ListAdAccountSearchTermsResponses = {
 };
 
 export type ListAdAccountSearchTermsResponse = ListAdAccountSearchTermsResponses[keyof ListAdAccountSearchTermsResponses];
+
+export type ListAdAccountAppleImpressionShareData = {
+    body?: never;
+    path: {
+        /**
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
+         */
+        adAccountId: string;
+    };
+    query?: {
+        /**
+         * Rows per page, 1 to 100. Defaults to 50.
+         */
+        limit?: number;
+        /**
+         * pagination.nextCursor of the previous page, sent with the same query.
+         */
+        cursor?: string;
+        /**
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         */
+        connectionId?: string;
+        /**
+         * First day of the range (YYYY-MM-DD, UTC). A weekly range starts on the Sunday on or before it.
+         */
+        fromDate?: string;
+        /**
+         * Last day of the range (YYYY-MM-DD, UTC). No later than today.
+         */
+        toDate?: string;
+        /**
+         * daily (at most 30 days per read) or weekly (Sunday to Saturday, at most 28 days). Defaults to weekly; without dates it reads the last 4 complete weeks, or the last 30 days to yesterday.
+         */
+        granularity?: 'daily' | 'weekly';
+        /**
+         * The App Store id (adamId) of the app.
+         */
+        appId?: string;
+        /**
+         * ISO 3166-1 alpha-2 country or region code, e.g. US.
+         */
+        country?: string;
+        /**
+         * first (the default) counts only the top ad slot; all counts every slot.
+         */
+        slots?: 'first' | 'all';
+    };
+    url: '/ad-accounts/{adAccountId}/apple-impression-share';
+};
+
+export type ListAdAccountAppleImpressionShareErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `ad_account_not_selected`, `ads_addon_required`, `ads_connection_read_only`, `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `account_not_found`, `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `ads_connection_required`, `invalid_field_value`, `platform_api_error`, `platform_not_supported`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type ListAdAccountAppleImpressionShareError = ListAdAccountAppleImpressionShareErrors[keyof ListAdAccountAppleImpressionShareErrors];
+
+export type ListAdAccountAppleImpressionShareResponses = {
+    /**
+     * Success
+     */
+    200: {
+        data: Array<AppleImpressionShareRow>;
+        pagination: {
+            /**
+             * Send it as cursor, with the same query, to read the next page; null on the last page. To go back, send again a cursor received earlier: it reads from that point. Cursors do not expire, except where the list says so (changedSince) and where a list relays a platform cursor the platform expires.
+             */
+            nextCursor: string | null;
+            hasMore: boolean;
+        };
+    };
+};
+
+export type ListAdAccountAppleImpressionShareResponse = ListAdAccountAppleImpressionShareResponses[keyof ListAdAccountAppleImpressionShareResponses];
+
+export type ListAdAccountAppleSearchTermPopularityData = {
+    body?: never;
+    path: {
+        /**
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
+         */
+        adAccountId: string;
+    };
+    query: {
+        /**
+         * Rows per page, 1 to 100. Defaults to 50.
+         */
+        limit?: number;
+        /**
+         * pagination.nextCursor of the previous page, sent with the same query.
+         */
+        cursor?: string;
+        /**
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         */
+        connectionId?: string;
+        /**
+         * First day of the range (YYYY-MM-DD, UTC). A weekly range starts on the Sunday on or before it.
+         */
+        fromDate?: string;
+        /**
+         * Last day of the range (YYYY-MM-DD, UTC). No later than today.
+         */
+        toDate?: string;
+        /**
+         * weekly (the default; without dates, the last complete week) or monthly (without dates, the previous month).
+         */
+        granularity?: 'weekly' | 'monthly';
+        /**
+         * ISO 3166-1 alpha-2 country or region code, e.g. US.
+         */
+        country: string;
+        /**
+         * Only the terms that rank in this App Store genre.
+         */
+        genre?: 'BUSINESS' | 'EDUCATION' | 'ENTERTAINMENT' | 'FINANCE' | 'FOOD_DRINK' | 'GAMES' | 'HEALTH_FITNESS' | 'LIFESTYLE' | 'NEW_PUBLICATION' | 'PHOTO_VIDEO' | 'PRODUCTIVITY_UTILITIES' | 'SHOPPING' | 'SOCIAL_NETWORKING' | 'SPORTS' | 'TRAVEL';
+        /**
+         * Only this exact search term. Apple lists a term only with 500 or more searches and 10 or more impressions in the period.
+         */
+        searchTerm?: string;
+    };
+    url: '/ad-accounts/{adAccountId}/apple-search-term-popularity';
+};
+
+export type ListAdAccountAppleSearchTermPopularityErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `ad_account_not_selected`, `ads_addon_required`, `ads_connection_read_only`, `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `account_not_found`, `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `ads_connection_required`, `invalid_field_value`, `platform_api_error`, `platform_not_supported`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type ListAdAccountAppleSearchTermPopularityError = ListAdAccountAppleSearchTermPopularityErrors[keyof ListAdAccountAppleSearchTermPopularityErrors];
+
+export type ListAdAccountAppleSearchTermPopularityResponses = {
+    /**
+     * Success
+     */
+    200: {
+        data: Array<AppleSearchTermPopularityRow>;
+        pagination: {
+            /**
+             * Send it as cursor, with the same query, to read the next page; null on the last page. To go back, send again a cursor received earlier: it reads from that point. Cursors do not expire, except where the list says so (changedSince) and where a list relays a platform cursor the platform expires.
+             */
+            nextCursor: string | null;
+            hasMore: boolean;
+        };
+    };
+};
+
+export type ListAdAccountAppleSearchTermPopularityResponse = ListAdAccountAppleSearchTermPopularityResponses[keyof ListAdAccountAppleSearchTermPopularityResponses];
+
+export type ListAdAccountAppleLowVolumeSearchTermsData = {
+    body?: never;
+    path: {
+        /**
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
+         */
+        adAccountId: string;
+    };
+    query: {
+        /**
+         * Rows per page, 1 to 100. Defaults to 50.
+         */
+        limit?: number;
+        /**
+         * pagination.nextCursor of the previous page, sent with the same query.
+         */
+        cursor?: string;
+        /**
+         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         */
+        connectionId?: string;
+        /**
+         * First day of the range (YYYY-MM-DD, UTC). A weekly range starts on the Sunday on or before it.
+         */
+        fromDate?: string;
+        /**
+         * Last day of the range (YYYY-MM-DD, UTC). No later than today.
+         */
+        toDate?: string;
+        /**
+         * The App Store id (adamId) of the app. Required: Apple reads this report per app.
+         */
+        appId: string;
+        /**
+         * ISO 3166-1 alpha-2 country or region code, e.g. US.
+         */
+        country?: string;
+    };
+    url: '/ad-accounts/{adAccountId}/apple-low-volume-search-terms';
+};
+
+export type ListAdAccountAppleLowVolumeSearchTermsErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `ad_account_not_selected`, `ads_addon_required`, `ads_connection_read_only`, `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `account_not_found`, `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `ads_connection_required`, `invalid_field_value`, `platform_api_error`, `platform_not_supported`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type ListAdAccountAppleLowVolumeSearchTermsError = ListAdAccountAppleLowVolumeSearchTermsErrors[keyof ListAdAccountAppleLowVolumeSearchTermsErrors];
+
+export type ListAdAccountAppleLowVolumeSearchTermsResponses = {
+    /**
+     * Success
+     */
+    200: {
+        data: Array<AppleLowVolumeSearchTermRow>;
+        pagination: {
+            /**
+             * Send it as cursor, with the same query, to read the next page; null on the last page. To go back, send again a cursor received earlier: it reads from that point. Cursors do not expire, except where the list says so (changedSince) and where a list relays a platform cursor the platform expires.
+             */
+            nextCursor: string | null;
+            hasMore: boolean;
+        };
+    };
+};
+
+export type ListAdAccountAppleLowVolumeSearchTermsResponse = ListAdAccountAppleLowVolumeSearchTermsResponses[keyof ListAdAccountAppleLowVolumeSearchTermsResponses];
 
 export type ListAdAccountLocalServicesLeadsData = {
     body?: never;
