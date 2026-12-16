@@ -2385,7 +2385,7 @@ export type _Error = {
              */
             claimUrl?: string;
             /**
-             * On country_out_of_stock or area_code_unavailable: when the first held-back number clears.
+             * On country_out_of_stock or area_code_unavailable from POST /phone-numbers/kyc-submissions, when the carrier lists numbers that failed WhatsApp registration recently and are held back: when the first one clears. A number purchase never carries it.
              */
             undeliverableUntil?: string;
             areaCode?: string;
@@ -104162,7 +104162,7 @@ export type UpdateAutomationErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `automation_stale`, `platform_api_error`.
+     * Error codes: `automation_stale`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -104208,7 +104208,7 @@ export type ActivateAutomationData = {
     /**
      * Optional: send no body to only activate.
      */
-    body: {
+    body?: {
         rewind?: AutomationRewind;
     };
     path: {
@@ -104249,6 +104249,12 @@ export type ActivateAutomationErrors = {
      * Error codes: `platform_api_error`, `resource_not_found`.
      */
     404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
