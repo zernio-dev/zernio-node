@@ -163570,9 +163570,9 @@ export type ListPostsData = {
          */
         platform?: string;
         /**
-         * created-desc and created-asc take only createdBy and includeHidden. Every other filter uses the scheduled sorts.
+         * The scheduled sorts take every filter. created-desc and created-asc take createdBy and includeHidden, and every filter but externalId when search, tags or updatedSince is sent. status-asc and platform-asc order by status or by the first platform, then newest scheduled first. platform-asc orders at most 30,000 posts, and so does status-asc with any filter but status, fromDate, toDate and includeHidden: over that, narrow the list with fromDate and toDate, or with accountId, profileId, status or createdBy.
          */
-        sort?: 'scheduled-desc' | 'scheduled-asc' | 'created-desc' | 'created-asc';
+        sort?: 'scheduled-desc' | 'scheduled-asc' | 'created-desc' | 'created-asc' | 'status-asc' | 'platform-asc';
         /**
          * Only the posts this team member created (the `createdBy` of a post). With accountId or profileId, also send fromDate and toDate at most 31 days apart.
          */
@@ -163585,6 +163585,18 @@ export type ListPostsData = {
          * Comma-separated fields of the post to return, any of: id, status, title, content, contentNotRetained, profileId, createdBy, queueId, fromQueue, externalId, scheduledFor, timezone, visibility, tags, hashtags, mentions, mediaItems, platforms, recycling, recycledFromPostId, createdAt, updatedAt, metadata. `id` always comes, and the fields not named are left out. Fields in `include` are added. Defaults to every field but metadata.
          */
         fields?: string;
+        /**
+         * Only the posts whose content holds this text, upper or lower case. A page examines at most about 5,000 posts, so it can hold fewer posts than `limit`, or none, while `pagination.hasMore` is true: follow `pagination.nextCursor`.
+         */
+        search?: string;
+        /**
+         * Comma-separated tags. A post matches when it has every tag. Pages work as with `search`.
+         */
+        tags?: string;
+        /**
+         * Only the posts changed since this instant, or with a platform that changed since. When more than 5,000 posts of the team changed, pages work as with `search`.
+         */
+        updatedSince?: string;
         /**
          * Comma-separated fields to add to each post, and total for pagination.total.
          */
