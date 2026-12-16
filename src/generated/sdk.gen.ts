@@ -11900,6 +11900,8 @@ export const getVoiceCallEstimate = <ThrowOnError extends boolean = false>(optio
  *
  * The split avoids bridging to a browser that has not finished registering. The token lives ~1 hour (it must outlive the whole call, not only the handshake).
  *
+ * The session answers about 5 seconds after its credential is created, so the browser can log in at once. If the SDK still reports a login failure (46001), retry the login with the same token after a short backoff; minting a new session restarts the wait.
+ *
  */
 export const createVoiceWebSession = <ThrowOnError extends boolean = false>(options?: OptionsLegacyParser<unknown, ThrowOnError>) => {
     return (options?.client ?? client).post<CreateVoiceWebSessionResponse, CreateVoiceWebSessionError, ThrowOnError>({
