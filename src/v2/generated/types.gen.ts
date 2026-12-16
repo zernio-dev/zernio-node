@@ -33916,6 +33916,10 @@ export type PostMediaItem = {
 export type TiktokPostLeg = {
     id: string;
     accountId: string;
+    /**
+     * Username of the account now. Returned by getPost and listPosts; null when the account has none or was deleted.
+     */
+    username?: string | null;
     profileId: string | null;
     /**
      * pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
@@ -33985,6 +33989,10 @@ export type TiktokPostLeg = {
 export type InstagramPostLeg = {
     id: string;
     accountId: string;
+    /**
+     * Username of the account now. Returned by getPost and listPosts; null when the account has none or was deleted.
+     */
+    username?: string | null;
     profileId: string | null;
     /**
      * pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
@@ -34210,6 +34218,10 @@ export type InstagramPlatformOptionsOutput = {
 export type FacebookPostLeg = {
     id: string;
     accountId: string;
+    /**
+     * Username of the account now. Returned by getPost and listPosts; null when the account has none or was deleted.
+     */
+    username?: string | null;
     profileId: string | null;
     /**
      * pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
@@ -34356,6 +34368,10 @@ export type FacebookPlatformOptionsOutput = {
 export type YoutubePostLeg = {
     id: string;
     accountId: string;
+    /**
+     * Username of the account now. Returned by getPost and listPosts; null when the account has none or was deleted.
+     */
+    username?: string | null;
     profileId: string | null;
     /**
      * pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
@@ -34425,6 +34441,10 @@ export type YoutubePostLeg = {
 export type LinkedinPostLeg = {
     id: string;
     accountId: string;
+    /**
+     * Username of the account now. Returned by getPost and listPosts; null when the account has none or was deleted.
+     */
+    username?: string | null;
     profileId: string | null;
     /**
      * pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
@@ -34494,6 +34514,10 @@ export type LinkedinPostLeg = {
 export type TwitterPostLeg = {
     id: string;
     accountId: string;
+    /**
+     * Username of the account now. Returned by getPost and listPosts; null when the account has none or was deleted.
+     */
+    username?: string | null;
     profileId: string | null;
     /**
      * pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
@@ -34563,6 +34587,10 @@ export type TwitterPostLeg = {
 export type ThreadsPostLeg = {
     id: string;
     accountId: string;
+    /**
+     * Username of the account now. Returned by getPost and listPosts; null when the account has none or was deleted.
+     */
+    username?: string | null;
     profileId: string | null;
     /**
      * pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
@@ -34632,6 +34660,10 @@ export type ThreadsPostLeg = {
 export type PinterestPostLeg = {
     id: string;
     accountId: string;
+    /**
+     * Username of the account now. Returned by getPost and listPosts; null when the account has none or was deleted.
+     */
+    username?: string | null;
     profileId: string | null;
     /**
      * pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
@@ -34701,6 +34733,10 @@ export type PinterestPostLeg = {
 export type RedditPostLeg = {
     id: string;
     accountId: string;
+    /**
+     * Username of the account now. Returned by getPost and listPosts; null when the account has none or was deleted.
+     */
+    username?: string | null;
     profileId: string | null;
     /**
      * pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
@@ -34770,6 +34806,10 @@ export type RedditPostLeg = {
 export type BlueskyPostLeg = {
     id: string;
     accountId: string;
+    /**
+     * Username of the account now. Returned by getPost and listPosts; null when the account has none or was deleted.
+     */
+    username?: string | null;
     profileId: string | null;
     /**
      * pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
@@ -34839,6 +34879,10 @@ export type BlueskyPostLeg = {
 export type GooglebusinessPostLeg = {
     id: string;
     accountId: string;
+    /**
+     * Username of the account now. Returned by getPost and listPosts; null when the account has none or was deleted.
+     */
+    username?: string | null;
     profileId: string | null;
     /**
      * pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
@@ -34908,6 +34952,10 @@ export type GooglebusinessPostLeg = {
 export type TelegramPostLeg = {
     id: string;
     accountId: string;
+    /**
+     * Username of the account now. Returned by getPost and listPosts; null when the account has none or was deleted.
+     */
+    username?: string | null;
     profileId: string | null;
     /**
      * pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
@@ -34977,6 +35025,10 @@ export type TelegramPostLeg = {
 export type SnapchatPostLeg = {
     id: string;
     accountId: string;
+    /**
+     * Username of the account now. Returned by getPost and listPosts; null when the account has none or was deleted.
+     */
+    username?: string | null;
     profileId: string | null;
     /**
      * pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
@@ -35046,6 +35098,10 @@ export type SnapchatPostLeg = {
 export type WhatsappPostLeg = {
     id: string;
     accountId: string;
+    /**
+     * Username of the account now. Returned by getPost and listPosts; null when the account has none or was deleted.
+     */
+    username?: string | null;
     profileId: string | null;
     /**
      * pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
@@ -35115,6 +35171,10 @@ export type WhatsappPostLeg = {
 export type DiscordPostLeg = {
     id: string;
     accountId: string;
+    /**
+     * Username of the account now. Returned by getPost and listPosts; null when the account has none or was deleted.
+     */
+    username?: string | null;
     profileId: string | null;
     /**
      * pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
@@ -35184,6 +35244,10 @@ export type DiscordPostLeg = {
 export type SlackPostLeg = {
     id: string;
     accountId: string;
+    /**
+     * Username of the account now. Returned by getPost and listPosts; null when the account has none or was deleted.
+     */
+    username?: string | null;
     profileId: string | null;
     /**
      * pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
@@ -163271,7 +163335,7 @@ export type ListPostsData = {
         fromDate?: string;
         toDate?: string;
         /**
-         * Takes status, platform, fromDate and toDate with the scheduled sorts, and no accountId or profileId.
+         * Your own id for the post, matched exactly. Takes every filter but createdBy, with the scheduled sorts.
          */
         externalId?: string;
         /**
@@ -163279,9 +163343,21 @@ export type ListPostsData = {
          */
         platform?: string;
         /**
-         * created-desc and created-asc list every post of the team and take no other filter. Filters use the scheduled sorts.
+         * created-desc and created-asc take only createdBy and includeHidden. Every other filter uses the scheduled sorts.
          */
         sort?: 'scheduled-desc' | 'scheduled-asc' | 'created-desc' | 'created-asc';
+        /**
+         * Only the posts this team member created (the `createdBy` of a post). With accountId or profileId, also send fromDate and toDate at most 31 days apart.
+         */
+        createdBy?: string;
+        /**
+         * true also lists the hidden posts: published posts deleted from Zernio and left on their platforms.
+         */
+        includeHidden?: boolean;
+        /**
+         * Comma-separated fields of the post to return, any of: id, status, title, content, contentNotRetained, profileId, createdBy, queueId, fromQueue, externalId, scheduledFor, timezone, visibility, tags, hashtags, mentions, mediaItems, platforms, recycling, recycledFromPostId, createdAt, updatedAt, metadata. `id` always comes, and the fields not named are left out. Fields in `include` are added. Defaults to every field but metadata.
+         */
+        fields?: string;
         /**
          * Comma-separated fields to add to each post, and total for pagination.total.
          */
@@ -163294,7 +163370,7 @@ export type ListPostsErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`, `unsupported_filter_combination`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`, `unsupported_filter_combination`.
      */
     400: _Error;
     /**
