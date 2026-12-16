@@ -25005,7 +25005,7 @@ export type SentMessage = {
      */
     platformConversationId?: string;
     /**
-     * The message id on the platform.
+     * The message id on the platform. On Facebook, Instagram and WhatsApp it is the same value as id on GET /conversations/{conversationId}/messages and the webhook message id (data.object.id on v2 webhooks, message.platformMessageId on v1 webhooks).
      */
     messageId?: string;
     /**

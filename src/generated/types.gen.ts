@@ -66763,7 +66763,10 @@ export type SendInboxMessageResponse = ({
     }>;
     data?: {
         /**
-         * Platform id of the sent message (not returned for Reddit). For WhatsApp this is the raw Meta wamid, the same id delivered as message.platformMessageId on webhooks and delivery-status updates, and the value to pass as replyTo to quote-reply.
+         * Platform id of the sent message (not returned for Reddit). On Facebook, Instagram and WhatsApp it is the same id as message.platformMessageId on webhooks and delivery-status updates, and as id on each entry of the list-messages endpoint.
+         *
+         * It is the mid on Facebook and Instagram, and the raw Meta wamid on WhatsApp, where it is also the value to pass as replyTo to quote-reply.
+         *
          */
         messageId?: string;
         /**
