@@ -6602,7 +6602,7 @@ export type status12 = 'created' | 'failed';
 export type AutomationTestDecision = {
     wouldRun: boolean;
     /**
-     * Why it would not run: keyword_miss, keyword_excluded, other_post, trigger_miss, not_first_message, account_not_listened, filter_miss, no_match, subject_not_matched, post_not_matched, no_accounts, no_subscribed_channel, unsubscribed, already_enrolled, runs_paused, paused or draft.
+     * Why it would not run: keyword_miss, keyword_excluded, other_post, trigger_miss, not_first_message, account_not_listened, filter_miss, no_match, subject_not_matched, post_not_matched, no_accounts, no_subscribed_channel, channel_not_found, unsubscribed, already_enrolled, no_steps, steps_in_old_format, runs_paused, paused or draft.
      */
     reason?: string;
     /**
