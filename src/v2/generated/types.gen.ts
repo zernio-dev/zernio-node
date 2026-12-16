@@ -66251,7 +66251,7 @@ export type ListAdAccountAdsData = {
     body?: never;
     path: {
         /**
-         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids. Or `all`, to list across every ad account the API key sees.
          */
         adAccountId: string;
     };
@@ -66265,13 +66265,17 @@ export type ListAdAccountAdsData = {
          */
         cursor?: string;
         /**
-         * created-desc lists every ad, newest created first. The metric sorts rank the ads that delivered over fromDate to toDate, highest first, up to rank 1,000; they combine with platform and profileId only, and not with include=total.
+         * created-desc lists every ad, newest created first. The metric sorts rank the ads that delivered over fromDate to toDate, highest first, up to rank 1,000; they combine with platform, profileId and accountId only, and not with include=total. Across every ad account (`all`) they need accountId.
          */
         sort?: 'created-desc' | 'spend-desc' | 'impressions-desc' | 'clicks-desc' | 'conversions-desc' | 'roas-desc';
         /**
-         * Only the ads this profile sees in the ad account.
+         * Only the ads this profile sees.
          */
         profileId?: string;
+        /**
+         * Only the ads of this connection, read together with the account it pairs with on its profile (a Facebook or Instagram account with the Meta ads connection): the ads of the ad accounts they reach, and on the others only those they stored.
+         */
+        accountId?: string;
         /**
          * On Meta ad accounts: facebook or instagram.
          */
@@ -66285,7 +66289,7 @@ export type ListAdAccountAdsData = {
          */
         adSetId?: string;
         /**
-         * not_deleted keeps every ad except cancelled ones.
+         * not_deleted keeps every ad except cancelled ones. Across every ad account (`all`), a page with any other status examines the newest 500 ads when more than 50,000 ads of the accounts' owners have that status, also counting those the API key cannot see, so it can hold fewer than limit, or none: keep following nextCursor.
          */
         status?: 'active' | 'pending_review' | 'paused' | 'rejected' | 'error' | 'completed' | 'cancelled' | 'not_deleted';
         /**
@@ -66297,13 +66301,13 @@ export type ListAdAccountAdsData = {
          */
         platformAdId?: string;
         /**
-         * The Facebook page the creative runs as.
+         * The Facebook page the creative runs as. Across every ad account (`all`) it needs one of campaignId, adSetId, platformAdId, effectiveObjectStoryId or effectiveInstagramMediaId.
          */
         pageId?: string;
         effectiveObjectStoryId?: string;
         effectiveInstagramMediaId?: string;
         /**
-         * Only the ads added or changed since then. New spend or delivery alone does not count as a change.
+         * Only the ads added or changed since then. New spend or delivery alone does not count as a change. Refused across every ad account (`all`).
          */
         updatedSince?: string;
         /**
@@ -66350,7 +66354,7 @@ export type ListAdAccountAdsErrors = {
     /**
      * Not found: the resource does not exist, or the caller cannot see it.
      *
-     * Error codes: `platform_api_error`, `resource_not_found`.
+     * Error codes: `account_not_found`, `platform_api_error`, `resource_not_found`.
      */
     404: _Error;
     /**
@@ -66546,7 +66550,7 @@ export type ListAdAccountAdsResponses = {
         };
         meta: {
             /**
-             * True while older metrics for the window are still being fetched from the platform. Read again later for the full numbers.
+             * True while older metrics for the window are still being fetched from the platform. Read again later for the full numbers. Across every ad account (`all`) it is always false without accountId.
              */
             backfillPending: boolean;
             fromDate: string | null;
@@ -81263,7 +81267,7 @@ export type ListAdAccountKeywordsData = {
     body?: never;
     path: {
         /**
-         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids. Or `all`, to list across every ad account the API key sees.
          */
         adAccountId: string;
     };
@@ -81277,7 +81281,15 @@ export type ListAdAccountKeywordsData = {
          */
         cursor?: string;
         /**
-         * Only the keywords of this platform campaign.
+         * Only the keywords this profile sees.
+         */
+        profileId?: string;
+        /**
+         * Only the keywords of this connection: those of the ad accounts it reaches, and on the others only those it stored.
+         */
+        accountId?: string;
+        /**
+         * Only the keywords of this platform campaign. Across every ad account (`all`), a page examines at most 20,000 keywords, so it can hold fewer than limit, or none: keep following nextCursor.
          */
         campaignId?: string;
         /**
@@ -81285,19 +81297,19 @@ export type ListAdAccountKeywordsData = {
          */
         adSetId?: string;
         /**
-         * Only the keywords in this status.
+         * Only the keywords in this status. Across every ad account (`all`), a page examines at most 20,000 keywords, so it can hold fewer than limit, or none: keep following nextCursor.
          */
         status?: 'active' | 'paused';
         /**
-         * Only the keywords with this match type, in any letter case. unknown finds the keywords whose match type Zernio does not recognise.
+         * Only the keywords with this match type, in any letter case. unknown finds the keywords whose match type Zernio does not recognise. Across every ad account (`all`), a page examines at most 20,000 keywords, so it can hold fewer than limit, or none: keep following nextCursor.
          */
         matchType?: 'exact' | 'phrase' | 'broad' | 'unknown';
         /**
-         * true for negative keywords only, false for positive ones only.
+         * true for negative keywords only, false for positive ones only. Across every ad account (`all`), a page examines at most 20,000 keywords, so it can hold fewer than limit, or none: keep following nextCursor.
          */
         negative?: boolean;
         /**
-         * Only keywords whose text contains this, case-insensitive.
+         * Only keywords whose text contains this, case-insensitive. Across every ad account (`all`), a page examines at most 20,000 keywords, so it can hold fewer than limit, or none: keep following nextCursor.
          */
         search?: string;
         /**
@@ -81305,7 +81317,7 @@ export type ListAdAccountKeywordsData = {
          */
         platformCriterionId?: string;
         /**
-         * Only the keywords added or changed since then, new clicks, impressions, cost or conversions included. Deleted keywords are never listed.
+         * Only the keywords added or changed since then, new clicks, impressions, cost or conversions included. Deleted keywords are never listed. Across every ad account (`all`), a page examines at most 20,000 keywords, so it can hold fewer than limit, or none: keep following nextCursor.
          */
         updatedSince?: string;
     };
@@ -81340,7 +81352,7 @@ export type ListAdAccountKeywordsErrors = {
     /**
      * Not found: the resource does not exist, or the caller cannot see it.
      *
-     * Error codes: `platform_api_error`, `resource_not_found`.
+     * Error codes: `account_not_found`, `platform_api_error`, `resource_not_found`.
      */
     404: _Error;
     /**
@@ -88406,7 +88418,7 @@ export type ListAdAccountCampaignsData = {
     body?: never;
     path: {
         /**
-         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids. Or `all`, to list across every ad account the API key sees.
          */
         adAccountId: string;
     };
@@ -88428,7 +88440,7 @@ export type ListAdAccountCampaignsData = {
          */
         toDate?: string;
         /**
-         * created sorts by when the campaign was created on the platform. spend sorts the campaigns that delivered over the window by their spend. results and cost-per-result sort the campaigns with ads by the results of their objective over the window (conversions, leads, link clicks, reach...) and the spend per result, each platform row of a campaign ranked on its own. A campaign with no result comes first with results-asc and last with the other three.
+         * created sorts by when the campaign was created on the platform. spend sorts the campaigns that delivered over the window by their spend. results and cost-per-result sort the campaigns with ads by the results of their objective over the window (conversions, leads, link clicks, reach...) and the spend per result, each platform row of a campaign ranked on its own. A campaign with no result comes first with results-asc and last with the other three. Across every ad account (`all`), the results and cost-per-result sorts are refused.
          */
         sort?: 'created-desc' | 'created-asc' | 'spend-desc' | 'spend-asc' | 'results-desc' | 'results-asc' | 'cost-per-result-asc' | 'cost-per-result-desc';
         /**
@@ -88464,11 +88476,11 @@ export type ListAdAccountCampaignsData = {
          */
         adSetId?: string;
         /**
-         * Only campaigns whose `status` in this answer is this one. It comes from their ads, with a live one shown as paused when the campaign is switched off, and from the campaign itself when it has no ads. not_deleted keeps every status but cancelled.
+         * Only campaigns whose `status` in this answer is this one. It comes from their ads, with a live one shown as paused when the campaign is switched off, and from the campaign itself when it has no ads. not_deleted keeps every status but cancelled. Across every ad account (`all`) it is refused with include=total, and a page examines at most 200 campaigns, so it can hold fewer than limit, or none: keep following nextCursor.
          */
         status?: string;
         /**
-         * Matches part of the campaign, ad set or ad name, or exactly one of their platform ids. A campaign that matches through an ad set or an ad is answered whole.
+         * Matches part of the campaign, ad set or ad name, or exactly one of their platform ids. A campaign that matches through an ad set or an ad is answered whole. Needs the id of one ad account: refused across every ad account (`all`).
          */
         search?: string;
         /**
@@ -88476,19 +88488,19 @@ export type ListAdAccountCampaignsData = {
          */
         origin?: 'all' | 'zernio';
         /**
-         * Only campaigns with an ad whose creative runs as this Facebook page.
+         * Only campaigns with an ad whose creative runs as this Facebook page. Needs the id of one ad account: refused across every ad account (`all`).
          */
         pageId?: string;
         /**
-         * Only the campaigns this profile sees in the ad account.
+         * Only the campaigns this profile sees.
          */
         profileId?: string;
         /**
-         * Only the campaigns of this connection, read together with the account it pairs with on its profile (a Facebook or Instagram account with the Meta ads connection). When one of them reaches the ad account, its campaigns; when none does, only those whose campaign or ads they stored. Campaigns created through Zernio on other connections are left out, and the nested ads and metrics narrow the same way.
+         * Only the campaigns of this connection, read together with the account it pairs with on its profile (a Facebook or Instagram account with the Meta ads connection). On an ad account one of them reaches, all its campaigns; on one that none reaches, only those whose campaign or ads they stored. Campaigns created through Zernio on other connections are left out, and the nested ads and metrics narrow the same way.
          */
         accountId?: string;
         /**
-         * Only campaigns that changed since then, or that hold an ad added or changed since then.
+         * Only campaigns that changed since then, or that hold an ad added or changed since then. Needs the id of one ad account: refused across every ad account (`all`).
          */
         updatedSince?: string;
         /**
@@ -88596,7 +88608,7 @@ export type ListAdAccountCampaignsResponses = {
         };
         meta: {
             /**
-             * True while older metrics for the window are still being fetched from the platform.
+             * True while older metrics for the window are still being fetched from the platform. Across every ad account (`all`) it is always false without accountId.
              */
             backfillPending: boolean;
             fromDate: string | null;
