@@ -34001,6 +34001,10 @@ export type Post = {
      * True when the post was added to a profile's queue: sent with queuedFromProfile on create or update, or queued by a CSV bulk upload.
      */
     fromQueue: boolean;
+    /**
+     * Id of the profile whose queue the post was added to. Null when fromQueue is false.
+     */
+    queuedFromProfile: string | null;
     externalId: string | null;
     scheduledFor: string;
     timezone: string | null;
@@ -163627,7 +163631,7 @@ export type ListPostsData = {
          */
         includeHidden?: boolean;
         /**
-         * Comma-separated fields of the post to return, any of: id, status, title, content, contentNotRetained, profileId, createdBy, queueId, fromQueue, externalId, scheduledFor, timezone, visibility, tags, hashtags, mentions, mediaItems, platforms, recycling, recycledFromPostId, createdAt, updatedAt, metadata. `id` always comes, and the fields not named are left out. Fields in `include` are added. Defaults to every field but metadata.
+         * Comma-separated fields of the post to return, any of: id, status, title, content, contentNotRetained, profileId, createdBy, queueId, fromQueue, queuedFromProfile, externalId, scheduledFor, timezone, visibility, tags, hashtags, mentions, mediaItems, platforms, recycling, recycledFromPostId, createdAt, updatedAt, metadata. `id` always comes, and the fields not named are left out. Fields in `include` are added. Defaults to every field but metadata.
          */
         fields?: string;
         /**
