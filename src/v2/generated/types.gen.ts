@@ -113198,6 +113198,27 @@ export type CreateWhatsAppTemplateData = {
             } | {
                 type: 'catalog';
                 text: string;
+            } | {
+                type: 'payment_request';
+                text: string;
+                payment_setting: {
+                    type: 'boleto';
+                    boleto: {
+                        digitable_line: string;
+                    };
+                } | {
+                    type: 'pix_dynamic_code';
+                    pix_dynamic_code: {
+                        code: string;
+                    };
+                } | {
+                    type: 'payment_link';
+                    payment_link: {
+                        uri: string;
+                    };
+                } | {
+                    type: 'offsite_card_pay';
+                };
             }>;
         } | {
             type: 'limited_time_offer';
@@ -113271,6 +113292,27 @@ export type CreateWhatsAppTemplateData = {
                     } | {
                         type: 'catalog';
                         text: string;
+                    } | {
+                        type: 'payment_request';
+                        text: string;
+                        payment_setting: {
+                            type: 'boleto';
+                            boleto: {
+                                digitable_line: string;
+                            };
+                        } | {
+                            type: 'pix_dynamic_code';
+                            pix_dynamic_code: {
+                                code: string;
+                            };
+                        } | {
+                            type: 'payment_link';
+                            payment_link: {
+                                uri: string;
+                            };
+                        } | {
+                            type: 'offsite_card_pay';
+                        };
                     }>;
                 }>;
             }>;
@@ -113640,6 +113682,27 @@ export type UpdateWhatsAppTemplateData = {
             } | {
                 type: 'catalog';
                 text: string;
+            } | {
+                type: 'payment_request';
+                text: string;
+                payment_setting: {
+                    type: 'boleto';
+                    boleto: {
+                        digitable_line: string;
+                    };
+                } | {
+                    type: 'pix_dynamic_code';
+                    pix_dynamic_code: {
+                        code: string;
+                    };
+                } | {
+                    type: 'payment_link';
+                    payment_link: {
+                        uri: string;
+                    };
+                } | {
+                    type: 'offsite_card_pay';
+                };
             }>;
         } | {
             type: 'limited_time_offer';
@@ -113713,6 +113776,27 @@ export type UpdateWhatsAppTemplateData = {
                     } | {
                         type: 'catalog';
                         text: string;
+                    } | {
+                        type: 'payment_request';
+                        text: string;
+                        payment_setting: {
+                            type: 'boleto';
+                            boleto: {
+                                digitable_line: string;
+                            };
+                        } | {
+                            type: 'pix_dynamic_code';
+                            pix_dynamic_code: {
+                                code: string;
+                            };
+                        } | {
+                            type: 'payment_link';
+                            payment_link: {
+                                uri: string;
+                            };
+                        } | {
+                            type: 'offsite_card_pay';
+                        };
                     }>;
                 }>;
             }>;
@@ -148277,7 +148361,7 @@ export type SendMessageData = {
              */
             language: string;
             /**
-             * The WhatsApp Cloud API send components that fill the template, such as [{ type: "body", parameters: [{ type: "text", text: "Ana" }] }]. A media header takes { type: "header", parameters: [{ type: "image", image: { link } }] } (or video, document, location), a button value { type: "button", sub_type: "copy_code", index: 0, parameters: [{ type: "coupon_code", coupon_code: "SAVE10" }] }. A carousel template takes { type: "carousel", cards: [{ card_index, components }] }: a card's components are a header with an image, video or document, a body with text parameters, and quick_reply ({ type: "payload", payload }) or url ({ type: "text", text }) buttons at index 0 or 1. A card you leave out keeps its approved sample image or video, but Meta refuses the send when the body or a url button of that card takes a value, so send every card that has variables. A card_index the template does not have, or a card body with the wrong number of values, answers 400 invalid_field_value.
+             * The WhatsApp Cloud API send components that fill the template, such as [{ type: "body", parameters: [{ type: "text", text: "Ana" }] }]. A media header takes { type: "header", parameters: [{ type: "image", image: { link } }] } (or video, document, location), a button value { type: "button", sub_type: "copy_code", index: 0, parameters: [{ type: "coupon_code", coupon_code: "SAVE10" }] }. A Brazil payment request button takes the code of this message: { type: "button", sub_type: "payment_request", index: 0, parameters: [{ type: "action", action: { payment_request: { payment_setting: { type: "boleto", boleto: { digitable_line } } } } }] } (or pix_dynamic_code { code }, payment_link { uri }). A one-click card payment adds currency and total_amount next to payment_setting: { payment_request: { currency: "BRL", total_amount: { value: 1000, offset: 100 }, payment_setting: { type: "offsite_card_pay", offsite_card_pay: { last_four_digits, credential_id } } } }. A carousel template takes { type: "carousel", cards: [{ card_index, components }] }: a card's components are a header with an image, video or document, a body with text parameters, and quick_reply ({ type: "payload", payload }) or url ({ type: "text", text }) buttons at index 0 or 1. A card you leave out keeps its approved sample image or video, but Meta refuses the send when the body or a url button of that card takes a value, so send every card that has variables. A card_index the template does not have, or a card body with the wrong number of values, answers 400 invalid_field_value.
              */
             components?: Array<{}>;
         } | {
@@ -148294,7 +148378,7 @@ export type SendMessageData = {
                  */
                 language: string;
                 /**
-                 * The WhatsApp Cloud API send components that fill the template, such as [{ type: "body", parameters: [{ type: "text", text: "Ana" }] }]. A media header takes { type: "header", parameters: [{ type: "image", image: { link } }] } (or video, document, location), a button value { type: "button", sub_type: "copy_code", index: 0, parameters: [{ type: "coupon_code", coupon_code: "SAVE10" }] }. A carousel template takes { type: "carousel", cards: [{ card_index, components }] }: a card's components are a header with an image, video or document, a body with text parameters, and quick_reply ({ type: "payload", payload }) or url ({ type: "text", text }) buttons at index 0 or 1. A card you leave out keeps its approved sample image or video, but Meta refuses the send when the body or a url button of that card takes a value, so send every card that has variables. A card_index the template does not have, or a card body with the wrong number of values, answers 400 invalid_field_value.
+                 * The WhatsApp Cloud API send components that fill the template, such as [{ type: "body", parameters: [{ type: "text", text: "Ana" }] }]. A media header takes { type: "header", parameters: [{ type: "image", image: { link } }] } (or video, document, location), a button value { type: "button", sub_type: "copy_code", index: 0, parameters: [{ type: "coupon_code", coupon_code: "SAVE10" }] }. A Brazil payment request button takes the code of this message: { type: "button", sub_type: "payment_request", index: 0, parameters: [{ type: "action", action: { payment_request: { payment_setting: { type: "boleto", boleto: { digitable_line } } } } }] } (or pix_dynamic_code { code }, payment_link { uri }). A one-click card payment adds currency and total_amount next to payment_setting: { payment_request: { currency: "BRL", total_amount: { value: 1000, offset: 100 }, payment_setting: { type: "offsite_card_pay", offsite_card_pay: { last_four_digits, credential_id } } } }. A carousel template takes { type: "carousel", cards: [{ card_index, components }] }: a card's components are a header with an image, video or document, a body with text parameters, and quick_reply ({ type: "payload", payload }) or url ({ type: "text", text }) buttons at index 0 or 1. A card you leave out keeps its approved sample image or video, but Meta refuses the send when the body or a url button of that card takes a value, so send every card that has variables. A card_index the template does not have, or a card body with the wrong number of values, answers 400 invalid_field_value.
                  */
                 components?: Array<{}>;
             }>;
