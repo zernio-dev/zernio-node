@@ -17227,6 +17227,13 @@ export type AutomationRun = {
         currentNodeId: string | null;
     };
     /**
+     * Workflow runs only: the event automation whose workflows.start step started the run, and the event it reacted to (that automation run's check.eventId). Null when anything else started it: an inbound message, a button, a lead, an API call or a manual run. The automation may since be deleted.
+     */
+    startedBy?: {
+        automationId: string;
+        eventId: string;
+    } | null;
+    /**
      * Comment automation runs only: what happened on the comment, in the field names of /v1/comment-automations/{id}/logs. outcome is the DM outcome of v1 status.
      */
     comment?: {
@@ -17236,7 +17243,10 @@ export type AutomationRun = {
          */
         commenterId: string;
         commentText: string | null;
-        source: string | null;
+        /**
+         * The door that started the run: a comment, a live comment, a story reply, a story mention, or a DM (orTriggers).
+         */
+        source: ('comment' | 'live_comment' | 'story_reply' | 'story_mention' | 'dm') | null;
         outcome: 'pending' | 'sent' | 'failed' | 'skipped' | 'gated';
         error: string | null;
         platformError: {
@@ -17426,14 +17436,20 @@ export type AutomationRun = {
     } | null) | (string | null) | (string | null) | (string | null) | {
         done: number;
         currentNodeId: string | null;
-    } | {
+    } | ({
+        automationId: string;
+        eventId: string;
+    } | null) | {
         commentId: string;
         /**
          * The commenter on the platform.
          */
         commenterId: string;
         commentText: string | null;
-        source: string | null;
+        /**
+         * The door that started the run: a comment, a live comment, a story reply, a story mention, or a DM (orTriggers).
+         */
+        source: ('comment' | 'live_comment' | 'story_reply' | 'story_mention' | 'dm') | null;
         outcome: 'pending' | 'sent' | 'failed' | 'skipped' | 'gated';
         error: string | null;
         platformError: {
@@ -18262,6 +18278,10 @@ export type Automation = {
     version: string;
     createdAt: string;
     updatedAt: string;
+    /**
+     * Flows, sequences and comment automations. Absent when unset; send null on a comment automation to clear it.
+     */
+    description?: string;
     contactGate?: {
         /**
          * What the DM asks for. Phone numbers need their country code.
@@ -18368,6 +18388,10 @@ export type ActivatedAutomation = {
     version: string;
     createdAt: string;
     updatedAt: string;
+    /**
+     * Flows, sequences and comment automations. Absent when unset; send null on a comment automation to clear it.
+     */
+    description?: string;
     contactGate?: {
         /**
          * What the DM asks for. Phone numbers need their country code.
@@ -18803,6 +18827,13 @@ export type AutomationRunDetail = {
         currentNodeId: string | null;
     };
     /**
+     * Workflow runs only: the event automation whose workflows.start step started the run, and the event it reacted to (that automation run's check.eventId). Null when anything else started it: an inbound message, a button, a lead, an API call or a manual run. The automation may since be deleted.
+     */
+    startedBy?: {
+        automationId: string;
+        eventId: string;
+    } | null;
+    /**
      * Comment automation runs only: what happened on the comment, in the field names of /v1/comment-automations/{id}/logs. outcome is the DM outcome of v1 status.
      */
     comment?: {
@@ -18812,7 +18843,10 @@ export type AutomationRunDetail = {
          */
         commenterId: string;
         commentText: string | null;
-        source: string | null;
+        /**
+         * The door that started the run: a comment, a live comment, a story reply, a story mention, or a DM (orTriggers).
+         */
+        source: ('comment' | 'live_comment' | 'story_reply' | 'story_mention' | 'dm') | null;
         outcome: 'pending' | 'sent' | 'failed' | 'skipped' | 'gated';
         error: string | null;
         platformError: {
@@ -19013,14 +19047,20 @@ export type AutomationRunDetail = {
     } | null) | (string | null) | (string | null) | (string | null) | {
         done: number;
         currentNodeId: string | null;
-    } | {
+    } | ({
+        automationId: string;
+        eventId: string;
+    } | null) | {
         commentId: string;
         /**
          * The commenter on the platform.
          */
         commenterId: string;
         commentText: string | null;
-        source: string | null;
+        /**
+         * The door that started the run: a comment, a live comment, a story reply, a story mention, or a DM (orTriggers).
+         */
+        source: ('comment' | 'live_comment' | 'story_reply' | 'story_mention' | 'dm') | null;
         outcome: 'pending' | 'sent' | 'failed' | 'skipped' | 'gated';
         error: string | null;
         platformError: {
@@ -19294,6 +19334,13 @@ export type AutomationRunOutput = {
         currentNodeId: string | null;
     };
     /**
+     * Workflow runs only: the event automation whose workflows.start step started the run, and the event it reacted to (that automation run's check.eventId). Null when anything else started it: an inbound message, a button, a lead, an API call or a manual run. The automation may since be deleted.
+     */
+    startedBy?: {
+        automationId: string;
+        eventId: string;
+    } | null;
+    /**
      * Comment automation runs only: what happened on the comment, in the field names of /v1/comment-automations/{id}/logs. outcome is the DM outcome of v1 status.
      */
     comment?: {
@@ -19303,7 +19350,10 @@ export type AutomationRunOutput = {
          */
         commenterId: string;
         commentText: string | null;
-        source: string | null;
+        /**
+         * The door that started the run: a comment, a live comment, a story reply, a story mention, or a DM (orTriggers).
+         */
+        source: ('comment' | 'live_comment' | 'story_reply' | 'story_mention' | 'dm') | null;
         outcome: 'pending' | 'sent' | 'failed' | 'skipped' | 'gated';
         error: string | null;
         platformError: {
@@ -19493,14 +19543,20 @@ export type AutomationRunOutput = {
     } | null) | (string | null) | (string | null) | (string | null) | {
         done: number;
         currentNodeId: string | null;
-    } | {
+    } | ({
+        automationId: string;
+        eventId: string;
+    } | null) | {
         commentId: string;
         /**
          * The commenter on the platform.
          */
         commenterId: string;
         commentText: string | null;
-        source: string | null;
+        /**
+         * The door that started the run: a comment, a live comment, a story reply, a story mention, or a DM (orTriggers).
+         */
+        source: ('comment' | 'live_comment' | 'story_reply' | 'story_mention' | 'dm') | null;
         outcome: 'pending' | 'sent' | 'failed' | 'skipped' | 'gated';
         error: string | null;
         platformError: {
@@ -105261,6 +105317,9 @@ export type PreviewAutomationDraftData = {
      */
     body: {
         name?: unknown;
+        /**
+         * Flows, sequences and comment automations. Absent when unset; send null on a comment automation to clear it.
+         */
         description?: unknown;
         status?: unknown;
         /**
@@ -105370,6 +105429,9 @@ export type BacktestAutomationDraftData = {
      */
     body: {
         name?: unknown;
+        /**
+         * Flows, sequences and comment automations. Absent when unset; send null on a comment automation to clear it.
+         */
         description?: unknown;
         status?: unknown;
         /**
@@ -105593,6 +105655,9 @@ export type CreateAutomationData = {
      */
     body: {
         name?: unknown;
+        /**
+         * Flows, sequences and comment automations. Absent when unset; send null on a comment automation to clear it.
+         */
         description?: unknown;
         status?: unknown;
         /**
@@ -105881,6 +105946,9 @@ export type UpdateAutomationData = {
      */
     body: {
         name?: unknown;
+        /**
+         * Flows, sequences and comment automations. Absent when unset; send null on a comment automation to clear it.
+         */
         description?: unknown;
         status?: unknown;
         /**
