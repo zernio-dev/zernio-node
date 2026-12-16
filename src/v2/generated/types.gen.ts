@@ -18473,6 +18473,28 @@ export type Automation = {
         }>;
     };
     /**
+     * Flows only, read-only: the profile the flow was saved in. It stays the same when the account of the flow moves to another profile.
+     */
+    profileId?: string;
+    /**
+     * For an automation of any kind installed from a saved template, when you read that one automation: lists, create and update leave it out. The message template of a comment to DM automation is in graph.
+     */
+    template?: {
+        id: string;
+        /**
+         * Null once the template is deleted or no longer shared with you.
+         */
+        name: string | null;
+        /**
+         * The version the automation was installed from.
+         */
+        version: number;
+        /**
+         * The version of the template now. Null once the template is deleted or no longer shared with you.
+         */
+        latestVersion: number | null;
+    };
+    /**
      * Flows only: v1 totalStarted, totalCompleted and totalExited. A sequence counts its contacts in enrollments, a comment to DM automation in stats; other kinds have none.
      */
     runCounts?: {
@@ -18520,6 +18542,20 @@ export type Automation = {
             excludedBy?: string;
             at?: string;
         }>;
+    } | {
+        id: string;
+        /**
+         * Null once the template is deleted or no longer shared with you.
+         */
+        name: string | null;
+        /**
+         * The version the automation was installed from.
+         */
+        version: number;
+        /**
+         * The version of the template now. Null once the template is deleted or no longer shared with you.
+         */
+        latestVersion: number | null;
     } | {
         /**
          * Runs started, since the flow was created.
@@ -18583,6 +18619,28 @@ export type ActivatedAutomation = {
         }>;
     };
     /**
+     * Flows only, read-only: the profile the flow was saved in. It stays the same when the account of the flow moves to another profile.
+     */
+    profileId?: string;
+    /**
+     * For an automation of any kind installed from a saved template, when you read that one automation: lists, create and update leave it out. The message template of a comment to DM automation is in graph.
+     */
+    template?: {
+        id: string;
+        /**
+         * Null once the template is deleted or no longer shared with you.
+         */
+        name: string | null;
+        /**
+         * The version the automation was installed from.
+         */
+        version: number;
+        /**
+         * The version of the template now. Null once the template is deleted or no longer shared with you.
+         */
+        latestVersion: number | null;
+    };
+    /**
      * Flows only: v1 totalStarted, totalCompleted and totalExited. A sequence counts its contacts in enrollments, a comment to DM automation in stats; other kinds have none.
      */
     runCounts?: {
@@ -18640,6 +18698,20 @@ export type ActivatedAutomation = {
             excludedBy?: string;
             at?: string;
         }>;
+    } | {
+        id: string;
+        /**
+         * Null once the template is deleted or no longer shared with you.
+         */
+        name: string | null;
+        /**
+         * The version the automation was installed from.
+         */
+        version: number;
+        /**
+         * The version of the template now. Null once the template is deleted or no longer shared with you.
+         */
+        latestVersion: number | null;
     } | {
         /**
          * Runs started, since the flow was created.
