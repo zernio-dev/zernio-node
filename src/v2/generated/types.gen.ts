@@ -27026,6 +27026,81 @@ export type CreatorCampaignReferralCode = {
     [key: string]: unknown | string | (string | null) | (string | null) | (string | null) | (string | null) | (string | null);
 };
 
+export type CreatorCampaignSubmissionAd = {
+    /**
+     * The post the ad belongs to.
+     */
+    submissionId: string;
+    /**
+     * The Zernio ad id, as in GET /ads/{adId}.
+     */
+    adId: string;
+    name: string;
+    status: string;
+    platformAdId: string | null;
+    [key: string]: unknown | string | (string | null);
+};
+
+export type CreatorCampaignAdLaunch = {
+    id: string;
+    submissionId: string;
+    /**
+     * Ad account and ad set or campaign the post was launched into.
+     */
+    placementKey: string;
+    identity: 'brand' | 'creator';
+    status: 'launching' | 'launched' | 'failed';
+    /**
+     * The Zernio ad, once launched.
+     */
+    adId: string | null;
+    /**
+     * Why the launch failed.
+     */
+    error: string | null;
+    updatedAt: string;
+    [key: string]: unknown | string | ('brand' | 'creator') | ('launching' | 'launched' | 'failed') | (string | null) | (string | null);
+};
+
+export type CreatorAdsLaunchJob = {
+    id: string;
+    status: 'queued' | 'running' | 'succeeded' | 'failed';
+    progress: {
+        done: number;
+        total: number;
+    };
+    type: 'creator_ads_launch';
+    result: {
+        launched: number;
+        alreadyLaunched: number;
+        /**
+         * Posts another launch still holds; they free up 15 minutes after that launch stopped answering.
+         */
+        inProgress: number;
+        failed: number;
+        results: Array<{
+            submissionId: string;
+            outcome: 'launched' | 'already_launched' | 'in_progress' | 'failed';
+            identity: 'brand' | 'creator';
+            adId: string | null;
+            error: string | null;
+        }>;
+    } | null;
+    errors: Array<{
+        code: string;
+        message: string;
+        /**
+         * Set when the platform answered the call that failed the job with its own error.
+         */
+        details?: {
+            /**
+             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
+             */
+            platformError?: {};
+        };
+    }>;
+};
+
 export type CreatorCampaignMetricsTotals = {
     currency: string;
     spend: {
@@ -27269,45 +27344,6 @@ export type CreatorCampaignMetricsPost = {
         ads: number;
         [key: string]: unknown | number | (number | null) | (number | null) | (number | null);
     } | undefined;
-};
-
-export type CreatorAdsLaunchJob = {
-    id: string;
-    status: 'queued' | 'running' | 'succeeded' | 'failed';
-    progress: {
-        done: number;
-        total: number;
-    };
-    type: 'creator_ads_launch';
-    result: {
-        launched: number;
-        alreadyLaunched: number;
-        /**
-         * Posts another launch still holds; they free up 15 minutes after that launch stopped answering.
-         */
-        inProgress: number;
-        failed: number;
-        results: Array<{
-            submissionId: string;
-            outcome: 'launched' | 'already_launched' | 'in_progress' | 'failed';
-            identity: 'brand' | 'creator';
-            adId: string | null;
-            error: string | null;
-        }>;
-    } | null;
-    errors: Array<{
-        code: string;
-        message: string;
-        /**
-         * Set when the platform answered the call that failed the job with its own error.
-         */
-        details?: {
-            /**
-             * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
-             */
-            platformError?: {};
-        };
-    }>;
 };
 
 export type LedgerEntry = {
@@ -152734,6 +152770,326 @@ export type ListCreatorCampaignReferralCodesResponses = {
 
 export type ListCreatorCampaignReferralCodesResponse = ListCreatorCampaignReferralCodesResponses[keyof ListCreatorCampaignReferralCodesResponses];
 
+export type ListCreatorCampaignSubmissionAdsData = {
+    body?: never;
+    path: {
+        campaignId: string;
+    };
+    query?: {
+        /**
+         * Rows per page, 1 to 100. Defaults to 50.
+         */
+        limit?: number;
+        /**
+         * pagination.nextCursor of the previous page, sent with the same query.
+         */
+        cursor?: string;
+        /**
+         * Only the rows of this post of the campaign.
+         */
+        submissionId?: string;
+        /**
+         * total counts the list on the first page, up to 10,000.
+         */
+        include?: string;
+    };
+    url: '/creator-campaigns/{campaignId}/submission-ads';
+};
+
+export type ListCreatorCampaignSubmissionAdsErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `feature_not_available`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type ListCreatorCampaignSubmissionAdsError = ListCreatorCampaignSubmissionAdsErrors[keyof ListCreatorCampaignSubmissionAdsErrors];
+
+export type ListCreatorCampaignSubmissionAdsResponses = {
+    /**
+     * Success
+     */
+    200: {
+        data: Array<CreatorCampaignSubmissionAd>;
+        pagination: {
+            /**
+             * Send it as cursor, with the same query, to read the next page; null on the last page. To go back, send again a cursor received earlier: it reads from that point. Cursors do not expire, except where the list says so (changedSince) and where a list relays a platform cursor the platform expires.
+             */
+            nextCursor: string | null;
+            hasMore: boolean;
+            total?: ListTotal;
+        };
+    };
+};
+
+export type ListCreatorCampaignSubmissionAdsResponse = ListCreatorCampaignSubmissionAdsResponses[keyof ListCreatorCampaignSubmissionAdsResponses];
+
+export type ListCreatorCampaignAdLaunchesData = {
+    body?: never;
+    path: {
+        campaignId: string;
+    };
+    query?: {
+        /**
+         * Rows per page, 1 to 100. Defaults to 50.
+         */
+        limit?: number;
+        /**
+         * pagination.nextCursor of the previous page, sent with the same query.
+         */
+        cursor?: string;
+        /**
+         * Only the rows of this post of the campaign.
+         */
+        submissionId?: string;
+        /**
+         * total counts the list on the first page, up to 10,000.
+         */
+        include?: string;
+    };
+    url: '/creator-campaigns/{campaignId}/ad-launches';
+};
+
+export type ListCreatorCampaignAdLaunchesErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `feature_not_available`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type ListCreatorCampaignAdLaunchesError = ListCreatorCampaignAdLaunchesErrors[keyof ListCreatorCampaignAdLaunchesErrors];
+
+export type ListCreatorCampaignAdLaunchesResponses = {
+    /**
+     * Success
+     */
+    200: {
+        data: Array<CreatorCampaignAdLaunch>;
+        pagination: {
+            /**
+             * Send it as cursor, with the same query, to read the next page; null on the last page. To go back, send again a cursor received earlier: it reads from that point. Cursors do not expire, except where the list says so (changedSince) and where a list relays a platform cursor the platform expires.
+             */
+            nextCursor: string | null;
+            hasMore: boolean;
+            total?: ListTotal;
+        };
+    };
+};
+
+export type ListCreatorCampaignAdLaunchesResponse = ListCreatorCampaignAdLaunchesResponses[keyof ListCreatorCampaignAdLaunchesResponses];
+
+export type LaunchCreatorCampaignAdsData = {
+    body: {
+        submissionIds: Array<string>;
+        network: 'meta' | 'tiktok';
+        accountId: string;
+        adAccountId: string;
+        adSetId?: string;
+        existingCampaignId?: string;
+        dailyBudget?: number;
+        identity: 'brand' | 'creator';
+        body?: string;
+        headline?: string;
+        callToAction?: string;
+        linkUrl?: string;
+        status?: 'ACTIVE' | 'PAUSED';
+    };
+    headers: {
+        'idempotency-key': string;
+    };
+    path: {
+        campaignId: string;
+    };
+    query?: never;
+    url: '/creator-campaigns/{campaignId}/ad-launches';
+};
+
+export type LaunchCreatorCampaignAdsErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `ads_addon_required`, `ads_allowance_exceeded`, `feature_not_available`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `idempotency_key_reused`, `platform_api_error`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type LaunchCreatorCampaignAdsError = LaunchCreatorCampaignAdsErrors[keyof LaunchCreatorCampaignAdsErrors];
+
+export type LaunchCreatorCampaignAdsResponses = {
+    /**
+     * Success
+     */
+    202: CreatorAdsLaunchJob;
+};
+
+export type LaunchCreatorCampaignAdsResponse = LaunchCreatorCampaignAdsResponses[keyof LaunchCreatorCampaignAdsResponses];
+
 export type GetCreatorCampaignMetricsData = {
     body?: never;
     path?: never;
@@ -152874,114 +153230,6 @@ export type GetCreatorCampaignMetricsResponses = {
 };
 
 export type GetCreatorCampaignMetricsResponse = GetCreatorCampaignMetricsResponses[keyof GetCreatorCampaignMetricsResponses];
-
-export type LaunchCreatorCampaignAdsData = {
-    body: {
-        submissionIds: Array<string>;
-        network: 'meta' | 'tiktok';
-        accountId: string;
-        adAccountId: string;
-        adSetId?: string;
-        existingCampaignId?: string;
-        dailyBudget?: number;
-        identity: 'brand' | 'creator';
-        body?: string;
-        headline?: string;
-        callToAction?: string;
-        linkUrl?: string;
-        status?: 'ACTIVE' | 'PAUSED';
-    };
-    headers: {
-        'idempotency-key': string;
-    };
-    path: {
-        campaignId: string;
-    };
-    query?: never;
-    url: '/creator-campaigns/{campaignId}/ad-launches';
-};
-
-export type LaunchCreatorCampaignAdsErrors = {
-    /**
-     * Bad request: the request was refused as sent. Fix it, then resend.
-     *
-     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `unknown_field`.
-     */
-    400: _Error;
-    /**
-     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
-     *
-     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
-     */
-    401: _Error;
-    /**
-     * Payment required: the account is paused, or this action needs a payment that did not go through.
-     *
-     * Error codes: `payment_required`, `platform_api_error`.
-     */
-    402: _Error;
-    /**
-     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
-     *
-     * Error codes: `ads_addon_required`, `ads_allowance_exceeded`, `feature_not_available`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
-     */
-    403: _Error;
-    /**
-     * Not found: the resource does not exist, or the caller cannot see it.
-     *
-     * Error codes: `invalid_resource_state`, `platform_api_error`, `resource_not_found`.
-     */
-    404: _Error;
-    /**
-     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
-     *
-     * Error codes: `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
-     */
-    409: _Error;
-    /**
-     * Unprocessable: the request is well formed, but its content was refused.
-     *
-     * Error codes: `idempotency_key_reused`, `platform_api_error`.
-     */
-    422: _Error;
-    /**
-     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
-     *
-     * Error codes: `platform_api_error`, `rate_limited`.
-     */
-    429: _Error;
-    /**
-     * Internal error: an unexpected failure on our side.
-     *
-     * Error codes: `internal_error`.
-     */
-    500: _Error;
-    /**
-     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
-     *
-     * Error codes: `temporarily_unavailable`.
-     */
-    503: _Error;
-    /**
-     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
-     */
-    '4XX': _Error;
-    /**
-     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
-     */
-    '5XX': _Error;
-};
-
-export type LaunchCreatorCampaignAdsError = LaunchCreatorCampaignAdsErrors[keyof LaunchCreatorCampaignAdsErrors];
-
-export type LaunchCreatorCampaignAdsResponses = {
-    /**
-     * Success
-     */
-    202: CreatorAdsLaunchJob;
-};
-
-export type LaunchCreatorCampaignAdsResponse = LaunchCreatorCampaignAdsResponses[keyof LaunchCreatorCampaignAdsResponses];
 
 export type ListPayoutLedgerEntriesData = {
     body?: never;

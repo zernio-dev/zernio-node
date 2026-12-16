@@ -1396,6 +1396,10 @@ export function createNamespaces(transport: Transport<OperationId>) {
       listCreatorCampaignOrdersAll: (options: OperationInput<T.ListCreatorCampaignOrdersData>) => transport.paginate<T.ListCreatorCampaignOrdersResponse>('listCreatorCampaignOrders', options),
       listCreatorCampaignReferralCodes: (options: OperationInput<T.ListCreatorCampaignReferralCodesData>) => transport.send<T.ListCreatorCampaignReferralCodesResponse>('listCreatorCampaignReferralCodes', options),
       listCreatorCampaignReferralCodesAll: (options: OperationInput<T.ListCreatorCampaignReferralCodesData>) => transport.paginate<T.ListCreatorCampaignReferralCodesResponse>('listCreatorCampaignReferralCodes', options),
+      listCreatorCampaignSubmissionAds: (options: OperationInput<T.ListCreatorCampaignSubmissionAdsData>) => transport.send<T.ListCreatorCampaignSubmissionAdsResponse>('listCreatorCampaignSubmissionAds', options),
+      listCreatorCampaignSubmissionAdsAll: (options: OperationInput<T.ListCreatorCampaignSubmissionAdsData>) => transport.paginate<T.ListCreatorCampaignSubmissionAdsResponse>('listCreatorCampaignSubmissionAds', options),
+      listCreatorCampaignAdLaunches: (options: OperationInput<T.ListCreatorCampaignAdLaunchesData>) => transport.send<T.ListCreatorCampaignAdLaunchesResponse>('listCreatorCampaignAdLaunches', options),
+      listCreatorCampaignAdLaunchesAll: (options: OperationInput<T.ListCreatorCampaignAdLaunchesData>) => transport.paginate<T.ListCreatorCampaignAdLaunchesResponse>('listCreatorCampaignAdLaunches', options),
       launchCreatorCampaignAds: (options: OperationInput<T.LaunchCreatorCampaignAdsData>) => transport.send<T.LaunchCreatorCampaignAdsResponse>('launchCreatorCampaignAds', options),
     },
     payouts: {
