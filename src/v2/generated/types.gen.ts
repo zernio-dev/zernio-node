@@ -85532,6 +85532,10 @@ export type ListConnectionAdAccountsData = {
          * At most this many ad accounts, up to 1000.
          */
         limit?: number;
+        /**
+         * Read the platform now instead of the list stored at the last discovery.
+         */
+        live?: boolean;
     };
     url: '/accounts/{accountId}/ad-accounts';
 };
@@ -85639,7 +85643,7 @@ export type ListConnectionAdAccountsResponses = {
         }>;
         meta: {
             /**
-             * On Google: when the list was read from Google. Null elsewhere: the list is read live.
+             * When the network was read, for a list from the last discovery or from Google's read cache. Null when the network was read for this call.
              */
             cachedAt: string | null;
             /**
