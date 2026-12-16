@@ -15506,6 +15506,10 @@ export type AdAudience = {
     retentionDays: number | null;
     source: string | null;
     lookalikeSpec: {} | null;
+    /**
+     * The id of the user who created the audience in Zernio. For a list made in Google Ads that Zernio stored, it is the user who held the ads connection in accountId at that time. For an audience a CRM tag sync made, it is the user who held the CRM connection, not the ads connection in accountId. It can be the id of someone who is no longer a member, and it can change when the ads connection passes to another user.
+     */
+    createdBy: string;
     createdAt: string;
     updatedAt: string;
 };
@@ -15537,6 +15541,10 @@ export type TargetingPreset = {
      * The targeting, in the shape POST /v2/ad-accounts/{adAccountId}/ads takes as targeting.
      */
     spec: {} | null;
+    /**
+     * The id of the user who created the preset. It can be the id of someone who is no longer a member, and it can change when the ads connection passes to another user.
+     */
+    createdBy: string;
     createdAt: string;
     updatedAt: string;
 };
@@ -31701,6 +31709,10 @@ export type VerifiedKey = {
     };
     team: {
         ownerId: string;
+        /**
+         * The id of the user who invited this one to the team. In a workspace it is always the workspace owner. null for the owner, and for an API key or an app token with the accounts resource group turned off. A member whose own access to accounts is turned off still gets it.
+         */
+        inviterId: string | null;
         plan: string | null;
     };
     /**
@@ -32537,6 +32549,10 @@ export type UsageSpendByProduct = {
 };
 
 export type Billing = {
+    /**
+     * The id of the billing account that pays. It can be an id that belongs to no user, or to someone outside the team, so do not look it up as a team member. null for a key, token or user that cannot manage billing: the description of the operation says which.
+     */
+    billingAccountId: string | null;
     billingSystem: 'metronome' | 'stripe' | 'shopify';
     plan: {
         name: string;
@@ -32577,6 +32593,10 @@ export type Billing = {
 };
 
 export type BillingAutoUpgrade = {
+    /**
+     * The id of the billing account that pays. It can be an id that belongs to no user, or to someone outside the team, so do not look it up as a team member.
+     */
+    billingAccountId: string;
     autoUpgradeEnabled: boolean;
 };
 
@@ -39780,6 +39800,10 @@ export type ListedProfile = {
     externalId: string | null;
     isDefault: boolean;
     /**
+     * The id of the user who created the profile, or for whom Zernio created it. It can be the id of someone who is no longer a member. In some cases the profile of a member who leaves passes to another user, such as the owner, and this becomes the id of that user.
+     */
+    createdBy: string;
+    /**
      * The profile's own mode.
      */
     contentRetention: 'standard' | 'none';
@@ -39838,6 +39862,10 @@ export type Profile = {
     timezone: string | null;
     externalId: string | null;
     isDefault: boolean;
+    /**
+     * The id of the user who created the profile, or for whom Zernio created it. It can be the id of someone who is no longer a member. In some cases the profile of a member who leaves passes to another user, such as the owner, and this becomes the id of that user.
+     */
+    createdBy: string;
     /**
      * The profile's own mode.
      */
@@ -96383,6 +96411,10 @@ export type GetAudienceResponses = {
         retentionDays: number | null;
         source: string | null;
         lookalikeSpec: {} | null;
+        /**
+         * The id of the user who created the audience in Zernio. For a list made in Google Ads that Zernio stored, it is the user who held the ads connection in accountId at that time. For an audience a CRM tag sync made, it is the user who held the CRM connection, not the ads connection in accountId. It can be the id of someone who is no longer a member, and it can change when the ads connection passes to another user.
+         */
+        createdBy: string;
         createdAt: string;
         updatedAt: string;
         /**
