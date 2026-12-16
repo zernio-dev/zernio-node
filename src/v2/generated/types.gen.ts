@@ -87059,7 +87059,7 @@ export type ListConnectionAdAccountsResponses = {
     200: {
         data: Array<{
             /**
-             * The Zernio ad account id, used by every /v2/ad-accounts/{adAccountId} route. Null for an ad account Zernio holds no row for, such as a Meta or TikTok ad account outside the selection, or one read through an Instagram account before a Facebook account or a Meta Ads connection read it.
+             * The Zernio ad account id, used by every /v2/ad-accounts/{adAccountId} route. Null when Zernio has no such id for the profile of the connection, such as for an ad account no connection on that profile has selected, or one read through an Instagram account before a Facebook account or a Meta Ads connection read it.
              */
             id: string | null;
             platformAdAccountId: string;
