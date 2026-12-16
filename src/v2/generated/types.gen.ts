@@ -21285,6 +21285,10 @@ export type PhoneNumber = {
     updatedAt: string;
     provisionedAt: string | null;
     activatedAt: string | null;
+    /**
+     * The platforms of the accounts that moved with the number: phone, sms or whatsapp. Empty when it has none. Only in the answer to PATCH /phone-numbers/{phoneNumberId} with profileId, and absent there when the number was already in that profile.
+     */
+    movedPlatforms?: Array<string>;
 };
 
 export type RcsBrand = {
@@ -120647,7 +120651,7 @@ export type CheckPhoneNumberPortabilityData = {
     body: {
         phoneNumbers: Array<string>;
         /**
-         * Also answer a claimId for each portable number, which GET /phone-numbers/port-in-claims/{claimId} resolves.
+         * Also answer a claimId and a claimUrl for each portable number. GET /phone-numbers/port-in-claims/{claimId} resolves the claimId.
          */
         claims?: boolean;
     };
@@ -120730,6 +120734,10 @@ export type CheckPhoneNumberPortabilityResponses = {
             carrierName: string | null;
             countryCode: string | null;
             claimId?: string;
+            /**
+             * Only with claims, on a portable number: a Zernio signup link that opens the port form with this number filled in. It carries the claimId, never the number in readable form.
+             */
+            claimUrl?: string;
         }>;
     };
 };
@@ -171442,6 +171450,10 @@ export type ListConversionsResponses = {
              * Events sent as WhatsApp conversations only: Meta's trace id of the request that carried this event, to quote to Meta support. Null when the event was refused or dropped before reaching Meta, when Meta gave none, on sends made before Zernio stored it and on every other event.
              */
             traceId: string | null;
+            /**
+             * Events sent with a WhatsApp `accountId` only: how long the whole send took, in milliseconds, shared by its events. Null on an event dropped for missing consent, on later retries, on sends made before Zernio stored it and on every other event, WhatsApp events sent through an ads account or queued by Zernio included.
+             */
+            durationMs: number | null;
         }>;
         pagination: {
             /**
