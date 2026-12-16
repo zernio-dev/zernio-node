@@ -31522,6 +31522,10 @@ export type WebhookTest = {
 
 export type TeamWebhookDelivery = {
     id: string;
+    /**
+     * The id of the user the webhook is stored under. In a workspace its webhooks can be stored under different users.
+     */
+    userId: string;
     eventId: string;
     event: string;
     status: string;
@@ -161030,6 +161034,10 @@ export type ListWebhookDeliveriesResponses = {
     200: {
         data: Array<{
             id: string;
+            /**
+             * The id of the user the webhook is stored under. In a workspace its webhooks can be stored under different users.
+             */
+            userId: string;
             eventId: string;
             event: string;
             status: string;
@@ -161571,6 +161579,10 @@ export type ListLogsResponses = {
             id: string;
             type: 'publishing' | 'connections' | 'messaging' | 'workflow_event' | 'api_request' | 'automation';
             createdAt: string;
+            /**
+             * The id of the user the log was written for, who can be any member of the team.
+             */
+            userId: string;
             status: string | null;
             action: string | null;
             eventType: string | null;
@@ -161714,6 +161726,10 @@ export type ListPostLogsResponses = {
             id: string;
             type: 'publishing' | 'connections' | 'messaging' | 'workflow_event' | 'api_request' | 'automation';
             createdAt: string;
+            /**
+             * The id of the user the log was written for, who can be any member of the team.
+             */
+            userId: string;
             status: string | null;
             action: string | null;
             eventType: string | null;
