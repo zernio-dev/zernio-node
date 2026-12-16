@@ -1693,7 +1693,7 @@ export type _Error = {
              */
             privateReplyConsumed?: boolean;
             /**
-             * The platform's own error, credentials redacted, with the fields it sent among message, type, code, error_subcode, error_user_title, error_user_msg and fbtrace_id.
+             * The platform's own error, credentials redacted, with the fields it sent among message, title, detail, status, type, code, error_subcode, error_user_title, error_user_msg and fbtrace_id.
              */
             platformError?: {};
             [key: string]: unknown | ('not_sent' | 'unknown') | boolean | {} | undefined;
@@ -53156,6 +53156,12 @@ export type GetBusinessAgentErrors = {
      */
     409: _Error;
     /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    422: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -53350,6 +53356,12 @@ export type GetBusinessAgentSettingsErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `business_agent_conflict`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    422: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -53556,6 +53568,12 @@ export type GetBusinessAgentBudgetErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `business_agent_conflict`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    422: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -53952,12 +53970,6 @@ export type UpdateBusinessAgentBusinessInformationErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `business_agent_conflict`, `platform_api_error`.
      */
     409: _Error;
-    /**
-     * Unprocessable: the request is well formed, but its content was refused.
-     *
-     * Error codes: `platform_api_error`.
-     */
-    422: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -56502,6 +56514,12 @@ export type ListBusinessAgentFaqsErrors = {
      */
     409: _Error;
     /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    422: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -56808,6 +56826,12 @@ export type GetBusinessAgentFaqErrors = {
      */
     409: _Error;
     /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    422: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -57002,6 +57026,12 @@ export type ListBusinessAgentWebsitesErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `business_agent_conflict`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    422: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -57310,6 +57340,12 @@ export type GetBusinessAgentWebsiteErrors = {
      */
     409: _Error;
     /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    422: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -57505,6 +57541,12 @@ export type ListBusinessAgentFilesErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `business_agent_conflict`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    422: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -57812,6 +57854,12 @@ export type GetBusinessAgentFileErrors = {
      */
     409: _Error;
     /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    422: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -57902,6 +57950,12 @@ export type ListBusinessAgentSkillsErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `business_agent_conflict`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    422: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -58207,6 +58261,12 @@ export type GetBusinessAgentSkillErrors = {
      */
     409: _Error;
     /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    422: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -58408,6 +58468,12 @@ export type ListBusinessAgentUiSkillsErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `business_agent_conflict`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    422: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -58722,6 +58788,12 @@ export type GetBusinessAgentUiSkillErrors = {
      */
     409: _Error;
     /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    422: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -58916,6 +58988,12 @@ export type ListBusinessAgentAllowlistErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `business_agent_conflict`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    422: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -59220,6 +59298,12 @@ export type ListBusinessAgentConnectorsErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `business_agent_conflict`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    422: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -59559,6 +59643,12 @@ export type GetBusinessAgentConnectorErrors = {
      */
     409: _Error;
     /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    422: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -59786,6 +59876,12 @@ export type ListBusinessAgentConnectorToolsErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `business_agent_conflict`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    422: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -60096,6 +60192,12 @@ export type GetBusinessAgentConnectorToolErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `business_agent_conflict`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    422: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -60532,6 +60634,12 @@ export type GetBusinessAgentConnectorLogsErrors = {
      */
     409: _Error;
     /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    422: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -60930,6 +61038,12 @@ export type GetBusinessAgentEventErrors = {
      */
     409: _Error;
     /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    422: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -61020,6 +61134,12 @@ export type ListBusinessAgentEvalCasesErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `business_agent_conflict`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    422: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -61215,6 +61335,12 @@ export type GetBusinessAgentEvalRunErrors = {
      */
     409: _Error;
     /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    422: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -61311,6 +61437,12 @@ export type ListBusinessAgentEvalSummariesErrors = {
      */
     409: _Error;
     /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    422: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -61406,6 +61538,12 @@ export type ListBusinessAgentEvaluationsErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `business_agent_conflict`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    422: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
