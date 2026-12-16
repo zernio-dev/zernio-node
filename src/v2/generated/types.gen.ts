@@ -4672,7 +4672,67 @@ export type BusinessAgentStatus = {
 export type BusinessAgentSettings = {
     agent_id: string;
     channel: string;
-    [key: string]: unknown | string;
+    /**
+     * Whether the agent answers live conversations.
+     */
+    rollout?: {
+        enabled: boolean;
+        [key: string]: unknown | boolean;
+    };
+    /**
+     * How the agent hands a conversation to a person. Null when it is not set up.
+     */
+    handoff?: {
+        /**
+         * Whether the agent releases the thread after its handoff message.
+         */
+        enabled?: boolean;
+        message?: string;
+        /**
+         * DEFAULT, AGENT or CUSTOM.
+         */
+        message_selection?: string;
+        [key: string]: unknown | boolean | string | undefined;
+    } | null;
+    /**
+     * The message to a customer who stops answering. Null when it is not set up.
+     */
+    followup?: {
+        enabled?: boolean;
+        /**
+         * How long the customer is silent before the follow-up.
+         */
+        followup_interval_in_seconds?: number;
+        message?: string;
+        [key: string]: unknown | boolean | number | string | undefined;
+    } | null;
+    /**
+     * EVERYONE, or ALLOWLISTED_ONLY to answer only the allowlist.
+     */
+    ai_audience?: string | null;
+    [key: string]: unknown | string | {
+        enabled: boolean;
+        [key: string]: unknown | boolean;
+    } | ({
+        /**
+         * Whether the agent releases the thread after its handoff message.
+         */
+        enabled?: boolean;
+        message?: string;
+        /**
+         * DEFAULT, AGENT or CUSTOM.
+         */
+        message_selection?: string;
+        [key: string]: unknown | boolean | string | undefined;
+    } | null) | ({
+        enabled?: boolean;
+        /**
+         * How long the customer is silent before the follow-up.
+         */
+        followup_interval_in_seconds?: number;
+        message?: string;
+        [key: string]: unknown | boolean | number | string | undefined;
+    } | null) | (string | null) | undefined;
 };
 
 export type BusinessAgentSettingsList = {
@@ -4684,11 +4744,36 @@ export type BusinessAgentBudgets = {
         unit_type: string;
         time_window: string;
         max_budget: number;
-        [key: string]: unknown | string | number;
+        /**
+         * Send it back to edit this budget in place.
+         */
+        budget_id?: string;
+        [key: string]: unknown | string | number | undefined;
     }>;
 };
 
-export type BusinessAgentBusinessInformation = {};
+export type BusinessAgentBusinessInformation = {
+    payment_method?: string;
+    return_policy?: string;
+    /**
+     * How to buy.
+     */
+    purchase_info?: string;
+    delivery_and_shipping?: string;
+    business_description?: string;
+    contact_info?: {
+        email?: string;
+        hours_of_operation?: string;
+        address?: string;
+        [key: string]: unknown | string | undefined;
+    } | null;
+    [key: string]: unknown | string | ({
+        email?: string;
+        hours_of_operation?: string;
+        address?: string;
+        [key: string]: unknown | string | undefined;
+    } | null) | undefined;
+};
 
 export type HubSpotContactProperties = {
     accountId: string;
@@ -5529,75 +5614,241 @@ export type DefaultDestination = {
 };
 
 /**
- * A question and answer: id, question, answer, metadata, created_at.
+ * A question and answer, read from Meta.
  */
 export type BusinessAgentFaq = {
     id: string;
-    [key: string]: unknown | string;
+    question?: string;
+    answer?: string;
+    metadata?: {
+        [key: string]: string;
+    } | null;
+    /**
+     * Unix time in seconds.
+     */
+    created_at?: number;
+    [key: string]: unknown | string | ({
+        [key: string]: string;
+    } | null) | number | undefined;
 };
 
 /**
- * A crawled website: id, url, sub-domain and URL pattern filters, crawl_status, pages_crawled.
+ * A website Meta crawls for the agent, read from Meta.
  */
 export type BusinessAgentWebsite = {
     id: string;
-    [key: string]: unknown | string;
+    url?: string;
+    included_sub_domains?: Array<string>;
+    included_url_patterns?: Array<string>;
+    excluded_sub_domains?: Array<string>;
+    excluded_url_patterns?: Array<string>;
+    /**
+     * The exact pages to crawl instead of the whole site.
+     */
+    single_urls?: Array<string>;
+    /**
+     * not_started, pending, in_progress, completed, completed_no_data or failed.
+     */
+    crawl_status?: string;
+    /**
+     * Why the crawl failed.
+     */
+    crawl_error?: string;
+    pages_crawled?: number;
+    /**
+     * Unix time in seconds.
+     */
+    last_crawled_at?: number;
+    /**
+     * Unix time in seconds.
+     */
+    created_at?: number;
+    [key: string]: unknown | string | Array<string> | Array<string> | Array<string> | Array<string> | Array<string> | number | undefined;
 };
 
 /**
- * A knowledge file: id, file_name.
+ * A knowledge file, read from Meta.
  */
 export type BusinessAgentFile = {
     id: string;
-    [key: string]: unknown | string;
+    file_name?: string;
+    [key: string]: unknown | string | undefined;
 };
 
 /**
- * A skill: id, title, description, skill, status (active, pending_review while Meta reviews it, blocked), created_at.
+ * A skill of the agent, read from Meta.
  */
 export type BusinessAgentSkill = {
     id: string;
-    [key: string]: unknown | string;
+    title?: string;
+    /**
+     * When the agent applies the skill.
+     */
+    description?: string;
+    /**
+     * The instructions the agent follows.
+     */
+    skill?: string;
+    /**
+     * The channel the skill applies to, such as whatsapp.
+     */
+    channel?: string;
+    /**
+     * active, pending_review while Meta reviews it, or blocked when Meta refused it.
+     */
+    status?: string;
+    metadata?: {
+        [key: string]: string;
+    } | null;
+    /**
+     * Unix time in seconds.
+     */
+    created_at?: number;
+    [key: string]: unknown | string | ({
+        [key: string]: string;
+    } | null) | number | undefined;
 };
 
 /**
- * A UI skill: id, title, component_type, status, instruction, flow_id, created_at, updated_at.
+ * A UI skill of the agent, read from Meta.
  */
 export type BusinessAgentUiSkill = {
     id: string;
-    [key: string]: unknown | string;
+    title?: string;
+    /**
+     * The kind of message it sends, such as cta_url, interactive_list or flow.
+     */
+    component_type?: string;
+    /**
+     * enabled or disabled.
+     */
+    status?: string;
+    /**
+     * When the agent sends the message and what it puts in it.
+     */
+    instruction?: string;
+    /**
+     * Only for the flow component.
+     */
+    flow_id?: number;
+    /**
+     * Unix time in seconds.
+     */
+    created_at?: number;
+    /**
+     * Unix time in seconds.
+     */
+    updated_at?: number;
+    [key: string]: unknown | string | number | undefined;
 };
 
 /**
- * A consumer the agent answers while ai_audience is ALLOWLISTED_ONLY: id, consumer_phone_number.
+ * A consumer the agent answers while ai_audience is ALLOWLISTED_ONLY.
  */
 export type BusinessAgentAllowlistEntry = {
     id: string;
-    [key: string]: unknown | string;
+    /**
+     * In E.164.
+     */
+    consumer_phone_number?: string;
+    [key: string]: unknown | string | undefined;
 };
 
 /**
- * An external API the agent calls: id, name, description, base_url, auth_type, auth_config, mtls_config, connection_status. Secrets and private keys never come back.
+ * An external API the agent calls, read from Meta. Secrets and private keys never come back.
  */
 export type BusinessAgentConnector = {
     id: string;
+    name?: string;
+    description?: string;
+    base_url?: string;
+    /**
+     * HTTP or MCP.
+     */
+    connector_protocol?: string;
+    /**
+     * OAUTH2_CLIENT_CREDENTIALS, API_KEY or NONE, or another type Meta names.
+     */
+    auth_type?: string;
     /**
      * How the connector signs in, as Meta keeps it: oauth2_client_credentials with token_url, client_id, scopes_to_request and token_request_content_type, or api_key with the field_name and prefix of each header, query or body parameter. Only those settings are returned, never the client secret, the key values or any other field.
      */
     auth_config?: {};
     /**
+     * Where Meta puts the customer's own token in each call.
+     */
+    user_auth_injection_config?: {
+        location?: string;
+        field_name?: string;
+        prefix?: string;
+        [key: string]: unknown | string | undefined;
+    } | null;
+    /**
      * The public certificates of the connector, client_certificate and ca_certificate, when Meta returns them. The private key and any other field in it are never returned.
      */
     mtls_config?: {};
-    [key: string]: unknown | string | {} | {} | undefined;
+    /**
+     * The last time Meta read the tools of an MCP connector. Null for an HTTP connector.
+     */
+    mcp_tool_sync?: {
+        /**
+         * PENDING, READY or ERROR.
+         */
+        status?: string;
+        tool_count?: number;
+        [key: string]: unknown | string | number | undefined;
+    } | null;
+    connection_status?: {
+        /**
+         * ACTIVE, PENDING_OAUTH, EXPIRED or ERROR.
+         */
+        status?: string;
+        error_message?: string;
+        [key: string]: unknown | string | undefined;
+    } | null;
+    [key: string]: unknown | string | {} | ({
+        location?: string;
+        field_name?: string;
+        prefix?: string;
+        [key: string]: unknown | string | undefined;
+    } | null) | {} | ({
+        /**
+         * PENDING, READY or ERROR.
+         */
+        status?: string;
+        tool_count?: number;
+        [key: string]: unknown | string | number | undefined;
+    } | null) | ({
+        /**
+         * ACTIVE, PENDING_OAUTH, EXPIRED or ERROR.
+         */
+        status?: string;
+        error_message?: string;
+        [key: string]: unknown | string | undefined;
+    } | null) | undefined;
 };
 
 /**
- * A tool of a connector: id, name, description, request_definition, transformation_spec, user_auth_required.
+ * A tool of a connector, read from Meta.
  */
 export type BusinessAgentConnectorTool = {
     id: string;
-    [key: string]: unknown | string;
+    name?: string;
+    /**
+     * When and how the agent uses the tool.
+     */
+    description?: string;
+    /**
+     * The call Meta makes: method, path, parameters and body.
+     */
+    request_definition?: {} | null;
+    user_auth_required?: boolean;
+    user_auth_action_config?: {} | null;
+    /**
+     * What Meta keeps of the tool's response. Only when it was set.
+     */
+    transformation_spec?: {} | null;
+    [key: string]: unknown | string | ({} | null) | boolean | ({} | null) | ({} | null) | undefined;
 };
 
 export type BusinessAgentConnectorLogs = {
@@ -5610,14 +5861,62 @@ export type BusinessAgentConnectorToolRun = {
     status?: string;
 };
 
-export type BusinessAgentTestMessageAnswer = {};
+export type BusinessAgentTestMessageAnswer = {
+    message_id?: string;
+    agent_response?: string;
+    /**
+     * Send it as conversationId to continue the conversation.
+     */
+    conversation_id?: string;
+    /**
+     * Unix time in seconds.
+     */
+    timestamp?: number;
+    /**
+     * Only when the agent handed the conversation to a person.
+     */
+    handoff_reason?: string;
+    /**
+     * Only when the agent gave no answer.
+     */
+    no_response_reason?: string;
+    quick_replies?: Array<string>;
+    product_variant_ids?: Array<string>;
+    [key: string]: unknown | string | number | Array<string> | Array<string> | undefined;
+};
 
 export type BusinessAgentEventAccepted = {
     status: string;
     agent_event_id?: string;
 };
 
-export type BusinessAgentEvent = {};
+export type BusinessAgentEvent = {
+    /**
+     * request_received, processing, sent, failed, skipped or success.
+     */
+    status?: string;
+    /**
+     * The type you sent.
+     */
+    event_type?: string;
+    /**
+     * Only when it failed.
+     */
+    error_message?: string;
+    /**
+     * Only when it was skipped.
+     */
+    skipped_reason?: string;
+    /**
+     * An ISO 8601 time.
+     */
+    created_at?: string;
+    /**
+     * An ISO 8601 time.
+     */
+    updated_at?: string;
+    [key: string]: unknown | string | undefined;
+};
 
 export type BusinessAgentEvalCases = {
     data: Array<{}>;
@@ -10183,6 +10482,28 @@ export type MetaFeedUpload = {
     itemsDeleted: number;
     [key: string]: unknown | string | (string | null) | (string | null) | (string | null) | number;
 };
+
+/**
+ * The status of a batch, read from Meta. Null when Meta returns no status for the handle.
+ */
+export type MetaCatalogBatch = {
+    handle: string;
+    /**
+     * As Meta names it, such as finished, or unknown when Meta sends none.
+     */
+    status: string;
+    errorsTotalCount: number;
+    errors: Array<{
+        retailerId: string | null;
+        message: string;
+        [key: string]: unknown | (string | null) | string;
+    }>;
+    [key: string]: unknown | string | number | Array<{
+        retailerId: string | null;
+        message: string;
+        [key: string]: unknown | (string | null) | string;
+    }>;
+} | null;
 
 export type AdVideoUploadJob = {
     id: string;
@@ -19857,6 +20178,12 @@ export type AiProviders = {
      * Each supported provider and whether a key is stored for it. Keys are never returned.
      */
     providers: {
+        anthropic: boolean;
+        openai: boolean;
+        google: boolean;
+        mistral: boolean;
+        groq: boolean;
+        openrouter: boolean;
         [key: string]: boolean;
     };
     /**
@@ -24525,9 +24852,22 @@ export type ImessageNumberReservation = {
 };
 
 /**
- * The group as the provider answers it: name, participants and channel. null when the provider sends nothing yet.
+ * The group as the provider answers it. Null when the provider sends nothing yet.
  */
-export type ImessageGroup = {} | null;
+export type ImessageGroup = {
+    /**
+     * The provider's id of the group.
+     */
+    id: string;
+    name?: string;
+    participants: Array<string>;
+    /**
+     * Such as imessage or whatsapp.
+     */
+    channel?: string;
+    createdAt?: string;
+    [key: string]: unknown | string | Array<string> | undefined;
+} | null;
 
 export type ImessageSandbox = {
     accountId: string;
@@ -77607,11 +77947,9 @@ export type GetCatalogBatchError = GetCatalogBatchErrors[keyof GetCatalogBatchEr
 
 export type GetCatalogBatchResponses = {
     /**
-     * The batch status as Meta returns it, normalized: handle, status, errorsTotalCount and errors. null when Meta returns no status for the handle.
+     * Success
      */
-    200: {
-        [key: string]: unknown;
-    } | null;
+    200: MetaCatalogBatch;
 };
 
 export type GetCatalogBatchResponse = GetCatalogBatchResponses[keyof GetCatalogBatchResponses];
@@ -124090,7 +124428,38 @@ export type GetPhoneNumberPortInRequirementsResponses = {
      */
     200: {
         country: string;
-        requirements: Array<{}>;
+        requirements: Array<{
+            requirementId: string;
+            label: string;
+            /**
+             * action is a verification done outside the form after the order, through a link.
+             */
+            kind: 'text' | 'date' | 'address' | 'file' | 'action';
+            audience?: 'business' | 'individual';
+            classes?: Array<'natural_person' | 'legal_entity' | 'sole_proprietorship'>;
+            description?: string;
+            example?: string;
+            hint?: string;
+            /**
+             * Country the value must be local to.
+             */
+            localTo?: string;
+            addressMatch?: 'geographic' | 'country' | 'worldwide' | 'none';
+            acceptableValues?: Array<string>;
+            regex?: string;
+            minLength?: number;
+            maxLength?: number;
+            recencyMonths?: number;
+            /**
+             * requirement-info-pending, requirement-info-under-review, requirement-info-exception or approved.
+             */
+            status: string;
+            /**
+             * Whether the order already has a value for it.
+             */
+            filled: boolean;
+            [key: string]: unknown | string | ('text' | 'date' | 'address' | 'file' | 'action') | ('business' | 'individual') | Array<'natural_person' | 'legal_entity' | 'sole_proprietorship'> | ('geographic' | 'country' | 'worldwide' | 'none') | Array<string> | number | boolean | undefined;
+        }>;
     };
 };
 
@@ -124175,7 +124544,30 @@ export type GetPhoneNumberPortInCountryRequirementsResponses = {
         country: string;
         numberType: string;
         supported: boolean;
-        fields: Array<{}>;
+        fields: Array<{
+            requirementId: string;
+            label: string;
+            /**
+             * action is a verification done outside the form after the order, through a link.
+             */
+            kind: 'text' | 'date' | 'address' | 'file' | 'action';
+            audience?: 'business' | 'individual';
+            classes?: Array<'natural_person' | 'legal_entity' | 'sole_proprietorship'>;
+            description?: string;
+            example?: string;
+            hint?: string;
+            /**
+             * Country the value must be local to.
+             */
+            localTo?: string;
+            addressMatch?: 'geographic' | 'country' | 'worldwide' | 'none';
+            acceptableValues?: Array<string>;
+            regex?: string;
+            minLength?: number;
+            maxLength?: number;
+            recencyMonths?: number;
+            [key: string]: unknown | string | ('text' | 'date' | 'address' | 'file' | 'action') | ('business' | 'individual') | Array<'natural_person' | 'legal_entity' | 'sole_proprietorship'> | ('geographic' | 'country' | 'worldwide' | 'none') | Array<string> | number | undefined;
+        }>;
     };
 };
 
