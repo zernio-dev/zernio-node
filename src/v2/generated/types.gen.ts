@@ -151931,7 +151931,7 @@ export type CreateBalanceHostedTopUpErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `balance_billing_required`, `funding_bonus_changed`, `funding_total_changed`, `hosted_payment_credited`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `balance_billing_required`, `funding_attempt_superseded`, `funding_bonus_changed`, `funding_total_changed`, `hosted_payment_credited`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
