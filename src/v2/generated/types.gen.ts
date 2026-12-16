@@ -3137,7 +3137,19 @@ export type Connection = {
     error: {
         code: string;
         message: string;
+        /**
+         * With `some_options_failed`: each option or ad account that was refused.
+         */
+        failed?: Array<ConnectionRefusedOption>;
     } | null;
+    /**
+     * Who signed in on the platform, to show next to the options. GET /v2/connections/{connectionId} answers it while the connection is awaiting_selection, after a Facebook, Instagram through Facebook Login, LinkedIn, Google Business, Pinterest, Snapchat or Slack login (on Slack it is the workspace), and after a metaads, linkedinads or pinterestads login that waits for one of those picks. Null in every other state and answer, after any other login, on a connection opened with fromAccountId, and when it could not be read.
+     */
+    userProfile: ConnectionUserProfile | null;
+    /**
+     * Slack only: the Slack workspace whose channels are in options. GET /v2/connections/{connectionId} answers it while the connection is awaiting_selection, and so does the call that opens one with fromAccountId. Null otherwise, and when it could not be read.
+     */
+    slackWorkspace: ConnectionSlackWorkspace | null;
     createdAt: string;
     /**
      * A connection still waiting for the user after this moment reads as expired. One opened with phoneHandoff true can still connect after it, from a login already open, until 3 hours after the start.
@@ -3299,6 +3311,39 @@ export type ConnectionOptionMetadata = {
      * True on the WhatsApp phone number the profile already had connected when the login listed them. Picking another one replaces it.
      */
     connectedOnProfile?: boolean;
+    /**
+     * Whether the bot is already in the Slack channel. Picking a public channel it is not in adds it.
+     */
+    isMember?: boolean;
+};
+
+export type ConnectionRefusedOption = {
+    /**
+     * The option as sent in `optionIds`, or the ad account.
+     */
+    id: string;
+    /**
+     * Why it was refused, such as `platform_account_limit`.
+     */
+    code: string;
+    message: string;
+};
+
+export type ConnectionUserProfile = {
+    id: string;
+    /**
+     * The email address on Google Business, the name on Facebook, the bot user on Slack.
+     */
+    username: string | null;
+    displayName: string | null;
+    profilePicture: string | null;
+    profileUrl: string | null;
+};
+
+export type ConnectionSlackWorkspace = {
+    id: string;
+    name: string | null;
+    iconUrl: string | null;
 };
 
 export type ConnectionWarning = {
@@ -46685,7 +46730,7 @@ export type GetConnectionErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `temporarily_unavailable`.
+     * Error codes: `internal_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -176860,6 +176905,14 @@ export type ListTrackingTagsResponses = {
                 alwaysUseDefaultValue: boolean | null;
                 primary: boolean | null;
                 countingType: ('one' | 'every') | null;
+                /**
+                 * TikTok only: the value an ad optimizes for. An ad can use it when it is set and custom is false. Null when TikTok cannot optimize for the event, whose type is then only a label, while a new event is pending, and on every other platform.
+                 */
+                optimizationEvent: string | null;
+                /**
+                 * TikTok only: whether the event is a custom one, which no ad can optimize for, even with an optimizationEvent. Null while a new event is pending and on every other platform.
+                 */
+                custom: boolean | null;
             }> | null;
         }>;
         pagination: {
@@ -177044,6 +177097,14 @@ export type CreateTrackingTagResponses = {
             alwaysUseDefaultValue: boolean | null;
             primary: boolean | null;
             countingType: ('one' | 'every') | null;
+            /**
+             * TikTok only: the value an ad optimizes for. An ad can use it when it is set and custom is false. Null when TikTok cannot optimize for the event, whose type is then only a label, while a new event is pending, and on every other platform.
+             */
+            optimizationEvent: string | null;
+            /**
+             * TikTok only: whether the event is a custom one, which no ad can optimize for, even with an optimizationEvent. Null while a new event is pending and on every other platform.
+             */
+            custom: boolean | null;
         }> | null;
     };
 };
@@ -177216,6 +177277,14 @@ export type GetTrackingTagResponses = {
             alwaysUseDefaultValue: boolean | null;
             primary: boolean | null;
             countingType: ('one' | 'every') | null;
+            /**
+             * TikTok only: the value an ad optimizes for. An ad can use it when it is set and custom is false. Null when TikTok cannot optimize for the event, whose type is then only a label, while a new event is pending, and on every other platform.
+             */
+            optimizationEvent: string | null;
+            /**
+             * TikTok only: whether the event is a custom one, which no ad can optimize for, even with an optimizationEvent. Null while a new event is pending and on every other platform.
+             */
+            custom: boolean | null;
         }> | null;
     };
 };
@@ -177396,6 +177465,14 @@ export type UpdateTrackingTagResponses = {
             alwaysUseDefaultValue: boolean | null;
             primary: boolean | null;
             countingType: ('one' | 'every') | null;
+            /**
+             * TikTok only: the value an ad optimizes for. An ad can use it when it is set and custom is false. Null when TikTok cannot optimize for the event, whose type is then only a label, while a new event is pending, and on every other platform.
+             */
+            optimizationEvent: string | null;
+            /**
+             * TikTok only: whether the event is a custom one, which no ad can optimize for, even with an optimizationEvent. Null while a new event is pending and on every other platform.
+             */
+            custom: boolean | null;
         }> | null;
     };
 };
@@ -177663,6 +177740,14 @@ export type ListTrackingTagEventsResponses = {
             alwaysUseDefaultValue: boolean | null;
             primary: boolean | null;
             countingType: ('one' | 'every') | null;
+            /**
+             * TikTok only: the value an ad optimizes for. An ad can use it when it is set and custom is false. Null when TikTok cannot optimize for the event, whose type is then only a label, while a new event is pending, and on every other platform.
+             */
+            optimizationEvent: string | null;
+            /**
+             * TikTok only: whether the event is a custom one, which no ad can optimize for, even with an optimizationEvent. Null while a new event is pending and on every other platform.
+             */
+            custom: boolean | null;
         }>;
     };
 };
@@ -177809,6 +177894,14 @@ export type CreateTrackingTagEventResponses = {
         alwaysUseDefaultValue: boolean | null;
         primary: boolean | null;
         countingType: ('one' | 'every') | null;
+        /**
+         * TikTok only: the value an ad optimizes for. An ad can use it when it is set and custom is false. Null when TikTok cannot optimize for the event, whose type is then only a label, while a new event is pending, and on every other platform.
+         */
+        optimizationEvent: string | null;
+        /**
+         * TikTok only: whether the event is a custom one, which no ad can optimize for, even with an optimizationEvent. Null while a new event is pending and on every other platform.
+         */
+        custom: boolean | null;
     };
 };
 
@@ -178075,6 +178168,14 @@ export type UpdateTrackingTagEventResponses = {
         alwaysUseDefaultValue: boolean | null;
         primary: boolean | null;
         countingType: ('one' | 'every') | null;
+        /**
+         * TikTok only: the value an ad optimizes for. An ad can use it when it is set and custom is false. Null when TikTok cannot optimize for the event, whose type is then only a label, while a new event is pending, and on every other platform.
+         */
+        optimizationEvent: string | null;
+        /**
+         * TikTok only: whether the event is a custom one, which no ad can optimize for, even with an optimizationEvent. Null while a new event is pending and on every other platform.
+         */
+        custom: boolean | null;
     };
 };
 
@@ -179272,16 +179373,92 @@ export type InstallTrackingTagResponses = {
          */
         replacedTagId: string | null;
         /**
-         * Every Zernio tag the site fires, all platforms, where the store reports them.
+         * Every Zernio tag on the site, all platforms, where the store reports them. On WordPress that includes a tag the site does not render (active false).
          */
         tags: Array<{
             platform: string;
             siteTagId: string;
+            /**
+             * WordPress only: the widget that holds the tag.
+             */
+            widgetId: string | null;
+            /**
+             * WordPress only: the widget area the widget is in.
+             */
+            sidebarId: string | null;
+            /**
+             * WordPress only: false when the widget is outside every active widget area, so the site never renders it.
+             */
+            active: boolean | null;
         }> | null;
         /**
          * What the store reports beyond that, such as the WordPress widget and homepage check or the Shopify web pixel.
          */
-        details: {};
+        details: {
+            /**
+             * WordPress: how the tag is put on the site.
+             */
+            method?: string;
+            /**
+             * WordPress: the widget that fires this tag. Always null on a removal. Null on a read when the tag has no widget, or when its only widget is in an inactive area or has a broken snippet, in which case tags still names it.
+             */
+            widgetId?: string | null;
+            /**
+             * WordPress: the widget area of that widget, null when widgetId is.
+             */
+            sidebarId?: string | null;
+            /**
+             * WordPress, on an install: the name of that widget area.
+             */
+            sidebarName?: string;
+            /**
+             * WordPress, on an install: false when an earlier widget of this tag was updated.
+             */
+            created?: boolean;
+            /**
+             * WordPress, on an install: found, not_found, unreachable or skipped.
+             */
+            homepageCheck?: string;
+            /**
+             * WordPress, on a removal: how many widgets were deleted.
+             */
+            removed?: number;
+            /**
+             * WordPress, on a read: whether an install would work (ready), the reason when it would not, and the widget areas (sidebars).
+             */
+            preflight?: {
+                ready: boolean;
+                reason: string | null;
+                sidebars: Array<{
+                    id: string;
+                    name: string;
+                }>;
+                [key: string]: unknown | boolean | (string | null) | Array<{
+                    id: string;
+                    name: string;
+                }>;
+            };
+            /**
+             * Shopify: the store's Zernio web pixel.
+             */
+            webPixelId?: string | null;
+            /**
+             * Webflow: the site must be published for the change to show.
+             */
+            publishRequired?: boolean;
+            [key: string]: unknown | string | (string | null) | (string | null) | boolean | number | {
+                ready: boolean;
+                reason: string | null;
+                sidebars: Array<{
+                    id: string;
+                    name: string;
+                }>;
+                [key: string]: unknown | boolean | (string | null) | Array<{
+                    id: string;
+                    name: string;
+                }>;
+            } | (string | null) | undefined;
+        };
     };
 };
 
@@ -179427,16 +179604,92 @@ export type RemoveTrackingTagInstallResponses = {
          */
         replacedTagId: string | null;
         /**
-         * Every Zernio tag the site fires, all platforms, where the store reports them.
+         * Every Zernio tag on the site, all platforms, where the store reports them. On WordPress that includes a tag the site does not render (active false).
          */
         tags: Array<{
             platform: string;
             siteTagId: string;
+            /**
+             * WordPress only: the widget that holds the tag.
+             */
+            widgetId: string | null;
+            /**
+             * WordPress only: the widget area the widget is in.
+             */
+            sidebarId: string | null;
+            /**
+             * WordPress only: false when the widget is outside every active widget area, so the site never renders it.
+             */
+            active: boolean | null;
         }> | null;
         /**
          * What the store reports beyond that, such as the WordPress widget and homepage check or the Shopify web pixel.
          */
-        details: {};
+        details: {
+            /**
+             * WordPress: how the tag is put on the site.
+             */
+            method?: string;
+            /**
+             * WordPress: the widget that fires this tag. Always null on a removal. Null on a read when the tag has no widget, or when its only widget is in an inactive area or has a broken snippet, in which case tags still names it.
+             */
+            widgetId?: string | null;
+            /**
+             * WordPress: the widget area of that widget, null when widgetId is.
+             */
+            sidebarId?: string | null;
+            /**
+             * WordPress, on an install: the name of that widget area.
+             */
+            sidebarName?: string;
+            /**
+             * WordPress, on an install: false when an earlier widget of this tag was updated.
+             */
+            created?: boolean;
+            /**
+             * WordPress, on an install: found, not_found, unreachable or skipped.
+             */
+            homepageCheck?: string;
+            /**
+             * WordPress, on a removal: how many widgets were deleted.
+             */
+            removed?: number;
+            /**
+             * WordPress, on a read: whether an install would work (ready), the reason when it would not, and the widget areas (sidebars).
+             */
+            preflight?: {
+                ready: boolean;
+                reason: string | null;
+                sidebars: Array<{
+                    id: string;
+                    name: string;
+                }>;
+                [key: string]: unknown | boolean | (string | null) | Array<{
+                    id: string;
+                    name: string;
+                }>;
+            };
+            /**
+             * Shopify: the store's Zernio web pixel.
+             */
+            webPixelId?: string | null;
+            /**
+             * Webflow: the site must be published for the change to show.
+             */
+            publishRequired?: boolean;
+            [key: string]: unknown | string | (string | null) | (string | null) | boolean | number | {
+                ready: boolean;
+                reason: string | null;
+                sidebars: Array<{
+                    id: string;
+                    name: string;
+                }>;
+                [key: string]: unknown | boolean | (string | null) | Array<{
+                    id: string;
+                    name: string;
+                }>;
+            } | (string | null) | undefined;
+        };
     };
 };
 
@@ -179582,16 +179835,92 @@ export type GetTrackingTagInstallResponses = {
          */
         replacedTagId: string | null;
         /**
-         * Every Zernio tag the site fires, all platforms, where the store reports them.
+         * Every Zernio tag on the site, all platforms, where the store reports them. On WordPress that includes a tag the site does not render (active false).
          */
         tags: Array<{
             platform: string;
             siteTagId: string;
+            /**
+             * WordPress only: the widget that holds the tag.
+             */
+            widgetId: string | null;
+            /**
+             * WordPress only: the widget area the widget is in.
+             */
+            sidebarId: string | null;
+            /**
+             * WordPress only: false when the widget is outside every active widget area, so the site never renders it.
+             */
+            active: boolean | null;
         }> | null;
         /**
          * What the store reports beyond that, such as the WordPress widget and homepage check or the Shopify web pixel.
          */
-        details: {};
+        details: {
+            /**
+             * WordPress: how the tag is put on the site.
+             */
+            method?: string;
+            /**
+             * WordPress: the widget that fires this tag. Always null on a removal. Null on a read when the tag has no widget, or when its only widget is in an inactive area or has a broken snippet, in which case tags still names it.
+             */
+            widgetId?: string | null;
+            /**
+             * WordPress: the widget area of that widget, null when widgetId is.
+             */
+            sidebarId?: string | null;
+            /**
+             * WordPress, on an install: the name of that widget area.
+             */
+            sidebarName?: string;
+            /**
+             * WordPress, on an install: false when an earlier widget of this tag was updated.
+             */
+            created?: boolean;
+            /**
+             * WordPress, on an install: found, not_found, unreachable or skipped.
+             */
+            homepageCheck?: string;
+            /**
+             * WordPress, on a removal: how many widgets were deleted.
+             */
+            removed?: number;
+            /**
+             * WordPress, on a read: whether an install would work (ready), the reason when it would not, and the widget areas (sidebars).
+             */
+            preflight?: {
+                ready: boolean;
+                reason: string | null;
+                sidebars: Array<{
+                    id: string;
+                    name: string;
+                }>;
+                [key: string]: unknown | boolean | (string | null) | Array<{
+                    id: string;
+                    name: string;
+                }>;
+            };
+            /**
+             * Shopify: the store's Zernio web pixel.
+             */
+            webPixelId?: string | null;
+            /**
+             * Webflow: the site must be published for the change to show.
+             */
+            publishRequired?: boolean;
+            [key: string]: unknown | string | (string | null) | (string | null) | boolean | number | {
+                ready: boolean;
+                reason: string | null;
+                sidebars: Array<{
+                    id: string;
+                    name: string;
+                }>;
+                [key: string]: unknown | boolean | (string | null) | Array<{
+                    id: string;
+                    name: string;
+                }>;
+            } | (string | null) | undefined;
+        };
     };
 };
 
