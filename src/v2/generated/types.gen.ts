@@ -22112,6 +22112,10 @@ export type Review = {
     createdAt: string;
     updatedAt: string | null;
     reviewer: {
+        /**
+         * The Facebook user id of the reviewer. Null on Google, which gives no reviewer id. A read answers null when the team keeps no content; a review webhook sends the id the platform sent.
+         */
+        id: string | null;
         name: string | null;
         profileImage: string | null;
         isAnonymous: boolean | null;
