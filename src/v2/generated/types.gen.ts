@@ -23283,6 +23283,19 @@ export type OrderEditJob = {
             amount: string;
             currency: string;
         };
+        /**
+         * The lines of the order after the edit. `lineItemId` is null on a line the edit added. Missing on a job that finished before this field existed, and in a webhook where `resultTruncated` is true: `resultSummary.lineItemsCount` counts them there.
+         */
+        lineItems?: Array<{
+            lineItemId: string | null;
+            variantId: string | null;
+            title: string;
+            quantity: number;
+            unitPrice: {
+                amount: string;
+                currency: string;
+            };
+        }>;
     } | null;
     errors: Array<{
         code: string;
@@ -31789,7 +31802,7 @@ export type FinishedExternalPostsSyncJob = {
         };
     }>;
     /**
-     * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
+     * True when the result was too large to send: `result` is null (an `order_edit` job leaves out only `lineItems`), `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
      */
     resultTruncated: boolean;
     resultSummary: {
@@ -31827,7 +31840,7 @@ export type FinishedMediaPreparationJob = {
         };
     }>;
     /**
-     * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
+     * True when the result was too large to send: `result` is null (an `order_edit` job leaves out only `lineItems`), `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
      */
     resultTruncated: boolean;
     resultSummary: {
@@ -31861,7 +31874,7 @@ export type FinishedBroadcastRecipientImportJob = {
         };
     }>;
     /**
-     * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
+     * True when the result was too large to send: `result` is null (an `order_edit` job leaves out only `lineItems`), `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
      */
     resultTruncated: boolean;
     resultSummary: {
@@ -31900,7 +31913,7 @@ export type FinishedContactImportJob = {
         };
     }>;
     /**
-     * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
+     * True when the result was too large to send: `result` is null (an `order_edit` job leaves out only `lineItems`), `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
      */
     resultTruncated: boolean;
     resultSummary: {
@@ -31934,7 +31947,7 @@ export type FinishedCustomFieldDeleteJob = {
         };
     }>;
     /**
-     * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
+     * True when the result was too large to send: `result` is null (an `order_edit` job leaves out only `lineItems`), `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
      */
     resultTruncated: boolean;
     resultSummary: {
@@ -31971,7 +31984,7 @@ export type FinishedSequenceEnrollmentJob = {
         };
     }>;
     /**
-     * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
+     * True when the result was too large to send: `result` is null (an `order_edit` job leaves out only `lineItems`), `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
      */
     resultTruncated: boolean;
     resultSummary: {
@@ -32020,7 +32033,7 @@ export type FinishedAccountDisconnectJob = {
         };
     }>;
     /**
-     * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
+     * True when the result was too large to send: `result` is null (an `order_edit` job leaves out only `lineItems`), `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
      */
     resultTruncated: boolean;
     resultSummary: {
@@ -32058,7 +32071,7 @@ export type FinishedAccountProfileMoveJob = {
         };
     }>;
     /**
-     * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
+     * True when the result was too large to send: `result` is null (an `order_edit` job leaves out only `lineItems`), `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
      */
     resultTruncated: boolean;
     resultSummary: {
@@ -32092,7 +32105,7 @@ export type FinishedProfileDeleteJob = {
         };
     }>;
     /**
-     * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
+     * True when the result was too large to send: `result` is null (an `order_edit` job leaves out only `lineItems`), `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
      */
     resultTruncated: boolean;
     resultSummary: {
@@ -32130,7 +32143,7 @@ export type FinishedPostEditJob = {
         };
     }>;
     /**
-     * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
+     * True when the result was too large to send: `result` is null (an `order_edit` job leaves out only `lineItems`), `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
      */
     resultTruncated: boolean;
     resultSummary: {
@@ -32166,7 +32179,7 @@ export type FinishedPostUnpublishJob = {
         };
     }>;
     /**
-     * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
+     * True when the result was too large to send: `result` is null (an `order_edit` job leaves out only `lineItems`), `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
      */
     resultTruncated: boolean;
     resultSummary: {
@@ -32201,7 +32214,7 @@ export type FinishedQueueDeleteJob = {
         };
     }>;
     /**
-     * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
+     * True when the result was too large to send: `result` is null (an `order_edit` job leaves out only `lineItems`), `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
      */
     resultTruncated: boolean;
     resultSummary: {
@@ -32236,7 +32249,7 @@ export type FinishedQueueDeleteAllJob = {
         };
     }>;
     /**
-     * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
+     * True when the result was too large to send: `result` is null (an `order_edit` job leaves out only `lineItems`), `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
      */
     resultTruncated: boolean;
     resultSummary: {
@@ -32270,7 +32283,7 @@ export type FinishedAdCopyJob = {
         };
     }>;
     /**
-     * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
+     * True when the result was too large to send: `result` is null (an `order_edit` job leaves out only `lineItems`), `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
      */
     resultTruncated: boolean;
     resultSummary: {
@@ -32311,7 +32324,7 @@ export type FinishedAdSetCopyJob = {
         };
     }>;
     /**
-     * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
+     * True when the result was too large to send: `result` is null (an `order_edit` job leaves out only `lineItems`), `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
      */
     resultTruncated: boolean;
     resultSummary: {
@@ -32365,7 +32378,7 @@ export type FinishedCampaignCopyJob = {
         };
     }>;
     /**
-     * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
+     * True when the result was too large to send: `result` is null (an `order_edit` job leaves out only `lineItems`), `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
      */
     resultTruncated: boolean;
     resultSummary: {
@@ -32418,7 +32431,7 @@ export type FinishedCampaignStatusChangeJob = {
         };
     }>;
     /**
-     * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
+     * True when the result was too large to send: `result` is null (an `order_edit` job leaves out only `lineItems`), `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
      */
     resultTruncated: boolean;
     resultSummary: {
@@ -32491,7 +32504,7 @@ export type FinishedAdChangeConfirmationsJob = {
         };
     }>;
     /**
-     * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
+     * True when the result was too large to send: `result` is null (an `order_edit` job leaves out only `lineItems`), `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
      */
     resultTruncated: boolean;
     resultSummary: {
@@ -32527,7 +32540,7 @@ export type FinishedAdsSyncJob = {
         };
     }>;
     /**
-     * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
+     * True when the result was too large to send: `result` is null (an `order_edit` job leaves out only `lineItems`), `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
      */
     resultTruncated: boolean;
     resultSummary: {
@@ -32588,7 +32601,7 @@ export type FinishedPostBulkUploadJob = {
         };
     }>;
     /**
-     * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
+     * True when the result was too large to send: `result` is null (an `order_edit` job leaves out only `lineItems`), `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
      */
     resultTruncated: boolean;
     resultSummary: {
@@ -32639,7 +32652,7 @@ export type FinishedPostBulkDeleteJob = {
         };
     }>;
     /**
-     * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
+     * True when the result was too large to send: `result` is null (an `order_edit` job leaves out only `lineItems`), `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
      */
     resultTruncated: boolean;
     resultSummary: {
@@ -32674,7 +32687,7 @@ export type FinishedQueueReshuffleJob = {
         };
     }>;
     /**
-     * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
+     * True when the result was too large to send: `result` is null (an `order_edit` job leaves out only `lineItems`), `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
      */
     resultTruncated: boolean;
     resultSummary: {
@@ -32722,7 +32735,7 @@ export type FinishedYouTubeVideoEditJob = {
         };
     }>;
     /**
-     * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
+     * True when the result was too large to send: `result` is null (an `order_edit` job leaves out only `lineItems`), `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
      */
     resultTruncated: boolean;
     resultSummary: {
@@ -32759,7 +32772,7 @@ export type FinishedProductStateChangeJob = {
     }>;
     type: 'product_state_change';
     /**
-     * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
+     * True when the result was too large to send: `result` is null (an `order_edit` job leaves out only `lineItems`), `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
      */
     resultTruncated: boolean;
     resultSummary: {
@@ -32796,7 +32809,7 @@ export type FinishedProductTagsChangeJob = {
     }>;
     type: 'product_tags_change';
     /**
-     * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
+     * True when the result was too large to send: `result` is null (an `order_edit` job leaves out only `lineItems`), `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
      */
     resultTruncated: boolean;
     resultSummary: {
@@ -32841,7 +32854,7 @@ export type FinishedCollectionProductsChangeJob = {
         };
     }>;
     /**
-     * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
+     * True when the result was too large to send: `result` is null (an `order_edit` job leaves out only `lineItems`), `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
      */
     resultTruncated: boolean;
     resultSummary: {
@@ -32879,6 +32892,19 @@ export type FinishedOrderEditJob = {
             amount: string;
             currency: string;
         };
+        /**
+         * The lines of the order after the edit. `lineItemId` is null on a line the edit added. Missing on a job that finished before this field existed, and in a webhook where `resultTruncated` is true: `resultSummary.lineItemsCount` counts them there.
+         */
+        lineItems?: Array<{
+            lineItemId: string | null;
+            variantId: string | null;
+            title: string;
+            quantity: number;
+            unitPrice: {
+                amount: string;
+                currency: string;
+            };
+        }>;
     } | null;
     errors: Array<{
         code: string;
@@ -32894,7 +32920,7 @@ export type FinishedOrderEditJob = {
         };
     }>;
     /**
-     * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
+     * True when the result was too large to send: `result` is null (an `order_edit` job leaves out only `lineItems`), `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
      */
     resultTruncated: boolean;
     resultSummary: {
@@ -32931,7 +32957,7 @@ export type FinishedOrderCancelJob = {
         };
     }>;
     /**
-     * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
+     * True when the result was too large to send: `result` is null (an `order_edit` job leaves out only `lineItems`), `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
      */
     resultTruncated: boolean;
     resultSummary: {
@@ -32973,7 +32999,7 @@ export type FinishedMetricReportJob = {
         };
     }>;
     /**
-     * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
+     * True when the result was too large to send: `result` is null (an `order_edit` job leaves out only `lineItems`), `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
      */
     resultTruncated: boolean;
     resultSummary: {
@@ -33035,7 +33061,7 @@ export type FinishedAdCreateJob = {
         };
     }>;
     /**
-     * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
+     * True when the result was too large to send: `result` is null (an `order_edit` job leaves out only `lineItems`), `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
      */
     resultTruncated: boolean;
     resultSummary: {
@@ -33097,7 +33123,7 @@ export type FinishedAdBoostJob = {
         };
     }>;
     /**
-     * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
+     * True when the result was too large to send: `result` is null (an `order_edit` job leaves out only `lineItems`), `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
      */
     resultTruncated: boolean;
     resultSummary: {
@@ -33159,7 +33185,7 @@ export type FinishedAdMessagingJob = {
         };
     }>;
     /**
-     * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
+     * True when the result was too large to send: `result` is null (an `order_edit` job leaves out only `lineItems`), `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
      */
     resultTruncated: boolean;
     resultSummary: {
@@ -33205,7 +33231,7 @@ export type FinishedAdVideoUploadJob = {
         };
     }>;
     /**
-     * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
+     * True when the result was too large to send: `result` is null (an `order_edit` job leaves out only `lineItems`), `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
      */
     resultTruncated: boolean;
     resultSummary: {
@@ -33251,7 +33277,7 @@ export type FinishedCreatorAdsLaunchJob = {
         };
     }>;
     /**
-     * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
+     * True when the result was too large to send: `result` is null (an `order_edit` job leaves out only `lineItems`), `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
      */
     resultTruncated: boolean;
     resultSummary: {
@@ -33287,7 +33313,7 @@ export type FinishedTeamMemberRemovalJob = {
         };
     }>;
     /**
-     * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
+     * True when the result was too large to send: `result` is null (an `order_edit` job leaves out only `lineItems`), `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
      */
     resultTruncated: boolean;
     resultSummary: {
@@ -33321,7 +33347,7 @@ export type FinishedSupportRunJob = {
         };
     }>;
     /**
-     * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
+     * True when the result was too large to send: `result` is null (an `order_edit` job leaves out only `lineItems`), `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
      */
     resultTruncated: boolean;
     resultSummary: {
@@ -33406,7 +33432,7 @@ export type FinishedConversionAuditScanJob = {
         };
     }>;
     /**
-     * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
+     * True when the result was too large to send: `result` is null (an `order_edit` job leaves out only `lineItems`), `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
      */
     resultTruncated: boolean;
     resultSummary: {
@@ -33451,7 +33477,7 @@ export type FinishedAutomationApprovalJob = {
         };
     }>;
     /**
-     * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
+     * True when the result was too large to send: `result` is null (an `order_edit` job leaves out only `lineItems`), `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
      */
     resultTruncated: boolean;
     resultSummary: {
@@ -33488,7 +33514,7 @@ export type FinishedMentionsSyncJob = {
         };
     }>;
     /**
-     * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
+     * True when the result was too large to send: `result` is null (an `order_edit` job leaves out only `lineItems`), `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
      */
     resultTruncated: boolean;
     resultSummary: {
@@ -33585,7 +33611,7 @@ export type FinishedConversionsSendJob = {
         };
     }>;
     /**
-     * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
+     * True when the result was too large to send: `result` is null (an `order_edit` job leaves out only `lineItems`), `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
      */
     resultTruncated: boolean;
     resultSummary: {
@@ -33628,7 +33654,7 @@ export type FinishedNegativeKeywordsWriteJob = {
         };
     }>;
     /**
-     * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
+     * True when the result was too large to send: `result` is null (an `order_edit` job leaves out only `lineItems`), `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
      */
     resultTruncated: boolean;
     resultSummary: {
@@ -33678,7 +33704,7 @@ export type FinishedWonDealsBackfillJob = {
         };
     }>;
     /**
-     * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
+     * True when the result was too large to send: `result` is null (an `order_edit` job leaves out only `lineItems`), `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
      */
     resultTruncated: boolean;
     resultSummary: {
@@ -33709,7 +33735,7 @@ export type FinishedPostBulkValidationJob = {
         };
     }>;
     /**
-     * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
+     * True when the result was too large to send: `result` is null (an `order_edit` job leaves out only `lineItems`), `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
      */
     resultTruncated: boolean;
     resultSummary: {
@@ -33762,7 +33788,7 @@ export type FinishedManagedAdAccountStopDeliveryJob = {
         };
     }>;
     /**
-     * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
+     * True when the result was too large to send: `result` is null (an `order_edit` job leaves out only `lineItems`), `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
      */
     resultTruncated: boolean;
     resultSummary: {
@@ -33799,7 +33825,7 @@ export type FinishedManagedAdReviewRecheckJob = {
         };
     }>;
     /**
-     * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
+     * True when the result was too large to send: `result` is null (an `order_edit` job leaves out only `lineItems`), `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
      */
     resultTruncated: boolean;
     resultSummary: {
@@ -33869,7 +33895,7 @@ export type FinishedCommentAutomationRewindJob = {
         };
     }>;
     /**
-     * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
+     * True when the result was too large to send: `result` is null (an `order_edit` job leaves out only `lineItems`), `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
      */
     resultTruncated: boolean;
     resultSummary: {
@@ -33921,7 +33947,7 @@ export type FinishedLogExportJob = {
         };
     }>;
     /**
-     * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
+     * True when the result was too large to send: `result` is null (an `order_edit` job leaves out only `lineItems`), `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
      */
     resultTruncated: boolean;
     resultSummary: {
@@ -33972,7 +33998,7 @@ export type FinishedCreativeTestJob = {
         };
     }>;
     /**
-     * True when the result was too large to send: `result` is null, `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
+     * True when the result was too large to send: `result` is null (an `order_edit` job leaves out only `lineItems`), `resultSummary` holds its counts, and GET /jobs/{jobId} holds all of it for 72 hours.
      */
     resultTruncated: boolean;
     resultSummary: {
