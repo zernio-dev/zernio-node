@@ -66231,6 +66231,10 @@ export type ListAdAccountAdsData = {
         effectiveObjectStoryId?: string;
         effectiveInstagramMediaId?: string;
         /**
+         * Only the ads added or changed since then. New spend or delivery alone does not count as a change.
+         */
+        updatedSince?: string;
+        /**
          * Start of the metrics window. Without fromDate and toDate, the last 90 days; without toDate, up to today.
          */
         fromDate?: string;
@@ -81228,6 +81232,10 @@ export type ListAdAccountKeywordsData = {
          * Only the keywords with this platform id (Google criterion id, Amazon or Apple keyword id). On Google it is unique only within its ad group: send adSetId too to name one keyword.
          */
         platformCriterionId?: string;
+        /**
+         * Only the keywords added or changed since then, new clicks, impressions, cost or conversions included. Deleted keywords are never listed.
+         */
+        updatedSince?: string;
     };
     url: '/ad-accounts/{adAccountId}/keywords';
 };
