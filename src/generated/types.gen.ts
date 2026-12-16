@@ -68652,7 +68652,7 @@ export type ReplyToInboxPostData = {
          * (LinkedIn only) When true, the reply starts with an @mention of the author of `commentId` (a member or a page), tagged with their URN and the name LinkedIn returns for them. Requires `commentId`.
          *
          * - Returns 400 `platform_not_supported` on other platforms.
-         * - Returns 400 `linkedin_mention_name_unavailable` with `details.authorUrn` when LinkedIn does not return the author's name (for example a page the account does not administer); mention them in `message` as @[Name](urn) instead.
+         * - Returns 400 `linkedin_mention_name_unavailable` with `details.authorUrn` when LinkedIn does not return the author's name (for example when its name lookup fails); mention them in `message` as @[Name](urn) instead.
          * - If LinkedIn rejects any mention in the reply, it is posted once more with every mention as plain text.
          *
          */
