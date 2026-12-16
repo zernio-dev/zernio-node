@@ -7702,6 +7702,10 @@ export type AdChangeSummary = {
      */
     status: 'staged' | 'confirming' | 'confirmed' | 'failed' | 'expired';
     /**
+     * True on a staged change whose confirm was refused because the object changed on the ad network after it was staged. Read its refreshed preview, then confirm it again or edit it: both clear the mark.
+     */
+    stale: boolean;
+    /**
      * The Zernio ad account the write goes to; null for a WhatsApp account, and where the write names no ad account.
      */
     adAccountId: string | null;
@@ -7718,9 +7722,9 @@ export type AdChangeSummary = {
      * The object the write changes, creates or copies.
      */
     target: {
-        type: 'campaign' | 'ad_set' | 'ad' | 'ad_video' | 'audience' | 'destination' | 'conversion_action' | 'conversion_goals' | 'custom_goal' | 'keyword' | 'creative' | 'high_demand_period' | 'lead_form' | 'value_rule_set';
+        type: 'campaign' | 'ad_set' | 'ad' | 'ad_video' | 'audience' | 'destination' | 'conversion_action' | 'conversion_goals' | 'custom_goal' | 'keyword' | 'creative' | 'high_demand_period' | 'lead_form' | 'value_rule_set' | 'label' | 'negative_keyword_list' | 'bid_strategy' | 'shared_budget' | 'ad_account';
         /**
-         * The object as the write names it: its Zernio id, or its platform id where the write takes one (copies of ad sets and campaigns, campaign status changes, tracking destinations, conversion actions and goals, lead forms). Null for an object the write creates, and for a write that spans several objects.
+         * The object as the write names it: its Zernio id, or its platform id where the write takes one (copies of ad sets and campaigns, campaign status changes, tracking destinations, conversion actions and goals, lead forms, and Google labels, negative keyword lists and bid strategies). Null for an object the write creates, and for a write that spans several objects.
          */
         id: string | null;
         /**
@@ -7743,7 +7747,7 @@ export type AdChangeSummary = {
      */
     result: unknown;
     /**
-     * Why the confirm failed.
+     * Why the confirm failed or, on a change that was never sent, that its object changed on the ad network (change_target_changed).
      */
     error: {
         code: string;
@@ -9403,6 +9407,10 @@ export type AdChange = {
      */
     status: 'staged' | 'confirming' | 'confirmed' | 'failed' | 'expired';
     /**
+     * True on a staged change whose confirm was refused because the object changed on the ad network after it was staged. Read its refreshed preview, then confirm it again or edit it: both clear the mark.
+     */
+    stale: boolean;
+    /**
      * The Zernio ad account the write goes to; null for a WhatsApp account, and where the write names no ad account.
      */
     adAccountId: string | null;
@@ -9419,9 +9427,9 @@ export type AdChange = {
      * The object the write changes, creates or copies.
      */
     target: {
-        type: 'campaign' | 'ad_set' | 'ad' | 'ad_video' | 'audience' | 'destination' | 'conversion_action' | 'conversion_goals' | 'custom_goal' | 'keyword' | 'creative' | 'high_demand_period' | 'lead_form' | 'value_rule_set';
+        type: 'campaign' | 'ad_set' | 'ad' | 'ad_video' | 'audience' | 'destination' | 'conversion_action' | 'conversion_goals' | 'custom_goal' | 'keyword' | 'creative' | 'high_demand_period' | 'lead_form' | 'value_rule_set' | 'label' | 'negative_keyword_list' | 'bid_strategy' | 'shared_budget' | 'ad_account';
         /**
-         * The object as the write names it: its Zernio id, or its platform id where the write takes one (copies of ad sets and campaigns, campaign status changes, tracking destinations, conversion actions and goals, lead forms). Null for an object the write creates, and for a write that spans several objects.
+         * The object as the write names it: its Zernio id, or its platform id where the write takes one (copies of ad sets and campaigns, campaign status changes, tracking destinations, conversion actions and goals, lead forms, and Google labels, negative keyword lists and bid strategies). Null for an object the write creates, and for a write that spans several objects.
          */
         id: string | null;
         /**
@@ -9444,7 +9452,7 @@ export type AdChange = {
      */
     result: unknown;
     /**
-     * Why the confirm failed.
+     * Why the confirm failed or, on a change that was never sent, that its object changed on the ad network (change_target_changed).
      */
     error: {
         code: string;
@@ -14702,6 +14710,9 @@ export type AdSetCopyJob = {
     result: {
         copiedAdSetId: string;
         copiedAdIds: Array<string>;
+        /**
+         * Each source id with the id of its copy. A copy whose source is not certain is only in the list of copied ids.
+         */
         adIdMap: {
             [key: string]: string;
         };
@@ -14778,12 +14789,26 @@ export type CampaignCopyJob = {
     type: 'campaign_duplicate';
     result: {
         copiedCampaignId: string;
+        /**
+         * Each source id with the id of its copy. A copy whose source is not certain is only in the list of copied ids.
+         */
         adSetIdMap: {
             [key: string]: string;
         };
+        /**
+         * Each source id with the id of its copy. A copy whose source is not certain is only in the list of copied ids.
+         */
         adIdMap: {
             [key: string]: string;
         };
+        /**
+         * Every ad set the copy made. Absent on a copy that ran before this field existed.
+         */
+        copiedAdSetIds?: Array<string>;
+        /**
+         * Every ad the copy made. Absent on a copy that ran before this field existed.
+         */
+        copiedAdIds?: Array<string>;
         discovery: 'triggered' | 'skipped' | 'failed';
     } | null;
     errors: Array<{
@@ -15122,6 +15147,79 @@ export type CampaignTargeting = {
      * On a read: when Zernio last stored this from Google, on the Google sync or right after a change made through Zernio. A change leaves it out: it answers what Google holds right after the change.
      */
     syncedAt?: string;
+};
+
+export type ChangedCampaignTargeting = {
+    campaignId: string;
+    devices: Array<{
+        device: string;
+        included: boolean;
+        bidModifier: number | null;
+    }>;
+    /**
+     * Every location criterion, targeted and excluded (negative).
+     */
+    locations: Array<{
+        geoTargetId: string;
+        negative: boolean;
+        name: string | null;
+        canonicalName: string | null;
+        /**
+         * Google geo target type, such as Country, Region or City.
+         */
+        type: string | null;
+        countryCode: string | null;
+    }>;
+    excludedLocations: Array<{
+        geoTargetId: string;
+        negative: boolean;
+        name: string | null;
+        canonicalName: string | null;
+        /**
+         * Google geo target type, such as Country, Region or City.
+         */
+        type: string | null;
+        countryCode: string | null;
+    }>;
+    excludedLocationsEditable: boolean;
+    languages: Array<{
+        code: string;
+        id: string;
+        name: string;
+    }>;
+    locationTargetingType: ('presence' | 'presence_or_interest') | null;
+    /**
+     * Google Ads user list ids the campaign includes.
+     */
+    audienceInclude: Array<string>;
+    /**
+     * Google Ads user list ids the campaign excludes.
+     */
+    audienceExclude: Array<string>;
+    /**
+     * How the included lists act. observation: they only adjust bids and the campaign keeps its reach. targeting: the campaign shows only to people on them. null: the campaign has no audience setting.
+     */
+    audienceMode: ('observation' | 'targeting') | null;
+    /**
+     * False on campaign types with no audience setting (Performance Max, Demand Gen, App, Smart, Local, Local Services, Hotel, Travel).
+     */
+    audienceModeEditable: boolean;
+    /**
+     * On a read: the same time as `syncedAt`. On a change: when Zernio read the answer back from Google, or null.
+     */
+    cachedAt: string | null;
+    /**
+     * On a read: always false. On a change: true when Google refused the read back for its quota and the last known values are answered.
+     */
+    stale: boolean;
+    /**
+     * On a read: when Zernio last stored this from Google, on the Google sync or right after a change made through Zernio. A change leaves it out: it answers what Google holds right after the change.
+     */
+    syncedAt?: string;
+    /**
+     * Demand Gen: the Google ad group that took the locations and languages, the campaign's only one (the `platformAdSetId` of its ad set). Null when the campaign itself took the change.
+     */
+    adGroupId: string | null;
 };
 
 export type AssetGroup = {
@@ -16191,6 +16289,10 @@ export type AdChangeSummaryOutput = {
      */
     status: 'staged' | 'confirming' | 'confirmed' | 'failed' | 'expired';
     /**
+     * True on a staged change whose confirm was refused because the object changed on the ad network after it was staged. Read its refreshed preview, then confirm it again or edit it: both clear the mark.
+     */
+    stale: boolean;
+    /**
      * The Zernio ad account the write goes to; null for a WhatsApp account, and where the write names no ad account.
      */
     adAccountId: string | null;
@@ -16207,9 +16309,9 @@ export type AdChangeSummaryOutput = {
      * The object the write changes, creates or copies.
      */
     target: {
-        type: 'campaign' | 'ad_set' | 'ad' | 'ad_video' | 'audience' | 'destination' | 'conversion_action' | 'conversion_goals' | 'custom_goal' | 'keyword' | 'creative' | 'high_demand_period' | 'lead_form' | 'value_rule_set';
+        type: 'campaign' | 'ad_set' | 'ad' | 'ad_video' | 'audience' | 'destination' | 'conversion_action' | 'conversion_goals' | 'custom_goal' | 'keyword' | 'creative' | 'high_demand_period' | 'lead_form' | 'value_rule_set' | 'label' | 'negative_keyword_list' | 'bid_strategy' | 'shared_budget' | 'ad_account';
         /**
-         * The object as the write names it: its Zernio id, or its platform id where the write takes one (copies of ad sets and campaigns, campaign status changes, tracking destinations, conversion actions and goals, lead forms). Null for an object the write creates, and for a write that spans several objects.
+         * The object as the write names it: its Zernio id, or its platform id where the write takes one (copies of ad sets and campaigns, campaign status changes, tracking destinations, conversion actions and goals, lead forms, and Google labels, negative keyword lists and bid strategies). Null for an object the write creates, and for a write that spans several objects.
          */
         id: string | null;
         /**
@@ -16232,7 +16334,7 @@ export type AdChangeSummaryOutput = {
      */
     result: unknown;
     /**
-     * Why the confirm failed.
+     * Why the confirm failed or, on a change that was never sent, that its object changed on the ad network (change_target_changed).
      */
     error: {
         code: string;
@@ -32122,6 +32224,9 @@ export type FinishedAdSetCopyJob = {
     result: {
         copiedAdSetId: string;
         copiedAdIds: Array<string>;
+        /**
+         * Each source id with the id of its copy. A copy whose source is not certain is only in the list of copied ids.
+         */
         adIdMap: {
             [key: string]: string;
         };
@@ -32159,12 +32264,26 @@ export type FinishedCampaignCopyJob = {
     type: 'campaign_duplicate';
     result: {
         copiedCampaignId: string;
+        /**
+         * Each source id with the id of its copy. A copy whose source is not certain is only in the list of copied ids.
+         */
         adSetIdMap: {
             [key: string]: string;
         };
+        /**
+         * Each source id with the id of its copy. A copy whose source is not certain is only in the list of copied ids.
+         */
         adIdMap: {
             [key: string]: string;
         };
+        /**
+         * Every ad set the copy made. Absent on a copy that ran before this field existed.
+         */
+        copiedAdSetIds?: Array<string>;
+        /**
+         * Every ad the copy made. Absent on a copy that ran before this field existed.
+         */
+        copiedAdIds?: Array<string>;
         discovery: 'triggered' | 'skipped' | 'failed';
     } | null;
     errors: Array<{
@@ -95121,7 +95240,7 @@ export type UpdateCampaignTargetingResponses = {
     /**
      * Success
      */
-    200: CampaignTargeting;
+    200: ChangedCampaignTargeting;
     /**
      * Staged, with stage true in the body or ?stage=true: the write is stored and not sent. It answers the change (object ad_change), found at the Location header until POST /v2/ads/changes/{changeId}/confirm sends it.
      */
@@ -167559,8 +167678,31 @@ export type ListTrackingEventsResponses = {
             counted: boolean;
             pairedEventId: string | null;
             deliveries: Array<{
+                /**
+                 * The ad or analytics account that received the event.
+                 */
+                accountId: string;
+                /**
+                 * The pixel, dataset, conversion action or stream inside that account.
+                 */
+                destinationId: string;
                 platform: string;
                 status: string;
+                attempt: number;
+                /**
+                 * Why the destination refused it, as it said.
+                 */
+                error: string | null;
+                errorCode: string | null;
+                /**
+                 * When this newest send ran.
+                 */
+                sentAt: string;
+                /**
+                 * The value the destination got, after its forwarding rule changed it; null when it got none.
+                 */
+                valueSent: number | null;
+                currencySent: string | null;
                 /**
                  * The event name the destination got when its forwarding rule renamed the event. Null when it got the name the event arrived with, and on deliveries logged before Zernio recorded it.
                  */
