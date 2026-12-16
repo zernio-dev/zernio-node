@@ -28019,6 +28019,14 @@ export type WebhookTest = {
      */
     event: string;
     delivered: boolean;
+    /**
+     * Why the test failed when `delivered` is false. The delivery log text when the endpoint did not acknowledge it (for example `Webhook endpoint returned 403`, a timeout, or an HTML page answering instead of a handler), or `The test could not be sent because of an error on our side` when the failure was ours. `null` when delivered.
+     */
+    errorMessage: string | null;
+    /**
+     * The HTTP status your endpoint answered when it refused the test, for example `403` or `500`, so you can branch on it. `null` when delivered, on a timeout or connection error, or when the failure was ours.
+     */
+    statusCode: number | null;
 };
 
 export type TeamWebhookDelivery = {
@@ -86887,10 +86895,6 @@ export type ListConnectionAdAccountsData = {
          * At most this many ad accounts, up to 1000.
          */
         limit?: number;
-        /**
-         * Read the platform now instead of the list stored at the last discovery.
-         */
-        live?: boolean;
     };
     url: '/accounts/{accountId}/ad-accounts';
 };
@@ -86998,7 +87002,7 @@ export type ListConnectionAdAccountsResponses = {
         }>;
         meta: {
             /**
-             * When the network was read, for a list from the last discovery or from Google's read cache. Null when the network was read for this call.
+             * On Google: when the list was read from Google. Null elsewhere: the list is read live.
              */
             cachedAt: string | null;
             /**
