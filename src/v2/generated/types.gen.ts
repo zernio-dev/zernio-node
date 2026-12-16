@@ -167573,7 +167573,7 @@ export type ListPostsData = {
          */
         cursor?: string;
         /**
-         * With accountId or profileId and a scheduled sort, also send fromDate and toDate at most 31 days apart.
+         * With accountId or profileId, and no fromDate and toDate at most 31 days apart, pages can be short: see `sort`.
          */
         status?: 'draft' | 'pending_approval' | 'scheduled' | 'publishing' | 'published' | 'partial' | 'failed' | 'cancelled';
         profileId?: string;
@@ -167581,19 +167581,19 @@ export type ListPostsData = {
         fromDate?: string;
         toDate?: string;
         /**
-         * Your own id for the post, matched exactly. Takes every filter but createdBy, with the scheduled sorts.
+         * Your own id for the post, matched exactly. Goes with every filter and sort.
          */
         externalId?: string;
         /**
-         * Comma-separated platforms. A post matches when one of its platforms is listed. With the scheduled sorts, also send accountId, profileId, externalId, search, tags or updatedSince.
+         * Comma-separated platforms. A post matches when one of its platforms is listed. Without accountId or profileId, pages can be short: see `sort`.
          */
         platform?: string;
         /**
-         * The scheduled sorts take every filter. The others take every filter but externalId. status-asc and platform-asc order by status or by the first platform, then newest scheduled first. platform-asc orders at most 50,000 posts of an account or profile, or 40,000 of a team: over that, narrow the list with fromDate and toDate, or with accountId, profileId, status or createdBy. With a filter, a page of these sorts can hold fewer posts than `limit`, or none, while `pagination.hasMore` is true: follow `pagination.nextCursor`.
+         * Every sort takes every filter. status-asc and platform-asc order by status or by the first platform (posts without one come first), then newest scheduled first. With a filter, and with platform-asc, a page can hold fewer posts than `limit`, or none, while `pagination.hasMore` is true: follow `pagination.nextCursor` until it is false.
          */
         sort?: 'scheduled-desc' | 'scheduled-asc' | 'created-desc' | 'created-asc' | 'status-asc' | 'platform-asc';
         /**
-         * Only the posts this team member created (the `createdBy` of a post). With accountId or profileId and a scheduled sort, also send fromDate and toDate at most 31 days apart.
+         * Only the posts this team member created (the `createdBy` of a post). With accountId or profileId, and no fromDate and toDate at most 31 days apart, pages can be short: see `sort`.
          */
         createdBy?: string;
         /**
