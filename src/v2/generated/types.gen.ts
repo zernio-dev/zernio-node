@@ -31122,12 +31122,28 @@ export type PostDeleteJobRequest = {
 };
 
 /**
- * The filters GET /v2/posts accepts: with accountId or profileId and a status, send fromDate and toDate at most 31 days apart.
+ * Posts that match every filter sent. With accountId and status, send fromDate and toDate at most 31 days apart. Hidden posts never match. For a key or member limited to some profiles, a draft with no platforms never matches: send its id in postIds.
  */
 export type PostDeleteFilters = {
     status?: 'draft' | 'pending_approval' | 'scheduled' | 'publishing' | 'published' | 'partial' | 'failed' | 'cancelled';
+    /**
+     * Several statuses, in place of status.
+     */
+    statuses?: Array<'draft' | 'pending_approval' | 'scheduled' | 'publishing' | 'published' | 'partial' | 'failed' | 'cancelled'>;
     profileId?: string;
+    /**
+     * Up to 100 profiles, in place of profileId. When you cannot use one of them, no post matches.
+     */
+    profileIds?: Array<string>;
     accountId?: string;
+    /**
+     * A post matches when one of its platforms is listed.
+     */
+    platform?: Array<'tiktok' | 'instagram' | 'facebook' | 'youtube' | 'linkedin' | 'twitter' | 'threads' | 'pinterest' | 'reddit' | 'bluesky' | 'googlebusiness' | 'telegram' | 'snapchat' | 'whatsapp' | 'discord' | 'slack'>;
+    /**
+     * The id of the team member who created the posts.
+     */
+    createdBy?: string;
     fromDate?: string;
     toDate?: string;
 };
@@ -32312,18 +32328,34 @@ export type FinishedPostBulkDeleteJob = {
         deletedCount: number;
         hiddenCount: number;
         complete: boolean;
+        /**
+         * Posts the filters selected that changed before their turn and no longer matched, so they were left as they are. Always 0 for postIds.
+         */
+        skippedCount?: number;
     } | null;
     errors: Array<{
         code: string;
         message: string;
         /**
-         * Set when the platform answered the call that failed the job with its own error.
+         * Set when the job was refused because you cannot delete some of the posts.
          */
         details?: {
             /**
              * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
              */
             platformError?: {};
+            /**
+             * The posts you cannot delete.
+             */
+            unauthorizedPosts?: Array<string>;
+            /**
+             * The published posts the job would have hidden.
+             */
+            publishedPosts?: Array<string>;
+            /**
+             * The posts the job would have deleted.
+             */
+            validPosts?: Array<string>;
         };
     }>;
     /**
@@ -35613,18 +35645,34 @@ export type PostBulkDeleteJob = {
         deletedCount: number;
         hiddenCount: number;
         complete: boolean;
+        /**
+         * Posts the filters selected that changed before their turn and no longer matched, so they were left as they are. Always 0 for postIds.
+         */
+        skippedCount?: number;
     } | null;
     errors: Array<{
         code: string;
         message: string;
         /**
-         * Set when the platform answered the call that failed the job with its own error.
+         * Set when the job was refused because you cannot delete some of the posts.
          */
         details?: {
             /**
              * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
              */
             platformError?: {};
+            /**
+             * The posts you cannot delete.
+             */
+            unauthorizedPosts?: Array<string>;
+            /**
+             * The published posts the job would have hidden.
+             */
+            publishedPosts?: Array<string>;
+            /**
+             * The posts the job would have deleted.
+             */
+            validPosts?: Array<string>;
         };
     }>;
 };
@@ -70104,7 +70152,7 @@ export type CreateAdAccountRfPredictionData = {
     };
     query?: {
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
+         * The ads connection to act through. Live reads and writes need it when several connections on the key's profiles reach the ad account (without it, 409 ambiguous_account lists them in accepted), and on a Meta ad account the Facebook or Instagram account id v1 took in accountId works there. That id picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
     };
@@ -70213,7 +70261,7 @@ export type DeleteAdAccountRfPredictionData = {
     };
     query?: {
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
+         * The ads connection to act through. Live reads and writes need it when several connections on the key's profiles reach the ad account (without it, 409 ambiguous_account lists them in accepted), and on a Meta ad account the Facebook or Instagram account id v1 took in accountId works there. That id picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
     };
@@ -70322,7 +70370,7 @@ export type GetAdAccountRfPredictionData = {
     };
     query?: {
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
+         * The ads connection to act through. Live reads and writes need it when several connections on the key's profiles reach the ad account (without it, 409 ambiguous_account lists them in accepted), and on a Meta ad account the Facebook or Instagram account id v1 took in accountId works there. That id picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
     };
@@ -70434,7 +70482,7 @@ export type CreateAdAccountRfReservationData = {
     };
     query?: {
         /**
-         * The ads connection to act through, only needed when several connections on the key's profiles reach the ad account (the 409 ambiguous_account lists them in accepted). A Facebook or Instagram account id, as v1 took in accountId, picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
+         * The ads connection to act through. Live reads and writes need it when several connections on the key's profiles reach the ad account (without it, 409 ambiguous_account lists them in accepted), and on a Meta ad account the Facebook or Instagram account id v1 took in accountId works there. That id picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
     };
