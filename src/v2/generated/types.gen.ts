@@ -93750,6 +93750,10 @@ export type GetAdMetricsData = {
          * Meta attribution windows for the breakdowns, comma-separated.
          */
         attributionWindows?: string;
+        /**
+         * Only with breakdowns: the ads connection the live breakdowns read through, in place of the one that synced the ads. One that does not reach the ad account answers 422. On Meta, the Facebook or Instagram account id v1 took in accountId works too.
+         */
+        connectionId?: string;
     };
     url: '/metrics/ads';
 };
@@ -93776,7 +93780,7 @@ export type GetAdMetricsErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `ads_addon_required`, `ads_connection_read_only`, `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `ad_account_not_selected`, `ads_addon_required`, `ads_connection_read_only`, `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -93788,7 +93792,7 @@ export type GetAdMetricsErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `platform_api_error`, `query_too_large`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `query_too_large`.
      */
     422: _Error;
     /**
@@ -94067,6 +94071,10 @@ export type GetCampaignMetricsData = {
          * The attribution model the uploaded results are counted under. Defaults to last_click. Not with metrics, which read delivery.
          */
         model?: 'last_click' | 'first_touch' | 'last_non_direct' | 'linear' | 'position_based' | 'time_decay' | 'w_shaped';
+        /**
+         * Only with breakdowns: the ads connection the live breakdowns read through, in place of the one that synced the ads. One that does not reach the ad account answers 422. On Meta, the Facebook or Instagram account id v1 took in accountId works too.
+         */
+        connectionId?: string;
     };
     url: '/metrics/campaigns';
 };
@@ -94111,7 +94119,7 @@ export type GetCampaignMetricsErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `ads_connection_required`, `platform_api_error`, `query_too_large`.
+     * Error codes: `ads_connection_required`, `invalid_field_value`, `platform_api_error`, `query_too_large`.
      */
     422: _Error;
     /**
