@@ -309,6 +309,7 @@ export const operations = {
   listPartnershipContent: { method: 'GET', path: '/accounts/{accountId}/partnership-content' },
   createPartnershipAdCode: { method: 'POST', path: '/accounts/{accountId}/instagram-posts/{mediaId}/partnership-ad-code', idempotencyRequired: true },
   deletePartnershipAdCode: { method: 'DELETE', path: '/accounts/{accountId}/instagram-posts/{mediaId}/partnership-ad-code' },
+  createTikTokSparkCode: { method: 'POST', path: '/accounts/{accountId}/tiktok-posts/{platformPostId}/spark-code', idempotencyRequired: true },
   listPostBoostAccess: { method: 'GET', path: '/accounts/{accountId}/instagram-posts/{mediaId}/boost-access' },
   allowPostBoost: { method: 'PATCH', path: '/accounts/{accountId}/instagram-posts/{mediaId}/boost-access/{brandUsername}' },
   removePostBoostAccess: { method: 'DELETE', path: '/accounts/{accountId}/instagram-posts/{mediaId}/boost-access/{brandUsername}' },

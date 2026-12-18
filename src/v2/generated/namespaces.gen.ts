@@ -499,6 +499,7 @@ export function createNamespaces(transport: Transport<OperationId>) {
       listPartnershipContent: (options: OperationInput<T.ListPartnershipContentData>) => transport.send<T.ListPartnershipContentResponse>('listPartnershipContent', options),
       createPartnershipAdCode: (options: OperationInput<T.CreatePartnershipAdCodeData>) => transport.send<T.CreatePartnershipAdCodeResponse>('createPartnershipAdCode', options),
       deletePartnershipAdCode: (options: OperationInput<T.DeletePartnershipAdCodeData>) => transport.send<T.DeletePartnershipAdCodeResponse>('deletePartnershipAdCode', options),
+      createTikTokSparkCode: (options: OperationInput<T.CreateTikTokSparkCodeData>) => transport.send<T.CreateTikTokSparkCodeResponse>('createTikTokSparkCode', options),
       listPostBoostAccess: (options: OperationInput<T.ListPostBoostAccessData>) => transport.send<T.ListPostBoostAccessResponse>('listPostBoostAccess', options),
       allowPostBoost: (options: OperationInput<T.AllowPostBoostData>) => transport.send<T.AllowPostBoostResponse>('allowPostBoost', options),
       removePostBoostAccess: (options: OperationInput<T.RemovePostBoostAccessData>) => transport.send<T.RemovePostBoostAccessResponse>('removePostBoostAccess', options),
