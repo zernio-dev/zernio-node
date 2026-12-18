@@ -104748,6 +104748,8 @@ export type UpdateAdData = {
             };
             advantage_audience?: 0 | 1 | boolean;
             advantageAudience?: 0 | 1 | boolean;
+            ageMin?: number | null;
+            ageMax?: number | null;
         };
         name?: string;
         creative?: {
@@ -105109,6 +105111,8 @@ export type ValidateAdUpdateData = {
             };
             advantage_audience?: 0 | 1 | boolean;
             advantageAudience?: 0 | 1 | boolean;
+            ageMin?: number | null;
+            ageMax?: number | null;
         };
         name?: string;
         creative?: {
