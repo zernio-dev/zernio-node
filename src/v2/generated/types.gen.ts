@@ -156950,13 +156950,17 @@ export type GetCreatorCampaignMetricsData = {
          */
         include?: string;
         /**
-         * First day of the ad results, YYYY-MM-DD, inclusive. Only with include=ads and with toDate, at most 92 days before it. Without both, ad results cover the last 92 days up to yesterday (UTC); every other figure covers the whole campaign.
+         * First day of the ad results, YYYY-MM-DD, inclusive. Only with include=ads and with toDate, at most 92 days before it. Without both and without period, ad results cover the last 92 days up to yesterday (UTC); every other figure covers the whole campaign.
          */
         fromDate?: string;
         /**
          * Last day of the ad results, YYYY-MM-DD, inclusive. Only with include=ads and with fromDate.
          */
         toDate?: string;
+        /**
+         * lifetime sums every stored day of the ads, through today, in place of a range of days. Only with include=ads and without fromDate and toDate.
+         */
+        period?: 'lifetime';
         /**
          * What ads.rank of each participant ranks the creators whose posts ran as ads by: spend (default), roas or purchases; ties keep the bigger spender first. Only with groupBy=participant and include=ads.
          */
@@ -157051,11 +157055,11 @@ export type GetCreatorCampaignMetricsResponses = {
             campaignId: string;
             groupBy: 'campaign' | 'participant' | 'post';
             /**
-             * The UTC days the ad results cover and what the caller can launch; null without include=ads. Ledger and post figures always cover the whole campaign.
+             * The UTC days the ad results cover (both null with period=lifetime) and what the caller can launch; null without include=ads. Ledger and post figures always cover the whole campaign.
              */
             adResults: {
-                fromDate: string;
-                toDate: string;
+                fromDate: string | null;
+                toDate: string | null;
                 capabilities: {
                     /**
                      * Whether the caller can launch posts with creator identity (Instagram Partnership Ads); without it, launch with brand identity.
