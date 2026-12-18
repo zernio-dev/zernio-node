@@ -3320,6 +3320,10 @@ export type Connection = {
      */
     warnings?: Array<ConnectionWarning>;
     /**
+     * WhatsApp credentials connect only: whether Meta accepted the webhook subscription. A failed subscription does not undo the connected account.
+     */
+    webhookSubscription?: WhatsAppWebhookSubscription;
+    /**
      * LINE and WeChat: what the user still has to do on the platform before messages arrive. Only in the answer that connects the account.
      */
     nextSteps?: Array<string>;
@@ -3478,6 +3482,17 @@ export type ConnectionWarning = {
      */
     code: string;
     message: string;
+};
+
+/**
+ * Whether Meta accepted the WhatsApp webhook subscription during this connection, and what to do if it did not.
+ */
+export type WhatsAppWebhookSubscription = {
+    status: 'subscribed';
+} | {
+    status: 'failed';
+    error: string;
+    nextStep: string;
 };
 
 export type LineWebhookSetup = {
@@ -4652,6 +4667,10 @@ export type WebhookSubscriptionRepair = {
     resubscribed: true;
     previousSubscriptionId?: string | null;
     recreated?: boolean;
+} | {
+    platform: 'whatsapp';
+    wabaId: string;
+    resubscribed: true;
 };
 
 export type BusinessAgentStatus = {
@@ -54455,7 +54474,7 @@ export type GetWebhookSubscriptionErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `oauth_apps_unavailable`, `temporarily_unavailable`.
+     * Error codes: `internal_error`, `oauth_apps_unavailable`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -54546,7 +54565,7 @@ export type CreateWebhookSubscriptionRepairErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `oauth_apps_unavailable`, `temporarily_unavailable`.
+     * Error codes: `internal_error`, `oauth_apps_unavailable`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
