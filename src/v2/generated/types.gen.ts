@@ -30030,6 +30030,93 @@ export type CreatorCampaign = {
     consumedCents: number;
     createdAt: string;
     /**
+     * The user the campaign is stored under: the billing owner of the workspace that created it.
+     */
+    userId: string;
+    /**
+     * clipping on every campaign today.
+     */
+    kind: string;
+    contentRules: string | null;
+    startsAt: string | null;
+    endsAt: string | null;
+    trackingDays: number;
+    /**
+     * Where each post's trackingDays start: when it was submitted, or when it went live.
+     */
+    trackingFrom: 'submission' | 'publish';
+    holdDays: number;
+    /**
+     * Null accepts a post of any age published after the campaign started.
+     */
+    maxPostAgeMinutes: number | null;
+    settlement: 'none' | 'external' | 'treasury';
+    caps: {
+        maxParticipants?: number;
+        maxSubmissionsPerParticipantPerDay?: number;
+        maxAccountsPerParticipant?: number;
+        maxXReadSpendCents?: number;
+        authenticityThreshold: number;
+        [key: string]: unknown | number | undefined;
+    };
+    branding: {
+        brandName?: string;
+        primaryColor?: string;
+        language?: string;
+        logoUrl?: string;
+        theme?: {};
+        [key: string]: unknown | string | {} | undefined;
+    } | null;
+    budgetExhaustedAt: string | null;
+    closedAt: string | null;
+    /**
+     * The first activation.
+     */
+    activatedAt: string | null;
+    payableScannedAt: string | null;
+    /**
+     * manual holds creators who join through the open link as pending until approved.
+     */
+    joinApproval: 'auto' | 'manual';
+    requireDraftApproval: boolean;
+    /**
+     * The connected store whose orders earn commission and whose products are the samples.
+     */
+    storeAccountId: string | null;
+    /**
+     * The products creators can ask a sample of, as they were in the store when picked.
+     */
+    sampleProducts: Array<{
+        productId: string;
+        title: string;
+        imageUrl: string | null;
+        variants: Array<{
+            id: string;
+            title: string;
+            [key: string]: unknown | string;
+        }>;
+        [key: string]: unknown | string | (string | null) | Array<{
+            id: string;
+            title: string;
+            [key: string]: unknown | string;
+        }>;
+    }>;
+    sampleContentDueDays: number;
+    landingUrl: string | null;
+    /**
+     * What each creator's discount code takes off an order, in percent (1 to 100). Null creates no codes.
+     */
+    codeDiscountPercent: number | null;
+    autoPayout: {
+        enabled: boolean;
+        cadence: 'weekly' | 'daily' | 'biweekly';
+        [key: string]: unknown | boolean | ('weekly' | 'daily' | 'biweekly');
+    } | null;
+    creatorReturnOrigins: Array<string>;
+    hostedJoinPage: boolean;
+    creatorPortalUrl: string | null;
+    updatedAt: string;
+    /**
      * Only with include=counts.
      */
     participantCount?: number;
@@ -30071,7 +30158,39 @@ export type CreatorCampaign = {
         reason: ('closed' | 'started' | 'earned' | 'joined') | null;
         [key: string]: unknown | ('open' | 'increase_only' | 'locked') | (('closed' | 'started' | 'earned' | 'joined') | null);
     };
-    [key: string]: unknown | string | ('draft' | 'active' | 'paused' | 'closed') | Array<string> | {} | boolean | number | {
+    [key: string]: unknown | string | ('draft' | 'active' | 'paused' | 'closed') | Array<string> | {} | boolean | number | (string | null) | (string | null) | (string | null) | ('submission' | 'publish') | (number | null) | ('none' | 'external' | 'treasury') | {
+        maxParticipants?: number;
+        maxSubmissionsPerParticipantPerDay?: number;
+        maxAccountsPerParticipant?: number;
+        maxXReadSpendCents?: number;
+        authenticityThreshold: number;
+        [key: string]: unknown | number | undefined;
+    } | ({
+        brandName?: string;
+        primaryColor?: string;
+        language?: string;
+        logoUrl?: string;
+        theme?: {};
+        [key: string]: unknown | string | {} | undefined;
+    } | null) | (string | null) | (string | null) | (string | null) | (string | null) | ('auto' | 'manual') | (string | null) | Array<{
+        productId: string;
+        title: string;
+        imageUrl: string | null;
+        variants: Array<{
+            id: string;
+            title: string;
+            [key: string]: unknown | string;
+        }>;
+        [key: string]: unknown | string | (string | null) | Array<{
+            id: string;
+            title: string;
+            [key: string]: unknown | string;
+        }>;
+    }> | (string | null) | (number | null) | ({
+        enabled: boolean;
+        cadence: 'weekly' | 'daily' | 'biweekly';
+        [key: string]: unknown | boolean | ('weekly' | 'daily' | 'biweekly');
+    } | null) | Array<string> | (string | null) | {
         [key: string]: number;
     } | {
         [key: string]: number;
@@ -30322,12 +30441,90 @@ export type CreatorCampaignSubmission = {
     earnedCents: number;
     releasedCents: number;
     paidOutCents: number;
+    creatorId: string;
+    platformPostUrl: string | null;
+    externalPostId: string | null;
+    trackingWindowId: string | null;
+    /**
+     * The tracking window that reads the post metrics.
+     */
+    window: {
+        id: string;
+        endsAt: string;
+        status: string;
+        [key: string]: unknown | string;
+    } | null;
+    /**
+     * The post itself; nulls until it has been synced.
+     */
+    post: {
+        thumbnailUrl: string | null;
+        caption: string | null;
+        accountHandle: string | null;
+        publishedAt: string;
+        [key: string]: unknown | (string | null) | (string | null) | (string | null) | string;
+    };
+    mediaHash: string | null;
+    postPublishedAt: string | null;
+    rejectReason: string | null;
+    /**
+     * Counts the reopens of the post.
+     */
+    reviewRound: number;
+    /**
+     * The user who decided the post last.
+     */
+    reviewedBy: string | null;
+    reviewedAt: string | null;
+    viewsAtSubmission: number | null;
+    viewsLatest: number | null;
+    viewsEligible: number | null;
+    engagementsLatest: number | null;
+    /**
+     * Views from ads, where the platform tells them apart.
+     */
+    viewsPaid: number | null;
+    paidViewsReadAt: string | null;
+    lastAccruedViews: number;
+    accruedCents: number;
+    approvedCents: number;
+    /**
+     * The part of accruedCents that view bonus tiers paid.
+     */
+    viewBonusCents: number;
+    accrualClosedAt: string | null;
+    unrecoveredCents: number;
+    unrecoveredHoldId: string | null;
+    authenticityScore: number | null;
+    authenticityConfidence: number | null;
+    authenticity: {
+        score: number;
+        confidence: number | null;
+        reasons: Array<unknown>;
+        [key: string]: unknown | number | (number | null) | Array<unknown>;
+    } | null;
+    flags: Array<{
+        code: string;
+        detail: string;
+        raisedAt: string;
+        [key: string]: unknown | string;
+    }>;
+    /**
+     * The approved draft this post publishes.
+     */
+    draftId: string | null;
+    createdAt: string;
+    updatedAt: string;
     /**
      * On a read by id: up to 500 metric snapshots of the post.
      */
     samples?: Array<{
         syncedAt: string;
         views: number;
+        likes: number;
+        comments: number;
+        shares: number;
+        saves: number;
         [key: string]: unknown | string | number;
     }>;
     [key: string]: unknown | string | boolean | {
@@ -30335,9 +30532,34 @@ export type CreatorCampaignSubmission = {
         displayName: string;
         avatarUrl: string | null;
         [key: string]: unknown | string | (string | null);
-    } | number | Array<{
+    } | number | (string | null) | (string | null) | (string | null) | ({
+        id: string;
+        endsAt: string;
+        status: string;
+        [key: string]: unknown | string;
+    } | null) | {
+        thumbnailUrl: string | null;
+        caption: string | null;
+        accountHandle: string | null;
+        publishedAt: string;
+        [key: string]: unknown | (string | null) | (string | null) | (string | null) | string;
+    } | (string | null) | (string | null) | (string | null) | (string | null) | (string | null) | (number | null) | (number | null) | (number | null) | (number | null) | (number | null) | (string | null) | (string | null) | (string | null) | (number | null) | (number | null) | ({
+        score: number;
+        confidence: number | null;
+        reasons: Array<unknown>;
+        [key: string]: unknown | number | (number | null) | Array<unknown>;
+    } | null) | Array<{
+        code: string;
+        detail: string;
+        raisedAt: string;
+        [key: string]: unknown | string;
+    }> | (string | null) | Array<{
         syncedAt: string;
         views: number;
+        likes: number;
+        comments: number;
+        shares: number;
+        saves: number;
         [key: string]: unknown | string | number;
     }> | undefined;
 };
@@ -30360,6 +30582,17 @@ export type CreatorCampaignDraft = {
     caption: string;
     status: 'submitted' | 'approved' | 'revision_requested' | 'rejected';
     reviewNote: string | null;
+    reviewedAt: string | null;
+    /**
+     * Review comments, atMs placing one on the video timeline.
+     */
+    comments: Array<{
+        id: string;
+        atMs: number | null;
+        body: string;
+        createdAt: string;
+        [key: string]: unknown | string | (number | null);
+    }>;
     submittedAt: string;
     /**
      * The live post submitted for this draft, once published.
@@ -30386,6 +30619,17 @@ export type CreatorCampaignDraft = {
         caption: string;
         status: 'submitted' | 'approved' | 'revision_requested' | 'rejected';
         reviewNote: string | null;
+        reviewedAt: string | null;
+        /**
+         * Review comments, atMs placing one on the video timeline.
+         */
+        comments: Array<{
+            id: string;
+            atMs: number | null;
+            body: string;
+            createdAt: string;
+            [key: string]: unknown | string | (number | null);
+        }>;
         submittedAt: string;
         /**
          * The live post submitted for this draft, once published.
@@ -30396,7 +30640,13 @@ export type CreatorCampaignDraft = {
             displayName: string;
             avatarUrl: string | null;
             [key: string]: unknown | string | (string | null);
-        } | number | (string | null) | ('submitted' | 'approved' | 'revision_requested' | 'rejected') | (string | null) | (string | null);
+        } | number | (string | null) | ('submitted' | 'approved' | 'revision_requested' | 'rejected') | (string | null) | (string | null) | Array<{
+            id: string;
+            atMs: number | null;
+            body: string;
+            createdAt: string;
+            [key: string]: unknown | string | (number | null);
+        }> | (string | null);
     }>;
     [key: string]: unknown | string | {
         id: string;
@@ -30404,6 +30654,12 @@ export type CreatorCampaignDraft = {
         avatarUrl: string | null;
         [key: string]: unknown | string | (string | null);
     } | number | (string | null) | ('submitted' | 'approved' | 'revision_requested' | 'rejected') | (string | null) | (string | null) | Array<{
+        id: string;
+        atMs: number | null;
+        body: string;
+        createdAt: string;
+        [key: string]: unknown | string | (number | null);
+    }> | (string | null) | Array<{
         id: string;
         campaignId: string;
         participantId: string;
@@ -30421,6 +30677,17 @@ export type CreatorCampaignDraft = {
         caption: string;
         status: 'submitted' | 'approved' | 'revision_requested' | 'rejected';
         reviewNote: string | null;
+        reviewedAt: string | null;
+        /**
+         * Review comments, atMs placing one on the video timeline.
+         */
+        comments: Array<{
+            id: string;
+            atMs: number | null;
+            body: string;
+            createdAt: string;
+            [key: string]: unknown | string | (number | null);
+        }>;
         submittedAt: string;
         /**
          * The live post submitted for this draft, once published.
@@ -30431,7 +30698,13 @@ export type CreatorCampaignDraft = {
             displayName: string;
             avatarUrl: string | null;
             [key: string]: unknown | string | (string | null);
-        } | number | (string | null) | ('submitted' | 'approved' | 'revision_requested' | 'rejected') | (string | null) | (string | null);
+        } | number | (string | null) | ('submitted' | 'approved' | 'revision_requested' | 'rejected') | (string | null) | (string | null) | Array<{
+            id: string;
+            atMs: number | null;
+            body: string;
+            createdAt: string;
+            [key: string]: unknown | string | (number | null);
+        }> | (string | null);
     }> | undefined;
 };
 
@@ -30449,12 +30722,50 @@ export type CreatorCampaignSample = {
     variantId: string | null;
     productTitle: string;
     status: 'pending' | 'approved' | 'shipped' | 'declined';
+    storeAccountId: string;
+    variantTitle: string | null;
+    shippingAddress: {
+        name: string;
+        line1: string;
+        line2?: string;
+        city: string;
+        region?: string;
+        postalCode: string;
+        country: string;
+        phone?: string;
+        [key: string]: unknown | string | undefined;
+    };
+    note: string | null;
+    declineReason: string | null;
+    discountCode: string | null;
+    trackingUrl: string | null;
+    approvedAt: string | null;
+    shippedAt: string | null;
+    requestedAt: string;
+    /**
+     * When a post is due for the sample; null until it is approved.
+     */
+    contentDueAt: string | null;
+    /**
+     * Past contentDueAt with no post submitted since the approval.
+     */
+    contentOwed: boolean;
     [key: string]: unknown | string | {
         id: string;
         displayName: string;
         avatarUrl: string | null;
         [key: string]: unknown | string | (string | null);
-    } | (string | null) | ('pending' | 'approved' | 'shipped' | 'declined');
+    } | (string | null) | ('pending' | 'approved' | 'shipped' | 'declined') | (string | null) | {
+        name: string;
+        line1: string;
+        line2?: string;
+        city: string;
+        region?: string;
+        postalCode: string;
+        country: string;
+        phone?: string;
+        [key: string]: unknown | string | undefined;
+    } | (string | null) | (string | null) | (string | null) | (string | null) | (string | null) | (string | null) | (string | null) | boolean;
 };
 
 export type CreatorCampaignOrder = {
@@ -31203,8 +31514,69 @@ export type CreatorPortal = {
         id: string;
         name: string;
         brandName: string;
+        logoUrl: string | null;
+        /**
+         * The campaign's welcome page theme: texts and colors, as set in branding.theme.
+         */
+        theme: {} | null;
         status: string;
-        [key: string]: unknown | string;
+        platforms: Array<string>;
+        contentRules: string | null;
+        startsAt: string | null;
+        endsAt: string | null;
+        /**
+         * Posts published before this moment do not count: the start date, else when the campaign went live.
+         */
+        startedAt: string;
+        currency: string;
+        /**
+         * The pay terms without the budget; type picks the shape. A pool shows poolCents.
+         */
+        economics: {};
+        maxPostAgeMinutes: number | null;
+        holdDays: number;
+        trackingDays: number;
+        trackingFrom: 'submission' | 'publish';
+        /**
+         * Null lets a creator connect any number of accounts.
+         */
+        maxAccountsPerParticipant: number | null;
+        joinApproval: 'auto' | 'manual';
+        requireDraftApproval: boolean;
+        /**
+         * Empty when the campaign offers no samples.
+         */
+        sampleProducts: Array<{
+            productId: string;
+            title: string;
+            imageUrl: string | null;
+            variants: Array<{
+                id: string;
+                title: string;
+                [key: string]: unknown | string;
+            }>;
+            [key: string]: unknown | string | (string | null) | Array<{
+                id: string;
+                title: string;
+                [key: string]: unknown | string;
+            }>;
+        }>;
+        sampleContentDueDays: number;
+        [key: string]: unknown | string | (string | null) | ({} | null) | Array<string> | (string | null) | (string | null) | (string | null) | {} | (number | null) | number | ('submission' | 'publish') | (number | null) | ('auto' | 'manual') | boolean | Array<{
+            productId: string;
+            title: string;
+            imageUrl: string | null;
+            variants: Array<{
+                id: string;
+                title: string;
+                [key: string]: unknown | string;
+            }>;
+            [key: string]: unknown | string | (string | null) | Array<{
+                id: string;
+                title: string;
+                [key: string]: unknown | string;
+            }>;
+        }>;
     };
     participant?: {
         displayName: string;
@@ -31216,27 +31588,189 @@ export type CreatorPortal = {
         id: string;
         platform: string;
         username: string;
+        displayName: string | null;
+        avatarUrl: string | null;
+        /**
+         * False past the campaign's account cap: posts from it are refused until another account is removed.
+         */
         counts: boolean;
-        [key: string]: unknown | string | boolean;
+        [key: string]: unknown | string | (string | null) | (string | null) | boolean;
     }>;
-    submissions?: Array<{
-        id: string;
-        status: string;
-        [key: string]: unknown | string;
-    }>;
+    /**
+     * The latest 100.
+     */
+    submissions?: Array<CreatorPortalSubmission>;
+    /**
+     * The latest 100 versions.
+     */
+    drafts?: Array<CreatorPortalDraft>;
+    samples?: Array<CreatorPortalSample>;
+    earnings?: {
+        accruingCents: number;
+        owedCents: number;
+        payableCents: number;
+        payingCents: number;
+        paidCents: number;
+        nextReleaseAt: string | null;
+        [key: string]: unknown | number | (string | null);
+    };
     /**
      * Payout setup state; the entries are at GET /creator-portal/{token}/payouts.
      */
     payouts?: {
-        status: string;
-        [key: string]: unknown | string;
+        status: 'not_started' | 'pending' | 'enabled' | 'not_applicable';
+        /**
+         * How this creator is paid. treasury: by Zernio payouts to their payout account. external: by the brand outside Zernio, each payment recorded with a reference. none: by the brand outside Zernio with nothing to set up, also for a creator the brand pays itself on a treasury campaign.
+         */
+        mode: 'none' | 'external' | 'treasury';
+        country: string | null;
+        /**
+         * The country the request came from, to preselect before payout setup. Null once the payout account has a country, when the request carried none, and whenever mode is not treasury.
+         */
+        suggestedCountry: string | null;
+        transfers: Array<{
+            id: string;
+            amountCents: number;
+            createdAt: string;
+            [key: string]: unknown | string | number;
+        }>;
+        [key: string]: unknown | ('not_started' | 'pending' | 'enabled' | 'not_applicable') | ('none' | 'external' | 'treasury') | (string | null) | (string | null) | Array<{
+            id: string;
+            amountCents: number;
+            createdAt: string;
+            [key: string]: unknown | string | number;
+        }>;
     };
+    /**
+     * The creator's code and link on a campaign that pays commission and is linked to a store; null otherwise, and for a participant who is not active.
+     */
+    referral?: {
+        /**
+         * Null until the store created it.
+         */
+        code: string | null;
+        discountPercent: number | null;
+        trackingUrl: string | null;
+        orders: Array<{
+            id: string;
+            number: string;
+            placedAt: string;
+            matchedBy: 'code' | 'link';
+            salesCents: number;
+            refundedCents: number;
+            commissionCents: number;
+            status: 'in_refund_window' | 'confirmed' | 'refunded';
+            /**
+             * The order date plus the campaign hold.
+             */
+            confirmsAt: string;
+            [key: string]: unknown | string | ('code' | 'link') | number | ('in_refund_window' | 'confirmed' | 'refunded');
+        }>;
+        totals: {
+            orders: number;
+            salesCents: number;
+            commissionCents: number;
+            [key: string]: unknown | number;
+        };
+        [key: string]: unknown | (string | null) | (number | null) | (string | null) | Array<{
+            id: string;
+            number: string;
+            placedAt: string;
+            matchedBy: 'code' | 'link';
+            salesCents: number;
+            refundedCents: number;
+            commissionCents: number;
+            status: 'in_refund_window' | 'confirmed' | 'refunded';
+            /**
+             * The order date plus the campaign hold.
+             */
+            confirmsAt: string;
+            [key: string]: unknown | string | ('code' | 'link') | number | ('in_refund_window' | 'confirmed' | 'refunded');
+        }> | {
+            orders: number;
+            salesCents: number;
+            commissionCents: number;
+            [key: string]: unknown | number;
+        };
+    } | null;
+    /**
+     * The retainer period running now; null on a campaign that is not a retainer.
+     */
+    retainer?: {
+        periodStart: string;
+        periodEnd: string | null;
+        approvedPosts: number;
+        requiredApprovedPosts: number;
+        commissionCents: number;
+        [key: string]: unknown | string | (string | null) | number;
+    } | null;
     [key: string]: unknown | ('invite' | 'participant') | {
         id: string;
         name: string;
         brandName: string;
+        logoUrl: string | null;
+        /**
+         * The campaign's welcome page theme: texts and colors, as set in branding.theme.
+         */
+        theme: {} | null;
         status: string;
-        [key: string]: unknown | string;
+        platforms: Array<string>;
+        contentRules: string | null;
+        startsAt: string | null;
+        endsAt: string | null;
+        /**
+         * Posts published before this moment do not count: the start date, else when the campaign went live.
+         */
+        startedAt: string;
+        currency: string;
+        /**
+         * The pay terms without the budget; type picks the shape. A pool shows poolCents.
+         */
+        economics: {};
+        maxPostAgeMinutes: number | null;
+        holdDays: number;
+        trackingDays: number;
+        trackingFrom: 'submission' | 'publish';
+        /**
+         * Null lets a creator connect any number of accounts.
+         */
+        maxAccountsPerParticipant: number | null;
+        joinApproval: 'auto' | 'manual';
+        requireDraftApproval: boolean;
+        /**
+         * Empty when the campaign offers no samples.
+         */
+        sampleProducts: Array<{
+            productId: string;
+            title: string;
+            imageUrl: string | null;
+            variants: Array<{
+                id: string;
+                title: string;
+                [key: string]: unknown | string;
+            }>;
+            [key: string]: unknown | string | (string | null) | Array<{
+                id: string;
+                title: string;
+                [key: string]: unknown | string;
+            }>;
+        }>;
+        sampleContentDueDays: number;
+        [key: string]: unknown | string | (string | null) | ({} | null) | Array<string> | (string | null) | (string | null) | (string | null) | {} | (number | null) | number | ('submission' | 'publish') | (number | null) | ('auto' | 'manual') | boolean | Array<{
+            productId: string;
+            title: string;
+            imageUrl: string | null;
+            variants: Array<{
+                id: string;
+                title: string;
+                [key: string]: unknown | string;
+            }>;
+            [key: string]: unknown | string | (string | null) | Array<{
+                id: string;
+                title: string;
+                [key: string]: unknown | string;
+            }>;
+        }>;
     } | {
         displayName: string;
         status: string;
@@ -31246,16 +31780,188 @@ export type CreatorPortal = {
         id: string;
         platform: string;
         username: string;
+        displayName: string | null;
+        avatarUrl: string | null;
+        /**
+         * False past the campaign's account cap: posts from it are refused until another account is removed.
+         */
         counts: boolean;
-        [key: string]: unknown | string | boolean;
-    }> | Array<{
-        id: string;
-        status: string;
-        [key: string]: unknown | string;
-    }> | {
-        status: string;
-        [key: string]: unknown | string;
-    } | undefined;
+        [key: string]: unknown | string | (string | null) | (string | null) | boolean;
+    }> | Array<CreatorPortalSubmission> | Array<CreatorPortalDraft> | Array<CreatorPortalSample> | {
+        accruingCents: number;
+        owedCents: number;
+        payableCents: number;
+        payingCents: number;
+        paidCents: number;
+        nextReleaseAt: string | null;
+        [key: string]: unknown | number | (string | null);
+    } | {
+        status: 'not_started' | 'pending' | 'enabled' | 'not_applicable';
+        /**
+         * How this creator is paid. treasury: by Zernio payouts to their payout account. external: by the brand outside Zernio, each payment recorded with a reference. none: by the brand outside Zernio with nothing to set up, also for a creator the brand pays itself on a treasury campaign.
+         */
+        mode: 'none' | 'external' | 'treasury';
+        country: string | null;
+        /**
+         * The country the request came from, to preselect before payout setup. Null once the payout account has a country, when the request carried none, and whenever mode is not treasury.
+         */
+        suggestedCountry: string | null;
+        transfers: Array<{
+            id: string;
+            amountCents: number;
+            createdAt: string;
+            [key: string]: unknown | string | number;
+        }>;
+        [key: string]: unknown | ('not_started' | 'pending' | 'enabled' | 'not_applicable') | ('none' | 'external' | 'treasury') | (string | null) | (string | null) | Array<{
+            id: string;
+            amountCents: number;
+            createdAt: string;
+            [key: string]: unknown | string | number;
+        }>;
+    } | ({
+        /**
+         * Null until the store created it.
+         */
+        code: string | null;
+        discountPercent: number | null;
+        trackingUrl: string | null;
+        orders: Array<{
+            id: string;
+            number: string;
+            placedAt: string;
+            matchedBy: 'code' | 'link';
+            salesCents: number;
+            refundedCents: number;
+            commissionCents: number;
+            status: 'in_refund_window' | 'confirmed' | 'refunded';
+            /**
+             * The order date plus the campaign hold.
+             */
+            confirmsAt: string;
+            [key: string]: unknown | string | ('code' | 'link') | number | ('in_refund_window' | 'confirmed' | 'refunded');
+        }>;
+        totals: {
+            orders: number;
+            salesCents: number;
+            commissionCents: number;
+            [key: string]: unknown | number;
+        };
+        [key: string]: unknown | (string | null) | (number | null) | (string | null) | Array<{
+            id: string;
+            number: string;
+            placedAt: string;
+            matchedBy: 'code' | 'link';
+            salesCents: number;
+            refundedCents: number;
+            commissionCents: number;
+            status: 'in_refund_window' | 'confirmed' | 'refunded';
+            /**
+             * The order date plus the campaign hold.
+             */
+            confirmsAt: string;
+            [key: string]: unknown | string | ('code' | 'link') | number | ('in_refund_window' | 'confirmed' | 'refunded');
+        }> | {
+            orders: number;
+            salesCents: number;
+            commissionCents: number;
+            [key: string]: unknown | number;
+        };
+    } | null) | ({
+        periodStart: string;
+        periodEnd: string | null;
+        approvedPosts: number;
+        requiredApprovedPosts: number;
+        commissionCents: number;
+        [key: string]: unknown | string | (string | null) | number;
+    } | null) | undefined;
+};
+
+export type CreatorPortalSubmission = {
+    id: string;
+    platform: string;
+    postId: string;
+    url: string | null;
+    status: string;
+    submittedAt: string;
+    earnedCents: number;
+    hasSparkCode: boolean;
+    publishedAt: string | null;
+    views: number;
+    engagements: number | null;
+    viewsFromAds: number | null;
+    /**
+     * The part of earnedCents that view bonus tiers paid.
+     */
+    viewBonusCents: number;
+    rejectReason: string | null;
+    flags: Array<string>;
+    trackingEndsAt: string | null;
+    draftId: string | null;
+    [key: string]: unknown | string | (string | null) | number | boolean | (string | null) | (number | null) | (number | null) | (string | null) | Array<string> | (string | null) | (string | null);
+};
+
+export type CreatorPortalDraft = {
+    id: string;
+    chainId: string;
+    version: number;
+    status: string;
+    mediaUrl: string;
+    mediaType: 'video' | 'image';
+    submittedAt: string;
+    revisionOf: string | null;
+    caption: string;
+    reviewNote: string | null;
+    comments: Array<{
+        atMs: number | null;
+        body: string;
+        [key: string]: unknown | (number | null) | string;
+    }>;
+    reviewedAt: string | null;
+    /**
+     * The live post submitted for this draft.
+     */
+    submissionId: string | null;
+    [key: string]: unknown | string | number | ('video' | 'image') | (string | null) | (string | null) | Array<{
+        atMs: number | null;
+        body: string;
+        [key: string]: unknown | (number | null) | string;
+    }> | (string | null) | (string | null);
+};
+
+export type CreatorPortalSample = {
+    id: string;
+    productId: string;
+    status: string;
+    requestedAt: string;
+    productTitle: string;
+    variantTitle: string | null;
+    shippingAddress: {
+        name: string;
+        line1: string;
+        line2?: string;
+        city: string;
+        region?: string;
+        postalCode: string;
+        country: string;
+        phone?: string;
+        [key: string]: unknown | string | undefined;
+    };
+    note: string | null;
+    discountCode: string | null;
+    trackingUrl: string | null;
+    declineReason: string | null;
+    contentDueAt: string | null;
+    [key: string]: unknown | string | (string | null) | {
+        name: string;
+        line1: string;
+        line2?: string;
+        city: string;
+        region?: string;
+        postalCode: string;
+        country: string;
+        phone?: string;
+        [key: string]: unknown | string | undefined;
+    } | (string | null) | (string | null) | (string | null) | (string | null) | (string | null);
 };
 
 export type CreatorPortalJoin = {
@@ -31268,18 +31974,6 @@ export type CreatorPortalConnection = {
     [key: string]: unknown | string;
 };
 
-export type CreatorPortalSubmission = {
-    id: string;
-    platform: string;
-    postId: string;
-    url: string | null;
-    status: string;
-    submittedAt: string;
-    earnedCents: number;
-    hasSparkCode: boolean;
-    [key: string]: unknown | string | (string | null) | number | boolean;
-};
-
 export type CreatorPortalSparkCode = {
     id: string;
     hasSparkCode: boolean;
@@ -31289,27 +31983,12 @@ export type CreatorPortalSparkCode = {
 export type CreatorPortalDraftUpload = {
     uploadUrl: string;
     publicUrl: string;
+    /**
+     * Where the file is stored.
+     */
+    key: string;
     expiresIn: number;
     [key: string]: unknown | string | number;
-};
-
-export type CreatorPortalDraft = {
-    id: string;
-    chainId: string;
-    version: number;
-    status: string;
-    mediaUrl: string;
-    mediaType: 'video' | 'image';
-    submittedAt: string;
-    [key: string]: unknown | string | number | ('video' | 'image');
-};
-
-export type CreatorPortalSample = {
-    id: string;
-    productId: string;
-    status: string;
-    requestedAt: string;
-    [key: string]: unknown | string;
 };
 
 export type CreatorPortalPayoutEntry = {
