@@ -3617,6 +3617,10 @@ export type Account = {
      * X accounts: the features the monthly X spend cap turned off, which Zernio turns back on, on accounts that are still active, when the billing period rolls over or the cap is raised above the spend or removed. Setting a feature with `PATCH /accounts/{accountId}` clears its flag. A missing flag is off. Null on every other platform.
      */
     xCapabilitiesAutoDisabled: AccountXCapabilities | null;
+    /**
+     * YouTube accounts: whether the channel may upload videos longer than 15 minutes, as YouTube's `longUploadsStatus` last answered when Zernio read the channel. Null when YouTube has not said (`longUploadsUnspecified`), when Zernio has not read the channel since this field shipped, and on every other platform.
+     */
+    youtubeLongUploadsStatus: ('allowed' | 'eligible' | 'disallowed') | null;
     createdAt: string;
     updatedAt: string;
     metadata?: {};
