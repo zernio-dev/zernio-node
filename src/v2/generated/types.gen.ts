@@ -31818,7 +31818,7 @@ export type WebhookTest = {
 export type TeamWebhookDelivery = {
     id: string;
     /**
-     * The id of the user the webhook is stored under. In a workspace its webhooks can be stored under different users.
+     * The id of the user who owned the webhook when the delivery was sent; the log stays stored under that user. In a workspace its webhooks can be stored under different users.
      */
     userId: string;
     eventId: string;
@@ -32278,6 +32278,10 @@ export type CreatedApiKey = {
 export type Usage = {
     planName: string;
     usageBased: boolean;
+    /**
+     * The legacy team field v1 reads, the same value as v1: true when the user of the key joined a legacy team by invite and has not left it. Joining a workspace does not set it.
+     */
+    isInvitedUser: boolean;
     billingPeriod: 'monthly' | 'yearly';
     limits: {
         /**
@@ -161375,7 +161379,7 @@ export type ListWebhookDeliveriesResponses = {
         data: Array<{
             id: string;
             /**
-             * The id of the user the webhook is stored under. In a workspace its webhooks can be stored under different users.
+             * The id of the user who owned the webhook when the delivery was sent; the log stays stored under that user. In a workspace its webhooks can be stored under different users.
              */
             userId: string;
             eventId: string;
