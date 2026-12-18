@@ -2352,7 +2352,7 @@ export type _Error = {
              */
             switchUrl?: string;
             /**
-             * On payment_method_required: add_payment_method. On invalid_resource_state for a yearly plan: switch_in_dashboard (switch at switchUrl).
+             * On payment_method_required: add_payment_method. On invalid_resource_state for a yearly plan: confirm_yearly_credit (read the credit preview, then switch again with acceptYearlyCredit: true).
              */
             nextStep?: string;
             /**
@@ -32981,9 +32981,9 @@ export type UsageBillingSwitchPreview = {
 
 export type UsageBillingSwitch = {
     /**
-     * instant: on usage-based billing now. scheduled: a monthly plan switches when its paid period ends (migratesAt).
+     * instant: on usage-based billing now. scheduled: a monthly plan switches when its paid period ends (migratesAt). yearly_early_with_credit: a yearly plan was cancelled, its unused months become a usage credit (credit), and usage-based billing is set up when the billing provider reports the cancellation, usually within minutes; with alreadyScheduled, an earlier request already did this and nothing changed.
      */
-    mode: 'instant' | 'scheduled';
+    mode: 'instant' | 'scheduled' | 'yearly_early_with_credit';
     /**
      * add_payment_method: add a card before usage passes the free credit.
      */
@@ -33004,6 +33004,14 @@ export type UsageBillingSwitch = {
      * With rescued: how many open invoices of the failed plan were voided, so they are never charged to the new card.
      */
     openInvoicesVoided: number | null;
+    /**
+     * With yearly_early_with_credit: the usage credit granted for the unused months, computed again when the switch ran. Null on a repeat (alreadyScheduled) and on any other mode.
+     */
+    credit: Money | null;
+    /**
+     * With yearly_early_with_credit: how many paid subscriptions (the plan, its add-ons, WhatsApp numbers) the credit covers. Null otherwise.
+     */
+    creditedSubscriptions: number | null;
 };
 
 export type BillingReactivation = {
@@ -165675,7 +165683,12 @@ export type PreviewBillingUsageSwitchResponses = {
 export type PreviewBillingUsageSwitchResponse = PreviewBillingUsageSwitchResponses[keyof PreviewBillingUsageSwitchResponses];
 
 export type SwitchBillingToUsageData = {
-    body?: never;
+    body?: {
+        /**
+         * Only `true`: switch a yearly plan now, cancelling it and turning its unused months into a usage credit, as `GET /billing/usage-switch/preview` shows. Without it a yearly plan answers 409 and nothing changes. Ignored by a free or monthly plan.
+         */
+        acceptYearlyCredit?: true;
+    };
     headers: {
         'idempotency-key': string;
     };
@@ -165688,7 +165701,7 @@ export type SwitchBillingToUsageErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `invalid_resource_state`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `invalid_resource_state`, `missing_required_field`, `platform_api_error`, `unknown_field`.
      */
     400: _Error;
     /**
