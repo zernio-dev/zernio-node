@@ -123844,9 +123844,9 @@ export type PurchasePhoneNumberResponses = {
      */
     200: {
         /**
-         * purchased: bought and being set up. in_progress: another request for the same caller is buying one now. already_purchased: this Idempotency-Key already bought it. documents_required: the country needs end user documents before the number is ordered.
+         * purchased: bought and being set up. in_progress: another request for the same caller is buying one now. already_purchased: this Idempotency-Key already bought it. documents_required: the country needs end user documents before the number is ordered. checkout_created: an account on subscription billing with no active number subscription pays at checkoutUrl, and the number is bought once that payment completes.
          */
-        outcome: 'purchased' | 'in_progress' | 'already_purchased' | 'documents_required';
+        outcome: 'purchased' | 'in_progress' | 'already_purchased' | 'documents_required' | 'checkout_created';
         phoneNumber: {
             id: string;
             phoneNumber: string;
@@ -123858,6 +123858,10 @@ export type PurchasePhoneNumberResponses = {
             country: string;
             numberType: string;
         } | null;
+        /**
+         * With outcome checkout_created: the Stripe Checkout page that pays for the number. Null otherwise.
+         */
+        checkoutUrl: string | null;
     };
 };
 
