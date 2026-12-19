@@ -100414,7 +100414,7 @@ export type CreateStandaloneAdData = {
          * - Reddit Ads: `adSetId` is the AD GROUP id. Only the post and the ad are created; the ad group keeps its budget, schedule, targeting, bid and optimization. `goal` is not required. An ad group of another ad account returns 404.
          * - Reddit Ads, rejected with 400: `budgetAmount`, `budgetType`, `startDate`, `endDate`, targeting fields, `promotedObject`, `tracking.pixelId` and `optimizationGoal`.
          *
-         * **Google Ads.** `adSetId` is the AD GROUP id (numeric). `goal` is not required: the ad group keeps its campaign's bidding, budget and targeting. `validateOnly` is supported.
+         * **Google Ads.** `adSetId` is the AD GROUP id (numeric). `goal` is not required: the ad group keeps its campaign's bidding, budget and targeting. `validateOnly` dry-runs only a Demand Gen ad group, sent with `campaignType: "demand_gen"`; a Search or Display ad group, or an omitted `campaignType`, returns 501 `feature_not_available`.
          *
          * - `campaignType` is read from the ad group's campaign (Search, Display or Demand Gen) and can be omitted. A contradicting `campaignType` returns 400, an ad group Google does not know in that customer returns 404, and any other campaign type returns 422.
          * - A Search ad needs `headline` + `body` + `linkUrl`; a Display ad also needs `images.landscape` + `images.square` + `businessName`.
