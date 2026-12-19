@@ -28256,6 +28256,9 @@ export type Message = {
         mimeType?: string;
         previewUrl?: string;
         requiresExternalView?: boolean;
+        /**
+         * What the platform sent about the attachment. On WhatsApp audio, payload.voice is true for a voice note recorded in WhatsApp and false for an audio file, and is absent when Meta does not say.
+         */
         payload?: unknown;
     }>;
     storyReply?: {
@@ -29221,6 +29224,9 @@ export type MessageOutput = {
         mimeType?: string;
         previewUrl?: string;
         requiresExternalView?: boolean;
+        /**
+         * What the platform sent about the attachment. On WhatsApp audio, payload.voice is true for a voice note recorded in WhatsApp and false for an audio file, and is absent when Meta does not say.
+         */
         payload?: unknown;
     }>;
     storyReply?: {
