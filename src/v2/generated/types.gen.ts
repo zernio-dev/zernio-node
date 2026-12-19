@@ -16688,7 +16688,7 @@ export type AdSetAdResults = {
         fromDate: string | null;
         toDate: string | null;
         /**
-         * True while older metrics for the range are still being fetched from the platform. Read again later for the full numbers.
+         * True while days of the window older than the last 90 days are still being imported from the platform: read again later for the full numbers. It stays false during the first import of a new connection, when a read can still answer no rows: wait for the `account.ads.initial_sync_completed` webhook. Always false on Amazon and AppLovin, which import no older days.
          */
         backfillPending: boolean;
         /**
@@ -71595,7 +71595,7 @@ export type ListAdAccountAdsResponses = {
         };
         meta: {
             /**
-             * True while older metrics for the window are still being fetched from the platform. Read again later for the full numbers. Across every ad account (`all`) it is always false without accountId.
+             * True while days of the window older than the last 90 days are still being imported from the platform: read again later for the full numbers. It stays false during the first import of a new connection, when a read can still answer no rows: wait for the `account.ads.initial_sync_completed` webhook. Always false on Amazon and AppLovin, which import no older days. Across every ad account (`all`) it is always false without accountId.
              */
             backfillPending: boolean;
             fromDate: string | null;
@@ -93768,7 +93768,7 @@ export type ListAdAccountCampaignsResponses = {
         };
         meta: {
             /**
-             * True while older metrics for the window are still being fetched from the platform. Across every ad account (`all`) it is always false without accountId.
+             * True while days of the window older than the last 90 days are still being imported from the platform: read again later for the full numbers. It stays false during the first import of a new connection, when a read can still answer no rows: wait for the `account.ads.initial_sync_completed` webhook. Always false on Amazon and AppLovin, which import no older days. Across every ad account (`all`) it is always false without accountId.
              */
             backfillPending: boolean;
             fromDate: string | null;
@@ -94971,7 +94971,7 @@ export type GetAdMetricsResponses = {
             fromDate: string | null;
             toDate: string | null;
             /**
-             * True while older metrics for the window are still being fetched from the platform.
+             * True while days of the window older than the last 90 days are still being imported from the platform: read again later for the full numbers. It stays false during the first import of a new connection, when a read can still answer no rows: wait for the `account.ads.initial_sync_completed` webhook. Always false on Amazon and AppLovin, which import no older days.
              */
             backfillPending: boolean;
             /**
@@ -95390,11 +95390,11 @@ export type GetCampaignMetricsResponses = {
              */
             staleSince: string | null;
             /**
-             * With metrics: asked campaignIds that are not campaigns the caller can see.
+             * With metrics: asked campaignIds that are not campaigns the caller can see, including campaigns not synced yet, as during the first import of a new connection.
              */
             missingIds?: Array<string>;
             /**
-             * With metrics: true while older metrics for the window are still being fetched from the platform, for the ad account of any campaign returned. False without metrics.
+             * With metrics, for the ad account of any campaign returned; false without metrics. True while days of the window older than the last 90 days are still being imported from the platform: read again later for the full numbers. It stays false during the first import of a new connection, when a read can still answer no rows: wait for the `account.ads.initial_sync_completed` webhook. Always false on Amazon and AppLovin, which import no older days.
              */
             backfillPending: boolean;
             /**
@@ -95965,7 +95965,7 @@ export type GetAdAccountMetricsResponses = {
             previousFromDate?: string;
             previousToDate?: string;
             /**
-             * With granularity=day: true while older metrics for the window are still being fetched from the platform.
+             * With granularity=day. True while days of the window older than the last 90 days are still being imported from the platform: read again later for the full numbers. It stays false during the first import of a new connection, when a read can still answer no rows: wait for the `account.ads.initial_sync_completed` webhook. Always false on Amazon and AppLovin, which import no older days.
              */
             backfillPending?: boolean;
         };
