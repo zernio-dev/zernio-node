@@ -55749,7 +55749,7 @@ export type CreateAudienceSyncErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `ad_account_not_selected`, `ads_connection_read_only`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `ad_account_not_selected`, `ads_connection_read_only`, `insufficient_permissions`, `invalid_resource_state`, `linkedin_reconnect_required`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -98733,7 +98733,7 @@ export type RemoveAudienceUsersErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `ad_account_not_selected`, `ads_addon_required`, `ads_connection_read_only`, `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `ad_account_not_selected`, `ads_addon_required`, `ads_connection_read_only`, `insufficient_permissions`, `linkedin_reconnect_required`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -98881,7 +98881,7 @@ export type AddAudienceUsersErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `ad_account_not_selected`, `ads_addon_required`, `ads_connection_read_only`, `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `ad_account_not_selected`, `ads_addon_required`, `ads_connection_read_only`, `insufficient_permissions`, `linkedin_reconnect_required`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
