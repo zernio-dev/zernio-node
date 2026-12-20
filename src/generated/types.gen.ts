@@ -25799,7 +25799,7 @@ export type TikTokPlatformData = {
      */
     photoCoverIndex?: number;
     /**
-     * When true, TikTok may add recommended music (photos only). With the brand-organic or branded-content toggle on, TikTok allows Commercial Music Library tracks only, so this attaches nothing there; use musicSoundInfo instead.
+     * When true, TikTok may add recommended music (photos only). On non-draft posts without musicSoundInfo, if TikTok rejects missing music, Zernio retries with a trending Commercial Music Library clip and auto_add_music false. With commercial disclosures on, use musicSoundInfo instead.
      */
     autoAddMusic?: boolean;
     /**

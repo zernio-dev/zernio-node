@@ -34293,7 +34293,7 @@ export type TikTokPlatformOptions = {
      */
     photoCoverIndex?: number;
     /**
-     * Lets TikTok add recommended music to a photo post. Attaches nothing when a commercial disclosure is on.
+     * Lets TikTok add recommended music to a photo post. On non-draft posts without musicSoundInfo, if TikTok rejects missing music, Zernio retries with a trending Commercial Music Library clip and auto_add_music false. Attaches nothing on its own when a commercial disclosure is on.
      */
     autoAddMusic?: boolean;
     /**
