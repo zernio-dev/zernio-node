@@ -34481,11 +34481,11 @@ export type TikTokPlatformOptions = {
      */
     photoCoverIndex?: number;
     /**
-     * Lets TikTok add recommended music to photo posts. Defaults to true when omitted without musicSoundInfo; explicit false is respected (photo posts then need music). On non-draft missing-music rejections without musicSoundInfo, Zernio retries with a trending Commercial Music Library clip. Attaches nothing on its own with commercial disclosures.
+     * Lets TikTok add recommended music to photo posts. Defaults to true when omitted without musicSoundInfo; explicit false is respected (photo posts then need music). On missing-music rejections without musicSoundInfo, Zernio retries with a trending Commercial Music Library clip. Attaches nothing on its own with commercial disclosures.
      */
     autoAddMusic?: boolean;
     /**
-     * Commercial Music Library track. Business app accounts only: others fail at publish time. Ignored on drafts.
+     * Commercial Music Library track. Business app accounts only: others fail at publish time. Ignored on video drafts; retried on photo drafts if TikTok requires music.
      */
     musicSoundInfo?: {
         /**
