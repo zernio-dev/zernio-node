@@ -51533,7 +51533,7 @@ export type CreateConnectionCodeErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `custom_hostname_taken`, `invalid_resource_state`, `platform_api_error`, `profile_platform_conflict`, `reconnect_account_mismatch`.
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `profile_platform_conflict`, `reconnect_account_mismatch`.
      */
     409: _Error;
     /**
@@ -51548,12 +51548,6 @@ export type CreateConnectionCodeErrors = {
      * Error codes: `internal_error`.
      */
     500: _Error;
-    /**
-     * Bad gateway: the platform behind this request answered with an error.
-     *
-     * Error codes: `provider_unavailable`.
-     */
-    502: _Error;
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
