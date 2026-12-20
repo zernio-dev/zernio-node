@@ -25840,7 +25840,7 @@ export type TikTokPlatformData = {
      */
     photoCoverIndex?: number;
     /**
-     * When true, TikTok may add recommended music (photos only). On non-draft posts without musicSoundInfo, if TikTok rejects missing music, Zernio retries with a trending Commercial Music Library clip and auto_add_music false. With commercial disclosures on, use musicSoundInfo instead.
+     * Lets TikTok add recommended music to photo posts. Defaults to true when omitted without musicSoundInfo; explicit false is respected (photo posts then need music). On non-draft missing-music rejections without musicSoundInfo, Zernio retries with a trending Commercial Music Library clip. With commercial disclosures, use musicSoundInfo instead.
      */
     autoAddMusic?: boolean;
     /**
