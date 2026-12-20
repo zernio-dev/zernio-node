@@ -4848,6 +4848,26 @@ export type ApiKey = {
     createdBy?: {
         id?: string;
         email?: string;
+        name?: (string) | null;
+    } | null;
+    /**
+     * Whether the key can currently authenticate requests.
+     */
+    isActive?: boolean;
+    /**
+     * Why the key was revoked, or null if not revoked.
+     */
+    revokedReason?: ('user' | 'left' | 'removed' | 'admin' | 'security') | null;
+    /**
+     * Timestamp when the key was revoked, or null if not revoked.
+     */
+    revokedAt?: (string) | null;
+    /**
+     * User who revoked the key when revoked manually, or null.
+     */
+    revokedBy?: {
+        id?: string;
+        name?: (string) | null;
     } | null;
 };
 
@@ -4860,6 +4880,11 @@ export type scope = 'full' | 'profiles';
  * 'read-write' allows all operations, 'read' restricts to GET requests only
  */
 export type permission = 'read-write' | 'read';
+
+/**
+ * Why the key was revoked, or null if not revoked.
+ */
+export type revokedReason = 'user' | 'left' | 'removed' | 'admin' | 'security';
 
 /**
  * The body of a 429 from the per-key request limit.
@@ -46497,6 +46522,19 @@ export type SubmitFeedbackError = (ErrorResponse | {
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
 } | (ErrorResponse | ApiKeyRateLimitError));
 
+export type ListApiKeysData = {
+    query?: {
+        /**
+         * When true, includes revoked keys alongside active keys. Ignored when status is set.
+         */
+        includeRevoked?: boolean;
+        /**
+         * Filter keys by status. When omitted, returns all non-revoked keys unless includeRevoked is true. Takes precedence over includeRevoked.
+         */
+        status?: 'active' | 'revoked' | 'all';
+    };
+};
+
 export type ListApiKeysResponse = ({
     apiKeys?: Array<ApiKey>;
 });
@@ -46589,9 +46627,18 @@ export type DeleteApiKeyData = {
     path: {
         keyId: string;
     };
+    query?: {
+        /**
+         * When true, revokes an active key and keeps its revocation record instead of deleting the key permanently.
+         */
+        revokeOnly?: boolean;
+    };
 };
 
 export type DeleteApiKeyResponse = ({
+    /**
+     * "API key deleted successfully" by default, or "API key revoked successfully" when `revokeOnly=true`.
+     */
     message?: string;
 });
 

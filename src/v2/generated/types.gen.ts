@@ -8257,7 +8257,7 @@ export type AdChangeSummary = {
      */
     creates: boolean;
     /**
-     * True when confirm first compares the object with the values read when the change was staged, and answers 409 change_target_changed when they differ. Those values come from a live read for some writes (audiences, tracking destinations), and from the object as Zernio stores it, kept current by its sync, for campaign, ad set and ad edits. False when the write has no preview, so nothing is compared: creates, most deletes, and writes Zernio holds no values for. Such a change is sent as staged, whatever the object holds by then.
+     * True when confirm first compares the object with the values read when the change was staged, and answers 409 change_target_changed when they differ. Those values come from a live read of the object where Zernio has one (campaign, ad set and ad edits on Meta, Google, TikTok, X, Snapchat and Reddit; audiences; tracking destinations), otherwise from the object as Zernio stores it, kept current by its sync. False when the write has no preview, so nothing is compared: creates, most deletes, and writes Zernio holds no values for. Such a change is sent as staged, whatever the object holds by then.
      */
     changedSinceCheck: boolean;
     /**
@@ -10043,7 +10043,7 @@ export type AdChange = {
      */
     creates: boolean;
     /**
-     * True when confirm first compares the object with the values read when the change was staged, and answers 409 change_target_changed when they differ. Those values come from a live read for some writes (audiences, tracking destinations), and from the object as Zernio stores it, kept current by its sync, for campaign, ad set and ad edits. False when the write has no preview, so nothing is compared: creates, most deletes, and writes Zernio holds no values for. Such a change is sent as staged, whatever the object holds by then.
+     * True when confirm first compares the object with the values read when the change was staged, and answers 409 change_target_changed when they differ. Those values come from a live read of the object where Zernio has one (campaign, ad set and ad edits on Meta, Google, TikTok, X, Snapchat and Reddit; audiences; tracking destinations), otherwise from the object as Zernio stores it, kept current by its sync. False when the write has no preview, so nothing is compared: creates, most deletes, and writes Zernio holds no values for. Such a change is sent as staged, whatever the object holds by then.
      */
     changedSinceCheck: boolean;
     /**
@@ -17087,7 +17087,7 @@ export type AdChangeSummaryOutput = {
      */
     creates: boolean;
     /**
-     * True when confirm first compares the object with the values read when the change was staged, and answers 409 change_target_changed when they differ. Those values come from a live read for some writes (audiences, tracking destinations), and from the object as Zernio stores it, kept current by its sync, for campaign, ad set and ad edits. False when the write has no preview, so nothing is compared: creates, most deletes, and writes Zernio holds no values for. Such a change is sent as staged, whatever the object holds by then.
+     * True when confirm first compares the object with the values read when the change was staged, and answers 409 change_target_changed when they differ. Those values come from a live read of the object where Zernio has one (campaign, ad set and ad edits on Meta, Google, TikTok, X, Snapchat and Reddit; audiences; tracking destinations), otherwise from the object as Zernio stores it, kept current by its sync. False when the write has no preview, so nothing is compared: creates, most deletes, and writes Zernio holds no values for. Such a change is sent as staged, whatever the object holds by then.
      */
     changedSinceCheck: boolean;
     /**
@@ -33073,6 +33073,21 @@ export type ApiKey = {
          */
         email: string | null;
     } | null;
+    /**
+     * Why the key was revoked, or null while not revoked.
+     */
+    revokedReason: ('user' | 'left' | 'removed' | 'admin' | 'security') | null;
+    /**
+     * When the key was revoked, or null while not revoked.
+     */
+    revokedAt: string | null;
+    /**
+     * The user who revoked the key manually, or null.
+     */
+    revokedBy: {
+        id: string;
+        name: string | null;
+    } | null;
 };
 
 export type CreatedApiKey = {
@@ -33105,6 +33120,21 @@ export type CreatedApiKey = {
          * Only for the owner of the workspace, and for the user who created the key. null for anyone else, an admin included.
          */
         email: string | null;
+    } | null;
+    /**
+     * Why the key was revoked, or null while not revoked.
+     */
+    revokedReason: ('user' | 'left' | 'removed' | 'admin' | 'security') | null;
+    /**
+     * When the key was revoked, or null while not revoked.
+     */
+    revokedAt: string | null;
+    /**
+     * The user who revoked the key manually, or null.
+     */
+    revokedBy: {
+        id: string;
+        name: string | null;
     } | null;
     key: string;
 };
@@ -165106,6 +165136,10 @@ export type ListApiKeysData = {
          * Only the keys of this member of the listed workspace. A user whose keys the caller cannot list there answers 404 user_not_found.
          */
         userId?: string;
+        /**
+         * Filter keys by status. Without it, returns unrevoked keys. Send revoked or all to include revoked keys.
+         */
+        status?: 'active' | 'revoked' | 'all';
     };
     url: '/api-keys';
 };
@@ -165292,7 +165326,12 @@ export type DeleteApiKeyData = {
     path: {
         keyId: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * When true, revokes an active key and keeps its revocation record instead of permanently deleting it.
+         */
+        revokeOnly?: boolean;
+    };
     url: '/api-keys/{keyId}';
 };
 
