@@ -711,6 +711,9 @@ export function createNamespaces(transport: Transport<OperationId>) {
       deleteAdChange: (options: OperationInput<T.DeleteAdChangeData>) => transport.send<T.DeleteAdChangeResponse>('deleteAdChange', options),
       confirmAdChange: (options: OperationInput<T.ConfirmAdChangeData>) => transport.send<T.ConfirmAdChangeResponse>('confirmAdChange', options),
       restageAdChange: (options: OperationInput<T.RestageAdChangeData>) => transport.send<T.RestageAdChangeResponse>('restageAdChange', options),
+      requestAdChangeApproval: (options: OperationInput<T.RequestAdChangeApprovalData>) => transport.send<T.RequestAdChangeApprovalResponse>('requestAdChangeApproval', options),
+      approveAdChange: (options: OperationInput<T.ApproveAdChangeData>) => transport.send<T.ApproveAdChangeResponse>('approveAdChange', options),
+      rejectAdChange: (options: OperationInput<T.RejectAdChangeData>) => transport.send<T.RejectAdChangeResponse>('rejectAdChange', options),
       getCampaign: (options: OperationInput<T.GetCampaignData>) => transport.send<T.GetCampaignResponse>('getCampaign', options),
       updateCampaign: (options: OperationInput<T.UpdateCampaignData>) => transport.send<T.UpdateCampaignResponse>('updateCampaign', options),
       deleteCampaign: (options: OperationInput<T.DeleteCampaignData>) => transport.send<T.DeleteCampaignResponse>('deleteCampaign', options),
@@ -1559,6 +1562,8 @@ export function createNamespaces(transport: Transport<OperationId>) {
       deleteWorkspace: (options: OperationInput<T.DeleteWorkspaceData>) => transport.send<T.DeleteWorkspaceResponse>('deleteWorkspace', options),
       getWorkspaceInboxSync: (options: OperationInput<T.GetWorkspaceInboxSyncData>) => transport.send<T.GetWorkspaceInboxSyncResponse>('getWorkspaceInboxSync', options),
       updateWorkspaceInboxSync: (options: OperationInput<T.UpdateWorkspaceInboxSyncData>) => transport.send<T.UpdateWorkspaceInboxSyncResponse>('updateWorkspaceInboxSync', options),
+      getWorkspaceAdChangeApproval: (options: OperationInput<T.GetWorkspaceAdChangeApprovalData>) => transport.send<T.GetWorkspaceAdChangeApprovalResponse>('getWorkspaceAdChangeApproval', options),
+      updateWorkspaceAdChangeApproval: (options: OperationInput<T.UpdateWorkspaceAdChangeApprovalData>) => transport.send<T.UpdateWorkspaceAdChangeApprovalResponse>('updateWorkspaceAdChangeApproval', options),
     },
     jobs: {
       getJob: (options: OperationInput<T.GetJobData>) => transport.send<T.GetJobResponse>('getJob', options),
