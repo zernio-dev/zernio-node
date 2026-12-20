@@ -8242,9 +8242,9 @@ export type AdChangeSummary = {
      * The object the write changes, creates or copies.
      */
     target: {
-        type: 'campaign' | 'ad_set' | 'ad' | 'ad_video' | 'audience' | 'destination' | 'conversion_action' | 'conversion_goals' | 'custom_goal' | 'keyword' | 'creative' | 'high_demand_period' | 'lead_form' | 'value_rule_set' | 'label' | 'negative_keyword_list' | 'bid_strategy' | 'shared_budget' | 'ad_account';
+        type: 'campaign' | 'ad_set' | 'ad' | 'ad_video' | 'audience' | 'destination' | 'conversion_action' | 'conversion_goals' | 'custom_goal' | 'keyword' | 'creative' | 'high_demand_period' | 'lead_form' | 'value_rule_set' | 'label' | 'negative_keyword_list' | 'bid_strategy' | 'shared_budget' | 'ad_account' | 'catalog' | 'catalog_product' | 'catalog_feed' | 'product_set' | 'rf_prediction' | 'custom_conversion';
         /**
-         * The object as the write names it: its Zernio id, or its platform id where the write takes one (copies of ad sets and campaigns, campaign status changes, tracking destinations, conversion actions and goals, lead forms, and Google labels, negative keyword lists and bid strategies). Null for an object the write creates, and for a write that spans several objects.
+         * The object as the write names it: its Zernio id, or its platform id where the write takes one (copies of ad sets and campaigns, campaign status changes, tracking destinations, conversion actions and goals, lead forms, Google labels, negative keyword lists and bid strategies, and Meta catalogs, catalog products, product sets, custom conversions and reach and frequency predictions). Null for an object the write creates, except a reach and frequency reservation, which names the prediction it reserves, and for a write that spans several objects.
          */
         id: string | null;
         /**
@@ -8256,6 +8256,10 @@ export type AdChangeSummary = {
      * True when confirming makes a new object on the ad network (a create or a copy), so confirming twice would make two.
      */
     creates: boolean;
+    /**
+     * True when confirm first compares the object with the values read when the change was staged, and answers 409 change_target_changed when they differ. Those values come from a live read for some writes (audiences, tracking destinations), and from the object as Zernio stores it, kept current by its sync, for campaign, ad set and ad edits. False when the write has no preview, so nothing is compared: creates, most deletes, and writes Zernio holds no values for. Such a change is sent as staged, whatever the object holds by then.
+     */
+    changedSinceCheck: boolean;
     /**
      * The job a confirmed long write started: follow it at GET /v2/jobs/{jobId}.
      */
@@ -10024,9 +10028,9 @@ export type AdChange = {
      * The object the write changes, creates or copies.
      */
     target: {
-        type: 'campaign' | 'ad_set' | 'ad' | 'ad_video' | 'audience' | 'destination' | 'conversion_action' | 'conversion_goals' | 'custom_goal' | 'keyword' | 'creative' | 'high_demand_period' | 'lead_form' | 'value_rule_set' | 'label' | 'negative_keyword_list' | 'bid_strategy' | 'shared_budget' | 'ad_account';
+        type: 'campaign' | 'ad_set' | 'ad' | 'ad_video' | 'audience' | 'destination' | 'conversion_action' | 'conversion_goals' | 'custom_goal' | 'keyword' | 'creative' | 'high_demand_period' | 'lead_form' | 'value_rule_set' | 'label' | 'negative_keyword_list' | 'bid_strategy' | 'shared_budget' | 'ad_account' | 'catalog' | 'catalog_product' | 'catalog_feed' | 'product_set' | 'rf_prediction' | 'custom_conversion';
         /**
-         * The object as the write names it: its Zernio id, or its platform id where the write takes one (copies of ad sets and campaigns, campaign status changes, tracking destinations, conversion actions and goals, lead forms, and Google labels, negative keyword lists and bid strategies). Null for an object the write creates, and for a write that spans several objects.
+         * The object as the write names it: its Zernio id, or its platform id where the write takes one (copies of ad sets and campaigns, campaign status changes, tracking destinations, conversion actions and goals, lead forms, Google labels, negative keyword lists and bid strategies, and Meta catalogs, catalog products, product sets, custom conversions and reach and frequency predictions). Null for an object the write creates, except a reach and frequency reservation, which names the prediction it reserves, and for a write that spans several objects.
          */
         id: string | null;
         /**
@@ -10038,6 +10042,10 @@ export type AdChange = {
      * True when confirming makes a new object on the ad network (a create or a copy), so confirming twice would make two.
      */
     creates: boolean;
+    /**
+     * True when confirm first compares the object with the values read when the change was staged, and answers 409 change_target_changed when they differ. Those values come from a live read for some writes (audiences, tracking destinations), and from the object as Zernio stores it, kept current by its sync, for campaign, ad set and ad edits. False when the write has no preview, so nothing is compared: creates, most deletes, and writes Zernio holds no values for. Such a change is sent as staged, whatever the object holds by then.
+     */
+    changedSinceCheck: boolean;
     /**
      * The job a confirmed long write started: follow it at GET /v2/jobs/{jobId}.
      */
@@ -10097,7 +10105,7 @@ export type AdChange = {
         before: unknown;
         after: unknown;
         /**
-         * False when before is null because the read does not return this field.
+         * False when before is null because Zernio holds no value for this field: the write still sends it, and the changed-since check does not cover it.
          */
         beforeAvailable: boolean;
         /**
@@ -17064,9 +17072,9 @@ export type AdChangeSummaryOutput = {
      * The object the write changes, creates or copies.
      */
     target: {
-        type: 'campaign' | 'ad_set' | 'ad' | 'ad_video' | 'audience' | 'destination' | 'conversion_action' | 'conversion_goals' | 'custom_goal' | 'keyword' | 'creative' | 'high_demand_period' | 'lead_form' | 'value_rule_set' | 'label' | 'negative_keyword_list' | 'bid_strategy' | 'shared_budget' | 'ad_account';
+        type: 'campaign' | 'ad_set' | 'ad' | 'ad_video' | 'audience' | 'destination' | 'conversion_action' | 'conversion_goals' | 'custom_goal' | 'keyword' | 'creative' | 'high_demand_period' | 'lead_form' | 'value_rule_set' | 'label' | 'negative_keyword_list' | 'bid_strategy' | 'shared_budget' | 'ad_account' | 'catalog' | 'catalog_product' | 'catalog_feed' | 'product_set' | 'rf_prediction' | 'custom_conversion';
         /**
-         * The object as the write names it: its Zernio id, or its platform id where the write takes one (copies of ad sets and campaigns, campaign status changes, tracking destinations, conversion actions and goals, lead forms, and Google labels, negative keyword lists and bid strategies). Null for an object the write creates, and for a write that spans several objects.
+         * The object as the write names it: its Zernio id, or its platform id where the write takes one (copies of ad sets and campaigns, campaign status changes, tracking destinations, conversion actions and goals, lead forms, Google labels, negative keyword lists and bid strategies, and Meta catalogs, catalog products, product sets, custom conversions and reach and frequency predictions). Null for an object the write creates, except a reach and frequency reservation, which names the prediction it reserves, and for a write that spans several objects.
          */
         id: string | null;
         /**
@@ -17078,6 +17086,10 @@ export type AdChangeSummaryOutput = {
      * True when confirming makes a new object on the ad network (a create or a copy), so confirming twice would make two.
      */
     creates: boolean;
+    /**
+     * True when confirm first compares the object with the values read when the change was staged, and answers 409 change_target_changed when they differ. Those values come from a live read for some writes (audiences, tracking destinations), and from the object as Zernio stores it, kept current by its sync, for campaign, ad set and ad edits. False when the write has no preview, so nothing is compared: creates, most deletes, and writes Zernio holds no values for. Such a change is sent as staged, whatever the object holds by then.
+     */
+    changedSinceCheck: boolean;
     /**
      * The job a confirmed long write started: follow it at GET /v2/jobs/{jobId}.
      */
@@ -71171,7 +71183,12 @@ export type CreateAdAccountData = {
         'idempotency-key': string;
     };
     path?: never;
-    query?: never;
+    query?: {
+        /**
+         * true stores the write as a staged change instead of sending it. A write with a body can send stage: true in the body instead.
+         */
+        stage?: 'true' | 'false';
+    };
     url: '/ad-accounts';
 };
 
@@ -71179,7 +71196,7 @@ export type CreateAdAccountErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `insufficient_permissions`, `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `insufficient_permissions`, `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -71282,6 +71299,10 @@ export type CreateAdAccountResponses = {
         nextSteps?: string;
         validateOnly?: boolean;
     };
+    /**
+     * Staged, with stage true in the body or ?stage=true: the write is stored and not sent. It answers the change (object ad_change), found at the Location header until POST /v2/ads/changes/{changeId}/confirm sends it.
+     */
+    202: AdChange;
 };
 
 export type CreateAdAccountResponse = CreateAdAccountResponses[keyof CreateAdAccountResponses];
@@ -75360,6 +75381,10 @@ export type CreateAdAccountRfPredictionData = {
          * The ads connection to act through. Live reads and writes need it when several connections on the key's profiles reach the ad account (without it, 409 ambiguous_account lists them in accepted), and on a Meta ad account the Facebook or Instagram account id v1 took in accountId works there. That id picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
+        /**
+         * true stores the write as a staged change instead of sending it. A write with a body can send stage: true in the body instead.
+         */
+        stage?: 'true' | 'false';
     };
     url: '/ad-accounts/{adAccountId}/rf-predictions';
 };
@@ -75368,7 +75393,7 @@ export type CreateAdAccountRfPredictionErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -75398,7 +75423,7 @@ export type CreateAdAccountRfPredictionErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -75448,6 +75473,10 @@ export type CreateAdAccountRfPredictionResponses = {
      * Success
      */
     201: AdAccountRfPrediction;
+    /**
+     * Staged, with stage true in the body or ?stage=true: the write is stored and not sent. It answers the change (object ad_change), found at the Location header until POST /v2/ads/changes/{changeId}/confirm sends it.
+     */
+    202: AdChange;
 };
 
 export type CreateAdAccountRfPredictionResponse = CreateAdAccountRfPredictionResponses[keyof CreateAdAccountRfPredictionResponses];
@@ -75469,6 +75498,10 @@ export type DeleteAdAccountRfPredictionData = {
          * The ads connection to act through. Live reads and writes need it when several connections on the key's profiles reach the ad account (without it, 409 ambiguous_account lists them in accepted), and on a Meta ad account the Facebook or Instagram account id v1 took in accountId works there. That id picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
+        /**
+         * true stores the write as a staged change instead of sending it. A write with a body can send stage: true in the body instead.
+         */
+        stage?: 'true' | 'false';
     };
     url: '/ad-accounts/{adAccountId}/rf-predictions/{predictionId}';
 };
@@ -75477,7 +75510,7 @@ export type DeleteAdAccountRfPredictionErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -75507,7 +75540,7 @@ export type DeleteAdAccountRfPredictionErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -75553,6 +75586,10 @@ export type DeleteAdAccountRfPredictionErrors = {
 export type DeleteAdAccountRfPredictionError = DeleteAdAccountRfPredictionErrors[keyof DeleteAdAccountRfPredictionErrors];
 
 export type DeleteAdAccountRfPredictionResponses = {
+    /**
+     * Staged, with stage true in the body or ?stage=true: the write is stored and not sent. It answers the change (object ad_change), found at the Location header until POST /v2/ads/changes/{changeId}/confirm sends it.
+     */
+    202: AdChange;
     /**
      * No content
      */
@@ -75690,6 +75727,10 @@ export type CreateAdAccountRfReservationData = {
          * The ads connection to act through. Live reads and writes need it when several connections on the key's profiles reach the ad account (without it, 409 ambiguous_account lists them in accepted), and on a Meta ad account the Facebook or Instagram account id v1 took in accountId works there. That id picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
+        /**
+         * true stores the write as a staged change instead of sending it. A write with a body can send stage: true in the body instead.
+         */
+        stage?: 'true' | 'false';
     };
     url: '/ad-accounts/{adAccountId}/rf-predictions/{predictionId}/reservations';
 };
@@ -75698,7 +75739,7 @@ export type CreateAdAccountRfReservationErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -75728,7 +75769,7 @@ export type CreateAdAccountRfReservationErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -75784,6 +75825,10 @@ export type CreateAdAccountRfReservationResponses = {
      * Success
      */
     201: AdAccountRfReservation;
+    /**
+     * Staged, with stage true in the body or ?stage=true: the write is stored and not sent. It answers the change (object ad_change), found at the Location header until POST /v2/ads/changes/{changeId}/confirm sends it.
+     */
+    202: AdChange;
 };
 
 export type CreateAdAccountRfReservationResponse = CreateAdAccountRfReservationResponses[keyof CreateAdAccountRfReservationResponses];
@@ -77822,6 +77867,10 @@ export type CreateCatalogData = {
          * A second connection whose Meta login holds catalog_management, when accountId alone cannot read the catalog. catalog_management is pending Meta App Review, so your connections do not hold it yet.
          */
         catalogAccountId?: string;
+        /**
+         * true stores the write as a staged change instead of sending it. A write with a body can send stage: true in the body instead.
+         */
+        stage?: 'true' | 'false';
     };
     url: '/accounts/{accountId}/catalogs';
 };
@@ -77830,7 +77879,7 @@ export type CreateCatalogErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -77848,7 +77897,7 @@ export type CreateCatalogErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `ads_connection_read_only`, `feature_not_available`, `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `ads_addon_required`, `ads_connection_read_only`, `feature_not_available`, `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -77904,6 +77953,10 @@ export type CreateCatalogResponses = {
      * Success
      */
     201: MetaCatalog;
+    /**
+     * Staged, with stage true in the body or ?stage=true: the write is stored and not sent. It answers the change (object ad_change), found at the Location header until POST /v2/ads/changes/{changeId}/confirm sends it.
+     */
+    202: AdChange;
 };
 
 export type CreateCatalogResponse = CreateCatalogResponses[keyof CreateCatalogResponses];
@@ -77922,6 +77975,10 @@ export type DeleteCatalogData = {
          * A second connection whose Meta login holds catalog_management, when accountId alone cannot read the catalog. catalog_management is pending Meta App Review, so your connections do not hold it yet.
          */
         catalogAccountId?: string;
+        /**
+         * true stores the write as a staged change instead of sending it. A write with a body can send stage: true in the body instead.
+         */
+        stage?: 'true' | 'false';
     };
     url: '/catalogs/{catalogId}';
 };
@@ -77930,7 +77987,7 @@ export type DeleteCatalogErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -77948,7 +78005,7 @@ export type DeleteCatalogErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `ads_connection_read_only`, `feature_not_available`, `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `ads_addon_required`, `ads_connection_read_only`, `feature_not_available`, `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -77960,7 +78017,7 @@ export type DeleteCatalogErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -78000,6 +78057,10 @@ export type DeleteCatalogErrors = {
 export type DeleteCatalogError = DeleteCatalogErrors[keyof DeleteCatalogErrors];
 
 export type DeleteCatalogResponses = {
+    /**
+     * Staged, with stage true in the body or ?stage=true: the write is stored and not sent. It answers the change (object ad_change), found at the Location header until POST /v2/ads/changes/{changeId}/confirm sends it.
+     */
+    202: AdChange;
     /**
      * No content
      */
@@ -78278,6 +78339,10 @@ export type CreateCatalogProductData = {
          * A second connection whose Meta login holds catalog_management, when accountId alone cannot read the catalog. catalog_management is pending Meta App Review, so your connections do not hold it yet.
          */
         catalogAccountId?: string;
+        /**
+         * true stores the write as a staged change instead of sending it. A write with a body can send stage: true in the body instead.
+         */
+        stage?: 'true' | 'false';
     };
     url: '/catalogs/{catalogId}/products';
 };
@@ -78286,7 +78351,7 @@ export type CreateCatalogProductErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -78304,7 +78369,7 @@ export type CreateCatalogProductErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `ads_connection_read_only`, `feature_not_available`, `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `ads_addon_required`, `ads_connection_read_only`, `feature_not_available`, `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -78316,7 +78381,7 @@ export type CreateCatalogProductErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -78360,6 +78425,10 @@ export type CreateCatalogProductResponses = {
      * Success
      */
     201: MetaCatalogProduct;
+    /**
+     * Staged, with stage true in the body or ?stage=true: the write is stored and not sent. It answers the change (object ad_change), found at the Location header until POST /v2/ads/changes/{changeId}/confirm sends it.
+     */
+    202: AdChange;
 };
 
 export type CreateCatalogProductResponse = CreateCatalogProductResponses[keyof CreateCatalogProductResponses];
@@ -78379,6 +78448,10 @@ export type DeleteCatalogProductData = {
          * A second connection whose Meta login holds catalog_management, when accountId alone cannot read the catalog. catalog_management is pending Meta App Review, so your connections do not hold it yet.
          */
         catalogAccountId?: string;
+        /**
+         * true stores the write as a staged change instead of sending it. A write with a body can send stage: true in the body instead.
+         */
+        stage?: 'true' | 'false';
     };
     url: '/catalogs/{catalogId}/products/{productId}';
 };
@@ -78387,7 +78460,7 @@ export type DeleteCatalogProductErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -78405,7 +78478,7 @@ export type DeleteCatalogProductErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `ads_connection_read_only`, `feature_not_available`, `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `ads_addon_required`, `ads_connection_read_only`, `feature_not_available`, `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -78417,7 +78490,7 @@ export type DeleteCatalogProductErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -78457,6 +78530,10 @@ export type DeleteCatalogProductErrors = {
 export type DeleteCatalogProductError = DeleteCatalogProductErrors[keyof DeleteCatalogProductErrors];
 
 export type DeleteCatalogProductResponses = {
+    /**
+     * Staged, with stage true in the body or ?stage=true: the write is stored and not sent. It answers the change (object ad_change), found at the Location header until POST /v2/ads/changes/{changeId}/confirm sends it.
+     */
+    202: AdChange;
     /**
      * No content
      */
@@ -78612,6 +78689,10 @@ export type UpdateCatalogProductData = {
          * A second connection whose Meta login holds catalog_management, when accountId alone cannot read the catalog. catalog_management is pending Meta App Review, so your connections do not hold it yet.
          */
         catalogAccountId?: string;
+        /**
+         * true stores the write as a staged change instead of sending it. A write with a body can send stage: true in the body instead.
+         */
+        stage?: 'true' | 'false';
     };
     url: '/catalogs/{catalogId}/products/{productId}';
 };
@@ -78620,7 +78701,7 @@ export type UpdateCatalogProductErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -78638,7 +78719,7 @@ export type UpdateCatalogProductErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `ads_connection_read_only`, `feature_not_available`, `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `ads_addon_required`, `ads_connection_read_only`, `feature_not_available`, `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -78650,7 +78731,7 @@ export type UpdateCatalogProductErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -78694,6 +78775,10 @@ export type UpdateCatalogProductResponses = {
      * Success
      */
     200: MetaCatalogProduct;
+    /**
+     * Staged, with stage true in the body or ?stage=true: the write is stored and not sent. It answers the change (object ad_change), found at the Location header until POST /v2/ads/changes/{changeId}/confirm sends it.
+     */
+    202: AdChange;
 };
 
 export type UpdateCatalogProductResponse = UpdateCatalogProductResponses[keyof UpdateCatalogProductResponses];
@@ -78820,6 +78905,10 @@ export type CreateCatalogProductSetData = {
          * A second connection whose Meta login holds catalog_management, when accountId alone cannot read the catalog. catalog_management is pending Meta App Review, so your connections do not hold it yet.
          */
         catalogAccountId?: string;
+        /**
+         * true stores the write as a staged change instead of sending it. A write with a body can send stage: true in the body instead.
+         */
+        stage?: 'true' | 'false';
     };
     url: '/catalogs/{catalogId}/product-sets';
 };
@@ -78828,7 +78917,7 @@ export type CreateCatalogProductSetErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -78846,7 +78935,7 @@ export type CreateCatalogProductSetErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `ads_connection_read_only`, `feature_not_available`, `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `ads_addon_required`, `ads_connection_read_only`, `feature_not_available`, `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -78858,7 +78947,7 @@ export type CreateCatalogProductSetErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -78916,6 +79005,10 @@ export type CreateCatalogProductSetResponses = {
          */
         filter: {} | null;
     };
+    /**
+     * Staged, with stage true in the body or ?stage=true: the write is stored and not sent. It answers the change (object ad_change), found at the Location header until POST /v2/ads/changes/{changeId}/confirm sends it.
+     */
+    202: AdChange;
 };
 
 export type CreateCatalogProductSetResponse = CreateCatalogProductSetResponses[keyof CreateCatalogProductSetResponses];
@@ -79047,6 +79140,10 @@ export type CreateCatalogFeedData = {
          * A second connection whose Meta login holds catalog_management, when accountId alone cannot read the catalog. catalog_management is pending Meta App Review, so your connections do not hold it yet.
          */
         catalogAccountId?: string;
+        /**
+         * true stores the write as a staged change instead of sending it. A write with a body can send stage: true in the body instead.
+         */
+        stage?: 'true' | 'false';
     };
     url: '/catalogs/{catalogId}/feeds';
 };
@@ -79055,7 +79152,7 @@ export type CreateCatalogFeedErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -79073,7 +79170,7 @@ export type CreateCatalogFeedErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `ads_connection_read_only`, `feature_not_available`, `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `ads_addon_required`, `ads_connection_read_only`, `feature_not_available`, `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -79085,7 +79182,7 @@ export type CreateCatalogFeedErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -79129,6 +79226,10 @@ export type CreateCatalogFeedResponses = {
      * Success
      */
     201: MetaProductFeed;
+    /**
+     * Staged, with stage true in the body or ?stage=true: the write is stored and not sent. It answers the change (object ad_change), found at the Location header until POST /v2/ads/changes/{changeId}/confirm sends it.
+     */
+    202: AdChange;
 };
 
 export type CreateCatalogFeedResponse = CreateCatalogFeedResponses[keyof CreateCatalogFeedResponses];
@@ -79618,6 +79719,10 @@ export type DeleteCatalogProductSetData = {
          * A second connection whose Meta login holds catalog_management, when accountId alone cannot read the catalog. catalog_management is pending Meta App Review, so your connections do not hold it yet.
          */
         catalogAccountId?: string;
+        /**
+         * true stores the write as a staged change instead of sending it. A write with a body can send stage: true in the body instead.
+         */
+        stage?: 'true' | 'false';
     };
     url: '/catalogs/{catalogId}/product-sets/{productSetId}';
 };
@@ -79626,7 +79731,7 @@ export type DeleteCatalogProductSetErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -79644,7 +79749,7 @@ export type DeleteCatalogProductSetErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `ads_connection_read_only`, `feature_not_available`, `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `ads_addon_required`, `ads_connection_read_only`, `feature_not_available`, `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -79656,7 +79761,7 @@ export type DeleteCatalogProductSetErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -79697,6 +79802,10 @@ export type DeleteCatalogProductSetError = DeleteCatalogProductSetErrors[keyof D
 
 export type DeleteCatalogProductSetResponses = {
     /**
+     * Staged, with stage true in the body or ?stage=true: the write is stored and not sent. It answers the change (object ad_change), found at the Location header until POST /v2/ads/changes/{changeId}/confirm sends it.
+     */
+    202: AdChange;
+    /**
      * No content
      */
     204: void;
@@ -79722,6 +79831,10 @@ export type UpdateCatalogProductSetData = {
          * A second connection whose Meta login holds catalog_management, when accountId alone cannot read the catalog. catalog_management is pending Meta App Review, so your connections do not hold it yet.
          */
         catalogAccountId?: string;
+        /**
+         * true stores the write as a staged change instead of sending it. A write with a body can send stage: true in the body instead.
+         */
+        stage?: 'true' | 'false';
     };
     url: '/catalogs/{catalogId}/product-sets/{productSetId}';
 };
@@ -79730,7 +79843,7 @@ export type UpdateCatalogProductSetErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -79748,7 +79861,7 @@ export type UpdateCatalogProductSetErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `ads_connection_read_only`, `feature_not_available`, `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `ads_addon_required`, `ads_connection_read_only`, `feature_not_available`, `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -79760,7 +79873,7 @@ export type UpdateCatalogProductSetErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -79818,6 +79931,10 @@ export type UpdateCatalogProductSetResponses = {
          */
         filter: {} | null;
     };
+    /**
+     * Staged, with stage true in the body or ?stage=true: the write is stored and not sent. It answers the change (object ad_change), found at the Location header until POST /v2/ads/changes/{changeId}/confirm sends it.
+     */
+    202: AdChange;
 };
 
 export type UpdateCatalogProductSetResponse = UpdateCatalogProductSetResponses[keyof UpdateCatalogProductSetResponses];
@@ -181573,7 +181690,12 @@ export type CreateTrackingCustomConversionData = {
         defaultConversionValue?: number;
     };
     path?: never;
-    query?: never;
+    query?: {
+        /**
+         * true stores the write as a staged change instead of sending it. A write with a body can send stage: true in the body instead.
+         */
+        stage?: 'true' | 'false';
+    };
     url: '/tracking/custom-conversions';
 };
 
@@ -181581,7 +181703,7 @@ export type CreateTrackingCustomConversionErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -181611,7 +181733,7 @@ export type CreateTrackingCustomConversionErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ambiguous_account`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -181677,6 +181799,10 @@ export type CreateTrackingCustomConversionResponses = {
          */
         reused: boolean;
     };
+    /**
+     * Staged, with stage true in the body or ?stage=true: the write is stored and not sent. It answers the change (object ad_change), found at the Location header until POST /v2/ads/changes/{changeId}/confirm sends it.
+     */
+    202: AdChange;
 };
 
 export type CreateTrackingCustomConversionResponse = CreateTrackingCustomConversionResponses[keyof CreateTrackingCustomConversionResponses];
@@ -181698,6 +181824,10 @@ export type DeleteTrackingCustomConversionData = {
          * The ads connection to act through. Live reads and writes need it when several connections on the key's profiles reach the ad account (without it, 409 ambiguous_account lists them in accepted), and on a Meta ad account the Facebook or Instagram account id v1 took in accountId works there. That id picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
+        /**
+         * true stores the write as a staged change instead of sending it. A write with a body can send stage: true in the body instead.
+         */
+        stage?: 'true' | 'false';
     };
     url: '/tracking/custom-conversions/{customConversionId}';
 };
@@ -181706,7 +181836,7 @@ export type DeleteTrackingCustomConversionErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -181730,13 +181860,13 @@ export type DeleteTrackingCustomConversionErrors = {
     /**
      * Not found: the resource does not exist, or the caller cannot see it.
      *
-     * Error codes: `platform_api_error`, `resource_not_found`.
+     * Error codes: `account_not_found`, `platform_api_error`, `resource_not_found`.
      */
     404: _Error;
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ambiguous_account`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -181776,6 +181906,10 @@ export type DeleteTrackingCustomConversionErrors = {
 export type DeleteTrackingCustomConversionError = DeleteTrackingCustomConversionErrors[keyof DeleteTrackingCustomConversionErrors];
 
 export type DeleteTrackingCustomConversionResponses = {
+    /**
+     * Staged, with stage true in the body or ?stage=true: the write is stored and not sent. It answers the change (object ad_change), found at the Location header until POST /v2/ads/changes/{changeId}/confirm sends it.
+     */
+    202: AdChange;
     /**
      * No content
      */
@@ -181925,6 +182059,10 @@ export type UpdateTrackingCustomConversionData = {
          * The ads connection to act through. Live reads and writes need it when several connections on the key's profiles reach the ad account (without it, 409 ambiguous_account lists them in accepted), and on a Meta ad account the Facebook or Instagram account id v1 took in accountId works there. That id picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
+        /**
+         * true stores the write as a staged change instead of sending it. A write with a body can send stage: true in the body instead.
+         */
+        stage?: 'true' | 'false';
     };
     url: '/tracking/custom-conversions/{customConversionId}';
 };
@@ -181933,7 +182071,7 @@ export type UpdateTrackingCustomConversionErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -181957,13 +182095,13 @@ export type UpdateTrackingCustomConversionErrors = {
     /**
      * Not found: the resource does not exist, or the caller cannot see it.
      *
-     * Error codes: `platform_api_error`, `resource_not_found`.
+     * Error codes: `account_not_found`, `platform_api_error`, `resource_not_found`.
      */
     404: _Error;
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ambiguous_account`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -182025,6 +182163,10 @@ export type UpdateTrackingCustomConversionResponses = {
          */
         archived: boolean;
     };
+    /**
+     * Staged, with stage true in the body or ?stage=true: the write is stored and not sent. It answers the change (object ad_change), found at the Location header until POST /v2/ads/changes/{changeId}/confirm sends it.
+     */
+    202: AdChange;
 };
 
 export type UpdateTrackingCustomConversionResponse = UpdateTrackingCustomConversionResponses[keyof UpdateTrackingCustomConversionResponses];
