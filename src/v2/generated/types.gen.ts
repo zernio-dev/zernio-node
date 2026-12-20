@@ -38661,11 +38661,23 @@ export type TiktokPostLeg = {
      */
     removedFromPlatformAt: string | null;
     /**
-     * The platform's own error for the last failed attempt (Instagram and Facebook), access tokens redacted. Cleared when the leg publishes or is retried. error.message stays the summary.
+     * The platform's own error for the last failed attempt (Instagram, Facebook and TikTok), access tokens redacted. Cleared when the leg publishes or is retried. error.message stays the summary.
      */
     platformError: {
         code: number | null;
         subcode: number | null;
+        /**
+         * Machine-readable failure reason returned by the platform (for example TikTok fail_reason such as spam_risk or file_format_check_failed).
+         */
+        reason?: string | null;
+        /**
+         * Platform publish or upload id for the failed attempt (TikTok publish_id / share_id), when available.
+         */
+        publishId?: string | null;
+        /**
+         * Platform request or log id (TikTok request_id / X-Tt-Logid) to quote in platform support tickets, when available.
+         */
+        requestId?: string | null;
         message: string | null;
     } | null;
     /**
@@ -38734,11 +38746,23 @@ export type InstagramPostLeg = {
      */
     removedFromPlatformAt: string | null;
     /**
-     * The platform's own error for the last failed attempt (Instagram and Facebook), access tokens redacted. Cleared when the leg publishes or is retried. error.message stays the summary.
+     * The platform's own error for the last failed attempt (Instagram, Facebook and TikTok), access tokens redacted. Cleared when the leg publishes or is retried. error.message stays the summary.
      */
     platformError: {
         code: number | null;
         subcode: number | null;
+        /**
+         * Machine-readable failure reason returned by the platform (for example TikTok fail_reason such as spam_risk or file_format_check_failed).
+         */
+        reason?: string | null;
+        /**
+         * Platform publish or upload id for the failed attempt (TikTok publish_id / share_id), when available.
+         */
+        publishId?: string | null;
+        /**
+         * Platform request or log id (TikTok request_id / X-Tt-Logid) to quote in platform support tickets, when available.
+         */
+        requestId?: string | null;
         message: string | null;
     } | null;
     /**
@@ -38963,11 +38987,23 @@ export type FacebookPostLeg = {
      */
     removedFromPlatformAt: string | null;
     /**
-     * The platform's own error for the last failed attempt (Instagram and Facebook), access tokens redacted. Cleared when the leg publishes or is retried. error.message stays the summary.
+     * The platform's own error for the last failed attempt (Instagram, Facebook and TikTok), access tokens redacted. Cleared when the leg publishes or is retried. error.message stays the summary.
      */
     platformError: {
         code: number | null;
         subcode: number | null;
+        /**
+         * Machine-readable failure reason returned by the platform (for example TikTok fail_reason such as spam_risk or file_format_check_failed).
+         */
+        reason?: string | null;
+        /**
+         * Platform publish or upload id for the failed attempt (TikTok publish_id / share_id), when available.
+         */
+        publishId?: string | null;
+        /**
+         * Platform request or log id (TikTok request_id / X-Tt-Logid) to quote in platform support tickets, when available.
+         */
+        requestId?: string | null;
         message: string | null;
     } | null;
     /**
@@ -39113,11 +39149,23 @@ export type YoutubePostLeg = {
      */
     removedFromPlatformAt: string | null;
     /**
-     * The platform's own error for the last failed attempt (Instagram and Facebook), access tokens redacted. Cleared when the leg publishes or is retried. error.message stays the summary.
+     * The platform's own error for the last failed attempt (Instagram, Facebook and TikTok), access tokens redacted. Cleared when the leg publishes or is retried. error.message stays the summary.
      */
     platformError: {
         code: number | null;
         subcode: number | null;
+        /**
+         * Machine-readable failure reason returned by the platform (for example TikTok fail_reason such as spam_risk or file_format_check_failed).
+         */
+        reason?: string | null;
+        /**
+         * Platform publish or upload id for the failed attempt (TikTok publish_id / share_id), when available.
+         */
+        publishId?: string | null;
+        /**
+         * Platform request or log id (TikTok request_id / X-Tt-Logid) to quote in platform support tickets, when available.
+         */
+        requestId?: string | null;
         message: string | null;
     } | null;
     /**
@@ -39186,11 +39234,23 @@ export type LinkedinPostLeg = {
      */
     removedFromPlatformAt: string | null;
     /**
-     * The platform's own error for the last failed attempt (Instagram and Facebook), access tokens redacted. Cleared when the leg publishes or is retried. error.message stays the summary.
+     * The platform's own error for the last failed attempt (Instagram, Facebook and TikTok), access tokens redacted. Cleared when the leg publishes or is retried. error.message stays the summary.
      */
     platformError: {
         code: number | null;
         subcode: number | null;
+        /**
+         * Machine-readable failure reason returned by the platform (for example TikTok fail_reason such as spam_risk or file_format_check_failed).
+         */
+        reason?: string | null;
+        /**
+         * Platform publish or upload id for the failed attempt (TikTok publish_id / share_id), when available.
+         */
+        publishId?: string | null;
+        /**
+         * Platform request or log id (TikTok request_id / X-Tt-Logid) to quote in platform support tickets, when available.
+         */
+        requestId?: string | null;
         message: string | null;
     } | null;
     /**
@@ -39259,11 +39319,23 @@ export type TwitterPostLeg = {
      */
     removedFromPlatformAt: string | null;
     /**
-     * The platform's own error for the last failed attempt (Instagram and Facebook), access tokens redacted. Cleared when the leg publishes or is retried. error.message stays the summary.
+     * The platform's own error for the last failed attempt (Instagram, Facebook and TikTok), access tokens redacted. Cleared when the leg publishes or is retried. error.message stays the summary.
      */
     platformError: {
         code: number | null;
         subcode: number | null;
+        /**
+         * Machine-readable failure reason returned by the platform (for example TikTok fail_reason such as spam_risk or file_format_check_failed).
+         */
+        reason?: string | null;
+        /**
+         * Platform publish or upload id for the failed attempt (TikTok publish_id / share_id), when available.
+         */
+        publishId?: string | null;
+        /**
+         * Platform request or log id (TikTok request_id / X-Tt-Logid) to quote in platform support tickets, when available.
+         */
+        requestId?: string | null;
         message: string | null;
     } | null;
     /**
@@ -39332,11 +39404,23 @@ export type ThreadsPostLeg = {
      */
     removedFromPlatformAt: string | null;
     /**
-     * The platform's own error for the last failed attempt (Instagram and Facebook), access tokens redacted. Cleared when the leg publishes or is retried. error.message stays the summary.
+     * The platform's own error for the last failed attempt (Instagram, Facebook and TikTok), access tokens redacted. Cleared when the leg publishes or is retried. error.message stays the summary.
      */
     platformError: {
         code: number | null;
         subcode: number | null;
+        /**
+         * Machine-readable failure reason returned by the platform (for example TikTok fail_reason such as spam_risk or file_format_check_failed).
+         */
+        reason?: string | null;
+        /**
+         * Platform publish or upload id for the failed attempt (TikTok publish_id / share_id), when available.
+         */
+        publishId?: string | null;
+        /**
+         * Platform request or log id (TikTok request_id / X-Tt-Logid) to quote in platform support tickets, when available.
+         */
+        requestId?: string | null;
         message: string | null;
     } | null;
     /**
@@ -39405,11 +39489,23 @@ export type PinterestPostLeg = {
      */
     removedFromPlatformAt: string | null;
     /**
-     * The platform's own error for the last failed attempt (Instagram and Facebook), access tokens redacted. Cleared when the leg publishes or is retried. error.message stays the summary.
+     * The platform's own error for the last failed attempt (Instagram, Facebook and TikTok), access tokens redacted. Cleared when the leg publishes or is retried. error.message stays the summary.
      */
     platformError: {
         code: number | null;
         subcode: number | null;
+        /**
+         * Machine-readable failure reason returned by the platform (for example TikTok fail_reason such as spam_risk or file_format_check_failed).
+         */
+        reason?: string | null;
+        /**
+         * Platform publish or upload id for the failed attempt (TikTok publish_id / share_id), when available.
+         */
+        publishId?: string | null;
+        /**
+         * Platform request or log id (TikTok request_id / X-Tt-Logid) to quote in platform support tickets, when available.
+         */
+        requestId?: string | null;
         message: string | null;
     } | null;
     /**
@@ -39478,11 +39574,23 @@ export type RedditPostLeg = {
      */
     removedFromPlatformAt: string | null;
     /**
-     * The platform's own error for the last failed attempt (Instagram and Facebook), access tokens redacted. Cleared when the leg publishes or is retried. error.message stays the summary.
+     * The platform's own error for the last failed attempt (Instagram, Facebook and TikTok), access tokens redacted. Cleared when the leg publishes or is retried. error.message stays the summary.
      */
     platformError: {
         code: number | null;
         subcode: number | null;
+        /**
+         * Machine-readable failure reason returned by the platform (for example TikTok fail_reason such as spam_risk or file_format_check_failed).
+         */
+        reason?: string | null;
+        /**
+         * Platform publish or upload id for the failed attempt (TikTok publish_id / share_id), when available.
+         */
+        publishId?: string | null;
+        /**
+         * Platform request or log id (TikTok request_id / X-Tt-Logid) to quote in platform support tickets, when available.
+         */
+        requestId?: string | null;
         message: string | null;
     } | null;
     /**
@@ -39551,11 +39659,23 @@ export type BlueskyPostLeg = {
      */
     removedFromPlatformAt: string | null;
     /**
-     * The platform's own error for the last failed attempt (Instagram and Facebook), access tokens redacted. Cleared when the leg publishes or is retried. error.message stays the summary.
+     * The platform's own error for the last failed attempt (Instagram, Facebook and TikTok), access tokens redacted. Cleared when the leg publishes or is retried. error.message stays the summary.
      */
     platformError: {
         code: number | null;
         subcode: number | null;
+        /**
+         * Machine-readable failure reason returned by the platform (for example TikTok fail_reason such as spam_risk or file_format_check_failed).
+         */
+        reason?: string | null;
+        /**
+         * Platform publish or upload id for the failed attempt (TikTok publish_id / share_id), when available.
+         */
+        publishId?: string | null;
+        /**
+         * Platform request or log id (TikTok request_id / X-Tt-Logid) to quote in platform support tickets, when available.
+         */
+        requestId?: string | null;
         message: string | null;
     } | null;
     /**
@@ -39624,11 +39744,23 @@ export type GooglebusinessPostLeg = {
      */
     removedFromPlatformAt: string | null;
     /**
-     * The platform's own error for the last failed attempt (Instagram and Facebook), access tokens redacted. Cleared when the leg publishes or is retried. error.message stays the summary.
+     * The platform's own error for the last failed attempt (Instagram, Facebook and TikTok), access tokens redacted. Cleared when the leg publishes or is retried. error.message stays the summary.
      */
     platformError: {
         code: number | null;
         subcode: number | null;
+        /**
+         * Machine-readable failure reason returned by the platform (for example TikTok fail_reason such as spam_risk or file_format_check_failed).
+         */
+        reason?: string | null;
+        /**
+         * Platform publish or upload id for the failed attempt (TikTok publish_id / share_id), when available.
+         */
+        publishId?: string | null;
+        /**
+         * Platform request or log id (TikTok request_id / X-Tt-Logid) to quote in platform support tickets, when available.
+         */
+        requestId?: string | null;
         message: string | null;
     } | null;
     /**
@@ -39697,11 +39829,23 @@ export type TelegramPostLeg = {
      */
     removedFromPlatformAt: string | null;
     /**
-     * The platform's own error for the last failed attempt (Instagram and Facebook), access tokens redacted. Cleared when the leg publishes or is retried. error.message stays the summary.
+     * The platform's own error for the last failed attempt (Instagram, Facebook and TikTok), access tokens redacted. Cleared when the leg publishes or is retried. error.message stays the summary.
      */
     platformError: {
         code: number | null;
         subcode: number | null;
+        /**
+         * Machine-readable failure reason returned by the platform (for example TikTok fail_reason such as spam_risk or file_format_check_failed).
+         */
+        reason?: string | null;
+        /**
+         * Platform publish or upload id for the failed attempt (TikTok publish_id / share_id), when available.
+         */
+        publishId?: string | null;
+        /**
+         * Platform request or log id (TikTok request_id / X-Tt-Logid) to quote in platform support tickets, when available.
+         */
+        requestId?: string | null;
         message: string | null;
     } | null;
     /**
@@ -39770,11 +39914,23 @@ export type SnapchatPostLeg = {
      */
     removedFromPlatformAt: string | null;
     /**
-     * The platform's own error for the last failed attempt (Instagram and Facebook), access tokens redacted. Cleared when the leg publishes or is retried. error.message stays the summary.
+     * The platform's own error for the last failed attempt (Instagram, Facebook and TikTok), access tokens redacted. Cleared when the leg publishes or is retried. error.message stays the summary.
      */
     platformError: {
         code: number | null;
         subcode: number | null;
+        /**
+         * Machine-readable failure reason returned by the platform (for example TikTok fail_reason such as spam_risk or file_format_check_failed).
+         */
+        reason?: string | null;
+        /**
+         * Platform publish or upload id for the failed attempt (TikTok publish_id / share_id), when available.
+         */
+        publishId?: string | null;
+        /**
+         * Platform request or log id (TikTok request_id / X-Tt-Logid) to quote in platform support tickets, when available.
+         */
+        requestId?: string | null;
         message: string | null;
     } | null;
     /**
@@ -39843,11 +39999,23 @@ export type WhatsappPostLeg = {
      */
     removedFromPlatformAt: string | null;
     /**
-     * The platform's own error for the last failed attempt (Instagram and Facebook), access tokens redacted. Cleared when the leg publishes or is retried. error.message stays the summary.
+     * The platform's own error for the last failed attempt (Instagram, Facebook and TikTok), access tokens redacted. Cleared when the leg publishes or is retried. error.message stays the summary.
      */
     platformError: {
         code: number | null;
         subcode: number | null;
+        /**
+         * Machine-readable failure reason returned by the platform (for example TikTok fail_reason such as spam_risk or file_format_check_failed).
+         */
+        reason?: string | null;
+        /**
+         * Platform publish or upload id for the failed attempt (TikTok publish_id / share_id), when available.
+         */
+        publishId?: string | null;
+        /**
+         * Platform request or log id (TikTok request_id / X-Tt-Logid) to quote in platform support tickets, when available.
+         */
+        requestId?: string | null;
         message: string | null;
     } | null;
     /**
@@ -39916,11 +40084,23 @@ export type DiscordPostLeg = {
      */
     removedFromPlatformAt: string | null;
     /**
-     * The platform's own error for the last failed attempt (Instagram and Facebook), access tokens redacted. Cleared when the leg publishes or is retried. error.message stays the summary.
+     * The platform's own error for the last failed attempt (Instagram, Facebook and TikTok), access tokens redacted. Cleared when the leg publishes or is retried. error.message stays the summary.
      */
     platformError: {
         code: number | null;
         subcode: number | null;
+        /**
+         * Machine-readable failure reason returned by the platform (for example TikTok fail_reason such as spam_risk or file_format_check_failed).
+         */
+        reason?: string | null;
+        /**
+         * Platform publish or upload id for the failed attempt (TikTok publish_id / share_id), when available.
+         */
+        publishId?: string | null;
+        /**
+         * Platform request or log id (TikTok request_id / X-Tt-Logid) to quote in platform support tickets, when available.
+         */
+        requestId?: string | null;
         message: string | null;
     } | null;
     /**
@@ -39989,11 +40169,23 @@ export type SlackPostLeg = {
      */
     removedFromPlatformAt: string | null;
     /**
-     * The platform's own error for the last failed attempt (Instagram and Facebook), access tokens redacted. Cleared when the leg publishes or is retried. error.message stays the summary.
+     * The platform's own error for the last failed attempt (Instagram, Facebook and TikTok), access tokens redacted. Cleared when the leg publishes or is retried. error.message stays the summary.
      */
     platformError: {
         code: number | null;
         subcode: number | null;
+        /**
+         * Machine-readable failure reason returned by the platform (for example TikTok fail_reason such as spam_risk or file_format_check_failed).
+         */
+        reason?: string | null;
+        /**
+         * Platform publish or upload id for the failed attempt (TikTok publish_id / share_id), when available.
+         */
+        publishId?: string | null;
+        /**
+         * Platform request or log id (TikTok request_id / X-Tt-Logid) to quote in platform support tickets, when available.
+         */
+        requestId?: string | null;
         message: string | null;
     } | null;
     /**
@@ -163062,6 +163254,9 @@ export type ListLogsResponses = {
             username: string | null;
             statusCode: number | null;
             durationMs: number | null;
+            /**
+             * Stable machine-readable error code. On failed publishing logs, carries the platform error code or fail_reason (for example TikTok spam_risk or file_format_check_failed) when the platform returned one.
+             */
             errorCode: string | null;
             errorMessage: string | null;
             errorReason: string | null;
@@ -163209,6 +163404,9 @@ export type ListPostLogsResponses = {
             username: string | null;
             statusCode: number | null;
             durationMs: number | null;
+            /**
+             * Stable machine-readable error code. On failed publishing logs, carries the platform error code or fail_reason (for example TikTok spam_risk or file_format_check_failed) when the platform returned one.
+             */
             errorCode: string | null;
             errorMessage: string | null;
             errorReason: string | null;
