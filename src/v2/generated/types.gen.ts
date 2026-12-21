@@ -42805,6 +42805,12 @@ export type DiscoverImapSettingsErrors = {
      */
     403: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -42938,6 +42944,12 @@ export type ConnectImapMailboxErrors = {
      * Error codes: `invalid_resource_state`, `platform_api_error`, `profile_platform_conflict`, `reconnect_account_mismatch`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -43162,6 +43174,12 @@ export type DeclareEmailSendAsErrors = {
      * Error codes: `account_scope_missing`, `admin_consent_required`, `invalid_resource_state`, `mailbox_not_available`, `platform_api_error`.
      */
     412: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -43499,6 +43517,12 @@ export type AddEmailSharedMailboxErrors = {
      */
     412: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -43696,6 +43720,12 @@ export type CreateEmailSignatureErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -43789,6 +43819,12 @@ export type ImportEmailSignaturesErrors = {
      * Error codes: `account_scope_missing`, `admin_consent_required`, `invalid_resource_state`, `mailbox_not_available`, `platform_api_error`.
      */
     412: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -44057,6 +44093,12 @@ export type UpdateEmailSignatureErrors = {
      * Error codes: `account_not_found`, `platform_api_error`, `resource_not_found`.
      */
     404: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -44348,6 +44390,12 @@ export type CreateEmailDraftErrors = {
      * Error codes: `account_scope_missing`, `admin_consent_required`, `invalid_resource_state`, `mailbox_not_available`, `platform_api_error`.
      */
     412: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -44739,6 +44787,12 @@ export type UpdateEmailDraftErrors = {
      */
     412: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -44856,6 +44910,12 @@ export type SendEmailDraftErrors = {
      * Error codes: `account_scope_missing`, `admin_consent_required`, `draft_conflict`, `invalid_resource_state`, `mailbox_not_available`, `platform_api_error`.
      */
     412: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -45180,6 +45240,12 @@ export type SendEmailMessageErrors = {
      */
     412: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `idempotency_key_reused`, `platform_api_error`.
@@ -45357,6 +45423,12 @@ export type ReplyToEmailMessageErrors = {
      * Error codes: `account_scope_missing`, `admin_consent_required`, `invalid_resource_state`, `mailbox_not_available`, `platform_api_error`.
      */
     412: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -45539,7 +45611,7 @@ export type ForwardEmailMessageErrors = {
     /**
      * Payload too large: the request body is over the size limit.
      *
-     * Error codes: `attachment_too_large`.
+     * Error codes: `attachment_too_large`, `payload_too_large`.
      */
     413: _Error;
     /**
@@ -45847,6 +45919,12 @@ export type ScheduleEmailMessageErrors = {
      * Error codes: `account_scope_missing`, `admin_consent_required`, `draft_conflict`, `invalid_resource_state`, `mailbox_not_available`, `platform_api_error`.
      */
     412: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -46405,6 +46483,12 @@ export type UpdateEmailMessageErrors = {
      */
     412: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -46642,6 +46726,12 @@ export type UpdateEmailThreadErrors = {
      */
     412: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -46863,6 +46953,12 @@ export type CreateEmailLabelErrors = {
      * Error codes: `account_scope_missing`, `admin_consent_required`, `invalid_resource_state`, `mailbox_not_available`, `platform_api_error`.
      */
     412: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -47859,6 +47955,12 @@ export type UpdateConnectionSettingsErrors = {
      */
     403: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -48052,6 +48154,12 @@ export type CreateOAuthAppErrors = {
      * Error codes: `oauth_app_already_exists`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -48326,6 +48434,12 @@ export type UpdateOAuthAppErrors = {
      */
     404: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -48595,6 +48709,12 @@ export type CreateConnectionInviteErrors = {
      * Error codes: `account_not_found`, `invalid_resource_state`, `platform_api_error`, `profile_not_found`, `user_not_found`.
      */
     404: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -48939,6 +49059,12 @@ export type CreateConnectionDomainErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -49192,6 +49318,12 @@ export type UpdateConnectionDomainErrors = {
      * Error codes: `custom_hostname_taken`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -49506,6 +49638,12 @@ export type CreateConnectionOrganizationErrors = {
      */
     404: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -49765,6 +49903,12 @@ export type UpdateConnectionOrganizationErrors = {
      */
     404: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -49854,6 +49998,12 @@ export type CreateConnectionOrganizationCheckErrors = {
      * Error codes: `invalid_resource_state`, `org_grant_incomplete`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -51553,6 +51703,12 @@ export type CreateConnectionErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `ads_connection_required`, `invalid_field_value`, `platform_api_error`.
@@ -51995,6 +52151,12 @@ export type CompleteConnectionErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `invalid_field_value`, `platform_api_error`.
@@ -52100,6 +52262,12 @@ export type CreateConnectionCodeErrors = {
      * Error codes: `invalid_resource_state`, `platform_api_error`, `profile_platform_conflict`, `reconnect_account_mismatch`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -52535,6 +52703,12 @@ export type CreateAccountGroupErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `idempotency_key_reused`, `platform_api_error`.
@@ -52798,6 +52972,12 @@ export type UpdateAccountGroupErrors = {
      * Error codes: `account_group_name_conflict`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -53089,6 +53269,12 @@ export type UpdateAccountErrors = {
      * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -53681,6 +53867,12 @@ export type CreateExternalPostsSyncErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `idempotency_key_reused`, `platform_api_error`.
@@ -53775,6 +53967,12 @@ export type CreateYouTubeVideoEditErrors = {
      * Error codes: `account_disconnected`, `account_parked`, `idempotency_conflict`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -53958,6 +54156,12 @@ export type ParkAccountsErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `idempotency_key_reused`, `platform_api_error`.
@@ -54043,6 +54247,12 @@ export type UnparkAccountsErrors = {
      * Error codes: `idempotency_conflict`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -54142,6 +54352,12 @@ export type CreateAccountProfileMoveErrors = {
      * Error codes: `idempotency_conflict`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -54574,6 +54790,12 @@ export type UpdateAccountSettingsErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -54863,6 +55085,12 @@ export type CreateFunnelTrackingCheckErrors = {
      * Error codes: `account_disconnected`, `account_parked`, `custom_hostname_taken`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`, `site_already_tracked`, `store_already_tracked`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -55565,6 +55793,12 @@ export type UpdateBusinessAgentSettingsErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `platform_api_error`.
@@ -55765,6 +55999,12 @@ export type UpdateBusinessAgentBudgetErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `business_agent_conflict`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -56070,6 +56310,12 @@ export type UpdateBusinessAgentBusinessInformationErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -56370,6 +56616,12 @@ export type CreateAudienceSyncErrors = {
      * Error codes: `account_disconnected`, `account_parked`, `ambiguous_account`, `idempotency_conflict`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -56893,6 +57145,12 @@ export type UpdateMessagingProfileErrors = {
      * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -58178,6 +58436,12 @@ export type CreateAccountDestinationValidationErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -58430,6 +58694,12 @@ export type CreateAccountDestinationErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `idempotency_key_reused`, `platform_api_error`.
@@ -58533,6 +58803,12 @@ export type UpdateDefaultAccountDestinationErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `invalid_resource_state`, `platform_api_error`, `profile_platform_conflict`, `reconnect_required`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -59040,6 +59316,12 @@ export type UpdateBusinessAgentFaqErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `business_agent_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -59561,6 +59843,12 @@ export type UpdateBusinessAgentWebsiteErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `business_agent_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -60492,6 +60780,12 @@ export type UpdateBusinessAgentSkillErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `platform_api_error`.
@@ -61026,6 +61320,12 @@ export type UpdateBusinessAgentUiSkillErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `business_agent_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -61926,6 +62226,12 @@ export type UpdateBusinessAgentConnectorErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `platform_api_error`.
@@ -62452,6 +62758,12 @@ export type UpdateBusinessAgentConnectorToolErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `platform_api_error`.
@@ -62582,6 +62894,12 @@ export type CreateBusinessAgentConnectorCredentialsErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `business_agent_conflict`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -62894,6 +63212,12 @@ export type CreateBusinessAgentConnectorToolRunErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `platform_api_error`.
@@ -62993,6 +63317,12 @@ export type CreateBusinessAgentTestMessageErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `business_agent_conflict`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -63098,6 +63428,12 @@ export type CreateBusinessAgentEventErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `business_agent_conflict`, `idempotency_conflict`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -63395,6 +63731,12 @@ export type CreateBusinessAgentEvalRunErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `business_agent_conflict`, `idempotency_conflict`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -63804,6 +64146,12 @@ export type UpdateAdIdentityErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -63994,6 +64342,12 @@ export type UpdatePageInfoErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -64191,6 +64545,12 @@ export type UpdatePageImagesErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -64398,6 +64758,12 @@ export type CreateCollaborationInviteResponseErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -64504,6 +64870,12 @@ export type CreateLocationSearchErrors = {
      * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -64719,6 +65091,12 @@ export type CreateBusinessPartnerErrors = {
      * Error codes: `account_parked`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -65263,6 +65641,12 @@ export type UnblockAccountUserErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `linked_account_required`, `platform_api_error`.
@@ -65487,6 +65871,12 @@ export type BlockAccountUserErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `linked_account_required`, `platform_api_error`.
@@ -65593,6 +65983,12 @@ export type CreatePickerSessionErrors = {
      * Error codes: `account_scope_missing`, `platform_api_error`.
      */
     412: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -65935,6 +66331,12 @@ export type CreateFileFolderErrors = {
      */
     412: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `idempotency_key_reused`, `platform_api_error`.
@@ -66264,6 +66666,12 @@ export type UpdateFileErrors = {
      */
     412: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -66474,6 +66882,12 @@ export type CreateFileShareLinkErrors = {
      */
     412: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -66666,6 +67080,12 @@ export type CreateCalendarFreeBusyQueryErrors = {
      */
     412: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -66778,6 +67198,12 @@ export type CreateCalendarAvailabilityQueryErrors = {
      * Error codes: `account_scope_missing`, `admin_consent_required`, `invalid_resource_state`, `mailbox_not_available`, `platform_api_error`.
      */
     412: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -67021,6 +67447,12 @@ export type CreateCalendarEventErrors = {
      * Error codes: `account_scope_missing`, `admin_consent_required`, `invalid_resource_state`, `mailbox_not_available`, `platform_api_error`.
      */
     412: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -67329,6 +67761,12 @@ export type UpdateCalendarEventErrors = {
      */
     412: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -67542,6 +67980,12 @@ export type CreateCalendarEventRsvpErrors = {
      */
     412: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `idempotency_key_reused`, `platform_api_error`.
@@ -67743,6 +68187,12 @@ export type UpdateGoogleBusinessLocationErrors = {
      * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -67950,6 +68400,12 @@ export type CreateGoogleBusinessMediaErrors = {
      * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -68250,6 +68706,12 @@ export type UpdateGoogleBusinessServicesErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -68444,6 +68906,12 @@ export type UpdateGoogleBusinessAttributesErrors = {
      * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -68716,6 +69184,12 @@ export type UpdateGoogleBusinessFoodMenusErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -68915,6 +69389,12 @@ export type CreateGoogleBusinessPlaceActionErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -69105,6 +69585,12 @@ export type UpdateGoogleBusinessPlaceActionErrors = {
      * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -69311,6 +69797,12 @@ export type StartGoogleBusinessVerificationErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `idempotency_key_reused`, `platform_api_error`.
@@ -69417,6 +69909,12 @@ export type FetchGoogleBusinessVerificationOptionsErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -69511,6 +70009,12 @@ export type CompleteGoogleBusinessVerificationErrors = {
      * Error codes: `account_parked`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -70068,6 +70572,12 @@ export type CreateManagedBusinessErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `idempotency_key_reused`, `platform_api_error`.
@@ -70255,6 +70765,12 @@ export type UpdateManagedBusinessErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -70347,6 +70863,12 @@ export type ConfirmManagedBusinessEmailErrors = {
      * Error codes: `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -70535,6 +71057,12 @@ export type ChangeManagedBusinessContactEmailErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -70636,6 +71164,12 @@ export type AnswerManagedBusinessInfoRequestErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -70730,6 +71264,12 @@ export type LookupManagedAdsRegistryErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -70817,6 +71357,12 @@ export type CreateManagedAdsDocumentUploadErrors = {
      * Error codes: `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -71132,6 +71678,12 @@ export type OpenManagedAdAccountErrors = {
      * Error codes: `idempotency_conflict`, `invalid_resource_state`, `platform_account_limit`, `platform_api_error`, `usage_billing_required`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -71638,6 +72190,12 @@ export type UpdateAdUrlTagsErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `ads_connection_required`, `platform_api_error`.
@@ -71931,6 +72489,12 @@ export type CreateAdAccountErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -72392,6 +72956,12 @@ export type CreateAdAccountAdErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -72914,6 +73484,12 @@ export type UpdateResultsSettingsErrors = {
      */
     403: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -73155,6 +73731,12 @@ export type PutResultMetricErrors = {
      * Error codes: `account_not_found`, `platform_api_error`.
      */
     404: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -73773,6 +74355,12 @@ export type CreateAccountLeadFormErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `idempotency_key_reused`, `lead_form_creation_blocked`, `platform_api_error`, `platform_not_supported`.
@@ -74225,6 +74813,12 @@ export type CreateLeadFormTestLeadErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `idempotency_key_reused`, `platform_api_error`, `platform_not_supported`.
@@ -74581,6 +75175,12 @@ export type CreateAdAccountCreativeErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `ads_connection_required`, `idempotency_key_reused`, `instagram_business_account_unresolved`, `invalid_field_value`, `linked_account_required`, `platform_api_error`, `platform_not_supported`.
@@ -74919,6 +75519,12 @@ export type UpdateCreativeErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `linked_account_required`, `platform_api_error`, `platform_not_supported`, `query_too_large`.
@@ -75030,6 +75636,12 @@ export type ValidateAdAccountCreativeErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -75569,6 +76181,12 @@ export type CreateAdAccountReachEstimateErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `ads_connection_required`, `invalid_field_value`, `linked_account_required`, `platform_api_error`.
@@ -75711,6 +76329,12 @@ export type CreateAdAccountBidPricingEstimateErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -75877,6 +76501,12 @@ export type CreateAdAccountSupplyForecastErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -76158,6 +76788,12 @@ export type CreateAdAccountRfPredictionErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -76642,6 +77278,12 @@ export type CreateAdAccountPreviewErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -77380,6 +78022,12 @@ export type CreateTikTokSparkCodeErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -78345,6 +78993,12 @@ export type CreatePartnershipPermissionErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `idempotency_key_reused`, `instagram_business_account_unresolved`, `linked_account_required`, `platform_api_error`.
@@ -78746,6 +79400,12 @@ export type CreateCatalogErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -79225,6 +79885,12 @@ export type CreateCatalogProductErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `idempotency_key_reused`, `linked_account_required`, `platform_api_error`.
@@ -79581,6 +80247,12 @@ export type UpdateCatalogProductErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `linked_account_required`, `platform_api_error`.
@@ -79796,6 +80468,12 @@ export type CreateCatalogProductSetErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -80031,6 +80709,12 @@ export type CreateCatalogFeedErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -80504,6 +81188,12 @@ export type CreateCatalogFeedUploadErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `idempotency_key_reused`, `linked_account_required`, `platform_api_error`.
@@ -80730,6 +81420,12 @@ export type UpdateCatalogProductSetErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -81226,6 +81922,12 @@ export type CreateAdAccountVideoErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -81968,6 +82670,12 @@ export type StartManagedAdAccountPageShareErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `idempotency_key_reused`, `invalid_resource_state`, `linked_account_required`, `missing_required_field`, `platform_api_error`.
@@ -82173,6 +82881,12 @@ export type StartManagedAdAccountMerchantCenterErrors = {
      * Error codes: `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -82512,6 +83226,12 @@ export type CreateManagedAdReviewDisputeErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -82705,6 +83425,12 @@ export type CreateManagedAdAccountPagePortfolioErrors = {
      * Error codes: `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -83568,6 +84294,12 @@ export type SetAdAccountMonthlyCapErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_field_value`, `platform_api_error`.
@@ -83830,6 +84562,12 @@ export type CreateAdAccountHighDemandPeriodErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -84522,6 +85260,12 @@ export type CreateAdAccountValueRuleSetErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_field_value`, `linked_account_required`, `platform_api_error`, `platform_not_supported`, `query_too_large`.
@@ -84917,6 +85661,12 @@ export type UpdateAdAccountValueRuleSetErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -85767,6 +86517,12 @@ export type ApplyAdAccountRecommendationsErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
@@ -85886,6 +86642,12 @@ export type DismissAdAccountRecommendationsErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -86159,6 +86921,12 @@ export type CreateAdAccountBidStrategyErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
@@ -86294,6 +87062,12 @@ export type UpdateAdAccountBidStrategyErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -86541,6 +87315,12 @@ export type CreateAdAccountSharedBudgetErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -86872,6 +87652,12 @@ export type UpdateAdAccountErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -87696,6 +88482,12 @@ export type CreateAdAccountKeywordsErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
@@ -87822,6 +88614,12 @@ export type GenerateKeywordIdeasErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `ads_connection_required`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
@@ -87939,6 +88737,12 @@ export type ReadKeywordHistoricalMetricsErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -88982,6 +89786,12 @@ export type UpdateKeywordErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `ads_connection_required`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`.
@@ -89275,6 +90085,12 @@ export type UpdateAdAccountExtensionAssetsErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `ads_connection_required`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
@@ -89439,6 +90255,12 @@ export type CreateAdAccountExtensionAssetsErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -89830,6 +90652,12 @@ export type CreateAdAccountLabelErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
@@ -90089,6 +90917,12 @@ export type UpdateAdAccountLabelErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `ads_connection_required`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
@@ -90222,6 +91056,12 @@ export type DeleteAdAccountLabelAssignmentsErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `ads_connection_required`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
@@ -90352,6 +91192,12 @@ export type CreateAdAccountLabelAssignmentsErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -90615,6 +91461,12 @@ export type CreateAdAccountNegativeKeywordListErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -90971,6 +91823,12 @@ export type UpdateAdAccountNegativeKeywordListErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `ads_connection_required`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
@@ -91117,6 +91975,12 @@ export type UpdateAdAccountNegativeKeywordListKeywordsErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -91369,6 +92233,12 @@ export type CreateAdAccountUserInvitationErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -91871,6 +92741,12 @@ export type CreateAdAccountManagerLinkErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_field_value`, `platform_api_error`, `platform_not_supported`.
@@ -91995,6 +92871,12 @@ export type UpdateAdAccountManagerLinkErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -92334,6 +93216,12 @@ export type CreateAdAccountBillingSetupErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
@@ -92452,6 +93340,12 @@ export type ValidateAdAccountAdErrors = {
      * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -92599,6 +93493,12 @@ export type CreateAdAccountCreativeTestErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -92815,6 +93715,12 @@ export type CreateAdAccountBoostErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_field_value`, `linked_account_required`, `platform_api_error`, `platform_not_supported`.
@@ -92913,6 +93819,12 @@ export type ValidateAdAccountBoostErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -93035,6 +93947,12 @@ export type CreateAdAccountMessagingAdErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_field_value`, `linked_account_required`, `platform_api_error`, `platform_not_supported`.
@@ -93133,6 +94051,12 @@ export type ValidateAdAccountMessagingAdErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -93623,6 +94547,12 @@ export type ValidateAdAccountErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -94258,6 +95188,12 @@ export type AssignPageUserErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `linked_account_required`, `platform_api_error`, `platform_not_supported`.
@@ -94618,6 +95554,12 @@ export type AssignAdAccountUserErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `ads_connection_required`, `invalid_field_value`, `linked_account_required`, `platform_api_error`, `platform_not_supported`.
@@ -94969,6 +95911,12 @@ export type CreateAdAccountCampaignErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_field_value`, `linked_account_required`, `platform_api_error`, `platform_not_supported`.
@@ -95077,6 +96025,12 @@ export type ValidateAdAccountCampaignErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -95380,6 +96334,12 @@ export type CreateLeadErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `idempotency_key_reused`, `platform_api_error`.
@@ -95607,6 +96567,12 @@ export type UpdateLeadErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -97469,6 +98435,12 @@ export type QueryMetaAdsErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `ads_connection_required`, `invalid_resource_state`, `linked_account_required`, `platform_api_error`, `query_too_large`.
@@ -97580,6 +98552,12 @@ export type QueryGoogleAdsErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -97725,6 +98703,12 @@ export type QueryTikTokAdsErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `ads_connection_required`, `invalid_resource_state`, `linked_account_required`, `platform_api_error`, `query_too_large`.
@@ -97824,6 +98808,12 @@ export type CreateAdsSyncErrors = {
      * Error codes: `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -97930,6 +98920,12 @@ export type CreateAdCopyErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -98047,6 +99043,12 @@ export type CreateAdSetCopyErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `ads_connection_required`, `idempotency_key_reused`, `platform_api_error`.
@@ -98149,6 +99151,12 @@ export type CreateCampaignStatusChangeErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -98257,6 +99265,12 @@ export type CreateCampaignCopyErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -98489,6 +99503,12 @@ export type CreateAdAccountAudienceErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -98875,6 +99895,12 @@ export type UpdateAudienceErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `feature_not_available`, `invalid_field_value`, `linked_account_required`, `platform_api_error`.
@@ -98990,6 +100016,12 @@ export type ReplaceAudienceCompaniesErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -99431,6 +100463,12 @@ export type CreateTargetingPresetErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `ads_connection_required`, `feature_not_available`, `invalid_field_value`, `linked_account_required`, `platform_api_error`.
@@ -99723,6 +100761,12 @@ export type UpdateTargetingPresetErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `feature_not_available`, `invalid_field_value`, `linked_account_required`, `platform_api_error`.
@@ -99861,6 +100905,12 @@ export type RemoveAudienceUsersErrors = {
      * Error codes: `account_parked`, `ambiguous_account`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -100009,6 +101059,12 @@ export type AddAudienceUsersErrors = {
      * Error codes: `account_parked`, `ambiguous_account`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -100236,6 +101292,12 @@ export type CreateAdChangeConfirmationsErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `idempotency_key_reused`, `platform_api_error`.
@@ -100314,6 +101376,12 @@ export type CreateAdChangeDiscardsErrors = {
      * Error codes: `ads_addon_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -100583,6 +101651,12 @@ export type UpdateAdChangeErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `invalid_resource_state`, `platform_api_error`.
@@ -100780,6 +101854,12 @@ export type RestageAdChangeErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -100961,6 +102041,12 @@ export type ApproveAdChangeErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -101051,6 +102137,12 @@ export type RejectAdChangeErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -101140,6 +102232,12 @@ export type ResolveAdChangeErrors = {
      * Error codes: `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -101486,6 +102584,12 @@ export type UpdateCampaignErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `ads_connection_required`, `invalid_field_value`, `linked_account_required`, `platform_api_error`, `query_too_large`.
@@ -101825,6 +102929,12 @@ export type UpdateCampaignTargetingErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `ads_connection_required`, `linked_account_required`, `platform_api_error`.
@@ -102065,6 +103175,12 @@ export type CreateAssetGroupErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -102403,6 +103519,12 @@ export type UpdateAssetGroupErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `ads_connection_required`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
@@ -102528,6 +103650,12 @@ export type CreateAssetGroupAssetsErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
@@ -102642,6 +103770,12 @@ export type UpdateAssetGroupListingGroupFiltersErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `ads_connection_required`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
@@ -102748,6 +103882,12 @@ export type CreateAdSetErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -102870,6 +104010,12 @@ export type DeleteAdSetAssetsErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -103123,6 +104269,12 @@ export type UpdateAdSetAssetsErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `ads_connection_required`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
@@ -103269,6 +104421,12 @@ export type CreateAdSetAssetsErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -103501,6 +104659,12 @@ export type UpdateCampaignAdScheduleErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -103815,6 +104979,12 @@ export type UpdateCampaignNegativeKeywordListsErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `ads_connection_required`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
@@ -104032,6 +105202,12 @@ export type UpdateCampaignConversionGoalsErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `ads_connection_required`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
@@ -104153,6 +105329,12 @@ export type DeleteCampaignAssetsErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -104406,6 +105588,12 @@ export type UpdateCampaignAssetsErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `ads_connection_required`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
@@ -104554,6 +105742,12 @@ export type CreateCampaignAssetsErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -104822,6 +106016,12 @@ export type UpdateCampaignNegativeKeywordsErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -105345,6 +106545,12 @@ export type UpdateAdSetErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -105919,6 +107125,12 @@ export type ValidateAdSetUpdateErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `ads_connection_required`, `invalid_field_value`, `invalid_resource_state`, `linked_account_required`, `platform_api_error`, `platform_not_supported`.
@@ -106126,6 +107338,12 @@ export type UpdateAdSetAudiencesErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -106620,6 +107838,12 @@ export type UpdateAdErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `feature_not_available`, `invalid_field_value`, `linked_account_required`, `platform_api_error`.
@@ -106977,6 +108201,12 @@ export type ValidateAdUpdateErrors = {
      * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -108366,6 +109596,12 @@ export type QueryGoogleAnalyticsErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `platform_api_error`, `query_too_large`.
@@ -108518,6 +109754,12 @@ export type QuerySearchConsoleErrors = {
      * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -108799,6 +110041,12 @@ export type CreateSearchConsoleUrlInspectionErrors = {
      * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -109431,6 +110679,12 @@ export type CreateMetricReportErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `idempotency_key_reused`, `platform_api_error`.
@@ -109731,6 +110985,12 @@ export type CreatePostWindowErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -110351,6 +111611,12 @@ export type CreateAutomationTemplateErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `idempotency_key_reused`, `platform_api_error`.
@@ -110640,6 +111906,12 @@ export type UpdateAutomationTemplateErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -110745,6 +112017,12 @@ export type InstallAutomationTemplateErrors = {
      * Error codes: `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -110945,6 +112223,12 @@ export type InstallSharedAutomationTemplateErrors = {
      * Error codes: `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -111309,6 +112593,12 @@ export type UpdateAutomationControlsErrors = {
      */
     403: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -111402,6 +112692,12 @@ export type UpdateAdAccountAutomationControlsErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -111669,6 +112965,12 @@ export type UpdateAutomationSettingsErrors = {
      */
     404: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -111830,6 +113132,12 @@ export type UpdateAiProvidersErrors = {
      * Error codes: `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -112008,6 +113316,12 @@ export type UpdateAiProviderErrors = {
      * Error codes: `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -112288,6 +113602,12 @@ export type PreviewAutomationDraftErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -112393,6 +113713,12 @@ export type BacktestAutomationDraftErrors = {
      * Error codes: `ads_addon_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -112635,6 +113961,12 @@ export type CreateAutomationErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -112938,6 +114270,12 @@ export type UpdateAutomationErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -113027,6 +114365,12 @@ export type ActivateAutomationErrors = {
      * Error codes: `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -113391,6 +114735,12 @@ export type DuplicateAutomationErrors = {
      * Error codes: `idempotency_conflict`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -113779,6 +115129,12 @@ export type ApproveAutomationApprovalErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `idempotency_key_reused`, `platform_api_error`.
@@ -113875,6 +115231,12 @@ export type RejectAutomationApprovalErrors = {
      * Error codes: `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -114437,6 +115799,12 @@ export type StartAutomationRunErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `idempotency_key_reused`, `platform_api_error`.
@@ -114553,6 +115921,12 @@ export type StartAutomationManualRunErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `idempotency_key_reused`, `platform_api_error`.
@@ -114655,6 +116029,12 @@ export type CreateAutomationEnrollmentErrors = {
      * Error codes: `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -115231,6 +116611,12 @@ export type CreateBlogErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `idempotency_key_reused`, `platform_api_error`.
@@ -115540,6 +116926,12 @@ export type UpdateBlogErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -115770,6 +117162,12 @@ export type CreateBlogArticleErrors = {
      * Error codes: `account_disconnected`, `account_parked`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -116096,6 +117494,12 @@ export type CreateBlogArticleOnBlogsErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `idempotency_key_reused`, `platform_api_error`.
@@ -116412,6 +117816,12 @@ export type UpdateBlogArticleErrors = {
      * Error codes: `account_disconnected`, `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -117108,6 +118518,12 @@ export type AddDiscordMemberRoleErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -117400,6 +118816,12 @@ export type CreateDiscordRoleErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -117600,6 +119022,12 @@ export type UpdateDiscordRoleErrors = {
      * Error codes: `account_parked`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -118305,6 +119733,12 @@ export type PinDiscordMessageErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -118706,6 +120140,12 @@ export type CreateDiscordThreadErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -118833,6 +120273,12 @@ export type SendDiscordDirectMessageErrors = {
      * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -119151,6 +120597,12 @@ export type RetweetXTweetErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -119342,6 +120794,12 @@ export type BookmarkXTweetErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -119532,6 +120990,12 @@ export type FollowXuserErrors = {
      * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -119796,6 +121260,12 @@ export type StartWhatsAppSandboxSessionErrors = {
      * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -120320,6 +121790,12 @@ export type CreateWhatsAppTemplateErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `idempotency_key_reused`, `platform_api_error`.
@@ -120802,6 +122278,12 @@ export type UpdateWhatsAppTemplateErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -121083,6 +122565,12 @@ export type UpdateWhatsAppFlowsEncryptionKeyErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -121294,6 +122782,12 @@ export type CreateWhatsAppFlowErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `idempotency_conflict`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -121618,6 +123112,12 @@ export type UpdateWhatsAppFlowErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -122591,6 +124091,12 @@ export type UnblockWhatsAppUsersErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -122803,6 +124309,12 @@ export type BlockWhatsAppUsersErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -123121,6 +124633,12 @@ export type UpdateWhatsAppCommerceSettingsErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `linked_account_required`, `platform_api_error`.
@@ -123336,6 +124854,12 @@ export type LinkWhatsAppCatalogErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -123885,6 +125409,12 @@ export type UpdateWhatsAppConversationalAutomationErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -124393,6 +125923,12 @@ export type UpdateWhatsAppCallingErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `feature_not_available`, `invalid_field_value`, `platform_api_error`.
@@ -124542,6 +126078,12 @@ export type EnableWhatsAppCallingErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `feature_not_available`, `invalid_field_value`, `platform_api_error`.
@@ -124681,6 +126223,12 @@ export type StartWhatsAppCallerIdVerificationErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -124774,6 +126322,12 @@ export type VerifyWhatsAppCallerIdErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -124871,6 +126425,12 @@ export type RegisterWhatsAppNumberErrors = {
      * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -124979,6 +126539,12 @@ export type RequestWhatsAppVerificationCodeErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `invalid_field_value`, `invalid_resource_state`, `platform_api_error`.
@@ -125085,6 +126651,12 @@ export type VerifyWhatsAppVerificationCodeErrors = {
      * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -125395,6 +126967,12 @@ export type CreateWhatsAppGroupErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -125721,6 +127299,12 @@ export type UpdateWhatsAppGroupErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -125939,6 +127523,12 @@ export type RejectWhatsAppGroupJoinRequestsErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -126144,6 +127734,12 @@ export type ApproveWhatsAppGroupJoinRequestsErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -126246,6 +127842,12 @@ export type RemoveWhatsAppGroupParticipantsErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -126347,6 +127949,12 @@ export type AddWhatsAppGroupParticipantsErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -126574,6 +128182,12 @@ export type PurchasePhoneNumberErrors = {
      * Error codes: `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`, `profile_platform_conflict`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -127317,6 +128931,12 @@ export type CreatePhoneNumberPortInErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`.
@@ -127724,6 +129344,12 @@ export type CheckPhoneNumberPortabilityErrors = {
      * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -128164,6 +129790,12 @@ export type CreateSipTrunkErrors = {
      * Error codes: `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -128633,6 +130265,12 @@ export type CreateStockWatchErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -129005,6 +130643,12 @@ export type RespondToPhoneNumberRemediationErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `kyc_document_rejected`, `platform_api_error`.
@@ -129120,6 +130764,12 @@ export type ReusePhoneNumberSmsRegistrationErrors = {
      * Error codes: `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -129361,6 +131011,12 @@ export type CreateBrandedCallingBusinessErrors = {
      * Error codes: `idempotency_conflict`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -129736,6 +131392,12 @@ export type CheckBrandedCallingIdentityErrors = {
      */
     404: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -129951,6 +131613,12 @@ export type CreateBrandedCallingIdentityErrors = {
      * Error codes: `idempotency_conflict`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -130267,6 +131935,12 @@ export type UpdateBrandedCallingIdentityErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `invalid_field_value`, `platform_api_error`.
@@ -130452,6 +132126,12 @@ export type VerifyBrandedCallingEmailErrors = {
      * Error codes: `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -130735,6 +132415,12 @@ export type AddBrandedCallingIdentityNumbersErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `feature_not_available`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`.
@@ -130913,6 +132599,12 @@ export type CreateBrandedCallingLinkErrors = {
      * Error codes: `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -131159,6 +132851,12 @@ export type CheckPhoneNumberKycAddressErrors = {
      * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -131445,6 +133143,12 @@ export type ReviewPhoneNumberKycErrors = {
      */
     403: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -131643,6 +133347,12 @@ export type SubmitPhoneNumberKycErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `idempotency_key_reused`, `invalid_resource_state`, `kyc_document_rejected`, `platform_api_error`, `usage_billing_required`.
@@ -131768,6 +133478,12 @@ export type CreatePhoneNumberKycLinkErrors = {
      * Error codes: `invalid_resource_state`, `platform_api_error`, `user_not_found`.
      */
     404: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -132044,6 +133760,12 @@ export type UpdatePhoneNumberErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `invalid_field_value`, `platform_api_error`.
@@ -132139,6 +133861,12 @@ export type RequestPhoneNumberWhatsAppCodeErrors = {
      * Error codes: `invalid_resource_state`, `number_not_whatsapp_eligible`, `platform_api_error`, `whatsapp_number_already_connected`, `whatsapp_number_in_use`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -132746,6 +134474,12 @@ export type EnablePhoneNumberVoiceErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `invalid_field_value`, `invalid_resource_state`, `platform_api_error`.
@@ -133081,6 +134815,12 @@ export type CreateRcsAgentErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `idempotency_key_reused`, `platform_api_error`, `usage_billing_required`.
@@ -133390,6 +135130,12 @@ export type UpdateRcsAgentErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -133498,6 +135244,12 @@ export type RequestRcsAgentLaunchErrors = {
      * Error codes: `invalid_resource_state`, `platform_api_error`, `profile_platform_conflict`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -133666,6 +135418,12 @@ export type AddRcsTestDeviceErrors = {
      * Error codes: `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -133841,6 +135599,12 @@ export type CheckRcsCapabilitiesErrors = {
      * Error codes: `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -134187,6 +135951,12 @@ export type CreateSmsSenderIdErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `invalid_field_value`, `platform_api_error`.
@@ -134365,6 +136135,12 @@ export type RequestSmsSenderIdLimitErrors = {
      * Error codes: `platform_api_error`, `sender_id_raise_pending`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -134694,6 +136470,12 @@ export type CreateSmsRegistrationErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `idempotency_key_reused`, `invalid_field_value`, `platform_api_error`.
@@ -134816,6 +136598,12 @@ export type CheckSmsRegistrationErrors = {
      */
     403: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -134894,6 +136682,12 @@ export type CreateSmsRegistrationLinkErrors = {
      * Error codes: `account_not_found`, `platform_api_error`, `user_not_found`.
      */
     404: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -135247,6 +137041,12 @@ export type AppealSmsRegistrationErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -135343,6 +137143,12 @@ export type RespondToSmsRegistrationReviewErrors = {
      * Error codes: `invalid_field_value`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -135513,6 +137319,12 @@ export type VerifySmsRegistrationCodeErrors = {
      * Error codes: `account_not_found`, `platform_api_error`.
      */
     404: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -135700,6 +137512,12 @@ export type OrderImessageSenderErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `idempotency_key_reused`, `platform_api_error`, `usage_billing_required`.
@@ -135805,6 +137623,12 @@ export type RegisterImessageSenderErrors = {
      * Error codes: `billing_setup_incomplete`, `idempotency_conflict`, `imessage_sender_conflict`, `invalid_resource_state`, `platform_api_error`, `profile_platform_conflict`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -136075,6 +137899,12 @@ export type UpdateImessageSenderErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -136165,6 +137995,12 @@ export type CreateImessageOptInLinkErrors = {
      * Error codes: `invalid_field_value`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -136430,6 +138266,12 @@ export type CreateImessageGroupErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -136632,6 +138474,12 @@ export type UpdateImessageGroupErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -136730,6 +138578,12 @@ export type AddImessageGroupParticipantErrors = {
      * Error codes: `account_parked`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -137013,6 +138867,12 @@ export type AddImessageSandboxContactErrors = {
      * Error codes: `invalid_field_value`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -137592,6 +139452,12 @@ export type CreateCommentErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `idempotency_key_reused`, `platform_api_error`.
@@ -137711,6 +139577,12 @@ export type CreateCommentReplyErrors = {
      * Error codes: `account_parked`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -137840,6 +139712,12 @@ export type CreateCommentPrivateReplyErrors = {
      * Error codes: `account_parked`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -138099,6 +139977,12 @@ export type UpdateCommentErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -138309,6 +140193,12 @@ export type LikePostErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -138511,6 +140401,12 @@ export type SyncMentionsErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `idempotency_key_reused`, `platform_api_error`.
@@ -138606,6 +140502,12 @@ export type CreateMentionReplyErrors = {
      * Error codes: `account_parked`, `idempotency_conflict`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -138717,6 +140619,12 @@ export type CreateMediaMentionReplyErrors = {
      * Error codes: `account_parked`, `idempotency_conflict`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -139159,6 +141067,12 @@ export type CreateReviewReplyErrors = {
      * Error codes: `account_parked`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -139678,6 +141592,12 @@ export type CreateProductErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `idempotency_key_reused`, `platform_api_error`.
@@ -139786,6 +141706,12 @@ export type CreateProductOperationErrors = {
      * Error codes: `account_disconnected`, `account_parked`, `idempotency_conflict`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -139982,6 +141908,12 @@ export type UpdateProductErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -140080,6 +142012,12 @@ export type DuplicateProductErrors = {
      * Error codes: `account_disconnected`, `account_parked`, `idempotency_conflict`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -140181,6 +142119,12 @@ export type DeleteVariantsErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -140280,6 +142224,12 @@ export type UpdateVariantPricesErrors = {
      * Error codes: `account_disconnected`, `account_parked`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -140387,6 +142337,12 @@ export type CreateVariantsErrors = {
      * Error codes: `account_disconnected`, `account_parked`, `idempotency_conflict`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -140595,6 +142551,12 @@ export type ChangeProductInventoryErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `idempotency_key_reused`, `platform_api_error`.
@@ -140696,6 +142658,12 @@ export type DeleteProductOptionsErrors = {
      * Error codes: `account_disconnected`, `account_parked`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -140801,6 +142769,12 @@ export type CreateProductOptionsErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `idempotency_key_reused`, `platform_api_error`.
@@ -140900,6 +142874,12 @@ export type RemoveProductImagesErrors = {
      * Error codes: `account_disconnected`, `account_parked`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -141001,6 +142981,12 @@ export type AddProductImagesErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `idempotency_key_reused`, `platform_api_error`.
@@ -141100,6 +143086,12 @@ export type ReorderProductImagesErrors = {
      * Error codes: `account_disconnected`, `account_parked`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -141202,6 +143194,12 @@ export type DeleteProductMetafieldsErrors = {
      * Error codes: `account_disconnected`, `account_parked`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -141398,6 +143396,12 @@ export type SetProductMetafieldsErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -141494,6 +143498,12 @@ export type ChangeProductChannelsErrors = {
      * Error codes: `account_disconnected`, `account_parked`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -141717,6 +143727,12 @@ export type CreateCollectionErrors = {
      * Error codes: `account_disconnected`, `account_parked`, `idempotency_conflict`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -142022,6 +144038,12 @@ export type UpdateCollectionErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -142120,6 +144142,12 @@ export type ChangeCollectionProductsErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `idempotency_key_reused`, `platform_api_error`.
@@ -142216,6 +144244,12 @@ export type ReorderCollectionProductsErrors = {
      * Error codes: `account_disconnected`, `account_parked`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -142315,6 +144349,12 @@ export type DeleteCollectionMetafieldsErrors = {
      * Error codes: `account_disconnected`, `account_parked`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -142511,6 +144551,12 @@ export type SetCollectionMetafieldsErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -142607,6 +144653,12 @@ export type ChangeCollectionChannelsErrors = {
      * Error codes: `account_disconnected`, `account_parked`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -142822,6 +144874,12 @@ export type CreateStorePageErrors = {
      * Error codes: `account_disconnected`, `account_parked`, `idempotency_conflict`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -143119,6 +145177,12 @@ export type UpdateStorePageErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -143342,6 +145406,12 @@ export type CreateStoreDiscountErrors = {
      * Error codes: `account_disconnected`, `account_parked`, `idempotency_conflict`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -143646,6 +145716,12 @@ export type UpdateStoreDiscountErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -143739,6 +145815,12 @@ export type SetStoreDiscountStateErrors = {
      * Error codes: `account_disconnected`, `account_parked`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -143836,6 +145918,12 @@ export type AddStoreDiscountCodesErrors = {
      * Error codes: `account_disconnected`, `account_parked`, `idempotency_conflict`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -144041,6 +146129,12 @@ export type CreateStoreMenuErrors = {
      * Error codes: `account_disconnected`, `account_parked`, `idempotency_conflict`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -144340,6 +146434,12 @@ export type ReplaceStoreMenuErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -144550,6 +146650,12 @@ export type CreateStoreRedirectErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `idempotency_key_reused`, `platform_api_error`.
@@ -144751,6 +146857,12 @@ export type UpdateStoreRedirectErrors = {
      * Error codes: `account_disconnected`, `account_parked`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -145059,6 +147171,12 @@ export type CreateStoreMetaobjectErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `idempotency_key_reused`, `platform_api_error`.
@@ -145356,6 +147474,12 @@ export type UpdateStoreMetaobjectErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -145636,6 +147760,12 @@ export type DeleteStorePriceListPricesErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -145736,6 +147866,12 @@ export type SetStorePriceListPricesErrors = {
      * Error codes: `account_disconnected`, `account_parked`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -145958,6 +148094,12 @@ export type UpsertStoreMarketingActivityErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -146064,6 +148206,12 @@ export type AddStoreMarketingEngagementErrors = {
      * Error codes: `account_disconnected`, `account_parked`, `idempotency_conflict`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -146260,6 +148408,12 @@ export type CreateStoreCatalogSyncErrors = {
      * Error codes: `account_disconnected`, `account_parked`, `ads_connection_required`, `ambiguous_account`, `catalog_sync_conflict`, `idempotency_conflict`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -146862,6 +149016,12 @@ export type UpdateStoreOrderErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -146969,6 +149129,12 @@ export type ValidateStoreOrderRefundErrors = {
      * Error codes: `account_disconnected`, `account_parked`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -147082,6 +149248,12 @@ export type CreateStoreOrderRefundErrors = {
      * Error codes: `account_disconnected`, `account_parked`, `idempotency_conflict`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -147200,6 +149372,12 @@ export type ValidateStoreOrderEditErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -147313,6 +149491,12 @@ export type EditStoreOrderErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `idempotency_key_reused`, `platform_api_error`.
@@ -147413,6 +149597,12 @@ export type CancelStoreOrderErrors = {
      * Error codes: `account_disconnected`, `account_parked`, `idempotency_conflict`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -147751,6 +149941,12 @@ export type CreateStoreDraftOrderErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `idempotency_key_reused`, `platform_api_error`.
@@ -147947,6 +150143,12 @@ export type SendStoreDraftOrderInvoiceErrors = {
      * Error codes: `account_disconnected`, `account_parked`, `idempotency_conflict`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -148185,6 +150387,12 @@ export type CreateContactErrors = {
      * Error codes: `contact_identifier_taken`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -148446,6 +150654,12 @@ export type CreateContactFieldErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `idempotency_key_reused`, `platform_api_error`.
@@ -148634,6 +150848,12 @@ export type UpdateContactFieldErrors = {
      */
     404: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -148733,6 +150953,12 @@ export type CreateContactImportErrors = {
      * Error codes: `idempotency_conflict`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -149017,6 +151243,12 @@ export type CreateContactOptOutErrors = {
      * Error codes: `account_not_found`, `conversation_not_found`, `invalid_resource_state`, `platform_api_error`.
      */
     404: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -149368,6 +151600,12 @@ export type UpdateContactErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -149697,6 +151935,12 @@ export type CreateBroadcastErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `idempotency_key_reused`, `platform_api_error`.
@@ -150000,6 +152244,12 @@ export type UpdateBroadcastErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -150086,6 +152336,12 @@ export type ScheduleBroadcastErrors = {
      * Error codes: `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -150470,6 +152726,12 @@ export type AddBroadcastRecipientsErrors = {
      */
     404: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -150561,6 +152823,12 @@ export type CreateBroadcastRecipientImportErrors = {
      * Error codes: `idempotency_conflict`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -150790,6 +153058,12 @@ export type CreateCallErrors = {
      * Error codes: `account_parked`, `idempotency_conflict`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -151093,6 +153367,12 @@ export type DialFromBrowserSessionErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `idempotency_key_reused`, `invalid_field_value`, `platform_api_error`.
@@ -151192,6 +153472,12 @@ export type CreateInboundBrowserSessionErrors = {
      * Error codes: `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -151396,6 +153682,12 @@ export type CreateCallPermissionRequestErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `feature_not_available`, `idempotency_key_reused`, `invalid_field_value`, `platform_api_error`.
@@ -151501,9 +153793,15 @@ export type CreateWhatsAppCallErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_disconnected`, `account_parked`, `ads_connection_required`, `idempotency_conflict`, `invalid_field_value`, `platform_api_error`.
+     * Error codes: `account_disconnected`, `account_parked`, `ads_connection_required`, `idempotency_conflict`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -151969,6 +154267,12 @@ export type TransferCallErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `invalid_field_value`, `platform_api_error`.
@@ -152285,6 +154589,12 @@ export type CreateCrmContactErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `crm_validation_failed`, `idempotency_key_reused`, `platform_api_error`.
@@ -152494,6 +154804,12 @@ export type UpdateCrmContactErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `crm_validation_failed`, `platform_api_error`.
@@ -152600,6 +154916,12 @@ export type CreateCrmActivityErrors = {
      * Error codes: `account_disconnected`, `account_parked`, `idempotency_conflict`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -152931,6 +155253,12 @@ export type UpdateCrmDealErrors = {
      * Error codes: `account_disconnected`, `account_parked`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -153413,6 +155741,12 @@ export type PurgeConversationsErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `idempotency_key_reused`, `platform_api_error`.
@@ -153714,6 +156048,12 @@ export type UpdateConversationErrors = {
      * Error codes: `account_scope_missing`, `admin_consent_required`, `invalid_resource_state`, `mailbox_not_available`, `platform_api_error`.
      */
     412: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -154263,6 +156603,12 @@ export type CreateThreadControlChangeErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -154485,6 +156831,12 @@ export type UpdateMessageErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -154695,6 +157047,12 @@ export type CreateMessageReactionErrors = {
      * Error codes: `account_parked`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -155001,6 +157359,12 @@ export type CreateConversationLabelErrors = {
      * Error codes: `account_parked`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -155320,6 +157684,12 @@ export type CreateAccountConversationLabelErrors = {
      * Error codes: `account_parked`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -155902,6 +158272,12 @@ export type SendMessageErrors = {
      */
     412: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `ad_account_payment_required`, `ads_connection_required`, `attachment_fetch_failed`, `dm_not_allowed`, `idempotency_key_reused`, `invalid_field_value`, `platform_api_error`.
@@ -156205,6 +158581,12 @@ export type CreateCreatorCampaignErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `idempotency_key_reused`, `platform_api_error`.
@@ -156477,6 +158859,12 @@ export type UpdateCreatorCampaignErrors = {
      * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -156856,6 +159244,12 @@ export type RaiseCreatorCampaignBudgetErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `idempotency_key_reused`, `platform_api_error`.
@@ -157053,6 +159447,12 @@ export type CreateCreatorCampaignAdjustmentErrors = {
      * Error codes: `idempotency_conflict`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -157253,6 +159653,12 @@ export type InviteCreatorCampaignParticipantErrors = {
      * Error codes: `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -157989,6 +160395,12 @@ export type MoveCreatorCampaignParticipantErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -158081,6 +160493,12 @@ export type SettleCreatorCampaignParticipantErrors = {
      * Error codes: `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -158478,6 +160896,12 @@ export type RejectCreatorCampaignSubmissionErrors = {
      * Error codes: `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -158950,6 +161374,12 @@ export type RejectCreatorCampaignDraftErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -159041,6 +161471,12 @@ export type RequestCreatorCampaignDraftRevisionErrors = {
      * Error codes: `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -159412,6 +161848,12 @@ export type DeclineCreatorCampaignSampleErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -159505,6 +161947,12 @@ export type ShipCreatorCampaignSampleErrors = {
      * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -160031,6 +162479,12 @@ export type LaunchCreatorCampaignAdsErrors = {
      * Error codes: `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -160691,6 +163145,12 @@ export type CreatePayoutBatchErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `idempotency_key_reused`, `platform_api_error`.
@@ -160790,6 +163250,12 @@ export type PreviewPayoutBatchErrors = {
      * Error codes: `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -161349,6 +163815,12 @@ export type CreateBalanceTopUpErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `idempotency_key_reused`, `platform_api_error`.
@@ -161627,6 +164099,12 @@ export type CreateBalanceHostedTopUpErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `idempotency_conflict`, `platform_api_error`.
@@ -161717,6 +164195,12 @@ export type PreviewBalanceTopUpErrors = {
      * Error codes: `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -162349,6 +164833,12 @@ export type UpdateBalanceAutoRechargeErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `idempotency_key_reused`, `platform_api_error`.
@@ -162437,6 +164927,12 @@ export type CreateCreatorPortalLinkRecoveryErrors = {
      * Error codes: `idempotency_conflict`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -162620,6 +165116,12 @@ export type JoinCreatorCampaignErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `idempotency_key_reused`, `platform_api_error`.
@@ -162717,6 +165219,12 @@ export type StartCreatorPortalConnectionErrors = {
      * Error codes: `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -162907,6 +165415,12 @@ export type CreateCreatorPortalSubmissionErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `idempotency_key_reused`, `platform_api_error`.
@@ -163004,6 +165518,12 @@ export type UpdateCreatorPortalSubmissionErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -163095,6 +165615,12 @@ export type CreateCreatorPortalDraftUploadErrors = {
      * Error codes: `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -163191,6 +165717,12 @@ export type CreateCreatorPortalDraftErrors = {
      * Error codes: `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -163302,6 +165834,12 @@ export type CreateCreatorPortalSampleErrors = {
      * Error codes: `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -163504,6 +166042,12 @@ export type CreateCreatorPortalPayoutOnboardingErrors = {
      * Error codes: `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -163872,6 +166416,12 @@ export type CreateWebhookErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `idempotency_key_reused`, `platform_api_error`.
@@ -164142,6 +166692,12 @@ export type UpdateWebhookErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -164304,6 +166860,12 @@ export type CreateWebhookTestErrors = {
      * Error codes: `platform_api_error`, `user_not_found`, `webhook_not_found`.
      */
     404: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -165648,6 +168210,12 @@ export type CreateLogExportErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `idempotency_key_reused`, `platform_api_error`, `query_too_large`.
@@ -166218,6 +168786,12 @@ export type ChangeTeamMemberRoleErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -166418,6 +168992,12 @@ export type CreateTeamInvitationsErrors = {
      * Error codes: `idempotency_conflict`, `invalid_resource_state`, `personal_workspace`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -166924,6 +169504,12 @@ export type ApproveTeamJoinRequestErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `idempotency_key_reused`, `platform_api_error`.
@@ -167188,6 +169774,12 @@ export type UpdateContentRetentionErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -167392,6 +169984,12 @@ export type CreateApiKeyErrors = {
      * Error codes: `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -168195,6 +170793,12 @@ export type UpdateBillingErrors = {
      */
     404: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -168467,6 +171071,12 @@ export type UpdatePaymentMethodErrors = {
      * Error codes: `idempotency_conflict`, `invalid_resource_state`, `plan_managed_manually`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -168808,6 +171418,12 @@ export type UpdateBillingEmailErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -168981,6 +171597,12 @@ export type SwitchBillingToUsageErrors = {
      * Error codes: `client_outdated`, `idempotency_conflict`, `invalid_resource_state`, `plan_managed_manually`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -169358,6 +171980,12 @@ export type CreatePaymentMethodSetupLinkErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `idempotency_key_reused`, `platform_api_error`.
@@ -169632,6 +172260,12 @@ export type UpdateBillingDetailsErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `idempotency_key_reused`, `platform_api_error`.
@@ -169805,6 +172439,12 @@ export type CreateFeedbackErrors = {
      * Error codes: `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -170156,6 +172796,12 @@ export type CreateSupportRunErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `idempotency_key_reused`, `platform_api_error`, `usage_billing_required`.
@@ -170334,6 +172980,12 @@ export type CreateVerificationErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `attachment_fetch_failed`, `idempotency_key_reused`, `invalid_resource_state`, `linked_account_required`, `platform_api_error`, `template_pending`, `template_rejected`.
@@ -170505,6 +173157,12 @@ export type CreateVerificationCheckErrors = {
      * Error codes: `platform_api_error`, `verification_not_found`.
      */
     404: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -170688,6 +173346,12 @@ export type CreateWorkspaceErrors = {
      * Error codes: `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -170976,6 +173640,12 @@ export type UpdateWorkspaceErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -171148,6 +173818,12 @@ export type UpdateWorkspaceInboxSyncErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -171319,6 +173995,12 @@ export type UpdateWorkspaceAdChangeApprovalErrors = {
      * Error codes: `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -171613,6 +174295,12 @@ export type CreatePostErrors = {
      */
     412: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `account_restricted`, `idempotency_key_reused`, `platform_api_error`.
@@ -171786,6 +174474,12 @@ export type ValidatePostErrors = {
      * Error codes: `account_scope_missing`, `admin_consent_required`, `invalid_resource_state`, `mailbox_not_available`, `platform_api_error`.
      */
     412: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -172115,6 +174809,12 @@ export type UpdatePostErrors = {
      */
     412: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `invalid_resource_state`, `platform_api_error`.
@@ -172330,6 +175030,12 @@ export type CreatePostEditErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `idempotency_key_reused`, `platform_api_error`.
@@ -172518,6 +175224,12 @@ export type CreatePostPinErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -172606,6 +175318,12 @@ export type UpdatePostCommentSettingsErrors = {
      * Error codes: `account_parked`, `ambiguous_account`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -172785,6 +175503,12 @@ export type CreatePostReviewErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -172878,6 +175602,12 @@ export type CreatePostRetryErrors = {
      * Error codes: `account_parked`, `duplicate_content`, `invalid_resource_state`, `platform_api_error`, `workspace_deletion_scheduled`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -172975,6 +175705,12 @@ export type CreatePostPlatformDeletionErrors = {
      * Error codes: `ambiguous_account`, `idempotency_conflict`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -173168,6 +175904,12 @@ export type UpdatePostRecyclingErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `invalid_resource_state`, `platform_api_error`.
@@ -173339,6 +176081,12 @@ export type ValidatePostJobErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `idempotency_key_reused`, `platform_api_error`.
@@ -173437,6 +176185,12 @@ export type CreatePostJobErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `idempotency_key_reused`, `platform_api_error`.
@@ -173521,6 +176275,12 @@ export type ValidateMediaErrors = {
      * Error codes: `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -173961,6 +176721,12 @@ export type CreateMediaPreparationErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `idempotency_key_reused`, `platform_api_error`.
@@ -174161,6 +176927,12 @@ export type CreateProfileErrors = {
      * Error codes: `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`, `profile_external_id_conflict`, `profile_name_conflict`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -174443,6 +177215,12 @@ export type UpdateProfileErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -174620,6 +177398,12 @@ export type CreateProfileWorkspaceMoveErrors = {
      * Error codes: `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -174921,6 +177705,12 @@ export type CreateQueueErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `idempotency_key_reused`, `platform_api_error`.
@@ -175203,6 +177993,12 @@ export type UpdateQueueErrors = {
      * Error codes: `platform_api_error`, `queue_name_conflict`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -176219,6 +179015,12 @@ export type UpdateTrackingEventErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -176414,6 +179216,12 @@ export type CreateTrackingAgenticOrderErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -176728,6 +179536,12 @@ export type CreateForwardingRuleErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `feature_not_available`, `platform_api_error`.
@@ -177024,6 +179838,12 @@ export type UpdateForwardingRuleErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `feature_not_available`, `platform_api_error`.
@@ -177244,6 +180064,12 @@ export type CreateTrackingSiteErrors = {
      * Error codes: `account_parked`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`, `site_already_tracked`, `store_already_tracked`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -177536,6 +180362,12 @@ export type UpdateTrackingSiteErrors = {
      * Error codes: `custom_hostname_taken`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -177905,6 +180737,12 @@ export type CreateTrackingSiteCheckErrors = {
      */
     404: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
      * Error codes: `platform_api_error`, `rate_limited`.
@@ -177998,6 +180836,12 @@ export type CreateTrackingSiteTagManagerInstallErrors = {
      * Error codes: `account_parked`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`, `store_already_tracked`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -178201,6 +181045,12 @@ export type CreateTrackingSiteInstallEmailErrors = {
      * Error codes: `idempotency_conflict`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -178586,6 +181436,12 @@ export type CreateTrackingAdAccountLinkErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `feature_not_available`, `idempotency_key_reused`, `platform_api_error`.
@@ -178899,6 +181755,12 @@ export type CreateTrackingLinkErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `idempotency_key_reused`, `platform_api_error`.
@@ -179168,6 +182030,12 @@ export type UpdateTrackingLinkErrors = {
      * Error codes: `platform_api_error`, `tracking_link_not_found`.
      */
     404: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -180004,6 +182872,12 @@ export type CreateConversionAdjustmentsErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `platform_api_error`.
@@ -180305,6 +183179,12 @@ export type CreateTrackingDestinationErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -180771,6 +183651,12 @@ export type UpdateTrackingDestinationErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `ads_connection_required`, `invalid_field_value`, `platform_api_error`.
@@ -180921,6 +183807,12 @@ export type UnlinkTrackingDestinationCampaignsErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -181169,6 +184061,12 @@ export type LinkTrackingDestinationCampaignsErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -182218,6 +185116,12 @@ export type CreateConversionAuditErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `idempotency_key_reused`, `platform_api_error`.
@@ -182454,6 +185358,12 @@ export type CreateConversionAuditMonitorErrors = {
      * Error codes: `insufficient_permissions`, `platform_api_error`, `usage_limit_reached`.
      */
     403: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -182817,6 +185727,12 @@ export type CreateTrackingConversionActionErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `ads_connection_required`, `invalid_field_value`, `platform_api_error`, `platform_not_supported`.
@@ -183102,6 +186018,12 @@ export type UpdateTrackingConversionActionErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -183410,6 +186332,12 @@ export type UpdateTrackingGoalsErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `ads_connection_required`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
@@ -183691,6 +186619,12 @@ export type CreateTrackingCustomGoalErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `ads_connection_required`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
@@ -183945,6 +186879,12 @@ export type UpdateTrackingCustomGoalErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -184217,6 +187157,12 @@ export type CreateTrackingCustomConversionErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -184592,6 +187538,12 @@ export type UpdateTrackingCustomConversionErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `ads_connection_required`, `invalid_field_value`, `platform_api_error`, `platform_not_supported`.
@@ -184925,6 +187877,12 @@ export type CreateTrackingTagErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -185293,6 +188251,12 @@ export type UpdateTrackingTagErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -185761,6 +188725,12 @@ export type CreateTrackingTagEventErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `ads_connection_required`, `invalid_field_value`, `platform_api_error`, `platform_not_supported`.
@@ -186040,6 +189010,12 @@ export type UpdateTrackingTagEventErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -186774,6 +189750,12 @@ export type AssignTrackingTagUserErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `ads_connection_required`, `invalid_field_value`, `platform_api_error`, `platform_not_supported`.
@@ -187009,6 +189991,12 @@ export type ShareTrackingTagErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -187249,6 +190237,12 @@ export type InstallTrackingTagErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
