@@ -42115,6 +42115,10 @@ export type TrackingAdAccount = {
             amount: number | null;
         };
     }>;
+    /**
+     * With scope=otherProfiles: the profile the ad account is connected on.
+     */
+    profileId?: string;
 };
 
 export type TrackingAdAccountLink = {
@@ -177010,6 +177014,10 @@ export type ListTrackingAdAccountsData = {
          * The profile whose sites send the conversions.
          */
         profileId: string;
+        /**
+         * Where the ad accounts are connected: profile (the default) is `profileId` itself; otherProfiles is the other profiles of its workspace that you can see, each ad account with its `profileId`.
+         */
+        scope?: 'profile' | 'otherProfiles';
     };
     url: '/tracking/ad-accounts';
 };
