@@ -9758,7 +9758,11 @@ export const addOrgConnectionMailbox = <ThrowOnError extends boolean = false>(op
  * List conversations
  * Fetch conversations (DMs) from all connected messaging accounts in a single API call. Supports filtering by profile and platform. Results are aggregated and deduplicated.
  *
- * Supported platforms: Facebook, Instagram, X, Bluesky, Reddit, Telegram, WhatsApp, iMessage, SMS, LINE and WeChat.
+ * Supported platforms: Facebook, Instagram, X, Bluesky, Reddit, Telegram (connected channels and groups only), WhatsApp, iMessage, SMS, LINE and WeChat.
+ *
+ * ### Telegram limitation
+ *
+ * Telegram uses Zernio's shared bot (`@LateScheduleBot`) and connects channels or groups only. Only messages in connected channels and groups appear in the inbox; private 1:1 DMs to the bot are not stored, and custom bots are not supported.
  *
  * ### X limitation
  *

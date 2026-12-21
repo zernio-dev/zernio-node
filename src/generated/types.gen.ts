@@ -31464,7 +31464,7 @@ export type owner = 'app' | 'ai_agent' | 'other';
 export type previousOwner = 'app' | 'ai_agent' | 'other';
 
 /**
- * Fired once when a new conversation begins, in either direction: the first time an account and a contact exchange a message on any DM platform (Instagram, Messenger/Facebook, Telegram, WhatsApp, X, Reddit, Bluesky, SMS, TikTok). One subscription covers every DM platform.
+ * Fired once when a new conversation begins, in either direction: the first time an account and a contact exchange a message on any DM platform (Instagram, Messenger/Facebook, Telegram connected channels and groups, WhatsApp, X, Reddit, Bluesky, SMS, TikTok). One subscription covers every DM platform.
  *
  * **Ad attribution**: `conversation.metadata` (the referral as Meta sent it) and `conversation.adAttribution` (the ad, campaign and ad set from your synced ads) are filled only when the message that created the conversation carried Meta's referral.
  *
