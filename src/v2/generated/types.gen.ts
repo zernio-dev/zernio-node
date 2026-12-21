@@ -9582,7 +9582,7 @@ export type ManagedBusiness = {
         answeredAt: string | null;
     } | null;
     /**
-     * The Zernio fee on media spend, in basis points (500 = 5%).
+     * The Zernio fee on media spend, in basis points. Current managed ad spend has no platform fee.
      */
     feeBps: number;
     feeAcceptedAt: string;
@@ -9738,7 +9738,7 @@ export type OpenedManagedAdAccount = {
         currency: string;
         timeZone: string;
         /**
-         * The Zernio fee on media spend, in basis points (500 = 5%).
+         * The Zernio fee on media spend, in basis points. Current managed ad spend has no platform fee.
          */
         feeBps: number;
         createdAt: string;
@@ -9818,7 +9818,7 @@ export type OpenedManagedAdAccount = {
         currency: string;
         timeZone: string;
         /**
-         * The Zernio fee on media spend, in basis points (500 = 5%).
+         * The Zernio fee on media spend, in basis points. Current managed ad spend has no platform fee.
          */
         feeBps: number;
         createdAt: string;
@@ -9940,7 +9940,7 @@ export type ManagedAdBudget = {
         otherUsageCents: number;
     };
     /**
-     * The Zernio fee on media spend, in basis points (500 = 5%).
+     * The Zernio fee on media spend, in basis points. Current managed ad spend has no platform fee.
      */
     feeBps: number;
     spendTodayCents: number;

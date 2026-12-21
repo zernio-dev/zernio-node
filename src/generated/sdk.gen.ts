@@ -21572,7 +21572,7 @@ export const getManagedAdsEnrollment = <ThrowOnError extends boolean = false>(op
 
 /**
  * Apply for ad accounts by Zernio
- * Applies for ad accounts by Zernio: Meta and Google ad accounts Zernio opens and pays for, funded from your balance, with a fee on media spend (`feeBps`).
+ * Applies for ad accounts by Zernio: Meta and Google ad accounts Zernio opens and pays for, funded from your balance. Media spend is passed through at the amount the platforms bill, with no Zernio spend fee.
  *
  * One application per business: an agency, or a platform for its customers, applies once for each business it advertises for. Each is verified on its own; one Zernio approved opens more ad accounts without applying again.
  *

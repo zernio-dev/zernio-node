@@ -19861,7 +19861,7 @@ export type ManagedAdsEnrollment = {
         answeredAt: (string) | null;
     } | null;
     /**
-     * The Zernio fee on media spend the applicant accepted, in basis points (500 = 5%).
+     * The Zernio fee on media spend the applicant accepted, in basis points. Current managed ad spend has no platform fee.
      */
     feeBps: number;
     feeAcceptedAt: string;
@@ -21334,7 +21334,7 @@ export type OpenedManagedAdAccount = {
         currency: string;
         timeZone: string;
         /**
-         * The Zernio fee on media spend, in basis points (500 = 5%).
+         * The Zernio fee on media spend, in basis points. Current managed ad spend has no platform fee.
          */
         feeBps: number;
         createdAt: string;
@@ -97843,7 +97843,7 @@ export type CreateManagedAdsEnrollmentData = {
          */
         clientNote?: string;
         /**
-         * Must be true: accepts the Zernio fee on media spend.
+         * Must be true to confirm that ad spend is charged to your balance at the amount the ad platforms bill.
          */
         acceptFee: boolean;
         /**
@@ -98397,7 +98397,7 @@ export type GetAdBudgetResponse = ({
             otherUsageCents: number;
         };
         /**
-         * The Zernio fee on media spend, in basis points (500 = 5%).
+         * The Zernio fee on media spend, in basis points. Current managed ad spend has no platform fee.
          */
         feeBps: number;
         spendTodayCents: number;
