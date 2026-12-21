@@ -87741,7 +87741,7 @@ export type UpdateAdCampaignStatusData = {
          */
         accountId?: string;
         /**
-         * Send true to stage this change instead of applying it. Nothing is written to the ad network; the response is `202` with the staged change and its diff. Apply it with POST /v1/ads/changes/{changeId}/confirm. Meta, Google, TikTok, X, Snapchat and Reddit; cannot be combined with `validateOnly` or `dryRun`.
+         * Send true to stage this change instead of applying it. Nothing is written to the ad network; the response is `202` with the staged change and its diff. Apply it with POST /v1/ads/changes/{changeId}/confirm. Meta, Google, TikTok, X, Snapchat, Reddit, LinkedIn, Pinterest and Microsoft; cannot be combined with `validateOnly` or `dryRun`.
          */
         stage?: boolean;
     };
@@ -88048,7 +88048,7 @@ export type GetAdCampaignDetailsError = (ErrorResponse | {
 export type UpdateAdCampaignData = {
     body: {
         /**
-         * Send true to stage this change instead of applying it. Nothing is written to the ad network; the response is `202` with the staged change and its diff. Apply it with POST /v1/ads/changes/{changeId}/confirm. Meta, Google, TikTok, X, Snapchat and Reddit; cannot be combined with `validateOnly` or `dryRun`.
+         * Send true to stage this change instead of applying it. Nothing is written to the ad network; the response is `202` with the staged change and its diff. Apply it with POST /v1/ads/changes/{changeId}/confirm. Meta, Google, TikTok, X, Snapchat, Reddit, LinkedIn, Pinterest and Microsoft; cannot be combined with `validateOnly` or `dryRun`.
          */
         stage?: boolean;
         /**
@@ -89523,10 +89523,10 @@ export type UpdateAdSetData = {
          */
         validateOnly?: boolean;
         /**
-         * Send true to stage this change instead of applying it. Nothing is written to the ad network; the response is `202` with the staged change and its diff. Apply it with POST /v1/ads/changes/{changeId}/confirm. Meta, Google, TikTok, X, Snapchat and Reddit; cannot be combined with `validateOnly` or `dryRun`.
+         * Send true to stage this change instead of applying it. Nothing is written to the ad network; the response is `202` with the staged change and its diff. Apply it with POST /v1/ads/changes/{changeId}/confirm. Meta, Google, TikTok, X, Snapchat, Reddit, LinkedIn, Pinterest and Microsoft; cannot be combined with `validateOnly` or `dryRun`.
          */
         stage?: boolean;
-        platform: 'facebook' | 'instagram' | 'tiktok' | 'linkedin' | 'pinterest' | 'google' | 'twitter' | 'openai' | 'reddit' | 'snapchat' | 'apple';
+        platform: 'facebook' | 'instagram' | 'tiktok' | 'linkedin' | 'pinterest' | 'google' | 'twitter' | 'openai' | 'reddit' | 'microsoft' | 'snapchat' | 'apple';
         /**
          * Omit if not updating budget
          */
@@ -90125,7 +90125,7 @@ export type UpdateAdSetStatusData = {
          */
         accountId?: string;
         /**
-         * Send true to stage this change instead of applying it. Nothing is written to the ad network; the response is `202` with the staged change and its diff. Apply it with POST /v1/ads/changes/{changeId}/confirm. Meta, Google, TikTok, X, Snapchat and Reddit; cannot be combined with `validateOnly` or `dryRun`.
+         * Send true to stage this change instead of applying it. Nothing is written to the ad network; the response is `202` with the staged change and its diff. Apply it with POST /v1/ads/changes/{changeId}/confirm. Meta, Google, TikTok, X, Snapchat, Reddit, LinkedIn, Pinterest and Microsoft; cannot be combined with `validateOnly` or `dryRun`.
          */
         stage?: boolean;
     };
@@ -90607,7 +90607,7 @@ export type UpdateAdData = {
          */
         validateOnly?: boolean;
         /**
-         * Send true to stage this change instead of applying it. Nothing is written to the ad network; the response is `202` with the staged change and its diff. Apply it with POST /v1/ads/changes/{changeId}/confirm. Meta, Google, TikTok (not ad `targeting`), X, Snapchat and Reddit; cannot be combined with `validateOnly` or `dryRun`.
+         * Send true to stage this change instead of applying it. Nothing is written; the response is `202` with the staged change and its diff. Apply it with POST /v1/ads/changes/{changeId}/confirm. Meta, Google, TikTok (not ad `targeting`), X, Snapchat, Reddit, LinkedIn, Pinterest and Microsoft; cannot be combined with `validateOnly` or `dryRun`.
          */
         stage?: boolean;
         /**
@@ -90988,7 +90988,7 @@ export type UpdateAdStatusData = {
          */
         accountId?: string;
         /**
-         * Send true to stage this change instead of applying it. Nothing is written to the ad network; the response is `202` with the staged change and its diff. Apply it with POST /v1/ads/changes/{changeId}/confirm. Meta, Google, TikTok, X, Snapchat and Reddit; cannot be combined with `validateOnly` or `dryRun`.
+         * Send true to stage this change instead of applying it. Nothing is written to the ad network; the response is `202` with the staged change and its diff. Apply it with POST /v1/ads/changes/{changeId}/confirm. Meta, Google, TikTok, X, Snapchat, Reddit, LinkedIn, Pinterest and Microsoft; cannot be combined with `validateOnly` or `dryRun`.
          */
         stage?: boolean;
     };

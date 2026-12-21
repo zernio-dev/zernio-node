@@ -8214,7 +8214,7 @@ export type AdChangeSummary = {
     id: string;
     object: 'ad_change';
     /**
-     * The operationId of the write this change sends when it is confirmed.
+     * The operationId of the write this change sends when it is confirmed. A change staged in the dashboard or through API v1 as its request (`ad_change.*` webhooks only) names the API v1 operationId it sends.
      */
     operation: string;
     /**
@@ -8226,7 +8226,7 @@ export type AdChangeSummary = {
      */
     stale: boolean;
     /**
-     * The Zernio ad account the write goes to; null for a WhatsApp account, and where the write names no ad account.
+     * The Zernio ad account the write goes to; null for a WhatsApp account, where the write names no ad account, and on a change staged in the dashboard or through API v1 (`ad_change.*` webhooks only).
      */
     adAccountId: string | null;
     /**
@@ -8261,7 +8261,7 @@ export type AdChangeSummary = {
      */
     changedSinceCheck: boolean;
     /**
-     * The job a confirmed long write started: follow it at GET /v2/jobs/{jobId}.
+     * The job a confirmed long write started: follow it at GET /v2/jobs/{jobId}. Always null on a change staged in the dashboard or through API v1, which confirms in the request.
      */
     job: {
         id: string;
@@ -10126,7 +10126,7 @@ export type AdChange = {
     id: string;
     object: 'ad_change';
     /**
-     * The operationId of the write this change sends when it is confirmed.
+     * The operationId of the write this change sends when it is confirmed. A change staged in the dashboard or through API v1 as its request (`ad_change.*` webhooks only) names the API v1 operationId it sends.
      */
     operation: string;
     /**
@@ -10138,7 +10138,7 @@ export type AdChange = {
      */
     stale: boolean;
     /**
-     * The Zernio ad account the write goes to; null for a WhatsApp account, and where the write names no ad account.
+     * The Zernio ad account the write goes to; null for a WhatsApp account, where the write names no ad account, and on a change staged in the dashboard or through API v1 (`ad_change.*` webhooks only).
      */
     adAccountId: string | null;
     /**
@@ -10173,7 +10173,7 @@ export type AdChange = {
      */
     changedSinceCheck: boolean;
     /**
-     * The job a confirmed long write started: follow it at GET /v2/jobs/{jobId}.
+     * The job a confirmed long write started: follow it at GET /v2/jobs/{jobId}. Always null on a change staged in the dashboard or through API v1, which confirms in the request.
      */
     job: {
         id: string;
@@ -10212,6 +10212,10 @@ export type AdChange = {
     expiresAt: string;
     claimedAt: string | null;
     finishedAt: string | null;
+    /**
+     * The team member who last edited the change; null when nobody edited it since it was staged. Neither they nor the member who staged it may approve or reject it.
+     */
+    editedBy: string | null;
     /**
      * The path parameters, query and body of the write, as validated when staged or last edited.
      */
@@ -17188,7 +17192,7 @@ export type AdChangeSummaryOutput = {
     id: string;
     object: 'ad_change';
     /**
-     * The operationId of the write this change sends when it is confirmed.
+     * The operationId of the write this change sends when it is confirmed. A change staged in the dashboard or through API v1 as its request (`ad_change.*` webhooks only) names the API v1 operationId it sends.
      */
     operation: string;
     /**
@@ -17200,7 +17204,7 @@ export type AdChangeSummaryOutput = {
      */
     stale: boolean;
     /**
-     * The Zernio ad account the write goes to; null for a WhatsApp account, and where the write names no ad account.
+     * The Zernio ad account the write goes to; null for a WhatsApp account, where the write names no ad account, and on a change staged in the dashboard or through API v1 (`ad_change.*` webhooks only).
      */
     adAccountId: string | null;
     /**
@@ -17235,7 +17239,7 @@ export type AdChangeSummaryOutput = {
      */
     changedSinceCheck: boolean;
     /**
-     * The job a confirmed long write started: follow it at GET /v2/jobs/{jobId}.
+     * The job a confirmed long write started: follow it at GET /v2/jobs/{jobId}. Always null on a change staged in the dashboard or through API v1, which confirms in the request.
      */
     job: {
         id: string;
