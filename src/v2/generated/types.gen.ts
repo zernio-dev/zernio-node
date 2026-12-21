@@ -10784,6 +10784,10 @@ export type AdVideo = {
      * Set once the video is ready.
      */
     thumbnailUrl: string | null;
+    /**
+     * The video file, a signed URL that expires: read the video again for a fresh one. Null until the video is ready, when Meta does not give it, and in the ad.video.processed webhook.
+     */
+    source: string | null;
 };
 
 export type ManagedAdReview = {
