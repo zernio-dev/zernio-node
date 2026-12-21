@@ -125441,7 +125441,7 @@ export type ListPhoneNumbersResponse = ListPhoneNumbersResponses[keyof ListPhone
 export type PurchasePhoneNumberData = {
     body: {
         /**
-         * The profile the number is for. A profile that already has a WhatsApp number gets the next free one.
+         * The profile the number is for. A profile can hold several WhatsApp numbers.
          */
         profileId: string;
         /**
