@@ -36035,6 +36035,10 @@ export type PostDeleteJobRequest = {
     type: 'delete';
     postIds?: Array<string>;
     filters?: PostDeleteFilters;
+    /**
+     * The most posts to delete, only with filters. When more posts match, the result has complete: false. Filters that never select more than 500 posts still stop at 500.
+     */
+    limit?: number;
 };
 
 /**
@@ -50899,7 +50903,7 @@ export type CreateConnectionData = {
             privacyUrl?: string;
         };
         /**
-         * ads_read connects the ads read-only: the login asks only for read permissions and Zernio refuses ad writes. It never narrows a connection that already has full access. ads makes a read-only connection full. Left out, the posting account decides, and a login asks for full access. 409 when the login would replace the token of a posting account that holds more permissions. ads_only gives full ads access and asks Facebook for the ads permissions alone, with no posting permissions. ads_read and ads_only always use a Facebook account, and do not apply with loginMode business.
+         * ads_read connects the ads read-only: the login asks only for read permissions and Zernio refuses ad writes. It never narrows a connection that already has full access. ads makes a read-only connection full. Left out, the posting account decides, and a login asks for full access. 409 when the login would replace the token of a posting account that holds more permissions. ads_only gives full ads access and asks Facebook for the ads permissions alone, with no posting permissions. ads_read and ads_only always use a Facebook account, except with loginMode business, where ads_only does not apply and ads_read opens a Business Login that grants only read access to the ad accounts: it binds no Page, receives no leads, does not go with pageId or permissionLevel advertise, and answers 409 instead of replacing a connection that already has full access, including a full connection of another picked ad account.
          */
         access?: 'ads' | 'ads_read' | 'ads_only';
         /**
@@ -50915,11 +50919,11 @@ export type CreateConnectionData = {
          */
         loginMode?: 'business';
         /**
-         * With loginMode business: the Facebook Page the connection uses. Left out, a new connection binds the first granted Page, even when several were granted, and a reconnect keeps its Page. A Page outside the grant (this one, or the previous Page on a reconnect) fails with invalid_field_value; the redirect adds error_reason=page_not_granted and error_message lists the granted Pages. A login that grants no Page fails the same way, with error_reason=no_pages_granted.
+         * With loginMode business: the Facebook Page the connection uses. Left out, a new connection binds the first granted Page, even when several were granted, and a reconnect keeps its Page. A Page outside the grant (this one, or the previous Page on a reconnect) fails with invalid_field_value; the redirect adds error_reason=page_not_granted and error_message lists the granted Pages. A login that grants no Page fails the same way, with error_reason=no_pages_granted, except with access ads_read, which grants and binds no Page.
          */
         pageId?: string;
         /**
-         * With loginMode business: advertise asks to manage campaigns only, without full control of the ad accounts. Defaults to full.
+         * With loginMode business: advertise asks to manage campaigns only, without full control of the ad accounts. Defaults to full. Not with access ads_read.
          */
         permissionLevel?: 'full' | 'advertise';
     } | {
