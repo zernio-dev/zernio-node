@@ -8257,7 +8257,7 @@ export type AdChangeSummary = {
      */
     creates: boolean;
     /**
-     * True when confirm first compares the object with the values read when the change was staged, and answers 409 change_target_changed when they differ. Those values come from a live read of the object where Zernio has one (campaign, ad set and ad edits on Meta, Google, TikTok, X, Snapchat and Reddit; audiences; tracking destinations), otherwise from the object as Zernio stores it, kept current by its sync. False when the write has no preview, so nothing is compared: creates, most deletes, and writes Zernio holds no values for. Such a change is sent as staged, whatever the object holds by then.
+     * True when confirm first compares the object with the values read when the change was staged, and answers 409 change_target_changed when they differ. Those values come from a live read of the object where Zernio has one (campaign, ad set and ad edits on Meta, Google, TikTok, X, Snapchat, Reddit, LinkedIn, Pinterest and Microsoft; audiences; tracking destinations), otherwise from the object as Zernio stores it, kept current by its sync. False when the write has no preview, so nothing is compared: creates, most deletes, and writes Zernio holds no values for. Such a change is sent as staged, whatever the object holds by then.
      */
     changedSinceCheck: boolean;
     /**
@@ -10141,7 +10141,7 @@ export type AdChange = {
      */
     creates: boolean;
     /**
-     * True when confirm first compares the object with the values read when the change was staged, and answers 409 change_target_changed when they differ. Those values come from a live read of the object where Zernio has one (campaign, ad set and ad edits on Meta, Google, TikTok, X, Snapchat and Reddit; audiences; tracking destinations), otherwise from the object as Zernio stores it, kept current by its sync. False when the write has no preview, so nothing is compared: creates, most deletes, and writes Zernio holds no values for. Such a change is sent as staged, whatever the object holds by then.
+     * True when confirm first compares the object with the values read when the change was staged, and answers 409 change_target_changed when they differ. Those values come from a live read of the object where Zernio has one (campaign, ad set and ad edits on Meta, Google, TikTok, X, Snapchat, Reddit, LinkedIn, Pinterest and Microsoft; audiences; tracking destinations), otherwise from the object as Zernio stores it, kept current by its sync. False when the write has no preview, so nothing is compared: creates, most deletes, and writes Zernio holds no values for. Such a change is sent as staged, whatever the object holds by then.
      */
     changedSinceCheck: boolean;
     /**
@@ -17199,7 +17199,7 @@ export type AdChangeSummaryOutput = {
      */
     creates: boolean;
     /**
-     * True when confirm first compares the object with the values read when the change was staged, and answers 409 change_target_changed when they differ. Those values come from a live read of the object where Zernio has one (campaign, ad set and ad edits on Meta, Google, TikTok, X, Snapchat and Reddit; audiences; tracking destinations), otherwise from the object as Zernio stores it, kept current by its sync. False when the write has no preview, so nothing is compared: creates, most deletes, and writes Zernio holds no values for. Such a change is sent as staged, whatever the object holds by then.
+     * True when confirm first compares the object with the values read when the change was staged, and answers 409 change_target_changed when they differ. Those values come from a live read of the object where Zernio has one (campaign, ad set and ad edits on Meta, Google, TikTok, X, Snapchat, Reddit, LinkedIn, Pinterest and Microsoft; audiences; tracking destinations), otherwise from the object as Zernio stores it, kept current by its sync. False when the write has no preview, so nothing is compared: creates, most deletes, and writes Zernio holds no values for. Such a change is sent as staged, whatever the object holds by then.
      */
     changedSinceCheck: boolean;
     /**
