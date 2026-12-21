@@ -3320,7 +3320,7 @@ export type Connection = {
      */
     warnings?: Array<ConnectionWarning>;
     /**
-     * WhatsApp credentials connect only: whether Meta accepted the webhook subscription. A failed subscription does not undo the connected account.
+     * WhatsApp credentials connect only: whether webhook subscription succeeded or failed. Omitted if a network interruption leaves the result unconfirmed.
      */
     webhookSubscription?: WhatsAppWebhookSubscription;
     /**
@@ -3478,7 +3478,7 @@ export type ConnectionSlackWorkspace = {
 
 export type ConnectionWarning = {
     /**
-     * `whatsapp_registration_failed`, `whatsapp_webhook_overridden`, `WHATSAPP_NUMBER_LIVE_ON_ANOTHER_APP`, `whatsapp_number_replaced`, `klaviyo_test_account`, `taboola_metrics_not_synced` or `whop_sales_webhook_not_registered`. More can be added.
+     * `whatsapp_registration_failed`, `whatsapp_webhook_overridden`, `whatsapp_webhook_subscription_failed`, `WHATSAPP_NUMBER_LIVE_ON_ANOTHER_APP`, `whatsapp_number_replaced`, `klaviyo_test_account`, `taboola_metrics_not_synced` or `whop_sales_webhook_not_registered`. More can be added.
      */
     code: string;
     message: string;
