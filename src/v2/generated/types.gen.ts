@@ -29185,6 +29185,24 @@ export type ConversationParticipantMatch = {
      * Email threads (Gmail, Outlook, IMAP): the thread subject, which the search also matches.
      */
     emailSubject: string | null;
+    /**
+     * Only with query: how many messages of the conversation match its text. 0 when only the contact matched.
+     */
+    matchCount?: number;
+    /**
+     * Only with query: the newest 3 messages whose text matches, newest first. Empty when only the contact matched.
+     */
+    matches?: Array<ConversationMatchedMessage>;
+};
+
+export type ConversationMatchedMessage = {
+    /**
+     * The message id on the platform, as /conversations/{conversationId}/messages answers it.
+     */
+    id: string;
+    direction: 'incoming' | 'outgoing';
+    message: string | null;
+    createdAt: string;
 };
 
 export type PurgedConversations = {
@@ -155558,7 +155576,7 @@ export type ListConversationsResponse = ListConversationsResponses[keyof ListCon
 export type SearchConversationsData = {
     body?: never;
     path?: never;
-    query: {
+    query?: {
         /**
          * Rows per page, 1 to 100. Defaults to 50.
          */
@@ -155568,11 +155586,15 @@ export type SearchConversationsData = {
          */
         cursor?: string;
         /**
-         * Part of the contact's name, username, phone number or id, or of an email thread's subject. Case insensitive.
+         * Part of the contact's name, username, phone number or id, or of an email thread's subject. Case insensitive. Send participant or query, not both.
          */
-        participant: string;
+        participant?: string;
         /**
-         * Searches one account. Each page looks at up to 5,000 conversations of the account, newest first, so a page can hold fewer matches than limit, or none, while hasMore is true. Follow nextCursor until hasMore is false to search the whole account.
+         * Matches the contact as participant does, and also whole words of the message text, case and accent insensitive. Each match then carries matchCount and matches. Send participant or query, not both.
+         */
+        query?: string;
+        /**
+         * Searches one account. With participant, each page looks at up to 5,000 conversations of the account, newest first, so a page can hold fewer matches than limit, or none, while hasMore is true. Follow nextCursor until hasMore is false to search the whole account.
          */
         accountId?: string;
         /**
@@ -155678,6 +155700,10 @@ export type SearchConversationsResponses = {
                  */
                 reason: 'deadline' | 'failed';
             }>;
+            /**
+             * A searched account belongs to a team or profile that keeps no message content. Its matches carry contentNotRetained.
+             */
+            contentNotRetained: boolean;
         };
     };
 };

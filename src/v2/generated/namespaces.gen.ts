@@ -1329,8 +1329,8 @@ export function createNamespaces(transport: Transport<OperationId>) {
     conversations: {
       listConversations: (options?: OperationInput<T.ListConversationsData>) => transport.send<T.ListConversationsResponse>('listConversations', options),
       listConversationsAll: (options?: OperationInput<T.ListConversationsData>) => transport.paginate<T.ListConversationsResponse>('listConversations', options),
-      searchConversations: (options: OperationInput<T.SearchConversationsData>) => transport.send<T.SearchConversationsResponse>('searchConversations', options),
-      searchConversationsAll: (options: OperationInput<T.SearchConversationsData>) => transport.paginate<T.SearchConversationsResponse>('searchConversations', options),
+      searchConversations: (options?: OperationInput<T.SearchConversationsData>) => transport.send<T.SearchConversationsResponse>('searchConversations', options),
+      searchConversationsAll: (options?: OperationInput<T.SearchConversationsData>) => transport.paginate<T.SearchConversationsResponse>('searchConversations', options),
       purgeConversations: (options: OperationInput<T.PurgeConversationsData>) => transport.send<T.PurgeConversationsResponse>('purgeConversations', options),
       getConversation: (options: OperationInput<T.GetConversationData>) => transport.send<T.GetConversationResponse>('getConversation', options),
       updateConversation: (options: OperationInput<T.UpdateConversationData>) => transport.send<T.UpdateConversationResponse>('updateConversation', options),
