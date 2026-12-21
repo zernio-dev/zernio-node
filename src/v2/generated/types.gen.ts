@@ -6883,6 +6883,10 @@ export type AdAccountAdRequest = {
          */
         appId?: string;
         /**
+         * Makes a new campaign bid automatically (Apple's Maximize Conversions): the average cost per install Apple aims for, in the ad account currency. It is a goal, not a cap. The campaign starts with one ad group whose searches Apple picks, so defaultBid, searchMatch, devices, customerType, keywords and targeting are refused with it; add your own keywords in another ad group with existingCampaignId. Leave it out to bid by hand with defaultBid.
+         */
+        targetCostPerInstall?: number;
+        /**
          * The campaign's answer to France's Sapin Law: true when the advertiser is a French business, false when it is not. Apple asks it of every campaign and may limit or pause delivery in France while it is unanswered. Apple takes it only when the campaign is created; afterwards it changes in Apple Ads. Unanswered when omitted.
          */
         frenchBusiness?: boolean;
@@ -6912,7 +6916,7 @@ export type AdAccountAdRequest = {
             orderNumber?: string;
         };
         /**
-         * The ad group's max cost per tap, in the ad account currency. Required.
+         * The ad group's max cost per tap, in the ad account currency. Required, except in a campaign that bids automatically, which refuses it.
          */
         defaultBid?: number;
         /**

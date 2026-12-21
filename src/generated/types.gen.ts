@@ -4957,7 +4957,7 @@ export type AppleAdsInvoiceDetail = {
 };
 
 /**
- * Apple Ads options in platformSpecificData on POST /v1/ads/create. `appId`, `frenchBusiness` and `invoiceDetail` belong to a new campaign and are refused with `existingCampaignId`, whose campaign keeps its own; the other fields set the new ad group.
+ * Apple Ads options in platformSpecificData on POST /v1/ads/create. `appId`, `targetCostPerInstall`, `frenchBusiness` and `invoiceDetail` belong to a new campaign and are refused with `existingCampaignId`, whose campaign keeps its own; the other fields set the new ad group.
  */
 export type AppleAdsPlatformData = {
     /**
@@ -4965,9 +4965,15 @@ export type AppleAdsPlatformData = {
      */
     appId?: string;
     /**
-     * The ad group's max cost per tap (CPT), in the ad account currency.
+     * The ad group's max cost per tap (CPT), in the ad account currency. Required, except in a campaign that bids automatically, which refuses it.
      */
-    defaultBid: number;
+    defaultBid?: number;
+    /**
+     * Makes a new campaign bid automatically (Apple's Maximize Conversions): the average cost per install Apple aims for, in the ad account currency. A goal, not a cap.
+     *
+     * The campaign starts with one ad group whose searches Apple picks, so `defaultBid`, `searchMatch`, `devices`, `customerType`, `keywords` and targeting are refused with it; add your own keywords in another ad group with `existingCampaignId`.
+     */
+    targetCostPerInstall?: number;
     /**
      * Lets Apple match the ad group to searches from the app's metadata. Off when omitted.
      */
