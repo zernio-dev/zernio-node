@@ -31000,7 +31000,7 @@ export type event49 = 'comment.received';
 export type platform27 = 'instagram' | 'facebook' | 'threads' | 'youtube' | 'linkedin' | 'bluesky' | 'reddit' | 'tiktok';
 
 /**
- * Webhook payload for comment.deleted events: a comment was deleted (Facebook and TikTok). Carries no text or author.
+ * Webhook payload for comment.deleted events: a comment was deleted (Facebook and TikTok; Instagram and YouTube when made through Zernio). Carries no text or author.
  */
 export type WebhookPayloadCommentDeleted = {
     /**
@@ -31078,7 +31078,7 @@ export type WebhookPayloadCommentDeleted = {
 export type event50 = 'comment.deleted';
 
 /**
- * Webhook payload for comment.updated events: a comment was edited, hidden or unhidden (Facebook and TikTok).
+ * Webhook payload for comment.updated events: a comment was edited, hidden or unhidden (Facebook and TikTok; Instagram and YouTube when made through Zernio).
  */
 export type WebhookPayloadCommentUpdated = {
     /**
