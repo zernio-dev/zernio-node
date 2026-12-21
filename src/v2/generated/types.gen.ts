@@ -34429,7 +34429,7 @@ export type DestinationScheduledFor = string;
  */
 export type TikTokPlatformOptions = {
     /**
-     * Sends the post to the TikTok Creator Inbox instead of publishing. The creator finishes it in the TikTok app, and TikTok ignores the other post settings.
+     * Sends media as a draft. Business app drafts land in mobile Inbox > System notifications (not Profile > Drafts or desktop Studio; do not resend). Content Posting API drafts deliver as a Creator Inbox notification. Creator finishes in the app; TikTok ignores other post settings.
      */
     draft?: boolean;
     /**
