@@ -38916,6 +38916,14 @@ export type TiktokPostLeg = {
      * Username of the account now. Returned by getPost and listPosts; null when the account has none or was deleted.
      */
     username?: string | null;
+    /**
+     * Display name of the account now, as on the account. Returned by getPost and listPosts; null when the account has none or was deleted.
+     */
+    displayName?: string | null;
+    /**
+     * URL of the account photo now, the profilePicture of the account. Returned by getPost and listPosts; null when the platform gave none or the account was deleted.
+     */
+    profilePicture?: string | null;
     profileId: string | null;
     /**
      * pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
@@ -39001,6 +39009,14 @@ export type InstagramPostLeg = {
      * Username of the account now. Returned by getPost and listPosts; null when the account has none or was deleted.
      */
     username?: string | null;
+    /**
+     * Display name of the account now, as on the account. Returned by getPost and listPosts; null when the account has none or was deleted.
+     */
+    displayName?: string | null;
+    /**
+     * URL of the account photo now, the profilePicture of the account. Returned by getPost and listPosts; null when the platform gave none or the account was deleted.
+     */
+    profilePicture?: string | null;
     profileId: string | null;
     /**
      * pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
@@ -39242,6 +39258,14 @@ export type FacebookPostLeg = {
      * Username of the account now. Returned by getPost and listPosts; null when the account has none or was deleted.
      */
     username?: string | null;
+    /**
+     * Display name of the account now, as on the account. Returned by getPost and listPosts; null when the account has none or was deleted.
+     */
+    displayName?: string | null;
+    /**
+     * URL of the account photo now, the profilePicture of the account. Returned by getPost and listPosts; null when the platform gave none or the account was deleted.
+     */
+    profilePicture?: string | null;
     profileId: string | null;
     /**
      * pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
@@ -39404,6 +39428,14 @@ export type YoutubePostLeg = {
      * Username of the account now. Returned by getPost and listPosts; null when the account has none or was deleted.
      */
     username?: string | null;
+    /**
+     * Display name of the account now, as on the account. Returned by getPost and listPosts; null when the account has none or was deleted.
+     */
+    displayName?: string | null;
+    /**
+     * URL of the account photo now, the profilePicture of the account. Returned by getPost and listPosts; null when the platform gave none or the account was deleted.
+     */
+    profilePicture?: string | null;
     profileId: string | null;
     /**
      * pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
@@ -39489,6 +39521,14 @@ export type LinkedinPostLeg = {
      * Username of the account now. Returned by getPost and listPosts; null when the account has none or was deleted.
      */
     username?: string | null;
+    /**
+     * Display name of the account now, as on the account. Returned by getPost and listPosts; null when the account has none or was deleted.
+     */
+    displayName?: string | null;
+    /**
+     * URL of the account photo now, the profilePicture of the account. Returned by getPost and listPosts; null when the platform gave none or the account was deleted.
+     */
+    profilePicture?: string | null;
     profileId: string | null;
     /**
      * pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
@@ -39574,6 +39614,14 @@ export type TwitterPostLeg = {
      * Username of the account now. Returned by getPost and listPosts; null when the account has none or was deleted.
      */
     username?: string | null;
+    /**
+     * Display name of the account now, as on the account. Returned by getPost and listPosts; null when the account has none or was deleted.
+     */
+    displayName?: string | null;
+    /**
+     * URL of the account photo now, the profilePicture of the account. Returned by getPost and listPosts; null when the platform gave none or the account was deleted.
+     */
+    profilePicture?: string | null;
     profileId: string | null;
     /**
      * pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
@@ -39659,6 +39707,14 @@ export type ThreadsPostLeg = {
      * Username of the account now. Returned by getPost and listPosts; null when the account has none or was deleted.
      */
     username?: string | null;
+    /**
+     * Display name of the account now, as on the account. Returned by getPost and listPosts; null when the account has none or was deleted.
+     */
+    displayName?: string | null;
+    /**
+     * URL of the account photo now, the profilePicture of the account. Returned by getPost and listPosts; null when the platform gave none or the account was deleted.
+     */
+    profilePicture?: string | null;
     profileId: string | null;
     /**
      * pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
@@ -39744,6 +39800,14 @@ export type PinterestPostLeg = {
      * Username of the account now. Returned by getPost and listPosts; null when the account has none or was deleted.
      */
     username?: string | null;
+    /**
+     * Display name of the account now, as on the account. Returned by getPost and listPosts; null when the account has none or was deleted.
+     */
+    displayName?: string | null;
+    /**
+     * URL of the account photo now, the profilePicture of the account. Returned by getPost and listPosts; null when the platform gave none or the account was deleted.
+     */
+    profilePicture?: string | null;
     profileId: string | null;
     /**
      * pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
@@ -39829,6 +39893,14 @@ export type RedditPostLeg = {
      * Username of the account now. Returned by getPost and listPosts; null when the account has none or was deleted.
      */
     username?: string | null;
+    /**
+     * Display name of the account now, as on the account. Returned by getPost and listPosts; null when the account has none or was deleted.
+     */
+    displayName?: string | null;
+    /**
+     * URL of the account photo now, the profilePicture of the account. Returned by getPost and listPosts; null when the platform gave none or the account was deleted.
+     */
+    profilePicture?: string | null;
     profileId: string | null;
     /**
      * pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
@@ -39914,6 +39986,14 @@ export type BlueskyPostLeg = {
      * Username of the account now. Returned by getPost and listPosts; null when the account has none or was deleted.
      */
     username?: string | null;
+    /**
+     * Display name of the account now, as on the account. Returned by getPost and listPosts; null when the account has none or was deleted.
+     */
+    displayName?: string | null;
+    /**
+     * URL of the account photo now, the profilePicture of the account. Returned by getPost and listPosts; null when the platform gave none or the account was deleted.
+     */
+    profilePicture?: string | null;
     profileId: string | null;
     /**
      * pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
@@ -39999,6 +40079,14 @@ export type GooglebusinessPostLeg = {
      * Username of the account now. Returned by getPost and listPosts; null when the account has none or was deleted.
      */
     username?: string | null;
+    /**
+     * Display name of the account now, as on the account. Returned by getPost and listPosts; null when the account has none or was deleted.
+     */
+    displayName?: string | null;
+    /**
+     * URL of the account photo now, the profilePicture of the account. Returned by getPost and listPosts; null when the platform gave none or the account was deleted.
+     */
+    profilePicture?: string | null;
     profileId: string | null;
     /**
      * pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
@@ -40084,6 +40172,14 @@ export type TelegramPostLeg = {
      * Username of the account now. Returned by getPost and listPosts; null when the account has none or was deleted.
      */
     username?: string | null;
+    /**
+     * Display name of the account now, as on the account. Returned by getPost and listPosts; null when the account has none or was deleted.
+     */
+    displayName?: string | null;
+    /**
+     * URL of the account photo now, the profilePicture of the account. Returned by getPost and listPosts; null when the platform gave none or the account was deleted.
+     */
+    profilePicture?: string | null;
     profileId: string | null;
     /**
      * pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
@@ -40169,6 +40265,14 @@ export type SnapchatPostLeg = {
      * Username of the account now. Returned by getPost and listPosts; null when the account has none or was deleted.
      */
     username?: string | null;
+    /**
+     * Display name of the account now, as on the account. Returned by getPost and listPosts; null when the account has none or was deleted.
+     */
+    displayName?: string | null;
+    /**
+     * URL of the account photo now, the profilePicture of the account. Returned by getPost and listPosts; null when the platform gave none or the account was deleted.
+     */
+    profilePicture?: string | null;
     profileId: string | null;
     /**
      * pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
@@ -40254,6 +40358,14 @@ export type WhatsappPostLeg = {
      * Username of the account now. Returned by getPost and listPosts; null when the account has none or was deleted.
      */
     username?: string | null;
+    /**
+     * Display name of the account now, as on the account. Returned by getPost and listPosts; null when the account has none or was deleted.
+     */
+    displayName?: string | null;
+    /**
+     * URL of the account photo now, the profilePicture of the account. Returned by getPost and listPosts; null when the platform gave none or the account was deleted.
+     */
+    profilePicture?: string | null;
     profileId: string | null;
     /**
      * pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
@@ -40339,6 +40451,14 @@ export type DiscordPostLeg = {
      * Username of the account now. Returned by getPost and listPosts; null when the account has none or was deleted.
      */
     username?: string | null;
+    /**
+     * Display name of the account now, as on the account. Returned by getPost and listPosts; null when the account has none or was deleted.
+     */
+    displayName?: string | null;
+    /**
+     * URL of the account photo now, the profilePicture of the account. Returned by getPost and listPosts; null when the platform gave none or the account was deleted.
+     */
+    profilePicture?: string | null;
     profileId: string | null;
     /**
      * pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
@@ -40424,6 +40544,14 @@ export type SlackPostLeg = {
      * Username of the account now. Returned by getPost and listPosts; null when the account has none or was deleted.
      */
     username?: string | null;
+    /**
+     * Display name of the account now, as on the account. Returned by getPost and listPosts; null when the account has none or was deleted.
+     */
+    displayName?: string | null;
+    /**
+     * URL of the account photo now, the profilePicture of the account. Returned by getPost and listPosts; null when the platform gave none or the account was deleted.
+     */
+    profilePicture?: string | null;
     profileId: string | null;
     /**
      * pending until publishing starts, processing while it publishes, uploading while the platform still processes the media, then published, failed or cancelled.
