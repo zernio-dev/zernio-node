@@ -17035,7 +17035,7 @@ export type Ad = {
         lastSyncedAt: string | null;
     };
     /**
-     * With include=details: every other stored field of the ad, as v1 returns them (creative, targeting, budgets, schedule, tracking, sync state).
+     * With include=details: every other stored field of the ad, as v1 returns them (creative, targeting, budgets, schedule, tracking, sync state). When the ad has no targeting of its own, targeting is the one stored on its ad set, in the format of the ad network, and targetingSource is ad_set.
      */
     details?: {};
 };
@@ -72000,7 +72000,7 @@ export type ListAdAccountAdsResponses = {
                 };
             };
             /**
-             * With include=details: every other stored field of the ad, as v1 returns them (creative, targeting, budgets, schedule, tracking, sync state).
+             * With include=details: every other stored field of the ad, as v1 returns them (creative, targeting, budgets, schedule, tracking, sync state). When the ad has no targeting of its own, targeting is the one stored on its ad set, in the format of the ad network, and targetingSource is ad_set.
              */
             details?: {};
         }>;
