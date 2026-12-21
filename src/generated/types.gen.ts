@@ -24596,6 +24596,11 @@ export type SocialAccount = {
      *
      * Non-expiring tokens have no tokenExpiresAt field. Parent posting reconnects do not replace this token.
      *
+     * **Facebook Page accounts:** userProfile names the Facebook user who last connected or reconnected the Page.
+     *
+     * - userProfile.id: that user's Facebook ID.
+     * - userProfile.displayName: that user's Facebook name, as recorded at connect. Absent when none was recorded.
+     *
      * **LinkedIn accounts:** profileData carries profile details refreshed on each daily snapshot.
      *
      * - profileData.bio: the member's headline (personal accounts) or the organization description (organization accounts). null when not set.

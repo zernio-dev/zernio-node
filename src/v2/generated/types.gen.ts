@@ -3638,6 +3638,9 @@ export type Account = {
     youtubeLongUploadsStatus: ('allowed' | 'eligible' | 'disallowed') | null;
     createdAt: string;
     updatedAt: string;
+    /**
+     * Only with include=metadata. Platform-specific details, with no credentials. Facebook Page accounts: `userProfile.id` and `userProfile.displayName` name the Facebook user who last connected or reconnected the Page; `displayName` is absent when none was recorded.
+     */
     metadata?: {};
     adsStatus?: 'connected' | 'not_connected' | 'not_available';
     inboundActivity?: AccountInboundActivity | null;
