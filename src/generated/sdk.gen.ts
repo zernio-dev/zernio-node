@@ -3382,7 +3382,7 @@ export const deleteProfile = <ThrowOnError extends boolean = false>(options: Opt
  *
  * Each entry has the limit, what is used in its window and what remains. Spend entries are in billed USD, the unit `maxDailyCallSpendUsd` uses.
  *
- * A null `limit` (and `remaining`) means the profile sets no limit there; only the team limits apply. Past any limit an outbound call returns 429 `call_limit_reached` and a forward to a phone goes to voicemail. A profile-scoped API key can read its own profile.
+ * A null `limit` (and `remaining`) means the profile sets no limit there; only the team limits apply. Past any limit an outbound call or a transfer to a phone returns 429 `call_limit_reached`, and a forward to a phone goes to voicemail. A profile-scoped API key can read its own profile.
  *
  */
 export const getProfileLimits = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<GetProfileLimitsData, ThrowOnError>) => {

@@ -30878,8 +30878,10 @@ export type WebhookPayloadComment = {
              * True when this comment was authored by the connected account itself. Absent means not evaluated, never "not the account".
              *
              * - Instagram and Facebook realtime webhooks: populated (Meta re-delivers the account's own replies as comments events).
-             * - TikTok: inferred. Comments created through this API are always flagged, and once the account's own author identifier is known (from one of those or from a comments listing), every author is compared against it.
+             * - TikTok: TikTok's own owner flag when Zernio can read the new comment back on arrival (the same read fills username, name and picture).
+             * - TikTok, when that read finds nothing: inferred. Comments created through this API are always flagged, and once the account's own author identifier is known, every author is compared against it.
              * - LinkedIn: populated when author.id is present; true when it equals the actor URN Zernio comments as for this account (organization URN for a page, urn:li:person URN for a member).
+             * - YouTube: populated when author.id is present; true when it equals the connected channel's ID.
              *
              */
             isOwnAccount?: boolean;
@@ -71592,7 +71594,7 @@ export type TransferVoiceCallError = (ErrorResponse | {
      * The resource group the key needs for this operation. Absent on admin-plane and unclassified-path denials.
      */
     required_group?: 'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creator_campaigns' | 'money' | 'calendar' | 'files';
-} | unknown | (ApiKeyRateLimitError | ErrorResponse));
+} | unknown | ApiKeyRateLimitError);
 
 export type GetVoiceCallEstimateData = {
     query: {
@@ -90612,7 +90614,7 @@ export type UpdateAdData = {
          */
         validateOnly?: boolean;
         /**
-         * Send true to stage this change instead of applying it. Nothing is written; the response is `202` with the staged change and its diff. Apply it with POST /v1/ads/changes/{changeId}/confirm. Meta, Google, TikTok (not ad `targeting`), X, Snapchat, Reddit, LinkedIn, Pinterest and Microsoft; cannot be combined with `validateOnly` or `dryRun`.
+         * Send true to stage this change instead of applying it. Nothing is written; the response is `202` with the staged change and its diff. Apply it with POST /v1/ads/changes/{changeId}/confirm. Meta, Google, TikTok, X, Snapchat, Reddit, LinkedIn, Pinterest and Microsoft; cannot be combined with `validateOnly` or `dryRun`.
          */
         stage?: boolean;
         /**

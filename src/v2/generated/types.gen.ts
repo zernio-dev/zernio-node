@@ -10767,6 +10767,26 @@ export type MetaCatalogBatch = {
     }>;
 } | null;
 
+export type MetaCatalogProductBatchAccepted = {
+    object: 'catalog_product_batch';
+    /**
+     * The batch handles Meta answered for these requests.
+     */
+    handles: Array<string>;
+    /**
+     * Where to read the status of each handle, with {handle} to fill in.
+     */
+    statusUrl: string;
+};
+
+export type MetaFeedUploadAccepted = {
+    object: 'feed_upload';
+    /**
+     * The Meta id of the upload.
+     */
+    id: string;
+};
+
 export type AdVideoUploadJob = {
     id: string;
     status: 'queued' | 'running' | 'succeeded' | 'failed';
@@ -33362,7 +33382,7 @@ export type Usage = {
         profiles: number | null;
     };
     /**
-     * Billable connected accounts of the team, as last counted. For a credential limited to some profiles, those of its profiles only.
+     * Billable connected accounts in the billing scope of the billing account that pays for the caller (its workspace, or the legacy team). For a credential limited to some profiles, those of its profiles only.
      */
     connectedAccounts: number;
     /**
@@ -42672,7 +42692,7 @@ export type CreateCustomEndpointTestErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -42705,6 +42725,12 @@ export type CreateCustomEndpointTestErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -43208,7 +43234,7 @@ export type RemoveEmailSendAsErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `invalid_resource_state`, `missing_required_field`, `platform_api_error`, `platform_not_supported`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `invalid_resource_state`, `missing_required_field`, `platform_api_error`, `platform_not_supported`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -43247,6 +43273,12 @@ export type RemoveEmailSendAsErrors = {
      * Error codes: `account_scope_missing`, `admin_consent_required`, `invalid_resource_state`, `mailbox_not_available`, `platform_api_error`.
      */
     412: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -43823,7 +43855,7 @@ export type DeleteEmailSignatureErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -43850,6 +43882,12 @@ export type DeleteEmailSignatureErrors = {
      * Error codes: `account_not_found`, `platform_api_error`, `resource_not_found`.
      */
     404: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -44388,7 +44426,7 @@ export type DeleteEmailDraftErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `invalid_resource_state`, `missing_required_field`, `platform_api_error`, `platform_not_supported`, `unknown_field`, `unsupported_for_provider`.
+     * Error codes: `invalid_field_value`, `invalid_resource_state`, `missing_required_field`, `platform_api_error`, `platform_not_supported`, `staging_not_supported`, `unknown_field`, `unsupported_for_provider`.
      */
     400: _Error;
     /**
@@ -44427,6 +44465,12 @@ export type DeleteEmailDraftErrors = {
      * Error codes: `account_scope_missing`, `admin_consent_required`, `invalid_resource_state`, `mailbox_not_available`, `platform_api_error`.
      */
     412: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -45878,7 +45922,7 @@ export type CancelScheduledEmailMessageErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `platform_not_supported`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `platform_not_supported`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -45911,6 +45955,12 @@ export type CancelScheduledEmailMessageErrors = {
      * Error codes: `account_parked`, `invalid_field_value`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -46061,7 +46111,7 @@ export type TrashEmailMessageErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `invalid_resource_state`, `missing_required_field`, `platform_api_error`, `platform_not_supported`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `invalid_resource_state`, `missing_required_field`, `platform_api_error`, `platform_not_supported`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -46100,6 +46150,12 @@ export type TrashEmailMessageErrors = {
      * Error codes: `account_scope_missing`, `admin_consent_required`, `invalid_resource_state`, `mailbox_not_available`, `platform_api_error`.
      */
     412: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -46879,7 +46935,7 @@ export type DeleteEmailLabelErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `invalid_resource_state`, `missing_required_field`, `platform_api_error`, `platform_not_supported`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `invalid_resource_state`, `missing_required_field`, `platform_api_error`, `platform_not_supported`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -46918,6 +46974,12 @@ export type DeleteEmailLabelErrors = {
      * Error codes: `account_scope_missing`, `admin_consent_required`, `invalid_resource_state`, `mailbox_not_available`, `platform_api_error`.
      */
     412: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -48047,7 +48109,7 @@ export type DeleteOAuthAppErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `platform_not_supported`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `platform_not_supported`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -48080,6 +48142,12 @@ export type DeleteOAuthAppErrors = {
      * Error codes: `custom_hostname_taken`, `invalid_resource_state`, `oauth_app_in_use`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -48309,7 +48377,7 @@ export type CreateOAuthAppCheckErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `platform_not_supported`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `platform_not_supported`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -48336,6 +48404,12 @@ export type CreateOAuthAppCheckErrors = {
      * Error codes: `platform_api_error`, `resource_not_found`.
      */
     404: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -48573,7 +48647,7 @@ export type DeleteConnectionInviteErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -48606,6 +48680,12 @@ export type DeleteConnectionInviteErrors = {
      * Error codes: `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -48910,7 +48990,7 @@ export type DeleteConnectionDomainErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -48937,6 +49017,12 @@ export type DeleteConnectionDomainErrors = {
      * Error codes: `platform_api_error`, `resource_not_found`.
      */
     404: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -49158,7 +49244,7 @@ export type CreateConnectionDomainCheckErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -49191,6 +49277,12 @@ export type CreateConnectionDomainCheckErrors = {
      * Error codes: `custom_hostname_taken`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -49465,7 +49557,7 @@ export type DeleteConnectionOrganizationErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -49492,6 +49584,12 @@ export type DeleteConnectionOrganizationErrors = {
      * Error codes: `invalid_resource_state`, `platform_api_error`, `resource_not_found`.
      */
     404: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -52494,7 +52592,7 @@ export type DeleteAccountGroupErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -52527,6 +52625,12 @@ export type DeleteAccountGroupErrors = {
      * Error codes: `account_group_name_conflict`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -52754,7 +52858,7 @@ export type DeleteAccountErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -52787,6 +52891,12 @@ export type DeleteAccountErrors = {
      * Error codes: `account_parked`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -53116,7 +53226,7 @@ export type CreateAccountHealthCheckErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -53149,6 +53259,12 @@ export type CreateAccountHealthCheckErrors = {
      * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -54606,7 +54722,7 @@ export type SetUpFunnelTrackingErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `store_not_supported`, `store_url_unknown`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `store_not_supported`, `store_url_unknown`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -54639,6 +54755,12 @@ export type SetUpFunnelTrackingErrors = {
      * Error codes: `account_disconnected`, `account_parked`, `custom_hostname_taken`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`, `site_already_tracked`, `store_already_tracked`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -54808,7 +54930,7 @@ export type CreateWonDealBackfillErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -54841,6 +54963,12 @@ export type CreateWonDealBackfillErrors = {
      * Error codes: `account_disconnected`, `account_parked`, `idempotency_conflict`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -54984,7 +55112,7 @@ export type CreateWebhookSubscriptionRepairErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -55017,6 +55145,12 @@ export type CreateWebhookSubscriptionRepairErrors = {
      * Error codes: `account_disconnected`, `account_parked`, `feature_not_available`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -55175,7 +55309,7 @@ export type CreateBusinessAgentOnboardingErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `invalid_resource_state`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `invalid_resource_state`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -55208,6 +55342,12 @@ export type CreateBusinessAgentOnboardingErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `business_agent_conflict`, `idempotency_conflict`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -55689,7 +55829,7 @@ export type DeleteBusinessAgentBusinessInformationErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -55722,6 +55862,12 @@ export type DeleteBusinessAgentBusinessInformationErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `business_agent_conflict`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -56289,7 +56435,7 @@ export type DeleteAudienceSyncErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -56322,6 +56468,12 @@ export type DeleteAudienceSyncErrors = {
      * Error codes: `account_disconnected`, `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -58645,7 +58797,7 @@ export type DeleteBusinessAgentFaqErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `invalid_resource_state`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `invalid_resource_state`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -58678,6 +58830,12 @@ export type DeleteBusinessAgentFaqErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `business_agent_conflict`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -59159,7 +59317,7 @@ export type DeleteBusinessAgentWebsiteErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `invalid_resource_state`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `invalid_resource_state`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -59192,6 +59350,12 @@ export type DeleteBusinessAgentWebsiteErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `business_agent_conflict`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -59673,7 +59837,7 @@ export type DeleteBusinessAgentFileErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `invalid_resource_state`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `invalid_resource_state`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -59706,6 +59870,12 @@ export type DeleteBusinessAgentFileErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `business_agent_conflict`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -60080,7 +60250,7 @@ export type DeleteBusinessAgentSkillErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `invalid_resource_state`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `invalid_resource_state`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -60113,6 +60283,12 @@ export type DeleteBusinessAgentSkillErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `business_agent_conflict`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -60607,7 +60783,7 @@ export type DeleteBusinessAgentUiSkillErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `invalid_resource_state`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `invalid_resource_state`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -60640,6 +60816,12 @@ export type DeleteBusinessAgentUiSkillErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `business_agent_conflict`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -61119,7 +61301,7 @@ export type DeleteBusinessAgentAllowlistEntryErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `invalid_resource_state`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `invalid_resource_state`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -61152,6 +61334,12 @@ export type DeleteBusinessAgentAllowlistEntryErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `business_agent_conflict`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -61462,7 +61650,7 @@ export type DeleteBusinessAgentConnectorErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `invalid_resource_state`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `invalid_resource_state`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -61495,6 +61683,12 @@ export type DeleteBusinessAgentConnectorErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `business_agent_conflict`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -62011,7 +62205,7 @@ export type DeleteBusinessAgentConnectorToolErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `invalid_resource_state`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `invalid_resource_state`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -62044,6 +62238,12 @@ export type DeleteBusinessAgentConnectorToolErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `business_agent_conflict`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -62447,7 +62647,7 @@ export type CreateBusinessAgentConnectorToolRefreshErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -62480,6 +62680,12 @@ export type CreateBusinessAgentConnectorToolRefreshErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `business_agent_conflict`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -64608,7 +64814,7 @@ export type DeleteBusinessPartnerErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -64641,6 +64847,12 @@ export type DeleteBusinessPartnerErrors = {
      * Error codes: `account_parked`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -65794,7 +66006,7 @@ export type DeleteFileErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `invalid_resource_state`, `missing_required_field`, `platform_api_error`, `platform_not_supported`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `invalid_resource_state`, `missing_required_field`, `platform_api_error`, `platform_not_supported`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -65833,6 +66045,12 @@ export type DeleteFileErrors = {
      * Error codes: `account_scope_missing`, `admin_consent_required`, `invalid_resource_state`, `mailbox_not_available`, `platform_api_error`.
      */
     412: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -66866,7 +67084,7 @@ export type DeleteCalendarEventErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `platform_not_supported`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `platform_not_supported`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -66899,6 +67117,12 @@ export type DeleteCalendarEventErrors = {
      * Error codes: `account_scope_missing`, `admin_consent_required`, `invalid_resource_state`, `mailbox_not_available`, `platform_api_error`.
      */
     412: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -67783,7 +68007,7 @@ export type DeleteGoogleBusinessMediaErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -67816,6 +68040,12 @@ export type DeleteGoogleBusinessMediaErrors = {
      * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -68741,7 +68971,7 @@ export type DeleteGoogleBusinessPlaceActionErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -68774,6 +69004,12 @@ export type DeleteGoogleBusinessPlaceActionErrors = {
      * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -70166,7 +70402,7 @@ export type ResendManagedBusinessEmailCodeErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -70199,6 +70435,12 @@ export type ResendManagedBusinessEmailCodeErrors = {
      * Error codes: `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -70625,7 +70867,7 @@ export type AskManagedAdsOwnersErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `platform_api_error`, `unknown_field`.
+     * Error codes: `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -70658,6 +70900,12 @@ export type AskManagedAdsOwnersErrors = {
      * Error codes: `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -72790,7 +73038,7 @@ export type DeleteResultMetricErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -72817,6 +73065,12 @@ export type DeleteResultMetricErrors = {
      * Error codes: `platform_api_error`, `resource_not_found`.
      */
     404: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -73642,6 +73896,12 @@ export type DeleteLeadFormErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `platform_api_error`, `platform_not_supported`.
@@ -73811,7 +74071,7 @@ export type DeleteLeadFormTestLeadsErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `ads_connection_required`, `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `ads_connection_required`, `invalid_field_value`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -73844,6 +74104,12 @@ export type DeleteLeadFormTestLeadsErrors = {
      * Error codes: `account_disconnected`, `account_parked`, `ambiguous_account`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -74034,7 +74300,7 @@ export type DeleteLeadFormTestLeadErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `ads_connection_required`, `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `ads_connection_required`, `invalid_field_value`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -74067,6 +74333,12 @@ export type DeleteLeadFormTestLeadErrors = {
      * Error codes: `account_disconnected`, `account_parked`, `ambiguous_account`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -74423,6 +74695,12 @@ export type DeleteCreativeErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -75998,6 +76276,12 @@ export type DeleteAdAccountRfPredictionErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `ads_connection_required`, `invalid_field_value`, `linked_account_required`, `platform_api_error`, `platform_not_supported`, `query_too_large`.
@@ -76226,6 +76510,12 @@ export type CreateAdAccountRfReservationErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -76797,7 +77087,12 @@ export type DeletePartnershipAdCodeData = {
          */
         mediaId: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * true stores the write as a staged change instead of sending it. A write with a body can send stage: true in the body instead.
+         */
+        stage?: 'true' | 'false';
+    };
     url: '/accounts/{accountId}/instagram-posts/{mediaId}/partnership-ad-code';
 };
 
@@ -76805,7 +77100,7 @@ export type DeletePartnershipAdCodeErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -76835,9 +77130,15 @@ export type DeletePartnershipAdCodeErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -76882,6 +77183,10 @@ export type DeletePartnershipAdCodeError = DeletePartnershipAdCodeErrors[keyof D
 
 export type DeletePartnershipAdCodeResponses = {
     /**
+     * Staged, with stage true in the body or ?stage=true: the write is stored and not sent. It answers the change (object ad_change), found at the Location header until POST /v2/ads/changes/{changeId}/confirm sends it.
+     */
+    202: AdChange;
+    /**
      * No content
      */
     204: void;
@@ -76904,7 +77209,12 @@ export type CreatePartnershipAdCodeData = {
          */
         mediaId: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * true stores the write as a staged change instead of sending it. A write with a body can send stage: true in the body instead.
+         */
+        stage?: 'true' | 'false';
+    };
     url: '/accounts/{accountId}/instagram-posts/{mediaId}/partnership-ad-code';
 };
 
@@ -76912,7 +77222,7 @@ export type CreatePartnershipAdCodeErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -76942,9 +77252,15 @@ export type CreatePartnershipAdCodeErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -76995,6 +77311,10 @@ export type CreatePartnershipAdCodeResponses = {
         mediaId: string;
         adCode: string;
     };
+    /**
+     * Staged, with stage true in the body or ?stage=true: the write is stored and not sent. It answers the change (object ad_change), found at the Location header until POST /v2/ads/changes/{changeId}/confirm sends it.
+     */
+    202: AdChange;
 };
 
 export type CreatePartnershipAdCodeResponse = CreatePartnershipAdCodeResponses[keyof CreatePartnershipAdCodeResponses];
@@ -77247,7 +77567,12 @@ export type RemovePostBoostAccessData = {
          */
         brandUsername: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * true stores the write as a staged change instead of sending it. A write with a body can send stage: true in the body instead.
+         */
+        stage?: 'true' | 'false';
+    };
     url: '/accounts/{accountId}/instagram-posts/{mediaId}/boost-access/{brandUsername}';
 };
 
@@ -77255,7 +77580,7 @@ export type RemovePostBoostAccessErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -77285,9 +77610,15 @@ export type RemovePostBoostAccessErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -77332,6 +77663,10 @@ export type RemovePostBoostAccessError = RemovePostBoostAccessErrors[keyof Remov
 
 export type RemovePostBoostAccessResponses = {
     /**
+     * Staged, with stage true in the body or ?stage=true: the write is stored and not sent. It answers the change (object ad_change), found at the Location header until POST /v2/ads/changes/{changeId}/confirm sends it.
+     */
+    202: AdChange;
+    /**
      * No content
      */
     204: void;
@@ -77355,7 +77690,12 @@ export type AllowPostBoostData = {
          */
         brandUsername: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * true stores the write as a staged change instead of sending it. A write with a body can send stage: true in the body instead.
+         */
+        stage?: 'true' | 'false';
+    };
     url: '/accounts/{accountId}/instagram-posts/{mediaId}/boost-access/{brandUsername}';
 };
 
@@ -77363,7 +77703,7 @@ export type AllowPostBoostErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -77393,9 +77733,15 @@ export type AllowPostBoostErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -77448,6 +77794,10 @@ export type AllowPostBoostResponses = {
          */
         sponsorId: string;
     };
+    /**
+     * Staged, with stage true in the body or ?stage=true: the write is stored and not sent. It answers the change (object ad_change), found at the Location header until POST /v2/ads/changes/{changeId}/confirm sends it.
+     */
+    202: AdChange;
 };
 
 export type AllowPostBoostResponse = AllowPostBoostResponses[keyof AllowPostBoostResponses];
@@ -77572,7 +77922,12 @@ export type RemoveApprovedCreatorData = {
          */
         username: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * true stores the write as a staged change instead of sending it. A write with a body can send stage: true in the body instead.
+         */
+        stage?: 'true' | 'false';
+    };
     url: '/accounts/{accountId}/approved-creators/{username}';
 };
 
@@ -77580,7 +77935,7 @@ export type RemoveApprovedCreatorErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -77610,9 +77965,15 @@ export type RemoveApprovedCreatorErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -77657,6 +78018,10 @@ export type RemoveApprovedCreatorError = RemoveApprovedCreatorErrors[keyof Remov
 
 export type RemoveApprovedCreatorResponses = {
     /**
+     * Staged, with stage true in the body or ?stage=true: the write is stored and not sent. It answers the change (object ad_change), found at the Location header until POST /v2/ads/changes/{changeId}/confirm sends it.
+     */
+    202: AdChange;
+    /**
      * No content
      */
     204: void;
@@ -77676,7 +78041,12 @@ export type ApproveCreatorData = {
          */
         username: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * true stores the write as a staged change instead of sending it. A write with a body can send stage: true in the body instead.
+         */
+        stage?: 'true' | 'false';
+    };
     url: '/accounts/{accountId}/approved-creators/{username}';
 };
 
@@ -77684,7 +78054,7 @@ export type ApproveCreatorErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -77714,9 +78084,15 @@ export type ApproveCreatorErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -77771,6 +78147,10 @@ export type ApproveCreatorResponses = {
         id: string | null;
         approved: boolean;
     };
+    /**
+     * Staged, with stage true in the body or ?stage=true: the write is stored and not sent. It answers the change (object ad_change), found at the Location header until POST /v2/ads/changes/{changeId}/confirm sends it.
+     */
+    202: AdChange;
 };
 
 export type ApproveCreatorResponse = ApproveCreatorResponses[keyof ApproveCreatorResponses];
@@ -78475,6 +78855,12 @@ export type DeleteCatalogErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `linked_account_required`, `platform_api_error`.
@@ -78947,6 +79333,12 @@ export type DeleteCatalogProductErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -79843,6 +80235,10 @@ export type CreateCatalogProductOperationsData = {
          * A second connection whose Meta login holds catalog_management, when accountId alone cannot read the catalog. catalog_management is pending Meta App Review, so your connections do not hold it yet.
          */
         catalogAccountId?: string;
+        /**
+         * true stores the write as a staged change instead of sending it. A write with a body can send stage: true in the body instead.
+         */
+        stage?: 'true' | 'false';
     };
     url: '/catalogs/{catalogId}/product-operations';
 };
@@ -79851,7 +80247,7 @@ export type CreateCatalogProductOperationsErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -79869,7 +80265,7 @@ export type CreateCatalogProductOperationsErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `ads_connection_read_only`, `feature_not_available`, `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `ads_addon_required`, `ads_connection_read_only`, `feature_not_available`, `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -79881,7 +80277,7 @@ export type CreateCatalogProductOperationsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -79928,18 +80324,13 @@ export type CreateCatalogProductOperationsError = CreateCatalogProductOperations
 
 export type CreateCatalogProductOperationsResponses = {
     /**
-     * Success
+     * Accepted: Meta applies the batch after answering; read each handle at statusUrl. Staged, with stage true in the body or ?stage=true: the write is stored and not sent. It answers the change (object ad_change), found at the Location header until POST /v2/ads/changes/{changeId}/confirm sends it. The field object tells the two answers apart: catalog_product_batch for the write sent now, ad_change for a staged one.
      */
-    202: {
-        /**
-         * The batch handles Meta answered for these requests.
-         */
-        handles: Array<string>;
-        /**
-         * Where to read the status of each handle, with {handle} to fill in.
-         */
-        statusUrl: string;
-    };
+    202: ({
+        object?: 'catalog_product_batch';
+    } & MetaCatalogProductBatchAccepted) | ({
+        object?: 'ad_change';
+    } & AdChange);
 };
 
 export type CreateCatalogProductOperationsResponse = CreateCatalogProductOperationsResponses[keyof CreateCatalogProductOperationsResponses];
@@ -80067,6 +80458,10 @@ export type CreateCatalogFeedUploadData = {
          * A second connection whose Meta login holds catalog_management, when accountId alone cannot read the catalog. catalog_management is pending Meta App Review, so your connections do not hold it yet.
          */
         catalogAccountId?: string;
+        /**
+         * true stores the write as a staged change instead of sending it. A write with a body can send stage: true in the body instead.
+         */
+        stage?: 'true' | 'false';
     };
     url: '/catalogs/{catalogId}/feeds/{feedId}/uploads';
 };
@@ -80075,7 +80470,7 @@ export type CreateCatalogFeedUploadErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -80093,7 +80488,7 @@ export type CreateCatalogFeedUploadErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `ads_connection_read_only`, `feature_not_available`, `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `ads_addon_required`, `ads_connection_read_only`, `feature_not_available`, `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
      */
     403: _Error;
     /**
@@ -80105,7 +80500,7 @@ export type CreateCatalogFeedUploadErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -80146,14 +80541,13 @@ export type CreateCatalogFeedUploadError = CreateCatalogFeedUploadErrors[keyof C
 
 export type CreateCatalogFeedUploadResponses = {
     /**
-     * Success
+     * Accepted: Meta fetches and processes the file after answering; follow it at GET /v2/catalogs/{catalogId}/feeds/{feedId}/uploads. Staged, with stage true in the body or ?stage=true: the write is stored and not sent. It answers the change (object ad_change), found at the Location header until POST /v2/ads/changes/{changeId}/confirm sends it. The field object tells the two answers apart: feed_upload for the write sent now, ad_change for a staged one.
      */
-    202: {
-        /**
-         * The Meta id of the upload.
-         */
-        id: string;
-    };
+    202: ({
+        object?: 'feed_upload';
+    } & MetaFeedUploadAccepted) | ({
+        object?: 'ad_change';
+    } & AdChange);
 };
 
 export type CreateCatalogFeedUploadResponse = CreateCatalogFeedUploadResponses[keyof CreateCatalogFeedUploadResponses];
@@ -80218,6 +80612,12 @@ export type DeleteCatalogProductSetErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -80930,6 +81330,12 @@ export type DeleteAdAccountVideoErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -81967,7 +82373,7 @@ export type CreateManagedAdReviewRecheckErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -82000,6 +82406,12 @@ export type CreateManagedAdReviewRecheckErrors = {
      * Error codes: `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -82154,7 +82566,7 @@ export type CreateManagedAdAccountPageCheckErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -82187,6 +82599,12 @@ export type CreateManagedAdAccountPageCheckErrors = {
      * Error codes: `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -82348,7 +82766,7 @@ export type CreateManagedAdAccountMerchantCenterCheckErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -82381,6 +82799,12 @@ export type CreateManagedAdAccountMerchantCenterCheckErrors = {
      * Error codes: `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -82457,7 +82881,7 @@ export type CreateManagedAdAccountConversionLinkErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -82490,6 +82914,12 @@ export type CreateManagedAdAccountConversionLinkErrors = {
      * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -82555,7 +82985,7 @@ export type PauseManagedAdAccountErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -82588,6 +83018,12 @@ export type PauseManagedAdAccountErrors = {
      * Error codes: `account_parked`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -82657,7 +83093,7 @@ export type ResumeManagedAdAccountErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -82690,6 +83126,12 @@ export type ResumeManagedAdAccountErrors = {
      * Error codes: `account_parked`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -82761,7 +83203,7 @@ export type StopManagedAdAccountSpendErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -82794,6 +83236,12 @@ export type StopManagedAdAccountSpendErrors = {
      * Error codes: `account_parked`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -82863,7 +83311,7 @@ export type KeepManagedAdAccountErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -82896,6 +83344,12 @@ export type KeepManagedAdAccountErrors = {
      * Error codes: `account_parked`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -82967,7 +83421,7 @@ export type CloseManagedAdAccountErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -83000,6 +83454,12 @@ export type CloseManagedAdAccountErrors = {
      * Error codes: `account_parked`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -84183,6 +84643,12 @@ export type DeleteAdAccountValueRuleSetErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -86493,7 +86959,7 @@ export type CreateAdAccountFinanceRefreshErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -86526,6 +86992,12 @@ export type CreateAdAccountFinanceRefreshErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -86742,7 +87214,7 @@ export type CreateAdAccountHealthCheckErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -86775,6 +87247,12 @@ export type CreateAdAccountHealthCheckErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -88377,6 +88855,12 @@ export type DeleteKeywordErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `ads_connection_required`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`.
@@ -89079,6 +89563,12 @@ export type DeleteAdAccountExtensionAssetErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `ads_connection_required`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
@@ -89462,6 +89952,12 @@ export type DeleteAdAccountLabelErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -90241,6 +90737,12 @@ export type DeleteAdAccountNegativeKeywordListErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `ads_connection_required`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
@@ -90989,6 +91491,12 @@ export type DeleteAdAccountUserInvitationErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `ads_connection_required`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
@@ -91237,6 +91745,12 @@ export type DeleteAdAccountUserInvitationApprovalErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -92040,6 +92554,10 @@ export type CreateAdAccountCreativeTestData = {
          * The ads connection to act through. Live reads and writes need it when several connections on the key's profiles reach the ad account (without it, 409 ambiguous_account lists them in accepted), and on a Meta ad account the Facebook or Instagram account id v1 took in accountId works there. That id picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
          */
         connectionId?: string;
+        /**
+         * true stores the write as a staged change instead of sending it. A write with a body can send stage: true in the body instead.
+         */
+        stage?: 'true' | 'false';
     };
     url: '/ad-accounts/{adAccountId}/creative-tests';
 };
@@ -92048,7 +92566,7 @@ export type CreateAdAccountCreativeTestErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -92072,7 +92590,7 @@ export type CreateAdAccountCreativeTestErrors = {
     /**
      * Not found: the resource does not exist, or the caller cannot see it.
      *
-     * Error codes: `platform_api_error`, `post_not_found`, `resource_not_found`.
+     * Error codes: `account_not_found`, `platform_api_error`, `post_not_found`, `resource_not_found`.
      */
     404: _Error;
     /**
@@ -92119,9 +92637,9 @@ export type CreateAdAccountCreativeTestError = CreateAdAccountCreativeTestErrors
 
 export type CreateAdAccountCreativeTestResponses = {
     /**
-     * Success
+     * Accepted: follow the job in the Location header. Staged, with stage true in the body or ?stage=true: the write is stored and not sent. It answers the change (object ad_change), found at the Location header until POST /v2/ads/changes/{changeId}/confirm sends it.
      */
-    202: CreativeTestJob;
+    202: CreativeTestJob | AdChange;
 };
 
 export type CreateAdAccountCreativeTestResponse = CreateAdAccountCreativeTestResponses[keyof CreateAdAccountCreativeTestResponses];
@@ -93611,6 +94129,12 @@ export type RemovePageUserErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `linked_account_required`, `platform_api_error`, `platform_not_supported`.
@@ -93968,6 +94492,12 @@ export type RemoveAdAccountUserErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -94937,7 +95467,7 @@ export type DeleteLeadErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -94964,6 +95494,12 @@ export type DeleteLeadErrors = {
      * Error codes: `platform_api_error`, `resource_not_found`.
      */
     404: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -98063,6 +98599,12 @@ export type DeleteAudienceErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `ads_connection_required`, `feature_not_available`, `invalid_field_value`, `linked_account_required`, `platform_api_error`.
@@ -98955,7 +99497,7 @@ export type DeleteTargetingPresetErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `custom_audience_terms_not_accepted`, `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `custom_audience_terms_not_accepted`, `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -98988,6 +99530,12 @@ export type DeleteTargetingPresetErrors = {
      * Error codes: `account_parked`, `ambiguous_account`, `audience_in_use`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -99826,7 +100374,7 @@ export type DeleteAdChangeErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -99859,6 +100407,12 @@ export type DeleteAdChangeErrors = {
      * Error codes: `change_not_staged`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -100086,7 +100640,7 @@ export type ConfirmAdChangeErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -100119,6 +100673,12 @@ export type ConfirmAdChangeErrors = {
      * Error codes: `change_approval_pending`, `change_not_staged`, `change_target_changed`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -100159,11 +100719,11 @@ export type ConfirmAdChangeResponses = {
     /**
      * Success
      */
-    200: AdChange | AdCreateJob | AdBoostJob | AdMessagingJob | AdVideoUploadJob | AdCopyJob | AdSetCopyJob | CampaignCopyJob | CampaignStatusChangeJob;
+    200: AdChange | AdCreateJob | AdBoostJob | AdMessagingJob | AdVideoUploadJob | CreativeTestJob | AdCopyJob | AdSetCopyJob | CampaignCopyJob | CampaignStatusChangeJob;
     /**
      * Accepted: follow the job in the Location header
      */
-    202: AdChange | AdCreateJob | AdBoostJob | AdMessagingJob | AdVideoUploadJob | AdCopyJob | AdSetCopyJob | CampaignCopyJob | CampaignStatusChangeJob;
+    202: AdChange | AdCreateJob | AdBoostJob | AdMessagingJob | AdVideoUploadJob | CreativeTestJob | AdCopyJob | AdSetCopyJob | CampaignCopyJob | CampaignStatusChangeJob;
 };
 
 export type ConfirmAdChangeResponse = ConfirmAdChangeResponses[keyof ConfirmAdChangeResponses];
@@ -100271,7 +100831,7 @@ export type RequestAdChangeApprovalErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -100304,6 +100864,12 @@ export type RequestAdChangeApprovalErrors = {
      * Error codes: `change_not_staged`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -100667,6 +101233,12 @@ export type DeleteCampaignErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -101607,6 +102179,12 @@ export type DeleteAssetGroupErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -104354,6 +104932,12 @@ export type DeleteAdSetErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `ads_connection_required`, `platform_api_error`.
@@ -105652,6 +106236,12 @@ export type DeleteAdErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `ads_connection_required`, `platform_api_error`.
@@ -106453,7 +107043,7 @@ export type CreateAdReviewCheckErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -106486,6 +107076,12 @@ export type CreateAdReviewCheckErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -106677,7 +107273,7 @@ export type DismissAdAccountAlertErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -106710,6 +107306,12 @@ export type DismissAdAccountAlertErrors = {
      * Error codes: `account_parked`, `ambiguous_account`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -109195,7 +109797,7 @@ export type DeletePostWindowErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -109222,6 +109824,12 @@ export type DeletePostWindowErrors = {
      * Error codes: `platform_api_error`, `resource_not_found`.
      */
     404: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -109800,7 +110408,7 @@ export type DeleteAutomationTemplateErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -109827,6 +110435,12 @@ export type DeleteAutomationTemplateErrors = {
      * Error codes: `platform_api_error`, `resource_not_found`.
      */
     404: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -110489,7 +111103,7 @@ export type UndoAutomationActionErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -110522,6 +111136,12 @@ export type UndoAutomationActionErrors = {
      * Error codes: `account_parked`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -111265,7 +111885,7 @@ export type DeleteAiProviderErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -111292,6 +111912,12 @@ export type DeleteAiProviderErrors = {
      * Error codes: `platform_api_error`, `user_not_found`.
      */
     404: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -112067,7 +112693,7 @@ export type DeleteAutomationErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -112094,6 +112720,12 @@ export type DeleteAutomationErrors = {
      * Error codes: `platform_api_error`, `resource_not_found`.
      */
     404: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -112447,7 +113079,7 @@ export type PauseAutomationErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -112474,6 +113106,12 @@ export type PauseAutomationErrors = {
      * Error codes: `platform_api_error`, `resource_not_found`.
      */
     404: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -112531,7 +113169,7 @@ export type PreviewAutomationErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -112564,6 +113202,12 @@ export type PreviewAutomationErrors = {
      * Error codes: `account_parked`, `history_loading`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -112621,7 +113265,7 @@ export type BacktestAutomationErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -112648,6 +113292,12 @@ export type BacktestAutomationErrors = {
      * Error codes: `platform_api_error`, `resource_not_found`.
      */
     404: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -112799,7 +113449,7 @@ export type TakeOverAutomationErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -112832,6 +113482,12 @@ export type TakeOverAutomationErrors = {
      * Error codes: `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -114058,7 +114714,7 @@ export type DeleteAutomationEnrollmentErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -114091,6 +114747,12 @@ export type DeleteAutomationEnrollmentErrors = {
      * Error codes: `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -114319,7 +114981,7 @@ export type RestoreAutomationVersionErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -114352,6 +115014,12 @@ export type RestoreAutomationVersionErrors = {
      * Error codes: `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -114629,7 +115297,7 @@ export type DeleteBlogErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `platform_not_supported`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `platform_not_supported`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -114668,6 +115336,12 @@ export type DeleteBlogErrors = {
      * Error codes: `account_disconnected`, `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -115269,7 +115943,7 @@ export type UnscheduleBlogArticlesErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `platform_not_supported`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `platform_not_supported`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -115302,6 +115976,12 @@ export type UnscheduleBlogArticlesErrors = {
      * Error codes: `account_disconnected`, `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -115485,7 +116165,7 @@ export type DeleteBlogArticleErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `platform_not_supported`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `platform_not_supported`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -115518,6 +116198,12 @@ export type DeleteBlogArticleErrors = {
      * Error codes: `account_disconnected`, `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -115903,7 +116589,7 @@ export type CreateBlogTestDeliveryErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `platform_not_supported`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `platform_not_supported`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -115936,6 +116622,12 @@ export type CreateBlogTestDeliveryErrors = {
      * Error codes: `account_disconnected`, `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -116475,7 +117167,7 @@ export type RemoveDiscordMemberRoleErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -116508,6 +117200,12 @@ export type RemoveDiscordMemberRoleErrors = {
      * Error codes: `account_parked`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -116757,7 +117455,7 @@ export type DeleteDiscordRoleErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -116790,6 +117488,12 @@ export type DeleteDiscordRoleErrors = {
      * Error codes: `account_parked`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -117166,7 +117870,7 @@ export type DeleteDiscordEventErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -117199,6 +117903,12 @@ export type DeleteDiscordEventErrors = {
      * Error codes: `account_parked`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -117654,7 +118364,7 @@ export type UnpinDiscordMessageErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -117687,6 +118397,12 @@ export type UnpinDiscordMessageErrors = {
      * Error codes: `account_parked`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -117747,7 +118463,7 @@ export type DeleteDiscordMessageErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -117780,6 +118496,12 @@ export type DeleteDiscordMessageErrors = {
      * Error codes: `account_parked`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -117842,7 +118564,7 @@ export type CrosspostDiscordMessageErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -117875,6 +118597,12 @@ export type CrosspostDiscordMessageErrors = {
      * Error codes: `account_parked`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -118481,7 +119209,7 @@ export type UndoXRetweetErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `account_disconnected`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`, `unknown_field`.
+     * Error codes: `account_disconnected`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -118514,6 +119242,12 @@ export type UndoXRetweetErrors = {
      * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -118666,7 +119400,7 @@ export type RemoveXBookmarkErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `account_disconnected`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`, `unknown_field`.
+     * Error codes: `account_disconnected`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -118699,6 +119433,12 @@ export type RemoveXBookmarkErrors = {
      * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -118851,7 +119591,7 @@ export type UnfollowXuserErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `account_disconnected`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`, `unknown_field`.
+     * Error codes: `account_disconnected`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -118884,6 +119624,12 @@ export type UnfollowXuserErrors = {
      * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -119121,7 +119867,7 @@ export type DeleteWhatsAppSandboxSessionErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -119148,6 +119894,12 @@ export type DeleteWhatsAppSandboxSessionErrors = {
      * Error codes: `platform_api_error`, `resource_not_found`.
      */
     404: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -119635,7 +120387,7 @@ export type DeleteWhatsAppTemplateErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -119668,6 +120420,12 @@ export type DeleteWhatsAppTemplateErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -120604,7 +121362,7 @@ export type DeleteWhatsAppFlowErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -120637,6 +121395,12 @@ export type DeleteWhatsAppFlowErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -122647,7 +123411,7 @@ export type UnlinkWhatsAppCatalogErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -122680,6 +123444,12 @@ export type UnlinkWhatsAppCatalogErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -122860,7 +123630,7 @@ export type ClearWhatsAppConversationalAutomationErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -122893,6 +123663,12 @@ export type ClearWhatsAppConversationalAutomationErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -123312,7 +124088,7 @@ export type DisableWhatsAppCallingErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -123345,6 +124121,12 @@ export type DisableWhatsAppCallingErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -124681,7 +125463,7 @@ export type DeleteWhatsAppGroupErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -124714,6 +125496,12 @@ export type DeleteWhatsAppGroupErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -125009,7 +125797,7 @@ export type CreateWhatsAppGroupInviteLinkErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -125042,6 +125830,12 @@ export type CreateWhatsAppGroupInviteLinkErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -126590,7 +127384,7 @@ export type CancelPhoneNumberPortInErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -126623,6 +127417,12 @@ export type CancelPhoneNumberPortInErrors = {
      * Error codes: `invalid_field_value`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -127441,7 +128241,7 @@ export type DeleteSipTrunkErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -127468,6 +128268,12 @@ export type DeleteSipTrunkErrors = {
      * Error codes: `platform_api_error`, `sip_trunk_not_found`.
      */
     404: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -127621,7 +128427,7 @@ export type RotateSipTrunkCredentialsErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -127654,6 +128460,12 @@ export type RotateSipTrunkCredentialsErrors = {
      * Error codes: `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -127884,7 +128696,7 @@ export type DeleteStockWatchErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -127911,6 +128723,12 @@ export type DeleteStockWatchErrors = {
      * Error codes: `platform_api_error`, `stock_watch_not_found`.
      */
     404: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -128636,7 +129454,7 @@ export type DeleteBrandedCallingBusinessErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -128669,6 +129487,12 @@ export type DeleteBrandedCallingBusinessErrors = {
      * Error codes: `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -129185,7 +130009,7 @@ export type DeleteBrandedCallingIdentityErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -129218,6 +130042,12 @@ export type DeleteBrandedCallingIdentityErrors = {
      * Error codes: `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -129494,7 +130324,7 @@ export type SendBrandedCallingEmailVerificationErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -129527,6 +130357,12 @@ export type SendBrandedCallingEmailVerificationErrors = {
      * Error codes: `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -129673,7 +130509,7 @@ export type RemoveBrandedCallingIdentityNumbersErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -129700,6 +130536,12 @@ export type RemoveBrandedCallingIdentityNumbersErrors = {
      * Error codes: `platform_api_error`, `resource_not_found`.
      */
     404: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -130982,7 +131824,7 @@ export type ReleasePhoneNumberErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -131015,6 +131857,12 @@ export type ReleasePhoneNumberErrors = {
      * Error codes: `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -131359,7 +132207,7 @@ export type DisablePhoneNumberSmsErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -131386,6 +132234,12 @@ export type DisablePhoneNumberSmsErrors = {
      * Error codes: `account_not_found`, `platform_api_error`, `resource_not_found`.
      */
     404: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -131440,7 +132294,7 @@ export type EnablePhoneNumberSmsErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -131473,6 +132327,12 @@ export type EnablePhoneNumberSmsErrors = {
      * Error codes: `invalid_resource_state`, `platform_api_error`, `profile_platform_conflict`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -131612,7 +132472,7 @@ export type DisablePhoneNumberVoiceErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -131639,6 +132499,12 @@ export type DisablePhoneNumberVoiceErrors = {
      * Error codes: `account_not_found`, `platform_api_error`, `resource_not_found`.
      */
     404: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -132272,7 +133138,7 @@ export type DeactivateRcsAgentErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -132305,6 +133171,12 @@ export type DeactivateRcsAgentErrors = {
      * Error codes: `invalid_resource_state`, `platform_api_error`, `profile_platform_conflict`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -132847,7 +133719,7 @@ export type RemoveRcsTestDeviceErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -132874,6 +133746,12 @@ export type RemoveRcsTestDeviceErrors = {
      * Error codes: `invalid_resource_state`, `platform_api_error`, `resource_not_found`.
      */
     404: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -133366,7 +134244,7 @@ export type DeleteSmsSenderIdErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -133399,6 +134277,12 @@ export type DeleteSmsSenderIdErrors = {
      * Error codes: `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -134158,7 +135042,7 @@ export type DeactivateSmsRegistrationErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -134185,6 +135069,12 @@ export type DeactivateSmsRegistrationErrors = {
      * Error codes: `account_not_found`, `platform_api_error`.
      */
     404: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -134507,7 +135397,7 @@ export type ResendSmsRegistrationCodeErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -134534,6 +135424,12 @@ export type ResendSmsRegistrationCodeErrors = {
      * Error codes: `account_not_found`, `platform_api_error`.
      */
     404: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -134967,7 +135863,7 @@ export type CancelImessageSenderErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -135000,6 +135896,12 @@ export type CancelImessageSenderErrors = {
      * Error codes: `imessage_sender_setting_up`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -135396,7 +136298,7 @@ export type ReserveImessageAvailableNumberErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -135429,6 +136331,12 @@ export type ReserveImessageAvailableNumberErrors = {
      * Error codes: `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -135892,7 +136800,7 @@ export type RemoveImessageGroupParticipantErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -135925,6 +136833,12 @@ export type RemoveImessageGroupParticipantErrors = {
      * Error codes: `account_parked`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -136151,7 +137065,7 @@ export type RemoveImessageSandboxContactErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -136178,6 +137092,12 @@ export type RemoveImessageSandboxContactErrors = {
      * Error codes: `platform_api_error`, `resource_not_found`.
      */
     404: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -136996,7 +137916,7 @@ export type DeleteCommentErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `ad_not_commentable`, `ads_connection_required`, `invalid_field_value`, `missing_required_field`, `mutually_exclusive_fields`, `platform_api_error`, `platform_not_supported`, `unknown_field`.
+     * Error codes: `ad_not_commentable`, `ads_connection_required`, `invalid_field_value`, `missing_required_field`, `mutually_exclusive_fields`, `platform_api_error`, `platform_not_supported`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -137029,6 +137949,12 @@ export type DeleteCommentErrors = {
      * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -137242,7 +138168,7 @@ export type UnlikePostErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `instagram_business_account_unresolved`, `instagram_likes_require_facebook_login`, `invalid_field_value`, `missing_required_field`, `platform_api_error`, `platform_not_supported`, `unknown_field`.
+     * Error codes: `instagram_business_account_unresolved`, `instagram_likes_require_facebook_login`, `invalid_field_value`, `missing_required_field`, `platform_api_error`, `platform_not_supported`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -137275,6 +138201,12 @@ export type UnlikePostErrors = {
      * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -138086,7 +139018,7 @@ export type DeleteReviewReplyErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `platform_not_supported`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `platform_not_supported`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -138119,6 +139051,12 @@ export type DeleteReviewReplyErrors = {
      * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -140844,7 +141782,7 @@ export type DeleteCollectionErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `platform_not_supported`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `platform_not_supported`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -140877,6 +141815,12 @@ export type DeleteCollectionErrors = {
      * Error codes: `account_disconnected`, `account_parked`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -141943,7 +142887,7 @@ export type DeleteStorePageErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `platform_not_supported`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `platform_not_supported`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -141976,6 +142920,12 @@ export type DeleteStorePageErrors = {
      * Error codes: `account_disconnected`, `account_parked`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -142457,7 +143407,7 @@ export type DeleteStoreDiscountErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `platform_not_supported`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `platform_not_supported`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -142490,6 +143440,12 @@ export type DeleteStoreDiscountErrors = {
      * Error codes: `account_disconnected`, `account_parked`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -143150,7 +144106,7 @@ export type DeleteStoreMenuErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `platform_not_supported`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `platform_not_supported`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -143183,6 +144139,12 @@ export type DeleteStoreMenuErrors = {
      * Error codes: `account_disconnected`, `account_parked`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -143652,7 +144614,7 @@ export type DeleteStoreRedirectErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `platform_not_supported`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `platform_not_supported`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -143685,6 +144647,12 @@ export type DeleteStoreRedirectErrors = {
      * Error codes: `account_disconnected`, `account_parked`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -144155,7 +145123,7 @@ export type DeleteStoreMetaobjectErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `platform_not_supported`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `platform_not_supported`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -144188,6 +145156,12 @@ export type DeleteStoreMetaobjectErrors = {
      * Error codes: `account_disconnected`, `account_parked`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -144827,7 +145801,7 @@ export type DeleteStoreMarketingActivityErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `platform_not_supported`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `platform_not_supported`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -144860,6 +145834,12 @@ export type DeleteStoreMarketingActivityErrors = {
      * Error codes: `account_disconnected`, `account_parked`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -145339,7 +146319,7 @@ export type DeleteStoreCatalogSyncErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `platform_not_supported`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `platform_not_supported`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -145372,6 +146352,12 @@ export type DeleteStoreCatalogSyncErrors = {
      * Error codes: `account_disconnected`, `account_parked`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -145517,7 +146503,7 @@ export type RunStoreCatalogSyncErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `platform_not_supported`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `platform_not_supported`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -145550,6 +146536,12 @@ export type RunStoreCatalogSyncErrors = {
      * Error codes: `account_disconnected`, `account_parked`, `catalog_sync_conflict`, `idempotency_conflict`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -147514,7 +148506,7 @@ export type DeleteCustomFieldErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -147547,6 +148539,12 @@ export type DeleteCustomFieldErrors = {
      * Error codes: `idempotency_conflict`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -147800,7 +148798,7 @@ export type DeleteContactOptOutErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -147833,6 +148831,12 @@ export type DeleteContactOptOutErrors = {
      * Error codes: `platform_api_error`, `recipient_opted_out`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -148147,7 +149151,7 @@ export type DeleteContactErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -148174,6 +149178,12 @@ export type DeleteContactErrors = {
      * Error codes: `contact_not_found`, `platform_api_error`.
      */
     404: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -148748,7 +149758,7 @@ export type DeleteBroadcastErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -148781,6 +149791,12 @@ export type DeleteBroadcastErrors = {
      * Error codes: `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -149122,7 +150138,7 @@ export type CancelBroadcastErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -149155,6 +150171,12 @@ export type CancelBroadcastErrors = {
      * Error codes: `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -149210,7 +150232,7 @@ export type SendBroadcastErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `platform_not_supported`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `platform_not_supported`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -149243,6 +150265,12 @@ export type SendBroadcastErrors = {
      * Error codes: `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -149929,7 +150957,7 @@ export type CreateBrowserCallSessionErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `platform_api_error`, `unknown_field`.
+     * Error codes: `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -149950,6 +150978,12 @@ export type CreateBrowserCallSessionErrors = {
      * Error codes: `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -150801,7 +151835,7 @@ export type EndCallErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -150828,6 +151862,12 @@ export type EndCallErrors = {
      * Error codes: `platform_api_error`, `resource_not_found`.
      */
     404: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -150937,7 +151977,7 @@ export type TransferCallErrors = {
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
-     * Error codes: `platform_api_error`, `rate_limited`.
+     * Error codes: `call_limit_reached`, `platform_api_error`, `rate_limited`.
      */
     429: _Error;
     /**
@@ -152438,7 +153478,7 @@ export type DeleteConversationErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -152471,6 +153511,12 @@ export type DeleteConversationErrors = {
      * Error codes: `account_parked`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -152968,7 +154014,7 @@ export type CreateConversationReadErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `platform_not_supported`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `platform_not_supported`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -153001,6 +154047,12 @@ export type CreateConversationReadErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -153067,7 +154119,7 @@ export type CreateTypingIndicatorErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -153100,6 +154152,12 @@ export type CreateTypingIndicatorErrors = {
      * Error codes: `account_parked`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -153274,7 +154332,7 @@ export type DeleteMessageErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `platform_not_supported`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `platform_not_supported`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -153307,6 +154365,12 @@ export type DeleteMessageErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `invalid_resource_state`, `platform_api_error`, `unsend_window_expired`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -153490,7 +154554,7 @@ export type DeleteMessageReactionErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -153523,6 +154587,12 @@ export type DeleteMessageReactionErrors = {
      * Error codes: `account_parked`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -154007,7 +155077,7 @@ export type DeleteConversationLabelErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `platform_not_supported`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `platform_not_supported`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -154040,6 +155110,12 @@ export type DeleteConversationLabelErrors = {
      * Error codes: `account_parked`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -154315,7 +155391,7 @@ export type DeleteAccountConversationLabelErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `platform_not_supported`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `platform_not_supported`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -154348,6 +155424,12 @@ export type DeleteAccountConversationLabelErrors = {
      * Error codes: `account_parked`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -155453,7 +156535,7 @@ export type ActivateCreatorCampaignErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -155486,6 +156568,12 @@ export type ActivateCreatorCampaignErrors = {
      * Error codes: `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -155538,7 +156626,7 @@ export type PauseCreatorCampaignErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -155571,6 +156659,12 @@ export type PauseCreatorCampaignErrors = {
      * Error codes: `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -155626,7 +156720,7 @@ export type CloseCreatorCampaignErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -155659,6 +156753,12 @@ export type CloseCreatorCampaignErrors = {
      * Error codes: `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -155816,7 +156916,7 @@ export type CreateCreatorCampaignInviteLinkErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -155849,6 +156949,12 @@ export type CreateCreatorCampaignInviteLinkErrors = {
      * Error codes: `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -156286,7 +157392,7 @@ export type ApproveCreatorCampaignParticipantErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -156319,6 +157425,12 @@ export type ApproveCreatorCampaignParticipantErrors = {
      * Error codes: `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -156372,7 +157484,7 @@ export type DenyCreatorCampaignParticipantErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -156405,6 +157517,12 @@ export type DenyCreatorCampaignParticipantErrors = {
      * Error codes: `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -156458,7 +157576,7 @@ export type SuspendCreatorCampaignParticipantErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -156491,6 +157609,12 @@ export type SuspendCreatorCampaignParticipantErrors = {
      * Error codes: `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -156544,7 +157668,7 @@ export type ReinstateCreatorCampaignParticipantErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -156577,6 +157701,12 @@ export type ReinstateCreatorCampaignParticipantErrors = {
      * Error codes: `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -156630,7 +157760,7 @@ export type RemoveCreatorCampaignParticipantErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -156663,6 +157793,12 @@ export type RemoveCreatorCampaignParticipantErrors = {
      * Error codes: `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -156719,7 +157855,7 @@ export type ResendCreatorCampaignInviteErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -156752,6 +157888,12 @@ export type ResendCreatorCampaignInviteErrors = {
      * Error codes: `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -157200,7 +158342,7 @@ export type ApproveCreatorCampaignSubmissionErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -157233,6 +158375,12 @@ export type ApproveCreatorCampaignSubmissionErrors = {
      * Error codes: `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -157392,7 +158540,7 @@ export type ReopenCreatorCampaignSubmissionErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -157425,6 +158573,12 @@ export type ReopenCreatorCampaignSubmissionErrors = {
      * Error codes: `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -157668,7 +158822,7 @@ export type ApproveCreatorCampaignDraftErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -157701,6 +158855,12 @@ export type ApproveCreatorCampaignDraftErrors = {
      * Error codes: `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -158118,7 +159278,7 @@ export type ApproveCreatorCampaignSampleErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `platform_not_supported`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `platform_not_supported`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -158151,6 +159311,12 @@ export type ApproveCreatorCampaignSampleErrors = {
      * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -159758,7 +160924,7 @@ export type ConfirmPayoutBatchErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -159791,6 +160957,12 @@ export type ConfirmPayoutBatchErrors = {
      * Error codes: `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -159852,7 +161024,7 @@ export type CancelPayoutBatchErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -159885,6 +161057,12 @@ export type CancelPayoutBatchErrors = {
      * Error codes: `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -160322,7 +161500,7 @@ export type CreatePayeeOnboardingLinkErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -160355,6 +161533,12 @@ export type CreatePayeeOnboardingLinkErrors = {
      * Error codes: `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -160588,7 +161772,7 @@ export type ConfirmBalanceTopUpErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -160621,6 +161805,12 @@ export type ConfirmBalanceTopUpErrors = {
      * Error codes: `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -160682,7 +161872,7 @@ export type CancelBalanceTopUpErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -160715,6 +161905,12 @@ export type CancelBalanceTopUpErrors = {
      * Error codes: `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -161577,7 +162773,7 @@ export type RemoveCreatorPortalAccountErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -161610,6 +162806,12 @@ export type RemoveCreatorPortalAccountErrors = {
      * Error codes: `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -162357,7 +163559,7 @@ export type CreateCreatorPortalPayoutLoginErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -162390,6 +163592,12 @@ export type CreateCreatorPortalPayoutLoginErrors = {
      * Error codes: `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -162721,7 +163929,7 @@ export type DeleteWebhookErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -162748,6 +163956,12 @@ export type DeleteWebhookErrors = {
      * Error codes: `platform_api_error`, `user_not_found`, `webhook_not_found`.
      */
     404: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -163393,7 +164607,7 @@ export type CreateWebhookRedeliveryErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `invalid_resource_state`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `invalid_resource_state`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -163426,6 +164640,12 @@ export type CreateWebhookRedeliveryErrors = {
      * Error codes: `idempotency_conflict`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -164861,7 +166081,7 @@ export type RemoveTeamMemberErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -164894,6 +166114,12 @@ export type RemoveTeamMemberErrors = {
      * Error codes: `idempotency_conflict`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -165253,7 +166479,7 @@ export type ResendTeamInvitationErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -165286,6 +166512,12 @@ export type ResendTeamInvitationErrors = {
      * Error codes: `idempotency_conflict`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -165450,7 +166682,7 @@ export type CancelTeamInvitationErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -165483,6 +166715,12 @@ export type CancelTeamInvitationErrors = {
      * Error codes: `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -165751,7 +166989,7 @@ export type DeclineTeamJoinRequestErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -165784,6 +167022,12 @@ export type DeclineTeamJoinRequestErrors = {
      * Error codes: `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -166205,7 +167449,7 @@ export type DeleteApiKeyErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -166232,6 +167476,12 @@ export type DeleteApiKeyErrors = {
      * Error codes: `api_key_not_found`, `platform_api_error`, `workspace_not_found`.
      */
     404: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -167082,7 +168332,7 @@ export type DeletePaymentMethodErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -167115,6 +168365,12 @@ export type DeletePaymentMethodErrors = {
      * Error codes: `invalid_resource_state`, `last_payment_method_blocked_active_subscription`, `last_payment_method_blocked_billable_usage`, `last_payment_method_blocked_open_invoice`, `last_payment_method_blocked_switch_in_flight`, `plan_managed_manually`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -167267,7 +168523,7 @@ export type CreateCardVerificationErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `billing_setup_incomplete`, `platform_api_error`, `unknown_field`.
+     * Error codes: `billing_setup_incomplete`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -167300,6 +168556,12 @@ export type CreateCardVerificationErrors = {
      * Error codes: `idempotency_conflict`, `invalid_resource_state`, `plan_managed_manually`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -167784,7 +169046,7 @@ export type ReactivateBillingErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `invalid_resource_state`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `invalid_resource_state`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -167817,6 +169079,12 @@ export type ReactivateBillingErrors = {
      * Error codes: `idempotency_conflict`, `invalid_resource_state`, `plan_managed_manually`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -168662,7 +169930,7 @@ export type DeleteConnectedAppErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -168689,6 +169957,12 @@ export type DeleteConnectedAppErrors = {
      * Error codes: `oauth_client_not_found`, `platform_api_error`.
      */
     404: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -169484,7 +170758,7 @@ export type DeleteWorkspaceErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -169517,6 +170791,12 @@ export type DeleteWorkspaceErrors = {
      * Error codes: `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -170570,7 +171850,7 @@ export type DeletePostErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -170597,6 +171877,12 @@ export type DeletePostErrors = {
      * Error codes: `platform_api_error`, `post_not_found`.
      */
     404: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -170902,7 +172188,7 @@ export type HidePostErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -170929,6 +172215,12 @@ export type HidePostErrors = {
      * Error codes: `platform_api_error`, `post_not_found`.
      */
     404: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -171098,7 +172390,7 @@ export type DeletePostPinErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `platform_not_supported`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `platform_not_supported`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -171131,6 +172423,12 @@ export type DeletePostPinErrors = {
      * Error codes: `account_parked`, `ambiguous_account`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -171735,7 +173033,7 @@ export type DeletePostRecyclingErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `account_notification_only`, `invalid_field_value`, `invalid_resource_state`, `linkedin_mentions_invalid`, `linkedin_mentions_limit_exceeded`, `media_empty_or_corrupt`, `missing_required_field`, `platform_api_error`, `platform_not_supported`, `unknown_field`.
+     * Error codes: `account_notification_only`, `invalid_field_value`, `invalid_resource_state`, `linkedin_mentions_invalid`, `linkedin_mentions_limit_exceeded`, `media_empty_or_corrupt`, `missing_required_field`, `platform_api_error`, `platform_not_supported`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -171768,6 +173066,12 @@ export type DeletePostRecyclingErrors = {
      * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`, `queue_slot_conflict`, `workspace_deletion_scheduled`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -172369,7 +173673,7 @@ export type CompleteMediaUploadErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -172396,6 +173700,12 @@ export type CompleteMediaUploadErrors = {
      * Error codes: `invalid_field_value`, `platform_api_error`.
      */
     404: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -172449,7 +173759,7 @@ export type CreateMediaUploadLinkErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -172476,6 +173786,12 @@ export type CreateMediaUploadLinkErrors = {
      * Error codes: `idempotency_conflict`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -172906,7 +174222,7 @@ export type DeleteProfileErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -172939,6 +174255,12 @@ export type DeleteProfileErrors = {
      * Error codes: `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -173359,7 +174681,7 @@ export type DeleteQueuesErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -173392,6 +174714,12 @@ export type DeleteQueuesErrors = {
      * Error codes: `idempotency_conflict`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -173654,7 +174982,7 @@ export type DeleteQueueErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -173687,6 +175015,12 @@ export type DeleteQueueErrors = {
      * Error codes: `idempotency_conflict`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -174616,7 +175950,7 @@ export type DeleteTrackingEventErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -174649,6 +175983,12 @@ export type DeleteTrackingEventErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -175448,7 +176788,7 @@ export type DeleteForwardingRuleErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -175475,6 +176815,12 @@ export type DeleteForwardingRuleErrors = {
      * Error codes: `platform_api_error`, `resource_not_found`.
      */
     404: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -175965,7 +177311,7 @@ export type DeleteTrackingSiteErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -175992,6 +177338,12 @@ export type DeleteTrackingSiteErrors = {
      * Error codes: `platform_api_error`, `tracking_site_not_found`.
      */
     404: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -176248,7 +177600,7 @@ export type RotateTrackingSiteKeyErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -176281,6 +177633,12 @@ export type RotateTrackingSiteKeyErrors = {
      * Error codes: `idempotency_conflict`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -176707,7 +178065,7 @@ export type CreateTrackingSiteInstallRetryErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -176740,6 +178098,12 @@ export type CreateTrackingSiteInstallRetryErrors = {
      * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -177595,7 +178959,7 @@ export type DeleteTrackingLinkErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -177622,6 +178986,12 @@ export type DeleteTrackingLinkErrors = {
      * Error codes: `platform_api_error`, `tracking_link_not_found`.
      */
     404: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -177856,7 +179226,7 @@ export type RotateTrackingLinkPostbackTokenErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -177889,6 +179259,12 @@ export type RotateTrackingLinkPostbackTokenErrors = {
      * Error codes: `idempotency_conflict`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -179128,6 +180504,12 @@ export type DeleteTrackingDestinationErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -181131,7 +182513,7 @@ export type DeleteConversionAuditMonitorErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -181158,6 +182540,12 @@ export type DeleteConversionAuditMonitorErrors = {
      * Error codes: `platform_api_error`, `resource_not_found`.
      */
     404: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
@@ -181573,6 +182961,12 @@ export type DeleteTrackingConversionActionErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -182426,6 +183820,12 @@ export type DeleteTrackingCustomGoalErrors = {
      */
     409: _Error;
     /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
      * Error codes: `ads_connection_required`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
@@ -182950,6 +184350,12 @@ export type DeleteTrackingCustomConversionErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -184466,7 +185872,7 @@ export type DeleteTrackingTagEventErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -184499,6 +185905,12 @@ export type DeleteTrackingTagEventErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -185204,7 +186616,7 @@ export type RemoveTrackingTagUserErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -185237,6 +186649,12 @@ export type RemoveTrackingTagUserErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -185671,7 +187089,7 @@ export type UnshareTrackingTagErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -185704,6 +187122,12 @@ export type UnshareTrackingTagErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
@@ -186023,7 +187447,7 @@ export type RemoveTrackingTagInstallErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `invalid_redirect_url`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `invalid_redirect_url`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -186056,6 +187480,12 @@ export type RemoveTrackingTagInstallErrors = {
      * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
      */
     409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
