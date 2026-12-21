@@ -151881,7 +151881,7 @@ export type CreateBroadcastData = {
              */
             components?: Array<unknown>;
             /**
-             * Template variable positions ("1", "2") to contact fields, resolved per recipient at send: {"1": {"field": "name"}} fills {{1}} with each contact name, or "there" when it has none.
+             * Template variable positions ("1", "2") to contact fields, resolved per recipient at send: {"1": {"field": "name"}} fills {{1}} with each contact name, or "there" when it has none. {"2": {"field": "customField", "customValue": "plan"}} fills {{2}} with each contact's custom field value under the slug "plan", read when the recipient is added (set the mapping first), or an empty string when it has none.
              */
             variableMapping?: {
                 [key: string]: {
@@ -152206,7 +152206,7 @@ export type UpdateBroadcastData = {
              */
             components?: Array<unknown>;
             /**
-             * Template variable positions ("1", "2") to contact fields, resolved per recipient at send: {"1": {"field": "name"}} fills {{1}} with each contact name, or "there" when it has none.
+             * Template variable positions ("1", "2") to contact fields, resolved per recipient at send: {"1": {"field": "name"}} fills {{1}} with each contact name, or "there" when it has none. {"2": {"field": "customField", "customValue": "plan"}} fills {{2}} with each contact's custom field value under the slug "plan", read when the recipient is added (set the mapping first), or an empty string when it has none.
              */
             variableMapping?: {
                 [key: string]: {
