@@ -38802,6 +38802,10 @@ export type Post = {
     contentNotRetained: boolean;
     profileId: string | null;
     createdBy: string;
+    /**
+     * Returned by getPost and listPosts with include=creator: the user createdBy names, as that user is now, also when they have left the team or workspace since. Null when that user was deleted.
+     */
+    creator?: PostCreator | null;
     queueId: string | null;
     /**
      * True when the post was added to a profile's queue: sent with queuedFromProfile on create or update, or queued by a CSV bulk upload.
@@ -38867,6 +38871,16 @@ export type Post = {
      * On create and update only: what may not go as asked, such as X text over the account's limit, media a platform leaves out, or a TikTok Business account whose day already holds TikTok's 15 posts. The post is saved all the same. An entry that starts with platforms[n] is about the destination at that position of the platforms you sent, or of the post when you sent none.
      */
     warnings?: Array<string>;
+};
+
+export type PostCreator = {
+    id: string;
+    name: string;
+    /**
+     * Only for the Zernio dashboard. API keys and OAuth apps never get the email of the creator.
+     */
+    email?: string;
+    image: string | null;
 };
 
 export type PostMediaItem = {
@@ -174111,7 +174125,7 @@ export type ListPostsData = {
          */
         includeHidden?: boolean;
         /**
-         * Comma-separated fields of the post to return, any of: id, status, title, content, contentNotRetained, profileId, createdBy, queueId, fromQueue, queuedFromProfile, externalId, scheduledFor, timezone, visibility, tags, hashtags, mentions, mediaItems, platforms, recycling, recycledFromPostId, createdAt, updatedAt, metadata. `id` always comes, and the fields not named are left out. Fields in `include` are added. Defaults to every field but metadata.
+         * Comma-separated fields of the post to return, any of: id, status, title, content, contentNotRetained, profileId, createdBy, creator, queueId, fromQueue, queuedFromProfile, externalId, scheduledFor, timezone, visibility, tags, hashtags, mentions, mediaItems, platforms, recycling, recycledFromPostId, createdAt, updatedAt, metadata. `id` always comes, and the fields not named are left out. Fields in `include` are added. Defaults to every field but metadata and creator.
          */
         fields?: string;
         /**
