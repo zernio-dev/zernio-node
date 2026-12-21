@@ -154807,7 +154807,7 @@ export type SendMessageErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `billing_setup_incomplete`, `idempotency_conflict`, `invalid_field_value`, `invalid_resource_state`, `not_thread_owner`, `platform_api_error`, `recipient_must_message_first`, `recipient_opted_out`.
+     * Error codes: `account_parked`, `ads_connection_required`, `billing_setup_incomplete`, `idempotency_conflict`, `invalid_field_value`, `invalid_resource_state`, `not_thread_owner`, `platform_api_error`, `recipient_must_message_first`, `recipient_opted_out`, `whatsapp_account_restricted`.
      */
     409: _Error;
     /**
@@ -169053,7 +169053,7 @@ export type CreateVerificationErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`, `recipient_must_message_first`, `recipient_opted_out`.
+     * Error codes: `account_parked`, `ads_connection_required`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`, `recipient_must_message_first`, `recipient_opted_out`, `whatsapp_account_restricted`.
      */
     409: _Error;
     /**
