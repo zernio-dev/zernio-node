@@ -29084,7 +29084,46 @@ export type Conversation = {
      * Only with include=referral.
      */
     referral?: ConversationReferralOutput | null;
-    [key: string]: unknown | (string | null) | string | (string | null) | (string | null) | (string | null) | (string | null) | true | ('active' | 'archived') | ('app' | 'ai_agent' | 'other') | 'requests' | (string | null) | (string | null) | number | (ConversationReferralOutput | null) | undefined;
+    /**
+     * A curated set of stored keys, absent when none is set: the referral keys of the ad or link the chat started from (ctwa_*, meta_ad_* and tiktok_ad_*, which include=referral reads). On GET /conversations also emailSubject on Gmail, Outlook and IMAP threads; webhook payloads carry the referral keys only.
+     */
+    metadata?: {
+        [key: string]: string;
+    };
+    humanHandoff?: ConversationHumanHandoff;
+    /**
+     * On GET /conversations: present on WhatsApp and iMessage group chats. Absent on webhook payloads.
+     */
+    isGroup?: true;
+    /**
+     * On GET /conversations, WhatsApp only: whether the account blocked this contact. Absent on other platforms and on webhook payloads.
+     */
+    contactBlocked?: boolean;
+    [key: string]: unknown | (string | null) | string | (string | null) | (string | null) | (string | null) | (string | null) | true | ('active' | 'archived') | ('app' | 'ai_agent' | 'other') | 'requests' | (string | null) | (string | null) | number | (ConversationReferralOutput | null) | {
+        [key: string]: string;
+    } | ConversationHumanHandoff | boolean | undefined;
+};
+
+/**
+ * On GET /conversations: present while the thread waits for a person or a teammate holds it. Absent otherwise, on X, Bluesky and Reddit conversations, and on webhook payloads.
+ */
+export type ConversationHumanHandoff = {
+    /**
+     * escalated: an automation handed the thread off and nobody has taken it yet. human: a teammate took it over and automations stay out of it.
+     */
+    status: 'escalated' | 'human';
+    /**
+     * When an automation handed the thread off, null when none did.
+     */
+    escalatedAt: string | null;
+    /**
+     * The teammate who took the thread over, null while it is only escalated.
+     */
+    agent: {
+        id: string;
+        name: string;
+        assignedAt: string;
+    } | null;
 };
 
 export type ConversationParticipantMatch = {
