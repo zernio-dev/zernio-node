@@ -104711,6 +104711,10 @@ export type UpdateCampaignData = {
         finalUrlSuffix?: string;
         name?: string;
         platformSpecificData?: {};
+        /**
+         * Google Search campaigns only. true turns AI Max on, which matches every keyword as broad match by default; false turns it off, with its text and final URL automation. Left out, the campaign keeps what it has.
+         */
+        aiMax?: boolean;
         status?: 'active' | 'paused';
     };
     headers?: {
