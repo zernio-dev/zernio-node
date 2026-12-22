@@ -29832,6 +29832,35 @@ export type CampaignParticipantRemovedWebhook = {
     test?: true;
 };
 
+export type CampaignParticipantPayoutUpdatedWebhook = {
+    /**
+     * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
+     */
+    id: string;
+    type: 'campaign_participant.payout_updated';
+    apiVersion: 2;
+    createdAt: string;
+    data: {
+        object: CreatorCampaignParticipant | {
+            id: string;
+            type: 'campaign_participant';
+            campaignId: string;
+        };
+        /**
+         * On a per-platform post event, the id of the platform entry in `platforms` the event is about.
+         */
+        legId?: string;
+    };
+    /**
+     * True when the campaign_participant was too large to send: `data.object` holds only `id`, `type` and `campaignId`, and `GET /v2/creator-campaigns/{campaignId}/participants/{participantId}` returns all of it.
+     */
+    dataTruncated?: true;
+    /**
+     * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
+     */
+    test?: true;
+};
+
 export type CampaignSubmissionReceivedWebhook = {
     /**
      * Stable for the event, so a redelivery repeats it. Also sent as the `webhook-id` header, signed with `webhook-timestamp` in `webhook-signature` (Standard Webhooks).
@@ -72736,6 +72765,12 @@ export type UpdateAdUrlTagsData = {
             [key: string]: string;
         };
     };
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         /**
          * The Zernio ad id or the platform ad id.
@@ -72791,7 +72826,7 @@ export type UpdateAdUrlTagsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -72803,7 +72838,7 @@ export type UpdateAdUrlTagsErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `ads_connection_required`, `platform_api_error`.
+     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `platform_api_error`.
      */
     422: _Error;
     /**
@@ -75031,6 +75066,12 @@ export type CreateAccountLeadFormResponse = CreateAccountLeadFormResponses[keyof
 
 export type DeleteLeadFormData = {
     body?: never;
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         formId: string;
     };
@@ -75085,7 +75126,7 @@ export type DeleteLeadFormErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_disconnected`, `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_disconnected`, `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -75097,7 +75138,7 @@ export type DeleteLeadFormErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `platform_api_error`, `platform_not_supported`.
+     * Error codes: `idempotency_key_reused`, `platform_api_error`, `platform_not_supported`.
      */
     422: _Error;
     /**
@@ -75847,6 +75888,12 @@ export type CreateAdAccountCreativeResponse = CreateAdAccountCreativeResponses[k
 
 export type DeleteCreativeData = {
     body?: never;
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         creativeId: string;
     };
@@ -75897,7 +75944,7 @@ export type DeleteCreativeErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -75909,7 +75956,7 @@ export type DeleteCreativeErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `linked_account_required`, `platform_api_error`, `platform_not_supported`, `query_too_large`.
+     * Error codes: `idempotency_key_reused`, `linked_account_required`, `platform_api_error`, `platform_not_supported`, `query_too_large`.
      */
     422: _Error;
     /**
@@ -76070,6 +76117,12 @@ export type UpdateCreativeData = {
     body: {
         name: string;
     };
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         creativeId: string;
     };
@@ -76120,7 +76173,7 @@ export type UpdateCreativeErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -76132,7 +76185,7 @@ export type UpdateCreativeErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `linked_account_required`, `platform_api_error`, `platform_not_supported`, `query_too_large`.
+     * Error codes: `idempotency_key_reused`, `linked_account_required`, `platform_api_error`, `platform_not_supported`, `query_too_large`.
      */
     422: _Error;
     /**
@@ -77456,6 +77509,12 @@ export type CreateAdAccountRfPredictionResponse = CreateAdAccountRfPredictionRes
 
 export type DeleteAdAccountRfPredictionData = {
     body?: never;
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         /**
          * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
@@ -77513,7 +77572,7 @@ export type DeleteAdAccountRfPredictionErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -77525,7 +77584,7 @@ export type DeleteAdAccountRfPredictionErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `ads_connection_required`, `invalid_field_value`, `linked_account_required`, `platform_api_error`, `platform_not_supported`, `query_too_large`.
+     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_field_value`, `linked_account_required`, `platform_api_error`, `platform_not_supported`, `query_too_large`.
      */
     422: _Error;
     /**
@@ -78324,6 +78383,12 @@ export type ListPartnershipContentResponse = ListPartnershipContentResponses[key
 
 export type DeletePartnershipAdCodeData = {
     body?: never;
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         /**
          * An Instagram, Facebook or Meta ads connection. Partnership ads act as the Instagram professional account linked to it.
@@ -78377,7 +78442,7 @@ export type DeletePartnershipAdCodeErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -78389,7 +78454,7 @@ export type DeletePartnershipAdCodeErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `instagram_business_account_unresolved`, `linked_account_required`, `platform_api_error`.
+     * Error codes: `idempotency_key_reused`, `instagram_business_account_unresolved`, `linked_account_required`, `platform_api_error`.
      */
     422: _Error;
     /**
@@ -78806,6 +78871,12 @@ export type ListPostBoostAccessResponse = ListPostBoostAccessResponses[keyof Lis
 
 export type RemovePostBoostAccessData = {
     body?: never;
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         /**
          * An Instagram, Facebook or Meta ads connection. Partnership ads act as the Instagram professional account linked to it.
@@ -78863,7 +78934,7 @@ export type RemovePostBoostAccessErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -78875,7 +78946,7 @@ export type RemovePostBoostAccessErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `instagram_business_account_unresolved`, `invalid_field_value`, `linked_account_required`, `platform_api_error`.
+     * Error codes: `idempotency_key_reused`, `instagram_business_account_unresolved`, `invalid_field_value`, `linked_account_required`, `platform_api_error`.
      */
     422: _Error;
     /**
@@ -78929,6 +79000,12 @@ export type RemovePostBoostAccessResponse = RemovePostBoostAccessResponses[keyof
 
 export type AllowPostBoostData = {
     body?: never;
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         /**
          * An Instagram, Facebook or Meta ads connection. Partnership ads act as the Instagram professional account linked to it.
@@ -78986,7 +79063,7 @@ export type AllowPostBoostErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -78998,7 +79075,7 @@ export type AllowPostBoostErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `instagram_business_account_unresolved`, `invalid_field_value`, `linked_account_required`, `platform_api_error`.
+     * Error codes: `idempotency_key_reused`, `instagram_business_account_unresolved`, `invalid_field_value`, `linked_account_required`, `platform_api_error`.
      */
     422: _Error;
     /**
@@ -79165,6 +79242,12 @@ export type CheckApprovedCreatorsResponse = CheckApprovedCreatorsResponses[keyof
 
 export type RemoveApprovedCreatorData = {
     body?: never;
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         /**
          * An Instagram, Facebook or Meta ads connection. Partnership ads act as the Instagram professional account linked to it.
@@ -79218,7 +79301,7 @@ export type RemoveApprovedCreatorErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -79230,7 +79313,7 @@ export type RemoveApprovedCreatorErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `instagram_business_account_unresolved`, `invalid_field_value`, `linked_account_required`, `platform_api_error`.
+     * Error codes: `idempotency_key_reused`, `instagram_business_account_unresolved`, `invalid_field_value`, `linked_account_required`, `platform_api_error`.
      */
     422: _Error;
     /**
@@ -79284,6 +79367,12 @@ export type RemoveApprovedCreatorResponse = RemoveApprovedCreatorResponses[keyof
 
 export type ApproveCreatorData = {
     body?: never;
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         /**
          * An Instagram, Facebook or Meta ads connection. Partnership ads act as the Instagram professional account linked to it.
@@ -79337,7 +79426,7 @@ export type ApproveCreatorErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -79349,7 +79438,7 @@ export type ApproveCreatorErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `instagram_business_account_unresolved`, `invalid_field_value`, `linked_account_required`, `platform_api_error`.
+     * Error codes: `idempotency_key_reused`, `instagram_business_account_unresolved`, `invalid_field_value`, `linked_account_required`, `platform_api_error`.
      */
     422: _Error;
     /**
@@ -80062,6 +80151,12 @@ export type CreateCatalogResponse = CreateCatalogResponses[keyof CreateCatalogRe
 
 export type DeleteCatalogData = {
     body?: never;
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         catalogId: string;
     };
@@ -80116,7 +80211,7 @@ export type DeleteCatalogErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -80128,7 +80223,7 @@ export type DeleteCatalogErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `linked_account_required`, `platform_api_error`.
+     * Error codes: `idempotency_key_reused`, `linked_account_required`, `platform_api_error`.
      */
     422: _Error;
     /**
@@ -80546,6 +80641,12 @@ export type CreateCatalogProductResponse = CreateCatalogProductResponses[keyof C
 
 export type DeleteCatalogProductData = {
     body?: never;
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         catalogId: string;
         productId: string;
@@ -80601,7 +80702,7 @@ export type DeleteCatalogProductErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -80613,7 +80714,7 @@ export type DeleteCatalogProductErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `linked_account_required`, `platform_api_error`.
+     * Error codes: `idempotency_key_reused`, `linked_account_required`, `platform_api_error`.
      */
     422: _Error;
     /**
@@ -80793,6 +80894,12 @@ export type UpdateCatalogProductData = {
         customLabel3?: string;
         customLabel4?: string;
     };
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         catalogId: string;
         productId: string;
@@ -80848,7 +80955,7 @@ export type UpdateCatalogProductErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -80860,7 +80967,7 @@ export type UpdateCatalogProductErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `linked_account_required`, `platform_api_error`.
+     * Error codes: `idempotency_key_reused`, `linked_account_required`, `platform_api_error`.
      */
     422: _Error;
     /**
@@ -81849,6 +81956,12 @@ export type CreateCatalogFeedUploadResponse = CreateCatalogFeedUploadResponses[k
 
 export type DeleteCatalogProductSetData = {
     body?: never;
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         catalogId: string;
         productSetId: string;
@@ -81904,7 +82017,7 @@ export type DeleteCatalogProductSetErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -81916,7 +82029,7 @@ export type DeleteCatalogProductSetErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `linked_account_required`, `platform_api_error`.
+     * Error codes: `idempotency_key_reused`, `linked_account_required`, `platform_api_error`.
      */
     422: _Error;
     /**
@@ -81966,6 +82079,12 @@ export type UpdateCatalogProductSetData = {
     body: {
         name?: string;
         filter?: {};
+    };
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
     };
     path: {
         catalogId: string;
@@ -82022,7 +82141,7 @@ export type UpdateCatalogProductSetErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -82034,7 +82153,7 @@ export type UpdateCatalogProductSetErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `linked_account_required`, `platform_api_error`.
+     * Error codes: `idempotency_key_reused`, `linked_account_required`, `platform_api_error`.
      */
     422: _Error;
     /**
@@ -82580,6 +82699,12 @@ export type CreateAdAccountVideoResponse = CreateAdAccountVideoResponses[keyof C
 
 export type DeleteAdAccountVideoData = {
     body?: never;
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         /**
          * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
@@ -82634,7 +82759,7 @@ export type DeleteAdAccountVideoErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -82646,7 +82771,7 @@ export type DeleteAdAccountVideoErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `ads_connection_required`, `invalid_field_value`, `linked_account_required`, `platform_api_error`, `platform_not_supported`, `query_too_large`.
+     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_field_value`, `linked_account_required`, `platform_api_error`, `platform_not_supported`, `query_too_large`.
      */
     422: _Error;
     /**
@@ -85932,6 +86057,12 @@ export type CreateAdAccountValueRuleSetResponse = CreateAdAccountValueRuleSetRes
 
 export type DeleteAdAccountValueRuleSetData = {
     body?: never;
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         /**
          * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
@@ -85989,7 +86120,7 @@ export type DeleteAdAccountValueRuleSetErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -86001,7 +86132,7 @@ export type DeleteAdAccountValueRuleSetErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `ads_connection_required`, `invalid_field_value`, `linked_account_required`, `platform_api_error`, `platform_not_supported`, `query_too_large`.
+     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_field_value`, `linked_account_required`, `platform_api_error`, `platform_not_supported`, `query_too_large`.
      */
     422: _Error;
     /**
@@ -86206,6 +86337,12 @@ export type UpdateAdAccountValueRuleSetData = {
             }>;
         }>;
     };
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         /**
          * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
@@ -86263,7 +86400,7 @@ export type UpdateAdAccountValueRuleSetErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -86275,7 +86412,7 @@ export type UpdateAdAccountValueRuleSetErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `ads_connection_required`, `invalid_field_value`, `linked_account_required`, `platform_api_error`, `platform_not_supported`, `query_too_large`.
+     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_field_value`, `linked_account_required`, `platform_api_error`, `platform_not_supported`, `query_too_large`.
      */
     422: _Error;
     /**
@@ -88201,6 +88338,12 @@ export type UpdateAdAccountData = {
         trackingUrlTemplate?: string;
         finalUrlSuffix?: string;
     };
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         /**
          * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
@@ -88254,7 +88397,7 @@ export type UpdateAdAccountErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -88266,7 +88409,7 @@ export type UpdateAdAccountErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `ads_connection_required`, `invalid_field_value`, `invalid_resource_state`, `linked_account_required`, `platform_api_error`.
+     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_field_value`, `invalid_resource_state`, `linked_account_required`, `platform_api_error`.
      */
     422: _Error;
     /**
@@ -90211,6 +90354,12 @@ export type ListAdAccountLocalServicesLeadConversationsResponse = ListAdAccountL
 
 export type DeleteKeywordData = {
     body?: never;
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         /**
          * The Zernio keyword id.
@@ -90260,7 +90409,7 @@ export type DeleteKeywordErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -90272,7 +90421,7 @@ export type DeleteKeywordErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `ads_connection_required`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`.
      */
     422: _Error;
     /**
@@ -90338,6 +90487,12 @@ export type UpdateKeywordData = {
          */
         cpcBid?: number;
     };
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         /**
          * The Zernio keyword id.
@@ -90387,7 +90542,7 @@ export type UpdateKeywordErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -90399,7 +90554,7 @@ export type UpdateKeywordErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `ads_connection_required`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`.
      */
     422: _Error;
     /**
@@ -90633,6 +90788,12 @@ export type UpdateAdAccountExtensionAssetsData = {
             };
         }>;
     };
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         /**
          * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
@@ -90686,7 +90847,7 @@ export type UpdateAdAccountExtensionAssetsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -90698,7 +90859,7 @@ export type UpdateAdAccountExtensionAssetsErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `ads_connection_required`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
+     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
      */
     422: _Error;
     /**
@@ -90925,6 +91086,12 @@ export type CreateAdAccountExtensionAssetsResponse = CreateAdAccountExtensionAss
 
 export type DeleteAdAccountExtensionAssetData = {
     body?: never;
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         /**
          * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
@@ -90986,7 +91153,7 @@ export type DeleteAdAccountExtensionAssetErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -90998,7 +91165,7 @@ export type DeleteAdAccountExtensionAssetErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `ads_connection_required`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
+     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
      */
     422: _Error;
     /**
@@ -91325,6 +91492,12 @@ export type CreateAdAccountLabelResponse = CreateAdAccountLabelResponses[keyof C
 
 export type DeleteAdAccountLabelData = {
     body?: never;
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         /**
          * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
@@ -91382,7 +91555,7 @@ export type DeleteAdAccountLabelErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -91394,7 +91567,7 @@ export type DeleteAdAccountLabelErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `ads_connection_required`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
+     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
      */
     422: _Error;
     /**
@@ -91461,6 +91634,12 @@ export type UpdateAdAccountLabelData = {
          */
         description?: string;
     };
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         /**
          * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
@@ -91518,7 +91697,7 @@ export type UpdateAdAccountLabelErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -91530,7 +91709,7 @@ export type UpdateAdAccountLabelErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `ads_connection_required`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
+     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
      */
     422: _Error;
     /**
@@ -91596,6 +91775,12 @@ export type DeleteAdAccountLabelAssignmentsData = {
         adIds?: Array<string>;
         keywordIds?: Array<string>;
     };
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         /**
          * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
@@ -91657,7 +91842,7 @@ export type DeleteAdAccountLabelAssignmentsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -91669,7 +91854,7 @@ export type DeleteAdAccountLabelAssignmentsErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `ads_connection_required`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
+     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
      */
     422: _Error;
     /**
@@ -91737,6 +91922,12 @@ export type CreateAdAccountLabelAssignmentsData = {
         adIds?: Array<string>;
         keywordIds?: Array<string>;
     };
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         /**
          * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
@@ -91794,7 +91985,7 @@ export type CreateAdAccountLabelAssignmentsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -91806,7 +91997,7 @@ export type CreateAdAccountLabelAssignmentsErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `ads_connection_required`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
+     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
      */
     422: _Error;
     /**
@@ -92133,6 +92324,12 @@ export type CreateAdAccountNegativeKeywordListResponse = CreateAdAccountNegative
 
 export type DeleteAdAccountNegativeKeywordListData = {
     body?: never;
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         /**
          * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
@@ -92190,7 +92387,7 @@ export type DeleteAdAccountNegativeKeywordListErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -92202,7 +92399,7 @@ export type DeleteAdAccountNegativeKeywordListErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `ads_connection_required`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
+     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
      */
     422: _Error;
     /**
@@ -92367,6 +92564,12 @@ export type UpdateAdAccountNegativeKeywordListData = {
     body: {
         name: string;
     };
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         /**
          * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
@@ -92424,7 +92627,7 @@ export type UpdateAdAccountNegativeKeywordListErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -92436,7 +92639,7 @@ export type UpdateAdAccountNegativeKeywordListErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `ads_connection_required`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
+     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
      */
     422: _Error;
     /**
@@ -92905,6 +93108,12 @@ export type CreateAdAccountUserInvitationResponse = CreateAdAccountUserInvitatio
 
 export type DeleteAdAccountUserInvitationData = {
     body?: never;
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         /**
          * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
@@ -92962,7 +93171,7 @@ export type DeleteAdAccountUserInvitationErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -92974,7 +93183,7 @@ export type DeleteAdAccountUserInvitationErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `ads_connection_required`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
+     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
      */
     422: _Error;
     /**
@@ -93160,6 +93369,12 @@ export type ListAdAccountUserInvitationApprovalsResponse = ListAdAccountUserInvi
 
 export type DeleteAdAccountUserInvitationApprovalData = {
     body?: never;
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         /**
          * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
@@ -93217,7 +93432,7 @@ export type DeleteAdAccountUserInvitationApprovalErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -93229,7 +93444,7 @@ export type DeleteAdAccountUserInvitationApprovalErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `ads_connection_required`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
+     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
      */
     422: _Error;
     /**
@@ -93416,6 +93631,12 @@ export type UpdateAdAccountManagerLinkData = {
         validateOnly?: boolean;
         action: 'accept' | 'decline' | 'cancel' | 'unlink';
     };
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         /**
          * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
@@ -93473,7 +93694,7 @@ export type UpdateAdAccountManagerLinkErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -93485,7 +93706,7 @@ export type UpdateAdAccountManagerLinkErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `ads_connection_required`, `invalid_field_value`, `platform_api_error`, `platform_not_supported`.
+     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_field_value`, `platform_api_error`, `platform_not_supported`.
      */
     422: _Error;
     /**
@@ -95603,6 +95824,12 @@ export type ListPageUsersResponse = ListPageUsersResponses[keyof ListPageUsersRe
 
 export type RemovePageUserData = {
     body?: never;
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         /**
          * The Meta ads connection of the business, or its Facebook or Instagram account. Other ad platforms answer 422, and platforms without ads 400.
@@ -95660,7 +95887,7 @@ export type RemovePageUserErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -95672,7 +95899,7 @@ export type RemovePageUserErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `linked_account_required`, `platform_api_error`, `platform_not_supported`.
+     * Error codes: `idempotency_key_reused`, `linked_account_required`, `platform_api_error`, `platform_not_supported`.
      */
     422: _Error;
     /**
@@ -95732,6 +95959,12 @@ export type AssignPageUserData = {
         businessId: string;
         tasks: Array<'MANAGE' | 'CREATE_CONTENT' | 'MODERATE' | 'MESSAGING' | 'ADVERTISE' | 'ANALYZE'>;
     };
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         /**
          * The Meta ads connection of the business, or its Facebook or Instagram account. Other ad platforms answer 422, and platforms without ads 400.
@@ -95789,7 +96022,7 @@ export type AssignPageUserErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -95801,7 +96034,7 @@ export type AssignPageUserErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `linked_account_required`, `platform_api_error`, `platform_not_supported`.
+     * Error codes: `idempotency_key_reused`, `linked_account_required`, `platform_api_error`, `platform_not_supported`.
      */
     422: _Error;
     /**
@@ -95973,6 +96206,12 @@ export type ListAdAccountUsersResponse = ListAdAccountUsersResponses[keyof ListA
 
 export type RemoveAdAccountUserData = {
     body?: never;
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         /**
          * A Meta ad account: The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids. Other platforms answer 422.
@@ -96030,7 +96269,7 @@ export type RemoveAdAccountUserErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -96042,7 +96281,7 @@ export type RemoveAdAccountUserErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `ads_connection_required`, `invalid_field_value`, `linked_account_required`, `platform_api_error`, `platform_not_supported`.
+     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_field_value`, `linked_account_required`, `platform_api_error`, `platform_not_supported`.
      */
     422: _Error;
     /**
@@ -96097,6 +96336,12 @@ export type RemoveAdAccountUserResponse = RemoveAdAccountUserResponses[keyof Rem
 export type AssignAdAccountUserData = {
     body: {
         tasks: Array<'MANAGE' | 'ADVERTISE' | 'ANALYZE' | 'DRAFT'>;
+    };
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
     };
     path: {
         /**
@@ -96155,7 +96400,7 @@ export type AssignAdAccountUserErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -96167,7 +96412,7 @@ export type AssignAdAccountUserErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `ads_connection_required`, `invalid_field_value`, `linked_account_required`, `platform_api_error`, `platform_not_supported`.
+     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_field_value`, `linked_account_required`, `platform_api_error`, `platform_not_supported`.
      */
     422: _Error;
     /**
@@ -100171,6 +100416,12 @@ export type CreateAdAccountAudienceResponse = CreateAdAccountAudienceResponses[k
 
 export type DeleteAudienceData = {
     body?: never;
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         /**
          * The Zernio audience id (id in GET /v2/ad-accounts/{adAccountId}/audiences), not the platform id.
@@ -100220,7 +100471,7 @@ export type DeleteAudienceErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `audience_in_use`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `audience_in_use`, `idempotency_conflict`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -100232,7 +100483,7 @@ export type DeleteAudienceErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `ads_connection_required`, `feature_not_available`, `invalid_field_value`, `linked_account_required`, `platform_api_error`.
+     * Error codes: `ads_connection_required`, `feature_not_available`, `idempotency_key_reused`, `invalid_field_value`, `linked_account_required`, `platform_api_error`.
      */
     422: _Error;
     /**
@@ -100447,6 +100698,12 @@ export type UpdateAudienceData = {
          */
         membershipStatus?: 'open' | 'closed';
     };
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         /**
          * The Zernio audience id (id in GET /v2/ad-accounts/{adAccountId}/audiences), not the platform id.
@@ -100496,7 +100753,7 @@ export type UpdateAudienceErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -100508,7 +100765,7 @@ export type UpdateAudienceErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `feature_not_available`, `invalid_field_value`, `linked_account_required`, `platform_api_error`.
+     * Error codes: `feature_not_available`, `idempotency_key_reused`, `invalid_field_value`, `linked_account_required`, `platform_api_error`.
      */
     422: _Error;
     /**
@@ -100569,6 +100826,12 @@ export type ReplaceAudienceCompaniesData = {
             linkedinPageUrl?: string;
         }>;
     };
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         /**
          * The Zernio audience id (id in GET /v2/ad-accounts/{adAccountId}/audiences), not the platform id.
@@ -100618,7 +100881,7 @@ export type ReplaceAudienceCompaniesErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -100630,7 +100893,7 @@ export type ReplaceAudienceCompaniesErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `feature_not_available`, `invalid_field_value`, `platform_api_error`.
+     * Error codes: `feature_not_available`, `idempotency_key_reused`, `invalid_field_value`, `platform_api_error`.
      */
     422: _Error;
     /**
@@ -102890,6 +103153,12 @@ export type ResolveAdChangeResponse = ResolveAdChangeResponses[keyof ResolveAdCh
 
 export type DeleteCampaignData = {
     body?: never;
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         /**
          * The Zernio campaign id, or the platform campaign id as platformCampaignId shows it. A platform id that matches more than one of your campaigns answers 400 with their Zernio ids.
@@ -102939,7 +103208,7 @@ export type DeleteCampaignErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -102951,7 +103220,7 @@ export type DeleteCampaignErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `ads_connection_required`, `linked_account_required`, `platform_api_error`.
+     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `linked_account_required`, `platform_api_error`.
      */
     422: _Error;
     /**
@@ -103142,6 +103411,12 @@ export type UpdateCampaignData = {
         platformSpecificData?: {};
         status?: 'active' | 'paused';
     };
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         /**
          * The Zernio campaign id, or the platform campaign id as platformCampaignId shows it. A platform id that matches more than one of your campaigns answers 400 with their Zernio ids.
@@ -103191,7 +103466,7 @@ export type UpdateCampaignErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -103203,7 +103478,7 @@ export type UpdateCampaignErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `ads_connection_required`, `invalid_field_value`, `linked_account_required`, `platform_api_error`, `query_too_large`.
+     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_field_value`, `linked_account_required`, `platform_api_error`, `query_too_large`.
      */
     422: _Error;
     /**
@@ -103487,6 +103762,12 @@ export type UpdateCampaignTargetingData = {
         audienceExclude?: Array<string> | null;
         audienceMode?: 'observation' | 'targeting';
     };
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         /**
          * The Zernio campaign id, or the platform campaign id as platformCampaignId shows it. A platform id that matches more than one of your campaigns answers 400 with their Zernio ids.
@@ -103536,7 +103817,7 @@ export type UpdateCampaignTargetingErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -103548,7 +103829,7 @@ export type UpdateCampaignTargetingErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `ads_connection_required`, `linked_account_required`, `platform_api_error`.
+     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `linked_account_required`, `platform_api_error`.
      */
     422: _Error;
     /**
@@ -103853,6 +104134,12 @@ export type CreateAssetGroupResponse = CreateAssetGroupResponses[keyof CreateAss
 
 export type DeleteAssetGroupData = {
     body?: never;
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         /**
          * The Zernio id of the asset group: the id of the ad set Zernio stores for it, as GET /asset-groups lists it.
@@ -103903,7 +104190,7 @@ export type DeleteAssetGroupErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -103915,7 +104202,7 @@ export type DeleteAssetGroupErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `ads_connection_required`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
+     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
      */
     422: _Error;
     /**
@@ -104077,6 +104364,12 @@ export type UpdateAssetGroupData = {
         path2?: string | null;
         validateOnly?: boolean;
     };
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         /**
          * The Zernio id of the asset group: the id of the ad set Zernio stores for it, as GET /asset-groups lists it.
@@ -104126,7 +104419,7 @@ export type UpdateAssetGroupErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -104138,7 +104431,7 @@ export type UpdateAssetGroupErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `ads_connection_required`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
+     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
      */
     422: _Error;
     /**
@@ -104328,6 +104621,12 @@ export type UpdateAssetGroupListingGroupFiltersData = {
         };
         validateOnly?: boolean;
     };
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         /**
          * The Zernio id of the asset group: the id of the ad set Zernio stores for it, as GET /asset-groups lists it.
@@ -104377,7 +104676,7 @@ export type UpdateAssetGroupListingGroupFiltersErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -104389,7 +104688,7 @@ export type UpdateAssetGroupListingGroupFiltersErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `ads_connection_required`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
+     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
      */
     422: _Error;
     /**
@@ -104569,6 +104868,12 @@ export type DeleteAdSetAssetsData = {
          */
         adGroupAssetResourceNames: Array<string>;
     };
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         /**
          * The Zernio ad set id, or the platform ad set id as platformAdSetId shows it. A platform id that matches more than one of your ad sets answers 400 with their Zernio ids.
@@ -104618,7 +104923,7 @@ export type DeleteAdSetAssetsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -104630,7 +104935,7 @@ export type DeleteAdSetAssetsErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `ads_connection_required`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
+     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
      */
     422: _Error;
     /**
@@ -104827,6 +105132,12 @@ export type UpdateAdSetAssetsData = {
             };
         }>;
     };
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         /**
          * The Zernio ad set id, or the platform ad set id as platformAdSetId shows it. A platform id that matches more than one of your ad sets answers 400 with their Zernio ids.
@@ -104876,7 +105187,7 @@ export type UpdateAdSetAssetsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -104888,7 +105199,7 @@ export type UpdateAdSetAssetsErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `ads_connection_required`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
+     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
      */
     422: _Error;
     /**
@@ -105218,6 +105529,12 @@ export type UpdateCampaignAdScheduleData = {
             bidModifier?: number | null;
         }>;
     };
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         /**
          * The Zernio campaign id, or the platform campaign id as platformCampaignId shows it. A platform id that matches more than one of your campaigns answers 400 with their Zernio ids.
@@ -105267,7 +105584,7 @@ export type UpdateCampaignAdScheduleErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -105279,7 +105596,7 @@ export type UpdateCampaignAdScheduleErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `ads_connection_required`, `invalid_field_value`, `platform_api_error`, `platform_not_supported`.
+     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_field_value`, `platform_api_error`, `platform_not_supported`.
      */
     422: _Error;
     /**
@@ -105537,6 +105854,12 @@ export type UpdateCampaignNegativeKeywordListsData = {
         add?: Array<string>;
         remove?: Array<string>;
     };
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         /**
          * The Zernio campaign id, or the platform campaign id as platformCampaignId shows it. A platform id that matches more than one of your campaigns answers 400 with their Zernio ids.
@@ -105586,7 +105909,7 @@ export type UpdateCampaignNegativeKeywordListsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -105598,7 +105921,7 @@ export type UpdateCampaignNegativeKeywordListsErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `ads_connection_required`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
+     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
      */
     422: _Error;
     /**
@@ -105760,6 +106083,12 @@ export type UpdateCampaignConversionGoalsData = {
         goalConfigLevel?: 'CUSTOMER' | 'CAMPAIGN';
         customConversionGoalId?: string | null;
     };
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         /**
          * The Zernio campaign id, or the platform campaign id as platformCampaignId shows it. A platform id that matches more than one of your campaigns answers 400 with their Zernio ids.
@@ -105809,7 +106138,7 @@ export type UpdateCampaignConversionGoalsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -105821,7 +106150,7 @@ export type UpdateCampaignConversionGoalsErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `ads_connection_required`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
+     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
      */
     422: _Error;
     /**
@@ -105888,6 +106217,12 @@ export type DeleteCampaignAssetsData = {
          */
         campaignAssetResourceNames: Array<string>;
     };
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         /**
          * The Zernio campaign id, or the platform campaign id as platformCampaignId shows it. A platform id that matches more than one of your campaigns answers 400 with their Zernio ids.
@@ -105937,7 +106272,7 @@ export type DeleteCampaignAssetsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -105949,7 +106284,7 @@ export type DeleteCampaignAssetsErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `ads_connection_required`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
+     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
      */
     422: _Error;
     /**
@@ -106146,6 +106481,12 @@ export type UpdateCampaignAssetsData = {
             };
         }>;
     };
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         /**
          * The Zernio campaign id, or the platform campaign id as platformCampaignId shows it. A platform id that matches more than one of your campaigns answers 400 with their Zernio ids.
@@ -106195,7 +106536,7 @@ export type UpdateCampaignAssetsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -106207,7 +106548,7 @@ export type UpdateCampaignAssetsErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `ads_connection_required`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
+     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
      */
     422: _Error;
     /**
@@ -106690,6 +107031,12 @@ export type UpdateCampaignNegativeKeywordsResponse = UpdateCampaignNegativeKeywo
 
 export type DeleteAdSetData = {
     body?: never;
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         /**
          * The Zernio ad set id, or the platform ad set id as platformAdSetId shows it. A platform id that matches more than one of your ad sets answers 400 with their Zernio ids.
@@ -106739,7 +107086,7 @@ export type DeleteAdSetErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -106751,7 +107098,7 @@ export type DeleteAdSetErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `ads_connection_required`, `platform_api_error`.
+     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `platform_api_error`.
      */
     422: _Error;
     /**
@@ -107104,6 +107451,12 @@ export type UpdateAdSetData = {
          */
         contextHints?: Array<string>;
     };
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         /**
          * The Zernio ad set id, or the platform ad set id as platformAdSetId shows it. A platform id that matches more than one of your ad sets answers 400 with their Zernio ids.
@@ -107153,7 +107506,7 @@ export type UpdateAdSetErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -107165,7 +107518,7 @@ export type UpdateAdSetErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `ads_connection_required`, `invalid_field_value`, `invalid_resource_state`, `linked_account_required`, `platform_api_error`.
+     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_field_value`, `invalid_resource_state`, `linked_account_required`, `platform_api_error`.
      */
     422: _Error;
     /**
@@ -107897,6 +108250,12 @@ export type UpdateAdSetAudiencesData = {
          */
         audienceExclude?: Array<string> | null;
     };
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         /**
          * The Zernio ad set id, or the platform ad set id as platformAdSetId shows it. A platform id that matches more than one of your ad sets answers 400 with their Zernio ids.
@@ -107946,7 +108305,7 @@ export type UpdateAdSetAudiencesErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -107958,7 +108317,7 @@ export type UpdateAdSetAudiencesErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `ads_connection_required`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
+     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
      */
     422: _Error;
     /**
@@ -108012,6 +108371,12 @@ export type UpdateAdSetAudiencesResponse = UpdateAdSetAudiencesResponses[keyof U
 
 export type DeleteAdData = {
     body?: never;
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         /**
          * The Zernio ad id, or the numeric platform ad id of an ad Zernio stores; the old Zernio id of a merged ad answers the ad it was merged into.
@@ -108061,7 +108426,7 @@ export type DeleteAdErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -108073,7 +108438,7 @@ export type DeleteAdErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `ads_connection_required`, `platform_api_error`.
+     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `platform_api_error`.
      */
     422: _Error;
     /**
@@ -108396,6 +108761,12 @@ export type UpdateAdData = {
         };
         rawTargeting?: unknown;
     };
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         /**
          * The Zernio ad id, or the numeric platform ad id of an ad Zernio stores; the old Zernio id of a merged ad answers the ad it was merged into.
@@ -108445,7 +108816,7 @@ export type UpdateAdErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -108457,7 +108828,7 @@ export type UpdateAdErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `feature_not_available`, `invalid_field_value`, `linked_account_required`, `platform_api_error`.
+     * Error codes: `feature_not_available`, `idempotency_key_reused`, `invalid_field_value`, `linked_account_required`, `platform_api_error`.
      */
     422: _Error;
     /**
@@ -167197,7 +167568,7 @@ export type CreateWebhookData = {
          * The signing secret, write-only here: read it at GET /webhooks/{webhookId}/credentials. `whsec_` and base64 signs with the decoded bytes, any other text signs as UTF-8.
          */
         secret?: string;
-        events: Array<'post.scheduled' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.pending_approval' | 'post.recycled' | 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved' | 'account.connected' | 'account.disconnected' | 'account.recovered' | 'account.restricted' | 'account.rate_limited' | 'account.permissions_changed' | 'account.privacy_request' | 'account.ads.initial_sync_completed' | 'account.ads.sync_failed' | 'account.ads.sync_recovered' | 'message.received' | 'message.sent' | 'message.delivered' | 'message.read' | 'message.failed' | 'message.edited' | 'message.deleted' | 'message.played' | 'message.held' | 'conversation.started' | 'conversation.control_changed' | 'comment.received' | 'comment.updated' | 'comment.deleted' | 'reaction.received' | 'referral.received' | 'mention.received' | 'analytics.synced' | 'post.external.created' | 'post.external.updated' | 'post.external.deleted' | 'post.tracking_completed' | 'post.authenticity_changed' | 'review.new' | 'review.updated' | 'review.deleted' | 'review.restored' | 'lead.received' | 'blog.article.published' | 'blog.article.failed' | 'campaign.created' | 'campaign.updated' | 'campaign.status_changed' | 'ad_set.created' | 'ad_set.updated' | 'ad.created' | 'ad.updated' | 'ad.review.approved' | 'ad.review.rejected' | 'ad.delivery_issue' | 'campaign.budget.depleted' | 'ad.video.processed' | 'ad.status_changed' | 'ad_account.status_changed' | 'ad_rule.triggered' | 'whatsapp.template.status_updated' | 'whatsapp.template.category_updated' | 'whatsapp.automatic_event' | 'whatsapp.contact.identity_changed' | 'whatsapp.account.status_updated' | 'whatsapp.account.quality_updated' | 'whatsapp.account.health_updated' | 'whatsapp.account.alert_received' | 'whatsapp.account.name_status_updated' | 'whatsapp.number.kyc_submitted' | 'whatsapp.number.activated' | 'whatsapp.number.declined' | 'whatsapp.number.action_required' | 'whatsapp.number.verification_required' | 'whatsapp.number.suspended' | 'whatsapp.number.reactivated' | 'whatsapp.number.released' | 'file.created' | 'file.updated' | 'file.deleted' | 'file.picked' | 'calendar.event.created' | 'calendar.event.updated' | 'calendar.event.deleted' | 'contact.updated' | 'contact.deleted' | 'contact.tag_added' | 'contact.tag_removed' | 'contact.field_changed' | 'sequence.enrolled' | 'sequence.exited' | 'call.received' | 'call.ended' | 'call.failed' | 'call.transcript_segment' | 'call.recording_ready' | 'call.permission_request' | 'email.sent' | 'email.updated' | 'email.deleted' | 'email.send_failed' | 'email.opened' | 'email.link_clicked' | 'email.thread_replied' | 'email.bounced' | 'workflow.run.started' | 'workflow.run.completed' | 'workflow.run.failed' | 'automation.check.completed' | 'automation.action.applied' | 'automation.action.failed' | 'automation.action.unknown' | 'automation.alert.opened' | 'automation.alert.escalated' | 'automation.alert.resolved' | 'creator_campaign.budget_exhausted' | 'creator_campaign.closed' | 'campaign_participant.joined' | 'campaign_participant.pending' | 'campaign_participant.approved' | 'campaign_participant.denied' | 'campaign_participant.suspended' | 'campaign_participant.removed' | 'campaign_submission.received' | 'campaign_submission.flagged' | 'campaign_submission.pending_review' | 'campaign_submission.approved' | 'campaign_submission.rejected' | 'campaign_draft.submitted' | 'campaign_draft.approved' | 'campaign_draft.revision_requested' | 'campaign_draft.rejected' | 'campaign_payout.payable' | 'campaign_payout.settled' | 'campaign_payout.failed' | 'campaign_sample.requested' | 'campaign_sample.approved' | 'campaign_sample.shipped' | 'campaign_sample.declined' | 'balance.charged' | 'balance.low' | 'balance.empty' | 'billing.publishing_blocked' | 'billing.publishing_unblocked' | 'managed_ads.application.submitted' | 'managed_ads.application.needs_info' | 'managed_ads.application.approved' | 'managed_ads.application.rejected' | 'managed_ads.account.opened' | 'managed_ads.account.ready' | 'managed_ads.account.paused' | 'managed_ads.account.resumed' | 'managed_ads.verification.action_needed' | 'managed_ads.verification.verified' | 'managed_ads.balance.low' | 'managed_ads.ad.review' | 'sms.registration.action_required' | 'sms.registration.status_updated' | 'rcs.agent.status_updated' | 'branded_calling.identity.action_required' | 'branded_calling.identity.status_updated' | 'branded_calling.number.status_updated' | 'phone_number.stock_available' | 'tracking_site.ready' | 'tracking_site.status_changed' | 'conversion.received' | 'verification.approved' | 'verification.failed' | 'support.run.completed' | 'support.run.failed' | 'commerce.product.created' | 'commerce.product.updated' | 'commerce.product.deleted' | 'commerce.order.created' | 'commerce.order.updated' | 'commerce.order.refunded' | 'api.changelog.published' | 'notification.sent' | 'job.succeeded' | 'job.failed' | 'automation.run.completed' | 'automation.run.exited' | 'automation.run.failed' | 'automation.run.clicked' | 'ad_change.staged' | 'ad_change.confirmed' | 'ad_change.failed' | 'ad_change.approval_requested' | 'ad_change.approved' | 'ad_change.rejected' | 'ad_change.expired' | 'conversation.referred' | 'conversion.delivery_failed' | 'conversion.delivered' | 'campaign_payout_batch.paying' | 'campaign_payout_batch.paid' | 'campaign_payout_batch.partially_failed' | 'campaign_payout_batch.failed' | 'campaign_payout_batch.expired' | 'creator_campaign.auto_payout_failed'>;
+        events: Array<'post.scheduled' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.pending_approval' | 'post.recycled' | 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved' | 'account.connected' | 'account.disconnected' | 'account.recovered' | 'account.restricted' | 'account.rate_limited' | 'account.permissions_changed' | 'account.privacy_request' | 'account.ads.initial_sync_completed' | 'account.ads.sync_failed' | 'account.ads.sync_recovered' | 'message.received' | 'message.sent' | 'message.delivered' | 'message.read' | 'message.failed' | 'message.edited' | 'message.deleted' | 'message.played' | 'message.held' | 'conversation.started' | 'conversation.control_changed' | 'comment.received' | 'comment.updated' | 'comment.deleted' | 'reaction.received' | 'referral.received' | 'mention.received' | 'analytics.synced' | 'post.external.created' | 'post.external.updated' | 'post.external.deleted' | 'post.tracking_completed' | 'post.authenticity_changed' | 'review.new' | 'review.updated' | 'review.deleted' | 'review.restored' | 'lead.received' | 'blog.article.published' | 'blog.article.failed' | 'campaign.created' | 'campaign.updated' | 'campaign.status_changed' | 'ad_set.created' | 'ad_set.updated' | 'ad.created' | 'ad.updated' | 'ad.review.approved' | 'ad.review.rejected' | 'ad.delivery_issue' | 'campaign.budget.depleted' | 'ad.video.processed' | 'ad.status_changed' | 'ad_account.status_changed' | 'ad_rule.triggered' | 'whatsapp.template.status_updated' | 'whatsapp.template.category_updated' | 'whatsapp.automatic_event' | 'whatsapp.contact.identity_changed' | 'whatsapp.account.status_updated' | 'whatsapp.account.quality_updated' | 'whatsapp.account.health_updated' | 'whatsapp.account.alert_received' | 'whatsapp.account.name_status_updated' | 'whatsapp.number.kyc_submitted' | 'whatsapp.number.activated' | 'whatsapp.number.declined' | 'whatsapp.number.action_required' | 'whatsapp.number.verification_required' | 'whatsapp.number.suspended' | 'whatsapp.number.reactivated' | 'whatsapp.number.released' | 'file.created' | 'file.updated' | 'file.deleted' | 'file.picked' | 'calendar.event.created' | 'calendar.event.updated' | 'calendar.event.deleted' | 'contact.updated' | 'contact.deleted' | 'contact.tag_added' | 'contact.tag_removed' | 'contact.field_changed' | 'sequence.enrolled' | 'sequence.exited' | 'call.received' | 'call.ended' | 'call.failed' | 'call.transcript_segment' | 'call.recording_ready' | 'call.permission_request' | 'email.sent' | 'email.updated' | 'email.deleted' | 'email.send_failed' | 'email.opened' | 'email.link_clicked' | 'email.thread_replied' | 'email.bounced' | 'workflow.run.started' | 'workflow.run.completed' | 'workflow.run.failed' | 'automation.check.completed' | 'automation.action.applied' | 'automation.action.failed' | 'automation.action.unknown' | 'automation.alert.opened' | 'automation.alert.escalated' | 'automation.alert.resolved' | 'creator_campaign.budget_exhausted' | 'creator_campaign.closed' | 'campaign_participant.joined' | 'campaign_participant.pending' | 'campaign_participant.approved' | 'campaign_participant.denied' | 'campaign_participant.suspended' | 'campaign_participant.removed' | 'campaign_submission.received' | 'campaign_submission.flagged' | 'campaign_submission.pending_review' | 'campaign_submission.approved' | 'campaign_submission.rejected' | 'campaign_draft.submitted' | 'campaign_draft.approved' | 'campaign_draft.revision_requested' | 'campaign_draft.rejected' | 'campaign_payout.payable' | 'campaign_payout.settled' | 'campaign_payout.failed' | 'campaign_sample.requested' | 'campaign_sample.approved' | 'campaign_sample.shipped' | 'campaign_sample.declined' | 'balance.charged' | 'balance.low' | 'balance.empty' | 'billing.publishing_blocked' | 'billing.publishing_unblocked' | 'managed_ads.application.submitted' | 'managed_ads.application.needs_info' | 'managed_ads.application.approved' | 'managed_ads.application.rejected' | 'managed_ads.account.opened' | 'managed_ads.account.ready' | 'managed_ads.account.paused' | 'managed_ads.account.resumed' | 'managed_ads.verification.action_needed' | 'managed_ads.verification.verified' | 'managed_ads.balance.low' | 'managed_ads.ad.review' | 'sms.registration.action_required' | 'sms.registration.status_updated' | 'rcs.agent.status_updated' | 'branded_calling.identity.action_required' | 'branded_calling.identity.status_updated' | 'branded_calling.number.status_updated' | 'phone_number.stock_available' | 'tracking_site.ready' | 'tracking_site.status_changed' | 'conversion.received' | 'verification.approved' | 'verification.failed' | 'support.run.completed' | 'support.run.failed' | 'commerce.product.created' | 'commerce.product.updated' | 'commerce.product.deleted' | 'commerce.order.created' | 'commerce.order.updated' | 'commerce.order.refunded' | 'api.changelog.published' | 'notification.sent' | 'job.succeeded' | 'job.failed' | 'automation.run.completed' | 'automation.run.exited' | 'automation.run.failed' | 'automation.run.clicked' | 'ad_change.staged' | 'ad_change.confirmed' | 'ad_change.failed' | 'ad_change.approval_requested' | 'ad_change.approved' | 'ad_change.rejected' | 'ad_change.expired' | 'conversation.referred' | 'conversion.delivery_failed' | 'conversion.delivered' | 'campaign_participant.payout_updated' | 'campaign_payout_batch.paying' | 'campaign_payout_batch.paid' | 'campaign_payout_batch.partially_failed' | 'campaign_payout_batch.failed' | 'campaign_payout_batch.expired' | 'creator_campaign.auto_payout_failed'>;
         isActive?: boolean;
         customHeaders?: {
             [key: string]: string;
@@ -167474,7 +167845,7 @@ export type UpdateWebhookData = {
          * The signing secret, write-only here: read it at GET /webhooks/{webhookId}/credentials. `whsec_` and base64 signs with the decoded bytes, any other text signs as UTF-8.
          */
         secret?: string;
-        events?: Array<'post.scheduled' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.pending_approval' | 'post.recycled' | 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved' | 'account.connected' | 'account.disconnected' | 'account.recovered' | 'account.restricted' | 'account.rate_limited' | 'account.permissions_changed' | 'account.privacy_request' | 'account.ads.initial_sync_completed' | 'account.ads.sync_failed' | 'account.ads.sync_recovered' | 'message.received' | 'message.sent' | 'message.delivered' | 'message.read' | 'message.failed' | 'message.edited' | 'message.deleted' | 'message.played' | 'message.held' | 'conversation.started' | 'conversation.control_changed' | 'comment.received' | 'comment.updated' | 'comment.deleted' | 'reaction.received' | 'referral.received' | 'mention.received' | 'analytics.synced' | 'post.external.created' | 'post.external.updated' | 'post.external.deleted' | 'post.tracking_completed' | 'post.authenticity_changed' | 'review.new' | 'review.updated' | 'review.deleted' | 'review.restored' | 'lead.received' | 'blog.article.published' | 'blog.article.failed' | 'campaign.created' | 'campaign.updated' | 'campaign.status_changed' | 'ad_set.created' | 'ad_set.updated' | 'ad.created' | 'ad.updated' | 'ad.review.approved' | 'ad.review.rejected' | 'ad.delivery_issue' | 'campaign.budget.depleted' | 'ad.video.processed' | 'ad.status_changed' | 'ad_account.status_changed' | 'ad_rule.triggered' | 'whatsapp.template.status_updated' | 'whatsapp.template.category_updated' | 'whatsapp.automatic_event' | 'whatsapp.contact.identity_changed' | 'whatsapp.account.status_updated' | 'whatsapp.account.quality_updated' | 'whatsapp.account.health_updated' | 'whatsapp.account.alert_received' | 'whatsapp.account.name_status_updated' | 'whatsapp.number.kyc_submitted' | 'whatsapp.number.activated' | 'whatsapp.number.declined' | 'whatsapp.number.action_required' | 'whatsapp.number.verification_required' | 'whatsapp.number.suspended' | 'whatsapp.number.reactivated' | 'whatsapp.number.released' | 'file.created' | 'file.updated' | 'file.deleted' | 'file.picked' | 'calendar.event.created' | 'calendar.event.updated' | 'calendar.event.deleted' | 'contact.updated' | 'contact.deleted' | 'contact.tag_added' | 'contact.tag_removed' | 'contact.field_changed' | 'sequence.enrolled' | 'sequence.exited' | 'call.received' | 'call.ended' | 'call.failed' | 'call.transcript_segment' | 'call.recording_ready' | 'call.permission_request' | 'email.sent' | 'email.updated' | 'email.deleted' | 'email.send_failed' | 'email.opened' | 'email.link_clicked' | 'email.thread_replied' | 'email.bounced' | 'workflow.run.started' | 'workflow.run.completed' | 'workflow.run.failed' | 'automation.check.completed' | 'automation.action.applied' | 'automation.action.failed' | 'automation.action.unknown' | 'automation.alert.opened' | 'automation.alert.escalated' | 'automation.alert.resolved' | 'creator_campaign.budget_exhausted' | 'creator_campaign.closed' | 'campaign_participant.joined' | 'campaign_participant.pending' | 'campaign_participant.approved' | 'campaign_participant.denied' | 'campaign_participant.suspended' | 'campaign_participant.removed' | 'campaign_submission.received' | 'campaign_submission.flagged' | 'campaign_submission.pending_review' | 'campaign_submission.approved' | 'campaign_submission.rejected' | 'campaign_draft.submitted' | 'campaign_draft.approved' | 'campaign_draft.revision_requested' | 'campaign_draft.rejected' | 'campaign_payout.payable' | 'campaign_payout.settled' | 'campaign_payout.failed' | 'campaign_sample.requested' | 'campaign_sample.approved' | 'campaign_sample.shipped' | 'campaign_sample.declined' | 'balance.charged' | 'balance.low' | 'balance.empty' | 'billing.publishing_blocked' | 'billing.publishing_unblocked' | 'managed_ads.application.submitted' | 'managed_ads.application.needs_info' | 'managed_ads.application.approved' | 'managed_ads.application.rejected' | 'managed_ads.account.opened' | 'managed_ads.account.ready' | 'managed_ads.account.paused' | 'managed_ads.account.resumed' | 'managed_ads.verification.action_needed' | 'managed_ads.verification.verified' | 'managed_ads.balance.low' | 'managed_ads.ad.review' | 'sms.registration.action_required' | 'sms.registration.status_updated' | 'rcs.agent.status_updated' | 'branded_calling.identity.action_required' | 'branded_calling.identity.status_updated' | 'branded_calling.number.status_updated' | 'phone_number.stock_available' | 'tracking_site.ready' | 'tracking_site.status_changed' | 'conversion.received' | 'verification.approved' | 'verification.failed' | 'support.run.completed' | 'support.run.failed' | 'commerce.product.created' | 'commerce.product.updated' | 'commerce.product.deleted' | 'commerce.order.created' | 'commerce.order.updated' | 'commerce.order.refunded' | 'api.changelog.published' | 'notification.sent' | 'job.succeeded' | 'job.failed' | 'automation.run.completed' | 'automation.run.exited' | 'automation.run.failed' | 'automation.run.clicked' | 'ad_change.staged' | 'ad_change.confirmed' | 'ad_change.failed' | 'ad_change.approval_requested' | 'ad_change.approved' | 'ad_change.rejected' | 'ad_change.expired' | 'conversation.referred' | 'conversion.delivery_failed' | 'conversion.delivered' | 'campaign_payout_batch.paying' | 'campaign_payout_batch.paid' | 'campaign_payout_batch.partially_failed' | 'campaign_payout_batch.failed' | 'campaign_payout_batch.expired' | 'creator_campaign.auto_payout_failed'>;
+        events?: Array<'post.scheduled' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.pending_approval' | 'post.recycled' | 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved' | 'account.connected' | 'account.disconnected' | 'account.recovered' | 'account.restricted' | 'account.rate_limited' | 'account.permissions_changed' | 'account.privacy_request' | 'account.ads.initial_sync_completed' | 'account.ads.sync_failed' | 'account.ads.sync_recovered' | 'message.received' | 'message.sent' | 'message.delivered' | 'message.read' | 'message.failed' | 'message.edited' | 'message.deleted' | 'message.played' | 'message.held' | 'conversation.started' | 'conversation.control_changed' | 'comment.received' | 'comment.updated' | 'comment.deleted' | 'reaction.received' | 'referral.received' | 'mention.received' | 'analytics.synced' | 'post.external.created' | 'post.external.updated' | 'post.external.deleted' | 'post.tracking_completed' | 'post.authenticity_changed' | 'review.new' | 'review.updated' | 'review.deleted' | 'review.restored' | 'lead.received' | 'blog.article.published' | 'blog.article.failed' | 'campaign.created' | 'campaign.updated' | 'campaign.status_changed' | 'ad_set.created' | 'ad_set.updated' | 'ad.created' | 'ad.updated' | 'ad.review.approved' | 'ad.review.rejected' | 'ad.delivery_issue' | 'campaign.budget.depleted' | 'ad.video.processed' | 'ad.status_changed' | 'ad_account.status_changed' | 'ad_rule.triggered' | 'whatsapp.template.status_updated' | 'whatsapp.template.category_updated' | 'whatsapp.automatic_event' | 'whatsapp.contact.identity_changed' | 'whatsapp.account.status_updated' | 'whatsapp.account.quality_updated' | 'whatsapp.account.health_updated' | 'whatsapp.account.alert_received' | 'whatsapp.account.name_status_updated' | 'whatsapp.number.kyc_submitted' | 'whatsapp.number.activated' | 'whatsapp.number.declined' | 'whatsapp.number.action_required' | 'whatsapp.number.verification_required' | 'whatsapp.number.suspended' | 'whatsapp.number.reactivated' | 'whatsapp.number.released' | 'file.created' | 'file.updated' | 'file.deleted' | 'file.picked' | 'calendar.event.created' | 'calendar.event.updated' | 'calendar.event.deleted' | 'contact.updated' | 'contact.deleted' | 'contact.tag_added' | 'contact.tag_removed' | 'contact.field_changed' | 'sequence.enrolled' | 'sequence.exited' | 'call.received' | 'call.ended' | 'call.failed' | 'call.transcript_segment' | 'call.recording_ready' | 'call.permission_request' | 'email.sent' | 'email.updated' | 'email.deleted' | 'email.send_failed' | 'email.opened' | 'email.link_clicked' | 'email.thread_replied' | 'email.bounced' | 'workflow.run.started' | 'workflow.run.completed' | 'workflow.run.failed' | 'automation.check.completed' | 'automation.action.applied' | 'automation.action.failed' | 'automation.action.unknown' | 'automation.alert.opened' | 'automation.alert.escalated' | 'automation.alert.resolved' | 'creator_campaign.budget_exhausted' | 'creator_campaign.closed' | 'campaign_participant.joined' | 'campaign_participant.pending' | 'campaign_participant.approved' | 'campaign_participant.denied' | 'campaign_participant.suspended' | 'campaign_participant.removed' | 'campaign_submission.received' | 'campaign_submission.flagged' | 'campaign_submission.pending_review' | 'campaign_submission.approved' | 'campaign_submission.rejected' | 'campaign_draft.submitted' | 'campaign_draft.approved' | 'campaign_draft.revision_requested' | 'campaign_draft.rejected' | 'campaign_payout.payable' | 'campaign_payout.settled' | 'campaign_payout.failed' | 'campaign_sample.requested' | 'campaign_sample.approved' | 'campaign_sample.shipped' | 'campaign_sample.declined' | 'balance.charged' | 'balance.low' | 'balance.empty' | 'billing.publishing_blocked' | 'billing.publishing_unblocked' | 'managed_ads.application.submitted' | 'managed_ads.application.needs_info' | 'managed_ads.application.approved' | 'managed_ads.application.rejected' | 'managed_ads.account.opened' | 'managed_ads.account.ready' | 'managed_ads.account.paused' | 'managed_ads.account.resumed' | 'managed_ads.verification.action_needed' | 'managed_ads.verification.verified' | 'managed_ads.balance.low' | 'managed_ads.ad.review' | 'sms.registration.action_required' | 'sms.registration.status_updated' | 'rcs.agent.status_updated' | 'branded_calling.identity.action_required' | 'branded_calling.identity.status_updated' | 'branded_calling.number.status_updated' | 'phone_number.stock_available' | 'tracking_site.ready' | 'tracking_site.status_changed' | 'conversion.received' | 'verification.approved' | 'verification.failed' | 'support.run.completed' | 'support.run.failed' | 'commerce.product.created' | 'commerce.product.updated' | 'commerce.product.deleted' | 'commerce.order.created' | 'commerce.order.updated' | 'commerce.order.refunded' | 'api.changelog.published' | 'notification.sent' | 'job.succeeded' | 'job.failed' | 'automation.run.completed' | 'automation.run.exited' | 'automation.run.failed' | 'automation.run.clicked' | 'ad_change.staged' | 'ad_change.confirmed' | 'ad_change.failed' | 'ad_change.approval_requested' | 'ad_change.approved' | 'ad_change.rejected' | 'ad_change.expired' | 'conversation.referred' | 'conversion.delivery_failed' | 'conversion.delivered' | 'campaign_participant.payout_updated' | 'campaign_payout_batch.paying' | 'campaign_payout_batch.paid' | 'campaign_payout_batch.partially_failed' | 'campaign_payout_batch.failed' | 'campaign_payout_batch.expired' | 'creator_campaign.auto_payout_failed'>;
         isActive?: boolean;
         customHeaders?: {
             [key: string]: string;
@@ -167654,9 +168025,9 @@ export type GetWebhookCredentialsResponse = GetWebhookCredentialsResponses[keyof
 export type CreateWebhookTestData = {
     body: {
         /**
-         * The event to send a sample of. On a webhook with `payloadVersion: 2`, a `message.*` event, or a `post.*` event whose `data.object` is a post, sends that event's envelope built from sample data and marked `test: true`; any other event sends `webhook.test` (`post.external.*`, `post.tracking_completed` and `post.authenticity_changed` included). On a webhook with `payloadVersion: 1`, every v1 event sends its v1 sample, marked `test: true`. 400 when a webhook with `payloadVersion: 1` is asked for an event only API v2 offers (`job.*`, `automation.run.*`, `ad_change.*`, `conversation.referred`, `conversion.delivered`, `conversion.delivery_failed`). Without it, the webhook receives `webhook.test`.
+         * The event to send a sample of. On a webhook with `payloadVersion: 2`, a `message.*` event, or a `post.*` event whose `data.object` is a post, sends that event's envelope built from sample data and marked `test: true`; any other event sends `webhook.test` (`post.external.*`, `post.tracking_completed` and `post.authenticity_changed` included). On a webhook with `payloadVersion: 1`, every v1 event sends its v1 sample, marked `test: true`. 400 when a webhook with `payloadVersion: 1` is asked for an event only API v2 offers (`job.*`, `automation.run.*`, `ad_change.*`, `conversation.referred`, `conversion.delivered`, `conversion.delivery_failed`, `campaign_participant.payout_updated`). Without it, the webhook receives `webhook.test`.
          */
-        event?: 'post.scheduled' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.pending_approval' | 'post.recycled' | 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved' | 'account.connected' | 'account.disconnected' | 'account.recovered' | 'account.restricted' | 'account.rate_limited' | 'account.permissions_changed' | 'account.privacy_request' | 'account.ads.initial_sync_completed' | 'account.ads.sync_failed' | 'account.ads.sync_recovered' | 'message.received' | 'message.sent' | 'message.delivered' | 'message.read' | 'message.failed' | 'message.edited' | 'message.deleted' | 'message.played' | 'message.held' | 'conversation.started' | 'conversation.control_changed' | 'comment.received' | 'comment.updated' | 'comment.deleted' | 'reaction.received' | 'referral.received' | 'mention.received' | 'analytics.synced' | 'post.external.created' | 'post.external.updated' | 'post.external.deleted' | 'post.tracking_completed' | 'post.authenticity_changed' | 'review.new' | 'review.updated' | 'review.deleted' | 'review.restored' | 'lead.received' | 'blog.article.published' | 'blog.article.failed' | 'campaign.created' | 'campaign.updated' | 'campaign.status_changed' | 'ad_set.created' | 'ad_set.updated' | 'ad.created' | 'ad.updated' | 'ad.review.approved' | 'ad.review.rejected' | 'ad.delivery_issue' | 'campaign.budget.depleted' | 'ad.video.processed' | 'ad.status_changed' | 'ad_account.status_changed' | 'ad_rule.triggered' | 'whatsapp.template.status_updated' | 'whatsapp.template.category_updated' | 'whatsapp.automatic_event' | 'whatsapp.contact.identity_changed' | 'whatsapp.account.status_updated' | 'whatsapp.account.quality_updated' | 'whatsapp.account.health_updated' | 'whatsapp.account.alert_received' | 'whatsapp.account.name_status_updated' | 'whatsapp.number.kyc_submitted' | 'whatsapp.number.activated' | 'whatsapp.number.declined' | 'whatsapp.number.action_required' | 'whatsapp.number.verification_required' | 'whatsapp.number.suspended' | 'whatsapp.number.reactivated' | 'whatsapp.number.released' | 'file.created' | 'file.updated' | 'file.deleted' | 'file.picked' | 'calendar.event.created' | 'calendar.event.updated' | 'calendar.event.deleted' | 'contact.updated' | 'contact.deleted' | 'contact.tag_added' | 'contact.tag_removed' | 'contact.field_changed' | 'sequence.enrolled' | 'sequence.exited' | 'call.received' | 'call.ended' | 'call.failed' | 'call.transcript_segment' | 'call.recording_ready' | 'call.permission_request' | 'email.sent' | 'email.updated' | 'email.deleted' | 'email.send_failed' | 'email.opened' | 'email.link_clicked' | 'email.thread_replied' | 'email.bounced' | 'workflow.run.started' | 'workflow.run.completed' | 'workflow.run.failed' | 'automation.check.completed' | 'automation.action.applied' | 'automation.action.failed' | 'automation.action.unknown' | 'automation.alert.opened' | 'automation.alert.escalated' | 'automation.alert.resolved' | 'creator_campaign.budget_exhausted' | 'creator_campaign.closed' | 'campaign_participant.joined' | 'campaign_participant.pending' | 'campaign_participant.approved' | 'campaign_participant.denied' | 'campaign_participant.suspended' | 'campaign_participant.removed' | 'campaign_submission.received' | 'campaign_submission.flagged' | 'campaign_submission.pending_review' | 'campaign_submission.approved' | 'campaign_submission.rejected' | 'campaign_draft.submitted' | 'campaign_draft.approved' | 'campaign_draft.revision_requested' | 'campaign_draft.rejected' | 'campaign_payout.payable' | 'campaign_payout.settled' | 'campaign_payout.failed' | 'campaign_sample.requested' | 'campaign_sample.approved' | 'campaign_sample.shipped' | 'campaign_sample.declined' | 'balance.charged' | 'balance.low' | 'balance.empty' | 'billing.publishing_blocked' | 'billing.publishing_unblocked' | 'managed_ads.application.submitted' | 'managed_ads.application.needs_info' | 'managed_ads.application.approved' | 'managed_ads.application.rejected' | 'managed_ads.account.opened' | 'managed_ads.account.ready' | 'managed_ads.account.paused' | 'managed_ads.account.resumed' | 'managed_ads.verification.action_needed' | 'managed_ads.verification.verified' | 'managed_ads.balance.low' | 'managed_ads.ad.review' | 'sms.registration.action_required' | 'sms.registration.status_updated' | 'rcs.agent.status_updated' | 'branded_calling.identity.action_required' | 'branded_calling.identity.status_updated' | 'branded_calling.number.status_updated' | 'phone_number.stock_available' | 'tracking_site.ready' | 'tracking_site.status_changed' | 'conversion.received' | 'verification.approved' | 'verification.failed' | 'support.run.completed' | 'support.run.failed' | 'commerce.product.created' | 'commerce.product.updated' | 'commerce.product.deleted' | 'commerce.order.created' | 'commerce.order.updated' | 'commerce.order.refunded' | 'api.changelog.published' | 'notification.sent' | 'job.succeeded' | 'job.failed' | 'automation.run.completed' | 'automation.run.exited' | 'automation.run.failed' | 'automation.run.clicked' | 'ad_change.staged' | 'ad_change.confirmed' | 'ad_change.failed' | 'ad_change.approval_requested' | 'ad_change.approved' | 'ad_change.rejected' | 'ad_change.expired' | 'conversation.referred' | 'conversion.delivery_failed' | 'conversion.delivered' | 'campaign_payout_batch.paying' | 'campaign_payout_batch.paid' | 'campaign_payout_batch.partially_failed' | 'campaign_payout_batch.failed' | 'campaign_payout_batch.expired' | 'creator_campaign.auto_payout_failed';
+        event?: 'post.scheduled' | 'post.published' | 'post.failed' | 'post.partial' | 'post.cancelled' | 'post.pending_approval' | 'post.recycled' | 'post.platform.published' | 'post.platform.failed' | 'post.platform.deleted' | 'post.tiktok.url_resolved' | 'account.connected' | 'account.disconnected' | 'account.recovered' | 'account.restricted' | 'account.rate_limited' | 'account.permissions_changed' | 'account.privacy_request' | 'account.ads.initial_sync_completed' | 'account.ads.sync_failed' | 'account.ads.sync_recovered' | 'message.received' | 'message.sent' | 'message.delivered' | 'message.read' | 'message.failed' | 'message.edited' | 'message.deleted' | 'message.played' | 'message.held' | 'conversation.started' | 'conversation.control_changed' | 'comment.received' | 'comment.updated' | 'comment.deleted' | 'reaction.received' | 'referral.received' | 'mention.received' | 'analytics.synced' | 'post.external.created' | 'post.external.updated' | 'post.external.deleted' | 'post.tracking_completed' | 'post.authenticity_changed' | 'review.new' | 'review.updated' | 'review.deleted' | 'review.restored' | 'lead.received' | 'blog.article.published' | 'blog.article.failed' | 'campaign.created' | 'campaign.updated' | 'campaign.status_changed' | 'ad_set.created' | 'ad_set.updated' | 'ad.created' | 'ad.updated' | 'ad.review.approved' | 'ad.review.rejected' | 'ad.delivery_issue' | 'campaign.budget.depleted' | 'ad.video.processed' | 'ad.status_changed' | 'ad_account.status_changed' | 'ad_rule.triggered' | 'whatsapp.template.status_updated' | 'whatsapp.template.category_updated' | 'whatsapp.automatic_event' | 'whatsapp.contact.identity_changed' | 'whatsapp.account.status_updated' | 'whatsapp.account.quality_updated' | 'whatsapp.account.health_updated' | 'whatsapp.account.alert_received' | 'whatsapp.account.name_status_updated' | 'whatsapp.number.kyc_submitted' | 'whatsapp.number.activated' | 'whatsapp.number.declined' | 'whatsapp.number.action_required' | 'whatsapp.number.verification_required' | 'whatsapp.number.suspended' | 'whatsapp.number.reactivated' | 'whatsapp.number.released' | 'file.created' | 'file.updated' | 'file.deleted' | 'file.picked' | 'calendar.event.created' | 'calendar.event.updated' | 'calendar.event.deleted' | 'contact.updated' | 'contact.deleted' | 'contact.tag_added' | 'contact.tag_removed' | 'contact.field_changed' | 'sequence.enrolled' | 'sequence.exited' | 'call.received' | 'call.ended' | 'call.failed' | 'call.transcript_segment' | 'call.recording_ready' | 'call.permission_request' | 'email.sent' | 'email.updated' | 'email.deleted' | 'email.send_failed' | 'email.opened' | 'email.link_clicked' | 'email.thread_replied' | 'email.bounced' | 'workflow.run.started' | 'workflow.run.completed' | 'workflow.run.failed' | 'automation.check.completed' | 'automation.action.applied' | 'automation.action.failed' | 'automation.action.unknown' | 'automation.alert.opened' | 'automation.alert.escalated' | 'automation.alert.resolved' | 'creator_campaign.budget_exhausted' | 'creator_campaign.closed' | 'campaign_participant.joined' | 'campaign_participant.pending' | 'campaign_participant.approved' | 'campaign_participant.denied' | 'campaign_participant.suspended' | 'campaign_participant.removed' | 'campaign_submission.received' | 'campaign_submission.flagged' | 'campaign_submission.pending_review' | 'campaign_submission.approved' | 'campaign_submission.rejected' | 'campaign_draft.submitted' | 'campaign_draft.approved' | 'campaign_draft.revision_requested' | 'campaign_draft.rejected' | 'campaign_payout.payable' | 'campaign_payout.settled' | 'campaign_payout.failed' | 'campaign_sample.requested' | 'campaign_sample.approved' | 'campaign_sample.shipped' | 'campaign_sample.declined' | 'balance.charged' | 'balance.low' | 'balance.empty' | 'billing.publishing_blocked' | 'billing.publishing_unblocked' | 'managed_ads.application.submitted' | 'managed_ads.application.needs_info' | 'managed_ads.application.approved' | 'managed_ads.application.rejected' | 'managed_ads.account.opened' | 'managed_ads.account.ready' | 'managed_ads.account.paused' | 'managed_ads.account.resumed' | 'managed_ads.verification.action_needed' | 'managed_ads.verification.verified' | 'managed_ads.balance.low' | 'managed_ads.ad.review' | 'sms.registration.action_required' | 'sms.registration.status_updated' | 'rcs.agent.status_updated' | 'branded_calling.identity.action_required' | 'branded_calling.identity.status_updated' | 'branded_calling.number.status_updated' | 'phone_number.stock_available' | 'tracking_site.ready' | 'tracking_site.status_changed' | 'conversion.received' | 'verification.approved' | 'verification.failed' | 'support.run.completed' | 'support.run.failed' | 'commerce.product.created' | 'commerce.product.updated' | 'commerce.product.deleted' | 'commerce.order.created' | 'commerce.order.updated' | 'commerce.order.refunded' | 'api.changelog.published' | 'notification.sent' | 'job.succeeded' | 'job.failed' | 'automation.run.completed' | 'automation.run.exited' | 'automation.run.failed' | 'automation.run.clicked' | 'ad_change.staged' | 'ad_change.confirmed' | 'ad_change.failed' | 'ad_change.approval_requested' | 'ad_change.approved' | 'ad_change.rejected' | 'ad_change.expired' | 'conversation.referred' | 'conversion.delivery_failed' | 'conversion.delivered' | 'campaign_participant.payout_updated' | 'campaign_payout_batch.paying' | 'campaign_payout_batch.paid' | 'campaign_payout_batch.partially_failed' | 'campaign_payout_batch.failed' | 'campaign_payout_batch.expired' | 'creator_campaign.auto_payout_failed';
     };
     path: {
         webhookId: string;
@@ -184689,6 +185060,12 @@ export type CreateTrackingDestinationData = {
             amount: string;
         };
     };
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
+    };
     path?: never;
     query?: {
         /**
@@ -184733,7 +185110,7 @@ export type CreateTrackingDestinationErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -184745,7 +185122,7 @@ export type CreateTrackingDestinationErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `ads_connection_required`, `invalid_field_value`, `linked_account_required`, `platform_api_error`.
+     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_field_value`, `linked_account_required`, `platform_api_error`.
      */
     422: _Error;
     /**
@@ -184881,6 +185258,12 @@ export type CreateTrackingDestinationResponse = CreateTrackingDestinationRespons
 
 export type DeleteTrackingDestinationData = {
     body?: never;
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         /**
          * A LinkedIn conversion rule, by id or urn. Only LinkedIn reads, changes and removes one destination.
@@ -184938,7 +185321,7 @@ export type DeleteTrackingDestinationErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -184950,7 +185333,7 @@ export type DeleteTrackingDestinationErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `ads_connection_required`, `invalid_field_value`, `platform_api_error`.
+     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_field_value`, `platform_api_error`.
      */
     422: _Error;
     /**
@@ -185147,6 +185530,12 @@ export type UpdateTrackingDestinationData = {
             amount: string;
         };
     };
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         /**
          * A LinkedIn conversion rule, by id or urn. Only LinkedIn reads, changes and removes one destination.
@@ -185204,7 +185593,7 @@ export type UpdateTrackingDestinationErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -185216,7 +185605,7 @@ export type UpdateTrackingDestinationErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `ads_connection_required`, `invalid_field_value`, `platform_api_error`.
+     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_field_value`, `platform_api_error`.
      */
     422: _Error;
     /**
@@ -185304,6 +185693,12 @@ export type UnlinkTrackingDestinationCampaignsData = {
          */
         campaignIds: Array<string>;
     };
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         /**
          * A LinkedIn conversion rule, by id or urn.
@@ -185361,7 +185756,7 @@ export type UnlinkTrackingDestinationCampaignsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -185373,7 +185768,7 @@ export type UnlinkTrackingDestinationCampaignsErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `ads_connection_required`, `invalid_field_value`, `platform_api_error`.
+     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_field_value`, `platform_api_error`.
      */
     422: _Error;
     /**
@@ -185558,6 +185953,12 @@ export type LinkTrackingDestinationCampaignsData = {
          */
         campaignIds: Array<string>;
     };
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         /**
          * A LinkedIn conversion rule, by id or urn.
@@ -185615,7 +186016,7 @@ export type LinkTrackingDestinationCampaignsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -185627,7 +186028,7 @@ export type LinkTrackingDestinationCampaignsErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `ads_connection_required`, `invalid_field_value`, `platform_api_error`.
+     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_field_value`, `platform_api_error`.
      */
     422: _Error;
     /**
@@ -187236,6 +187637,12 @@ export type CreateTrackingConversionActionData = {
         viewThroughLookbackWindowDays?: number;
         primaryForGoal?: boolean;
     };
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
+    };
     path?: never;
     query?: {
         /**
@@ -187280,7 +187687,7 @@ export type CreateTrackingConversionActionErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -187292,7 +187699,7 @@ export type CreateTrackingConversionActionErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `ads_connection_required`, `invalid_field_value`, `platform_api_error`, `platform_not_supported`.
+     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_field_value`, `platform_api_error`, `platform_not_supported`.
      */
     422: _Error;
     /**
@@ -187374,6 +187781,12 @@ export type CreateTrackingConversionActionResponse = CreateTrackingConversionAct
 
 export type DeleteTrackingConversionActionData = {
     body?: never;
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         /**
          * The conversion action, as GET /v2/tracking/conversion-actions returns its id.
@@ -187431,7 +187844,7 @@ export type DeleteTrackingConversionActionErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -187443,7 +187856,7 @@ export type DeleteTrackingConversionActionErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `ads_connection_required`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
+     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
      */
     422: _Error;
     /**
@@ -187515,6 +187928,12 @@ export type UpdateTrackingConversionActionData = {
         viewThroughLookbackWindowDays?: number;
         primaryForGoal?: boolean;
     };
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         /**
          * The conversion action, as GET /v2/tracking/conversion-actions returns its id.
@@ -187572,7 +187991,7 @@ export type UpdateTrackingConversionActionErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -187584,7 +188003,7 @@ export type UpdateTrackingConversionActionErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `ads_connection_required`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
+     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
      */
     422: _Error;
     /**
@@ -187833,6 +188252,12 @@ export type UpdateTrackingGoalsData = {
             biddable: boolean;
         }>;
     };
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
+    };
     path?: never;
     query: {
         /**
@@ -187885,7 +188310,7 @@ export type UpdateTrackingGoalsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -187897,7 +188322,7 @@ export type UpdateTrackingGoalsErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `ads_connection_required`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
+     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
      */
     422: _Error;
     /**
@@ -188128,6 +188553,12 @@ export type CreateTrackingCustomGoalData = {
         name: string;
         conversionActionIds: Array<string>;
     };
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
+    };
     path?: never;
     query?: {
         /**
@@ -188172,7 +188603,7 @@ export type CreateTrackingCustomGoalErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -188184,7 +188615,7 @@ export type CreateTrackingCustomGoalErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `ads_connection_required`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
+     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
      */
     422: _Error;
     /**
@@ -188250,6 +188681,12 @@ export type CreateTrackingCustomGoalResponse = CreateTrackingCustomGoalResponses
 
 export type DeleteTrackingCustomGoalData = {
     body?: never;
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         /**
          * The custom goal, as GET /v2/tracking/custom-goals returns its id.
@@ -188307,7 +188744,7 @@ export type DeleteTrackingCustomGoalErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -188319,7 +188756,7 @@ export type DeleteTrackingCustomGoalErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `ads_connection_required`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
+     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
      */
     422: _Error;
     /**
@@ -188375,6 +188812,12 @@ export type UpdateTrackingCustomGoalData = {
     body: {
         name?: string;
         conversionActionIds?: Array<string>;
+    };
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
     };
     path: {
         /**
@@ -188433,7 +188876,7 @@ export type UpdateTrackingCustomGoalErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -188445,7 +188888,7 @@ export type UpdateTrackingCustomGoalErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `ads_connection_required`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
+     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
      */
     422: _Error;
     /**
@@ -188673,6 +189116,12 @@ export type CreateTrackingCustomConversionData = {
         rule: {};
         defaultConversionValue?: number;
     };
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
+    };
     path?: never;
     query?: {
         /**
@@ -188717,7 +189166,7 @@ export type CreateTrackingCustomConversionErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -188729,7 +189178,7 @@ export type CreateTrackingCustomConversionErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `ads_connection_required`, `invalid_field_value`, `platform_api_error`, `platform_not_supported`.
+     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_field_value`, `platform_api_error`, `platform_not_supported`.
      */
     422: _Error;
     /**
@@ -188805,6 +189254,12 @@ export type CreateTrackingCustomConversionResponse = CreateTrackingCustomConvers
 
 export type DeleteTrackingCustomConversionData = {
     body?: never;
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         /**
          * The custom conversion, as GET /v2/tracking/custom-conversions returns its id.
@@ -188862,7 +189317,7 @@ export type DeleteTrackingCustomConversionErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -188874,7 +189329,7 @@ export type DeleteTrackingCustomConversionErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `ads_connection_required`, `invalid_field_value`, `platform_api_error`, `platform_not_supported`.
+     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_field_value`, `platform_api_error`, `platform_not_supported`.
      */
     422: _Error;
     /**
@@ -189058,6 +189513,12 @@ export type UpdateTrackingCustomConversionData = {
         name?: string;
         defaultConversionValue?: number;
     };
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         /**
          * The custom conversion, as GET /v2/tracking/custom-conversions returns its id.
@@ -189115,7 +189576,7 @@ export type UpdateTrackingCustomConversionErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -189127,7 +189588,7 @@ export type UpdateTrackingCustomConversionErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `ads_connection_required`, `invalid_field_value`, `platform_api_error`, `platform_not_supported`.
+     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_field_value`, `platform_api_error`, `platform_not_supported`.
      */
     422: _Error;
     /**
