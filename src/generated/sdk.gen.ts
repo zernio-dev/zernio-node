@@ -2333,7 +2333,7 @@ export const listPaymentMethods = <ThrowOnError extends boolean = false>(options
  * Opens a Stripe-hosted page where a person saves a card on the billing owner's account. Charges nothing. Hand `url` to the person: an agent or script must never fill in a card form itself, and Stripe may ask a person on that page to prove they are human.
  *
  * - The link is valid until `expiresAt` (about 30 minutes).
- * - After saving, Stripe sends the person to the Billing page of the dashboard. They need not sign in there.
+ * - After saving, Stripe sends the person to `successUrl` (or the Billing page of the dashboard by default), and to `cancelUrl` (or the Billing page) if they cancel. They need not sign in there.
  * - Zernio saves the card within seconds of the save, whether or not the person comes back.
  * - The card becomes the default unless `makeDefault` is false. A card that pays a bill already owed always becomes the default.
  *

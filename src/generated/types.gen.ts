@@ -42769,6 +42769,14 @@ export type CreatePaymentMethodSetupLinkData = {
          * Make the new card the default one. False keeps the current default and saves the new card as a backup.
          */
         makeDefault?: boolean;
+        /**
+         * HTTPS URL where Stripe sends the person after saving a card. Defaults to the Zernio Billing page. Supports Stripe's `{CHECKOUT_SESSION_ID}` placeholder.
+         */
+        successUrl?: string;
+        /**
+         * HTTPS URL where Stripe sends the person if they cancel without saving a card. Defaults to the Zernio Billing page.
+         */
+        cancelUrl?: string;
     };
 };
 

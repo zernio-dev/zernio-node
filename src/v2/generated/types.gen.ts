@@ -172125,6 +172125,14 @@ export type ListBillingInvoicesResponse = ListBillingInvoicesResponses[keyof Lis
 export type CreatePaymentMethodSetupLinkData = {
     body: {
         makeDefault?: boolean;
+        /**
+         * HTTPS URL where Stripe sends the person after saving a card. Defaults to the Zernio Billing page. Supports Stripe's `{CHECKOUT_SESSION_ID}` placeholder.
+         */
+        successUrl?: string;
+        /**
+         * HTTPS URL where Stripe sends the person if they cancel without saving a card. Defaults to the Zernio Billing page.
+         */
+        cancelUrl?: string;
     };
     headers: {
         'idempotency-key': string;
