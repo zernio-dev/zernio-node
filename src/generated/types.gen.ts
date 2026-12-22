@@ -14426,7 +14426,7 @@ export type ErrorResponse = {
      * - `privateReplyOutcome: "unknown"` on a 502: Meta answered a server error and the reply may have been delivered.
      * - `privateReplyOutcome: "not_sent"` on a 429: Instagram's rate limit refused the reply, so retry later.
      *
-     * **Google quota 429.** On a Google Ads or YouTube Analytics 429, `quotaExhausted: true` marks the failure as Google's own quota, not a Zernio rate limit, so you can keep calling other platforms instead of backing off everywhere. When Google names the scope, `quotaScope` is also set:
+     * **Google quota 429.** On a Google Ads, YouTube Data API or YouTube Analytics 429, `quotaExhausted: true` marks the failure as Google's own quota, not a Zernio rate limit, so you can keep calling other platforms instead of backing off everywhere. When Google names the scope, `quotaScope` is also set:
      *
      * - `DEVELOPER`: the shared budget (the developer token for Google Ads, the Google Cloud project for YouTube Analytics). Every account on Zernio is affected and there is nothing to change on your side.
      * - `ACCOUNT`: your own ad account (Google Ads only).
@@ -14513,7 +14513,7 @@ export type ErrorResponse = {
             parentId?: string;
         };
         /**
-         * Google Ads and YouTube Analytics 429 only. True when the upstream Google quota is spent rather than a Zernio limit.
+         * Google Ads, YouTube Data API and YouTube Analytics 429 only. True when the upstream Google quota is spent rather than a Zernio limit.
          */
         quotaExhausted?: boolean;
         /**
@@ -69381,7 +69381,7 @@ export type LikePostError = (ErrorResponse | {
      * Only with `PAYMENT_REQUIRED`: the billing page where the overdue bill is paid.
      */
     billingUrl?: string;
-} | unknown | (ApiKeyRateLimitError | ErrorResponse));
+} | unknown | (ErrorResponse | ApiKeyRateLimitError));
 
 export type UnlikePostData = {
     path: {
@@ -69419,7 +69419,7 @@ export type UnlikePostError = (ErrorResponse | {
      * Only with `PAYMENT_REQUIRED`: the billing page where the overdue bill is paid.
      */
     billingUrl?: string;
-} | unknown | (ApiKeyRateLimitError | ErrorResponse));
+} | unknown | (ErrorResponse | ApiKeyRateLimitError));
 
 export type SendPrivateReplyToCommentData = {
     body: {
@@ -74053,12 +74053,15 @@ export type StartSmsRegistrationData = {
          */
         resubmitRequestId?: string;
         /**
-         * Required for toll_free.
+         * Required for toll_free. Text fields take up to 500 characters.
          */
         tollFree?: {
             businessName: string;
             corporateWebsite: string;
             phoneNumbers: Array<(string)>;
+            /**
+             * Toll-free use case category, such as 2FA, Order Notifications, Appointments, General Marketing or Mixed. Any other value answers 400 with the full list.
+             */
             useCase: string;
             useCaseSummary: string;
             productionMessageContent: string;
