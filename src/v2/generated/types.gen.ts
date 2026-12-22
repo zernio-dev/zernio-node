@@ -22498,7 +22498,31 @@ export type AutomationDryRunDecision = {
      * A scheduled automation's next check.
      */
     nextRunAt?: string | null;
-    [key: string]: unknown | boolean | string | Array<unknown> | Array<unknown> | (string | null) | undefined;
+    simulation?: AutomationDryRunSimulation;
+    [key: string]: unknown | boolean | string | Array<unknown> | Array<unknown> | (string | null) | AutomationDryRunSimulation | undefined;
+};
+
+/**
+ * Present when replies were sent to a flow whose trigger matched: the walk through the flow with those replies.
+ */
+export type AutomationDryRunSimulation = {
+    status: 'completed' | 'exited' | 'waiting' | 'stopped';
+    steps: Array<unknown>;
+    variables: {};
+    repliesUsed: number;
+    waitingAt: string | null;
+    stoppedAt: {
+        nodeId: string;
+        type: string;
+        reason: string;
+        [key: string]: unknown | string;
+    } | null;
+    [key: string]: unknown | ('completed' | 'exited' | 'waiting' | 'stopped') | Array<unknown> | {} | number | (string | null) | ({
+        nodeId: string;
+        type: string;
+        reason: string;
+        [key: string]: unknown | string;
+    } | null);
 };
 
 /**
@@ -116268,6 +116292,12 @@ export type CreateAutomationDryRunData = {
          * The subject to try, for kinds that act on one (an ad, a contact).
          */
         subjectId?: string;
+        /**
+         * Flows only: the replies the contact sends after the trigger, in order. Each one answers the next wait for a reply; conditions take the branch they would take live. Nothing is sent or saved. An empty list walks to the first wait.
+         */
+        replies?: Array<{
+            text: string;
+        }>;
     };
     path: {
         automationId: string;
