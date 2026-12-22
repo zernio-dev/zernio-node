@@ -188039,7 +188039,14 @@ export type CreateTrackingConversionActionData = {
          */
         connectionId?: string;
         name: string;
-        type: 'WEBPAGE' | 'UPLOAD_CLICKS';
+        /**
+         * WEBPAGE (counted by a tag on the site), UPLOAD_CLICKS (counted by the conversions sent through POST /v2/tracking/conversions) or AD_CALL (counted by calls from an ad's call asset).
+         */
+        type: 'WEBPAGE' | 'UPLOAD_CLICKS' | 'AD_CALL';
+        /**
+         * On a call action (AD_CALL, WEBSITE_CALL...), how long in seconds a call must last before Google counts it as a conversion.
+         */
+        phoneCallDurationSeconds?: number;
         category?: 'DEFAULT' | 'PAGE_VIEW' | 'PURCHASE' | 'SIGNUP' | 'DOWNLOAD' | 'ADD_TO_CART' | 'BEGIN_CHECKOUT' | 'SUBSCRIBE_PAID' | 'PHONE_CALL_LEAD' | 'IMPORTED_LEAD' | 'SUBMIT_LEAD_FORM' | 'BOOK_APPOINTMENT' | 'REQUEST_QUOTE' | 'GET_DIRECTIONS' | 'OUTBOUND_CLICK' | 'CONTACT' | 'ENGAGEMENT' | 'STORE_VISIT' | 'STORE_SALE' | 'QUALIFIED_LEAD' | 'CONVERTED_LEAD';
         countingType?: 'ONE_PER_CLICK' | 'MANY_PER_CLICK';
         defaultValue?: number;
