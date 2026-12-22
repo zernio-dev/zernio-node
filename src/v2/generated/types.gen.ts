@@ -38035,7 +38035,7 @@ export type FinishedPostBulkUploadJob = {
             messages?: Array<string>;
         }>;
         /**
-         * What the CSV holds that did not stop the import: unknown columns, columns not added to the caption, more than 500 rows.
+         * What the CSV holds that did not stop the import: unknown columns, columns not added to the caption, rows whose Facebook post publishes only the first of its videos, more than 500 rows.
          */
         warnings?: Array<string>;
         /**
@@ -41774,7 +41774,7 @@ export type PostBulkUploadJob = {
             messages?: Array<string>;
         }>;
         /**
-         * What the CSV holds that did not stop the import: unknown columns, columns not added to the caption, more than 500 rows.
+         * What the CSV holds that did not stop the import: unknown columns, columns not added to the caption, rows whose Facebook post publishes only the first of its videos, more than 500 rows.
          */
         warnings?: Array<string>;
         /**
