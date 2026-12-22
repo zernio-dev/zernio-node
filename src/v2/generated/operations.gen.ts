@@ -1022,6 +1022,7 @@ export const operations = {
   listCreatorCampaignParticipants: { method: 'GET', path: '/creator-campaigns/{campaignId}/participants', cursor: 'query' },
   inviteCreatorCampaignParticipant: { method: 'POST', path: '/creator-campaigns/{campaignId}/participants', idempotencyRequired: true },
   getCreatorCampaignParticipant: { method: 'GET', path: '/creator-campaigns/{campaignId}/participants/{participantId}' },
+  updateCreatorCampaignParticipant: { method: 'PATCH', path: '/creator-campaigns/{campaignId}/participants/{participantId}' },
   approveCreatorCampaignParticipant: { method: 'POST', path: '/creator-campaigns/{campaignId}/participants/{participantId}/approve' },
   denyCreatorCampaignParticipant: { method: 'POST', path: '/creator-campaigns/{campaignId}/participants/{participantId}/deny' },
   suspendCreatorCampaignParticipant: { method: 'POST', path: '/creator-campaigns/{campaignId}/participants/{participantId}/suspend' },

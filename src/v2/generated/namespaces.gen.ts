@@ -1372,6 +1372,7 @@ export function createNamespaces(transport: Transport<OperationId>) {
       listCreatorCampaignParticipantsAll: (options: OperationInput<T.ListCreatorCampaignParticipantsData>) => transport.paginate<T.ListCreatorCampaignParticipantsResponse>('listCreatorCampaignParticipants', options),
       inviteCreatorCampaignParticipant: (options: OperationInput<T.InviteCreatorCampaignParticipantData>) => transport.send<T.InviteCreatorCampaignParticipantResponse>('inviteCreatorCampaignParticipant', options),
       getCreatorCampaignParticipant: (options: OperationInput<T.GetCreatorCampaignParticipantData>) => transport.send<T.GetCreatorCampaignParticipantResponse>('getCreatorCampaignParticipant', options),
+      updateCreatorCampaignParticipant: (options: OperationInput<T.UpdateCreatorCampaignParticipantData>) => transport.send<T.UpdateCreatorCampaignParticipantResponse>('updateCreatorCampaignParticipant', options),
       approveCreatorCampaignParticipant: (options: OperationInput<T.ApproveCreatorCampaignParticipantData>) => transport.send<T.ApproveCreatorCampaignParticipantResponse>('approveCreatorCampaignParticipant', options),
       denyCreatorCampaignParticipant: (options: OperationInput<T.DenyCreatorCampaignParticipantData>) => transport.send<T.DenyCreatorCampaignParticipantResponse>('denyCreatorCampaignParticipant', options),
       suspendCreatorCampaignParticipant: (options: OperationInput<T.SuspendCreatorCampaignParticipantData>) => transport.send<T.SuspendCreatorCampaignParticipantResponse>('suspendCreatorCampaignParticipant', options),
