@@ -72055,7 +72055,7 @@ export type UpdateImessageSenderData = {
             firstName: string;
             lastName?: string;
             /**
-             * Square image
+             * Square image. The filename in the URL can have at most 64 characters.
              */
             photoUrl?: string;
         };

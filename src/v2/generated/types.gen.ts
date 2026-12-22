@@ -51165,6 +51165,10 @@ export type CreateConnectionData = {
          */
         hostedSelection?: boolean;
         /**
+         * true makes the Zernio picker take one option only, so the login connects one Page, organization, location or channel. Defaults to false: the user can pick several where the platform allows it. With redirectUrl it needs hostedSelection true.
+         */
+        singleSelection?: boolean;
+        /**
          * The platform user id the login must land on, such as the platformUserId of an account you already have. Any other account fails the connection with `account_mismatch` and connects nothing. TikTok ids belong to the app that made the login, so an id from your own TikTok app never matches: use expectedUsername there. Not checked on a login that ends in a selection, except the accounts you pick after an Instagram Facebook Login.
          */
         expectedPlatformUserId?: string;
@@ -51308,6 +51312,10 @@ export type CreateConnectionData = {
          */
         hostedSelection?: boolean;
         /**
+         * true makes the Zernio picker take one option only, so the login connects one Page, organization, location or channel. Defaults to false: the user can pick several where the platform allows it. With redirectUrl it needs hostedSelection true.
+         */
+        singleSelection?: boolean;
+        /**
          * An active account of the team on the same platform. The connection reuses its Slack workspace install or its Discord server, with no redirect, and ends awaiting_selection with the channels the bot can post in, to complete with the ones picked.
          */
         fromAccountId?: string;
@@ -51331,6 +51339,10 @@ export type CreateConnectionData = {
          * When the login can reach several Pages, organizations, locations, boards, channels, numbers, properties, sites or profiles, Zernio shows its own picker to the user instead of sending them to redirectUrl with connection_status=awaiting_selection. After the pick the user lands on redirectUrl with connectionId, connection_status=connected, connected and accountId. Defaults to false: you show the options yourself and call POST /v2/connections/{connectionId}/complete.
          */
         hostedSelection?: boolean;
+        /**
+         * true makes the Zernio picker take one option only, so the login connects one Page, organization, location or channel. Defaults to false: the user can pick several where the platform allows it. With redirectUrl it needs hostedSelection true.
+         */
+        singleSelection?: boolean;
         /**
          * The platform user id the login must land on, such as the platformUserId of an account you already have. Any other account fails the connection with `account_mismatch` and connects nothing. TikTok ids belong to the app that made the login, so an id from your own TikTok app never matches: use expectedUsername there. Not checked on a login that ends in a selection, except the accounts you pick after an Instagram Facebook Login.
          */
@@ -51423,6 +51435,10 @@ export type CreateConnectionData = {
          */
         hostedSelection?: boolean;
         /**
+         * true makes the Zernio picker take one option only, so the login connects one Page, organization, location or channel. Defaults to false: the user can pick several where the platform allows it. With redirectUrl it needs hostedSelection true.
+         */
+        singleSelection?: boolean;
+        /**
          * The platform user id the login must land on, such as the platformUserId of an account you already have. Any other account fails the connection with `account_mismatch` and connects nothing. TikTok ids belong to the app that made the login, so an id from your own TikTok app never matches: use expectedUsername there. Not checked on a login that ends in a selection, except the accounts you pick after an Instagram Facebook Login.
          */
         expectedPlatformUserId?: string;
@@ -51505,6 +51521,10 @@ export type CreateConnectionData = {
          * When the login can reach several Pages, organizations, locations, boards, channels, numbers, properties, sites or profiles, Zernio shows its own picker to the user instead of sending them to redirectUrl with connection_status=awaiting_selection. After the pick the user lands on redirectUrl with connectionId, connection_status=connected, connected and accountId. Defaults to false: you show the options yourself and call POST /v2/connections/{connectionId}/complete.
          */
         hostedSelection?: boolean;
+        /**
+         * true makes the Zernio picker take one option only, so the login connects one Page, organization, location or channel. Defaults to false: the user can pick several where the platform allows it. With redirectUrl it needs hostedSelection true.
+         */
+        singleSelection?: boolean;
         /**
          * The platform user id the login must land on, such as the platformUserId of an account you already have. Any other account fails the connection with `account_mismatch` and connects nothing. TikTok ids belong to the app that made the login, so an id from your own TikTok app never matches: use expectedUsername there. Not checked on a login that ends in a selection, except the accounts you pick after an Instagram Facebook Login.
          */
@@ -51685,6 +51705,10 @@ export type CreateConnectionData = {
          */
         hostedSelection?: boolean;
         /**
+         * true makes the Zernio picker take one option only, so the login connects one Page, organization, location or channel. Defaults to false: the user can pick several where the platform allows it. With redirectUrl it needs hostedSelection true.
+         */
+        singleSelection?: boolean;
+        /**
          * The platform user id the login must land on, such as the platformUserId of an account you already have. Any other account fails the connection with `account_mismatch` and connects nothing. TikTok ids belong to the app that made the login, so an id from your own TikTok app never matches: use expectedUsername there. Not checked on a login that ends in a selection, except the accounts you pick after an Instagram Facebook Login.
          */
         expectedPlatformUserId?: string;
@@ -51767,6 +51791,10 @@ export type CreateConnectionData = {
          * When the login can reach several Pages, organizations, locations, boards, channels, numbers, properties, sites or profiles, Zernio shows its own picker to the user instead of sending them to redirectUrl with connection_status=awaiting_selection. After the pick the user lands on redirectUrl with connectionId, connection_status=connected, connected and accountId. Defaults to false: you show the options yourself and call POST /v2/connections/{connectionId}/complete.
          */
         hostedSelection?: boolean;
+        /**
+         * true makes the Zernio picker take one option only, so the login connects one Page, organization, location or channel. Defaults to false: the user can pick several where the platform allows it. With redirectUrl it needs hostedSelection true.
+         */
+        singleSelection?: boolean;
         /**
          * An active account of the team on the same platform. The connection reuses its Slack workspace install or its Discord server, with no redirect, and ends awaiting_selection with the channels the bot can post in, to complete with the ones picked.
          */
