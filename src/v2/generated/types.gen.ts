@@ -30821,6 +30821,10 @@ export type CreatorCampaignInviteLink = {
      * An open link any creator can use to join the campaign.
      */
     inviteUrl: string;
+    /**
+     * The raw open-invite token for calling /creator-portal/{token} and /creator-portal/{token}/joins directly without parsing inviteUrl. Returned only here.
+     */
+    inviteToken: string;
     [key: string]: unknown | string;
 };
 
@@ -30968,6 +30972,10 @@ export type CreatorCampaignInvitedParticipant = {
      * The link the creator opens to join.
      */
     inviteUrl: string;
+    /**
+     * The raw portal token for calling /creator-portal/{token} directly without parsing inviteUrl. Returned only here.
+     */
+    participantToken: string;
     [key: string]: unknown | string | {
         id: string;
         displayName: string;
@@ -165896,7 +165904,7 @@ export type StartCreatorPortalConnectionErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `custom_hostname_taken`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -166740,6 +166748,12 @@ export type CreateCreatorPortalPayoutOnboardingErrors = {
      * Error codes: `internal_error`.
      */
     500: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `provider_unavailable`.
+     */
+    502: _Error;
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
