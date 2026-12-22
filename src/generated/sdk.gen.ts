@@ -17135,7 +17135,9 @@ export const restageAdChange = <ThrowOnError extends boolean = false>(options: O
  *
  * A change is applied at most once. Confirming a change that is already `confirmed` returns its stored result again. A change that failed answers `409` `change_not_staged`: stage a new one.
  *
- * A refusal before anything is written leaves the change `staged`, so the confirm can be sent again: `403` `ads_allowance_exceeded`, or on a one-field change a `429` from Zernio's own limits. Any other failed write ends the change as `failed`.
+ * A refusal before anything is written leaves the change `staged`, so the confirm can be sent again: `403` `ads_allowance_exceeded`, a `429` from Zernio's own limits, or a read that got no answer.
+ *
+ * A write that was sent and got no answer ends the change as `failed` with `change_outcome_unknown`: check the object on the ad network before you stage it again. Any other failed write ends the change as `failed` with its error.
  *
  * ### Creates
  *

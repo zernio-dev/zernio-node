@@ -101908,7 +101908,7 @@ export type ConfirmAdChangeErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `change_approval_pending`, `change_not_staged`, `change_target_changed`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `change_approval_pending`, `change_not_staged`, `change_outcome_unknown`, `change_target_changed`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -101920,7 +101920,7 @@ export type ConfirmAdChangeErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `ads_connection_required`, `platform_api_error`.
+     * Error codes: `ad_account_payment_required`, `ads_connection_required`, `invalid_field_value`, `platform_api_error`.
      */
     422: _Error;
     /**
@@ -101935,6 +101935,12 @@ export type ConfirmAdChangeErrors = {
      * Error codes: `internal_error`.
      */
     500: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
@@ -187204,6 +187210,12 @@ export type ListTrackingCustomConversionsErrors = {
      */
     500: _Error;
     /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
+    /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
      * Error codes: `temporarily_unavailable`.
@@ -187354,6 +187366,12 @@ export type CreateTrackingCustomConversionErrors = {
      */
     500: _Error;
     /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
+    /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
      * Error codes: `temporarily_unavailable`.
@@ -187493,6 +187511,12 @@ export type DeleteTrackingCustomConversionErrors = {
      */
     500: _Error;
     /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
+    /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
      * Error codes: `temporarily_unavailable`.
@@ -187599,6 +187623,12 @@ export type GetTrackingCustomConversionErrors = {
      * Error codes: `internal_error`.
      */
     500: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
@@ -187733,6 +187763,12 @@ export type UpdateTrackingCustomConversionErrors = {
      * Error codes: `internal_error`.
      */
     500: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
