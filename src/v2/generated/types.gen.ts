@@ -25908,7 +25908,7 @@ export type Comment = {
     platform?: string;
     url?: string | null;
     /**
-     * Replies the platform returned with the comment, in the same shape. Empty when the platform lists replies on their own. With view=summary, at most 3, each without its own replies, and absent when there are none.
+     * Replies the platform returned with the comment, in the same shape. In `GET /comments`, always a list in the full view, and an empty or short one does not prove there are no more: on Facebook, Instagram and TikTok, read them all with `parentCommentId`, following `pagination.nextCursor` until `hasMore` is false. With view=summary, at most 3, each without its own replies, and absent when there are none.
      */
     replies?: Array<Comment>;
     /**
@@ -25929,7 +25929,7 @@ export type Comment = {
      */
     isPinned?: boolean;
     /**
-     * Facebook and Instagram: whether the platform holds more replies than `replies` carries. Absent means unknown, not false. With view=summary, true whenever the comment has more replies than it carries.
+     * Facebook and Instagram: whether the platform holds more replies than `replies` carries. Absent means unknown, not false. Read the rest with `parentCommentId` in `GET /comments`. With view=summary, true whenever the comment has more replies than it carries.
      */
     repliesHasMore?: boolean;
     /**
@@ -140434,7 +140434,7 @@ export type ListPostCommentsData = {
          */
         until?: string;
         /**
-         * Lists the replies of this comment (its id or its platformCommentId), answered in parentComment.
+         * Lists the replies of this comment (its id or its platformCommentId) on Facebook, Instagram, TikTok and Reddit; other platforms ignore it. Facebook, Instagram and TikTok page them with cursor; Reddit ignores cursor and returns the focused thread in one answer. Facebook and Instagram answer the comment itself in parentComment.
          */
         parentCommentId?: string;
         /**
