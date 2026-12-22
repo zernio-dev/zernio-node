@@ -1080,6 +1080,8 @@ export const operations = {
   getCreatorPortal: { method: 'GET', path: '/creator-portal/{token}' },
   joinCreatorCampaign: { method: 'POST', path: '/creator-portal/{token}/joins', idempotencyRequired: true },
   startCreatorPortalConnection: { method: 'POST', path: '/creator-portal/{token}/connections' },
+  getCreatorPortalConnection: { method: 'GET', path: '/creator-portal/{token}/connections/{connectionId}' },
+  completeCreatorPortalConnection: { method: 'POST', path: '/creator-portal/{token}/connections/{connectionId}/complete' },
   removeCreatorPortalAccount: { method: 'DELETE', path: '/creator-portal/{token}/accounts/{accountId}' },
   createCreatorPortalSubmission: { method: 'POST', path: '/creator-portal/{token}/submissions', idempotencyRequired: true },
   updateCreatorPortalSubmission: { method: 'PATCH', path: '/creator-portal/{token}/submissions/{submissionId}' },

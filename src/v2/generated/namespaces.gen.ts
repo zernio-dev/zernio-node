@@ -1447,6 +1447,8 @@ export function createNamespaces(transport: Transport<OperationId>) {
       getCreatorPortal: (options: OperationInput<T.GetCreatorPortalData>) => transport.send<T.GetCreatorPortalResponse>('getCreatorPortal', options),
       joinCreatorCampaign: (options: OperationInput<T.JoinCreatorCampaignData>) => transport.send<T.JoinCreatorCampaignResponse>('joinCreatorCampaign', options),
       startCreatorPortalConnection: (options: OperationInput<T.StartCreatorPortalConnectionData>) => transport.send<T.StartCreatorPortalConnectionResponse>('startCreatorPortalConnection', options),
+      getCreatorPortalConnection: (options: OperationInput<T.GetCreatorPortalConnectionData>) => transport.send<T.GetCreatorPortalConnectionResponse>('getCreatorPortalConnection', options),
+      completeCreatorPortalConnection: (options: OperationInput<T.CompleteCreatorPortalConnectionData>) => transport.send<T.CompleteCreatorPortalConnectionResponse>('completeCreatorPortalConnection', options),
       removeCreatorPortalAccount: (options: OperationInput<T.RemoveCreatorPortalAccountData>) => transport.send<T.RemoveCreatorPortalAccountResponse>('removeCreatorPortalAccount', options),
       createCreatorPortalSubmission: (options: OperationInput<T.CreateCreatorPortalSubmissionData>) => transport.send<T.CreateCreatorPortalSubmissionResponse>('createCreatorPortalSubmission', options),
       updateCreatorPortalSubmission: (options: OperationInput<T.UpdateCreatorPortalSubmissionData>) => transport.send<T.UpdateCreatorPortalSubmissionResponse>('updateCreatorPortalSubmission', options),

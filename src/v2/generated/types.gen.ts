@@ -32670,7 +32670,15 @@ export type CreatorPortalJoin = {
 
 export type CreatorPortalConnection = {
     authUrl: string;
-    [key: string]: unknown | string;
+    /**
+     * Returned when hostedSelection is false; pass it to GET and POST /creator-portal/{token}/connections/{connectionId} to finish selection.
+     */
+    connectionId?: string;
+    /**
+     * Returned when hostedSelection is false.
+     */
+    status?: 'awaiting_authorization';
+    [key: string]: unknown | string | 'awaiting_authorization' | undefined;
 };
 
 export type CreatorPortalSparkCode = {
@@ -166402,6 +166410,10 @@ export type StartCreatorPortalConnectionData = {
          * Show the Zernio welcome screen in the campaign brand before the platform sign-in. Defaults to true; pass false to open the platform sign-in directly.
          */
         welcome?: boolean;
+        /**
+         * Set to false to pick Facebook Pages or Pinterest boards in your own UI instead of Zernio's hosted picker. Returns connectionId and redirects back with zernio_status=awaiting_selection and zernio_connection_id. Requires returnUrl, or hostedJoinPage: false on the campaign.
+         */
+        hostedSelection?: boolean;
     };
     path: {
         /**
@@ -166494,6 +166506,201 @@ export type StartCreatorPortalConnectionResponses = {
 };
 
 export type StartCreatorPortalConnectionResponse = StartCreatorPortalConnectionResponses[keyof StartCreatorPortalConnectionResponses];
+
+export type GetCreatorPortalConnectionData = {
+    body?: never;
+    path: {
+        /**
+         * The creator's private portal token, or a campaign invite token. A malformed token answers like an unknown one: 404.
+         */
+        token: string;
+        connectionId: string;
+    };
+    query?: never;
+    url: '/creator-portal/{token}/connections/{connectionId}';
+};
+
+export type GetCreatorPortalConnectionErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type GetCreatorPortalConnectionError = GetCreatorPortalConnectionErrors[keyof GetCreatorPortalConnectionErrors];
+
+export type GetCreatorPortalConnectionResponses = {
+    /**
+     * Success
+     */
+    200: Connection;
+};
+
+export type GetCreatorPortalConnectionResponse = GetCreatorPortalConnectionResponses[keyof GetCreatorPortalConnectionResponses];
+
+export type CompleteCreatorPortalConnectionData = {
+    body: {
+        /**
+         * The ids of the options to connect, from `options` of the connection, or from GET /v2/connections/{connectionId}/options on Google Business. One account is connected per option. Send at least one, except on a Google Business connection opened with allowNoLocation whose `options` came back empty: an empty array there connects the Google account with no location.
+         */
+        optionIds: Array<string>;
+    };
+    path: {
+        /**
+         * The creator's private portal token, or a campaign invite token. A malformed token answers like an unknown one: 404.
+         */
+        token: string;
+        connectionId: string;
+    };
+    query?: never;
+    url: '/creator-portal/{token}/connections/{connectionId}/complete';
+};
+
+export type CompleteCreatorPortalConnectionErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `invalid_resource_state`, `missing_required_field`, `platform_api_error`, `platform_not_supported`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `missing_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `account_suspended`, `feature_not_available`, `insufficient_permissions`, `invalid_resource_state`, `platform_account_limit`, `platform_api_error`, `profile_limit_exceeded`, `profile_over_limit`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `account_not_found`, `invalid_field_value`, `invalid_resource_state`, `pending_oauth_data_not_found`, `platform_api_error`, `profile_not_found`, `resource_not_found`, `user_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_mismatch`, `account_parked`, `instagram_identity_unconfirmed`, `invalid_resource_state`, `oauth_sign_in_consumed`, `platform_api_error`, `profile_platform_conflict`, `reconnect_account_mismatch`.
+     */
+    409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `invalid_field_value`, `platform_api_error`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `feature_not_available`, `internal_error`, `invalid_resource_state`, `oauth_apps_unavailable`, `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type CompleteCreatorPortalConnectionError = CompleteCreatorPortalConnectionErrors[keyof CompleteCreatorPortalConnectionErrors];
+
+export type CompleteCreatorPortalConnectionResponses = {
+    /**
+     * Success
+     */
+    200: Connection;
+};
+
+export type CompleteCreatorPortalConnectionResponse = CompleteCreatorPortalConnectionResponses[keyof CompleteCreatorPortalConnectionResponses];
 
 export type RemoveCreatorPortalAccountData = {
     body?: never;
