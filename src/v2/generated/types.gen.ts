@@ -154426,11 +154426,23 @@ export type CreateBroadcastData = {
             customFields?: {};
         };
         /**
-         * Up to 1,000 recipients added before it sends. A segment or a longer list goes through recipient-imports.
+         * Up to 1,000 recipients added before it sends. A segment or a longer list of contacts or phones goes through recipient-imports. A longer personalized list takes several calls to POST /broadcasts/{broadcastId}/recipients.
          */
         recipients?: {
             contactIds?: Array<string>;
             phones?: Array<string>;
+            /**
+             * WhatsApp only: phones, each with its own template values. A phone listed twice is added once, with its last values.
+             */
+            personalized?: Array<{
+                phone: string;
+                /**
+                 * Template variable positions to this recipient's values: {"1": "Ana"} fills {{1}}. They win over template.variableMapping.
+                 */
+                variables: {
+                    [key: string]: string;
+                };
+            }>;
         };
         /**
          * Start sending now: answers 202 with the send job in job, and a Location to it.
@@ -155238,6 +155250,18 @@ export type AddBroadcastRecipientsData = {
     body: {
         contactIds?: Array<string>;
         phones?: Array<string>;
+        /**
+         * WhatsApp only: phones, each with its own template values. A phone listed twice is added once, with its last values.
+         */
+        personalized?: Array<{
+            phone: string;
+            /**
+             * Template variable positions to this recipient's values: {"1": "Ana"} fills {{1}}. They win over template.variableMapping.
+             */
+            variables: {
+                [key: string]: string;
+            };
+        }>;
     };
     path: {
         broadcastId: string;
