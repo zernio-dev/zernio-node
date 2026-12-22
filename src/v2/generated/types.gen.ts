@@ -35836,7 +35836,7 @@ export type FacebookPlatformOptions = {
      */
     collaborators?: Array<string>;
     /**
-     * Saves the post as a draft in Facebook Publishing Tools instead of publishing. Feed posts and Reels only, not Stories. Drafts expire after about 30 days.
+     * Saves the post as a draft in Facebook Publishing Tools instead of publishing. Feed posts and Reels only, not Stories. Drafts expire after about 30 days. A saved draft reads status published with an empty or null platformPostUrl, and is not public until someone publishes it on Facebook.
      */
     draft?: boolean;
     /**
@@ -40379,7 +40379,7 @@ export type FacebookPlatformOptionsOutput = {
      */
     collaborators?: Array<string>;
     /**
-     * Saves the post as a draft in Facebook Publishing Tools instead of publishing. Feed posts and Reels only, not Stories. Drafts expire after about 30 days.
+     * Saves the post as a draft in Facebook Publishing Tools instead of publishing. Feed posts and Reels only, not Stories. Drafts expire after about 30 days. A saved draft reads status published with an empty or null platformPostUrl, and is not public until someone publishes it on Facebook.
      */
     draft?: boolean;
     /**

@@ -15207,7 +15207,7 @@ export type period2 = 'lifetime';
  */
 export type FacebookSettings = {
     /**
-     * When true, creates the post as a draft in Facebook Publishing Tools instead of publishing immediately. Supported for feed posts (text, link, image, video) and reels. Not supported for stories. Drafts expire after ~30 days.
+     * When true, saves the post as a draft in Facebook Publishing Tools instead of publishing. Feed posts (text, link, image, video) and reels, not stories. Drafts expire after ~30 days. A saved draft reads status published with an empty platformPostUrl, and is not public until someone publishes it on Facebook.
      */
     draft?: boolean;
     /**
@@ -22104,6 +22104,8 @@ export type PlatformTarget = {
     platformPostId?: string;
     /**
      * Public URL of the published post. Included in the response for immediate posts; for scheduled posts, fetch via GET /v1/posts/{postId} after publish time.
+     *
+     * Stays empty for a Facebook draft (facebookSettings.draft).
      *
      * Empty when the platform confirmed the publish without returning an id a permalink can be built from (TikTok returns a publish id for some uploads). The TikTok reconcile cron backfills it later. If TikTok never returns one, /v1/analytics reports that entry as syncStatus unavailable.
      *
@@ -43484,7 +43486,7 @@ export type CreatePostData = {
          */
         scheduledFor?: string;
         /**
-         * Publish to every platform synchronously in this request instead of scheduling; the response then carries each platform result and `platformPostUrl`, with HTTP 207 when some platforms failed. Takes precedence over `scheduledFor`; ignored when `isDraft` is true.
+         * Publish to every platform synchronously in this request instead of scheduling; the response then carries each platform result and `platformPostUrl` (empty for a Facebook draft), with HTTP 207 when some platforms failed. Takes precedence over `scheduledFor`; ignored when `isDraft` is true.
          */
         publishNow?: boolean;
         /**
