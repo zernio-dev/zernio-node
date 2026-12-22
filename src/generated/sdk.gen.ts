@@ -3656,7 +3656,11 @@ export const getAccountHealth = <ThrowOnError extends boolean = false>(options: 
 
 /**
  * List posts published on the platform
- * Returns the most recent posts that exist on the platform for a connected account, newest first, read live from the platform API. This covers everything on the account, including posts that were never created through Zernio.
+ * Returns the most recent posts that exist on the platform for a connected account, newest first, read live from the platform API. This covers everything on the account, including posts that were never created through Zernio. LinkedIn personal profiles are the exception: their list is always empty.
+ *
+ * ### LinkedIn personal profiles
+ *
+ * The list is always empty, even for posts published through Zernio: LinkedIn restricts `r_member_social`, so personal profiles have no listing API. To get the metrics of a post published outside Zernio, import it via `POST /v1/posts/sync-external` with `url` or `postId`. Organization pages list their posts.
  *
  * ### Pagination
  *
