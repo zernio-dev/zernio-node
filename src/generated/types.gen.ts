@@ -18744,11 +18744,11 @@ export type InstagramPlatformData = {
      */
     firstComment?: string;
     /**
-     * Trial Reels configuration. Trial reels are shared to non-followers first and can later be graduated to regular reels manually or automatically based on performance. Only applies to Reels.
+     * Publishes a trial reel, shared to non-followers first, when graduationStrategy is set. Without graduationStrategy the reel is published as a regular reel. Only applies to Reels. Works with Instagram Login and Facebook Login, on accounts with 200 or more followers.
      */
     trialParams?: {
         /**
-         * MANUAL (graduate from Instagram app) or SS_PERFORMANCE (auto-graduate if performs well with non-followers)
+         * Needed for a trial: without it the reel is published as a regular reel, with no error. MANUAL (graduate from Instagram app) or SS_PERFORMANCE (Instagram graduates it automatically if it performs well, which shares it with followers without any action from you)
          */
         graduationStrategy?: 'MANUAL' | 'SS_PERFORMANCE';
     };
@@ -18884,7 +18884,7 @@ export type InstagramPlatformData = {
 export type contentType2 = 'story';
 
 /**
- * MANUAL (graduate from Instagram app) or SS_PERFORMANCE (auto-graduate if performs well with non-followers)
+ * Needed for a trial: without it the reel is published as a regular reel, with no error. MANUAL (graduate from Instagram app) or SS_PERFORMANCE (Instagram graduates it automatically if it performs well, which shares it with followers without any action from you)
  */
 export type graduationStrategy = 'MANUAL' | 'SS_PERFORMANCE';
 
@@ -22123,7 +22123,7 @@ export type PlatformTarget = {
     /**
      * Present and true only when this Instagram reel was launched as a Trial through Zernio (created with platformSpecificData.trialParams). Use it to segment trial reels in analytics.
      *
-     * Instagram's Graph API exposes no readable trial field, so this reflects creation-time intent only: the reel STARTED as a trial, not whether or when it graduated.
+     * Instagram's Graph API exposes no readable trial field, so this records what was requested at creation, not whether Instagram still shows the reel as a trial or when it graduated.
      *
      */
     isTrialReel?: boolean;

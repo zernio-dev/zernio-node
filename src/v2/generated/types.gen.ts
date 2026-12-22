@@ -15594,6 +15594,43 @@ export type ConversionGoalDay = {
     allRevenue: number;
 };
 
+export type CreativeAssetMetrics = {
+    /**
+     * The id the network gives the asset. Null when the network returns none.
+     */
+    id: string | null;
+    /**
+     * What the asset is, in the same words on every network. body is the primary text of a Meta ad; other covers assets such as calls to action.
+     */
+    type: 'image' | 'video' | 'headline' | 'description' | 'body' | 'other';
+    /**
+     * The network's own name for the asset's role, for example LONG_HEADLINE or SQUARE_MARKETING_IMAGE on Google, Headline on Microsoft, title_asset on Meta.
+     */
+    platformType: string;
+    /**
+     * The text of a text asset, or the title of a Google video.
+     */
+    text: string | null;
+    /**
+     * The media URL of an image or video. A Meta URL expires.
+     */
+    url: string | null;
+    /**
+     * Spend of the ad impressions the asset was part of, in meta.currency.
+     */
+    spend: number;
+    impressions: number;
+    clicks: number;
+    /**
+     * Conversions the network credits to the asset. On Meta it can be 0 or too low, and on Microsoft 0, when the network does not report them per asset.
+     */
+    conversions: number;
+    /**
+     * Value of those conversions, in meta.currency. On Meta, the value of the event each ad set tracks (its promoted object), or of purchases when it names none; 0 or too low when Meta does not report it per asset.
+     */
+    purchaseValue: number;
+};
+
 export type LandingPagePerformance = {
     /**
      * The destination URL without tracking parameters, fragment or trailing slash. Ads whose URLs differ only in those share one row.
@@ -35445,11 +35482,11 @@ export type InstagramPlatformOptions = {
      */
     firstComment?: string;
     /**
-     * Publishes a trial Reel, shown to non-followers first. Reels only.
+     * Publishes a trial Reel, shown to non-followers first, when graduationStrategy is set. Without graduationStrategy the Reel is published as a regular Reel. Reels only. Works with Instagram Login and Facebook Login, on accounts with 200 or more followers.
      */
     trialParams?: {
         /**
-         * MANUAL graduates the Reel from the Instagram app. SS_PERFORMANCE graduates it automatically if it performs well with non-followers.
+         * Needed for a trial: without it the Reel is published as a regular Reel, with no error. MANUAL graduates the Reel from the Instagram app. SS_PERFORMANCE lets Instagram graduate it automatically if it performs well, which shares it with followers without any action from you.
          */
         graduationStrategy?: 'MANUAL' | 'SS_PERFORMANCE';
     };
@@ -39887,11 +39924,11 @@ export type InstagramPlatformOptionsOutput = {
      */
     firstComment?: string;
     /**
-     * Publishes a trial Reel, shown to non-followers first. Reels only.
+     * Publishes a trial Reel, shown to non-followers first, when graduationStrategy is set. Without graduationStrategy the Reel is published as a regular Reel. Reels only. Works with Instagram Login and Facebook Login, on accounts with 200 or more followers.
      */
     trialParams?: {
         /**
-         * MANUAL graduates the Reel from the Instagram app. SS_PERFORMANCE graduates it automatically if it performs well with non-followers.
+         * Needed for a trial: without it the Reel is published as a regular Reel, with no error. MANUAL graduates the Reel from the Instagram app. SS_PERFORMANCE lets Instagram graduate it automatically if it performs well, which shares it with followers without any action from you.
          */
         graduationStrategy?: 'MANUAL' | 'SS_PERFORMANCE';
     };
@@ -75145,7 +75182,7 @@ export type GetAdPreviewsResponses = {
              */
             url?: string;
             /**
-             * When the url stops working, in ISO 8601 as Google writes it. Google ads only.
+             * When the url stops working, in ISO 8601, UTC. Google ads only, and left out when the time zone of the ad account is not known.
              */
             expiresAt?: string;
         }>;
@@ -99655,6 +99692,148 @@ export type ListConversionGoalDaysResponses = {
 };
 
 export type ListConversionGoalDaysResponse = ListConversionGoalDaysResponses[keyof ListConversionGoalDaysResponses];
+
+export type ListCreativeAssetsData = {
+    body?: never;
+    path?: never;
+    query: {
+        /**
+         * The Zernio id of a Google Ads, Microsoft Ads or Meta ad account.
+         */
+        adAccountId: string;
+        /**
+         * The ads connection to act through. Live reads and writes need it when several connections on the key's profiles reach the ad account (without it, 409 ambiguous_account lists them in accepted), and on a Meta ad account the Facebook or Instagram account id v1 took in accountId works there. That id picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         */
+        connectionId?: string;
+        /**
+         * First day, inclusive, in the ad account's days.
+         */
+        fromDate: string;
+        /**
+         * Last day, inclusive. The range is at most 92 days, inclusive.
+         */
+        toDate: string;
+        /**
+         * Only the assets of this platform campaign id. Required on a Meta ad account; elsewhere defaults to every campaign.
+         */
+        campaignId?: string;
+        /**
+         * Comma-separated asset types: image, video, headline, description, body, other. Defaults to every type.
+         */
+        type?: string;
+        /**
+         * How many assets to answer, highest spend first, up to 1000. meta.totalAssets says how many matched.
+         */
+        limit?: number;
+    };
+    url: '/metrics/ad-accounts/creative-assets';
+};
+
+export type ListCreativeAssetsErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `ad_account_not_selected`, `ads_addon_required`, `ads_connection_read_only`, `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `account_not_found`, `invalid_resource_state`, `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `ads_connection_required`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`, `query_too_large`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `feature_not_available`, `platform_api_error`, `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type ListCreativeAssetsError = ListCreativeAssetsErrors[keyof ListCreativeAssetsErrors];
+
+export type ListCreativeAssetsResponses = {
+    /**
+     * Success
+     */
+    200: {
+        data: Array<CreativeAssetMetrics>;
+        meta: {
+            fromDate: string;
+            toDate: string;
+            /**
+             * The ad account currency spend and purchaseValue are in.
+             */
+            currency: string | null;
+            /**
+             * Assets that matched, which can be more than data holds.
+             */
+            totalAssets: number;
+            /**
+             * True when the network had more rows than one read takes: some assets are missing and totals can be low. Send campaignId or a shorter range.
+             */
+            truncated: boolean;
+        };
+    };
+};
+
+export type ListCreativeAssetsResponse = ListCreativeAssetsResponses[keyof ListCreativeAssetsResponses];
 
 export type ListLandingPagesData = {
     body?: never;
