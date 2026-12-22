@@ -33537,6 +33537,82 @@ export type ContentRetention = {
     profileIds: Array<string>;
 };
 
+export type NotificationSettings = {
+    preferences: {
+        /**
+         * Alert when a scheduled post fails to publish.
+         */
+        postFailures: boolean;
+        /**
+         * Alert when a connected account disconnects or needs attention.
+         */
+        accountIssues: boolean;
+        /**
+         * Alert on billing payment issues.
+         */
+        paymentAlerts: boolean;
+        /**
+         * Alert when usage approaches plan or spend thresholds.
+         */
+        usageAlerts: boolean;
+        /**
+         * Receive product updates and announcements.
+         */
+        marketingEmails: boolean;
+        /**
+         * Receive creator campaign operator emails (daily review digest, budget exhausted, payout failures, and auto-payout failures).
+         */
+        creatorCampaigns: boolean;
+        /**
+         * Receive ad automation and campaign alerts.
+         */
+        adNotifications: boolean;
+        /**
+         * Alert when posts await or receive approval decisions.
+         */
+        postApprovals: boolean;
+    };
+    /**
+     * Override email address for alert emails. Null sends alerts to the account login email.
+     */
+    alertEmail: string | null;
+    /**
+     * Connected messaging channel for alerts, or null when none is configured.
+     */
+    channel: {
+        /**
+         * Channel kind, such as `telegram` or `slack`.
+         */
+        type: string;
+        /**
+         * Connected social account id.
+         */
+        accountId: string;
+        /**
+         * Target inside the account when set.
+         */
+        channelId?: string;
+        /**
+         * Why this channel cannot currently deliver alerts, or null when healthy.
+         */
+        problem: string | null;
+    } | null;
+    /**
+     * Supported alert channel kinds.
+     */
+    channels: Array<{
+        kind: string;
+        label: string;
+        platform: string;
+        accountNoun: string;
+        target?: {
+            label: string;
+            placeholder: string;
+        };
+        connect?: 'oauth' | 'telegram-code';
+    }>;
+};
+
 export type ApiKey = {
     id: string;
     userId: string;
@@ -34721,6 +34797,72 @@ export type WorkspaceAdChangeApprovalUpdate = {
      * How many staged changes nobody had approved now wait for approval. 0 when turned off: changes that wait keep waiting until reviewed, discarded or expired.
      */
     heldChanges: number;
+};
+
+export type WorkspaceNotificationSettings = {
+    workspaceId: string;
+    name: string;
+    personal: boolean;
+    role: string;
+    preferences: {
+        /**
+         * Effective post failure alert setting in this workspace.
+         */
+        postFailures: boolean;
+        /**
+         * Effective account issue alert setting in this workspace.
+         */
+        accountIssues: boolean;
+        /**
+         * Effective payment alert setting in this workspace.
+         */
+        paymentAlerts: boolean;
+        /**
+         * Effective usage alert setting in this workspace.
+         */
+        usageAlerts: boolean;
+        /**
+         * Effective creator campaign operator email setting in this workspace.
+         */
+        creatorCampaigns: boolean;
+        /**
+         * Effective ad notification setting in this workspace.
+         */
+        adNotifications: boolean;
+        /**
+         * Effective post approval alert setting in this workspace.
+         */
+        postApprovals: boolean;
+    };
+    /**
+     * Preference keys explicitly overridden for this workspace; all other keys inherit the account-wide value.
+     */
+    overridden: Array<'postFailures' | 'accountIssues' | 'paymentAlerts' | 'usageAlerts' | 'creatorCampaigns' | 'adNotifications' | 'postApprovals'>;
+    /**
+     * Effective alert channel for this workspace, or null when off or unset.
+     */
+    channel: {
+        /**
+         * Channel kind, such as `telegram` or `slack`.
+         */
+        type: string;
+        /**
+         * Connected social account id.
+         */
+        accountId: string;
+        /**
+         * Target inside the account when set.
+         */
+        channelId?: string;
+        /**
+         * Why this channel cannot currently deliver alerts, or null when healthy.
+         */
+        problem: string | null;
+    } | null;
+    /**
+     * `own`: workspace-specific channel. `off`: channel disabled for this workspace. `person`: inherits the account-wide channel.
+     */
+    channelSource: 'own' | 'off' | 'person';
 };
 
 /**
@@ -170512,6 +170654,220 @@ export type UpdateContentRetentionResponses = {
 
 export type UpdateContentRetentionResponse = UpdateContentRetentionResponses[keyof UpdateContentRetentionResponses];
 
+export type GetNotificationSettingsData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/notification-settings';
+};
+
+export type GetNotificationSettingsErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `platform_api_error`, `user_not_found`.
+     */
+    404: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type GetNotificationSettingsError = GetNotificationSettingsErrors[keyof GetNotificationSettingsErrors];
+
+export type GetNotificationSettingsResponses = {
+    /**
+     * Success
+     */
+    200: NotificationSettings;
+};
+
+export type GetNotificationSettingsResponse = GetNotificationSettingsResponses[keyof GetNotificationSettingsResponses];
+
+export type UpdateNotificationSettingsData = {
+    body: {
+        /**
+         * Turn post failure alerts on or off.
+         */
+        postFailures?: boolean;
+        /**
+         * Turn account issue alerts on or off.
+         */
+        accountIssues?: boolean;
+        /**
+         * Turn payment alerts on or off.
+         */
+        paymentAlerts?: boolean;
+        /**
+         * Turn usage alerts on or off.
+         */
+        usageAlerts?: boolean;
+        /**
+         * Turn product update emails on or off.
+         */
+        marketingEmails?: boolean;
+        /**
+         * Turn creator campaign operator emails on or off globally across workspaces unless overridden.
+         */
+        creatorCampaigns?: boolean;
+        /**
+         * Turn ad notifications on or off.
+         */
+        adNotifications?: boolean;
+        /**
+         * Turn post approval alerts on or off.
+         */
+        postApprovals?: boolean;
+        /**
+         * Email address for alert emails, or null to fall back to the account login email.
+         */
+        alertEmail?: string | null;
+        /**
+         * Connected messaging channel for alerts, or null to remove it.
+         */
+        channel?: {
+            /**
+             * Channel kind from `channels[].kind`, such as `telegram` or `slack`.
+             */
+            type: string;
+            /**
+             * Connected social account id that receives alerts on this channel.
+             */
+            accountId: string;
+            /**
+             * Target inside the account when the channel kind takes one (for example a Slack channel id).
+             */
+            channelId?: string;
+        } | null;
+    };
+    path?: never;
+    query?: never;
+    url: '/notification-settings';
+};
+
+export type UpdateNotificationSettingsErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `platform_api_error`, `user_not_found`.
+     */
+    404: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type UpdateNotificationSettingsError = UpdateNotificationSettingsErrors[keyof UpdateNotificationSettingsErrors];
+
+export type UpdateNotificationSettingsResponses = {
+    /**
+     * Success
+     */
+    200: NotificationSettings;
+};
+
+export type UpdateNotificationSettingsResponse = UpdateNotificationSettingsResponses[keyof UpdateNotificationSettingsResponses];
+
 export type ListApiKeysData = {
     body?: never;
     path?: never;
@@ -174741,6 +175097,216 @@ export type UpdateWorkspaceAdChangeApprovalResponses = {
 };
 
 export type UpdateWorkspaceAdChangeApprovalResponse = UpdateWorkspaceAdChangeApprovalResponses[keyof UpdateWorkspaceAdChangeApprovalResponses];
+
+export type GetWorkspaceNotificationSettingsData = {
+    body?: never;
+    path: {
+        workspaceId: string;
+    };
+    query?: never;
+    url: '/workspaces/{workspaceId}/notification-settings';
+};
+
+export type GetWorkspaceNotificationSettingsErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `endpoint_not_found`, `platform_api_error`, `resource_not_found`, `user_not_found`.
+     */
+    404: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type GetWorkspaceNotificationSettingsError = GetWorkspaceNotificationSettingsErrors[keyof GetWorkspaceNotificationSettingsErrors];
+
+export type GetWorkspaceNotificationSettingsResponses = {
+    /**
+     * Success
+     */
+    200: WorkspaceNotificationSettings;
+};
+
+export type GetWorkspaceNotificationSettingsResponse = GetWorkspaceNotificationSettingsResponses[keyof GetWorkspaceNotificationSettingsResponses];
+
+export type UpdateWorkspaceNotificationSettingsData = {
+    body: {
+        /**
+         * Override post failure alerts for this workspace, or null to inherit the account-wide value.
+         */
+        postFailures?: boolean | null;
+        /**
+         * Override account issue alerts for this workspace, or null to inherit the account-wide value.
+         */
+        accountIssues?: boolean | null;
+        /**
+         * Override payment alerts for this workspace, or null to inherit the account-wide value.
+         */
+        paymentAlerts?: boolean | null;
+        /**
+         * Override usage alerts for this workspace, or null to inherit the account-wide value.
+         */
+        usageAlerts?: boolean | null;
+        /**
+         * Override creator campaign operator emails for this workspace, or null to inherit the account-wide value.
+         */
+        creatorCampaigns?: boolean | null;
+        /**
+         * Override ad notifications for this workspace, or null to inherit the account-wide value.
+         */
+        adNotifications?: boolean | null;
+        /**
+         * Override post approval alerts for this workspace, or null to inherit the account-wide value.
+         */
+        postApprovals?: boolean | null;
+        /**
+         * Workspace-specific channel, null to disable channel delivery in this workspace, or `"inherit"` to use the account-wide channel.
+         */
+        channel?: {
+            /**
+             * Channel kind from `channels[].kind`, such as `telegram` or `slack`.
+             */
+            type: string;
+            /**
+             * Connected social account id that receives alerts on this channel.
+             */
+            accountId: string;
+            /**
+             * Target inside the account when the channel kind takes one (for example a Slack channel id).
+             */
+            channelId?: string;
+        } | null | 'inherit';
+    };
+    path: {
+        workspaceId: string;
+    };
+    query?: never;
+    url: '/workspaces/{workspaceId}/notification-settings';
+};
+
+export type UpdateWorkspaceNotificationSettingsErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `endpoint_not_found`, `platform_api_error`, `resource_not_found`, `user_not_found`.
+     */
+    404: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type UpdateWorkspaceNotificationSettingsError = UpdateWorkspaceNotificationSettingsErrors[keyof UpdateWorkspaceNotificationSettingsErrors];
+
+export type UpdateWorkspaceNotificationSettingsResponses = {
+    /**
+     * Success
+     */
+    200: WorkspaceNotificationSettings;
+};
+
+export type UpdateWorkspaceNotificationSettingsResponse = UpdateWorkspaceNotificationSettingsResponses[keyof UpdateWorkspaceNotificationSettingsResponses];
 
 export type ListPostsData = {
     body?: never;

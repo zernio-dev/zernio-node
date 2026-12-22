@@ -1505,6 +1505,10 @@ export function createNamespaces(transport: Transport<OperationId>) {
       getContentRetention: (options?: OperationInput<T.GetContentRetentionData>) => transport.send<T.GetContentRetentionResponse>('getContentRetention', options),
       updateContentRetention: (options: OperationInput<T.UpdateContentRetentionData>) => transport.send<T.UpdateContentRetentionResponse>('updateContentRetention', options),
     },
+    notifications: {
+      getNotificationSettings: (options?: OperationInput<T.GetNotificationSettingsData>) => transport.send<T.GetNotificationSettingsResponse>('getNotificationSettings', options),
+      updateNotificationSettings: (options: OperationInput<T.UpdateNotificationSettingsData>) => transport.send<T.UpdateNotificationSettingsResponse>('updateNotificationSettings', options),
+    },
     apiKeys: {
       listApiKeys: (options?: OperationInput<T.ListApiKeysData>) => transport.send<T.ListApiKeysResponse>('listApiKeys', options),
       listApiKeysAll: (options?: OperationInput<T.ListApiKeysData>) => transport.paginate<T.ListApiKeysResponse>('listApiKeys', options),
@@ -1568,6 +1572,8 @@ export function createNamespaces(transport: Transport<OperationId>) {
       updateWorkspaceInboxSync: (options: OperationInput<T.UpdateWorkspaceInboxSyncData>) => transport.send<T.UpdateWorkspaceInboxSyncResponse>('updateWorkspaceInboxSync', options),
       getWorkspaceAdChangeApproval: (options: OperationInput<T.GetWorkspaceAdChangeApprovalData>) => transport.send<T.GetWorkspaceAdChangeApprovalResponse>('getWorkspaceAdChangeApproval', options),
       updateWorkspaceAdChangeApproval: (options: OperationInput<T.UpdateWorkspaceAdChangeApprovalData>) => transport.send<T.UpdateWorkspaceAdChangeApprovalResponse>('updateWorkspaceAdChangeApproval', options),
+      getWorkspaceNotificationSettings: (options: OperationInput<T.GetWorkspaceNotificationSettingsData>) => transport.send<T.GetWorkspaceNotificationSettingsResponse>('getWorkspaceNotificationSettings', options),
+      updateWorkspaceNotificationSettings: (options: OperationInput<T.UpdateWorkspaceNotificationSettingsData>) => transport.send<T.UpdateWorkspaceNotificationSettingsResponse>('updateWorkspaceNotificationSettings', options),
     },
     jobs: {
       getJob: (options: OperationInput<T.GetJobData>) => transport.send<T.GetJobResponse>('getJob', options),
