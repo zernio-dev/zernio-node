@@ -32630,7 +32630,11 @@ export type CreatorPortalPayoutEntry = {
 export type CreatorPortalPayoutOnboarding = {
     url: string;
     clientSecret: string;
-    [key: string]: unknown | string;
+    /**
+     * Zernio's Stripe publishable key for mounting Stripe Connect's embedded account-onboarding component with clientSecret via @stripe/connect-js. Null when not configured.
+     */
+    publishableKey: string | null;
+    [key: string]: unknown | string | (string | null);
 };
 
 export type CreatorPortalPayoutLogin = {
