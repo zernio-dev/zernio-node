@@ -101118,7 +101118,7 @@ export type CreateStandaloneAdData = {
          */
         audienceId?: string;
         /**
-         * Google only. Omitted, it is display on a new campaign, and the existing campaign's own type with `existingCampaignId` or `adSetId` (Search, Display or Demand Gen; other types return 422). Performance Max requires assetGroup and Demand Gen requires demandGen; both are always created PAUSED.
+         * Google only. Defaults to display on a new campaign, or inherits the parent's type on joins. Performance Max needs assetGroup (starts PAUSED; send status or campaignStatus ACTIVE to activate, or auto-activate after review on Zernio accounts). Demand Gen needs demandGen and starts PAUSED.
          */
         campaignType?: 'display' | 'search' | 'pmax' | 'demand_gen';
         /**
