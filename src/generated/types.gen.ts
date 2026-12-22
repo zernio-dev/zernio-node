@@ -15687,6 +15687,13 @@ export type ForwardingRuleEventValues = {
 };
 
 /**
+ * The event's `user` fields this destination never gets, such as `email`. The event is stored, and sent to other rules, with them.
+ *
+ * Fewer fields mean fewer matches, and a platform refuses an event left with nothing it can match. Click ids, the page URL, and fields you put in `platformData` are sent as they are.
+ */
+export type ForwardingRuleExcludedUserFields = Array<('email' | 'phone' | 'externalId' | 'firstName' | 'lastName' | 'city' | 'state' | 'zip' | 'country' | 'dob' | 'gender' | 'companyName' | 'title' | 'ipAddress' | 'userAgent')>;
+
+/**
  * Forward only events whose value is greater than (`gt`), less than (`lt`) or equal to (`eq`) `amount`. An event without a value counts as 0. Checked on the value as received, before `valueOverride`.
  */
 export type ForwardingRuleValueCondition = {
@@ -107536,6 +107543,10 @@ export type ListTrackingSiteAdAccountsResponse = ({
             siteIds: Array<(string)> | null;
             eventValues: (ForwardingRuleEventValues | null);
             /**
+             * The `user` fields this destination never gets; null sends them all.
+             */
+            excludedUserFields?: (ForwardingRuleExcludedUserFields | null);
+            /**
              * Renames: the event name as received, mapped to the name the destination gets. Null renames nothing.
              */
             eventNameMap?: {
@@ -107609,6 +107620,10 @@ export type LinkTrackingSiteAdAccountData = {
          */
         webEventNames?: Array<(string)> | null;
         eventValues?: (ForwardingRuleEventValues | null);
+        /**
+         * The `user` fields this destination never gets. Left out keeps what the rule (or the replaced rule) already keeps back; null sends every field again.
+         */
+        excludedUserFields?: (ForwardingRuleExcludedUserFields | null);
     };
 };
 

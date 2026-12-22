@@ -42781,6 +42781,7 @@ export type ForwardingRule = {
      */
     agentPolicy: 'send' | 'rename' | 'only' | 'exclude';
     agentEventName: string | null;
+    excludedUserFields: Array<'email' | 'phone' | 'externalId' | 'firstName' | 'lastName' | 'city' | 'state' | 'zip' | 'country' | 'dob' | 'gender' | 'companyName' | 'title' | 'ipAddress' | 'userAgent'> | null;
     createdAt: string;
     /**
      * Set when an apiSecret was saved: false when the platform cannot confirm a secret is right (Google Analytics never does).
@@ -42977,6 +42978,7 @@ export type TrackingAdAccount = {
          * The name a rename policy sends agent conversions under, {event} standing for the event name. Null means {event}_agent.
          */
         agentEventName: string | null;
+        excludedUserFields: Array<'email' | 'phone' | 'externalId' | 'firstName' | 'lastName' | 'city' | 'state' | 'zip' | 'country' | 'dob' | 'gender' | 'companyName' | 'title' | 'ipAddress' | 'userAgent'> | null;
         /**
          * Renames: the event name as received, mapped to the name the destination gets. Null renames nothing.
          */
@@ -181831,6 +181833,10 @@ export type CreateForwardingRuleData = {
          * The name a rename policy sends agent conversions under, {event} standing for the event name. Defaults to {event}_agent.
          */
         agentEventName?: string;
+        /**
+         * The event's user fields this destination never gets, like email or phone. The event is stored, and sent to other rules, with them. Fewer fields mean fewer matches, and an event left with nothing the platform can match is refused by it. Click ids, the page URL, and fields you put in platformData are sent as they are.
+         */
+        excludedUserFields?: Array<'email' | 'phone' | 'externalId' | 'firstName' | 'lastName' | 'city' | 'state' | 'zip' | 'country' | 'dob' | 'gender' | 'companyName' | 'title' | 'ipAddress' | 'userAgent'>;
         apiSecret?: string;
     };
     headers?: {
@@ -182132,6 +182138,7 @@ export type UpdateForwardingRuleData = {
         } | null;
         agentPolicy?: ('send' | 'rename' | 'only' | 'exclude') | null;
         agentEventName?: string | null;
+        excludedUserFields?: Array<'email' | 'phone' | 'externalId' | 'firstName' | 'lastName' | 'city' | 'state' | 'zip' | 'country' | 'dob' | 'gender' | 'companyName' | 'title' | 'ipAddress' | 'userAgent'> | null;
     };
     path: {
         /**
@@ -183731,6 +183738,7 @@ export type CreateTrackingAdAccountLinkData = {
          */
         agentPolicy?: 'send' | 'rename' | 'only' | 'exclude';
         agentEventName?: string | null;
+        excludedUserFields?: Array<'email' | 'phone' | 'externalId' | 'firstName' | 'lastName' | 'city' | 'state' | 'zip' | 'country' | 'dob' | 'gender' | 'companyName' | 'title' | 'ipAddress' | 'userAgent'> | null;
         newDestination?: boolean;
     };
     headers: {
