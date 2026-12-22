@@ -10799,7 +10799,7 @@ export const getMessageAttachment = <ThrowOnError extends boolean = false>(optio
  *
  * `commentCount` semantics differ by platform:
  *
- * - YouTube's includes replies.
+ * - YouTube's and Instagram's include replies.
  * - Facebook's counts top-level comments only.
  *
  */
@@ -10854,6 +10854,12 @@ export const listInboxComments = <ThrowOnError extends boolean = false>(options?
  *
  * - Facebook Pages and Instagram accounts connected through Instagram Login return them with `isHidden: true`.
  * - Instagram accounts connected through Facebook Login do not return them at all (Meta omits them, together with their replies). So a hidden comment and a deleted one look the same on this read.
+ *
+ * ### Instagram limits
+ *
+ * - Meta leaves out comments from people the account has restricted (until they are unrestricted and the comment is approved) and comments on age-gated media.
+ * - `commentCount` in the post list includes replies, so it can be higher than the number of top-level comments returned here.
+ * - Comments come without photos or other attachments: Meta's API does not return them.
  *
  */
 export const getInboxPostComments = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<GetInboxPostCommentsData, ThrowOnError>) => {
