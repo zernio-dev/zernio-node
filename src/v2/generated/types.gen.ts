@@ -7006,6 +7006,10 @@ export type AdAccountAdRequest = {
      * Meta only, with goal `page_visits`: where a click on the ad lands. `FACEBOOK_PAGE` (the default) opens the Facebook Page. `INSTAGRAM_PROFILE` opens the Instagram profile of the account the ad runs as (`instagramAccountId`, or the Instagram account linked to the Page): Zernio sets the `VIEW_INSTAGRAM_PROFILE` button and links it to that profile, so send no `linkUrl` or `callToActionLink`, and `callToAction` only as `VIEW_INSTAGRAM_PROFILE`. New image and video creatives only (no `carouselCards` or `existingCreativeId`), and only when this request creates the ad set (no `adSetId`). Meta rolls Instagram profile visit ads out per advertiser: an ad account without access is refused by Meta.
      */
     destinationType?: 'FACEBOOK_PAGE' | 'INSTAGRAM_PROFILE';
+    /**
+     * Meta only: the creative's `authorization_category`, which Meta requires on ads about social issues, elections or politics. `POLITICAL` marks a political ad, `POLITICAL_WITH_DIGITALLY_CREATED_MEDIA` one whose media is digitally created or altered. Omitted: a new creative in a campaign whose special ad categories include `ISSUES_ELECTIONS_POLITICS` is marked `POLITICAL`, an edited creative keeps its category, and a creative created without an ad gets none. Not with `existingCreativeId`, which reuses a creative as it is.
+     */
+    authorizationCategory?: 'POLITICAL' | 'POLITICAL_WITH_DIGITALLY_CREATED_MEDIA';
 };
 
 /**
@@ -7149,6 +7153,10 @@ export type CreativeRequest = {
     multiAdvertiser?: 'OPT_IN' | 'OPT_OUT';
     aiDisclosure?: 'OPT_IN' | 'OPT_OUT';
     instagramAccountId?: string;
+    /**
+     * Meta only: the creative's `authorization_category`, which Meta requires on ads about social issues, elections or politics. `POLITICAL` marks a political ad, `POLITICAL_WITH_DIGITALLY_CREATED_MEDIA` one whose media is digitally created or altered. Omitted: a new creative in a campaign whose special ad categories include `ISSUES_ELECTIONS_POLITICS` is marked `POLITICAL`, an edited creative keeps its category, and a creative created without an ad gets none. Not with `existingCreativeId`, which reuses a creative as it is.
+     */
+    authorizationCategory?: 'POLITICAL' | 'POLITICAL_WITH_DIGITALLY_CREATED_MEDIA';
 };
 
 export type TargetingSpec = {
@@ -7509,6 +7517,10 @@ export type AdAccountBoostRequest = {
      * Reddit only: the id of the ad account's payment method (funding instrument) the new campaign bills to. Omitted: the ad account's only usable payment method; with none or several, the campaign is created without one, and a campaign create answers the warning `reddit_payment_method_missing` or `reddit_payment_method_ambiguous`. An id that is not a usable payment method of the ad account is refused with invalid_field_value: a campaign create answers 422, while an ad or boost create, which runs as a job, fails the job with that error. If Reddit cannot list the payment methods, the id is sent as given.
      */
     fundingInstrumentId?: string;
+    /**
+     * Meta only: the creative's `authorization_category`, which Meta requires on ads about social issues, elections or politics. `POLITICAL` marks a political ad, `POLITICAL_WITH_DIGITALLY_CREATED_MEDIA` one whose media is digitally created or altered. Omitted: a new creative in a campaign whose special ad categories include `ISSUES_ELECTIONS_POLITICS` is marked `POLITICAL`, an edited creative keeps its category, and a creative created without an ad gets none. Not with `existingCreativeId`, which reuses a creative as it is.
+     */
+    authorizationCategory?: 'POLITICAL' | 'POLITICAL_WITH_DIGITALLY_CREATED_MEDIA';
 };
 
 export type AdAccountMessagingAdRequest = {
@@ -7910,6 +7922,10 @@ export type AdAccountMessagingAdRequest = {
     regionalRegulationIdentities?: {
         [key: string]: number;
     };
+    /**
+     * Meta only: the creative's `authorization_category`, which Meta requires on ads about social issues, elections or politics. `POLITICAL` marks a political ad, `POLITICAL_WITH_DIGITALLY_CREATED_MEDIA` one whose media is digitally created or altered. Omitted: a new creative in a campaign whose special ad categories include `ISSUES_ELECTIONS_POLITICS` is marked `POLITICAL`, an edited creative keeps its category, and a creative created without an ad gets none. Not with `existingCreativeId`, which reuses a creative as it is.
+     */
+    authorizationCategory?: 'POLITICAL' | 'POLITICAL_WITH_DIGITALLY_CREATED_MEDIA';
     /**
      * The Instagram account the ad runs as (the creative's instagram_user_id), on create and with adSetId alike. Omitted, it is the Instagram account linked to the Page. Given, it is never swapped: one the ad account cannot use fails with insufficient_permissions on instagramAccountId. List the usable ones with GET /ad-accounts/{adAccountId}/instagram-identities.
      */
@@ -108943,6 +108959,10 @@ export type UpdateAdData = {
             caption?: string;
             platformPostId?: string;
             sparkAuthCode?: string;
+            /**
+             * Meta only: the creative's `authorization_category`, which Meta requires on ads about social issues, elections or politics. `POLITICAL` marks a political ad, `POLITICAL_WITH_DIGITALLY_CREATED_MEDIA` one whose media is digitally created or altered. Omitted: a new creative in a campaign whose special ad categories include `ISSUES_ELECTIONS_POLITICS` is marked `POLITICAL`, an edited creative keeps its category, and a creative created without an ad gets none. Not with `existingCreativeId`, which reuses a creative as it is.
+             */
+            authorizationCategory?: 'POLITICAL' | 'POLITICAL_WITH_DIGITALLY_CREATED_MEDIA';
         };
         rawTargeting?: unknown;
     };
@@ -109318,6 +109338,10 @@ export type ValidateAdUpdateData = {
             caption?: string;
             platformPostId?: string;
             sparkAuthCode?: string;
+            /**
+             * Meta only: the creative's `authorization_category`, which Meta requires on ads about social issues, elections or politics. `POLITICAL` marks a political ad, `POLITICAL_WITH_DIGITALLY_CREATED_MEDIA` one whose media is digitally created or altered. Omitted: a new creative in a campaign whose special ad categories include `ISSUES_ELECTIONS_POLITICS` is marked `POLITICAL`, an edited creative keeps its category, and a creative created without an ad gets none. Not with `existingCreativeId`, which reuses a creative as it is.
+             */
+            authorizationCategory?: 'POLITICAL' | 'POLITICAL_WITH_DIGITALLY_CREATED_MEDIA';
         };
         rawTargeting?: unknown;
     };
