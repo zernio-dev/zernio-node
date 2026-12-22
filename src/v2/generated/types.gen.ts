@@ -15594,6 +15594,39 @@ export type ConversionGoalDay = {
     allRevenue: number;
 };
 
+export type LandingPagePerformance = {
+    /**
+     * The destination URL without tracking parameters, fragment or trailing slash. Ads whose URLs differ only in those share one row.
+     */
+    url: string;
+    /**
+     * Ads with delivery in the range behind these figures. Null when source is platform_report, which is not split per ad.
+     */
+    adCount: number | null;
+    /**
+     * In meta.currency.
+     */
+    spend: number;
+    impressions: number;
+    clicks: number;
+    conversions: number;
+    /**
+     * Conversion value (revenue), in meta.currency.
+     */
+    purchaseValue: number;
+    /**
+     * Clicks per 100 impressions.
+     */
+    ctr: number;
+    cpc: number;
+    cpm: number;
+    costPerConversion: number;
+    /**
+     * purchaseValue divided by spend.
+     */
+    roas: number;
+};
+
 export type ConversionActionDay = {
     /**
      * The day, YYYY-MM-DD, in the ad account's days.
@@ -40249,7 +40282,80 @@ export type YoutubePostLeg = {
         queuePosition: number | null;
     } | null;
     platform: 'youtube';
-    platformOptions?: YouTubePlatformOptions;
+    platformOptions?: YouTubePlatformOptionsOutput;
+};
+
+/**
+ * Options and publish outcomes for a post leg with platform "youtube".
+ */
+export type YouTubePlatformOptionsOutput = {
+    /**
+     * Video title, cut to 100 characters. Defaults to the first line of the content. The description comes from the content, or from customContent.
+     */
+    title?: string;
+    /**
+     * public (anyone), unlisted (link only) or private. Defaults to the visibility of the post, then public.
+     */
+    visibility?: 'public' | 'private' | 'unlisted';
+    /**
+     * COPPA flag for child-directed content, which restricts comments, notifications and ad targeting. Defaults to false.
+     */
+    madeForKids?: boolean;
+    /**
+     * Comment posted right after the video is live.
+     */
+    firstComment?: string;
+    /**
+     * Set true if the video has AI content that could be mistaken for real. YouTube may add a label.
+     */
+    containsSyntheticMedia?: boolean;
+    /**
+     * Set false to skip notifying subscribers about this upload. Defaults to true.
+     */
+    notifySubscribers?: boolean;
+    /**
+     * YouTube category ID. Defaults to 22 (People & Blogs). Others: 10 Music, 20 Gaming, 23 Comedy, 24 Entertainment, 25 News, 26 Howto, 27 Education, 28 Science & Tech.
+     */
+    categoryId?: string;
+    /**
+     * Playlist to add the video to after upload. Costs 50 YouTube API units.
+     */
+    playlistId?: string;
+    /**
+     * Tags for this video. Replaces the tags of the post.
+     */
+    tags?: Array<string>;
+    /**
+     * Custom thumbnail image, on regular videos and Shorts.
+     */
+    thumbnailUrl?: string;
+    /**
+     * Language of the title and description, as a BCP-47 code such as en or es-419.
+     */
+    defaultLanguage?: string;
+    /**
+     * Language spoken in the video, as a BCP-47 code. Without it YouTube may set en-US the first time the metadata is updated.
+     */
+    defaultAudioLanguage?: string;
+    /**
+     * Translated title and description per language, keyed by BCP-47 code such as fr or pt-BR. Needs defaultLanguage.
+     */
+    localizations?: {
+        [key: string]: {
+            /**
+             * Title in this language, cut to 100 characters.
+             */
+            title: string;
+            /**
+             * Description in this language, cut to 5000 characters.
+             */
+            description?: string;
+        };
+    };
+    /**
+     * Set when the video published but the playlist add failed: while Zernio retries, then with the final reason if it gives up. Cleared once the video is added.
+     */
+    readonly playlistWarning?: string;
 };
 
 export type LinkedinPostLeg = {
@@ -99549,6 +99655,181 @@ export type ListConversionGoalDaysResponses = {
 };
 
 export type ListConversionGoalDaysResponse = ListConversionGoalDaysResponses[keyof ListConversionGoalDaysResponses];
+
+export type ListLandingPagesData = {
+    body?: never;
+    path?: never;
+    query: {
+        /**
+         * URLs per page, 1 to 1000. Defaults to 100. Each page of a Google Ads or Microsoft Ads ad account reads the network's report again, so prefer one large page.
+         */
+        limit?: number;
+        /**
+         * pagination.nextCursor of the previous page, sent with the same query.
+         */
+        cursor?: string;
+        /**
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids. A Meta, Google Ads or Microsoft Ads ad account.
+         */
+        adAccountId: string;
+        /**
+         * Google Ads and Microsoft Ads: the ads connection to read the report through, needed when several connections on the key's profiles reach the ad account (without it, 409 ambiguous_account lists them in accepted). A Meta ad account is read from synced metrics, so it has no effect there.
+         */
+        connectionId?: string;
+        /**
+         * First day, inclusive, in the ad account's days.
+         */
+        fromDate: string;
+        /**
+         * Last day, inclusive. The range is at most 92 days, inclusive.
+         */
+        toDate: string;
+    };
+    url: '/metrics/ad-accounts/landing-pages';
+};
+
+export type ListLandingPagesErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `ad_account_not_selected`, `ads_addon_required`, `ads_connection_read_only`, `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `account_not_found`, `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `ads_connection_required`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`, `query_too_large`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `platform_api_error`, `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type ListLandingPagesError = ListLandingPagesErrors[keyof ListLandingPagesErrors];
+
+export type ListLandingPagesResponses = {
+    /**
+     * Success
+     */
+    200: {
+        data: Array<LandingPagePerformance>;
+        pagination: {
+            /**
+             * Send it as cursor, with the same query, to read the next page; null on the last page. To go back, send again a cursor received earlier: it reads from that point. Cursors do not expire, except where the list says so (changedSince) and where a list relays a platform cursor the platform expires.
+             */
+            nextCursor: string | null;
+            hasMore: boolean;
+        };
+        meta: {
+            fromDate: string;
+            toDate: string;
+            /**
+             * The ad account currency.
+             */
+            currency: string | null;
+            /**
+             * platform_report: the network's own landing page report, read live (Google Ads, Microsoft Ads). grouped_from_ads: the synced metrics of each ad, summed by the URL the ad links to (Meta).
+             */
+            source: 'platform_report' | 'grouped_from_ads';
+            /**
+             * Delivery of the whole range that belongs to no single URL, never added to a row. Within one read, all the rows plus this are the delivery read; each page is a new read.
+             */
+            unassigned: Array<{
+                /**
+                 * multiple_urls: the ads send people to several URLs and Meta does not say how the figures split. no_url: no URL is known, as in a lead form, an ad without a link, or an ad that opens a page but whose link Zernio does not have. urls_not_synced: the ad was deleted, or its asset feed URLs are not synced yet.
+                 */
+                reason: 'multiple_urls' | 'no_url' | 'urls_not_synced';
+                /**
+                 * Ads with delivery in the range behind these figures. Null when source is platform_report, which is not split per ad.
+                 */
+                adCount: number | null;
+                /**
+                 * In meta.currency.
+                 */
+                spend: number;
+                impressions: number;
+                clicks: number;
+                conversions: number;
+                /**
+                 * Conversion value (revenue), in meta.currency.
+                 */
+                purchaseValue: number;
+            }>;
+            /**
+             * True when Google Ads has more than 50,000 URLs in the range: only the most spent ones are read.
+             */
+            truncated: boolean;
+            /**
+             * True while days of the window older than the last 90 days are still being imported from the platform: read again later for the full numbers. It stays false during the first import of a new connection, when a read can still answer no rows: wait for the `account.ads.initial_sync_completed` webhook. Always false on Amazon and AppLovin, which import no older days. Always false when source is platform_report.
+             */
+            backfillPending: boolean;
+            /**
+             * True when the analytics backend was over capacity and part of this answer came from a stored copy instead of a live read.
+             */
+            stale: boolean;
+            /**
+             * With stale=true: when the oldest stored copy used stopped being fresh.
+             */
+            staleSince: string | null;
+        };
+    };
+};
+
+export type ListLandingPagesResponse = ListLandingPagesResponses[keyof ListLandingPagesResponses];
 
 export type ListConversionActionDaysData = {
     body?: never;

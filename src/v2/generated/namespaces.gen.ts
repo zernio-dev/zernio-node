@@ -778,6 +778,8 @@ export function createNamespaces(transport: Transport<OperationId>) {
       getAdAccountMetrics: (options?: OperationInput<T.GetAdAccountMetricsData>) => transport.send<T.GetAdAccountMetricsResponse>('getAdAccountMetrics', options),
       listConversionGoalDays: (options: OperationInput<T.ListConversionGoalDaysData>) => transport.send<T.ListConversionGoalDaysResponse>('listConversionGoalDays', options),
       listConversionGoalDaysAll: (options: OperationInput<T.ListConversionGoalDaysData>) => transport.paginate<T.ListConversionGoalDaysResponse>('listConversionGoalDays', options),
+      listLandingPages: (options: OperationInput<T.ListLandingPagesData>) => transport.send<T.ListLandingPagesResponse>('listLandingPages', options),
+      listLandingPagesAll: (options: OperationInput<T.ListLandingPagesData>) => transport.paginate<T.ListLandingPagesResponse>('listLandingPages', options),
       listConversionActionDays: (options: OperationInput<T.ListConversionActionDaysData>) => transport.send<T.ListConversionActionDaysResponse>('listConversionActionDays', options),
       listConversionActionDaysAll: (options: OperationInput<T.ListConversionActionDaysData>) => transport.paginate<T.ListConversionActionDaysResponse>('listConversionActionDays', options),
       queryMetaAds: (options: OperationInput<T.QueryMetaAdsData>) => transport.send<T.QueryMetaAdsResponse>('queryMetaAds', options),

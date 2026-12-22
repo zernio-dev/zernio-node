@@ -36490,6 +36490,10 @@ export type YouTubePlatformData = {
      */
     playlistId?: string;
     /**
+     * Set when the video published but the playlist add failed: while Zernio retries, then with the final reason if it gives up. Cleared once the video is added.
+     */
+    readonly playlistWarning?: string;
+    /**
      * Language of the title and description (BCP-47, e.g. ko).
      */
     defaultLanguage?: string;
