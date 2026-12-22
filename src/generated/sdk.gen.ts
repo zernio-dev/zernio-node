@@ -6920,7 +6920,9 @@ export const getInstagramPublishingLimit = <ThrowOnError extends boolean = false
  * hosts this catalog on graph.facebook.com only, so accounts connected
  * with classic Instagram Login receive a 400
  * (`instagram_audio_requires_facebook_login`) and must be reconnected
- * choosing the Facebook option.
+ * through Facebook Login.
+ *
+ * To reconnect, call `GET /v1/connect/instagram` with `loginMethod=facebook_login` and `reconnectAccountId`, or use "Switch to Facebook Login" in the account's menu on the dashboard's Connections.
  *
  */
 export const searchInstagramAudio = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<SearchInstagramAudioData, ThrowOnError>) => {
@@ -6962,8 +6964,10 @@ export const getInstagramAudio = <ThrowOnError extends boolean = false>(options:
  * serves business discovery on graph.facebook.com only, so accounts
  * connected with classic Instagram Login receive a 400
  * (`instagram_business_discovery_requires_facebook_login`) and must be
- * reconnected choosing the Facebook option. Any one such account can look
+ * reconnected through Facebook Login. Any one such account can look
  * up any public Business or Creator handle.
+ *
+ * To reconnect, call `GET /v1/connect/instagram` with `loginMethod=facebook_login` and `reconnectAccountId`, or use "Switch to Facebook Login" in the account's menu on the dashboard's Connections.
  *
  * `likeCount` is null when the owner hides like counts.
  *
@@ -6988,7 +6992,9 @@ export const getInstagramBusinessDiscovery = <ThrowOnError extends boolean = fal
  * serves hashtag search on graph.facebook.com only, so accounts
  * connected with classic Instagram Login receive a 400
  * (`instagram_hashtag_search_requires_facebook_login`) and must be
- * reconnected choosing the Facebook option.
+ * reconnected through Facebook Login.
+ *
+ * To reconnect, call `GET /v1/connect/instagram` with `loginMethod=facebook_login` and `reconnectAccountId`, or use "Switch to Facebook Login" in the account's menu on the dashboard's Connections.
  *
  * **Weekly limit:** Meta lets one Instagram account search at most 30
  * unique hashtags in a rolling 7 days.
@@ -7023,7 +7029,9 @@ export const searchInstagramHashtag = <ThrowOnError extends boolean = false>(opt
  * serves this edge on graph.facebook.com only, so accounts connected with
  * classic Instagram Login receive a 400
  * (`instagram_collaborators_require_facebook_login`) and must be
- * reconnected choosing the Facebook option.
+ * reconnected through Facebook Login.
+ *
+ * To reconnect, call `GET /v1/connect/instagram` with `loginMethod=facebook_login` and `reconnectAccountId`, or use "Switch to Facebook Login" in the account's menu on the dashboard's Connections.
  *
  * Meta returns at most 5 collaborators and only those who allow
  * collaborator tagging. A post without collaborators returns an empty list.
@@ -7048,7 +7056,9 @@ export const listInstagramMediaCollaborators = <ThrowOnError extends boolean = f
  *
  * The Instagram account must be connected via **Facebook Login**. Meta documents the live_media edge on graph.facebook.com only.
  *
- * Accounts connected with classic Instagram Login receive a 400 (`instagram_live_media_requires_facebook_login`) and must be reconnected choosing the Facebook option.
+ * Accounts connected with classic Instagram Login receive a 400 (`instagram_live_media_requires_facebook_login`) and must be reconnected through Facebook Login.
+ *
+ * To reconnect, call `GET /v1/connect/instagram` with `loginMethod=facebook_login` and `reconnectAccountId`, or use "Switch to Facebook Login" in the account's menu on the dashboard's Connections.
  *
  */
 export const listInstagramLiveMedia = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<ListInstagramLiveMediaData, ThrowOnError>) => {
@@ -7072,7 +7082,9 @@ export const listInstagramLiveMedia = <ThrowOnError extends boolean = false>(opt
  * does not give Instagram Login access to tagging, so accounts connected
  * with classic Instagram Login receive a 400
  * (`instagram_tagged_media_requires_facebook_login`) and must be
- * reconnected choosing the Facebook option.
+ * reconnected through Facebook Login.
+ *
+ * To reconnect, call `GET /v1/connect/instagram` with `loginMethod=facebook_login` and `reconnectAccountId`, or use "Switch to Facebook Login" in the account's menu on the dashboard's Connections.
  *
  */
 export const listInstagramTaggedMedia = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<ListInstagramTaggedMediaData, ThrowOnError>) => {
@@ -7125,7 +7137,9 @@ export const respondToInstagramCollaborationInvite = <ThrowOnError extends boole
  * serves mentions on graph.facebook.com only, so accounts connected with
  * classic Instagram Login receive a 400
  * (`instagram_mentions_require_facebook_login`) and must be reconnected
- * choosing the Facebook option.
+ * through Facebook Login.
+ *
+ * To reconnect, call `GET /v1/connect/instagram` with `loginMethod=facebook_login` and `reconnectAccountId`, or use "Switch to Facebook Login" in the account's menu on the dashboard's Connections.
  *
  */
 export const getInstagramMentionedMedia = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<GetInstagramMentionedMediaData, ThrowOnError>) => {
@@ -7145,7 +7159,9 @@ export const getInstagramMentionedMedia = <ThrowOnError extends boolean = false>
  *
  * The Instagram account must be connected via **Facebook Login**. Meta serves mentions on graph.facebook.com only.
  *
- * Accounts connected with classic Instagram Login receive a 400 (`instagram_mentions_require_facebook_login`) and must be reconnected choosing the Facebook option.
+ * Accounts connected with classic Instagram Login receive a 400 (`instagram_mentions_require_facebook_login`) and must be reconnected through Facebook Login.
+ *
+ * To reconnect, call `GET /v1/connect/instagram` with `loginMethod=facebook_login` and `reconnectAccountId`, or use "Switch to Facebook Login" in the account's menu on the dashboard's Connections.
  *
  */
 export const getInstagramMentionedComment = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<GetInstagramMentionedCommentData, ThrowOnError>) => {

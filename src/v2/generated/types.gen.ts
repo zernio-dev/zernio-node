@@ -7396,8 +7396,18 @@ export type AdAccountBoostRequest = {
             radius?: number;
             distance_unit?: 'mile' | 'kilometer';
         }>;
+        customLocations?: Array<{
+            latitude: number;
+            longitude: number;
+            radius: number;
+            distanceUnit: 'mile' | 'kilometer';
+            name?: string;
+            address?: string;
+        }>;
         gender?: 'all' | 'male' | 'female';
         interests?: Array<unknown>;
+        audienceInclude?: Array<string>;
+        audienceExclude?: Array<string>;
     };
     rawTargeting?: {};
     metaSavedAudienceId?: string;
