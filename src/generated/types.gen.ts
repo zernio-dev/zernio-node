@@ -32351,15 +32351,15 @@ export type WebhookPayloadManagedAds = {
     /**
      * managed_ads.account.paused only.
      */
-    pauseReason?: 'balance' | 'cap' | 'guard' | 'policy' | 'customer' | 'suspended';
+    pauseReason?: 'balance' | 'cap' | 'instant_ramp' | 'fleet_limit' | 'guard' | 'policy' | 'customer' | 'suspended';
     /**
      * managed_ads.account.paused only: every reason that applied.
      */
-    pauseReasons?: Array<('balance' | 'cap' | 'guard' | 'policy' | 'customer' | 'suspended')>;
+    pauseReasons?: Array<('balance' | 'cap' | 'instant_ramp' | 'fleet_limit' | 'guard' | 'policy' | 'customer' | 'suspended')>;
     /**
      * managed_ads.account.resumed only.
      */
-    resumedFrom?: 'balance' | 'cap' | 'guard' | 'policy' | 'customer' | 'suspended';
+    resumedFrom?: 'balance' | 'cap' | 'instant_ramp' | 'fleet_limit' | 'guard' | 'policy' | 'customer' | 'suspended';
     /**
      * managed_ads.verification.* only.
      */
@@ -32418,12 +32418,12 @@ export type event73 = 'managed_ads.application.submitted' | 'managed_ads.applica
 /**
  * managed_ads.account.paused only.
  */
-export type pauseReason = 'balance' | 'cap' | 'guard' | 'policy' | 'customer' | 'suspended';
+export type pauseReason = 'balance' | 'cap' | 'instant_ramp' | 'fleet_limit' | 'guard' | 'policy' | 'customer' | 'suspended';
 
 /**
  * managed_ads.account.resumed only.
  */
-export type resumedFrom = 'balance' | 'cap' | 'guard' | 'policy' | 'customer' | 'suspended';
+export type resumedFrom = 'balance' | 'cap' | 'instant_ramp' | 'fleet_limit' | 'guard' | 'policy' | 'customer' | 'suspended';
 
 export type state5 = 'action_needed' | 'verified';
 
@@ -32490,15 +32490,15 @@ export type WebhookPayloadManagedAdsWorkspace = {
     /**
      * managed_ads.account.paused only.
      */
-    pauseReason?: 'balance' | 'cap' | 'guard' | 'policy' | 'customer' | 'suspended';
+    pauseReason?: 'balance' | 'cap' | 'instant_ramp' | 'fleet_limit' | 'guard' | 'policy' | 'customer' | 'suspended';
     /**
      * managed_ads.account.paused only: every reason that applied.
      */
-    pauseReasons?: Array<('balance' | 'cap' | 'guard' | 'policy' | 'customer' | 'suspended')>;
+    pauseReasons?: Array<('balance' | 'cap' | 'instant_ramp' | 'fleet_limit' | 'guard' | 'policy' | 'customer' | 'suspended')>;
     /**
      * managed_ads.account.resumed only.
      */
-    resumedFrom?: 'balance' | 'cap' | 'guard' | 'policy' | 'customer' | 'suspended';
+    resumedFrom?: 'balance' | 'cap' | 'instant_ramp' | 'fleet_limit' | 'guard' | 'policy' | 'customer' | 'suspended';
     /**
      * managed_ads.verification.* only.
      */
@@ -98530,7 +98530,7 @@ export type GetAdBudgetResponse = ({
      * Why the account is not delivering, with the sentence to show. Null while it may deliver.
      */
     pause: {
-        reason?: 'budget' | 'monthly_limit' | 'charge_failed' | 'policy' | 'paused_by_you' | 'paused_by_api' | 'suspended' | 'verification_deadline' | 'verification_failed';
+        reason?: 'budget' | 'monthly_limit' | 'fleet_limit' | 'instant_ramp' | 'charge_failed' | 'policy' | 'paused_by_you' | 'paused_by_api' | 'suspended' | 'verification_deadline' | 'verification_failed';
         message?: string;
     } | null;
     /**

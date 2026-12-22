@@ -9306,13 +9306,13 @@ export type ManagedAdsAccountPausedWebhook = {
     createdAt: string;
     data: {
         /**
-         * balance: the balance is under the run line. cap: the account reached its own monthly cap. guard: a Zernio spend limit, or spend Zernio could not charge. policy: Zernio paused it. customer: paused through the API or the dashboard. suspended: the network disabled it.
+         * balance: the balance is under the run line. cap: the account reached its own monthly cap. instant_ramp: a newly approved account reached its daily spend ramp limit for today. fleet_limit: Zernio's monthly platform spend limit was reached. guard: another Zernio spend guard stop, such as spend Zernio could not charge. policy: Zernio paused it. customer: paused through the API or the dashboard. suspended: the network disabled it.
          */
-        pauseReason: 'balance' | 'cap' | 'guard' | 'policy' | 'customer' | 'suspended';
+        pauseReason: 'balance' | 'cap' | 'instant_ramp' | 'fleet_limit' | 'guard' | 'policy' | 'customer' | 'suspended';
         /**
          * Every reason that holds, the first being pauseReason.
          */
-        pauseReasons: Array<'balance' | 'cap' | 'guard' | 'policy' | 'customer' | 'suspended'>;
+        pauseReasons: Array<'balance' | 'cap' | 'instant_ramp' | 'fleet_limit' | 'guard' | 'policy' | 'customer' | 'suspended'>;
         object: ManagedAdAccountResource | {
             id: string;
             type: 'managed_ad_account';
@@ -9344,7 +9344,7 @@ export type ManagedAdsAccountResumedWebhook = {
         /**
          * The pause that ended.
          */
-        resumedFrom: 'balance' | 'cap' | 'guard' | 'policy' | 'customer' | 'suspended';
+        resumedFrom: 'balance' | 'cap' | 'instant_ramp' | 'fleet_limit' | 'guard' | 'policy' | 'customer' | 'suspended';
         object: ManagedAdAccountResource | {
             id: string;
             type: 'managed_ad_account';
@@ -10096,7 +10096,7 @@ export type ManagedAdBudget = {
          * Why the account is not delivering, with the sentence to show. Null while it may deliver.
          */
         pause: {
-            reason: 'budget' | 'monthly_limit' | 'charge_failed' | 'policy' | 'paused_by_you' | 'paused_by_api' | 'suspended' | 'verification_deadline' | 'verification_failed';
+            reason: 'budget' | 'monthly_limit' | 'fleet_limit' | 'instant_ramp' | 'charge_failed' | 'policy' | 'paused_by_you' | 'paused_by_api' | 'suspended' | 'verification_deadline' | 'verification_failed';
             message: string;
         } | null;
         /**
