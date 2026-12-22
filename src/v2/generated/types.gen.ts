@@ -18335,6 +18335,10 @@ export type AutomationRun = {
         platformError: {
             code?: number;
             subcode?: number;
+            /**
+             * Meta's trace id of the refused send, to quote to Meta support. Missing when Meta sends none, as on its internal errors (code 1), and on runs from before this field.
+             */
+            fbtraceId?: string;
         } | null;
         privateReplyConsumed: boolean | null;
         commentReplyStatus: string | null;
@@ -18538,6 +18542,10 @@ export type AutomationRun = {
         platformError: {
             code?: number;
             subcode?: number;
+            /**
+             * Meta's trace id of the refused send, to quote to Meta support. Missing when Meta sends none, as on its internal errors (code 1), and on runs from before this field.
+             */
+            fbtraceId?: string;
         } | null;
         privateReplyConsumed: boolean | null;
         commentReplyStatus: string | null;
@@ -22580,6 +22588,10 @@ export type AutomationRunDetail = {
         platformError: {
             code?: number;
             subcode?: number;
+            /**
+             * Meta's trace id of the refused send, to quote to Meta support. Missing when Meta sends none, as on its internal errors (code 1), and on runs from before this field.
+             */
+            fbtraceId?: string;
         } | null;
         privateReplyConsumed: boolean | null;
         commentReplyStatus: string | null;
@@ -22794,6 +22806,10 @@ export type AutomationRunDetail = {
         platformError: {
             code?: number;
             subcode?: number;
+            /**
+             * Meta's trace id of the refused send, to quote to Meta support. Missing when Meta sends none, as on its internal errors (code 1), and on runs from before this field.
+             */
+            fbtraceId?: string;
         } | null;
         privateReplyConsumed: boolean | null;
         commentReplyStatus: string | null;
@@ -23087,6 +23103,10 @@ export type AutomationRunOutput = {
         platformError: {
             code?: number;
             subcode?: number;
+            /**
+             * Meta's trace id of the refused send, to quote to Meta support. Missing when Meta sends none, as on its internal errors (code 1), and on runs from before this field.
+             */
+            fbtraceId?: string;
         } | null;
         privateReplyConsumed: boolean | null;
         commentReplyStatus: string | null;
@@ -23290,6 +23310,10 @@ export type AutomationRunOutput = {
         platformError: {
             code?: number;
             subcode?: number;
+            /**
+             * Meta's trace id of the refused send, to quote to Meta support. Missing when Meta sends none, as on its internal errors (code 1), and on runs from before this field.
+             */
+            fbtraceId?: string;
         } | null;
         privateReplyConsumed: boolean | null;
         commentReplyStatus: string | null;
