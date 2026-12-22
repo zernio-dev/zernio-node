@@ -32692,7 +32692,7 @@ export type WebhookPayloadMessage = {
              */
             mimeType?: string;
             /**
-             * Set when the media has no `url`: `platform_access` (TikTok without Advanced Access for direct message media), `processing` (still downloading; read the message again within about half an hour for its `url`) or `download_failed` (the download gave up).
+             * Set when the media has no `url`: `platform_access` (TikTok refuses to share it), `processing` (still downloading; read the message again within about half an hour for its `url`) or `download_failed` (the download gave up).
              */
             unavailableReason?: 'platform_access' | 'processing' | 'download_failed';
             /**
@@ -66283,7 +66283,7 @@ export type GetInboxConversationMessagesResponse = ({
              */
             url?: string;
             /**
-             * Set when the media has no `url`: `platform_access` (the TikTok account lacks Advanced Access for direct message media), `processing` (a large TikTok image or video is still downloading; read the conversation again within about half an hour for its `url`) or `download_failed` (the download gave up). Show a placeholder.
+             * Set when the media has no `url`: `platform_access` (TikTok refuses to share it), `processing` (a large TikTok image or video is still downloading; read the conversation again within about half an hour for its `url`) or `download_failed` (the download gave up). Show a placeholder.
              */
             unavailableReason?: 'platform_access' | 'processing' | 'download_failed';
             /**
