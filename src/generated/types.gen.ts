@@ -78806,6 +78806,10 @@ export type ListSipTrunksResponse = ({
             username?: string;
         };
         numbersAttached?: number;
+        /**
+         * Whether the trunk can place outbound calls. paused_billing: billing is stopped on the paying account (empty balance, overdue payment or account hold); outbound resumes once that is cleared. disabled: switched off by Zernio support. Null when it could not be read. Inbound calls ring in every state.
+         */
+        outboundStatus?: ('active' | 'paused_billing' | 'disabled') | null;
         createdAt?: (string) | null;
     }>;
     /**

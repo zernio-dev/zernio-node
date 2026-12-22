@@ -1029,6 +1029,7 @@ export const operations = {
   reinstateCreatorCampaignParticipant: { method: 'POST', path: '/creator-campaigns/{campaignId}/participants/{participantId}/reinstate' },
   removeCreatorCampaignParticipant: { method: 'POST', path: '/creator-campaigns/{campaignId}/participants/{participantId}/remove' },
   resendCreatorCampaignInvite: { method: 'POST', path: '/creator-campaigns/{campaignId}/participants/{participantId}/resend-invite', idempotencyRequired: true },
+  rotateCreatorCampaignParticipantToken: { method: 'POST', path: '/creator-campaigns/{campaignId}/participants/{participantId}/rotate-token', idempotencyRequired: true },
   moveCreatorCampaignParticipant: { method: 'POST', path: '/creator-campaigns/{campaignId}/participants/{participantId}/move' },
   settleCreatorCampaignParticipant: { method: 'POST', path: '/creator-campaigns/{campaignId}/participants/{participantId}/settlements', idempotencyRequired: true },
   listCreatorCampaignSubmissions: { method: 'GET', path: '/creator-campaigns/{campaignId}/submissions', cursor: 'query' },

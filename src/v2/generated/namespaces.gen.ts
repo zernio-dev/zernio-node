@@ -1379,6 +1379,7 @@ export function createNamespaces(transport: Transport<OperationId>) {
       reinstateCreatorCampaignParticipant: (options: OperationInput<T.ReinstateCreatorCampaignParticipantData>) => transport.send<T.ReinstateCreatorCampaignParticipantResponse>('reinstateCreatorCampaignParticipant', options),
       removeCreatorCampaignParticipant: (options: OperationInput<T.RemoveCreatorCampaignParticipantData>) => transport.send<T.RemoveCreatorCampaignParticipantResponse>('removeCreatorCampaignParticipant', options),
       resendCreatorCampaignInvite: (options: OperationInput<T.ResendCreatorCampaignInviteData>) => transport.send<T.ResendCreatorCampaignInviteResponse>('resendCreatorCampaignInvite', options),
+      rotateCreatorCampaignParticipantToken: (options: OperationInput<T.RotateCreatorCampaignParticipantTokenData>) => transport.send<T.RotateCreatorCampaignParticipantTokenResponse>('rotateCreatorCampaignParticipantToken', options),
       moveCreatorCampaignParticipant: (options: OperationInput<T.MoveCreatorCampaignParticipantData>) => transport.send<T.MoveCreatorCampaignParticipantResponse>('moveCreatorCampaignParticipant', options),
       settleCreatorCampaignParticipant: (options: OperationInput<T.SettleCreatorCampaignParticipantData>) => transport.send<T.SettleCreatorCampaignParticipantResponse>('settleCreatorCampaignParticipant', options),
       listCreatorCampaignSubmissions: (options: OperationInput<T.ListCreatorCampaignSubmissionsData>) => transport.send<T.ListCreatorCampaignSubmissionsResponse>('listCreatorCampaignSubmissions', options),
