@@ -6596,6 +6596,9 @@ export type AdAccountAdRequest = {
     headline?: string;
     longHeadline?: string;
     body?: string;
+    /**
+     * Meta only: the secondary text below the headline. When omitted, Meta writes one from the page at linkUrl, unless a placementAssets rule sets its own: placements without one are then blank. With placementAssets, send a single space (" ") to keep it blank.
+     */
     description?: string;
     bodies?: Array<string>;
     headlines?: Array<string>;
@@ -6708,6 +6711,9 @@ export type AdAccountAdRequest = {
             thumbnailUrl?: '' | string;
             headline?: string;
             body?: string;
+            /**
+             * The description for this rule's placements. When omitted, the ad's own description applies, or a blank one if only other rules set theirs. When neither the ad nor any rule has one, Meta writes one from the ad's link.
+             */
             description?: string;
             placements: {
                 publisherPlatforms?: Array<'facebook' | 'instagram' | 'threads' | 'messenger' | 'audience_network' | 'whatsapp'>;
@@ -6980,6 +6986,9 @@ export type AdAccountAdRequest = {
         promotion?: unknown | null;
         headline?: string;
         body?: string;
+        /**
+         * Meta only: the secondary text below this ad's headline. When omitted, the top-level description applies. With neither, Meta writes one from the page at linkUrl.
+         */
         description?: string;
         callToAction?: string;
         linkUrl?: string;
@@ -7306,6 +7315,9 @@ export type AdAccountCreativeTestRequest = {
         promotion?: unknown | null;
         headline?: string;
         body?: string;
+        /**
+         * Meta only: the secondary text below this ad's headline. When omitted, Meta writes one from the page at linkUrl.
+         */
         description?: string;
         callToAction?: string;
         linkUrl?: string;
@@ -7650,6 +7662,9 @@ export type AdAccountMessagingAdRequest = {
             thumbnailUrl?: '' | string;
             headline?: string;
             body?: string;
+            /**
+             * The description for this rule's placements. When omitted, the ad's own description applies, or a blank one if only other rules set theirs. When neither the ad nor any rule has one, Meta writes one from the ad's link.
+             */
             description?: string;
             placements: {
                 publisherPlatforms?: Array<'facebook' | 'instagram' | 'threads' | 'messenger' | 'audience_network' | 'whatsapp'>;
@@ -109060,6 +109075,9 @@ export type UpdateAdData = {
                     thumbnailUrl?: '' | string;
                     headline?: string;
                     body?: string;
+                    /**
+                     * The description for this rule's placements. When omitted, the ad's own description applies, or a blank one if only other rules set theirs. When neither the ad nor any rule has one, Meta writes one from the ad's link.
+                     */
                     description?: string;
                     placements: {
                         publisherPlatforms?: Array<'facebook' | 'instagram' | 'threads' | 'messenger' | 'audience_network' | 'whatsapp'>;
@@ -109439,6 +109457,9 @@ export type ValidateAdUpdateData = {
                     thumbnailUrl?: '' | string;
                     headline?: string;
                     body?: string;
+                    /**
+                     * The description for this rule's placements. When omitted, the ad's own description applies, or a blank one if only other rules set theirs. When neither the ad nor any rule has one, Meta writes one from the ad's link.
+                     */
                     description?: string;
                     placements: {
                         publisherPlatforms?: Array<'facebook' | 'instagram' | 'threads' | 'messenger' | 'audience_network' | 'whatsapp'>;
