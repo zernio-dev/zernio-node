@@ -151,7 +151,7 @@ for (const account of data.accounts) {
 
 ### Embed White-Label Creator Campaigns
 
-Run creator and clipping campaigns inside your own product, isolated per end user via `profileId`, with no hosted Zernio join pages:
+Run creator and clipping campaigns inside your own product, isolated per end user via `profileId`, with no hosted Zernio join pages. Each profile can save its own brand payout card for creator payouts (`POST /v2/profiles/{profileId}/payout-card/setup`, embedded Stripe Elements or hosted link) without affecting workspace billing:
 
 ```typescript
 const { data } = await zernio.creatorcampaigns.createCreatorCampaign({
