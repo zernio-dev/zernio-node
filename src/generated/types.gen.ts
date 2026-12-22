@@ -74100,6 +74100,10 @@ export type StartSmsRegistrationData = {
              * ISO 3166-1 alpha-2.
              */
             businessRegistrationCountry: string;
+            /**
+             * Type of organisation. The toll-free registry refuses a request without it, so leaving it out answers 400.
+             */
+            entityType?: 'PRIVATE_PROFIT' | 'PUBLIC_PROFIT' | 'NON_PROFIT' | 'GOVERNMENT' | 'SOLE_PROPRIETOR';
         };
     };
 };

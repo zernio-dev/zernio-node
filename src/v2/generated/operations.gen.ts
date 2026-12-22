@@ -402,6 +402,7 @@ export const operations = {
   listAdAccountAppleImpressionShare: { method: 'GET', path: '/ad-accounts/{adAccountId}/apple-impression-share', cursor: 'query' },
   listAdAccountAppleSearchTermPopularity: { method: 'GET', path: '/ad-accounts/{adAccountId}/apple-search-term-popularity', cursor: 'query' },
   listAdAccountAppleLowVolumeSearchTerms: { method: 'GET', path: '/ad-accounts/{adAccountId}/apple-low-volume-search-terms', cursor: 'query' },
+  listAdAccountAppleProductPages: { method: 'GET', path: '/ad-accounts/{adAccountId}/apple-product-pages', cursor: 'query' },
   listAdAccountLocalServicesLeads: { method: 'GET', path: '/ad-accounts/{adAccountId}/local-services-leads', cursor: 'query' },
   listAdAccountLocalServicesLeadConversations: { method: 'GET', path: '/ad-accounts/{adAccountId}/local-services-leads/{leadId}/conversations' },
   updateKeyword: { method: 'PATCH', path: '/keywords/{keywordId}' },

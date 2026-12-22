@@ -11757,6 +11757,21 @@ export type AppleLowVolumeSearchTermRow = {
     tapInstalls: number | null;
 };
 
+export type AppleProductPage = {
+    /**
+     * The custom product page id, sent as platformSpecificData.productPageId to create an ad that opens it.
+     */
+    id: string;
+    /**
+     * The name given to the page in App Store Connect.
+     */
+    name: string;
+    /**
+     * False when the page is hidden in App Store Connect: an ad cannot open it until it is visible again.
+     */
+    visible: boolean;
+};
+
 export type LocalServicesLead = {
     id: string | null;
     leadType: string | null;
@@ -73034,6 +73049,12 @@ export type GetAdUrlTagsErrors = {
      */
     500: _Error;
     /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
+    /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
      * Error codes: `feature_not_available`, `platform_api_error`, `temporarily_unavailable`.
@@ -73179,6 +73200,12 @@ export type UpdateAdUrlTagsErrors = {
      * Error codes: `internal_error`.
      */
     500: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
@@ -74962,6 +74989,12 @@ export type GetAdPreviewsErrors = {
      */
     501: _Error;
     /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
+    /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
      * Error codes: `feature_not_available`, `platform_api_error`, `temporarily_unavailable`.
@@ -75104,6 +75137,12 @@ export type SearchAdLibraryErrors = {
      * Error codes: `feature_not_available`.
      */
     501: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
@@ -77075,6 +77114,12 @@ export type GetAdSmartPlusReviewErrors = {
      * Error codes: `feature_not_available`.
      */
     501: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
@@ -90438,6 +90483,126 @@ export type ListAdAccountAppleLowVolumeSearchTermsResponses = {
 
 export type ListAdAccountAppleLowVolumeSearchTermsResponse = ListAdAccountAppleLowVolumeSearchTermsResponses[keyof ListAdAccountAppleLowVolumeSearchTermsResponses];
 
+export type ListAdAccountAppleProductPagesData = {
+    body?: never;
+    path: {
+        /**
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
+         */
+        adAccountId: string;
+    };
+    query: {
+        /**
+         * Rows per page, 1 to 100. Defaults to 50.
+         */
+        limit?: number;
+        /**
+         * pagination.nextCursor of the previous page, sent with the same query.
+         */
+        cursor?: string;
+        /**
+         * The ads connection to act through. Live reads and writes need it when several connections on the key's profiles reach the ad account (without it, 409 ambiguous_account lists them in accepted), and on a Meta ad account the Facebook or Instagram account id v1 took in accountId works there. That id picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         */
+        connectionId?: string;
+        /**
+         * The App Store id (adamId) of the app whose custom product pages to list.
+         */
+        appId: string;
+    };
+    url: '/ad-accounts/{adAccountId}/apple-product-pages';
+};
+
+export type ListAdAccountAppleProductPagesErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `ad_account_not_selected`, `ads_addon_required`, `ads_connection_read_only`, `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `account_not_found`, `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `ads_connection_required`, `invalid_field_value`, `platform_api_error`, `platform_not_supported`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type ListAdAccountAppleProductPagesError = ListAdAccountAppleProductPagesErrors[keyof ListAdAccountAppleProductPagesErrors];
+
+export type ListAdAccountAppleProductPagesResponses = {
+    /**
+     * Success
+     */
+    200: {
+        data: Array<AppleProductPage>;
+        pagination: {
+            /**
+             * Send it as cursor, with the same query, to read the next page; null on the last page. To go back, send again a cursor received earlier: it reads from that point. Cursors do not expire, except where the list says so (changedSince) and where a list relays a platform cursor the platform expires.
+             */
+            nextCursor: string | null;
+            hasMore: boolean;
+        };
+    };
+};
+
+export type ListAdAccountAppleProductPagesResponse = ListAdAccountAppleProductPagesResponses[keyof ListAdAccountAppleProductPagesResponses];
+
 export type ListAdAccountLocalServicesLeadsData = {
     body?: never;
     path: {
@@ -95363,6 +95528,12 @@ export type ListConnectionAdAccountsErrors = {
      */
     500: _Error;
     /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
+    /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
      * Error codes: `feature_not_available`, `platform_api_error`, `temporarily_unavailable`.
@@ -98025,6 +98196,12 @@ export type GetAdMetricsErrors = {
      */
     500: _Error;
     /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
+    /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
      * Error codes: `platform_api_error`, `temporarily_unavailable`.
@@ -98351,6 +98528,12 @@ export type GetCampaignMetricsErrors = {
      * Error codes: `internal_error`.
      */
     500: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
@@ -100250,6 +100433,12 @@ export type CreateAdSetCopyErrors = {
      */
     500: _Error;
     /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
+    /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
      * Error codes: `feature_not_available`, `platform_api_error`, `temporarily_unavailable`.
@@ -100472,6 +100661,12 @@ export type CreateCampaignCopyErrors = {
      * Error codes: `internal_error`.
      */
     500: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
@@ -103575,6 +103770,12 @@ export type DeleteCampaignErrors = {
      */
     501: _Error;
     /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
+    /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
      * Error codes: `feature_not_available`, `platform_api_error`, `temporarily_unavailable`.
@@ -103832,6 +104033,12 @@ export type UpdateCampaignErrors = {
      * Error codes: `feature_not_available`.
      */
     501: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
@@ -104184,6 +104391,12 @@ export type UpdateCampaignTargetingErrors = {
      */
     501: _Error;
     /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
+    /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
      * Error codes: `feature_not_available`, `platform_api_error`, `temporarily_unavailable`.
@@ -104287,6 +104500,12 @@ export type ListAssetGroupsErrors = {
      * Error codes: `feature_not_available`.
      */
     501: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
@@ -104431,6 +104650,12 @@ export type CreateAssetGroupErrors = {
      */
     501: _Error;
     /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
+    /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
      * Error codes: `feature_not_available`, `platform_api_error`, `temporarily_unavailable`.
@@ -104557,6 +104782,12 @@ export type DeleteAssetGroupErrors = {
      */
     501: _Error;
     /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
+    /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
      * Error codes: `feature_not_available`, `platform_api_error`, `temporarily_unavailable`.
@@ -104660,6 +104891,12 @@ export type GetAssetGroupErrors = {
      * Error codes: `feature_not_available`.
      */
     501: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
@@ -104785,6 +105022,12 @@ export type UpdateAssetGroupErrors = {
      * Error codes: `feature_not_available`.
      */
     501: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
@@ -104917,6 +105160,12 @@ export type CreateAssetGroupAssetsErrors = {
      */
     501: _Error;
     /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
+    /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
      * Error codes: `feature_not_available`, `platform_api_error`, `temporarily_unavailable`.
@@ -105042,6 +105291,12 @@ export type UpdateAssetGroupListingGroupFiltersErrors = {
      * Error codes: `feature_not_available`.
      */
     501: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
@@ -105822,6 +106077,12 @@ export type GetCampaignAdScheduleErrors = {
      */
     500: _Error;
     /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
+    /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
      * Error codes: `feature_not_available`, `platform_api_error`, `temporarily_unavailable`.
@@ -105944,6 +106205,12 @@ export type UpdateCampaignAdScheduleErrors = {
      * Error codes: `internal_error`.
      */
     500: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
@@ -106143,6 +106410,12 @@ export type ListCampaignNegativeKeywordListsErrors = {
      */
     501: _Error;
     /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
+    /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
      * Error codes: `feature_not_available`, `platform_api_error`, `temporarily_unavailable`.
@@ -106276,6 +106549,12 @@ export type UpdateCampaignNegativeKeywordListsErrors = {
      */
     501: _Error;
     /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
+    /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
      * Error codes: `feature_not_available`, `platform_api_error`, `temporarily_unavailable`.
@@ -106379,6 +106658,12 @@ export type GetCampaignConversionGoalsErrors = {
      * Error codes: `feature_not_available`.
      */
     501: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
@@ -106504,6 +106789,12 @@ export type UpdateCampaignConversionGoalsErrors = {
      * Error codes: `feature_not_available`.
      */
     501: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
@@ -107177,6 +107468,12 @@ export type ListCampaignNegativeKeywordsErrors = {
      */
     501: _Error;
     /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
+    /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
      * Error codes: `feature_not_available`, `platform_api_error`, `temporarily_unavailable`.
@@ -107332,6 +107629,12 @@ export type UpdateCampaignNegativeKeywordsErrors = {
      */
     501: _Error;
     /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
+    /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
      * Error codes: `feature_not_available`, `platform_api_error`, `temporarily_unavailable`.
@@ -107452,6 +107755,12 @@ export type DeleteAdSetErrors = {
      * Error codes: `feature_not_available`.
      */
     501: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
@@ -107873,6 +108182,12 @@ export type UpdateAdSetErrors = {
      */
     501: _Error;
     /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
+    /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
      * Error codes: `feature_not_available`, `platform_api_error`, `temporarily_unavailable`.
@@ -108064,6 +108379,12 @@ export type GetAdSetTargetingErrors = {
      * Error codes: `feature_not_available`.
      */
     501: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
@@ -108452,6 +108773,12 @@ export type ValidateAdSetUpdateErrors = {
      */
     501: _Error;
     /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
+    /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
      * Error codes: `feature_not_available`, `platform_api_error`, `temporarily_unavailable`.
@@ -108672,6 +108999,12 @@ export type UpdateAdSetAudiencesErrors = {
      */
     501: _Error;
     /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
+    /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
      * Error codes: `feature_not_available`, `platform_api_error`, `temporarily_unavailable`.
@@ -108792,6 +109125,12 @@ export type DeleteAdErrors = {
      * Error codes: `feature_not_available`.
      */
     501: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
@@ -109288,6 +109627,12 @@ export type GetAdLiveStatusErrors = {
      */
     500: _Error;
     /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
+    /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
      * Error codes: `feature_not_available`, `platform_api_error`, `temporarily_unavailable`.
@@ -109665,6 +110010,12 @@ export type CreateAdReviewCheckErrors = {
      * Error codes: `feature_not_available`.
      */
     501: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
