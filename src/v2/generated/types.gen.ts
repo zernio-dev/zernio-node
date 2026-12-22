@@ -30897,6 +30897,10 @@ export type CreatorCampaign = {
     sampleContentDueDays: number;
     landingUrl: string | null;
     /**
+     * Custom utm_source for creator commission tracking links. Null defaults to zernio.
+     */
+    utmSource: string | null;
+    /**
      * What each creator's discount code takes off an order, in percent (1 to 100). Null creates no codes.
      */
     codeDiscountPercent: number | null;
@@ -30993,7 +30997,7 @@ export type CreatorCampaign = {
             title: string;
             [key: string]: unknown | string;
         }>;
-    }> | (string | null) | (number | null) | ({
+    }> | (string | null) | (string | null) | (number | null) | ({
         enabled: boolean;
         cadence: 'weekly' | 'daily' | 'biweekly';
         [key: string]: unknown | boolean | ('weekly' | 'daily' | 'biweekly');
@@ -159714,6 +159718,10 @@ export type CreateCreatorCampaignData = {
         hostedJoinPage?: boolean;
         creatorPortalUrl?: string | null;
         /**
+         * Custom utm_source for creator commission tracking links (letters, digits, dots, underscores, hyphens; stored lowercase). Null defaults to zernio.
+         */
+        utmSource?: string | null;
+        /**
          * False turns off Zernio operator emails for this campaign (daily review digest, budget exhausted, payout failures and automatic payout failures). Defaults to true.
          */
         operatorEmails?: boolean;
@@ -160003,6 +160011,10 @@ export type UpdateCreatorCampaignData = {
         creatorReturnOrigins?: Array<string>;
         hostedJoinPage?: boolean;
         creatorPortalUrl?: string | null;
+        /**
+         * Custom utm_source for creator commission tracking links (letters, digits, dots, underscores, hyphens; stored lowercase). Null defaults to zernio.
+         */
+        utmSource?: string | null;
         /**
          * False turns off Zernio operator emails for this campaign (daily review digest, budget exhausted, payout failures and automatic payout failures). Defaults to true.
          */
