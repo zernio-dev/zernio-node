@@ -181274,6 +181274,14 @@ export type GetTrackingEventResponses = {
              * The event name the destination got when its forwarding rule renamed the event. Null when it got the name the event arrived with, and on deliveries logged before Zernio recorded it.
              */
             eventNameSent: string | null;
+            /**
+             * What this destination got for the event, without personal data: identifiers show as present, hashes and click ids as their first 8 characters, and fields Zernio does not know to be safe as `[redacted]`. Long lists and texts are shortened. Null when not sent, and on older sends.
+             */
+            sentPayload: {} | null;
+            /**
+             * What the platform answered to that send, when it says more than accepted or refused (Meta, Google Ads, Campaign Manager 360, TikTok, Pinterest, Snapchat): counts, codes, statuses and trace ids, with its messages as `[redacted]`. Null otherwise.
+             */
+            platformReply: {} | null;
         }>;
         touches: Array<{
             at: string;
