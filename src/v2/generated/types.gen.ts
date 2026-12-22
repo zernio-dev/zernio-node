@@ -85985,7 +85985,7 @@ export type ListAdAccountActivityData = {
          */
         connectionId?: string;
         /**
-         * First day of the window (YYYY-MM-DD). Google keeps 30 days of change history, so on Google it must fall within the last 28 days on the customer's clock.
+         * First day of the window (YYYY-MM-DD). Google keeps 30 days of change history, so on Google it must fall within the last 28 days on the customer's clock. On Microsoft it defaults to 29 days before until, or before today.
          */
         since?: string;
         /**
@@ -86064,7 +86064,7 @@ export type ListAdAccountActivityErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `temporarily_unavailable`.
+     * Error codes: `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
