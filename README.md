@@ -151,10 +151,10 @@ for (const account of data.accounts) {
 
 ### Embed White-Label Creator Campaigns
 
-Run creator and clipping campaigns inside your own product, isolated per end user via `profileId`, with no hosted Zernio pages:
+Run creator and clipping campaigns inside your own product, isolated per end user via `profileId`, with no hosted Zernio join pages:
 
 ```typescript
-const { data: campaign } = await zernio.creatorCampaigns.createCreatorCampaign({
+const { data } = await zernio.creatorcampaigns.createCreatorCampaign({
   body: {
     profileId: 'prof_xxx',
     name: 'Spring launch clips',
