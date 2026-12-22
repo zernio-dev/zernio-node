@@ -86390,6 +86390,12 @@ export type ListAdAccountActivityErrors = {
      */
     501: _Error;
     /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
+    /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
      * Error codes: `platform_api_error`, `temporarily_unavailable`.
@@ -87806,6 +87812,12 @@ export type ListAdAccountRecommendationsErrors = {
      */
     501: _Error;
     /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
+    /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
      * Error codes: `temporarily_unavailable`.
@@ -87950,6 +87962,12 @@ export type ApplyAdAccountRecommendationsErrors = {
      */
     501: _Error;
     /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
+    /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
      * Error codes: `temporarily_unavailable`.
@@ -88075,6 +88093,12 @@ export type DismissAdAccountRecommendationsErrors = {
      * Error codes: `feature_not_available`.
      */
     501: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
@@ -88618,6 +88642,12 @@ export type ListAdAccountSharedBudgetsErrors = {
      */
     501: _Error;
     /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
+    /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
      * Error codes: `temporarily_unavailable`.
@@ -88748,6 +88778,12 @@ export type CreateAdAccountSharedBudgetErrors = {
      * Error codes: `feature_not_available`.
      */
     501: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
@@ -90053,6 +90089,12 @@ export type GenerateKeywordIdeasErrors = {
      */
     501: _Error;
     /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
+    /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
      * Error codes: `temporarily_unavailable`.
@@ -90176,6 +90218,12 @@ export type ReadKeywordHistoricalMetricsErrors = {
      * Error codes: `feature_not_available`.
      */
     501: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
@@ -90987,6 +91035,12 @@ export type ListAdAccountLocalServicesLeadsErrors = {
      */
     501: _Error;
     /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
+    /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
      * Error codes: `temporarily_unavailable`.
@@ -91104,6 +91158,12 @@ export type ListAdAccountLocalServicesLeadConversationsErrors = {
      * Error codes: `feature_not_available`.
      */
     501: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
@@ -93712,6 +93772,12 @@ export type ListAdAccountUserInvitationsErrors = {
      */
     501: _Error;
     /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
+    /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
      * Error codes: `temporarily_unavailable`.
@@ -93853,6 +93919,12 @@ export type CreateAdAccountUserInvitationErrors = {
      */
     501: _Error;
     /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
+    /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
      * Error codes: `temporarily_unavailable`.
@@ -93986,6 +94058,12 @@ export type DeleteAdAccountUserInvitationErrors = {
      */
     501: _Error;
     /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
+    /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
      * Error codes: `temporarily_unavailable`.
@@ -94102,6 +94180,12 @@ export type ListAdAccountUserInvitationApprovalsErrors = {
      * Error codes: `feature_not_available`.
      */
     501: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
@@ -94247,6 +94331,12 @@ export type DeleteAdAccountUserInvitationApprovalErrors = {
      */
     501: _Error;
     /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
+    /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
      * Error codes: `temporarily_unavailable`.
@@ -94371,6 +94461,12 @@ export type CreateAdAccountManagerLinkErrors = {
      * Error codes: `feature_not_available`.
      */
     501: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
@@ -94509,6 +94605,12 @@ export type UpdateAdAccountManagerLinkErrors = {
      */
     501: _Error;
     /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
+    /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
      * Error codes: `temporarily_unavailable`.
@@ -94624,6 +94726,12 @@ export type GetAdAccountHierarchyErrors = {
      */
     501: _Error;
     /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
+    /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
      * Error codes: `temporarily_unavailable`.
@@ -94728,6 +94836,12 @@ export type GetAdAccountBillingErrors = {
      * Error codes: `feature_not_available`.
      */
     501: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
@@ -100059,6 +100173,12 @@ export type ListLandingPagesErrors = {
      */
     500: _Error;
     /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
+    /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
      * Error codes: `platform_api_error`, `temporarily_unavailable`.
@@ -100425,6 +100545,12 @@ export type QueryMetaAdsErrors = {
      */
     500: _Error;
     /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
+    /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
      * Error codes: `temporarily_unavailable`.
@@ -100542,6 +100668,12 @@ export type QueryGoogleAdsErrors = {
      * Error codes: `internal_error`.
      */
     500: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
@@ -100692,6 +100824,12 @@ export type QueryTikTokAdsErrors = {
      * Error codes: `internal_error`.
      */
     500: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
@@ -101915,6 +102053,12 @@ export type UpdateAudienceErrors = {
      */
     501: _Error;
     /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
+    /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
      * Error codes: `temporarily_unavailable`.
@@ -102786,6 +102930,12 @@ export type UpdateTargetingPresetErrors = {
      * Error codes: `feature_not_available`.
      */
     501: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
@@ -111346,7 +111496,7 @@ export type GetInsightsMetricsData = {
          */
         metrics?: string;
         /**
-         * One post of the account, by its platform id: answers the post's live insights instead of the account's. Facebook post earnings, YouTube video days, Instagram story insights (the story media id) and LinkedIn post analytics (urn:li:share or urn:li:ugcPost). A dashboard that refreshes post numbers reads GET /v2/metrics/posts instead: the stored snapshots, with no platform call. With groupBy=demographic, a YouTube video id answers the viewers of that video.
+         * One post of the account, by its platform id: answers the post's live insights instead of the account's. Facebook post earnings, YouTube video days, Instagram story insights (the story media id) and LinkedIn post analytics (urn:li:share or urn:li:ugcPost). A dashboard that refreshes post numbers reads GET /v2/metrics/posts instead: the stored snapshots, with no platform call. With groupBy=demographic, a YouTube video id answers the viewers of that video. With groupBy=paidOrganic, a Facebook post id answers its paid and organic views.
          */
         platformPostId?: string;
         /**
@@ -111354,7 +111504,7 @@ export type GetInsightsMetricsData = {
          */
         granularity?: 'total' | 'day';
         /**
-         * demographic: one row per audience segment (age, gender, country...). hour: Instagram followers online, one row per day and hour of the last 30 days. keyword: Google Business search keywords, one row per keyword for the months of the window. retention: one YouTube video (platformPostId), one row per point of its audience retention curve, over its lifetime unless fromDate and toDate are sent. mediaProductType, followType, contactButtonType: Instagram account totals split by content type (POST, REELS, STORY, AD, FEATURE...), by follower and non-follower, or by profile contact button, one row per value, with granularity=total. query, page, country, device: Google Search Console, combined with commas, one row per combination.
+         * demographic: one row per audience segment (age, gender, country...). hour: Instagram followers online, one row per day and hour of the last 30 days. keyword: Google Business search keywords, one row per keyword for the months of the window. retention: one YouTube video (platformPostId), one row per point of its audience retention curve, over its lifetime unless fromDate and toDate are sent. mediaProductType, followType, contactButtonType: Instagram account totals split by content type (POST, REELS, STORY, AD, FEATURE...), by follower and non-follower, or by profile contact button, one row per value, with granularity=total. query, page, country, device: Google Search Console, combined with commas, one row per combination. paidOrganic: Facebook views split into paid and organic, one row each, for a Page (page_media_view) or one post (platformPostId, post_media_view), with granularity=total.
          */
         groupBy?: string;
         /**
@@ -111490,7 +111640,7 @@ export type GetInsightsMetricsResponses = {
             platform: string;
             granularity: 'total' | 'day';
             /**
-             * none, demographic, hour, keyword, retention, mediaProductType, followType, contactButtonType, or the Search Console dimensions grouped, such as query,country.
+             * none, demographic, hour, keyword, retention, mediaProductType, followType, contactButtonType, paidOrganic, or the Search Console dimensions grouped, such as query,country.
              */
             groupBy: string;
             /**
