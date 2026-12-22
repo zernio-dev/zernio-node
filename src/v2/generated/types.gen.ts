@@ -31815,6 +31815,10 @@ export type CreatorPayable = {
 export type PayoutBatch = {
     id: string;
     campaignId: string | null;
+    /**
+     * The funding charge id, for GET /balance/top-ups/{topupId}/invoice, /receipt and /receipt/pdf. Null on older batches without one.
+     */
+    topupId: string | null;
     status: string;
     method: 'card';
     amountCents: number;
@@ -31860,7 +31864,7 @@ export type PayoutBatch = {
     releasesAt: string | null;
     finishedAt: string | null;
     createdAt: string;
-    [key: string]: unknown | string | (string | null) | 'card' | number | Array<{
+    [key: string]: unknown | string | (string | null) | (string | null) | 'card' | number | Array<{
         id: string;
         participantId: string;
         creator: {
@@ -31898,10 +31902,18 @@ export type PayoutBatch = {
 export type CardPayment = {
     status: 'succeeded' | 'processing' | 'requires_action';
     /**
-     * With requires_action: finish 3D Secure with Stripe.js, then confirm.
+     * With requires_action: finish 3D Secure with Stripe.js handleNextAction({ clientSecret }), then confirm.
      */
     clientSecret: string | null;
-    [key: string]: unknown | ('succeeded' | 'processing' | 'requires_action') | (string | null);
+    /**
+     * With requires_action: Stripe's hosted invoice page where the payer can complete 3D Secure without embedding Stripe.js. Null when charged without an invoice or no action is needed.
+     */
+    hostedUrl: string | null;
+    /**
+     * With requires_action: the Stripe publishable key to initialize Stripe.js with before calling handleNextAction({ clientSecret }). Null when no action is needed.
+     */
+    publishableKey: string | null;
+    [key: string]: unknown | ('succeeded' | 'processing' | 'requires_action') | (string | null) | (string | null) | (string | null);
 };
 
 export type PayoutBatchPreview = {
