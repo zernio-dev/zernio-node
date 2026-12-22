@@ -166570,6 +166570,10 @@ export type StartCreatorPortalConnectionData = {
          */
         welcome?: boolean;
         /**
+         * Your own OAuth app id for this platform. The app must have the analytics scope area enabled, because creator accounts connect read-only.
+         */
+        oauthAppId?: string;
+        /**
          * Set to false to pick Facebook Pages or Pinterest boards in your own UI instead of Zernio's hosted picker. Returns connectionId and redirects back with zernio_status=awaiting_selection and zernio_connection_id. Requires returnUrl, or hostedJoinPage: false on the campaign.
          */
         hostedSelection?: boolean;
@@ -166600,13 +166604,13 @@ export type StartCreatorPortalConnectionErrors = {
     /**
      * Payment required: the account is paused, or this action needs a payment that did not go through.
      *
-     * Error codes: `payment_required`, `platform_api_error`.
+     * Error codes: `byok_addon_required`, `payment_required`, `platform_api_error`.
      */
     402: _Error;
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `byok_addon_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -166642,7 +166646,7 @@ export type StartCreatorPortalConnectionErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `internal_error`, `temporarily_unavailable`.
+     * Error codes: `internal_error`, `oauth_apps_unavailable`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
