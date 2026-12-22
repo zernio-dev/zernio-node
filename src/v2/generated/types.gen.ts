@@ -35556,7 +35556,7 @@ export type FacebookPlatformOptions = {
      */
     firstComment?: string;
     /**
-     * Shows Facebook's AI label. Applied on feed videos, Reels and video Stories: photo and text posts publish with a warning and no label.
+     * Shows Facebook's AI label. Applied on feed posts, Reels and video Stories: photo Stories and photos sent to an albumId publish with a warning and no label.
      */
     isAiGenerated?: boolean;
     /**
@@ -40099,7 +40099,7 @@ export type FacebookPlatformOptionsOutput = {
      */
     firstComment?: string;
     /**
-     * Shows Facebook's AI label. Applied on feed videos, Reels and video Stories: photo and text posts publish with a warning and no label.
+     * Shows Facebook's AI label. Applied on feed posts, Reels and video Stories: photo Stories and photos sent to an albumId publish with a warning and no label.
      */
     isAiGenerated?: boolean;
     /**
@@ -41534,6 +41534,10 @@ export type PublishJob = {
         platform: string;
         until: string;
     }>;
+    /**
+     * On the answer to a retry only: what a retried platform leaves out, such as every video after the first on Facebook.
+     */
+    warnings?: Array<string>;
 };
 
 export type PostUnpublishJob = {

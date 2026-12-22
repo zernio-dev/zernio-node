@@ -15068,10 +15068,11 @@ export type FacebookPlatformData = {
      */
     firstComment?: string;
     /**
-     * When true, Facebook shows its AI-disclosure label on the video. Set it in platformSpecificData on the facebook entry, e.g. `{"contentType": "reel", "isAiGenerated": true}`.
+     * When true, Facebook shows its AI-disclosure label on the post. Set it in platformSpecificData on the facebook entry, e.g. `{"contentType": "reel", "isAiGenerated": true}`.
      *
      * - Forwarded as is_ai_generated on feed videos, Reels and video Stories.
-     * - Photo and text posts and photo Stories publish without the label, with a warning: Meta has no such parameter for them.
+     * - Text, photo and carousel posts are labeled by an edit right after publishing. If Meta refuses it, the post stays published without the label.
+     * - Photo Stories and photos added to an album (albumId) publish without the label, with a warning.
      *
      */
     isAiGenerated?: boolean;
@@ -22946,6 +22947,10 @@ export type PostRetryResponse = {
      * One entry per platform of the post, in `post.platforms[]` order.
      */
     platformResults?: Array<PostRetryPlatformResult>;
+    /**
+     * What a retried platform leaves out, such as every video after the first on Facebook. Absent when there is nothing to say.
+     */
+    warnings?: Array<(string)>;
     post?: Post;
 };
 
