@@ -391,7 +391,9 @@ export const queryGoogleAnalytics = <ThrowOnError extends boolean = false>(optio
  *
  * ### LinkedIn personal accounts
  *
- * Analytics are only available for posts published through Zernio. LinkedIn's API only returns metrics for posts authored by the authenticated user. Organization/company page analytics work for all posts.
+ * Posts published through Zernio are tracked automatically. LinkedIn restricts `r_member_social`, so personal profiles have no listing API and external posts are not discovered automatically.
+ *
+ * Import external personal posts individually via `POST /v1/posts/sync-external` with `url` or `postId`. LinkedIn only returns metrics for posts authored by the connected member; organization page analytics work for all posts.
  *
  * ### Facebook Page stories
  *
@@ -2776,7 +2778,9 @@ export const listExternalPosts = <ThrowOnError extends boolean = false>(options:
  *
  * ### LinkedIn personal profiles
  *
- * LinkedIn has no listing API for personal profiles, so a `url` is REQUIRED and imports that single post. Pass any LinkedIn post URL (`linkedin.com/posts/…`, `linkedin.com/feed/update/urn:li:activity:…`) or a `urn:li:share:…` / `urn:li:ugcPost:…` URN.
+ * LinkedIn restricts `r_member_social`, so personal profiles have no listing API. Calling without `url` or `postId` returns `200` with only stored posts (no external discovery). API v2 (`POST /v2/accounts/{accountId}/external-posts/syncs`) also returns `result.warning.code = "personal_account_not_supported"`.
+ *
+ * Pass a LinkedIn post link (`linkedin.com/posts/…`, `linkedin.com/feed/update/urn:li:activity:…`, `lnkd.in/…`) in `url`, or a `urn:li:share:…` / `urn:li:ugcPost:…` / `urn:li:activity:…` URN in `url` or `postId` to import that post. Posts published through Zernio are tracked automatically.
  *
  * It works for posts published outside Zernio and before the account was connected, at any age. The post must be authored by the connected member.
  *

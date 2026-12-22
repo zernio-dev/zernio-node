@@ -4208,6 +4208,13 @@ export type ExternalPostsSyncJob = {
             platformPostId: string | null;
             platformPostUrl: string | null;
         } | null;
+        /**
+         * Present when the platform cannot list external posts for this account (for example, a LinkedIn personal profile called without url or postId).
+         */
+        warning?: {
+            code: 'personal_account_not_supported';
+            message: string;
+        };
     } | null;
     errors: Array<{
         code: string;
@@ -36561,6 +36568,13 @@ export type FinishedExternalPostsSyncJob = {
             platformPostId: string | null;
             platformPostUrl: string | null;
         } | null;
+        /**
+         * Present when the platform cannot list external posts for this account (for example, a LinkedIn personal profile called without url or postId).
+         */
+        warning?: {
+            code: 'personal_account_not_supported';
+            message: string;
+        };
     } | null;
     errors: Array<{
         code: string;
