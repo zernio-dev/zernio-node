@@ -16918,6 +16918,10 @@ export type AdSetLiveStatus = {
     billingEvent: string | null;
     adSetId: string;
     /**
+     * Whether the platform warns that the ad set's bid may be too low to deliver reliably. OpenAI only for now. Null when the platform did not report it and on every other network.
+     */
+    bidTooLow: boolean | null;
+    /**
      * The status the platform reports now, or the one Zernio last stored when statusReadAt is null.
      */
     platformStatus: string | null;
@@ -16934,7 +16938,7 @@ export type AdSetLiveStatus = {
      */
     nativeSettings: {} | null;
     /**
-     * When Zernio read the status from the platform. Null when nothing could be read (no usable credentials, no live read on the network, or a failed platform call): every other field then holds the value Zernio last stored.
+     * When Zernio read the status from the platform. Null when nothing could be read (no usable credentials, no live read on the network, or a failed platform call): every other field then holds the value Zernio last stored, except nativeSettings and bidTooLow, which are null.
      */
     statusReadAt: string | null;
     /**
@@ -25075,6 +25079,20 @@ export type PhoneNumberClaim = {
         count: number;
         [key: string]: unknown | string | number;
     } | null);
+};
+
+export type SipTrunkCarrierCall = {
+    id: string;
+    direction: ('inbound' | 'outbound') | null;
+    from: string | null;
+    to: string | null;
+    startedAt: string | null;
+    answeredAt: string | null;
+    endedAt: string | null;
+    /**
+     * Why the call ended, in the carrier's own words. UNALLOCATED_NUMBER on an inbound call: your platform answered SIP 404, it does not know the number.
+     */
+    hangupCause: string | null;
 };
 
 export type StockWatch = {
@@ -132485,6 +132503,92 @@ export type GetSipTrunkResponses = {
 };
 
 export type GetSipTrunkResponse = GetSipTrunkResponses[keyof GetSipTrunkResponses];
+
+export type ListSipTrunkCarrierCallsData = {
+    body?: never;
+    path: {
+        sipTrunkId: string;
+    };
+    query?: {
+        /**
+         * Only calls to your numbers (inbound) or only calls your platform placed (outbound).
+         */
+        direction?: 'inbound' | 'outbound';
+    };
+    url: '/phone-numbers/sip-trunks/{sipTrunkId}/carrier-calls';
+};
+
+export type ListSipTrunkCarrierCallsErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `platform_api_error`, `sip_trunk_not_found`.
+     */
+    404: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type ListSipTrunkCarrierCallsError = ListSipTrunkCarrierCallsErrors[keyof ListSipTrunkCarrierCallsErrors];
+
+export type ListSipTrunkCarrierCallsResponses = {
+    /**
+     * Success
+     */
+    200: {
+        data: Array<SipTrunkCarrierCall>;
+    };
+};
+
+export type ListSipTrunkCarrierCallsResponse = ListSipTrunkCarrierCallsResponses[keyof ListSipTrunkCarrierCallsResponses];
 
 export type RotateSipTrunkCredentialsData = {
     body?: never;
