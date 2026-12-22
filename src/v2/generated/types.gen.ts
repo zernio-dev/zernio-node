@@ -31010,6 +31010,9 @@ export type CreatorCampaign = {
      * Whether Zernio sends operator emails for this campaign (daily review digest, budget exhausted, payout failures and automatic payout failures).
      */
     operatorEmails: boolean;
+    /**
+     * Your creator portal URL when hostedJoinPage is false. Transactional creator emails append ?token=<participantToken> to this URL.
+     */
     creatorPortalUrl: string | null;
     /**
      * Email notification toggles for this campaign.
@@ -74861,7 +74864,7 @@ export type GetAdPreviewsData = {
     body?: never;
     path: {
         /**
-         * The Zernio ad id or the Meta ad id.
+         * The Zernio ad id or the Meta ad id. A Google Performance Max ad is its asset group, so its Google id is the asset group id.
          */
         adId: string;
     };
@@ -74871,7 +74874,7 @@ export type GetAdPreviewsData = {
          */
         accountId?: string;
         /**
-         * Comma-separated Meta ad_format values, up to 10. Defaults to DESKTOP_FEED_STANDARD. Other platforms answer their own placements. A Reddit ad answers REDDIT_FEED_DESKTOP, REDDIT_FEED_MOBILE, REDDIT_CONVERSATION_DESKTOP and REDDIT_CONVERSATION_MOBILE (all four unless some are named). Reddit has no preview API, so its html is Zernio's approximate rendering of the live ad's post, and its url is Reddit's own preview link while the ad's preview_expiry is set in Reddit, else the post.
+         * Comma-separated Meta ad_format values, up to 10. Defaults to DESKTOP_FEED_STANDARD. Other platforms answer their own placements. A Google Performance Max ad answers UI_PREVIEW, and a Google video or Demand Gen ad that Google can preview answers YOUTUBE_LIVE_PREVIEW and YOUTUBE_TV_LIVE_PREVIEW. A Reddit ad answers REDDIT_FEED_DESKTOP, REDDIT_FEED_MOBILE, REDDIT_CONVERSATION_DESKTOP and REDDIT_CONVERSATION_MOBILE (all four unless some are named). Reddit has no preview API, so its html is Zernio's approximate rendering of the live ad's post, and its url is Reddit's own preview link while the ad's preview_expiry is set in Reddit, else the post.
          */
         formats?: string;
         /**
@@ -74976,10 +74979,17 @@ export type GetAdPreviewsResponses = {
         previews: Array<{
             format: string;
             /**
-             * An iframe snippet to embed.
+             * An iframe snippet to embed. Null for a Google ad, whose preview is only a link: open url instead.
              */
             html: string | null;
+            /**
+             * A page that shows the preview. A Google link opens in a browser and cannot be embedded, because Google refuses to load it in an iframe.
+             */
             url?: string;
+            /**
+             * When the url stops working, in ISO 8601 as Google writes it. Google ads only.
+             */
+            expiresAt?: string;
         }>;
     };
 };
@@ -159849,6 +159859,9 @@ export type CreateCreatorCampaignData = {
         sampleContentDueDays?: number;
         creatorReturnOrigins?: Array<string>;
         hostedJoinPage?: boolean;
+        /**
+         * Your creator portal URL when hostedJoinPage is false (must match creatorReturnOrigins). Transactional creator emails link to creatorPortalUrl with ?token=<participantToken> so your portal can pass {token} to the creator-portal endpoints.
+         */
         creatorPortalUrl?: string | null;
         /**
          * Custom utm_source for creator commission tracking links (letters, digits, dots, underscores, hyphens; stored lowercase). Null defaults to zernio.
@@ -160143,6 +160156,9 @@ export type UpdateCreatorCampaignData = {
         sampleContentDueDays?: number;
         creatorReturnOrigins?: Array<string>;
         hostedJoinPage?: boolean;
+        /**
+         * Your creator portal URL when hostedJoinPage is false (must match creatorReturnOrigins). Transactional creator emails link to creatorPortalUrl with ?token=<participantToken> so your portal can pass {token} to the creator-portal endpoints.
+         */
         creatorPortalUrl?: string | null;
         /**
          * Custom utm_source for creator commission tracking links (letters, digits, dots, underscores, hyphens; stored lowercase). Null defaults to zernio.
