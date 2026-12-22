@@ -31815,13 +31815,13 @@ export type Payee = {
     payeeRef: string;
     country: string;
     /**
-     * restricted also covers an account Stripe rejected or holds for review.
+     * restricted also covers an account Stripe rejected or holds for review. superseded is an archived payee whose Stripe account was replaced by a new one.
      */
-    onboardingStatus: 'pending' | 'complete' | 'restricted';
+    onboardingStatus: 'pending' | 'complete' | 'restricted' | 'superseded';
     detailsSubmitted: boolean;
     payoutsEnabled: boolean;
     createdAt: string;
-    [key: string]: unknown | string | ('creator' | 'vendor') | ('pending' | 'complete' | 'restricted') | boolean;
+    [key: string]: unknown | string | ('creator' | 'vendor') | ('pending' | 'complete' | 'restricted' | 'superseded') | boolean;
 };
 
 export type PayeeOnboardingLink = {
