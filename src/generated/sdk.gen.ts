@@ -1051,11 +1051,13 @@ export const getAutoRecharge = <ThrowOnError extends boolean = false>(options?: 
  * Update auto top-up settings
  * Changes the auto top-up rule. Omitted fields keep their value.
  *
- * An auto top-up declined for insufficient funds or card velocity is retried once, 3 days later (`retryCount` 1, `nextRetryAt` set). Any other decline is not retried.
+ * Soft declines (insufficient funds, velocity limits, `do_not_honor`, generic declines, transient issuer errors) retry with escalating backoff after 1 hour, 6 hours, and 24 hours (`retryCount` incremented, `nextRetryAt` set).
+ *
+ * The first failure emails a warning and every failed attempt emits `balance.auto_recharge.failed` (`disabled: false` while retries remain) so you can act before shutoff. Hard declines (fraud, lost or stolen, expired, Radar blocks), 3D Secure challenges, and missing cards are not retried off-session.
  *
  * A failure that is not the card's (an outage) is tried again an hour later and never counts toward `retryCount`.
  *
- * When the last try fails, auto top-up switches off (`disabledReason: payment_failed`) until the card is updated, and the billing owner gets one email. Adding funds yourself resets the retry.
+ * When the last try fails (or on a non-retryable failure), auto top-up switches off (`disabledReason: payment_failed`) until the card is updated, emits `balance.auto_recharge.failed` with `disabled: true`, and emails the billing owner. Adding funds yourself resets an active retry streak.
  *
  * A bank asking for 3D Secure counts as a decline that is not retried: the charge happens while you are away, so the email asks you to update the card in Billing.
  *

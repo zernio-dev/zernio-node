@@ -356,6 +356,7 @@ export const operations = {
   createManagedAdReviewRecheck: { method: 'POST', path: '/ads/managed-reviews/{adId}/rechecks', idempotencyRequired: true, job: true },
   createManagedAdReviewDispute: { method: 'POST', path: '/ads/managed-reviews/{adId}/disputes' },
   createManagedAdAccountPageCheck: { method: 'POST', path: '/ads/managed-accounts/{managedAdAccountId}/page/checks' },
+  refreshManagedAdAccountPageInstagram: { method: 'POST', path: '/ads/managed-accounts/{managedAdAccountId}/page/instagram-refreshes' },
   createManagedAdAccountPagePortfolio: { method: 'POST', path: '/ads/managed-accounts/{managedAdAccountId}/page/portfolios', idempotencyRequired: true },
   createManagedAdAccountMerchantCenterCheck: { method: 'POST', path: '/ads/managed-accounts/{managedAdAccountId}/merchant-center/checks' },
   createManagedAdAccountConversionLink: { method: 'POST', path: '/ads/managed-accounts/{managedAdAccountId}/conversion-links' },
