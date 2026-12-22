@@ -181658,6 +181658,9 @@ export type CreateForwardingRuleData = {
         agentEventName?: string;
         apiSecret?: string;
     };
+    headers?: {
+        'idempotency-key'?: string;
+    };
     path?: never;
     query?: never;
     url: '/tracking/forwarding-rules';
@@ -181697,7 +181700,7 @@ export type CreateForwardingRuleErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -181709,7 +181712,7 @@ export type CreateForwardingRuleErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `feature_not_available`, `platform_api_error`.
+     * Error codes: `feature_not_available`, `idempotency_key_reused`, `platform_api_error`.
      */
     422: _Error;
     /**
@@ -185298,9 +185301,6 @@ export type CreateTrackingDestinationData = {
         };
     };
     headers?: {
-        /**
-         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
-         */
         'idempotency-key'?: string;
     };
     path?: never;
