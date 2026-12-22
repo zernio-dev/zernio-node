@@ -3750,6 +3750,10 @@ export type AccountHealth = {
      * v1 `tokenStatus.needsRefresh`: the token expires within the platform's warning window (4 hours unless the platform sets its own), or already expired. False when the token does not expire or has no stored expiry.
      */
     tokenNeedsRefresh: boolean;
+    /**
+     * Whether Zernio renews the account's token on its own. supported: Zernio renews it before tokenExpiresAt or, for tokens renewed when used, when it is next used, so no reconnect is needed ahead of tokenExpiresAt. On platforms renewed before expiry (such as LinkedIn, Instagram, Threads and Pinterest), a past tokenExpiresAt means the renewal did not happen and needsReconnect is true. failing: the latest renewals failed and Zernio keeps retrying; needsReconnect turns true if it gives up. not_needed: the token does not expire, so tokenExpiresAt, when set, can be ignored, or the account uses its parent account's token. not_supported: Zernio cannot renew it (on LinkedIn, no refresh token is stored), so the account must be reconnected before tokenExpiresAt when that is set. needsReconnect still wins over this field. tokenExpiresIn `Auto-refreshes` names the platform's policy, while this field reads the account, so it can be failing or not_supported there.
+     */
+    tokenRefresh: 'supported' | 'failing' | 'not_needed' | 'not_supported';
     issues: Array<string>;
     messagingRestriction: {
         code: number | null;
