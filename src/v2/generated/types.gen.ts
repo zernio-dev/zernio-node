@@ -28139,6 +28139,10 @@ export type Call = {
      */
     conversationId: string | null;
     /**
+     * Inbound phone calls forwarded to your number: the number the caller dialed first, as the forwarding carrier sent it, so it can lack the country code. Null when the call was not forwarded or the carrier did not send it.
+     */
+    forwardedFrom: string | null;
+    /**
      * Where the call was routed (tel:, sip: or wss:), as it was when it was routed.
      */
     forwardTo: string | null;
@@ -28248,7 +28252,7 @@ export type Call = {
     } | null;
     createdAt: string;
     updatedAt: string;
-    [key: string]: unknown | string | ('pstn' | 'whatsapp') | ('inbound' | 'outbound') | ('ringing' | 'answered' | 'ended' | 'failed') | (string | null) | (string | null) | (string | null) | (string | null) | true | (string | null) | (string | null) | (string | null) | (boolean | null) | boolean | (boolean | null) | ('business' | 'caller') | (boolean | null) | (boolean | null) | ('auto' | 'en' | 'es') | (string | null) | (string | null) | (string | null) | (string | null) | (number | null) | (('hangup' | 'no_answer' | 'rejected' | 'meta_rejected' | 'error') | null) | (string | null) | (string | null) | (Array<{
+    [key: string]: unknown | string | ('pstn' | 'whatsapp') | ('inbound' | 'outbound') | ('ringing' | 'answered' | 'ended' | 'failed') | (string | null) | (string | null) | (string | null) | (string | null) | true | (string | null) | (string | null) | (string | null) | (string | null) | (boolean | null) | boolean | (boolean | null) | ('business' | 'caller') | (boolean | null) | (boolean | null) | ('auto' | 'en' | 'es') | (string | null) | (string | null) | (string | null) | (string | null) | (number | null) | (('hangup' | 'no_answer' | 'rejected' | 'meta_rejected' | 'error') | null) | (string | null) | (string | null) | (Array<{
         code?: number | null;
         message?: string | null;
         [key: string]: unknown | (number | null) | (string | null) | undefined;
