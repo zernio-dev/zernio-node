@@ -1756,10 +1756,10 @@ export type _Error = {
             stage?: 'media' | 'campaign' | 'adset' | 'creative' | 'ad' | 'activation' | 'other';
             adAccountId?: string;
             /**
-             * Every object the failed create made on Meta and what the cleanup did with it.
+             * Every object the failed create made on Meta and what the cleanup did with it. A catalog, product, product_feed or product_set is one that Meta created and Zernio could not read back.
              */
             createdObjects?: Array<{
-                type: 'campaign' | 'adset' | 'creative' | 'ad' | 'video' | 'image';
+                type: 'campaign' | 'adset' | 'creative' | 'ad' | 'video' | 'image' | 'catalog' | 'product' | 'product_feed' | 'product_set';
                 id: string;
                 /**
                  * left_behind: Zernio could not delete it, so it is still on Meta. kept: not deleted, either an image hash (shared with every upload of the same file) or an object Meta wrote despite answering with an error, which Zernio read back and reused.
@@ -1774,7 +1774,7 @@ export type _Error = {
                 parentId: string;
             };
             [key: string]: unknown | ('media' | 'campaign' | 'adset' | 'creative' | 'ad' | 'activation' | 'other') | string | Array<{
-                type: 'campaign' | 'adset' | 'creative' | 'ad' | 'video' | 'image';
+                type: 'campaign' | 'adset' | 'creative' | 'ad' | 'video' | 'image' | 'catalog' | 'product' | 'product_feed' | 'product_set';
                 id: string;
                 /**
                  * left_behind: Zernio could not delete it, so it is still on Meta. kept: not deleted, either an image hash (shared with every upload of the same file) or an object Meta wrote despite answering with an error, which Zernio read back and reused.
@@ -101584,7 +101584,7 @@ export type CreateAdChangeDiscardsResponses = {
         data: Array<{
             id: string;
             /**
-             * discarded: deleted without being sent. not_staged: the change is no longer staged (confirmed, failed, expired, rejected or being confirmed), so it was left as it is. not_found: no change of yours has this id.
+             * discarded: deleted without being sent. not_staged: the change is no longer staged (confirmed, failed, expired, rejected or being confirmed), so it was left as it is. A failed change already ended and waits for nothing: to try it again, restage it. not_found: no change of yours has this id.
              */
             outcome: 'discarded' | 'not_staged' | 'not_found';
         }>;
