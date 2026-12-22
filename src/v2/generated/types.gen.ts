@@ -6942,6 +6942,10 @@ export type AdAccountAdRequest = {
          * Who the ad group reaches: all (the default), new (people who never downloaded the campaign's app) or returning (people who already did).
          */
         customerType?: 'all' | 'new' | 'returning';
+        /**
+         * A custom product page of the campaign's app (its id in App Store Connect): the ad opens it instead of the default App Store page. The page must be visible. Refused in a new campaign with targetCostPerInstall. Required with adSetId, which adds this ad to an existing ad group. Leave it out to show the default product page.
+         */
+        productPageId?: string;
     } | {};
     dsaBeneficiary?: string;
     dsaPayor?: string;
@@ -38035,7 +38039,7 @@ export type FinishedPostBulkUploadJob = {
             messages?: Array<string>;
         }>;
         /**
-         * What the CSV holds that did not stop the import: unknown columns, columns not added to the caption, rows whose Facebook post publishes only the first of its videos, more than 500 rows.
+         * What the CSV holds that did not stop the import: unknown columns, columns not added to the caption, rows whose Facebook post publishes only its first video or Story item, more than 500 rows.
          */
         warnings?: Array<string>;
         /**
@@ -41774,7 +41778,7 @@ export type PostBulkUploadJob = {
             messages?: Array<string>;
         }>;
         /**
-         * What the CSV holds that did not stop the import: unknown columns, columns not added to the caption, rows whose Facebook post publishes only the first of its videos, more than 500 rows.
+         * What the CSV holds that did not stop the import: unknown columns, columns not added to the caption, rows whose Facebook post publishes only its first video or Story item, more than 500 rows.
          */
         warnings?: Array<string>;
         /**

@@ -4987,6 +4987,10 @@ export type AppleAdsPlatformData = {
      */
     customerType?: 'all' | 'new' | 'returning';
     /**
+     * A custom product page of the campaign's app, by its App Store Connect id: the ad opens it instead of the default App Store page. The page must be visible. Refused in a new campaign with `targetCostPerInstall`. Required with `adSetId`, which adds this ad to an existing ad group.
+     */
+    productPageId?: string;
+    /**
      * The new campaign's Sapin Law answer: `true` when the advertiser is a French business, `false` when not, unanswered when omitted. Apple may limit or pause delivery in France while it is unanswered, and takes it only at creation (change it later in Apple Ads).
      */
     frenchBusiness?: boolean;
@@ -7212,7 +7216,7 @@ export type BulkUploadResult = {
         errors?: Array<(string)>;
     }>;
     /**
-     * Top-level advisory warnings, e.g. `rows_exceed_advisory_limit:500`, `unknown_columns:<a,b,c>`, `facebook_first_video_only:<rows>` (comma-separated unrecognized CSV column names), or `not_added_to_caption:<columns>` (the `hashtags` and/or `mentions` column is filled: stored on the post, not added to the caption). Empty when none.
+     * Top-level advisory warnings, e.g. `rows_exceed_advisory_limit:500`, `unknown_columns:<a,b,c>` (comma-separated unrecognized CSV column names), `facebook_first_video_only:<rows>` or `facebook_story_first_item_only:<rows>` (row numbers whose Facebook post publishes only its first video or Story item), or `not_added_to_caption:<columns>` (the `hashtags` and/or `mentions` column is filled: stored on the post, not added to the caption). Empty when none.
      */
     warnings?: Array<(string)>;
     /**
@@ -100493,7 +100497,9 @@ export type CreateStandaloneAdData = {
          *
          * To build N full ads sharing one ad set, create the first ad via the normal shape, then attach the rest one call each.
          *
-         * **Platforms.** Supported on Meta (facebook, instagram), Google Ads, TikTok, LinkedIn and Reddit Ads.
+         * **Platforms.** Supported on Meta (facebook, instagram), Google Ads, TikTok, LinkedIn, Reddit Ads and Apple Ads.
+         *
+         * - Apple Ads: `adSetId` is the ad group ID, and the ad opens a custom product page, so `platformSpecificData.productPageId` is required and every other field of the ad group or its campaign returns 400. The ad group then stops showing the app's default product page.
          *
          * - TikTok: `adSetId` is the ad group ID; the new ad inherits the ad group's bid, budget and targeting. For an ad group of an Upgraded Smart+ campaign, also send `smartPlus: true` (see `smartPlus`).
          * - LinkedIn: `adSetId` is the LinkedIn Campaign ID (numeric). We attach a new Creative to that Campaign, so its `platformSpecificData` bidding, targeting, budget and schedule are inherited (passing those fields returns 400).
