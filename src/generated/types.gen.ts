@@ -75932,7 +75932,8 @@ export type PurchasePhoneNumberData = {
          */
         profileId: string;
         /**
-         * ISO 3166-1 alpha-2 country for the number (default US). International numbers require usage-based billing. Tier 3/4 countries return 202 { status: "kyc_required", kycUrl }. The customer must complete KYC at that URL before the number is ordered. See GET /v1/phone-numbers/countries.
+         * ISO 3166-1 alpha-2 country for the number (default US). International numbers require usage-based billing. Tier 3/4 countries return 202 { status: "kyc_required", kycUrl }. See GET /v1/phone-numbers/countries.
+         * The number is ordered once KYC is submitted: send it with POST /v1/phone-numbers/kyc, or give your customer a hosted form link from POST /v1/phone-numbers/kyc/share.
          *
          */
         country?: string;
@@ -76038,6 +76039,11 @@ export type PurchasePhoneNumberResponse = (({
      * Echo of the purchaseIntentId you sent. Pass it to the KYC submission (or the KYC share link) so the resulting numbers and their whatsapp.number.* webhooks carry it.
      */
     purchaseIntentId?: string;
+    /**
+     * Relative API path of the KYC form spec, for your server: it needs your API key and returns JSON. Never send it to your customer.
+     *
+     * For a link they can open, call POST /v1/phone-numbers/kyc/share. Types marked `fulfilment: request` in GET /v1/phone-numbers/countries have no hosted link.
+     */
     kycUrl?: string;
 });
 
@@ -76543,7 +76549,8 @@ export type PurchaseWhatsAppPhoneNumberData = {
          */
         profileId: string;
         /**
-         * ISO 3166-1 alpha-2 country for the number (default US). International numbers require usage-based billing. Tier 3/4 countries return 202 { status: "kyc_required", kycUrl }. The customer must complete KYC at that URL before the number is ordered. See GET /v1/whatsapp/phone-numbers/countries.
+         * ISO 3166-1 alpha-2 country for the number (default US). International numbers require usage-based billing. Tier 3/4 countries return 202 { status: "kyc_required", kycUrl }. See GET /v1/whatsapp/phone-numbers/countries.
+         * The number is ordered once KYC is submitted: send it with POST /v1/phone-numbers/kyc, or give your customer a hosted form link from POST /v1/phone-numbers/kyc/share.
          *
          */
         country?: string;
@@ -76594,6 +76601,11 @@ export type PurchaseWhatsAppPhoneNumberResponse = (({
      * Echo of the purchaseIntentId you sent. Pass it to the KYC submission (or the KYC share link) so the resulting numbers and their whatsapp.number.* webhooks carry it.
      */
     purchaseIntentId?: string;
+    /**
+     * Relative API path of the KYC form spec, for your server: it needs your API key and returns JSON. Never send it to your customer.
+     *
+     * For a link they can open, call POST /v1/phone-numbers/kyc/share. Types marked `fulfilment: request` in GET /v1/phone-numbers/countries have no hosted link.
+     */
     kycUrl?: string;
 });
 
