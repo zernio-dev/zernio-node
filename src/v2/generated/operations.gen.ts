@@ -195,6 +195,7 @@ export const operations = {
   updatePageImages: { method: 'PATCH', path: '/accounts/{accountId}/page-images' },
   listCollaborationInvites: { method: 'GET', path: '/accounts/{accountId}/collaboration-invites', cursor: 'query' },
   createCollaborationInviteResponse: { method: 'POST', path: '/accounts/{accountId}/collaboration-invites/{mediaId}/responses' },
+  listCollaborativeMedia: { method: 'GET', path: '/accounts/{accountId}/collaborative-media', cursor: 'query' },
   createLocationSearch: { method: 'POST', path: '/accounts/{accountId}/location-searches' },
   listBusinessPartners: { method: 'GET', path: '/accounts/{accountId}/business-partners' },
   createBusinessPartner: { method: 'POST', path: '/accounts/{accountId}/business-partners' },

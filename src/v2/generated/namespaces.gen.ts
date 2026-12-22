@@ -258,6 +258,8 @@ export function createNamespaces(transport: Transport<OperationId>) {
       listCollaborationInvites: (options: OperationInput<T.ListCollaborationInvitesData>) => transport.send<T.ListCollaborationInvitesResponse>('listCollaborationInvites', options),
       listCollaborationInvitesAll: (options: OperationInput<T.ListCollaborationInvitesData>) => transport.paginate<T.ListCollaborationInvitesResponse>('listCollaborationInvites', options),
       createCollaborationInviteResponse: (options: OperationInput<T.CreateCollaborationInviteResponseData>) => transport.send<T.CreateCollaborationInviteResponseResponse>('createCollaborationInviteResponse', options),
+      listCollaborativeMedia: (options: OperationInput<T.ListCollaborativeMediaData>) => transport.send<T.ListCollaborativeMediaResponse>('listCollaborativeMedia', options),
+      listCollaborativeMediaAll: (options: OperationInput<T.ListCollaborativeMediaData>) => transport.paginate<T.ListCollaborativeMediaResponse>('listCollaborativeMedia', options),
       createLocationSearch: (options: OperationInput<T.CreateLocationSearchData>) => transport.send<T.CreateLocationSearchResponse>('createLocationSearch', options),
       listBusinessPartners: (options: OperationInput<T.ListBusinessPartnersData>) => transport.send<T.ListBusinessPartnersResponse>('listBusinessPartners', options),
       createBusinessPartner: (options: OperationInput<T.CreateBusinessPartnerData>) => transport.send<T.CreateBusinessPartnerResponse>('createBusinessPartner', options),

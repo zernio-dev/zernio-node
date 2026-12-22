@@ -6007,6 +6007,41 @@ export type InstagramCollaborationInviteResponse = {
     action: 'accept' | 'decline';
 };
 
+export type InstagramCollaborativeMedia = {
+    id: string;
+    /**
+     * The username of the account that owns the post.
+     */
+    username: string | null;
+    caption: string | null;
+    /**
+     * IMAGE, VIDEO or CAROUSEL_ALBUM.
+     */
+    mediaType: string | null;
+    /**
+     * FEED or REELS.
+     */
+    mediaProductType: string | null;
+    /**
+     * Null when Meta withholds it, for example a Reel with licensed audio or whose owner turned off downloads.
+     */
+    mediaUrl: string | null;
+    thumbnailUrl: string | null;
+    permalink: string | null;
+    /**
+     * ISO 8601 publication time.
+     */
+    timestamp: string | null;
+    /**
+     * Null when the owner hides it.
+     */
+    likeCount: number | null;
+    /**
+     * Null when the owner hides it.
+     */
+    commentsCount: number | null;
+};
+
 export type GoogleLocationSearch = {
     googleLocations: Array<{
         name: string;
@@ -66087,6 +66122,112 @@ export type CreateCollaborationInviteResponseResponses = {
 };
 
 export type CreateCollaborationInviteResponseResponse = CreateCollaborationInviteResponseResponses[keyof CreateCollaborationInviteResponseResponses];
+
+export type ListCollaborativeMediaData = {
+    body?: never;
+    path: {
+        /**
+         * An Instagram account connected with Facebook Login.
+         */
+        accountId: string;
+    };
+    query?: {
+        /**
+         * Posts per page, 1 to 50. Defaults to 25.
+         */
+        limit?: number;
+        /**
+         * pagination.nextCursor of the previous page, sent with the same query.
+         */
+        cursor?: string;
+    };
+    url: '/accounts/{accountId}/collaborative-media';
+};
+
+export type ListCollaborativeMediaErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `instagram_business_account_unresolved`, `instagram_collaborative_media_requires_facebook_login`, `invalid_field_value`, `platform_api_error`, `platform_not_supported`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `account_not_found`, `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `ads_connection_required`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type ListCollaborativeMediaError = ListCollaborativeMediaErrors[keyof ListCollaborativeMediaErrors];
+
+export type ListCollaborativeMediaResponses = {
+    /**
+     * Success
+     */
+    200: {
+        data: Array<InstagramCollaborativeMedia>;
+        pagination: {
+            /**
+             * Send it as cursor, with the same query, to read the next page; null on the last page. To go back, send again a cursor received earlier: it reads from that point. Cursors do not expire, except where the list says so (changedSince) and where a list relays a platform cursor the platform expires.
+             */
+            nextCursor: string | null;
+            hasMore: boolean;
+        };
+    };
+};
+
+export type ListCollaborativeMediaResponse = ListCollaborativeMediaResponses[keyof ListCollaborativeMediaResponses];
 
 export type CreateLocationSearchData = {
     body: {
