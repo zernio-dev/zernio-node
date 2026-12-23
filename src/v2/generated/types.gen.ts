@@ -36737,7 +36737,7 @@ export type InstagramPlatformOptions = {
      */
     thumbnailUrl?: string;
     /**
-     * Labels the post as containing AI-generated media. Not for AI-written captions.
+     * Labels the post as containing AI-generated media. Not for AI-written captions. One label covers the whole carousel, not single slides. The API cannot add or remove it after publishing.
      */
     isAiGenerated?: boolean;
     /**
@@ -41179,7 +41179,7 @@ export type InstagramPlatformOptionsOutput = {
      */
     thumbnailUrl?: string;
     /**
-     * Labels the post as containing AI-generated media. Not for AI-written captions.
+     * Labels the post as containing AI-generated media. Not for AI-written captions. One label covers the whole carousel, not single slides. The API cannot add or remove it after publishing.
      */
     isAiGenerated?: boolean;
     /**

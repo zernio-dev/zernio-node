@@ -18834,7 +18834,7 @@ export type InstagramPlatformData = {
      */
     reelCover?: string;
     /**
-     * When true, the post is labeled by Instagram as containing AI-generated media. Per Meta, this self-disclosure label is for AI-generated media, not AI-written captions. Applies to feed posts, Reels, Stories, and carousels.
+     * When true, the post is labeled by Instagram as containing AI-generated media. Per Meta, this self-disclosure label is for AI-generated media, not AI-written captions. Applies to feed posts, Reels, Stories, and carousels. One label covers the whole carousel, not single slides. The API cannot add or remove it after publishing.
      */
     isAiGenerated?: boolean;
     /**
