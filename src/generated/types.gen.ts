@@ -20684,7 +20684,7 @@ export type MetaInstagramIdentityRef = {
 /**
  * A Meta Lead Gen form as Graph returns it, in Meta's own snake_case. Read through GET /v1/ads/lead-forms/{formId}.
  *
- * Every setting POST /v1/ads/lead-forms writes is present here, so you can diff a form against what was created and detect drift from edits made in Meta's form builder.
+ * You can diff a form against what was created and detect drift from edits made in Meta's form builder. Meta does not return two create settings: SMS phone verification and the work email requirement.
  *
  * A compound field is omitted entirely when the form has no value for it, and `fields` narrows the selection.
  *
@@ -20708,6 +20708,19 @@ export type MetaLeadForm = {
      * Leads Meta has aged out of the retention window.
      */
     expired_leads_count?: number;
+    /**
+     * Only when `fields` asks for it by this name. The default answer has it inside `legal_content`.
+     */
+    privacy_policy?: {
+        url?: string;
+        link_text?: string;
+    };
+    /**
+     * Only when `fields` asks for it by this name. The default answer has it inside `legal_content`.
+     */
+    custom_disclaimer?: {
+        [key: string]: unknown;
+    };
     privacy_policy_url?: string;
     follow_up_action_url?: string;
     follow_up_action_text?: string;
@@ -20735,7 +20748,7 @@ export type MetaLeadForm = {
             link_text?: string;
         };
         /**
-         * Set in Meta form builder only; there is no create parameter for it.
+         * The disclaimer set on create with `platformSpecificData.customDisclaimer`, or in the Meta form builder.
          */
         custom_disclaimer?: {
             [key: string]: unknown;
@@ -102396,10 +102409,11 @@ export type GetLeadFormData = {
          */
         accountId: string;
         /**
-         * Meta only. A Graph field selection passed through verbatim to GET /{form-id}, replacing the default projection, so fields Meta adds later are reachable without an API change.
+         * Meta only. A Graph field selection for GET /{form-id}, replacing the default projection, so fields Meta adds later are reachable without an API change.
          *
          * - Field names, commas and {} expansion only. Anything else (Graph field modifiers such as .limit(), or characters that could open another query parameter) is a 400.
-         * - Unknown field names are rejected by Meta as a 400.
+         * - `privacy_policy` and `custom_disclaimer` work as you named them on create: they are read from `legal_content` and returned under that name, unless `fields` also names `legal_content`.
+         * - A name Meta cannot read is a 400 `invalid_field_value` on `fields`, saying what to use instead when there is a known name. `is_phone_sms_verify_enabled` and `should_enforce_work_email` can be set on create but never read.
          * - Ownership of the form is verified before the selection runs, so this cannot reach any Page but the one accountId manages.
          *
          */

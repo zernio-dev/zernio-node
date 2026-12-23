@@ -77092,7 +77092,7 @@ export type GetLeadFormData = {
          */
         pageId?: string;
         /**
-         * Meta only: the Graph fields to read instead of the default set.
+         * Meta only: the Graph fields to read instead of the default set. privacy_policy and custom_disclaimer are also accepted and read from legal_content.
          */
         fields?: string;
     };
