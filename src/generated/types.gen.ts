@@ -14529,7 +14529,7 @@ export type ErrorResponse = {
          */
         quotaScope?: 'DEVELOPER' | 'ACCOUNT';
         /**
-         * Zernio Google Ads burst-limit 429 only (never set alongside `quotaExhausted`). `account` is the limit of 15 requests per minute per connected Google Ads account; `user` is the ceiling of 120 requests per minute per Zernio user across all their Google Ads accounts. Both clear within a minute.
+         * Zernio Google Ads burst-limit 429 only (never with `quotaExhausted`). `account` is 15 req/min per Google Ads account; `user` is 120 req/min per user (or 15 per active ad account by Zernio when higher). Clears within a minute.
          */
         budgetScope?: 'account' | 'user';
         [key: string]: unknown | string | boolean;
@@ -14561,7 +14561,7 @@ export type stage = 'media' | 'campaign' | 'adset' | 'creative' | 'ad' | 'activa
 export type quotaScope = 'DEVELOPER' | 'ACCOUNT';
 
 /**
- * Zernio Google Ads burst-limit 429 only (never set alongside `quotaExhausted`). `account` is the limit of 15 requests per minute per connected Google Ads account; `user` is the ceiling of 120 requests per minute per Zernio user across all their Google Ads accounts. Both clear within a minute.
+ * Zernio Google Ads burst-limit 429 only (never with `quotaExhausted`). `account` is 15 req/min per Google Ads account; `user` is 120 req/min per user (or 15 per active ad account by Zernio when higher). Clears within a minute.
  */
 export type budgetScope = 'account' | 'user';
 
