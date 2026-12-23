@@ -27440,6 +27440,10 @@ export type ImessageSender = {
     senderVerified: boolean;
     callForwardingAvailable: boolean;
     callForwardingNumber: string | null;
+    /**
+     * What a contact sees as soon as their message arrives: off (nothing), read, or typing, which also marks the conversation read.
+     */
+    autoPresence: 'off' | 'read' | 'typing';
     createdAt: string | null;
 };
 
@@ -27468,6 +27472,10 @@ export type ImessageSenderDetail = {
     senderVerified: boolean;
     callForwardingAvailable: boolean;
     callForwardingNumber: string | null;
+    /**
+     * What a contact sees as soon as their message arrives: off (nothing), read, or typing, which also marks the conversation read.
+     */
+    autoPresence: 'off' | 'read' | 'typing';
     createdAt: string | null;
     /**
      * Provider health of the sender, null when the provider cannot be asked.
@@ -86747,6 +86755,10 @@ export type ListManagedAdReviewsData = {
          */
         cursor?: string;
         /**
+         * Only the review for this ad (adId).
+         */
+        adId?: string;
+        /**
          * Only reviews for this account (matches managedAdAccountId or the connected ads accountId).
          */
         accountId?: string;
@@ -144520,6 +144532,10 @@ export type UpdateImessageSenderData = {
             photoUrl?: string;
         };
         callForwardingNumber?: string | null;
+        /**
+         * What a contact sees as soon as their message arrives: off (nothing), read, or typing, which also marks the conversation read.
+         */
+        autoPresence?: 'off' | 'read' | 'typing';
     };
     path: {
         senderId: string;
