@@ -72434,9 +72434,13 @@ export type CreateManagedBusinessData = {
         acceptFee: true;
         profileId?: string;
         /**
-         * The `documentKey` of the tax certificate uploaded through `createManagedAdsDocumentUpload`. Required of a US business (`entityType: business`, `country: US`): its IRS EIN letter (CP 575 or 147C). Optional elsewhere.
+         * Optional `documentKey` of a tax certificate uploaded through `createManagedAdsDocumentUpload` (such as a US business's IRS EIN letter, CP 575 or 147C). Not required at submission; requested only when the network asks for documents.
          */
         taxCertificateKey?: string;
+        /**
+         * UK only: the Companies House company number (8 digits, or 2 letters and 6 digits), used to look up the company at Companies House.
+         */
+        companyNumber?: string;
         /**
          * Automatically open a replacement Meta or Google account for non-enforcement closures (closed for inactivity, billing never activated, or broken provisioning), carrying over caps, strikes, review state, tracking and paused campaigns. Enforcement and unknown suspensions always go to appeal/staff. Defaults to true when applyingFor is client, false otherwise.
          */
