@@ -113673,6 +113673,10 @@ export type QuerySearchConsoleData = {
          * The pagination.nextCursor of the previous page, unchanged.
          */
         cursor?: string;
+        /**
+         * overall (the default) holds all results, generative AI features included. generativeAi holds those features only, from May 18, 2026, with type web, webMultimodal or discover; its rows have no position.
+         */
+        scope?: 'overall' | 'generativeAi';
     };
     path?: never;
     query?: never;
