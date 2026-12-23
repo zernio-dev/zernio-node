@@ -17029,6 +17029,10 @@ export const listAdRuleTemplates = <ThrowOnError extends boolean = false>(option
  *
  * A rule with an hourly condition is saved only on an ad account that has them: on any other, creating or editing it returns 400. `hourlyWindows` says which case applies.
  *
+ * `hourlyWindows` can be true before the first hour is synced. The sync starts within about 15 minutes after the rule is saved. Until an hour has settled, the hourly conditions read as unknown and never match.
+ *
+ * The number of ad accounts with hourly windows is limited, per workspace and in total. An ad account that is not synced yet can be refused.
+ *
  */
 export const getAdRuleHourlyWindows = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<GetAdRuleHourlyWindowsData, ThrowOnError>) => {
     return (options?.client ?? client).get<GetAdRuleHourlyWindowsResponse, GetAdRuleHourlyWindowsError, ThrowOnError>({
