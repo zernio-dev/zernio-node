@@ -11259,6 +11259,10 @@ export type ManagedAdBudget = {
          */
         status: string;
         /**
+         * Automatic replacement progress for this account, when one was started.
+         */
+        replacementStatus?: ('opening' | 'migrating' | 'cloning' | 'live' | 'blocked' | 'failed') | null;
+        /**
          * Why the account is not delivering, with the sentence to show. Null while it may deliver.
          */
         pause: {

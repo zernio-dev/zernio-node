@@ -19992,6 +19992,10 @@ export type ManagedAdsEnrollment = {
      */
     applyingFor?: ('own' | 'client') | null;
     /**
+     * Whether a Meta or Google account closed for inactivity should be replaced automatically.
+     */
+    replaceOnSuspension: boolean;
+    /**
      * With `applyingFor: client`: how the applicant works with that client.
      */
     clientNote?: (string) | null;
@@ -98395,6 +98399,10 @@ export type UpdateManagedAdsEnrollmentData = {
          * The `documentKey` of an uploaded sector licence or network certification for regulated verticals (pharma, online gambling, financial products, political ads). Await Zernio staff approval before launching ads.
          */
         sectorLicenceDocumentKey?: string;
+        /**
+         * Whether a Meta or Google account closed for inactivity should be replaced automatically.
+         */
+        replaceOnSuspension?: boolean;
     };
 };
 
@@ -99041,6 +99049,10 @@ export type GetAdBudgetResponse = ({
     currency: string;
     platformAdAccountId: (string) | null;
     status: ManagedAdAccountStatus;
+    /**
+     * Progress of an automatic replacement for this account, when one was started.
+     */
+    replacementStatus?: ('opening' | 'migrating' | 'cloning' | 'live' | 'blocked' | 'failed') | null;
     /**
      * Why the account is not delivering, with the sentence to show. Null while it may deliver.
      */
