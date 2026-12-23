@@ -544,6 +544,8 @@ export const operations = {
   getCampaignAdSchedule: { method: 'GET', path: '/campaigns/{campaignId}/ad-schedule' },
   updateCampaignAdSchedule: { method: 'PATCH', path: '/campaigns/{campaignId}/ad-schedule' },
   getCampaignBidding: { method: 'GET', path: '/campaigns/{campaignId}/bidding' },
+  listCampaignExclusions: { method: 'GET', path: '/campaigns/{campaignId}/exclusions', cursor: 'query' },
+  updateCampaignExclusions: { method: 'PATCH', path: '/campaigns/{campaignId}/exclusions' },
   listCampaignNegativeKeywordLists: { method: 'GET', path: '/campaigns/{campaignId}/negative-keyword-lists' },
   updateCampaignNegativeKeywordLists: { method: 'PATCH', path: '/campaigns/{campaignId}/negative-keyword-lists' },
   getCampaignConversionGoals: { method: 'GET', path: '/campaigns/{campaignId}/conversion-goals' },
