@@ -53048,7 +53048,7 @@ export type CreateConnectionData = {
         apiKey: string;
         name?: string;
     } | {
-        platform: 'tiktok' | 'youtube' | 'twitter' | 'threads' | 'reddit' | 'linkedin' | 'snapchat' | 'pinterest';
+        platform: 'tiktok' | 'youtube' | 'twitter' | 'threads' | 'reddit' | 'linkedin' | 'snapchat' | 'pinterest' | 'googlechat';
         /**
          * The profile the account connects to. Leave it out when your key reaches exactly one profile, profiles past the plan limit included: that one is used. With several, it is required: list them with GET /v2/profiles?includeOverLimit=true.
          */
