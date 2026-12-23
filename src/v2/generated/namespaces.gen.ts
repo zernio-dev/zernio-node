@@ -435,6 +435,7 @@ export function createNamespaces(transport: Transport<OperationId>) {
       createManagedBusiness: (options: OperationInput<T.CreateManagedBusinessData>) => transport.send<T.CreateManagedBusinessResponse>('createManagedBusiness', options),
       getManagedBusiness: (options: OperationInput<T.GetManagedBusinessData>) => transport.send<T.GetManagedBusinessResponse>('getManagedBusiness', options),
       updateManagedBusiness: (options: OperationInput<T.UpdateManagedBusinessData>) => transport.send<T.UpdateManagedBusinessResponse>('updateManagedBusiness', options),
+      withdrawManagedBusiness: (options: OperationInput<T.WithdrawManagedBusinessData>) => transport.send<T.WithdrawManagedBusinessResponse>('withdrawManagedBusiness', options),
       confirmManagedBusinessEmail: (options: OperationInput<T.ConfirmManagedBusinessEmailData>) => transport.send<T.ConfirmManagedBusinessEmailResponse>('confirmManagedBusinessEmail', options),
       resendManagedBusinessEmailCode: (options: OperationInput<T.ResendManagedBusinessEmailCodeData>) => transport.send<T.ResendManagedBusinessEmailCodeResponse>('resendManagedBusinessEmailCode', options),
       changeManagedBusinessContactEmail: (options: OperationInput<T.ChangeManagedBusinessContactEmailData>) => transport.send<T.ChangeManagedBusinessContactEmailResponse>('changeManagedBusinessContactEmail', options),

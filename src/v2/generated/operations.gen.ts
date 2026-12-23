@@ -253,6 +253,7 @@ export const operations = {
   createManagedBusiness: { method: 'POST', path: '/ads/managed-businesses', idempotencyRequired: true },
   getManagedBusiness: { method: 'GET', path: '/ads/managed-businesses/{enrollmentId}' },
   updateManagedBusiness: { method: 'PATCH', path: '/ads/managed-businesses/{enrollmentId}' },
+  withdrawManagedBusiness: { method: 'DELETE', path: '/ads/managed-businesses/{enrollmentId}' },
   confirmManagedBusinessEmail: { method: 'POST', path: '/ads/managed-businesses/{enrollmentId}/verify-email' },
   resendManagedBusinessEmailCode: { method: 'POST', path: '/ads/managed-businesses/{enrollmentId}/resend-verification' },
   changeManagedBusinessContactEmail: { method: 'POST', path: '/ads/managed-businesses/{enrollmentId}/contact-email' },
