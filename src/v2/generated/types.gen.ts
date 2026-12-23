@@ -10383,6 +10383,250 @@ export type ManagedAdAccountResource = {
     canResume: boolean;
 };
 
+export type ManagedAdsOnboarding = {
+    enrollment: {
+        /**
+         * The business's id: enrollmentId when opening an ad account by Zernio for it.
+         */
+        id: string;
+        /**
+         * approved when the checks passed, pending while Zernio reviews it, or rejected with decisionReason. awaiting_email_verification is a legacy status only.
+         */
+        status: 'awaiting_email_verification' | 'pending' | 'approved' | 'rejected';
+        /**
+         * While pending: automatic (minutes) or person (about a business day). Null once decided.
+         */
+        review: ('automatic' | 'person') | null;
+        /**
+         * The profile the business is linked to, if any.
+         */
+        profileId: string | null;
+        entityType: 'business' | 'individual';
+        /**
+         * True when the applicant verifies their own identity at Google through a client link Zernio shares.
+         */
+        verifiesWithGoogle: boolean;
+        legalName: string;
+        website: string;
+        industry: string;
+        vatId: string;
+        country: string;
+        currency: string;
+        contactName: string;
+        contactEmail: string | null;
+        contactEmailVerified: boolean;
+        contactEmailVerificationSentAt: string | null;
+        contactEmailVerificationExpiresAt: string | null;
+        contactPhone: string | null;
+        registeredAddress: string | null;
+        registrationDocumentUploaded: boolean;
+        representativeIdUploaded: boolean;
+        /**
+         * The brand the ads run under, when it is not the legal name.
+         */
+        brandName: string | null;
+        /**
+         * own: the business advertises itself. client: an agency applies for its client.
+         */
+        applyingFor: ('own' | 'client') | null;
+        /**
+         * With applyingFor client: how the applicant works with that client.
+         */
+        clientNote: string | null;
+        /**
+         * Whether Zernio automatically opens a replacement Meta or Google account for non-enforcement closures (inactivity, billing never activated, or provisioning error), carrying over caps, strikes, review state, tracking and paused campaigns. Never triggers on enforcement or unknown suspensions. Defaults to true when applyingFor is client.
+         */
+        replaceOnSuspension: boolean;
+        /**
+         * While pending: what the review asked for, and the answer once sent (answerManagedBusinessInfoRequest). Null when nothing was asked.
+         */
+        infoRequest: {
+            /**
+             * The requestId to send with the answer.
+             */
+            id: string | null;
+            request: string;
+            requestedAt: string | null;
+            answer: string | null;
+            answeredAt: string | null;
+        } | null;
+        /**
+         * The Zernio fee on media spend, in basis points. Current managed ad spend has no platform fee.
+         */
+        feeBps: number;
+        feeAcceptedAt: string;
+        decisionReason: string | null;
+        decidedAt: string | null;
+        createdAt: string;
+    };
+    account: {
+        state: 'open';
+        account: {
+            /**
+             * The account by Zernio's id.
+             */
+            id: string;
+            /**
+             * The business the account advertises for.
+             */
+            enrollmentId: string | null;
+            /**
+             * The ads connection's account id once the account is open; null until then.
+             */
+            accountId: string | null;
+            platform: 'metaads' | 'googleads' | 'microsoftads' | 'linkedinads';
+            /**
+             * The network's ad account id (act_<n> on Meta); null until the network confirms the account.
+             */
+            adAccountId: string | null;
+            name: string;
+            status: 'requested' | 'provisioning' | 'active' | 'paused_budget' | 'paused_policy' | 'paused_customer' | 'suspended' | 'settling' | 'closed' | 'failed';
+            currency: string;
+            timeZone: string;
+            /**
+             * The Zernio fee on media spend, in basis points. Current managed ad spend has no platform fee.
+             */
+            feeBps: number;
+            createdAt: string;
+            /**
+             * The account's Page step on Meta; status none until a Meta account is open.
+             */
+            pageConnection: {
+                status: 'none' | 'pending' | 'approved' | 'failed';
+                pageId: string | null;
+                instagramAccountId: string | null;
+                waitingFor: ('facebook_permission' | 'business_settings_approval' | 'page_portfolio') | null;
+                nextAction: ({
+                    type: 'reconnect_facebook';
+                    accountId: string;
+                    connect: string;
+                } | {
+                    type: 'approve_in_business_settings';
+                    url: string;
+                } | {
+                    type: 'add_page_to_business_portfolio';
+                    url: string;
+                } | {
+                    type: 'create_business_portfolio';
+                    request: string;
+                    consent: string;
+                    fallbackUrl: string;
+                }) | null;
+                failureReason: string | null;
+                approvedAt: string | null;
+                checkedAt: string | null;
+                pickedAutomatically: boolean;
+            };
+        };
+        managedByZernio: boolean;
+        /**
+         * The conversions the profile already forwards, connected to the new account.
+         */
+        conversions?: {
+            state: 'connected';
+            automatic: boolean;
+            destinations: Array<{
+                destinationId: string;
+                eventNames: Array<string> | null;
+            }>;
+            /**
+             * Meta only: with automatic setup on open, the Pixel set as this account's Conversions API destination. Matches destinations[0].destinationId.
+             */
+            pixelId?: string;
+            missedEvents?: Array<{
+                eventName: string;
+                reason: string;
+            }>;
+        } | {
+            state: 'needs_tag';
+            /**
+             * Meta only: the Pixel created or reused for this account on open. CAPI forwarding connects once the profile has an active, tag-confirmed site.
+             */
+            pixelId?: string;
+        } | {
+            state: 'not_connected';
+            reason: string;
+        };
+    } | {
+        state: 'requested';
+        account: {
+            /**
+             * The account by Zernio's id.
+             */
+            id: string;
+            /**
+             * The business the account advertises for.
+             */
+            enrollmentId: string | null;
+            /**
+             * The ads connection's account id once the account is open; null until then.
+             */
+            accountId: string | null;
+            platform: 'metaads' | 'googleads' | 'microsoftads' | 'linkedinads';
+            /**
+             * The network's ad account id (act_<n> on Meta); null until the network confirms the account.
+             */
+            adAccountId: string | null;
+            name: string;
+            status: 'requested' | 'provisioning' | 'active' | 'paused_budget' | 'paused_policy' | 'paused_customer' | 'suspended' | 'settling' | 'closed' | 'failed';
+            currency: string;
+            timeZone: string;
+            /**
+             * The Zernio fee on media spend, in basis points. Current managed ad spend has no platform fee.
+             */
+            feeBps: number;
+            createdAt: string;
+            /**
+             * The account's Page step on Meta; status none until a Meta account is open.
+             */
+            pageConnection: {
+                status: 'none' | 'pending' | 'approved' | 'failed';
+                pageId: string | null;
+                instagramAccountId: string | null;
+                waitingFor: ('facebook_permission' | 'business_settings_approval' | 'page_portfolio') | null;
+                nextAction: ({
+                    type: 'reconnect_facebook';
+                    accountId: string;
+                    connect: string;
+                } | {
+                    type: 'approve_in_business_settings';
+                    url: string;
+                } | {
+                    type: 'add_page_to_business_portfolio';
+                    url: string;
+                } | {
+                    type: 'create_business_portfolio';
+                    request: string;
+                    consent: string;
+                    fallbackUrl: string;
+                }) | null;
+                failureReason: string | null;
+                approvedAt: string | null;
+                checkedAt: string | null;
+                pickedAutomatically: boolean;
+            };
+        };
+        /**
+         * enrollment: the business's application; capacity: room at the network; provisioning: the account's creation.
+         */
+        waitingFor: 'enrollment' | 'capacity' | 'provisioning';
+        takingLonger: boolean;
+        /**
+         * The sentence to show the customer.
+         */
+        message: string;
+        enrollment: {
+            /**
+             * The business the account waits for.
+             */
+            id: string | null;
+            status: string | null;
+            apply: string;
+        };
+        managedByZernio: boolean;
+    };
+};
+
 export type ManagedAdBudget = {
     state: 'not_enrolled' | 'in_review' | 'rejected' | 'active' | 'low' | 'empty' | 'paused';
     currency: string;
@@ -30154,7 +30398,7 @@ export type DeletedMessageReaction = {
 
 export type MessageAttachment = {
     /**
-     * A URL that works now. It can expire, so read it again from here rather than storing it.
+     * A URL that works now. It can expire, so read it again from here rather than storing it. A URL under zernio.com/api/v1/whatsapp/media needs your API key in the Authorization header. Never send the key to another host.
      */
     url: string;
     /**
@@ -73768,6 +74012,187 @@ export type OpenManagedAdAccountResponses = {
 };
 
 export type OpenManagedAdAccountResponse = OpenManagedAdAccountResponses[keyof OpenManagedAdAccountResponses];
+
+export type CreateManagedAdsOnboardingData = {
+    body: {
+        entityType?: 'business' | 'individual';
+        legalName: string;
+        website: string;
+        industry?: 'ecommerce' | 'software' | 'agency' | 'professional_services' | 'education' | 'hospitality' | 'local_services' | 'media' | 'real_estate' | 'nonprofit' | 'other' | 'crypto' | 'gambling' | 'finance' | 'health' | 'weight_loss' | 'political' | 'dating' | 'adult' | 'weapons' | 'tobacco';
+        vatId: string;
+        country?: string;
+        currency?: 'USD';
+        contactName?: string;
+        contactEmail?: string;
+        /**
+         * Deprecated: optional and ignored. Phone numbers are not collected for enrollment.
+         * @deprecated
+         */
+        contactPhone?: string;
+        registeredAddress?: string;
+        /**
+         * Deprecated: optional. Documents are requested later via PATCH only if Google advertiser verification asks.
+         * @deprecated
+         */
+        registrationDocumentKey?: string;
+        brandName?: string;
+        applyingFor?: 'own' | 'client';
+        /**
+         * Optional: note on how an agency or platform works with the client (never required).
+         */
+        clientNote?: string;
+        /**
+         * The profile the managed ad account opens in; the business is also linked to it.
+         */
+        profileId: string;
+        /**
+         * Deprecated: optional and ignored. Consent to pass-through ad spend billing is implied under the Terms of Service.
+         * @deprecated
+         */
+        acceptFee?: boolean;
+        /**
+         * Deprecated: optional. Documents are requested later via PATCH only if Google advertiser verification asks.
+         * @deprecated
+         */
+        taxCertificateKey?: string;
+        /**
+         * UK only: the Companies House company number (8 digits, or 2 letters and 6 digits), used to look up the company at Companies House.
+         */
+        companyNumber?: string;
+        /**
+         * Automatically open a replacement Meta or Google account for non-enforcement closures (closed for inactivity, billing never activated, or broken provisioning), carrying over caps, strikes, review state, tracking and paused campaigns. Enforcement and unknown suspensions always go to appeal/staff. Defaults to true when applyingFor is client, false otherwise.
+         */
+        replaceOnSuspension?: boolean;
+        /**
+         * The ad network to open the managed account on (`googleads` or `metaads`). Answers 404 unless that network is offered for the workspace.
+         */
+        platform: 'googleads' | 'metaads';
+        /**
+         * IANA time zone of the ad account, e.g. America/New_York or Europe/Madrid.
+         */
+        timeZone: string;
+        /**
+         * Optional display name for the ad account; defaults to the business's legal name.
+         */
+        name?: string;
+        /**
+         * Where low-budget and pause emails go for this ad account.
+         */
+        alertEmail?: string;
+        /**
+         * Meta only: the numeric id of the Facebook Page the account advertises for.
+         */
+        endAdvertiserId?: string;
+        /**
+         * EU DSA: who pays for the ads, when not the business itself.
+         */
+        dsaPayor?: string;
+    };
+    headers: {
+        'idempotency-key': string;
+    };
+    path?: never;
+    query?: never;
+    url: '/ads/managed-onboardings';
+};
+
+export type CreateManagedAdsOnboardingErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `insufficient_permissions`, `invalid_field_value`, `invalid_json_body`, `invalid_resource_state`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `missing_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `account_deletion_scheduled`, `insufficient_balance`, `invalid_resource_state`, `payment_required`, `platform_api_error`, `usage_limit_reached`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `ads_connection_read_only`, `insufficient_permissions`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `endpoint_not_found`, `invalid_resource_state`, `platform_api_error`, `resource_not_found`, `user_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `idempotency_conflict`, `invalid_resource_state`, `platform_account_limit`, `platform_api_error`, `usage_billing_required`.
+     */
+    409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `idempotency_key_reused`, `platform_api_error`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `feature_not_available`, `invalid_resource_state`, `platform_api_error`, `platform_disabled`, `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type CreateManagedAdsOnboardingError = CreateManagedAdsOnboardingErrors[keyof CreateManagedAdsOnboardingErrors];
+
+export type CreateManagedAdsOnboardingResponses = {
+    /**
+     * Success
+     */
+    201: ManagedAdsOnboarding;
+    /**
+     * Accepted: follow the job in the Location header
+     */
+    202: ManagedAdsOnboarding;
+};
+
+export type CreateManagedAdsOnboardingResponse = CreateManagedAdsOnboardingResponses[keyof CreateManagedAdsOnboardingResponses];
 
 export type GetManagedAdAccountData = {
     body?: never;
@@ -160820,7 +161245,7 @@ export type GetMessageAttachmentErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `platform_api_error`.
      */
     409: _Error;
     /**

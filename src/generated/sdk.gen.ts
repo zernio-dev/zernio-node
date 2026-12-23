@@ -10764,6 +10764,8 @@ export const getWechatServerConfig = <ThrowOnError extends boolean = false>(opti
  *
  * Only Instagram and Facebook media can be re-minted. On other platforms the stored url is returned as-is when it still resolves, and `404` otherwise.
  *
+ * A WhatsApp file that a contact sent resolves to `GET /v1/whatsapp/media/{mediaId}` on zernio.com, which needs the same API key in the `Authorization` header. A file you sent resolves to the address you gave us: never send your key to another host.
+ *
  */
 export const getMessageAttachment = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<GetMessageAttachmentData, ThrowOnError>) => {
     return (options?.client ?? client).get<GetMessageAttachmentResponse, GetMessageAttachmentError, ThrowOnError>({

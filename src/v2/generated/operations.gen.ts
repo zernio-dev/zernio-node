@@ -260,6 +260,7 @@ export const operations = {
   askManagedAdsOwners: { method: 'POST', path: '/ads/managed-owner-requests' },
   listManagedAdAccounts: { method: 'GET', path: '/ads/managed-ad-accounts', cursor: 'query' },
   openManagedAdAccount: { method: 'POST', path: '/ads/managed-ad-accounts', idempotencyRequired: true },
+  createManagedAdsOnboarding: { method: 'POST', path: '/ads/managed-onboardings', idempotencyRequired: true },
   getManagedAdAccount: { method: 'GET', path: '/ads/managed-ad-accounts/{managedAdAccountId}' },
   getManagedAdBudget: { method: 'GET', path: '/ads/managed-budget' },
   getManagedAdSpendStatement: { method: 'GET', path: '/ads/managed-spend-statement' },

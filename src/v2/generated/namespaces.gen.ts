@@ -443,6 +443,7 @@ export function createNamespaces(transport: Transport<OperationId>) {
       listManagedAdAccounts: (options?: OperationInput<T.ListManagedAdAccountsData>) => transport.send<T.ListManagedAdAccountsResponse>('listManagedAdAccounts', options),
       listManagedAdAccountsAll: (options?: OperationInput<T.ListManagedAdAccountsData>) => transport.paginate<T.ListManagedAdAccountsResponse>('listManagedAdAccounts', options),
       openManagedAdAccount: (options: OperationInput<T.OpenManagedAdAccountData>) => transport.send<T.OpenManagedAdAccountResponse>('openManagedAdAccount', options),
+      createManagedAdsOnboarding: (options: OperationInput<T.CreateManagedAdsOnboardingData>) => transport.send<T.CreateManagedAdsOnboardingResponse>('createManagedAdsOnboarding', options),
       getManagedAdAccount: (options: OperationInput<T.GetManagedAdAccountData>) => transport.send<T.GetManagedAdAccountResponse>('getManagedAdAccount', options),
       getManagedAdBudget: (options?: OperationInput<T.GetManagedAdBudgetData>) => transport.send<T.GetManagedAdBudgetResponse>('getManagedAdBudget', options),
       getManagedAdSpendStatement: (options: OperationInput<T.GetManagedAdSpendStatementData>) => transport.send<T.GetManagedAdSpendStatementResponse>('getManagedAdSpendStatement', options),
