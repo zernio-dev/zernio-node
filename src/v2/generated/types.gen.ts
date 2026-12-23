@@ -6811,7 +6811,7 @@ export type AdAccountAdRequest = {
     optimizeCardOrder?: boolean;
     audienceId?: string;
     devices?: Array<'MOBILE' | 'DESKTOP' | 'TABLET' | 'CONNECTED_TV'>;
-    campaignType?: 'display' | 'search' | 'pmax' | 'demand_gen' | 'shopping';
+    campaignType?: 'display' | 'search' | 'pmax' | 'demand_gen' | 'app' | 'shopping';
     locationTargetingType?: 'presence' | 'presence_or_interest';
     assetGroup?: {
         name?: string;
@@ -7081,6 +7081,35 @@ export type AdAccountAdRequest = {
      * Meta only: the creative's `authorization_category`, which Meta requires on ads about social issues, elections or politics. `POLITICAL` marks a political ad, `POLITICAL_WITH_DIGITALLY_CREATED_MEDIA` one whose media is digitally created or altered. Omitted: a new creative in a campaign whose special ad categories include `ISSUES_ELECTIONS_POLITICS` is marked `POLITICAL`, an edited creative keeps its category, and a creative created without an ad gets none. Not with `existingCreativeId`, which reuses a creative as it is.
      */
     authorizationCategory?: 'POLITICAL' | 'POLITICAL_WITH_DIGITALLY_CREATED_MEDIA';
+    /**
+     * A Google App campaign that gets installs of one app, with campaignType `app`: the app, and the texts, images and videos Google builds its ads from. The ads link to the store listing, so the request takes no linkUrl.
+     */
+    appCampaign?: {
+        /**
+         * The app as its store names it: the package name on Google Play (`com.example.app`), the numeric id on the App Store (`1234567890`). It cannot be changed after the campaign is created.
+         */
+        appId: string;
+        /**
+         * The store the app is listed in. It cannot be changed after the campaign is created.
+         */
+        appStore: 'google_play' | 'apple_app_store';
+        /**
+         * 2 to 5 distinct headlines of up to 30 characters. Google combines them with the descriptions, images and videos.
+         */
+        headlines: Array<string>;
+        /**
+         * 1 to 5 distinct descriptions of up to 90 characters.
+         */
+        descriptions: Array<string>;
+        /**
+         * Up to 20 public JPG or PNG image URLs of at most 5 MB each, in landscape (1.91:1), square (1:1) or portrait (4:5). Without images Google uses the store listing.
+         */
+        imageUrls?: Array<string>;
+        /**
+         * Up to 20 YouTube video ids (11 characters each).
+         */
+        youtubeVideoIds?: Array<string>;
+    };
     /**
      * A Google Standard Shopping campaign, with campaignType `shopping`: Google builds the ads from the products in the Merchant Center, so the request takes no text, link or image. Not available on ad accounts by Zernio.
      */
