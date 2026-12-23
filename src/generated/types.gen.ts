@@ -21373,6 +21373,10 @@ export type OpenedManagedAdAccount = {
             eventNames?: Array<(string)> | null;
         }>;
         /**
+         * Meta only: the Pixel created or reused for this account on open. Matches destinations[0].destinationId when connected; also returned with needs_tag while CAPI forwarding waits for an active, tag-confirmed site.
+         */
+        pixelId?: string;
+        /**
          * With `connected`: events the network refused while the others connected. Set them up from Conversions.
          */
         missedEvents?: Array<{

@@ -10225,12 +10225,20 @@ export type OpenedManagedAdAccount = {
             destinationId: string;
             eventNames: Array<string> | null;
         }>;
+        /**
+         * Meta only: with automatic setup on open, the Pixel set as this account's Conversions API destination. Matches destinations[0].destinationId.
+         */
+        pixelId?: string;
         missedEvents?: Array<{
             eventName: string;
             reason: string;
         }>;
     } | {
         state: 'needs_tag';
+        /**
+         * Meta only: the Pixel created or reused for this account on open. CAPI forwarding connects once the profile has an active, tag-confirmed site.
+         */
+        pixelId?: string;
     } | {
         state: 'not_connected';
         reason: string;
@@ -11653,6 +11661,10 @@ export type ManagedAdAccountConversions = {
         eventNames: Array<string> | null;
     }>;
     /**
+     * Meta only: with automatic setup, the Pixel set as this account's Conversions API destination. Matches destinations[0].destinationId.
+     */
+    pixelId?: string;
+    /**
      * The events the network refused while the others connected, with why. Absent when none was refused.
      */
     missedEvents?: Array<{
@@ -11661,6 +11673,10 @@ export type ManagedAdAccountConversions = {
     }>;
 } | {
     state: 'needs_tag';
+    /**
+     * Meta only: the Pixel created or reused for this account. CAPI forwarding connects once the profile has an active, tag-confirmed site.
+     */
+    pixelId?: string;
 } | {
     state: 'not_connected';
     reason: string;
