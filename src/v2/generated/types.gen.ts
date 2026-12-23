@@ -10600,6 +10600,10 @@ export type ManagedBusinessCreateResponse = {
      */
     warnings?: Array<ManagedBusinessWarning>;
     /**
+     * True when an existing verified business in this workspace was reused instead of creating a new application (id is the reused enrollment id and profileId echoes the requested profile). Omitted when a new application was created.
+     */
+    reused?: boolean;
+    /**
      * Returned when the workspace is unfunded (omitted for internal-billing workspaces and owners already funded for opening). Direct the owner to url so approval opens the account straight away.
      */
     nextAction?: ManagedFundingNextAction;
@@ -10834,7 +10838,7 @@ export type OpenedManagedAdAccount = {
         };
     };
     /**
-     * enrollment: the business's application; funding: prepaid balance required to open; ach_hold: ACH bank transfer clearing; platform: network currently paused; capacity: room at the network; provisioning: the account's creation.
+     * enrollment: the business's application; funding: prepaid balance required to open; ach_hold: ACH bank transfer clearing; platform: network currently paused; capacity: room at the network; provisioning: the account's creation or pending network billing approval (account reads report reasonCode=awaiting_billing; no customer nextAction is required while billing approval or 3-D Secure is pending).
      */
     waitingFor: 'enrollment' | 'capacity' | 'provisioning' | 'funding' | 'ach_hold' | 'platform';
     takingLonger: boolean;
@@ -10885,7 +10889,7 @@ export type ManagedAdAccountResource = {
     state: 'requested' | 'open' | 'failed' | 'paused' | 'suspended' | 'settling' | 'closed';
     waitingFor: ('enrollment' | 'capacity' | 'provisioning' | 'funding' | 'ach_hold' | 'platform') | null;
     /**
-     * Machine-readable reason code for the current account state so platforms can render their own copy. Null when open with no pending warning.
+     * Machine-readable reason code for the current account state so platforms can render their own copy. While a created account waits on network billing approval (such as Google card authorization / 3-D Secure), reasonCode is awaiting_billing with no customer nextAction required. Null when open with no pending warning.
      */
     reasonCode: ('awaiting_enrollment' | 'awaiting_enrollment_automatic_review' | 'awaiting_enrollment_manual_review' | 'awaiting_funding' | 'awaiting_ach_hold' | 'platform_not_offered' | 'awaiting_capacity' | 'provisioning' | 'awaiting_billing' | 'awaiting_initial_cap' | 'network_pause_unconfirmed' | 'provisioning_delayed' | 'provisioning_failed' | 'google_verification_failed' | 'paused_by_dashboard' | 'paused_by_api' | 'paused_by_customer' | 'network_suspended' | 'closing_stopping_delivery' | 'closing_settling' | 'closing_unused_stopping_delivery' | 'closing_unused_settling' | 'closed_by_customer' | 'closed_unused' | 'closed_application_rejected' | 'unused_close_warning') | null;
     reason: string | null;
@@ -10974,6 +10978,10 @@ export type ManagedAdsOnboarding = {
         decisionReason: string | null;
         decidedAt: string | null;
         createdAt: string;
+        /**
+         * True when an existing live business in this workspace was reused instead of creating a new application (id is the reused enrollment id and profileId echoes the requested profile). Omitted when a new application was created.
+         */
+        reused?: boolean;
     };
     account: {
         state: 'open';
@@ -11123,7 +11131,7 @@ export type ManagedAdsOnboarding = {
             };
         };
         /**
-         * enrollment: the business's application; funding: prepaid balance required to open; ach_hold: ACH bank transfer clearing; platform: network currently paused; capacity: room at the network; provisioning: the account's creation.
+         * enrollment: the business's application; funding: prepaid balance required to open; ach_hold: ACH bank transfer clearing; platform: network currently paused; capacity: room at the network; provisioning: the account's creation or pending network billing approval (account reads report reasonCode=awaiting_billing; no customer nextAction is required while billing approval or 3-D Secure is pending).
          */
         waitingFor: 'enrollment' | 'capacity' | 'provisioning' | 'funding' | 'ach_hold' | 'platform';
         takingLonger: boolean;
@@ -11295,7 +11303,7 @@ export type ManagedAdBudget = {
         state: 'requested' | 'open' | 'failed' | 'paused' | 'suspended' | 'settling' | 'closed';
         waitingFor: ('enrollment' | 'capacity' | 'provisioning' | 'funding' | 'ach_hold' | 'platform') | null;
         /**
-         * Machine-readable reason code for the current account state so platforms can render their own copy. Null when open with no pending warning.
+         * Machine-readable reason code for the current account state so platforms can render their own copy. While a created account waits on network billing approval (such as Google card authorization / 3-D Secure), reasonCode is awaiting_billing with no customer nextAction required. Null when open with no pending warning.
          */
         reasonCode: ('awaiting_enrollment' | 'awaiting_enrollment_automatic_review' | 'awaiting_enrollment_manual_review' | 'awaiting_funding' | 'awaiting_ach_hold' | 'platform_not_offered' | 'awaiting_capacity' | 'provisioning' | 'awaiting_billing' | 'awaiting_initial_cap' | 'network_pause_unconfirmed' | 'provisioning_delayed' | 'provisioning_failed' | 'google_verification_failed' | 'paused_by_dashboard' | 'paused_by_api' | 'paused_by_customer' | 'network_suspended' | 'closing_stopping_delivery' | 'closing_settling' | 'closing_unused_stopping_delivery' | 'closing_unused_settling' | 'closed_by_customer' | 'closed_unused' | 'closed_application_rejected' | 'unused_close_warning') | null;
         reason: string | null;
@@ -12576,7 +12584,7 @@ export type ManagedAdAccount = {
     state: 'requested' | 'open' | 'failed' | 'paused' | 'suspended' | 'settling' | 'closed';
     waitingFor: ('enrollment' | 'capacity' | 'provisioning' | 'funding' | 'ach_hold' | 'platform') | null;
     /**
-     * Machine-readable reason code for the current account state so platforms can render their own copy. Null when open with no pending warning.
+     * Machine-readable reason code for the current account state so platforms can render their own copy. While a created account waits on network billing approval (such as Google card authorization / 3-D Secure), reasonCode is awaiting_billing with no customer nextAction required. Null when open with no pending warning.
      */
     reasonCode: ('awaiting_enrollment' | 'awaiting_enrollment_automatic_review' | 'awaiting_enrollment_manual_review' | 'awaiting_funding' | 'awaiting_ach_hold' | 'platform_not_offered' | 'awaiting_capacity' | 'provisioning' | 'awaiting_billing' | 'awaiting_initial_cap' | 'network_pause_unconfirmed' | 'provisioning_delayed' | 'provisioning_failed' | 'google_verification_failed' | 'paused_by_dashboard' | 'paused_by_api' | 'paused_by_customer' | 'network_suspended' | 'closing_stopping_delivery' | 'closing_settling' | 'closing_unused_stopping_delivery' | 'closing_unused_settling' | 'closed_by_customer' | 'closed_unused' | 'closed_application_rejected' | 'unused_close_warning') | null;
     reason: string | null;
