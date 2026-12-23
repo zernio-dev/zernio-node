@@ -2057,6 +2057,10 @@ export type _Error = {
              */
             requiredCents?: number;
             /**
+             * On insufficient_balance for opening an approved managed ad account: the smallest top-up that clears the funding gate, in cents.
+             */
+            minTopupCents?: number;
+            /**
              * On usage_limit_reached for profiles: the plan whose limit was hit.
              */
             planName?: string;
@@ -2239,7 +2243,7 @@ export type _Error = {
                 legalName: string;
                 status: string;
                 [key: string]: unknown | string;
-            }> | {
+            }> | number | {
                 /**
                  * true: the account must be connected again to grant the scope.
                  */
