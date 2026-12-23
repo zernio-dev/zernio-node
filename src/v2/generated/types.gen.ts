@@ -5459,6 +5459,17 @@ export type SlackWorkspaceMembers = {
     }>;
 };
 
+export type GoogleChatSpaces = {
+    data: Array<{
+        id: string;
+        name: string;
+        /**
+         * Whether the messages of the space reach the inbox.
+         */
+        followed: boolean;
+    }>;
+};
+
 export type DestinationLocationValidation = {
     valid: true;
     /**
@@ -19497,6 +19508,28 @@ export type AutomationGraphField = {
             template?: unknown;
             quickReplies?: unknown;
             media?: unknown;
+            sendCheckout?: {
+                /**
+                 * Connected commerce store account ID (Shopify or WooCommerce) on the same profile.
+                 */
+                storeAccountId: string;
+                /**
+                 * Product ID from the connected store.
+                 */
+                productId: string;
+                /**
+                 * Optional variant ID. Defaults to the product's first available variant.
+                 */
+                variantId?: string;
+                /**
+                 * Quantity to add to the checkout cart (defaults to 1).
+                 */
+                quantity?: number;
+                /**
+                 * Checkout button label on the DM card (max 20 characters, defaults to Checkout).
+                 */
+                buttonLabel?: string;
+            } | null;
             linkTracking?: boolean;
             clickTag?: string | null;
         };
@@ -29803,6 +29836,14 @@ export type CallEstimate = {
     };
 };
 
+export type CallToolDefinition = {
+    name: 'lookup_products' | 'send_checkout_link';
+    description: string;
+    method: 'POST';
+    pathTemplate: string;
+    parameters: {};
+};
+
 export type BrowserCallSession = {
     token: string;
     credentialId: string;
@@ -29876,6 +29917,55 @@ export type WhatsAppCallEstimate = {
         telnyxUsdPerMinute: number;
         recordingUsdPerMinute: number;
     };
+};
+
+export type CallProductLookupResult = {
+    callId: string;
+    storeAccountId: string;
+    mode: 'search' | 'get';
+    products: Array<{
+        id: string;
+        title: string;
+        description: string | null;
+        handle: string | null;
+        url: string | null;
+        imageUrl: string | null;
+        price: string;
+        currency: string;
+        available: boolean;
+        variants: Array<{
+            id: string;
+            title: string;
+            sku: string | null;
+            price: string;
+            currency: string;
+            available: boolean;
+            inventoryQuantity: number | null;
+        }>;
+    }>;
+    spokenSummary: string;
+};
+
+export type CallCheckoutLinkResult = {
+    callId: string;
+    storeAccountId: string;
+    cartId: string | null;
+    checkoutUrl: string;
+    currency: string;
+    totals: {
+        subtotal: string | null;
+        tax: string | null;
+        shipping: string | null;
+        total: string;
+    };
+    delivery: {
+        channel: 'sms' | 'whatsapp';
+        to: string;
+        accountId: string;
+        messageId: string | null;
+        conversationId: string | null;
+    };
+    spokenSummary: string;
 };
 
 export type ProfileCallLimits = {
@@ -61322,6 +61412,187 @@ export type ListSlackWorkspaceMembersResponses = {
 };
 
 export type ListSlackWorkspaceMembersResponse = ListSlackWorkspaceMembersResponses[keyof ListSlackWorkspaceMembersResponses];
+
+export type ListGoogleChatSpacesData = {
+    body?: never;
+    path: {
+        accountId: string;
+    };
+    query?: never;
+    url: '/accounts/{accountId}/spaces';
+};
+
+export type ListGoogleChatSpacesErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `platform_api_error`, `platform_not_supported`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `account_not_found`, `platform_api_error`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_disconnected`, `account_parked`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `oauth_apps_unavailable`, `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type ListGoogleChatSpacesError = ListGoogleChatSpacesErrors[keyof ListGoogleChatSpacesErrors];
+
+export type ListGoogleChatSpacesResponses = {
+    /**
+     * Success
+     */
+    200: GoogleChatSpaces;
+};
+
+export type ListGoogleChatSpacesResponse = ListGoogleChatSpacesResponses[keyof ListGoogleChatSpacesResponses];
+
+export type UpdateGoogleChatSpacesData = {
+    body: {
+        /**
+         * Every space to follow, by the id the list gives. It replaces the current choice: a space left out stops reaching the inbox, and an empty list follows none.
+         */
+        spaceIds: Array<string>;
+    };
+    path: {
+        accountId: string;
+    };
+    query?: never;
+    url: '/accounts/{accountId}/spaces';
+};
+
+export type UpdateGoogleChatSpacesErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `platform_not_supported`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `account_not_found`, `platform_api_error`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_disconnected`, `account_parked`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `oauth_apps_unavailable`, `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type UpdateGoogleChatSpacesError = UpdateGoogleChatSpacesErrors[keyof UpdateGoogleChatSpacesErrors];
+
+export type UpdateGoogleChatSpacesResponses = {
+    /**
+     * Success
+     */
+    200: GoogleChatSpaces;
+};
+
+export type UpdateGoogleChatSpacesResponse = UpdateGoogleChatSpacesResponses[keyof UpdateGoogleChatSpacesResponses];
 
 export type CreateAccountDestinationValidationData = {
     /**
@@ -113736,7 +114007,7 @@ export type GetAccountMetricsData = {
          */
         granularity?: 'total' | 'day' | 'week' | 'month';
         /**
-         * publish: each post counts on the day it was published. received: each interaction counts on the day it arrived, ranges up to 92 days.
+         * publish: each post counts on the day it was published. received: each interaction counts on the day it arrived, ranges up to 92 days. A post's first reading counts on its publish day.
          */
         attribution?: 'publish' | 'received';
         /**
@@ -158851,6 +159122,79 @@ export type EstimateCallResponses = {
 
 export type EstimateCallResponse = EstimateCallResponses[keyof EstimateCallResponses];
 
+export type ListCallToolsData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/calls/tools';
+};
+
+export type ListCallToolsErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type ListCallToolsError = ListCallToolsErrors[keyof ListCallToolsErrors];
+
+export type ListCallToolsResponses = {
+    /**
+     * Success
+     */
+    200: {
+        data: Array<CallToolDefinition>;
+    };
+};
+
+export type ListCallToolsResponse = ListCallToolsResponses[keyof ListCallToolsResponses];
+
 export type CreateBrowserCallSessionData = {
     body?: never;
     path?: never;
@@ -159954,6 +160298,277 @@ export type TransferCallResponses = {
 };
 
 export type TransferCallResponse = TransferCallResponses[keyof TransferCallResponses];
+
+export type LookupCallProductsData = {
+    body: {
+        /**
+         * Connected store account id to look up products from.
+         */
+        storeAccountId: string;
+        /**
+         * Search phrase from the caller. Send either query or productId.
+         */
+        query?: string;
+        /**
+         * Exact product id from the connected store. Send either productId or query.
+         */
+        productId?: string;
+        /**
+         * Maximum results for a search query (1 to 20, default 5).
+         */
+        limit?: number;
+    };
+    path: {
+        callId: string;
+    };
+    query?: never;
+    url: '/calls/{callId}/product-lookup';
+};
+
+export type LookupCallProductsErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_content`, `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `platform_limitation`, `platform_not_supported`, `template_required`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `account_deletion_scheduled`, `insufficient_balance`, `payment_required`, `platform_api_error`, `usage_limit_reached`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `account_read_only`, `account_suspended`, `creator_account_read_only`, `insufficient_permissions`, `invalid_resource_state`, `metered_billing_required`, `platform_api_error`, `profile_over_limit`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `account_not_found`, `conversation_not_found`, `invalid_resource_state`, `platform_api_error`, `product_not_found`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `ads_connection_required`, `invalid_resource_state`, `not_thread_owner`, `platform_api_error`, `recipient_must_message_first`, `recipient_opted_out`, `whatsapp_account_restricted`.
+     */
+    409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `ad_account_payment_required`, `ads_connection_required`, `attachment_fetch_failed`, `dm_not_allowed`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `new_contact_limit`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    502: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `oauth_apps_unavailable`, `platform_limitation`, `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type LookupCallProductsError = LookupCallProductsErrors[keyof LookupCallProductsErrors];
+
+export type LookupCallProductsResponses = {
+    /**
+     * Success
+     */
+    200: CallProductLookupResult;
+};
+
+export type LookupCallProductsResponse = LookupCallProductsResponses[keyof LookupCallProductsResponses];
+
+export type SendCallCheckoutLinkData = {
+    body: {
+        /**
+         * Connected store account id to create the checkout on.
+         */
+        storeAccountId: string;
+        /**
+         * Existing cart id on the store. Send either cartId or lines.
+         */
+        cartId?: string;
+        /**
+         * Product or variant lines to place into a cart before checkout. Send either lines or cartId.
+         */
+        lines?: Array<{
+            variantId?: string;
+            productId?: string;
+            quantity: number;
+        }>;
+        /**
+         * Delivery channel: sms, whatsapp, or auto (defaults to WhatsApp on WhatsApp calls and SMS on phone calls).
+         */
+        channel?: 'sms' | 'whatsapp' | 'auto';
+        /**
+         * Optional SMS or WhatsApp account id to send from. Defaults to the account matching the call number.
+         */
+        messagingAccountId?: string;
+        /**
+         * Optional E.164 recipient override. Defaults to the caller on inbound calls or the callee on outbound calls.
+         */
+        to?: string;
+        /**
+         * Optional text accompanying the checkout link.
+         */
+        message?: string;
+        /**
+         * Optional WhatsApp CTA button label (max 20 characters).
+         */
+        buttonText?: string;
+        /**
+         * Optional approved WhatsApp template for sending outside the 24-hour customer care window.
+         */
+        whatsappTemplate?: {
+            name: string;
+            language: string;
+            components?: Array<{}>;
+        };
+    };
+    headers: {
+        'idempotency-key': string;
+    };
+    path: {
+        callId: string;
+    };
+    query?: never;
+    url: '/calls/{callId}/checkout-links';
+};
+
+export type SendCallCheckoutLinkErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_content`, `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `platform_limitation`, `platform_not_supported`, `template_required`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `account_deletion_scheduled`, `insufficient_balance`, `payment_required`, `platform_api_error`, `usage_limit_reached`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `account_read_only`, `account_suspended`, `creator_account_read_only`, `insufficient_permissions`, `invalid_resource_state`, `metered_billing_required`, `platform_api_error`, `profile_over_limit`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `account_not_found`, `conversation_not_found`, `invalid_resource_state`, `platform_api_error`, `product_not_found`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `ads_connection_required`, `idempotency_conflict`, `invalid_resource_state`, `not_thread_owner`, `platform_api_error`, `recipient_must_message_first`, `recipient_opted_out`, `whatsapp_account_restricted`.
+     */
+    409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `ad_account_payment_required`, `ads_connection_required`, `attachment_fetch_failed`, `dm_not_allowed`, `idempotency_key_reused`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `new_contact_limit`, `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    502: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `oauth_apps_unavailable`, `platform_limitation`, `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type SendCallCheckoutLinkError = SendCallCheckoutLinkErrors[keyof SendCallCheckoutLinkErrors];
+
+export type SendCallCheckoutLinkResponses = {
+    /**
+     * Success
+     */
+    201: CallCheckoutLinkResult;
+};
+
+export type SendCallCheckoutLinkResponse = SendCallCheckoutLinkResponses[keyof SendCallCheckoutLinkResponses];
 
 export type GetProfileCallLimitsData = {
     body?: never;
@@ -163861,6 +164476,104 @@ export type SendMessageData = {
             content?: RcsContent;
             fallbackText?: string;
             ttlSeconds?: number;
+        };
+        /**
+         * Connected-store product, cart, or checkout reference. On WhatsApp renders a native product/product_list when a Meta catalog is linked, otherwise a cta_url interactive card (or media carousel). On Instagram and Facebook renders a DM link card with the untouched store/checkout URL.
+         */
+        commerce?: {
+            type: 'product';
+            /**
+             * Connected commerce store account ID (Shopify or WooCommerce).
+             */
+            storeAccountId: string;
+            /**
+             * Single product ID from the connected store. Mutually exclusive with productIds.
+             */
+            productId?: string;
+            /**
+             * Up to 10 product IDs for a WhatsApp product_list / carousel or Instagram/Facebook card carousel. Mutually exclusive with productId.
+             */
+            productIds?: Array<string>;
+            /**
+             * Optional variant ID for single-product sends. Defaults to the first available variant.
+             */
+            variantId?: string;
+            /**
+             * Quantity used when creating a checkout for a single product (defaults to 1).
+             */
+            quantity?: number;
+            /**
+             * When true on a single-product send, creates a live cart and checkout and links directly to the untouched checkoutUrl.
+             */
+            createCheckout?: boolean;
+            /**
+             * WhatsApp product_list header text (max 60 characters).
+             */
+            headerText?: string;
+            /**
+             * WhatsApp product_list section title (max 24 characters).
+             */
+            sectionTitle?: string;
+            /**
+             * Button label shown on the card (max 20 characters). Defaults to Buy now or Checkout.
+             */
+            ctaLabel?: string;
+            /**
+             * WhatsApp only: Meta Commerce Catalog ID linked to the WABA. Omitted, Zernio checks catalogs synced from the store and linked to the WhatsApp Business Account.
+             */
+            catalogId?: string;
+            /**
+             * WhatsApp only: when true (default), renders a native product or product_list message if a Meta catalog is linked to both the store and the WABA; set false to always send a CTA URL card.
+             */
+            preferNativeCatalog?: boolean;
+        } | {
+            type: 'cart';
+            /**
+             * Connected commerce store account ID (Shopify or WooCommerce).
+             */
+            storeAccountId: string;
+            /**
+             * Cart ID returned by the store UCP cart endpoint. Zernio creates a checkout and renders a link card with the untouched checkoutUrl.
+             */
+            cartId: string;
+            /**
+             * Button label shown on the card (max 20 characters). Defaults to Buy now or Checkout.
+             */
+            ctaLabel?: string;
+        } | {
+            type: 'checkout';
+            /**
+             * Connected commerce store account ID (Shopify or WooCommerce).
+             */
+            storeAccountId: string;
+            /**
+             * Cart ID to convert into a checkout when checkoutUrl is not already provided.
+             */
+            cartId?: string;
+            /**
+             * Optional checkout identifier from the store.
+             */
+            checkoutId?: string;
+            /**
+             * Direct checkout or continue URL returned by the store. Sent verbatim, never rewritten or wrapped.
+             */
+            checkoutUrl?: string;
+            /**
+             * Optional card headline (max 80 characters).
+             */
+            title?: string;
+            /**
+             * Optional card subtitle or total summary (max 80 characters).
+             */
+            subtitle?: string;
+            /**
+             * Optional product or checkout header image URL.
+             */
+            imageUrl?: string;
+            /**
+             * Button label shown on the card (max 20 characters). Defaults to Buy now or Checkout.
+             */
+            ctaLabel?: string;
         };
     };
     headers: {

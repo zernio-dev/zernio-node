@@ -162,6 +162,8 @@ export const getPostMetrics = <ThrowOnError extends boolean = false>(options?: O
  * - `groupBy`: `account` (the default, one row per account and period), `platform` or `none`.
  * - `granularity`: `total` (the default), `day`, `week` (rows start on Monday) or `month`. A row's `date` is the start of its period, never before `fromDate`.
  * - `attribution`: `publish` (the default) counts each post on the day it was published; `received` counts each interaction on the day it arrived, for windows up to 92 days.
+ * - With `received`, a post's first reading counts on its publish day and later readings count the increase on the day it arrived, so days before tracking started show only that first credit, for the posts published on them.
+ * - Days of `received` computed before 2026-12-17 keep an older split: everything a post had by the end of its first sync day counts on its publish day.
  * - `granularity=week&groupBy=platform&metrics=postCount,engagementRate`: how many posts each platform got per week and their pooled engagement rate. The newer way to read `GET /v1/analytics/posting-frequency`.
  *
  * Without `fromDate` and `toDate` it reads the last 90 days; the window is at most 366 days. Followers are one value per day, taken at 02:00 UTC. `GET /v1/metrics/catalog?entity=accounts` lists every metric with the platforms that report it.
@@ -882,6 +884,8 @@ export const getYouTubeDemographics = <ThrowOnError extends boolean = false>(opt
  *
  * `totals` sums the whole range for the applied filters (pass `accountId` for one account). With attribution "publish" they are the lifetime metrics of posts published in the range, with "received" the engagement that arrived in the range.
  *
+ * With "received", a post's first reading is the exception: it counts in `totals` only when the range holds the post's publish date.
+ *
  * The newer way to read this is `GET /v1/metrics/accounts` with `granularity=day`, grouped by `account`, `platform` or `none`.
  *
  */
@@ -900,7 +904,9 @@ export const getDailyMetrics = <ThrowOnError extends boolean = false>(options?: 
  *
  * ### Daily and total metrics
  *
- * Daily and total metrics use received attribution: each day holds the engagement that arrived that day, on any post. So `totals` is always the sum of `daily`.
+ * Daily and total metrics use received attribution: each day holds the engagement that arrived that day, on any post, and a post's first reading counts on its publish day. So `totals` is always the sum of `daily`.
+ *
+ * Days computed before 2026-12-17 keep an older split: everything a post had by the end of its first sync day counts on its publish day.
  *
  * ### Post lists
  *

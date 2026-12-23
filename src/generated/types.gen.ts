@@ -8853,9 +8853,7 @@ export type CommentAttachment = {
 };
 
 /**
- * Actions taken on the matched comment itself (comment trigger only; ignored on the
- * story-reply and DM doors). They never block or fail the DM: when one cannot run,
- * the log row says why (`likeSkipped`, `hideSkipped`).
+ * Actions taken when a comment automation fires. `likeComment` and `hideComment` act on the matched comment (comment trigger only); `sendCheckout` builds a live checkout from a connected store and DMs the untouched checkout link card.
  *
  */
 export type CommentAutomationActions = {
@@ -8867,6 +8865,10 @@ export type CommentAutomationActions = {
      * Hide the comment once the first DM has been attempted, so the private reply is never sent to an already hidden comment.
      */
     hideComment?: boolean;
+    /**
+     * Build a live product checkout from a connected store and DM the untouched checkout link card. Pass null on PATCH to clear.
+     */
+    sendCheckout?: (CommentAutomationSendCheckoutAction | null);
 };
 
 /**
@@ -9240,6 +9242,32 @@ export type CommentAutomationRepeatPolicy = {
      * every_comment only (400 with once). Hours after a DM during which the same person is not DMed again.
      */
     cooldownHours?: number;
+};
+
+/**
+ * Send a product checkout card DM using the connected store's untouched checkout URL. Mutually exclusive with buttons, template, and quickReplies.
+ */
+export type CommentAutomationSendCheckoutAction = {
+    /**
+     * Connected commerce store account ID (Shopify or WooCommerce) on the same profile.
+     */
+    storeAccountId: string;
+    /**
+     * Product ID from the connected store.
+     */
+    productId: string;
+    /**
+     * Optional variant ID. Defaults to the product's first available variant.
+     */
+    variantId?: string;
+    /**
+     * Quantity to add to the checkout cart.
+     */
+    quantity?: number;
+    /**
+     * Checkout button label on the DM card (max 20 characters, defaults to Checkout).
+     */
+    buttonLabel?: string;
 };
 
 /**
@@ -9651,6 +9679,107 @@ export type CommerceMenuItemInput = {
     resourceId?: string;
     items?: Array<CommerceMenuItemInput>;
 };
+
+/**
+ * Connected-store product, cart, or checkout reference. On WhatsApp renders a native product or product_list when a Meta catalog is linked, otherwise a cta_url interactive card (or media carousel). On Instagram and Facebook renders a DM link card with the untouched store or checkout URL.
+ */
+export type CommerceMessageRef = {
+    type: 'product';
+    /**
+     * Connected commerce store account ID (Shopify or WooCommerce).
+     */
+    storeAccountId: string;
+    /**
+     * Single product ID from the connected store. Mutually exclusive with productIds.
+     */
+    productId?: string;
+    /**
+     * Up to 10 product IDs for a WhatsApp product_list or carousel, or an Instagram/Facebook link-card carousel. Mutually exclusive with productId.
+     */
+    productIds?: Array<(string)>;
+    /**
+     * Optional variant ID for single-product sends. Defaults to the first available variant.
+     */
+    variantId?: string;
+    /**
+     * Quantity used when creating a checkout for a single product (defaults to 1).
+     */
+    quantity?: number;
+    /**
+     * When true on a single-product send, creates a live cart and checkout and links directly to the untouched checkoutUrl.
+     */
+    createCheckout?: boolean;
+    /**
+     * WhatsApp product_list header text (max 60 characters).
+     */
+    headerText?: string;
+    /**
+     * WhatsApp product_list section title (max 24 characters).
+     */
+    sectionTitle?: string;
+    /**
+     * Button label shown on the card (max 20 characters).
+     */
+    ctaLabel?: string;
+    /**
+     * WhatsApp only: Meta Commerce Catalog ID linked to the WABA. When omitted, Zernio matches catalogs synced from the store and linked to the WABA.
+     */
+    catalogId?: string;
+    /**
+     * WhatsApp only: when true, renders a native product or product_list message when a Meta catalog is linked; set false to always render a cta_url card.
+     */
+    preferNativeCatalog?: boolean;
+} | {
+    type: 'cart';
+    /**
+     * Connected commerce store account ID (Shopify or WooCommerce).
+     */
+    storeAccountId: string;
+    /**
+     * Cart ID from the store UCP cart endpoint. Zernio creates a checkout and renders a link card with the untouched checkoutUrl.
+     */
+    cartId: string;
+    /**
+     * Button label shown on the card (max 20 characters).
+     */
+    ctaLabel?: string;
+} | {
+    type: 'checkout';
+    /**
+     * Connected commerce store account ID (Shopify or WooCommerce).
+     */
+    storeAccountId: string;
+    /**
+     * Cart ID to convert into a checkout when checkoutUrl is not already provided.
+     */
+    cartId?: string;
+    /**
+     * Optional checkout identifier from the store.
+     */
+    checkoutId?: string;
+    /**
+     * Direct checkout or continue URL returned by the store. Sent verbatim, never rewritten or wrapped.
+     */
+    checkoutUrl?: string;
+    /**
+     * Optional card headline (max 80 characters).
+     */
+    title?: string;
+    /**
+     * Optional card subtitle or total summary (max 80 characters).
+     */
+    subtitle?: string;
+    /**
+     * Optional product or checkout header image URL.
+     */
+    imageUrl?: string;
+    /**
+     * Button label shown on the card (max 20 characters).
+     */
+    ctaLabel?: string;
+};
+
+export type type16 = 'product';
 
 export type CommerceMetafield = {
     namespace: string;
@@ -11788,7 +11917,7 @@ export type status34 = 'draft' | 'active' | 'paused' | 'closed';
 /**
  * Same as economics.type.
  */
-export type type16 = 'cpm' | 'per_post' | 'pool' | 'retainer' | 'commission' | 'ad_performance';
+export type type17 = 'cpm' | 'per_post' | 'pool' | 'retainer' | 'commission' | 'ad_performance';
 
 /**
  * `open`: any change. `increase_only`: a creator joined, so only changes that pay creators more. `locked`: none.
@@ -12021,7 +12150,7 @@ export type CreatorCampaignEconomicsCommission = {
     budgetCents: number;
 } & CreatorCampaignCommissionTerms;
 
-export type type17 = 'commission';
+export type type18 = 'commission';
 
 export type CreatorCampaignEconomicsCpm = {
     type: 'cpm';
@@ -12310,7 +12439,7 @@ export type CreatorPortalEconomics = {
     type: 'commission';
 } & CreatorCampaignCommissionTerms);
 
-export type type18 = 'cpm';
+export type type19 = 'cpm';
 
 export type CreatorPortalInvite = {
     kind: 'invite';
@@ -13895,7 +14024,7 @@ export type DmButton = {
     phone?: string;
 };
 
-export type type19 = 'url' | 'postback' | 'phone';
+export type type20 = 'url' | 'postback' | 'phone';
 
 export type EmailAddress = {
     email: string;
@@ -14117,7 +14246,7 @@ export type EmailLabel = {
     } | null;
 };
 
-export type type20 = 'system' | 'user';
+export type type21 = 'system' | 'user';
 
 export type EmailListMeta = {
     /**
@@ -14245,7 +14374,7 @@ export type EmailSendAs = {
 /**
  * `primary` is the mailbox's own address, `alias` a provider alias, `shared` a declared address (shared mailbox, delegate or alias).
  */
-export type type21 = 'primary' | 'alias' | 'shared';
+export type type22 = 'primary' | 'alias' | 'shared';
 
 /**
  * `pending`: Gmail has not verified the alias, so sends from it are refused. `unverified`: declared and not sent from yet; it becomes `accepted` after its first send.
@@ -14539,7 +14668,7 @@ export type ErrorResponse = {
 /**
  * Error class for programmatic handling.
  */
-export type type22 = 'invalid_request_error' | 'authentication_error' | 'permission_error' | 'not_found' | 'rate_limit_error' | 'platform_error' | 'api_error';
+export type type23 = 'invalid_request_error' | 'authentication_error' | 'permission_error' | 'not_found' | 'rate_limit_error' | 'platform_error' | 'api_error';
 
 /**
  * Meta ad create failures only. The step that failed:
@@ -14783,7 +14912,7 @@ export type ExternalPostMediaItem = {
     unavailableReason?: 'platform_withheld';
 };
 
-export type type23 = 'image' | 'video';
+export type type24 = 'image' | 'video';
 
 /**
  * unavailable means the media file could not be retrieved (url is null or, for LinkedIn videos, a cover image standing in for the file). available or absent means the file is available at url (older synced items omit the field).
@@ -15435,7 +15564,7 @@ export type FlowAutomationDefinition = {
 /**
  * Read from the graph's trigger node; sent, it must agree with it. Absent while the graph has no trigger node.
  */
-export type type24 = 'inbound_message' | 'api_call' | 'whatsapp_event' | 'referral' | 'story_mention' | 'comment' | 'reaction' | 'lead_received';
+export type type25 = 'inbound_message' | 'api_call' | 'whatsapp_event' | 'referral' | 'story_mention' | 'comment' | 'reaction' | 'lead_received';
 
 export type FollowerStatsResponse = {
     accounts?: Array<AccountWithFollowerStats>;
@@ -16502,7 +16631,7 @@ export type topicType = 'STANDARD' | 'EVENT' | 'OFFER';
 /**
  * Button action type: LEARN_MORE, BOOK, ORDER, SHOP, SIGN_UP, CALL. CALL dials the phone number of the listing and ignores url.
  */
-export type type25 = 'LEARN_MORE' | 'BOOK' | 'ORDER' | 'SHOP' | 'SIGN_UP' | 'CALL';
+export type type26 = 'LEARN_MORE' | 'BOOK' | 'ORDER' | 'SHOP' | 'SIGN_UP' | 'CALL';
 
 /**
  * A Google Business Profile review, as returned by every gmb-reviews read endpoint.
@@ -16905,7 +17034,7 @@ export type GoogleListingGroupFilterNode = {
     } | null;
 };
 
-export type type26 = 'SUBDIVISION' | 'UNIT_INCLUDED' | 'UNIT_EXCLUDED';
+export type type27 = 'SUBDIVISION' | 'UNIT_INCLUDED' | 'UNIT_EXCLUDED';
 
 export type GoogleListingGroupNode = {
     dimension: GoogleListingGroupDimension;
@@ -20045,7 +20174,7 @@ export type status54 = 'none' | 'pending' | 'approved' | 'failed';
  */
 export type waitingFor2 = 'facebook_permission' | 'business_settings_approval' | 'page_portfolio';
 
-export type type27 = 'reconnect_facebook' | 'approve_in_business_settings' | 'add_page_to_business_portfolio' | 'create_business_portfolio';
+export type type28 = 'reconnect_facebook' | 'approve_in_business_settings' | 'add_page_to_business_portfolio' | 'create_business_portfolio';
 
 /**
  * MIME type of the file to upload. Rejected with a 400 (INVALID_FIELD_VALUE on contentType) when it is not one of these values, so generic types such as application/octet-stream are not accepted here.
@@ -20139,7 +20268,7 @@ export type MediaItem = {
 /**
  * Optional when the item names a connected file (`fileId`): inferred from the file's MIME type.
  */
-export type type28 = 'image' | 'video' | 'gif' | 'document';
+export type type29 = 'image' | 'video' | 'gif' | 'document';
 
 export type MediaSubtitle = {
     /**
@@ -21494,7 +21623,7 @@ export type OrgConnection = {
 
 export type status56 = 'pending' | 'active' | 'revoked';
 
-export type type29 = 'google_domain_wide_delegation' | 'microsoft_admin_consent';
+export type type30 = 'google_domain_wide_delegation' | 'microsoft_admin_consent';
 
 /**
  * A number you bought or ported. Null fields are omitted, except `socialAccountId` and `ownerAccountId`. Credentials stored for the number (such as the SIP digest password) are never returned; `sipAuthUsername` is the only SIP credential field exposed.
@@ -22296,7 +22425,7 @@ export type PortfolioBidStrategy = {
     targetImpressionShare?: (GoogleTargetImpressionShare | null);
 };
 
-export type type30 = 'TARGET_CPA' | 'TARGET_ROAS' | 'MAXIMIZE_CONVERSIONS' | 'MAXIMIZE_CONVERSION_VALUE' | 'TARGET_IMPRESSION_SHARE';
+export type type31 = 'TARGET_CPA' | 'TARGET_ROAS' | 'MAXIMIZE_CONVERSIONS' | 'MAXIMIZE_CONVERSION_VALUE' | 'TARGET_IMPRESSION_SHARE';
 
 export type Post = {
     _id?: string;
@@ -23552,7 +23681,7 @@ export type RcsContent = {
     suggestions?: Array<RcsSuggestion>;
 };
 
-export type type31 = 'text';
+export type type32 = 'text';
 
 export type orientation = 'VERTICAL' | 'HORIZONTAL';
 
@@ -23665,7 +23794,7 @@ export type RcsSuggestion = {
     postbackData?: string;
 };
 
-export type type32 = 'reply';
+export type type33 = 'reply';
 
 export type application = 'BROWSER' | 'WEBVIEW';
 
@@ -24635,7 +24764,7 @@ export type SocialAccount = {
      *
      * - qualityRating: phone number quality rating from Meta (GREEN, YELLOW, RED, or UNKNOWN).
      * - nameStatus: display name review status (APPROVED, PENDING_REVIEW, DECLINED, or NONE). A declined or pending name does not by itself block sending; sendability is reported separately via health_status (can_send_message).
-     * - messagingLimitTier: maximum unique business-initiated conversations per 24h rolling window (TIER_250, TIER_1K, TIER_10K, TIER_100K, or TIER_UNLIMITED). Scales automatically as quality rating improves.
+     * - messagingLimitTier: maximum unique business-initiated conversations per 24h rolling window (TIER_250, TIER_2K, TIER_10K, TIER_100K, TIER_UNLIMITED, UNTIERED, or the legacy TIER_1K). Leaving TIER_250 requires a Meta scaling path, such as business verification, and Meta's approval. From TIER_2K up, Meta may raise it automatically.
      * - verifiedName: Meta-verified business display name.
      * - displayPhoneNumber: formatted phone number (e.g., "+1 555-123-4567").
      * - wabaId: WhatsApp Business Account ID.
@@ -24871,7 +25000,7 @@ export type StagedAdChange = {
 /**
  * Which write was staged: a status route, an update route (campaign, ad set, ad), the campaign targeting route or a create route. `operation` is any other ads write, staged as its request and named by `request`. It has no live read, so its diff shows the sent values only.
  */
-export type type33 = 'campaign_status' | 'ad_set_status' | 'ad_status' | 'campaign_update' | 'ad_set_update' | 'ad_update' | 'campaign_targeting' | 'ad_create' | 'campaign_create' | 'ad_set_create' | 'operation';
+export type type34 = 'campaign_status' | 'ad_set_status' | 'ad_status' | 'campaign_update' | 'ad_set_update' | 'ad_update' | 'campaign_targeting' | 'ad_create' | 'campaign_create' | 'ad_set_create' | 'operation';
 
 /**
  * The operationId of the staged write. Every write in this list accepts `stage: true` in its body, or `?stage=true` when it has no body.
@@ -26314,7 +26443,7 @@ export type status70 = 'active' | 'paused' | 'removing';
  */
 export type method7 = 'shopify' | 'wordpress' | 'wix' | 'webflow' | 'googletagmanager' | 'snippet';
 
-export type type34 = 'CNAME';
+export type type35 = 'CNAME';
 
 /**
  * `auto`: the profile's ad accounts get a forwarding rule for the site's conversions when it is set up. `manual`: only the forwarding rules you create.
@@ -27019,7 +27148,7 @@ export type UploadedFile = {
     mimeType?: string;
 };
 
-export type type35 = 'image' | 'video' | 'document';
+export type type36 = 'image' | 'video' | 'document';
 
 export type UploadTokenResponse = {
     token?: string;
@@ -28342,7 +28471,7 @@ export type event7 = 'account.privacy_request';
  *
  * shop_redact: erase the data you hold about the whole shop. Sent 48 hours after the merchant uninstalled the app.
  */
-export type type36 = 'customer_data_request' | 'customer_redact' | 'shop_redact';
+export type type37 = 'customer_data_request' | 'customer_redact' | 'shop_redact';
 
 /**
  * Webhook payload for account.rate_limited: a mailbox entered a sending cooldown, or (reason daily_cap on a TikTok account) the posts TikTok's daily cap queues run more than 2 days out and the last should publish by resetsAt.
@@ -31375,7 +31504,7 @@ export type WebhookPayloadCommerceOrder = {
 
 export type event53 = 'commerce.order.created' | 'commerce.order.updated' | 'commerce.order.refunded';
 
-export type type37 = 'order';
+export type type38 = 'order';
 
 export type WebhookPayloadCommerceProduct = {
     /**
@@ -31421,8 +31550,6 @@ export type WebhookPayloadCommerceProduct = {
 };
 
 export type event54 = 'commerce.product.created' | 'commerce.product.updated' | 'commerce.product.deleted';
-
-export type type38 = 'product';
 
 /**
  * Webhook payload for contact.updated and contact.deleted, fired after a provider contacts sync (Google Contacts, Outlook) changed a contact. contact.updated also fires after a WhatsApp coexistence address-book change (WhatsApp never fires contact.deleted). Read the contact with `GET /v1/contacts/{id}`.
@@ -38708,6 +38835,10 @@ export type GetDailyMetricsData = {
          *
          * - "publish" (default): sums each post's lifetime total on its publish date.
          * - "received": buckets the per-day increase in engagement by the day it actually arrived (engagement-over-time), so engagement on older posts appears on the day it was gained rather than the post's publish date.
+         *
+         * With "received", a post's first reading is the exception: everything it had gained by then counts on its publish date, along with the post in `postCount`. Days before tracking started therefore show only that credit, for the posts published on them.
+         *
+         * Days computed before 2026-12-17 keep an older split: everything a post had by the end of its first sync day counts on its publish date.
          *
          */
         attribution?: 'publish' | 'received';
@@ -55794,7 +55925,7 @@ export type ListWhatsAppPhoneNumbersResponse = ({
          */
         name_status?: string;
         /**
-         * TIER_250, TIER_1K, TIER_10K, TIER_100K, or TIER_UNLIMITED
+         * TIER_250, TIER_2K, TIER_10K, TIER_100K, TIER_UNLIMITED, UNTIERED, or the legacy TIER_1K
          */
         messaging_limit_tier?: string;
         /**
@@ -67202,6 +67333,7 @@ export type SendInboxMessageData = {
                 type?: string;
             }>;
         }>;
+        commerce?: CommerceMessageRef;
     };
     headers?: {
         /**
@@ -75466,7 +75598,7 @@ export type GetWhatsAppNumberInfoResponse = ({
          */
         quality_rating?: string;
         /**
-         * e.g. TIER_250, TIER_1K, TIER_UNLIMITED
+         * TIER_250, TIER_2K, TIER_10K, TIER_100K, TIER_UNLIMITED, UNTIERED, or the legacy TIER_1K
          */
         messaging_limit_tier?: string;
         throughput?: {
