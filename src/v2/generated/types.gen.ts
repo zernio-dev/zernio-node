@@ -159834,7 +159834,7 @@ export type ListConversationsData = {
         cursor?: string;
         profileId?: string;
         accountId?: string;
-        platform?: 'facebook' | 'instagram' | 'twitter' | 'bluesky' | 'reddit' | 'telegram' | 'whatsapp' | 'sms' | 'rcs' | 'slack' | 'tiktok' | 'imessage' | 'line' | 'wechat' | 'google' | 'microsoft' | 'imap';
+        platform?: 'facebook' | 'instagram' | 'twitter' | 'bluesky' | 'reddit' | 'telegram' | 'whatsapp' | 'sms' | 'rcs' | 'slack' | 'tiktok' | 'imessage' | 'line' | 'wechat' | 'googlechat' | 'google' | 'microsoft' | 'imap';
         status?: 'active' | 'archived';
         /**
          * requests: Facebook Page message requests, read live, one page and no cursor. An Instagram accountId answers 400 platform_limitation.
@@ -159988,7 +159988,7 @@ export type SearchConversationsData = {
         /**
          * Searches only the accounts of this platform.
          */
-        platform?: 'facebook' | 'instagram' | 'twitter' | 'reddit' | 'telegram' | 'whatsapp' | 'sms' | 'rcs' | 'slack' | 'tiktok' | 'imessage' | 'line' | 'wechat' | 'google' | 'microsoft' | 'imap';
+        platform?: 'facebook' | 'instagram' | 'twitter' | 'reddit' | 'telegram' | 'whatsapp' | 'sms' | 'rcs' | 'slack' | 'tiktok' | 'imessage' | 'line' | 'wechat' | 'googlechat' | 'google' | 'microsoft' | 'imap';
     };
     url: '/conversations/search';
 };
@@ -162295,7 +162295,7 @@ export type SearchMessagesData = {
         /**
          * Searches only the accounts of this platform.
          */
-        platform?: 'facebook' | 'instagram' | 'twitter' | 'reddit' | 'telegram' | 'whatsapp' | 'sms' | 'rcs' | 'slack' | 'tiktok' | 'imessage' | 'line' | 'wechat' | 'google' | 'microsoft' | 'imap';
+        platform?: 'facebook' | 'instagram' | 'twitter' | 'reddit' | 'telegram' | 'whatsapp' | 'sms' | 'rcs' | 'slack' | 'tiktok' | 'imessage' | 'line' | 'wechat' | 'googlechat' | 'google' | 'microsoft' | 'imap';
     };
     url: '/messages/search';
 };
