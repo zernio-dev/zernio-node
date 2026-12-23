@@ -73959,7 +73959,10 @@ export type CreateManagedBusinessData = {
         legalName: string;
         website: string;
         industry?: 'ecommerce' | 'software' | 'agency' | 'professional_services' | 'education' | 'hospitality' | 'local_services' | 'media' | 'real_estate' | 'nonprofit' | 'other' | 'crypto' | 'gambling' | 'finance' | 'health' | 'weight_loss' | 'political' | 'dating' | 'adult' | 'weapons' | 'tobacco';
-        vatId: string;
+        /**
+         * The business's VAT ID, EIN or national tax ID. Required for a business. A person or sole trader without one leaves it out and sends `entityType: individual`.
+         */
+        vatId?: string;
         country?: string;
         currency?: 'USD';
         contactName?: string;
@@ -75216,7 +75219,10 @@ export type CreateManagedAdsOnboardingData = {
         legalName: string;
         website: string;
         industry?: 'ecommerce' | 'software' | 'agency' | 'professional_services' | 'education' | 'hospitality' | 'local_services' | 'media' | 'real_estate' | 'nonprofit' | 'other' | 'crypto' | 'gambling' | 'finance' | 'health' | 'weight_loss' | 'political' | 'dating' | 'adult' | 'weapons' | 'tobacco';
-        vatId: string;
+        /**
+         * The business's VAT ID, EIN or national tax ID. Required for a business. A person or sole trader without one leaves it out and sends `entityType: individual`.
+         */
+        vatId?: string;
         country?: string;
         currency?: 'USD';
         contactName?: string;
