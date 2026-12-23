@@ -28668,6 +28668,8 @@ export const checkVerification = <ThrowOnError extends boolean = false>(options:
 /**
  * List TikTok ad pixels
  * Lists pixels and their supported optimization events for a connected TikTok Ads account. The advertiser defaults to the first advertiser on the connection. Reconnect if Pixel Management permission has not been granted.
+ *
+ * For Meta pixels, use `GET /v1/accounts/{accountId}/tracking-tags` with the `accountId` of the Meta Ads connection (platform `metaads`).
  */
 export const listTikTokAdPixels = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<ListTikTokAdPixelsData, ThrowOnError>) => {
     return (options?.client ?? client).get<ListTikTokAdPixelsResponse, ListTikTokAdPixelsError, ThrowOnError>({

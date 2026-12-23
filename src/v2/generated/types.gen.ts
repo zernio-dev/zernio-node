@@ -6659,7 +6659,7 @@ export type AdAccountAdRequest = {
         logo?: '' | string;
     };
     /**
-     * The ad's video: url (a public URL Zernio uploads) or id (a video already in the ad account), with an optional thumbnailUrl. Refused on TikTok (invalid_field_value): send the video URL as imageUrl.
+     * The ad's video: url (a public URL Zernio uploads) or id (a video already in the ad account), with an optional thumbnailUrl. X takes url only (MP4 or MOV, up to 512 MB). Refused on TikTok (invalid_field_value): send the video URL as imageUrl.
      */
     video?: {
         url?: '' | string;
