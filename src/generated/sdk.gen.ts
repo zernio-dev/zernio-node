@@ -21888,7 +21888,7 @@ export const disputeManagedAdReview = <ThrowOnError extends boolean = false>(opt
 
 /**
  * Ask for a recheck of a paused ad
- * "Ask for a recheck" on an ad Zernio paused, once what the pause named is fixed: the Zernio check runs again. A pass (`passed: true`) does not switch the ad on here: Zernio decides it on its next run (about 10 minutes) and the ad stays paused until then.
+ * "Ask for a recheck" on an ad Zernio paused, once what the pause named is fixed: the Zernio check runs again. A pass (`passed: true`) does not switch the ad on in the response; Zernio starts reviewing it immediately and the ad stays paused until that decision completes.
  *
  * ### Errors
  *
