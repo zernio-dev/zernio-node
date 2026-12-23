@@ -2000,6 +2000,14 @@ export type _Error = {
              */
             reason?: string | null;
             /**
+             * On invalid_resource_state for an ad account by Zernio: current status of the managed ad account, or null when not specific to an account.
+             */
+            accountStatus?: string | null;
+            /**
+             * On invalid_resource_state for an ad account by Zernio: true when retrying later can succeed once the account finishes transitioning or is funded/resumed.
+             */
+            retryable?: boolean;
+            /**
              * On account_restricted: when the account first failed with that error.
              */
             since?: string;
@@ -2226,7 +2234,7 @@ export type _Error = {
                  * Microsoft: the AADSTS codes. Meta: the code, then the subcode.
                  */
                 errorCodes?: Array<number>;
-            } | null) | (string | null) | Array<string> | number | Array<{
+            } | null) | (string | null) | (string | null) | boolean | Array<string> | number | Array<{
                 id: string;
                 legalName: string;
                 status: string;
