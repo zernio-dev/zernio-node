@@ -48123,17 +48123,21 @@ export type ConnectAdsError = (unknown | ErrorResponse | {
 export type CreateZernioManagedAdAccountData = {
     body: {
         /**
-         * The profile to open the account in.
+         * Optional: the profile to open the account in. Defaults to the business's linked profile, or creates one for the enrollment when missing.
          */
-        profileId: string;
+        profileId?: string;
         /**
-         * IANA time zone of the account, for example `Europe/Madrid`. Days of spend are counted in it.
+         * Optional: IANA time zone of the account, for example `Europe/Madrid`. Derived from the business's country and registered address when omitted.
          */
-        timeZone: string;
+        timeZone?: string;
         /**
-         * The business the account is for: the `id` of one of the workspace's applications (`GET /v1/ads/managed/enrollment`, `enrollments`). Optional when the workspace has one business.
+         * The business the account is for: the `id` of one of the workspace's applications (`GET /v1/ads/managed/enrollment`, `enrollments`). Optional when it can be resolved from the workspace, `profileId`, `website` or `customerLegalName`.
          */
         enrollmentId?: string;
+        /**
+         * Optional: resolves the business by website domain when `enrollmentId` is omitted.
+         */
+        website?: string;
         /**
          * The legal name of the business the ads are for. Without `enrollmentId`, it picks the business whose legal name matches exactly (case, punctuation and legal suffix aside). Required before the workspace has applied.
          */
@@ -48151,7 +48155,7 @@ export type CreateZernioManagedAdAccountData = {
          */
         dsaPayor?: string;
         /**
-         * Where account alerts are emailed.
+         * Where account alerts are emailed. Defaults to the workspace billing email when omitted.
          */
         alertEmail?: string;
     };

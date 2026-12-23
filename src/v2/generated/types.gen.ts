@@ -73623,17 +73623,21 @@ export type OpenManagedAdAccountData = {
          */
         platform: 'metaads' | 'googleads' | 'microsoftads' | 'linkedinads';
         /**
-         * The profile the account opens in.
+         * Optional: the profile the account opens in. Defaults to the business's linked profile, or creates one for the enrollment when missing.
          */
-        profileId: string;
+        profileId?: string;
         /**
-         * IANA time zone of the account, e.g. Europe/Madrid.
+         * Optional: IANA time zone of the account, e.g. Europe/Madrid. Derived from the business's country and address when omitted.
          */
-        timeZone: string;
+        timeZone?: string;
         /**
-         * The business the account is for, as the managed businesses list returns it; optional while the workspace has one business.
+         * The business the account is for, as the managed businesses list returns it; optional when it can be resolved from the workspace, profileId, website, or customerLegalName.
          */
         enrollmentId?: string;
+        /**
+         * Optional: resolves the business by website domain when enrollmentId is omitted.
+         */
+        website?: string;
         /**
          * Without enrollmentId in a workspace with several businesses: the exact legal name of the one the account is for. The account always carries its business's approved legal name, never this text.
          */
@@ -73651,7 +73655,7 @@ export type OpenManagedAdAccountData = {
          */
         dsaPayor?: string;
         /**
-         * Where the low-budget and paused emails go.
+         * Where the low-budget and paused emails go. Defaults to the workspace billing email when omitted.
          */
         alertEmail?: string;
     };
