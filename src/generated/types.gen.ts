@@ -14386,7 +14386,7 @@ export type ErrorResponse = {
      *
      * **Meta ads refusals.** The ones customers hit most come back with their own `code` instead of `platform_api_error`, the field to fix in `param`, and an English `details.hint` saying how to fix it. `details.fix` ({ label, url }) links the Meta page that resolves it, when there is one.
      *
-     * The code is picked from Meta's numeric `code` and `error_subcode` (and Meta's English developer `message` for the carousel case below), never from `error_user_msg`, so it is the same whatever language Meta wrote `error_user_msg` in. Branch on `code` and show `details.hint`.
+     * The code is picked from Meta's numeric `code` and `error_subcode` (and Meta's English developer `message` for the carousel case and the missing permissions below), never from `error_user_msg`, so it is the same whatever language Meta wrote `error_user_msg` in. Branch on `code` and show `details.hint`.
      *
      * The error `message` starts with that English hint. When the rest of it was only Meta's own wording, written in the ad account's language, it is dropped; a next step Zernio wrote stays after the hint. Meta's error stays whole in `platformError`.
      *
@@ -14403,6 +14403,7 @@ export type ErrorResponse = {
      * - `meta_ad_consent_required`: the Page or Instagram owner chose Meta without ads or less personalized ads (subcode 3858231, 3858412).
      * - `instagram_account_restricted`: Meta restricted the Instagram account the ad runs as (subcode 2207070).
      * - `insufficient_permissions`: the ad account cannot use the Instagram account, or the Facebook user has no advertiser permission on the Page (subcode 1815199, 1815202, 1885499, 1341012, and the Advertise permission case below).
+     * - `insufficient_permissions` (code 200 naming the permission): the login lacks `ads_management`, `ads_read` or `pages_manage_ads`. `details.hint` says which login to reconnect. Reads such as ad account finance and activity answer `invalid_field_value` with the same hint.
      * - `whatsapp_number_not_linked`: the WhatsApp number is no longer linked to the Page (subcode 2446880, 1487246), or the Page has no WhatsApp Business account linked (subcode 2446886) or no verified WhatsApp Business number (subcode 2446125, also returned when pausing an existing click-to-WhatsApp ad; pause its ad set instead).
      * - `invalid_targeting`: Meta refused the audience or a placement (subcode 1487079, 1870247, 2909035, 1870189, 1870188, 1487756, 1487843, 2490562); on `POST /v1/ads/create` only, also when the audience is too narrow to deliver (subcode 2446395), or a placement needs another one alongside it (subcode 2490392, 1815698, on `placements`).
      * - `post_not_boostable`: Meta does not allow the post to be promoted (subcode 2446187, 2875030, 1487472), or the boosted Instagram carousel has more than 10 items, which a Meta carousel ad cannot hold.
