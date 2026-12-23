@@ -20013,6 +20013,10 @@ export type ManagedAdsEnrollment = {
          */
         answer: (string) | null;
         answeredAt: (string) | null;
+        /**
+         * Number of files attached to your answer (omitted when none).
+         */
+        documentCount?: number;
     } | null;
     /**
      * The Zernio fee on media spend the applicant accepted, in basis points. Current managed ad spend has no platform fee.

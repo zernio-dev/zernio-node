@@ -10437,6 +10437,10 @@ export type ManagedBusiness = {
         requestedAt: string | null;
         answer: string | null;
         answeredAt: string | null;
+        /**
+         * Number of files attached to your answer (omitted when none).
+         */
+        documentCount?: number;
     } | null;
     /**
      * The Zernio fee on media spend, in basis points. Current managed ad spend has no platform fee.
@@ -10590,6 +10594,10 @@ export type ManagedBusinessCreateResponse = {
         requestedAt: string | null;
         answer: string | null;
         answeredAt: string | null;
+        /**
+         * Number of files attached to your answer (omitted when none).
+         */
+        documentCount?: number;
     } | null;
     /**
      * The Zernio fee on media spend, in basis points. Current managed ad spend has no platform fee.
@@ -10973,6 +10981,10 @@ export type ManagedAdsOnboarding = {
             requestedAt: string | null;
             answer: string | null;
             answeredAt: string | null;
+            /**
+             * Number of files attached to your answer (omitted when none).
+             */
+            documentCount?: number;
         } | null;
         /**
          * The Zernio fee on media spend, in basis points. Current managed ad spend has no platform fee.
