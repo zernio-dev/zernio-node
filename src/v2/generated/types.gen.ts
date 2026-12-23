@@ -8367,7 +8367,7 @@ export type AdChangeSummary = {
      * The object the write changes, creates or copies.
      */
     target: {
-        type: 'campaign' | 'ad_set' | 'ad' | 'ad_video' | 'audience' | 'destination' | 'conversion_action' | 'conversion_goals' | 'custom_goal' | 'keyword' | 'creative' | 'high_demand_period' | 'lead_form' | 'value_rule_set' | 'label' | 'negative_keyword_list' | 'bid_strategy' | 'shared_budget' | 'seasonality_adjustment' | 'ad_account' | 'catalog' | 'catalog_product' | 'catalog_feed' | 'product_set' | 'rf_prediction' | 'custom_conversion';
+        type: 'campaign' | 'ad_set' | 'ad' | 'ad_video' | 'audience' | 'destination' | 'conversion_action' | 'conversion_goals' | 'custom_goal' | 'keyword' | 'creative' | 'high_demand_period' | 'lead_form' | 'value_rule_set' | 'label' | 'negative_keyword_list' | 'bid_strategy' | 'shared_budget' | 'seasonality_adjustment' | 'data_exclusion' | 'ad_account' | 'catalog' | 'catalog_product' | 'catalog_feed' | 'product_set' | 'rf_prediction' | 'custom_conversion';
         /**
          * The object as the write names it: its Zernio id, or its platform id where the write takes one (copies of ad sets and campaigns, campaign status changes, tracking destinations, conversion actions and goals, lead forms, Google labels, negative keyword lists and bid strategies, and Meta catalogs, catalog products, product sets, custom conversions and reach and frequency predictions). Null for an object the write creates, except a reach and frequency reservation, which names the prediction it reserves, and for a write that spans several objects.
          */
@@ -11495,7 +11495,7 @@ export type AdChange = {
      * The object the write changes, creates or copies.
      */
     target: {
-        type: 'campaign' | 'ad_set' | 'ad' | 'ad_video' | 'audience' | 'destination' | 'conversion_action' | 'conversion_goals' | 'custom_goal' | 'keyword' | 'creative' | 'high_demand_period' | 'lead_form' | 'value_rule_set' | 'label' | 'negative_keyword_list' | 'bid_strategy' | 'shared_budget' | 'seasonality_adjustment' | 'ad_account' | 'catalog' | 'catalog_product' | 'catalog_feed' | 'product_set' | 'rf_prediction' | 'custom_conversion';
+        type: 'campaign' | 'ad_set' | 'ad' | 'ad_video' | 'audience' | 'destination' | 'conversion_action' | 'conversion_goals' | 'custom_goal' | 'keyword' | 'creative' | 'high_demand_period' | 'lead_form' | 'value_rule_set' | 'label' | 'negative_keyword_list' | 'bid_strategy' | 'shared_budget' | 'seasonality_adjustment' | 'data_exclusion' | 'ad_account' | 'catalog' | 'catalog_product' | 'catalog_feed' | 'product_set' | 'rf_prediction' | 'custom_conversion';
         /**
          * The object as the write names it: its Zernio id, or its platform id where the write takes one (copies of ad sets and campaigns, campaign status changes, tracking destinations, conversion actions and goals, lead forms, Google labels, negative keyword lists and bid strategies, and Meta catalogs, catalog products, product sets, custom conversions and reach and frequency predictions). Null for an object the write creates, except a reach and frequency reservation, which names the prediction it reserves, and for a write that spans several objects.
          */
@@ -13401,7 +13401,36 @@ export type GoogleAdsSeasonalityAdjustment = {
      * In the ad account's time zone, with no offset.
      */
     endTime: string;
+    /**
+     * Empty when it applies to every device.
+     */
+    devices: Array<string>;
+    campaignTypes: Array<string>;
+    platformCampaignIds: Array<string>;
     conversionRateModifier: number;
+};
+
+export type GoogleAdsDataExclusion = {
+    /**
+     * The Google Ads data exclusion id.
+     */
+    id: string;
+    resourceName: string;
+    name: string;
+    description: string | null;
+    status: string;
+    /**
+     * CAMPAIGN when it applies to platformCampaignIds, CHANNEL when it applies to campaignTypes.
+     */
+    scope: string;
+    /**
+     * In the ad account's time zone, with no offset.
+     */
+    startTime: string;
+    /**
+     * In the ad account's time zone, with no offset.
+     */
+    endTime: string;
     /**
      * Empty when it applies to every device.
      */
@@ -19148,7 +19177,7 @@ export type AdChangeSummaryOutput = {
      * The object the write changes, creates or copies.
      */
     target: {
-        type: 'campaign' | 'ad_set' | 'ad' | 'ad_video' | 'audience' | 'destination' | 'conversion_action' | 'conversion_goals' | 'custom_goal' | 'keyword' | 'creative' | 'high_demand_period' | 'lead_form' | 'value_rule_set' | 'label' | 'negative_keyword_list' | 'bid_strategy' | 'shared_budget' | 'seasonality_adjustment' | 'ad_account' | 'catalog' | 'catalog_product' | 'catalog_feed' | 'product_set' | 'rf_prediction' | 'custom_conversion';
+        type: 'campaign' | 'ad_set' | 'ad' | 'ad_video' | 'audience' | 'destination' | 'conversion_action' | 'conversion_goals' | 'custom_goal' | 'keyword' | 'creative' | 'high_demand_period' | 'lead_form' | 'value_rule_set' | 'label' | 'negative_keyword_list' | 'bid_strategy' | 'shared_budget' | 'seasonality_adjustment' | 'data_exclusion' | 'ad_account' | 'catalog' | 'catalog_product' | 'catalog_feed' | 'product_set' | 'rf_prediction' | 'custom_conversion';
         /**
          * The object as the write names it: its Zernio id, or its platform id where the write takes one (copies of ad sets and campaigns, campaign status changes, tracking destinations, conversion actions and goals, lead forms, Google labels, negative keyword lists and bid strategies, and Meta catalogs, catalog products, product sets, custom conversions and reach and frequency predictions). Null for an object the write creates, except a reach and frequency reservation, which names the prediction it reserves, and for a write that spans several objects.
          */
@@ -96942,17 +96971,9 @@ export type CreateAdAccountSeasonalityAdjustmentData = {
          */
         description?: string;
         /**
-         * First moment it applies, as YYYY-MM-DDTHH:mm:ss in the ad account's time zone, with no offset. Google takes a future time only.
-         */
-        startTime: string;
-        /**
          * Moment it stops applying, in the same format. After startTime, by 14 days at most.
          */
         endTime: string;
-        /**
-         * How the conversion rate is expected to change: 1.5 is 50% more, 0.7 is 30% less, 1 is no change.
-         */
-        conversionRateModifier: number;
         /**
          * Only these devices. Left out or empty means every device.
          */
@@ -96961,6 +96982,14 @@ export type CreateAdAccountSeasonalityAdjustmentData = {
          * The Google campaign ids it applies to (platformCampaignId on a campaign). Not with campaignTypes.
          */
         platformCampaignIds?: Array<string>;
+        /**
+         * First moment it applies, as YYYY-MM-DDTHH:mm:ss in the ad account's time zone, with no offset. Google takes a future time only.
+         */
+        startTime: string;
+        /**
+         * How the conversion rate is expected to change: 1.5 is 50% more, 0.7 is 30% less, 1 is no change.
+         */
+        conversionRateModifier: number;
         /**
          * Every campaign of these Google types. MULTI_CHANNEL is App campaigns. Not with platformCampaignIds.
          */
@@ -97338,17 +97367,9 @@ export type UpdateAdAccountSeasonalityAdjustmentData = {
          */
         description?: string;
         /**
-         * First moment it applies, as YYYY-MM-DDTHH:mm:ss in the ad account's time zone, with no offset. Google takes a future time only.
-         */
-        startTime?: string;
-        /**
          * Moment it stops applying, in the same format. After startTime, by 14 days at most.
          */
         endTime?: string;
-        /**
-         * How the conversion rate is expected to change: 1.5 is 50% more, 0.7 is 30% less, 1 is no change.
-         */
-        conversionRateModifier?: number;
         /**
          * Only these devices. Left out or empty means every device.
          */
@@ -97357,6 +97378,14 @@ export type UpdateAdAccountSeasonalityAdjustmentData = {
          * The Google campaign ids it applies to (platformCampaignId on a campaign). Not with campaignTypes.
          */
         platformCampaignIds?: Array<string>;
+        /**
+         * First moment it applies, as YYYY-MM-DDTHH:mm:ss in the ad account's time zone, with no offset. Google takes a future time only.
+         */
+        startTime?: string;
+        /**
+         * How the conversion rate is expected to change: 1.5 is 50% more, 0.7 is 30% less, 1 is no change.
+         */
+        conversionRateModifier?: number;
         /**
          * Every campaign of these Google types. MULTI_CHANNEL is App campaigns. Not with platformCampaignIds.
          */
@@ -97488,6 +97517,685 @@ export type UpdateAdAccountSeasonalityAdjustmentResponses = {
 };
 
 export type UpdateAdAccountSeasonalityAdjustmentResponse = UpdateAdAccountSeasonalityAdjustmentResponses[keyof UpdateAdAccountSeasonalityAdjustmentResponses];
+
+export type ListAdAccountDataExclusionsData = {
+    body?: never;
+    path: {
+        /**
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
+         */
+        adAccountId: string;
+    };
+    query?: {
+        /**
+         * Rows per page, 1 to 100. Defaults to 50.
+         */
+        limit?: number;
+        /**
+         * pagination.nextCursor of the previous page, sent with the same query.
+         */
+        cursor?: string;
+        /**
+         * The ads connection to act through. Live reads and writes need it when several connections on the key's profiles reach the ad account (without it, 409 ambiguous_account lists them in accepted), and on a Meta ad account the Facebook or Instagram account id v1 took in accountId works there. That id picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         */
+        connectionId?: string;
+    };
+    url: '/ad-accounts/{adAccountId}/data-exclusions';
+};
+
+export type ListAdAccountDataExclusionsErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `ad_account_not_selected`, `ads_addon_required`, `ads_connection_read_only`, `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `account_not_found`, `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `ads_connection_required`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Not implemented for this resource.
+     *
+     * Error codes: `feature_not_available`.
+     */
+    501: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type ListAdAccountDataExclusionsError = ListAdAccountDataExclusionsErrors[keyof ListAdAccountDataExclusionsErrors];
+
+export type ListAdAccountDataExclusionsResponses = {
+    /**
+     * Success
+     */
+    200: {
+        data: Array<GoogleAdsDataExclusion>;
+        pagination: {
+            /**
+             * Send it as cursor, with the same query, to read the next page; null on the last page. To go back, send again a cursor received earlier: it reads from that point. Cursors do not expire, except where the list says so (changedSince) and where a list relays a platform cursor the platform expires.
+             */
+            nextCursor: string | null;
+            hasMore: boolean;
+        };
+        meta: {
+            /**
+             * When Zernio read and stored the list, null when it could not store it. A stored list is reused up to 10 minutes and dropped after every write through Zernio.
+             */
+            cachedAt: string | null;
+            /**
+             * True when Google refused the read for its quota or rate limit and the last stored list is answered instead.
+             */
+            platformStale: boolean;
+        };
+    };
+};
+
+export type ListAdAccountDataExclusionsResponse = ListAdAccountDataExclusionsResponses[keyof ListAdAccountDataExclusionsResponses];
+
+export type CreateAdAccountDataExclusionData = {
+    body: {
+        name: string;
+        /**
+         * Up to 2,048 characters. An empty string clears it.
+         */
+        description?: string;
+        /**
+         * Moment it stops applying, in the same format. After startTime, by 14 days at most.
+         */
+        endTime: string;
+        /**
+         * Only these devices. Left out or empty means every device.
+         */
+        devices?: Array<'MOBILE' | 'DESKTOP' | 'TABLET'>;
+        /**
+         * The Google campaign ids it applies to (platformCampaignId on a campaign). Not with campaignTypes.
+         */
+        platformCampaignIds?: Array<string>;
+        /**
+         * First moment whose clicks are ignored, as YYYY-MM-DDTHH:mm:ss in the ad account's time zone, with no offset. Google takes a past time only.
+         */
+        startTime: string;
+        /**
+         * Every campaign of these Google types. Not with platformCampaignIds.
+         */
+        campaignTypes?: Array<'SEARCH' | 'DISPLAY' | 'SHOPPING'>;
+    };
+    headers: {
+        'idempotency-key': string;
+    };
+    path: {
+        /**
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
+         */
+        adAccountId: string;
+    };
+    query?: {
+        /**
+         * The ads connection to act through. Live reads and writes need it when several connections on the key's profiles reach the ad account (without it, 409 ambiguous_account lists them in accepted), and on a Meta ad account the Facebook or Instagram account id v1 took in accountId works there. That id picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         */
+        connectionId?: string;
+        /**
+         * true stores the write as a staged change instead of sending it. A write with a body can send stage: true in the body instead.
+         */
+        stage?: 'true' | 'false';
+    };
+    url: '/ad-accounts/{adAccountId}/data-exclusions';
+};
+
+export type CreateAdAccountDataExclusionErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `ad_account_not_selected`, `ads_addon_required`, `ads_connection_read_only`, `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `account_not_found`, `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Not implemented for this resource.
+     *
+     * Error codes: `feature_not_available`.
+     */
+    501: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type CreateAdAccountDataExclusionError = CreateAdAccountDataExclusionErrors[keyof CreateAdAccountDataExclusionErrors];
+
+export type CreateAdAccountDataExclusionResponses = {
+    /**
+     * Success
+     */
+    201: {
+        /**
+         * The Google Ads data exclusion id.
+         */
+        id: string;
+        resourceName: string;
+    };
+    /**
+     * Staged, with stage true in the body or ?stage=true: the write is stored and not sent. It answers the change (object ad_change), found at the Location header until POST /v2/ads/changes/{changeId}/confirm sends it.
+     */
+    202: AdChange;
+};
+
+export type CreateAdAccountDataExclusionResponse = CreateAdAccountDataExclusionResponses[keyof CreateAdAccountDataExclusionResponses];
+
+export type DeleteAdAccountDataExclusionData = {
+    body?: never;
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        /**
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
+         */
+        adAccountId: string;
+        /**
+         * The Google Ads data exclusion id, from GET /ad-accounts/{adAccountId}/data-exclusions.
+         */
+        exclusionId: string;
+    };
+    query?: {
+        /**
+         * The ads connection to act through. Live reads and writes need it when several connections on the key's profiles reach the ad account (without it, 409 ambiguous_account lists them in accepted), and on a Meta ad account the Facebook or Instagram account id v1 took in accountId works there. That id picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         */
+        connectionId?: string;
+        /**
+         * true stores the write as a staged change instead of sending it. A write with a body can send stage: true in the body instead.
+         */
+        stage?: 'true' | 'false';
+    };
+    url: '/ad-accounts/{adAccountId}/data-exclusions/{exclusionId}';
+};
+
+export type DeleteAdAccountDataExclusionErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `ad_account_not_selected`, `ads_addon_required`, `ads_connection_read_only`, `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `account_not_found`, `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Not implemented for this resource.
+     *
+     * Error codes: `feature_not_available`.
+     */
+    501: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type DeleteAdAccountDataExclusionError = DeleteAdAccountDataExclusionErrors[keyof DeleteAdAccountDataExclusionErrors];
+
+export type DeleteAdAccountDataExclusionResponses = {
+    /**
+     * Staged, with stage true in the body or ?stage=true: the write is stored and not sent. It answers the change (object ad_change), found at the Location header until POST /v2/ads/changes/{changeId}/confirm sends it.
+     */
+    202: AdChange;
+    /**
+     * No content
+     */
+    204: void;
+};
+
+export type DeleteAdAccountDataExclusionResponse = DeleteAdAccountDataExclusionResponses[keyof DeleteAdAccountDataExclusionResponses];
+
+export type GetAdAccountDataExclusionData = {
+    body?: never;
+    path: {
+        /**
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
+         */
+        adAccountId: string;
+        /**
+         * The Google Ads data exclusion id, from GET /ad-accounts/{adAccountId}/data-exclusions.
+         */
+        exclusionId: string;
+    };
+    query?: {
+        /**
+         * The ads connection to act through. Live reads and writes need it when several connections on the key's profiles reach the ad account (without it, 409 ambiguous_account lists them in accepted), and on a Meta ad account the Facebook or Instagram account id v1 took in accountId works there. That id picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         */
+        connectionId?: string;
+    };
+    url: '/ad-accounts/{adAccountId}/data-exclusions/{exclusionId}';
+};
+
+export type GetAdAccountDataExclusionErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `ad_account_not_selected`, `ads_addon_required`, `ads_connection_read_only`, `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `account_not_found`, `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `ads_connection_required`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Not implemented for this resource.
+     *
+     * Error codes: `feature_not_available`.
+     */
+    501: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type GetAdAccountDataExclusionError = GetAdAccountDataExclusionErrors[keyof GetAdAccountDataExclusionErrors];
+
+export type GetAdAccountDataExclusionResponses = {
+    /**
+     * Success
+     */
+    200: GoogleAdsDataExclusion;
+};
+
+export type GetAdAccountDataExclusionResponse = GetAdAccountDataExclusionResponses[keyof GetAdAccountDataExclusionResponses];
+
+export type UpdateAdAccountDataExclusionData = {
+    body: {
+        name?: string;
+        /**
+         * Up to 2,048 characters. An empty string clears it.
+         */
+        description?: string;
+        /**
+         * Moment it stops applying, in the same format. After startTime, by 14 days at most.
+         */
+        endTime?: string;
+        /**
+         * Only these devices. Left out or empty means every device.
+         */
+        devices?: Array<'MOBILE' | 'DESKTOP' | 'TABLET'>;
+        /**
+         * The Google campaign ids it applies to (platformCampaignId on a campaign). Not with campaignTypes.
+         */
+        platformCampaignIds?: Array<string>;
+        /**
+         * First moment whose clicks are ignored, as YYYY-MM-DDTHH:mm:ss in the ad account's time zone, with no offset. Google takes a past time only.
+         */
+        startTime?: string;
+        /**
+         * Every campaign of these Google types. Not with platformCampaignIds.
+         */
+        campaignTypes?: Array<'SEARCH' | 'DISPLAY' | 'SHOPPING'>;
+    };
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        /**
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
+         */
+        adAccountId: string;
+        /**
+         * The Google Ads data exclusion id, from GET /ad-accounts/{adAccountId}/data-exclusions.
+         */
+        exclusionId: string;
+    };
+    query?: {
+        /**
+         * The ads connection to act through. Live reads and writes need it when several connections on the key's profiles reach the ad account (without it, 409 ambiguous_account lists them in accepted), and on a Meta ad account the Facebook or Instagram account id v1 took in accountId works there. That id picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         */
+        connectionId?: string;
+        /**
+         * true stores the write as a staged change instead of sending it. A write with a body can send stage: true in the body instead.
+         */
+        stage?: 'true' | 'false';
+    };
+    url: '/ad-accounts/{adAccountId}/data-exclusions/{exclusionId}';
+};
+
+export type UpdateAdAccountDataExclusionErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `ad_account_not_selected`, `ads_addon_required`, `ads_connection_read_only`, `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `account_not_found`, `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Not implemented for this resource.
+     *
+     * Error codes: `feature_not_available`.
+     */
+    501: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type UpdateAdAccountDataExclusionError = UpdateAdAccountDataExclusionErrors[keyof UpdateAdAccountDataExclusionErrors];
+
+export type UpdateAdAccountDataExclusionResponses = {
+    /**
+     * Success
+     */
+    200: GoogleAdsDataExclusion;
+    /**
+     * Staged, with stage true in the body or ?stage=true: the write is stored and not sent. It answers the change (object ad_change), found at the Location header until POST /v2/ads/changes/{changeId}/confirm sends it.
+     */
+    202: AdChange;
+};
+
+export type UpdateAdAccountDataExclusionResponse = UpdateAdAccountDataExclusionResponses[keyof UpdateAdAccountDataExclusionResponses];
 
 export type ListAdAccountNegativeKeywordListsData = {
     body?: never;
