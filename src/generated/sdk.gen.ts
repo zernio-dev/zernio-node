@@ -3001,6 +3001,7 @@ export const hidePost = <ThrowOnError extends boolean = false>(options: OptionsL
  * - Without a body, every failed or pending platform is retried.
  * - Pass `platforms` to retry only some of them, for example the one platform that failed on a partial post. Platforms not listed are left alone.
  * - Prefer this over creating the post again, which posts a second time to the platforms that already published.
+ * - If a platform's error says the post may already be live, check the profile before retrying: a retry sends the post again and can publish it twice.
  *
  * A retry never collides with its own post in the 24-hour duplicate-content check. It still answers 409 when another post with identical content published, or is about to publish, to the same account.
  *
