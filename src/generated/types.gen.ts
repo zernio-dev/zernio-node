@@ -2159,7 +2159,9 @@ export type AdPromotedObject = {
     /**
      * The event the campaign/ad group optimises against.
      *
-     * **Meta:** a standard event like `PURCHASE`, `LEAD`, `COMPLETE_REGISTRATION`, `ADD_TO_CART`. Uppercased internally, so any case works. Required for `goal: conversions`.
+     * **Meta:** a standard event like `PURCHASE`, `LEAD`, `COMPLETE_REGISTRATION`, `ADD_TO_CART`, in any case. Required for `goal: conversions`.
+     *
+     * Meta's standard pixel names work too, spelled exactly: `InitiateCheckout` is sent as `INITIATED_CHECKOUT`, `ViewContent` as `CONTENT_VIEW`. They always mean Meta's standard event; for an event of your own, send `OTHER` with `customEventStr`.
      *
      * **TikTok:** an `optimization_event` code (UPPER_SNAKE, not Meta's vocabulary and not PascalCase), OR the exact event name shown in TikTok Events Manager (auto-resolved to its code). Optional for `goal: conversions`.
      *
@@ -14413,7 +14415,7 @@ export type ErrorResponse = {
      * - `invalid_field_value` on `startDate`: an ad set that already started cannot change its start time (subcode 1487057).
      * - `invalid_field_value` on `platformSpecificData`: a published ad set cannot change its pixel, conversion event or optimization; create a new ad set with `POST /v1/ads/ad-sets` (subcode 3260011).
      * - `invalid_field_value` on `callToAction`: the button is not allowed for the objective in a dynamic creative ad set (subcode 1885396).
-     * - `invalid_field_value` on `promotedObject.customEventType`: Meta does not offer this conversion event for the campaign's objective (subcode 2446814).
+     * - `invalid_field_value` on `promotedObject.customEventType`: Meta does not offer this conversion event for the campaign's objective (subcode 2446814), or has no event with that name (code 100 naming `custom_event_type`).
      * - `invalid_field_value`: the post or creative does not fit the objective of the campaign it belongs to; choose a different objective or goal, or another post or creative (subcode 1487891).
      * - `invalid_field_value`: Meta does not support the file type of an image or video of the ad; send a URL that serves the media file itself in a standard image or video format (subcode 1487411, and 1487677 on `POST /v1/ads/create` only).
      * - On `POST /v1/ads/create` only, `invalid_field_value` on `adSetId`: the ad set already holds 50 ads, the most Meta allows (subcode 2490588), or it passed its end date, was deleted or is archived (subcode 3858750, 3858859, 1487860).
