@@ -427,6 +427,8 @@ export const operations = {
   deleteAdAccountLabel: { method: 'DELETE', path: '/ad-accounts/{adAccountId}/labels/{labelId}' },
   createAdAccountLabelAssignments: { method: 'POST', path: '/ad-accounts/{adAccountId}/labels/{labelId}/assignments' },
   deleteAdAccountLabelAssignments: { method: 'DELETE', path: '/ad-accounts/{adAccountId}/labels/{labelId}/assignments' },
+  listAdAccountExclusions: { method: 'GET', path: '/ad-accounts/{adAccountId}/exclusions', cursor: 'query' },
+  updateAdAccountExclusions: { method: 'PATCH', path: '/ad-accounts/{adAccountId}/exclusions' },
   listAdAccountSeasonalityAdjustments: { method: 'GET', path: '/ad-accounts/{adAccountId}/seasonality-adjustments', cursor: 'query' },
   createAdAccountSeasonalityAdjustment: { method: 'POST', path: '/ad-accounts/{adAccountId}/seasonality-adjustments', idempotencyRequired: true },
   getAdAccountSeasonalityAdjustment: { method: 'GET', path: '/ad-accounts/{adAccountId}/seasonality-adjustments/{adjustmentId}' },
