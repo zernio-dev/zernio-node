@@ -134334,6 +134334,129 @@ export type GetSipTrunkResponses = {
 
 export type GetSipTrunkResponse = GetSipTrunkResponses[keyof GetSipTrunkResponses];
 
+export type UpdateSipTrunkData = {
+    body: {
+        /**
+         * The new host for inbound calls.
+         */
+        sipHost?: string;
+        /**
+         * The new port. Left out, the port stays as it is, also when transport changes.
+         */
+        sipPort?: number;
+        /**
+         * The new transport. tls encrypts media with SRTP; tcp and udp use plain RTP.
+         */
+        transport?: 'tls' | 'tcp' | 'udp';
+    };
+    path: {
+        sipTrunkId: string;
+    };
+    query?: never;
+    url: '/phone-numbers/sip-trunks/{sipTrunkId}';
+};
+
+export type UpdateSipTrunkErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `platform_api_error`, `sip_trunk_not_found`.
+     */
+    404: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `invalid_field_value`, `platform_api_error`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type UpdateSipTrunkError = UpdateSipTrunkErrors[keyof UpdateSipTrunkErrors];
+
+export type UpdateSipTrunkResponses = {
+    /**
+     * Success
+     */
+    200: {
+        id: string;
+        label: string;
+        sipHost: string;
+        sipPort: number | null;
+        transport: string | null;
+        /**
+         * Where your platform sends outbound calls, with the digest username.
+         */
+        termination: {
+            uri: string;
+            username: string;
+        };
+        numbersAttached: number;
+        createdAt: string | null;
+        numbers: Array<{
+            id: string;
+            phoneNumber: string;
+        }>;
+    };
+};
+
+export type UpdateSipTrunkResponse = UpdateSipTrunkResponses[keyof UpdateSipTrunkResponses];
+
 export type ListSipTrunkCarrierCallsData = {
     body?: never;
     path: {

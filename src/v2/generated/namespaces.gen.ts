@@ -1047,6 +1047,7 @@ export function createNamespaces(transport: Transport<OperationId>) {
       listSipTrunks: (options?: OperationInput<T.ListSipTrunksData>) => transport.send<T.ListSipTrunksResponse>('listSipTrunks', options),
       createSipTrunk: (options: OperationInput<T.CreateSipTrunkData>) => transport.send<T.CreateSipTrunkResponse>('createSipTrunk', options),
       getSipTrunk: (options: OperationInput<T.GetSipTrunkData>) => transport.send<T.GetSipTrunkResponse>('getSipTrunk', options),
+      updateSipTrunk: (options: OperationInput<T.UpdateSipTrunkData>) => transport.send<T.UpdateSipTrunkResponse>('updateSipTrunk', options),
       deleteSipTrunk: (options: OperationInput<T.DeleteSipTrunkData>) => transport.send<T.DeleteSipTrunkResponse>('deleteSipTrunk', options),
       listSipTrunkCarrierCalls: (options: OperationInput<T.ListSipTrunkCarrierCallsData>) => transport.send<T.ListSipTrunkCarrierCallsResponse>('listSipTrunkCarrierCalls', options),
       rotateSipTrunkCredentials: (options: OperationInput<T.RotateSipTrunkCredentialsData>) => transport.send<T.RotateSipTrunkCredentialsResponse>('rotateSipTrunkCredentials', options),

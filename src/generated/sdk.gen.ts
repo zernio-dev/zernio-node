@@ -21342,6 +21342,7 @@ export const getAdAccountFinance = <ThrowOnError extends boolean = false>(option
  * - `status` is `blocked` when any check is `error`, `attention` when one is `warning`, else `ok`. It also counts problems that stop delivery but not a create, such as a reached spending limit, so `status` can be `blocked` while `ready` is `true`.
  * - A check that is not `ok` carries the `code` of the create refusal it explains, when there is one: `lead_terms` (`missing`) carries `lead_ads_terms_not_accepted`, which only lead ads hit.
  * - `missing` marks an optional asset that is not set up (a pixel): only the ads that need it are affected.
+ * - `page` describes the Page that `POST /v1/ads/create` uses without `pageId`. When `accountId` is a Facebook or Instagram account with a different Page, its `hint` says so. Without `pageId`, messaging, click-to-WhatsApp and call ads sent with that `accountId` use that account's own Page.
  * - `whatsapp` is `ok` with the number when Meta returns it, else `unknown`: Meta does not share a Page's WhatsApp number with every app, so an empty field is not proof that no number is linked.
  * - An unsettled balance (`account_status` 3) is a `warning`: Meta still accepts creates on it while a payment method is set.
  * - A `fix.url` is either a Meta page or a Zernio dashboard path (starting with `/`).

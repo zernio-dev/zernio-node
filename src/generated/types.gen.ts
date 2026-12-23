@@ -92649,6 +92649,9 @@ export type GetAdInsightsReportError = (ErrorResponse | {
 
 export type GetAdAnalyticsData = {
     path: {
+        /**
+         * The Zernio ad id (`_id` in `GET /v1/ads`). A platform's own ad id is refused: `GET /v1/ads?platformAdId=...` returns the ad with its `_id`.
+         */
         adId: string;
     };
     query?: {

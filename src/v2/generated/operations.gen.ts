@@ -750,6 +750,7 @@ export const operations = {
   listSipTrunks: { method: 'GET', path: '/phone-numbers/sip-trunks' },
   createSipTrunk: { method: 'POST', path: '/phone-numbers/sip-trunks' },
   getSipTrunk: { method: 'GET', path: '/phone-numbers/sip-trunks/{sipTrunkId}' },
+  updateSipTrunk: { method: 'PATCH', path: '/phone-numbers/sip-trunks/{sipTrunkId}' },
   deleteSipTrunk: { method: 'DELETE', path: '/phone-numbers/sip-trunks/{sipTrunkId}' },
   listSipTrunkCarrierCalls: { method: 'GET', path: '/phone-numbers/sip-trunks/{sipTrunkId}/carrier-calls' },
   rotateSipTrunkCredentials: { method: 'POST', path: '/phone-numbers/sip-trunks/{sipTrunkId}/credentials' },
