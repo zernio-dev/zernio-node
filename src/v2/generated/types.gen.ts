@@ -74229,9 +74229,9 @@ export type CreateManagedAdsOnboardingData = {
          */
         replaceOnSuspension?: boolean;
         /**
-         * The ad network to open the managed account on (`googleads` or `metaads`). Answers 404 unless that network is offered for the workspace.
+         * The ad network to open the managed account on. Answers 404 unless that network is offered for the workspace. `linkedinads` needs exactly one LinkedIn company page connected on the profile.
          */
-        platform: 'googleads' | 'metaads';
+        platform: 'metaads' | 'googleads' | 'microsoftads' | 'linkedinads';
         /**
          * IANA time zone of the ad account, e.g. America/New_York or Europe/Madrid.
          */
