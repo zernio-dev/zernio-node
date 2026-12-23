@@ -90916,6 +90916,11 @@ export type UpdateAdData = {
          * - Creatives with an `asset_feed_spec` (several text options, placement or language rules) take text, link, tracking and enhancement edits in place. The new creative is built from the live asset feed with the edited text, and every video, image, label and rule is kept.
          * - On those, `body`, `headline` and `description` replace the one option of that kind. When the feed has several, send `bodies`, `headlines` or `descriptions` with one text per option, in order. `linkUrl` replaces the feed's only destination link.
          * - Image, video and call-to-action changes on asset_feed creatives apply to the story spec (Multiple Text Options creatives). They return 422 when the feed itself holds the images, videos or call-to-action options. Send `placementAssets` to replace a placement feed's media.
+         * - On a carousel, each card shows its own title, description and media. `headline`, `headlines`, `description`, `descriptions`, `imageUrl`, `videoUrl` and `videoId` would change no card, so they return 422, also next to a field that does apply. Nothing is uploaded.
+         * - `leadGenFormId` returns the same 422 when each card of the carousel opens its own instant form.
+         * - On a carousel, `imageUrl` still applies when a card has no image of its own, and a title or description when the ad's asset feed holds or takes that text. `body` changes the text above the cards. The full set replaces the whole carousel with a single image ad.
+         * - On an ad with several destinations (Messenger, Instagram and WhatsApp, for example), each destination has its own button. An edit that cannot keep those buttons returns 422.
+         * - Those edits are a new `callToAction`, `callToActionLink` or `linkUrl`, `placementAssets`, a video in place of an image, the full set, or any edit when the ad runs an existing post.
          * - The live creative's deprecated `standard_enhancements` setting (Meta subcode 3858504) is never sent back; every other enhancement setting is kept.
          * - `existingCreativeId` repoints the ad at a creative from GET /v1/ads/creatives and ignores every other field.
          * - `leadGenFormId` moves a lead ad to another instant form. `caption` sets the display link of a link ad.
