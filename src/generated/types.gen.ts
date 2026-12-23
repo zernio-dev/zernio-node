@@ -98780,8 +98780,16 @@ export type ListManagedAdReviewsResponse = ({
     name: (string) | null;
     platform: 'metaads' | 'googleads';
     managedAdAccountId: string;
+    /**
+     * Whether customer edits to reviewed fields are allowed on this ad.
+     */
+    canEdit?: boolean;
     createdAt: string;
     decidedAt: (string) | null;
+    /**
+     * When the customer asked a person to review a rejection. Null otherwise.
+     */
+    disputedAt?: (string) | null;
     /**
      * What the create asked for: `active` switches the ad on when the Zernio check passes; `paused` ("Create as paused") leaves it off. Null on older reviews.
      */

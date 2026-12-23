@@ -12201,6 +12201,10 @@ export type ManagedAdReview = {
      */
     expectedBy: string | null;
     /**
+     * Whether customer edits to reviewed fields are allowed on this ad.
+     */
+    canEdit: boolean;
+    /**
      * What the create asked for: active switches the ad on when the check passes; paused leaves it off. Null on older reviews.
      */
     requestedStatus: ('active' | 'paused') | null;
@@ -12212,6 +12216,10 @@ export type ManagedAdReview = {
      * When it was decided (ISO 8601). Null while pending.
      */
     decidedAt: string | null;
+    /**
+     * When the customer asked a person to review a rejection (ISO 8601). Null otherwise.
+     */
+    disputedAt: string | null;
     /**
      * An edit of the ad waiting for its own check (pending) or refused (rejected); the ad keeps running the approved version. Null when none.
      */
@@ -12470,6 +12478,10 @@ export type DisputedManagedAdReview = {
      */
     expectedBy: string | null;
     /**
+     * Whether customer edits to reviewed fields are allowed on this ad.
+     */
+    canEdit: boolean;
+    /**
      * What the create asked for: active switches the ad on when the check passes; paused leaves it off. Null on older reviews.
      */
     requestedStatus: ('active' | 'paused') | null;
@@ -12482,6 +12494,10 @@ export type DisputedManagedAdReview = {
      */
     decidedAt: string | null;
     /**
+     * When the second look was asked for (ISO 8601).
+     */
+    disputedAt: string | null;
+    /**
      * An edit of the ad waiting for its own check (pending) or refused (rejected); the ad keeps running the approved version. Null when none.
      */
     pendingChange: {
@@ -12489,10 +12505,6 @@ export type DisputedManagedAdReview = {
         reason: string | null;
         submittedAt: string;
     } | null;
-    /**
-     * When the second look was asked for (ISO 8601).
-     */
-    disputedAt: string | null;
 };
 
 export type ManagedAdAccountConversions = {
