@@ -54548,7 +54548,7 @@ export type CreateConnectionCodeErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `byok_addon_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_account_limit`, `platform_api_error`, `platform_beta_restricted`, `profile_limit_exceeded`, `profile_over_limit`.
+     * Error codes: `byok_addon_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_account_limit`, `platform_api_error`, `platform_beta_restricted`, `platform_not_available_yet`, `profile_limit_exceeded`, `profile_over_limit`.
      */
     403: _Error;
     /**
