@@ -460,6 +460,7 @@ export const operations = {
   validateAdAccountBoost: { method: 'POST', path: '/ad-accounts/{adAccountId}/boosts/validations' },
   createAdAccountMessagingAd: { method: 'POST', path: '/ad-accounts/{adAccountId}/messaging-ads', idempotencyRequired: true, job: true },
   validateAdAccountMessagingAd: { method: 'POST', path: '/ad-accounts/{adAccountId}/messaging-ads/validations' },
+  createAdAccountYoutubeAd: { method: 'POST', path: '/ad-accounts/{adAccountId}/youtube-ads', idempotencyRequired: true, job: true },
   listConnectionAdAccounts: { method: 'GET', path: '/accounts/{accountId}/ad-accounts' },
   getConnectionMetaCampaign: { method: 'GET', path: '/accounts/{accountId}/meta-campaigns/{campaignId}' },
   getConnectionMetaAdSet: { method: 'GET', path: '/accounts/{accountId}/meta-ad-sets/{adSetId}' },

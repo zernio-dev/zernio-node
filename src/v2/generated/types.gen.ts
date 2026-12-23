@@ -6811,7 +6811,7 @@ export type AdAccountAdRequest = {
     optimizeCardOrder?: boolean;
     audienceId?: string;
     devices?: Array<'MOBILE' | 'DESKTOP' | 'TABLET' | 'CONNECTED_TV'>;
-    campaignType?: 'display' | 'search' | 'pmax' | 'demand_gen';
+    campaignType?: 'display' | 'search' | 'pmax' | 'demand_gen' | 'shopping';
     locationTargetingType?: 'presence' | 'presence_or_interest';
     assetGroup?: {
         name?: string;
@@ -7081,6 +7081,27 @@ export type AdAccountAdRequest = {
      * Meta only: the creative's `authorization_category`, which Meta requires on ads about social issues, elections or politics. `POLITICAL` marks a political ad, `POLITICAL_WITH_DIGITALLY_CREATED_MEDIA` one whose media is digitally created or altered. Omitted: a new creative in a campaign whose special ad categories include `ISSUES_ELECTIONS_POLITICS` is marked `POLITICAL`, an edited creative keeps its category, and a creative created without an ad gets none. Not with `existingCreativeId`, which reuses a creative as it is.
      */
     authorizationCategory?: 'POLITICAL' | 'POLITICAL_WITH_DIGITALLY_CREATED_MEDIA';
+    /**
+     * A Google Standard Shopping campaign, with campaignType `shopping`: Google builds the ads from the products in the Merchant Center, so the request takes no text, link or image. Not available on ad accounts by Zernio.
+     */
+    shopping?: {
+        /**
+         * The Merchant Center account whose products the campaign advertises. It must already be linked to the Google Ads account, and it cannot be changed after the campaign is created.
+         */
+        merchantId: string;
+        /**
+         * Advertise only the products of the feeds with this label. Omitted, the campaign uses every feed in the Merchant Center. A label that is a country code does not target that country: send `countries` too.
+         */
+        feedLabel?: string;
+        /**
+         * Which campaign bids when several Shopping campaigns of the account advertise the same product: the highest priority wins. Defaults to `low`.
+         */
+        priority?: 'low' | 'medium' | 'high';
+        /**
+         * Also advertise the products sold in local stores (local inventory ads). Google leaves it off by default.
+         */
+        localProducts?: boolean;
+    };
 };
 
 /**
@@ -8007,6 +8028,87 @@ export type AdAccountMessagingAdRequest = {
      * The Instagram account the ad runs as (the creative's instagram_user_id), on create and with adSetId alike. Omitted, it is the Instagram account linked to the Page. Given, it is never swapped: one the ad account cannot use fails with insufficient_permissions on instagramAccountId. List the usable ones with GET /ad-accounts/{adAccountId}/instagram-identities.
      */
     instagramAccountId?: string;
+};
+
+export type AdAccountYoutubeAdRequest = {
+    /**
+     * The 11-character id of the YouTube video to promote, as in youtube.com/watch?v=<id>.
+     */
+    youtubeVideoId: string;
+    /**
+     * The page a click on the ad opens.
+     */
+    linkUrl: string;
+    /**
+     * The advertiser name shown on the ad, up to 25 characters.
+     */
+    businessName: string;
+    /**
+     * Public URL of a square logo (1:1, at least 128 x 128).
+     */
+    logoUrl: string;
+    /**
+     * 1 to 5 headlines of up to 40 characters.
+     */
+    headlines: Array<string>;
+    /**
+     * 1 to 5 long headlines of up to 90 characters. Omitted, the headlines are used.
+     */
+    longHeadlines?: Array<string>;
+    /**
+     * 1 to 5 descriptions of up to 90 characters.
+     */
+    descriptions: Array<string>;
+    /**
+     * Daily budget of the new campaign, in whole units of the ad account currency. Google refuses one below its Demand Gen minimum.
+     */
+    budgetAmount: number;
+    name?: string;
+    /**
+     * Where on YouTube the ad runs. Omitted, all three.
+     */
+    placements?: Array<'youtube_in_stream' | 'youtube_in_feed' | 'youtube_shorts'>;
+    countries?: Array<string>;
+    regions?: Array<{
+        key: string;
+    }>;
+    /**
+     * Whole cities, by their key from the targeting search. Google Ads takes no radius around a city.
+     */
+    cities?: Array<{
+        key: string;
+    }>;
+    zips?: Array<{
+        key: string;
+        name?: string;
+    }>;
+    metros?: Array<{
+        key: string;
+        name?: string;
+    }>;
+    languages?: Array<string>;
+    locationTargetingType?: 'presence' | 'presence_or_interest';
+    audience?: {
+        userLists?: Array<string>;
+        userInterests?: Array<string>;
+        customAudiences?: Array<string>;
+        ageRanges?: Array<{
+            min: 18 | 25 | 35 | 45 | 55 | 65;
+            max?: 24 | 34 | 44 | 54 | 64;
+        }>;
+        genders?: Array<'male' | 'female' | 'undetermined'>;
+    };
+    startDate?: string;
+    endDate?: string;
+    /**
+     * Omitted, or LOWEST_COST_WITH_BID_CAP: clicks at a Target CPC (needs bidAmount). LOWEST_COST_WITHOUT_CAP is Maximize conversions, COST_CAP is Target CPA (needs bidAmount) and LOWEST_COST_WITH_MIN_ROAS is Target ROAS (needs roasAverageFloor); those three need conversion tracking in the ad account. Google has no bidding for video views on this campaign type.
+     */
+    bidStrategy?: 'LOWEST_COST_WITHOUT_CAP' | 'LOWEST_COST_WITH_BID_CAP' | 'COST_CAP' | 'LOWEST_COST_WITH_MIN_ROAS';
+    /**
+     * Target cost per click, or per conversion with COST_CAP, in whole units of the ad account currency. Required unless bidStrategy is LOWEST_COST_WITHOUT_CAP or LOWEST_COST_WITH_MIN_ROAS.
+     */
+    bidAmount?: number;
+    roasAverageFloor?: number;
 };
 
 export type AdAccountCampaignRequest = {
@@ -101222,6 +101324,118 @@ export type ValidateAdAccountMessagingAdResponses = {
 };
 
 export type ValidateAdAccountMessagingAdResponse = ValidateAdAccountMessagingAdResponses[keyof ValidateAdAccountMessagingAdResponses];
+
+export type CreateAdAccountYoutubeAdData = {
+    body: AdAccountYoutubeAdRequest;
+    headers: {
+        'idempotency-key': string;
+    };
+    path: {
+        /**
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
+         */
+        adAccountId: string;
+    };
+    query?: {
+        /**
+         * The ads connection to act through. Live reads and writes need it when several connections on the key's profiles reach the ad account (without it, 409 ambiguous_account lists them in accepted), and on a Meta ad account the Facebook or Instagram account id v1 took in accountId works there. That id picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         */
+        connectionId?: string;
+        /**
+         * true stores the write as a staged change instead of sending it. A write with a body can send stage: true in the body instead.
+         */
+        stage?: 'true' | 'false';
+    };
+    url: '/ad-accounts/{adAccountId}/youtube-ads';
+};
+
+export type CreateAdAccountYoutubeAdErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `ad_account_not_selected`, `ads_addon_required`, `ads_connection_read_only`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `account_not_found`, `platform_api_error`, `post_not_found`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_field_value`, `linked_account_required`, `platform_api_error`, `platform_not_supported`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type CreateAdAccountYoutubeAdError = CreateAdAccountYoutubeAdErrors[keyof CreateAdAccountYoutubeAdErrors];
+
+export type CreateAdAccountYoutubeAdResponses = {
+    /**
+     * Accepted: follow the job in the Location header. Staged, with stage true in the body or ?stage=true: the write is stored and not sent. It answers the change (object ad_change), found at the Location header until POST /v2/ads/changes/{changeId}/confirm sends it.
+     */
+    202: AdCreateJob | AdChange;
+};
+
+export type CreateAdAccountYoutubeAdResponse = CreateAdAccountYoutubeAdResponses[keyof CreateAdAccountYoutubeAdResponses];
 
 export type ListConnectionAdAccountsData = {
     body?: never;
