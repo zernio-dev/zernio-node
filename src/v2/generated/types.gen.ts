@@ -32898,7 +32898,39 @@ export type BalanceTopUpPayment = {
      * Always true, as feeCents is always 0: there is no card fee.
      */
     feeIsExact: boolean;
-    [key: string]: unknown | string | ('succeeded' | 'processing' | 'requires_action') | (string | null) | number | (string | null) | boolean;
+    /**
+     * Virtual bank account details and invoice reference when method is bank_transfer.
+     */
+    bankTransfer?: BalanceTopUpBankTransfer;
+    [key: string]: unknown | string | ('succeeded' | 'processing' | 'requires_action') | (string | null) | number | (string | null) | boolean | BalanceTopUpBankTransfer | undefined;
+};
+
+export type BalanceTopUpBankTransfer = {
+    type: 'us_bank_transfer' | 'eu_bank_transfer';
+    currency: 'usd' | 'eur';
+    amountCents: number;
+    taxCents: number;
+    amountDueCents: number;
+    invoiceId: string;
+    invoiceUrl: string | null;
+    reference: string;
+    exchangeRate?: {
+        usdPerEur: number;
+        rateDate: string;
+        [key: string]: unknown | number | string;
+    };
+    financialAddresses: Array<{
+        type: string;
+        [key: string]: unknown | string;
+    }>;
+    [key: string]: unknown | ('us_bank_transfer' | 'eu_bank_transfer') | ('usd' | 'eur') | number | string | (string | null) | {
+        usdPerEur: number;
+        rateDate: string;
+        [key: string]: unknown | number | string;
+    } | Array<{
+        type: string;
+        [key: string]: unknown | string;
+    }> | undefined;
 };
 
 export type Payee = {
@@ -167325,6 +167357,7 @@ export type CreateBalanceTopUpData = {
         amountCents: number;
         method: 'card' | 'bank_transfer';
         paymentMethodId?: string;
+        bankTransferType?: 'us_bank_transfer' | 'eu_bank_transfer';
     };
     headers: {
         'idempotency-key': string;
@@ -167709,6 +167742,7 @@ export type CreateBalanceHostedTopUpResponse = CreateBalanceHostedTopUpResponses
 export type PreviewBalanceTopUpData = {
     body: {
         amountCents: number;
+        method?: 'card' | 'bank_transfer';
     };
     path?: never;
     query?: never;
