@@ -12248,7 +12248,7 @@ export type ManagedAdReview = {
 
 export type ManagedAdChange = {
     /**
-     * The id the edit answered in managedReview.id.
+     * The id the edit answered in managedReview.id (meta.managedReview.id when the answer is a list).
      */
     id: string;
     /**
@@ -17640,6 +17640,20 @@ export type ChangedCampaignTargeting = {
      * Demand Gen: the Google ad group that took the locations and languages, the campaign's only one (the `platformAdSetId` of its ad set). Null when the campaign itself took the change.
      */
     adGroupId: string | null;
+    /**
+     * Only on an ad account by Zernio, when the edit waits for the Zernio check: what waits was not written to the network yet, and the rest of the answer does not show it.
+     */
+    managedReview?: {
+        /**
+         * Read the edit with GET /v2/ads/managed-changes/{changeId}.
+         */
+        id: string;
+        status: 'pending';
+        /**
+         * The sentence to show.
+         */
+        message: string;
+    };
 };
 
 export type AssetGroup = {
@@ -17778,6 +17792,20 @@ export type AssetGroupUpdated = {
      * True when Google only checked the change and wrote nothing.
      */
     validateOnly: boolean;
+    /**
+     * Only on an ad account by Zernio, when the edit waits for the Zernio check: what waits was not written to the network yet, and the rest of the answer does not show it.
+     */
+    managedReview?: {
+        /**
+         * Read the edit with GET /v2/ads/managed-changes/{changeId}.
+         */
+        id: string;
+        status: 'pending';
+        /**
+         * The sentence to show.
+         */
+        message: string;
+    };
 };
 
 export type AssetGroupAssetsEdited = {
@@ -17791,6 +17819,20 @@ export type AssetGroupAssetsEdited = {
      * True when Google only checked the change and wrote nothing.
      */
     validateOnly: boolean;
+    /**
+     * Only on an ad account by Zernio, when the edit waits for the Zernio check: what waits was not written to the network yet, and the rest of the answer does not show it.
+     */
+    managedReview?: {
+        /**
+         * Read the edit with GET /v2/ads/managed-changes/{changeId}.
+         */
+        id: string;
+        status: 'pending';
+        /**
+         * The sentence to show.
+         */
+        message: string;
+    };
 };
 
 export type AssetGroupListingGroupFiltersReplaced = {
@@ -17897,6 +17939,20 @@ export type AdSetAssetsAttached = {
     structuredSnippetAssetResourceNames: Array<string>;
     callAssetResourceNames: Array<string>;
     imageAssetResourceNames: Array<string>;
+    /**
+     * Only on an ad account by Zernio, when the edit waits for the Zernio check: what waits was not written to the network yet, and the rest of the answer does not show it.
+     */
+    managedReview?: {
+        /**
+         * Read the edit with GET /v2/ads/managed-changes/{changeId}.
+         */
+        id: string;
+        status: 'pending';
+        /**
+         * The sentence to show.
+         */
+        message: string;
+    };
 };
 
 export type CampaignAdSchedule = {
@@ -18155,6 +18211,20 @@ export type CampaignAssetsAttached = {
      * Why Google refused the business name or logo while the rest was attached.
      */
     warnings?: Array<string>;
+    /**
+     * Only on an ad account by Zernio, when the edit waits for the Zernio check: what waits was not written to the network yet, and the rest of the answer does not show it.
+     */
+    managedReview?: {
+        /**
+         * Read the edit with GET /v2/ads/managed-changes/{changeId}.
+         */
+        id: string;
+        status: 'pending';
+        /**
+         * The sentence to show.
+         */
+        message: string;
+    };
 };
 
 export type NegativeKeyword = {
@@ -18246,6 +18316,95 @@ export type AdSet = {
      * The Meta fields named in fields on the read by id, as Meta answers them now. Left out of every other answer.
      */
     platformFields?: {};
+};
+
+export type ChangedAdSet = {
+    id: string;
+    name: string | null;
+    platform: string;
+    platformAdSetId: string;
+    platformCampaignId: string | null;
+    platformAdAccountId: string;
+    /**
+     * The connection that synced the ad set.
+     */
+    accountId: string | null;
+    status: string | null;
+    platformStatus: string | null;
+    /**
+     * LinkedIn: the campaign's own objective (objectiveType), such as WEBSITE_CONVERSION or LEAD_GENERATION; null on other platforms, whose objective is the campaign's.
+     */
+    objective: string | null;
+    optimizationGoal: string | null;
+    billingEvent: string | null;
+    bidStrategy: string | null;
+    bidAmount: number | null;
+    /**
+     * As the platform stores it, in the ad account currency; Google Ads adds amountMicros and the shared budget.
+     */
+    budget: {
+        amount?: number;
+        type?: 'daily' | 'lifetime';
+        [key: string]: unknown | number | ('daily' | 'lifetime') | undefined;
+    } | null;
+    schedule: {
+        startDate?: string;
+        endDate?: string;
+    } | null;
+    /**
+     * The targeting as the platform stores it.
+     */
+    targeting: unknown;
+    /**
+     * Meta: the learning phase, and when Zernio last checked it.
+     */
+    learning: {
+        status?: string;
+        lastSigEditAt?: string;
+        checkedAt?: string;
+    } | null;
+    destinationType: string | null;
+    attributionSpec: Array<{
+        eventType: string;
+        windowDays: number;
+    }>;
+    /**
+     * Meta only: the regulated categories synced on the ad set, or null when none.
+     */
+    regionalRegulatedCategories: Array<string> | null;
+    /**
+     * Meta only: the Verified identity IDs synced on the ad set (such as universal_beneficiary and universal_payer), or null when none.
+     */
+    regionalRegulationIdentities: {
+        [key: string]: string;
+    } | null;
+    currency: string | null;
+    origin: 'zernio' | 'external';
+    platformCreatedAt: string | null;
+    createdAt: string;
+    updatedAt: string;
+    /**
+     * When a sync last read the ad set from the platform. A sync that lists every ad set of the ad account counts for each ad set that is not completed or deleted, and a sync that stores a change counts for that ad set. Edits made through Zernio move updatedAt and not syncedAt. GET /v2/ad-sets/{adSetId}/live-status reads its status from the platform now, and fields on GET /v2/ad-sets/{adSetId} reads its Meta configuration.
+     */
+    syncedAt: string | null;
+    /**
+     * The Meta fields named in fields on the read by id, as Meta answers them now. Left out of every other answer.
+     */
+    platformFields?: {};
+    /**
+     * Only on an ad account by Zernio, when the edit waits for the Zernio check: what waits was not written to the network yet, and the rest of the answer does not show it.
+     */
+    managedReview?: {
+        /**
+         * Read the edit with GET /v2/ads/managed-changes/{changeId}.
+         */
+        id: string;
+        status: 'pending';
+        /**
+         * The sentence to show.
+         */
+        message: string;
+    };
 };
 
 export type AdSetLiveStatus = {
@@ -18432,6 +18591,74 @@ export type AdSetAudiences = {
      * On a read: when Zernio last stored this from Google, on the Google sync or right after a change made through Zernio. A change leaves it out: it answers what Google holds right after the change.
      */
     syncedAt?: string;
+};
+
+export type ChangedAdSetAudiences = {
+    /**
+     * The Zernio ad set id.
+     */
+    adSetId: string;
+    /**
+     * The Google Ads ad group id.
+     */
+    adGroupId: string;
+    /**
+     * The Google Ads campaign id.
+     */
+    campaignId: string;
+    /**
+     * The campaign's Google channel type: DEMAND_GEN or DISPLAY.
+     */
+    channelType: string;
+    /**
+     * Where Google keeps the lists: in an Audience resource (Demand Gen ad groups with use_audience_grouped), or as one ad group criterion per list.
+     */
+    storage: 'audience' | 'user_list_criteria';
+    /**
+     * The user list ids the ad group targets.
+     */
+    audienceInclude: Array<string>;
+    /**
+     * The user list ids the ad group excludes.
+     */
+    audienceExclude: Array<string>;
+    /**
+     * The Audience resource of the ad group, when Google keeps its lists in one.
+     */
+    audience: {
+        id: string;
+        name: string;
+        /**
+         * How many other ad groups and asset groups use this Audience. A write never changes a shared Audience: it gives this ad group its own copy.
+         */
+        usedElsewhere: number;
+    } | null;
+    /**
+     * On a read: the same time as `syncedAt`. On a change: when Zernio read the answer back from Google, or null.
+     */
+    cachedAt: string | null;
+    /**
+     * On a read: always false. On a change: true when Google refused the read back for its quota and the last known values are answered.
+     */
+    stale: boolean;
+    /**
+     * On a read: when Zernio last stored this from Google, on the Google sync or right after a change made through Zernio. A change leaves it out: it answers what Google holds right after the change.
+     */
+    syncedAt?: string;
+    /**
+     * Only on an ad account by Zernio, when the edit waits for the Zernio check: what waits was not written to the network yet, and the rest of the answer does not show it.
+     */
+    managedReview?: {
+        /**
+         * Read the edit with GET /v2/ads/managed-changes/{changeId}.
+         */
+        id: string;
+        status: 'pending';
+        /**
+         * The sentence to show.
+         */
+        message: string;
+    };
 };
 
 export type Ad = {
@@ -92982,6 +93209,22 @@ export type CreateAdAccountKeywordsResponses = {
      */
     201: {
         data: Array<AdKeyword>;
+        meta?: {
+            /**
+             * Only on an ad account by Zernio, when the edit waits for the Zernio check: what waits was not written to the network yet, and the rest of the answer does not show it.
+             */
+            managedReview?: {
+                /**
+                 * Read the edit with GET /v2/ads/managed-changes/{changeId}.
+                 */
+                id: string;
+                status: 'pending';
+                /**
+                 * The sentence to show.
+                 */
+                message: string;
+            };
+        };
     };
     /**
      * Staged, with stage true in the body or ?stage=true: the write is stored and not sent. It answers the change (object ad_change), found at the Location header until POST /v2/ads/changes/{changeId}/confirm sends it.
@@ -94744,6 +94987,20 @@ export type UpdateAdAccountExtensionAssetsResponses = {
          * The assets Google edited.
          */
         updated: number;
+        /**
+         * Only on an ad account by Zernio, when the edit waits for the Zernio check: what waits was not written to the network yet, and the rest of the answer does not show it.
+         */
+        managedReview?: {
+            /**
+             * Read the edit with GET /v2/ads/managed-changes/{changeId}.
+             */
+            id: string;
+            status: 'pending';
+            /**
+             * The sentence to show.
+             */
+            message: string;
+        };
     };
     /**
      * Staged, with stage true in the body or ?stage=true: the write is stored and not sent. It answers the change (object ad_change), found at the Location header until POST /v2/ads/changes/{changeId}/confirm sends it.
@@ -94912,6 +95169,22 @@ export type CreateAdAccountExtensionAssetsResponses = {
      */
     201: {
         data: Array<GoogleAccountExtensionAssetAdded>;
+        meta?: {
+            /**
+             * Only on an ad account by Zernio, when the edit waits for the Zernio check: what waits was not written to the network yet, and the rest of the answer does not show it.
+             */
+            managedReview?: {
+                /**
+                 * Read the edit with GET /v2/ads/managed-changes/{changeId}.
+                 */
+                id: string;
+                status: 'pending';
+                /**
+                 * The sentence to show.
+                 */
+                message: string;
+            };
+        };
     };
     /**
      * Staged, with stage true in the body or ?stage=true: the write is stored and not sent. It answers the change (object ad_change), found at the Location header until POST /v2/ads/changes/{changeId}/confirm sends it.
@@ -109585,6 +109858,20 @@ export type UpdateAdSetAssetsResponses = {
          * The assets Google edited.
          */
         updated: number;
+        /**
+         * Only on an ad account by Zernio, when the edit waits for the Zernio check: what waits was not written to the network yet, and the rest of the answer does not show it.
+         */
+        managedReview?: {
+            /**
+             * Read the edit with GET /v2/ads/managed-changes/{changeId}.
+             */
+            id: string;
+            status: 'pending';
+            /**
+             * The sentence to show.
+             */
+            message: string;
+        };
     };
     /**
      * Staged, with stage true in the body or ?stage=true: the write is stored and not sent. It answers the change (object ad_change), found at the Location header until POST /v2/ads/changes/{changeId}/confirm sends it.
@@ -110970,6 +111257,20 @@ export type UpdateCampaignAssetsResponses = {
          * The assets Google edited.
          */
         updated: number;
+        /**
+         * Only on an ad account by Zernio, when the edit waits for the Zernio check: what waits was not written to the network yet, and the rest of the answer does not show it.
+         */
+        managedReview?: {
+            /**
+             * Read the edit with GET /v2/ads/managed-changes/{changeId}.
+             */
+            id: string;
+            status: 'pending';
+            /**
+             * The sentence to show.
+             */
+            message: string;
+        };
     };
     /**
      * Staged, with stage true in the body or ?stage=true: the write is stored and not sent. It answers the change (object ad_change), found at the Location header until POST /v2/ads/changes/{changeId}/confirm sends it.
@@ -111959,7 +112260,7 @@ export type UpdateAdSetResponses = {
     /**
      * Success
      */
-    200: AdSet;
+    200: ChangedAdSet;
     /**
      * Staged, with stage true in the body or ?stage=true: the write is stored and not sent. It answers the change (object ad_change), found at the Location header until POST /v2/ads/changes/{changeId}/confirm sends it.
      */
@@ -112776,7 +113077,7 @@ export type UpdateAdSetAudiencesResponses = {
     /**
      * Success
      */
-    200: AdSetAudiences;
+    200: ChangedAdSetAudiences;
     /**
      * Staged, with stage true in the body or ?stage=true: the write is stored and not sent. It answers the change (object ad_change), found at the Location header until POST /v2/ads/changes/{changeId}/confirm sends it.
      */
