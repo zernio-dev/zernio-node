@@ -9170,7 +9170,7 @@ export type ManagedAdsApplicationNeedsInfoWebhook = {
     createdAt: string;
     data: {
         /**
-         * confirm_contact_email: confirm the code emailed to contactEmail with confirmManagedBusinessEmail. answer_review_question: answer object.infoRequest with answerManagedBusinessInfoRequest.
+         * answer_review_question: answer object.infoRequest with answerManagedBusinessInfoRequest. confirm_contact_email is a legacy value no longer emitted.
          */
         needs: Array<'confirm_contact_email' | 'answer_review_question'>;
         object: ManagedBusiness | {

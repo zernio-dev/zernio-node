@@ -19830,11 +19830,11 @@ export type ManagedAdsEnrollment = {
     contactEmail: (string) | null;
     contactEmailVerified: boolean;
     /**
-     * When the latest confirmation code was sent (ISO 8601). Null once the email is confirmed.
+     * Legacy field; always null for new enrollments (no email verification code is sent).
      */
     contactEmailVerificationSentAt: (string) | null;
     /**
-     * When the latest confirmation code expires (ISO 8601). Null once the email is confirmed.
+     * Legacy field; always null for new enrollments (no email verification code is sent).
      */
     contactEmailVerificationExpiresAt: (string) | null;
     contactPhone: (string) | null;
@@ -98705,7 +98705,7 @@ export type GetAdBudgetResponse = ({
          */
         enrollment: {
             /**
-             * `awaiting_email_verification` until the code emailed to the contact email is confirmed, as `GET /v1/ads/managed/enrollment` says.
+             * `approved` when the checks passed, `pending` while Zernio reviews it, or `rejected` with `reason`. `awaiting_email_verification` is a legacy status only; no email verification code is sent or required.
              */
             status?: 'awaiting_email_verification' | 'pending' | 'approved' | 'rejected';
             reason?: (string) | null;
@@ -98836,7 +98836,7 @@ export type GetAdSpendStatementResponse = ({
     from: string;
     to: string;
     /**
-     * The Zernio fee on media spend, in basis points.
+     * The Zernio fee on media spend, in basis points. Current managed ad spend has no platform fee.
      */
     feeBps: number;
     /**
