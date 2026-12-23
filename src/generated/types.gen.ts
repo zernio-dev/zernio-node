@@ -48132,6 +48132,10 @@ export type CreateZernioManagedAdAccountData = {
          */
         timeZone?: string;
         /**
+         * ISO 4217 account currency (`USD`, `EUR`, or `GBP`). Immutable after creation. `EUR` and `GBP` require multi-currency enablement on the workspace and settle against your USD balance at 0% pass-through daily ECB reference rates.
+         */
+        currency?: 'USD' | 'EUR' | 'GBP';
+        /**
          * The business the account is for: the `id` of one of the workspace's applications (`GET /v1/ads/managed/enrollment`, `enrollments`). Optional when it can be resolved from the workspace, `profileId`, `website` or `customerLegalName`.
          */
         enrollmentId?: string;

@@ -4329,7 +4329,9 @@ export const connectAds = <ThrowOnError extends boolean = false>(options: Option
 
 /**
  * Open an ad account by Zernio
- * "Create an ad account with Zernio": opens a Meta or Google ad account that Zernio owns and pays for, in the profile, funded from your balance. USD only. Every call opens another account: send an `Idempotency-Key` to retry one safely.
+ * "Create an ad account with Zernio": opens a Meta or Google ad account that Zernio owns and pays for, in the profile, funded from your USD balance. Every call opens another account: send an `Idempotency-Key` to retry one safely.
+ *
+ * Accounts default to `USD`. Workspaces enabled for multi-currency can also open `EUR` or `GBP` accounts (immutable after creation, settled against your USD balance at 0% pass-through using the locked daily ECB reference rate).
  *
  * Google Ads (`googleads`) is available to every workspace. Meta (`metaads`) is not offered yet and answers 404.
  *

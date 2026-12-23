@@ -73631,6 +73631,10 @@ export type OpenManagedAdAccountData = {
          */
         timeZone?: string;
         /**
+         * ISO 4217 account currency (USD, EUR, or GBP). Immutable after creation; defaults to USD. EUR and GBP require multi-currency enablement on the workspace and settle against the USD balance at 0% pass-through daily ECB rates.
+         */
+        currency?: 'USD' | 'EUR' | 'GBP';
+        /**
          * The business the account is for, as the managed businesses list returns it; optional when it can be resolved from the workspace, profileId, website, or customerLegalName.
          */
         enrollmentId?: string;
