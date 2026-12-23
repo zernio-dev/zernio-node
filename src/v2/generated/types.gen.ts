@@ -13800,7 +13800,7 @@ export type CampaignListItem = {
         costPerFollow: number | null;
     }>;
     /**
-     * With include=results: the uploaded results over the range and every formula they allow, by metric key (labels in resultMetrics).
+     * With include=results: the uploaded results over the range and every formula they allow, by metric key (labels in resultMetrics). On an Apple Ads campaign of a profile with RevenueCat connected, these include `revenue`, `revenuecat_trials`, `revenuecat_paid_subscriptions` and their costs, plus `revenuecat_lifetime_revenue` (what the customers the campaign acquired in the range have paid to date, from RevenueCat purchase events) and `revenuecat_lifetime_roas`.
      */
     results?: {
         [key: string]: number;
@@ -14048,7 +14048,7 @@ export type CampaignListItem = {
             costPerFollow: number | null;
         }>;
         /**
-         * With include=results, Apple Ads only: the ad group's RevenueCat revenue (`revenue`) and every formula it allows (`zernio_roas` among them), by metric key.
+         * With include=results, Apple Ads only: the ad group's RevenueCat results over the range (`revenue`, `revenuecat_trials`, `revenuecat_paid_subscriptions`) and every formula they allow (`zernio_roas`, `revenuecat_cost_per_trial`, `revenuecat_cost_per_paid_subscription` among them), by metric key.
          */
         results?: {
             [key: string]: number;
@@ -15612,7 +15612,7 @@ export type CampaignListItem = {
             costPerFollow: number | null;
         }>;
         /**
-         * With include=results, Apple Ads only: the ad group's RevenueCat revenue (`revenue`) and every formula it allows (`zernio_roas` among them), by metric key.
+         * With include=results, Apple Ads only: the ad group's RevenueCat results over the range (`revenue`, `revenuecat_trials`, `revenuecat_paid_subscriptions`) and every formula they allow (`zernio_roas`, `revenuecat_cost_per_trial`, `revenuecat_cost_per_paid_subscription` among them), by metric key.
          */
         results?: {
             [key: string]: number;

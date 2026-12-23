@@ -45778,6 +45778,9 @@ export type GetAllAccountsHealthResponse = ({
             [key: string]: ('granted' | 'missing' | 'not_requested');
         };
         tokenValid?: boolean;
+        /**
+         * When the stored access token expires. Zernio renews most tokens itself, so a near or past date alone does not mean the account must be reconnected: read `needsReconnect`.
+         */
         tokenExpiresAt?: string;
         /**
          * True when the token is expired or revoked, permissions are missing, the account is inactive, or the platform rejected its stored credentials (the same flag the account listing reports as needsReconnection).
@@ -46078,13 +46081,16 @@ export type GetAccountHealthResponse = ({
          * Whether the token is valid
          */
         valid?: boolean;
+        /**
+         * When the stored access token expires. Zernio renews most tokens itself, so a near or past date alone does not mean the account must be reconnected: read `valid` and `issues`.
+         */
         expiresAt?: string;
         /**
-         * Human-readable time until expiry
+         * Human-readable time until expiry, such as `3 days`, or `Never expires`, `Auto-refreshes` (Zernio renews a short-lived token itself), `No expiry` or `Uses the parent account's token`. Absent when `valid` is false.
          */
         expiresIn?: string;
         /**
-         * Whether token expires within 24 hours
+         * Whether the token has expired or is close to it, within a margin that depends on the platform. It does not mean the account must be reconnected.
          */
         needsRefresh?: boolean;
     };
