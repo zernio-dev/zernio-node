@@ -28376,7 +28376,7 @@ export type Call = {
      */
     forwardTo: string | null;
     /**
-     * Outbound phone calls only: what the person hears on answering, before the bridge.
+     * Outbound phone calls only: what the person hears on answering.
      */
     greeting: string | null;
     /**
@@ -156623,6 +156623,10 @@ export type DialFromBrowserSessionData = {
     body: {
         to: string;
         fromNumber?: string;
+        /**
+         * Spoken to the person at the dialed number when they answer, before the recording notice if there is one. Up to 1,000 characters.
+         */
+        greeting?: string;
         /**
          * Record this call or not, instead of the number's setting.
          */

@@ -7868,7 +7868,7 @@ export type CallRecord = {
      */
     forwardTo?: (string) | null;
     /**
-     * Outbound PSTN only. Message spoken to the callee on answer, before the bridge.
+     * Outbound PSTN only. Message spoken to the callee on answer.
      */
     greeting?: (string) | null;
     status?: 'ringing' | 'answered' | 'ended' | 'failed';
