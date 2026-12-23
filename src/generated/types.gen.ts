@@ -98172,6 +98172,14 @@ export type CreateManagedAdsEnrollmentData = {
 export type CreateManagedAdsEnrollmentResponse = ({
     enrollment: ManagedAdsEnrollment;
     /**
+     * Applicant-fixable hints from registry, website, and contact checks. These do not independently block submission or approval. VIES-unavailable warnings do not mean the tax ID is invalid.
+     */
+    warnings: Array<{
+        field: 'vatId' | 'legalName' | 'website' | 'contactEmail' | 'industry' | 'country';
+        code: string;
+        message: string;
+    }>;
+    /**
      * Only with `switchBilling: true` on a per-seat workspace: the switch to usage-based billing that ran (`status: active`).
      */
     billingSwitch?: {

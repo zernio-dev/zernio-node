@@ -21632,6 +21632,7 @@ export const getManagedAdsEnrollment = <ThrowOnError extends boolean = false>(op
  * Ad accounts by Zernio are paid from the usage balance, so the workspace must be on usage-based billing. Send `switchBilling: true` to switch a per-seat workspace in the same request, with the rules and permission of `POST /v1/billing/upgrade-to-metronome`.
  *
  * - Only `legalName`, `website`, and `vatId` (tax ID) are required.
+ * - A tax ID with a known country format that is malformed is rejected with HTTP 400, `invalid_field_value`, and `param: vatId`. VIES validity is different: a VIES-invalid or temporarily unverifiable number is returned as an enrollment warning.
  * - When omitted, `entityType`, `country`, `industry`, `contactName`, and `contactEmail` are derived automatically from the VAT ID, website, and workspace.
  * - Consent is implied under the Terms of Service; documents are requested later via PATCH only if Google advertiser verification asks.
  *
@@ -21640,6 +21641,7 @@ export const getManagedAdsEnrollment = <ThrowOnError extends boolean = false>(op
  * - 400 `missing_required_field` on `vatId`: a tax ID (VAT ID or EIN) is required.
  * - 400 `missing_required_field` on `country`: `country` was omitted and could not be inferred from `vatId`, address, website ccTLD or workspace billing.
  * - 400 `invalid_field_value` on `country`: sanctioned/blocked country (Cuba, Iran, North Korea, Russia).
+ * - 400 `invalid_field_value` on `vatId`: malformed tax ID for the resolved country. Fix the format before applying.
  * - 402 `payment_method_required`: `switchBilling` needs a card first. Nothing changed; `details.switch` and `details.pricing` say so.
  * - 409 `invalid_resource_state` (`details.reason: enrollment_exists`, with `details.enrollmentId`): the same business (same tax id, else same legal name and country) already applied or is approved.
  * - 409 `invalid_resource_state` (`details.reason: application_not_approved`, with `details.enrollmentId`): rejected before. In a workspace with an approved business, only re-applying for a rejected business fails here; other businesses apply independently. Re-applications go through support.

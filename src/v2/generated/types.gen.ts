@@ -10510,6 +10510,92 @@ export type ManagedGoogleVerification = {
     deadline: string | null;
 };
 
+export type ManagedBusinessCreateResult = {
+    /**
+     * The business's id: enrollmentId when opening an ad account by Zernio for it.
+     */
+    id: string;
+    /**
+     * approved when the checks passed, pending while the application is being reviewed, or rejected with decisionReason. awaiting_email_verification is legacy and no longer returned (those businesses report pending).
+     */
+    status: 'pending' | 'approved' | 'rejected' | 'awaiting_email_verification';
+    /**
+     * While pending: automatic (minutes) or person (about a business day). Null once decided.
+     */
+    review: ('automatic' | 'person') | null;
+    /**
+     * The profile the business is linked to, if any.
+     */
+    profileId: string | null;
+    entityType: 'business' | 'individual';
+    /**
+     * True when the applicant verifies their own identity at Google through a client link Zernio shares.
+     */
+    verifiesWithGoogle: boolean;
+    legalName: string;
+    website: string;
+    industry: string;
+    vatId: string;
+    country: string;
+    currency: string;
+    contactName: string;
+    contactEmail: string | null;
+    contactEmailVerified: boolean;
+    contactEmailVerificationSentAt: string | null;
+    contactEmailVerificationExpiresAt: string | null;
+    contactPhone: string | null;
+    registeredAddress: string | null;
+    registrationDocumentUploaded: boolean;
+    representativeIdUploaded: boolean;
+    /**
+     * The brand the ads run under, when it is not the legal name.
+     */
+    brandName: string | null;
+    /**
+     * own: the business advertises itself. client: an agency applies for its client.
+     */
+    applyingFor: ('own' | 'client') | null;
+    /**
+     * With applyingFor client: how the applicant works with that client.
+     */
+    clientNote: string | null;
+    /**
+     * Whether Zernio automatically opens a replacement Meta or Google account for non-enforcement closures (inactivity, billing never activated, or provisioning error), carrying over caps, strikes, review state, tracking and paused campaigns. Never triggers on enforcement or unknown suspensions. Defaults to true when applyingFor is client.
+     */
+    replaceOnSuspension: boolean;
+    /**
+     * While pending: what the review asked for, and the answer once sent (answerManagedBusinessInfoRequest). Null when nothing was asked.
+     */
+    infoRequest: {
+        /**
+         * The requestId to send with the answer.
+         */
+        id: string | null;
+        request: string;
+        requestedAt: string | null;
+        answer: string | null;
+        answeredAt: string | null;
+    } | null;
+    /**
+     * The Zernio fee on media spend, in basis points. Current managed ad spend has no platform fee.
+     */
+    feeBps: number;
+    feeAcceptedAt: string;
+    decisionReason: string | null;
+    decidedAt: string | null;
+    createdAt: string;
+    /**
+     * Applicant-fixable hints from registry, website, and contact checks. These do not independently block submission or approval. VIES-unavailable warnings do not mean the tax ID is invalid.
+     */
+    warnings?: Array<ManagedBusinessWarning>;
+};
+
+export type ManagedBusinessWarning = {
+    field: 'vatId' | 'legalName' | 'website' | 'contactEmail' | 'industry' | 'country';
+    code: string;
+    message: string;
+};
+
 export type DeprecatedEmailVerificationNoOp = {
     /**
      * Always true; email verification codes are no longer required.
@@ -73511,7 +73597,7 @@ export type CreateManagedBusinessResponses = {
     /**
      * Success
      */
-    201: ManagedBusiness;
+    201: ManagedBusinessCreateResult;
 };
 
 export type CreateManagedBusinessResponse = CreateManagedBusinessResponses[keyof CreateManagedBusinessResponses];
