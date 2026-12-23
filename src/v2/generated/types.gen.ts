@@ -27928,6 +27928,133 @@ export type StoreMoney = {
     currency: string;
 };
 
+export type StorefrontProduct = {
+    id: string;
+    accountId: string;
+    platform: 'shopify' | 'woocommerce';
+    source: 'ucp' | 'adapter';
+    title: string;
+    description: string | null;
+    handle: string | null;
+    vendor: string | null;
+    productType: string | null;
+    imageUrl: string | null;
+    images: Array<{
+        url: string;
+        altText: string | null;
+    }>;
+    url: string | null;
+    priceRange: {
+        min: StoreMoney;
+        max: StoreMoney;
+    };
+    availableForSale: boolean;
+    options: Array<{
+        name: string;
+        values: Array<string>;
+    }>;
+    variants: Array<{
+        id: string;
+        title: string;
+        sku: string | null;
+        price: StoreMoney;
+        compareAtPrice: StoreMoney | null;
+        availableForSale: boolean;
+        inventoryQuantity: number | null;
+        options: Array<{
+            name: string;
+            value: string;
+        }>;
+        imageUrl: string | null;
+        url: string | null;
+        checkoutUrl: string | null;
+    }>;
+};
+
+export type StorefrontCart = {
+    id: string;
+    accountId: string;
+    platform: 'shopify' | 'woocommerce';
+    source: 'ucp' | 'adapter';
+    currency: string;
+    lines: Array<{
+        id: string;
+        variantId: string;
+        productId: string | null;
+        title: string;
+        variantTitle: string | null;
+        quantity: number;
+        unitPrice: StoreMoney;
+        totalPrice: StoreMoney;
+        imageUrl: string | null;
+    }>;
+    totals: {
+        subtotal: StoreMoney;
+        discount: StoreMoney | null;
+        shipping: StoreMoney | null;
+        tax: StoreMoney | null;
+        total: StoreMoney;
+        lines: Array<{
+            type: string;
+            label: string;
+            amount: StoreMoney;
+        }>;
+    };
+    continueUrl: string | null;
+    messages: Array<{
+        type: 'info' | 'warning' | 'error';
+        code: string | null;
+        text: string;
+        presentation: ('notice' | 'disclosure') | null;
+        url: string | null;
+        imageUrl: string | null;
+        path: string | null;
+    }>;
+};
+
+export type StorefrontCheckout = {
+    id: string;
+    cartId: string;
+    accountId: string;
+    platform: 'shopify' | 'woocommerce';
+    source: 'ucp' | 'adapter';
+    status: 'ready' | 'requires_escalation' | 'incomplete' | 'completed' | 'canceled';
+    checkoutUrl: string;
+    currency: string;
+    totals: {
+        subtotal: StoreMoney;
+        discount: StoreMoney | null;
+        shipping: StoreMoney | null;
+        tax: StoreMoney | null;
+        total: StoreMoney;
+        lines: Array<{
+            type: string;
+            label: string;
+            amount: StoreMoney;
+        }>;
+    };
+    lines: Array<{
+        id: string;
+        variantId: string;
+        productId: string | null;
+        title: string;
+        variantTitle: string | null;
+        quantity: number;
+        unitPrice: StoreMoney;
+        totalPrice: StoreMoney;
+        imageUrl: string | null;
+    }>;
+    messages: Array<{
+        type: 'info' | 'warning' | 'error';
+        code: string | null;
+        text: string;
+        presentation: ('notice' | 'disclosure') | null;
+        url: string | null;
+        imageUrl: string | null;
+        path: string | null;
+    }>;
+};
+
 export type ProductStateChangeJob = {
     id: string;
     status: 'queued' | 'running' | 'succeeded' | 'failed';
@@ -146557,6 +146684,576 @@ export type CreateProductResponses = {
 };
 
 export type CreateProductResponse = CreateProductResponses[keyof CreateProductResponses];
+
+export type SearchStoreProductsData = {
+    body: {
+        /**
+         * Search terms to match against the connected store catalog.
+         */
+        query: string;
+        /**
+         * Maximum number of products to return, 1 to 50. Defaults to 10.
+         */
+        limit?: number;
+        /**
+         * Optional buyer localization hints (country, currency, language, intent).
+         */
+        context?: {
+            country?: string;
+            currency?: string;
+            language?: string;
+            intent?: string;
+        };
+    };
+    path: {
+        accountId: string;
+    };
+    query?: never;
+    url: '/stores/{accountId}/products/search';
+};
+
+export type SearchStoreProductsErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `platform_not_supported`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `account_not_found`, `platform_api_error`, `product_not_found`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_disconnected`, `account_parked`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type SearchStoreProductsError = SearchStoreProductsErrors[keyof SearchStoreProductsErrors];
+
+export type SearchStoreProductsResponses = {
+    /**
+     * Success
+     */
+    200: {
+        data: Array<StorefrontProduct>;
+        meta: {
+            accountId: string;
+            platform: 'shopify' | 'woocommerce';
+            source: 'ucp' | 'adapter';
+            query: string;
+        };
+    };
+};
+
+export type SearchStoreProductsResponse = SearchStoreProductsResponses[keyof SearchStoreProductsResponses];
+
+export type GetStorefrontProductData = {
+    body?: never;
+    path: {
+        accountId: string;
+        productId: string;
+    };
+    query?: {
+        country?: string;
+        currency?: string;
+        language?: string;
+    };
+    url: '/stores/{accountId}/catalog/products/{productId}';
+};
+
+export type GetStorefrontProductErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `platform_api_error`, `platform_not_supported`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `account_not_found`, `platform_api_error`, `product_not_found`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_disconnected`, `account_parked`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type GetStorefrontProductError = GetStorefrontProductErrors[keyof GetStorefrontProductErrors];
+
+export type GetStorefrontProductResponses = {
+    /**
+     * Success
+     */
+    200: StorefrontProduct;
+};
+
+export type GetStorefrontProductResponse = GetStorefrontProductResponses[keyof GetStorefrontProductResponses];
+
+export type CreateStoreCartData = {
+    body: {
+        /**
+         * Initial line items with merchant variant ids and positive integer quantities.
+         */
+        lines: Array<{
+            variantId: string;
+            quantity: number;
+            productId?: string;
+        }>;
+        /**
+         * Optional buyer localization hints.
+         */
+        context?: {
+            country?: string;
+            currency?: string;
+            language?: string;
+            intent?: string;
+        };
+    };
+    headers: {
+        'idempotency-key': string;
+    };
+    path: {
+        accountId: string;
+    };
+    query?: never;
+    url: '/stores/{accountId}/carts';
+};
+
+export type CreateStoreCartErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `platform_not_supported`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `account_not_found`, `platform_api_error`, `product_not_found`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_disconnected`, `account_parked`, `idempotency_conflict`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `idempotency_key_reused`, `platform_api_error`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type CreateStoreCartError = CreateStoreCartErrors[keyof CreateStoreCartErrors];
+
+export type CreateStoreCartResponses = {
+    /**
+     * Success
+     */
+    201: StorefrontCart;
+};
+
+export type CreateStoreCartResponse = CreateStoreCartResponses[keyof CreateStoreCartResponses];
+
+export type UpdateStoreCartData = {
+    body: {
+        /**
+         * Full replacement list of cart line items (matches UCP update_cart semantics).
+         */
+        lines: Array<{
+            variantId: string;
+            quantity: number;
+            productId?: string;
+        }>;
+        /**
+         * Optional buyer localization hints.
+         */
+        context?: {
+            country?: string;
+            currency?: string;
+            language?: string;
+            intent?: string;
+        };
+    };
+    path: {
+        accountId: string;
+        cartId: string;
+    };
+    query?: never;
+    url: '/stores/{accountId}/carts/{cartId}';
+};
+
+export type UpdateStoreCartErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `platform_not_supported`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `account_not_found`, `platform_api_error`, `product_not_found`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_disconnected`, `account_parked`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type UpdateStoreCartError = UpdateStoreCartErrors[keyof UpdateStoreCartErrors];
+
+export type UpdateStoreCartResponses = {
+    /**
+     * Success
+     */
+    200: StorefrontCart;
+};
+
+export type UpdateStoreCartResponse = UpdateStoreCartResponses[keyof UpdateStoreCartResponses];
+
+export type CreateStoreCheckoutData = {
+    body: {
+        /**
+         * Cart id returned by createStoreCart or updateStoreCart.
+         */
+        cartId: string;
+    };
+    headers: {
+        'idempotency-key': string;
+    };
+    path: {
+        accountId: string;
+    };
+    query?: never;
+    url: '/stores/{accountId}/checkouts';
+};
+
+export type CreateStoreCheckoutErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `platform_not_supported`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `account_not_found`, `platform_api_error`, `product_not_found`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_disconnected`, `account_parked`, `idempotency_conflict`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `idempotency_key_reused`, `platform_api_error`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type CreateStoreCheckoutError = CreateStoreCheckoutErrors[keyof CreateStoreCheckoutErrors];
+
+export type CreateStoreCheckoutResponses = {
+    /**
+     * Success
+     */
+    201: StorefrontCheckout;
+};
+
+export type CreateStoreCheckoutResponse = CreateStoreCheckoutResponses[keyof CreateStoreCheckoutResponses];
 
 export type CreateProductOperationData = {
     body: {
