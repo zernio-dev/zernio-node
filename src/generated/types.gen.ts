@@ -19790,7 +19790,7 @@ export type stage2 = 'checking' | 'staff_review' | 'passed' | 'not_passed' | 'pa
 export type ManagedAdsEnrollment = {
     id: string;
     /**
-     * `awaiting_email_verification` until the code emailed to `contactEmail` is confirmed (`POST /v1/ads/managed/enrollment/verify-email`). Then `approved` when the checks passed, or `pending` while Zernio reviews it. `rejected` gives `decisionReason`.
+     * `approved` when the checks passed, `pending` while Zernio reviews it, or `rejected` with `decisionReason`. `awaiting_email_verification` is a legacy status only.
      */
     status: 'awaiting_email_verification' | 'pending' | 'approved' | 'rejected';
     /**
@@ -19824,7 +19824,10 @@ export type ManagedAdsEnrollment = {
      */
     currency: string;
     contactName: string;
-    contactEmail: string;
+    /**
+     * Contact email for the application, defaulting to the workspace email when omitted; null when neither is available.
+     */
+    contactEmail: (string) | null;
     contactEmailVerified: boolean;
     /**
      * When the latest confirmation code was sent (ISO 8601). Null once the email is confirmed.
@@ -19896,7 +19899,7 @@ export type ManagedAdsEnrollment = {
 };
 
 /**
- * `awaiting_email_verification` until the code emailed to `contactEmail` is confirmed (`POST /v1/ads/managed/enrollment/verify-email`). Then `approved` when the checks passed, or `pending` while Zernio reviews it. `rejected` gives `decisionReason`.
+ * `approved` when the checks passed, `pending` while Zernio reviews it, or `rejected` with `decisionReason`. `awaiting_email_verification` is a legacy status only.
  */
 export type status52 = 'awaiting_email_verification' | 'pending' | 'approved' | 'rejected';
 
@@ -97957,7 +97960,7 @@ export type GetManagedAdsEnrollmentError = (ErrorResponse | {
 export type CreateManagedAdsEnrollmentData = {
     body: {
         /**
-         * Who applies: a `business`, or an `individual` (a sole trader, for example).
+         * Optional: inferred from `legalName` and `contactName` when omitted (`business` by default).
          */
         entityType?: 'business' | 'individual';
         /**
@@ -97973,33 +97976,41 @@ export type CreateManagedAdsEnrollmentData = {
          */
         website: string;
         /**
-         * The business's industry. `crypto`, `gambling`, `finance`, `health`, `weight_loss`, `political`, `dating`, `adult`, `weapons` and `tobacco` are refused (400): Meta and Google restrict them.
+         * Optional: inferred from the website when omitted. Network-certified verticals (`crypto`, `gambling`, `finance`, `health`) require Meta or Google advertiser certification before ad launch.
          */
-        industry: 'ecommerce' | 'software' | 'agency' | 'professional_services' | 'education' | 'hospitality' | 'local_services' | 'media' | 'real_estate' | 'nonprofit' | 'other' | 'crypto' | 'gambling' | 'finance' | 'health' | 'weight_loss' | 'political' | 'dating' | 'adult' | 'weapons' | 'tobacco';
+        industry?: 'ecommerce' | 'software' | 'agency' | 'professional_services' | 'education' | 'hospitality' | 'local_services' | 'media' | 'real_estate' | 'nonprofit' | 'other' | 'crypto' | 'gambling' | 'finance' | 'health' | 'weight_loss' | 'political' | 'dating' | 'adult' | 'weapons' | 'tobacco';
         /**
-         * An EU VAT number (checked with VIES), or the business's tax id elsewhere. Required of a business; optional with `entityType: individual`, where an application without it waits for review.
+         * Required: the business's VAT ID, EIN, or national tax ID.
          */
-        vatId?: string;
+        vatId: string;
         /**
-         * Two-letter country code of the business.
+         * Optional: two-letter country code of the business. Derived from `vatId` prefix, address, website ccTLD or workspace billing when omitted.
          */
-        country: string;
+        country?: string;
         /**
          * Only USD for now (the default).
          */
         currency?: 'USD';
-        contactName: string;
         /**
-         * An address on the website's domain. A code to confirm it is emailed to it.
+         * Optional: defaults to the workspace owner's name when omitted.
          */
-        contactEmail: string;
+        contactName?: string;
+        /**
+         * Optional: defaults to the platform workspace's own email when omitted.
+         */
+        contactEmail?: string;
+        /**
+         * Deprecated: optional and ignored. Phone numbers are not collected for enrollment.
+         * @deprecated
+         */
         contactPhone?: string;
         /**
-         * The registered address. Defaults to the workspace's billing address.
+         * Optional: registered address. Defaults to the workspace's billing address.
          */
         registeredAddress?: string;
         /**
-         * A business only: the `documentKey` of its company registration document, uploaded with `POST /v1/ads/managed/enrollment/document`. A document of another kind, or issued in another country than `country`, is refused (400) unless it could not be read clearly.
+         * Deprecated: optional. Documents are requested later via PATCH only if Google advertiser verification asks.
+         * @deprecated
          */
         registrationDocumentKey?: string;
         /**
@@ -98007,17 +98018,18 @@ export type CreateManagedAdsEnrollmentData = {
          */
         brandName?: string;
         /**
-         * `own` for your own business, `client` when you apply for a client's business (an agency or freelancer).
+         * `own` for your own business, `client` when you apply for a client's business (an agency or platform).
          */
         applyingFor?: 'own' | 'client';
         /**
-         * Required with `applyingFor: client`: how you work with that client, in a sentence.
+         * Optional: note on how an agency or platform works with the client (never required).
          */
         clientNote?: string;
         /**
-         * Must be true to confirm that ad spend is charged to your balance at the amount the ad platforms bill.
+         * Deprecated: optional and ignored. Consent to pass-through ad spend billing is implied under the Terms of Service.
+         * @deprecated
          */
-        acceptFee: boolean;
+        acceptFee?: boolean;
         /**
          * True to switch a per-seat workspace to usage-based billing in the same request.
          */
@@ -98080,6 +98092,10 @@ export type UpdateManagedAdsEnrollmentData = {
          * The `documentKey` of an uploaded photo ID (passport, ID card or driving licence) of the authorized representative.
          */
         representativeIdDocumentKey?: string;
+        /**
+         * The `documentKey` of an uploaded sector licence or network certification for regulated verticals (pharma, online gambling, financial products, political ads). Await Zernio staff approval before launching ads.
+         */
+        sectorLicenceDocumentKey?: string;
     };
 };
 
@@ -98100,20 +98116,24 @@ export type UpdateManagedAdsEnrollmentError = (ErrorResponse | {
 } | (ApiKeyRateLimitError | ErrorResponse));
 
 export type VerifyManagedAdsContactEmailData = {
-    body: {
-        /**
-         * The 6 digits from the confirmation email.
-         */
-        code: string;
-        /**
-         * Which business, when several wait (the `id` from `GET /v1/ads/managed/enrollment`, `enrollments`). Optional with one.
-         */
-        enrollmentId?: string;
+    body?: {
+        [key: string]: unknown;
     };
 };
 
 export type VerifyManagedAdsContactEmailResponse = ({
-    enrollment: ManagedAdsEnrollment;
+    /**
+     * Always true; email verification codes are no longer required.
+     */
+    deprecated: boolean;
+    /**
+     * Always false; no email verification code is sent.
+     */
+    sent: boolean;
+    /**
+     * Explains that no email verification code is required and nothing was verified.
+     */
+    message: string;
 });
 
 export type VerifyManagedAdsContactEmailError = (ErrorResponse | {
@@ -98130,15 +98150,23 @@ export type VerifyManagedAdsContactEmailError = (ErrorResponse | {
 
 export type ResendManagedAdsVerificationData = {
     body?: {
-        /**
-         * Which business, when several wait (the `id` from `GET /v1/ads/managed/enrollment`, `enrollments`). Optional with one.
-         */
-        enrollmentId?: string;
+        [key: string]: unknown;
     };
 };
 
 export type ResendManagedAdsVerificationResponse = ({
-    enrollment: ManagedAdsEnrollment;
+    /**
+     * Always true; email verification codes are no longer required.
+     */
+    deprecated: boolean;
+    /**
+     * Always false; no email verification code is sent.
+     */
+    sent: boolean;
+    /**
+     * Explains that no email verification code is required and nothing was sent.
+     */
+    message: string;
 });
 
 export type ResendManagedAdsVerificationError = (ErrorResponse | {
@@ -98157,7 +98185,7 @@ export type ChangeManagedAdsContactEmailData = {
     body: {
         contactEmail: string;
         /**
-         * Which business, when several wait (the `id` from `GET /v1/ads/managed/enrollment`, `enrollments`). Optional with one.
+         * Which business to update (the `id` from `GET /v1/ads/managed/enrollment`, `enrollments`). Optional with one.
          */
         enrollmentId?: string;
     };
@@ -98165,6 +98193,18 @@ export type ChangeManagedAdsContactEmailData = {
 
 export type ChangeManagedAdsContactEmailResponse = ({
     enrollment: ManagedAdsEnrollment;
+    /**
+     * Always true; email verification codes are no longer required.
+     */
+    deprecated?: boolean;
+    /**
+     * Always false; no email verification code is sent.
+     */
+    sent?: boolean;
+    /**
+     * Explains that the contact email was updated and no email verification code was sent.
+     */
+    message?: string;
 });
 
 export type ChangeManagedAdsContactEmailError = (ErrorResponse | {

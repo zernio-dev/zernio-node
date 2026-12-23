@@ -21620,21 +21620,19 @@ export const getManagedAdsEnrollment = <ThrowOnError extends boolean = false>(op
  *
  * One application per business: an agency, or a platform for its customers, applies once for each business it advertises for. Each is verified on its own; one Zernio approved opens more ad accounts without applying again.
  *
- * Unless the contact email is your own verified login, a 6-digit code is emailed to `contactEmail` and the application waits (`status: awaiting_email_verification`) until you send it to `POST /v1/ads/managed/enrollment/verify-email`.
- *
- * The contact email must be on the website's domain to approve automatically. A clean application (tax id confirmed, contact email proven, unrestricted industry) is approved at once; any other waits for Zernio's review (`pending`).
+ * No email verification code is sent. A clean application (tax id confirmed, funded usage balance or active auto-recharge, unrestricted industry) is approved at once; any other waits for Zernio's review (`pending`).
  *
  * Ad accounts by Zernio are paid from the usage balance, so the workspace must be on usage-based billing. Send `switchBilling: true` to switch a per-seat workspace in the same request, with the rules and permission of `POST /v1/billing/upgrade-to-metronome`.
  *
- * - A business (`entityType: business`, the default) sends its tax id (`vatId`). It can attach its registration document (`registrationDocumentKey`, uploaded with `POST /v1/ads/managed/enrollment/document`) for Google's advertiser verification.
- * - A person (`entityType: individual`, a sole trader for example) sends their full legal name as `legalName` and may leave `vatId` out (the application then waits for review). They send no document: Google verifies the person through a link Zernio shares later (`googleVerifications`).
+ * - Only `legalName`, `website`, and `vatId` (tax ID) are required.
+ * - When omitted, `entityType`, `country`, `industry`, `contactName`, and `contactEmail` are derived automatically from the VAT ID, website, and workspace.
+ * - Consent is implied under the Terms of Service; documents are requested later via PATCH only if Google advertiser verification asks.
  *
  * ### Errors
  *
- * - 400 `missing_required_field` on `vatId`: a business sends its VAT ID or EIN.
- * - 400 `missing_required_field` on `clientNote`: `applyingFor: client` needs a sentence on how you work with that client.
- * - 400 `invalid_field_value` on `industry`: a restricted industry (crypto, gambling, finance, health, weight loss, political, dating, adult, weapons, tobacco). Connect your own ad account instead.
- * - 400 `invalid_field_value` on `registrationDocumentKey`: sent with `entityType: individual`, or not an upload of this workspace that is in place (a PDF, JPEG or PNG of at most 10 MB).
+ * - 400 `missing_required_field` on `vatId`: a tax ID (VAT ID or EIN) is required.
+ * - 400 `missing_required_field` on `country`: `country` was omitted and could not be inferred from `vatId`, address, website ccTLD or workspace billing.
+ * - 400 `invalid_field_value` on `country`: sanctioned/blocked country (Cuba, Iran, North Korea, Russia).
  * - 402 `payment_method_required`: `switchBilling` needs a card first. Nothing changed; `details.switch` and `details.pricing` say so.
  * - 409 `invalid_resource_state` (`details.reason: enrollment_exists`, with `details.enrollmentId`): the same business (same tax id, else same legal name and country) already applied or is approved.
  * - 409 `invalid_resource_state` (`details.reason: application_not_approved`, with `details.enrollmentId`): rejected before. In a workspace with an approved business, only re-applying for a rejected business fails here; other businesses apply independently. Re-applications go through support.
@@ -21673,20 +21671,14 @@ export const updateManagedAdsEnrollment = <ThrowOnError extends boolean = false>
 };
 
 /**
- * Confirm the application's contact email
- * Confirms the application's contact email with the 6-digit code emailed to it. A clean application is approved in the same call; otherwise it waits for Zernio's review (`pending`).
- *
- * ### Errors
- *
- * - 400 `invalid_field_value` on `code`: the code is wrong or expired. Ask for a new one with `POST /v1/ads/managed/enrollment/resend-verification`.
- * - 400 `missing_required_field` on `enrollmentId` (`details.reason: enrollment_required`): several businesses qualify; send `enrollmentId`. `details.enrollments` lists them.
- * - 409 `invalid_resource_state`: no contact email is waiting to be confirmed.
- * - 429 `too_many_attempts`: too many wrong codes. Ask for a new one.
+ * @deprecated
+ * Deprecated no-op; email verification codes are no longer required
+ * Deprecated compatibility no-op. Email verification codes are no longer required or verified; accepts and ignores any body, mutates nothing, and returns `{ deprecated: true, sent: false, message }`.
  *
  * Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session.
  *
  */
-export const verifyManagedAdsContactEmail = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<VerifyManagedAdsContactEmailData, ThrowOnError>) => {
+export const verifyManagedAdsContactEmail = <ThrowOnError extends boolean = false>(options?: OptionsLegacyParser<VerifyManagedAdsContactEmailData, ThrowOnError>) => {
     return (options?.client ?? client).post<VerifyManagedAdsContactEmailResponse, VerifyManagedAdsContactEmailError, ThrowOnError>({
         ...options,
         url: '/v1/ads/managed/enrollment/verify-email'
@@ -21694,14 +21686,9 @@ export const verifyManagedAdsContactEmail = <ThrowOnError extends boolean = fals
 };
 
 /**
- * Resend the contact email code
- * Sends a new confirmation code to the application's contact email. The previous code stops working.
- *
- * ### Errors
- *
- * - 400 `missing_required_field` on `enrollmentId` (`details.reason: enrollment_required`): several businesses qualify; send `enrollmentId`. `details.enrollments` lists them.
- * - 409 `invalid_resource_state`: no contact email is waiting to be confirmed.
- * - 429 `rate_limited`: once a minute, and at most 5 emails per application (then contact support).
+ * @deprecated
+ * Deprecated no-op; email verification codes are no longer sent
+ * Deprecated compatibility no-op. Email verification codes are no longer required or sent; accepts and ignores any body, mutates nothing, and returns `{ deprecated: true, sent: false, message }`.
  *
  * Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session.
  *
@@ -21714,17 +21701,14 @@ export const resendManagedAdsVerification = <ThrowOnError extends boolean = fals
 };
 
 /**
- * Change the application's contact email
- * Changes the contact email of an application still waiting for its email to be confirmed, and sends a new code to it.
- *
- * The new email must be on the website's domain, or be your own verified login (which confirms it at once). Shares the resend limit: once a minute, 5 emails per application.
+ * @deprecated
+ * Deprecated; update a pending application's contact email without sending a code
+ * Deprecated. Updates the contact email on a pending application without sending any verification code or changing approval status.
  *
  * ### Errors
  *
- * - 400 `invalid_field_value` on `contactEmail`: not on the website's domain, or already the contact email (ask for a new code instead).
  * - 400 `missing_required_field` on `enrollmentId` (`details.reason: enrollment_required`): several businesses qualify; send `enrollmentId`. `details.enrollments` lists them.
- * - 409 `invalid_resource_state`: the application is not waiting for its email to be confirmed.
- * - 429 `rate_limited`: wait a minute, or the 5 emails are used up.
+ * - 409 `invalid_resource_state`: the application is no longer pending.
  *
  * Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session.
  *

@@ -9971,7 +9971,7 @@ export type ManagedBusiness = {
      */
     id: string;
     /**
-     * awaiting_email_verification until the code emailed to contactEmail is confirmed; then approved when the checks passed, or pending while Zernio reviews it. rejected gives decisionReason.
+     * approved when the checks passed, pending while Zernio reviews it, or rejected with decisionReason. awaiting_email_verification is a legacy status only.
      */
     status: 'awaiting_email_verification' | 'pending' | 'approved' | 'rejected';
     /**
@@ -9994,7 +9994,7 @@ export type ManagedBusiness = {
     country: string;
     currency: string;
     contactName: string;
-    contactEmail: string;
+    contactEmail: string | null;
     contactEmailVerified: boolean;
     contactEmailVerificationSentAt: string | null;
     contactEmailVerificationExpiresAt: string | null;
@@ -10116,6 +10116,21 @@ export type ManagedGoogleVerification = {
      * When Google pauses the account if it is not done (ISO 8601). Null when Zernio has read none.
      */
     deadline: string | null;
+};
+
+export type DeprecatedEmailVerificationNoOp = {
+    /**
+     * Always true; email verification codes are no longer required.
+     */
+    deprecated: boolean;
+    /**
+     * Always false; no email verification code is sent.
+     */
+    sent: boolean;
+    /**
+     * Explains that email verification codes are no longer required and nothing was sent or verified.
+     */
+    message: string;
 };
 
 export type ManagedRegistryPrefill = {
@@ -72502,22 +72517,38 @@ export type CreateManagedBusinessData = {
         entityType?: 'business' | 'individual';
         legalName: string;
         website: string;
-        industry: 'ecommerce' | 'software' | 'agency' | 'professional_services' | 'education' | 'hospitality' | 'local_services' | 'media' | 'real_estate' | 'nonprofit' | 'other' | 'crypto' | 'gambling' | 'finance' | 'health' | 'weight_loss' | 'political' | 'dating' | 'adult' | 'weapons' | 'tobacco';
-        vatId?: string;
-        country: string;
+        industry?: 'ecommerce' | 'software' | 'agency' | 'professional_services' | 'education' | 'hospitality' | 'local_services' | 'media' | 'real_estate' | 'nonprofit' | 'other' | 'crypto' | 'gambling' | 'finance' | 'health' | 'weight_loss' | 'political' | 'dating' | 'adult' | 'weapons' | 'tobacco';
+        vatId: string;
+        country?: string;
         currency?: 'USD';
-        contactName: string;
-        contactEmail: string;
+        contactName?: string;
+        contactEmail?: string;
+        /**
+         * Deprecated: optional and ignored. Phone numbers are not collected for enrollment.
+         * @deprecated
+         */
         contactPhone?: string;
         registeredAddress?: string;
+        /**
+         * Deprecated: optional. Documents are requested later via PATCH only if Google advertiser verification asks.
+         * @deprecated
+         */
         registrationDocumentKey?: string;
         brandName?: string;
         applyingFor?: 'own' | 'client';
+        /**
+         * Optional: note on how an agency or platform works with the client (never required).
+         */
         clientNote?: string;
-        acceptFee: true;
         profileId?: string;
         /**
-         * Optional `documentKey` of a tax certificate uploaded through `createManagedAdsDocumentUpload` (such as a US business's IRS EIN letter, CP 575 or 147C). Not required at submission; requested only when the network asks for documents.
+         * Deprecated: optional and ignored. Consent to pass-through ad spend billing is implied under the Terms of Service.
+         * @deprecated
+         */
+        acceptFee?: boolean;
+        /**
+         * Deprecated: optional. Documents are requested later via PATCH only if Google advertiser verification asks.
+         * @deprecated
          */
         taxCertificateKey?: string;
         /**
@@ -72553,7 +72584,7 @@ export type CreateManagedBusinessErrors = {
     /**
      * Payment required: the account is paused, or this action needs a payment that did not go through.
      *
-     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
+     * Error codes: `payment_required`, `platform_api_error`.
      */
     402: _Error;
     /**
@@ -72565,7 +72596,7 @@ export type CreateManagedBusinessErrors = {
     /**
      * Not found: the resource does not exist, or the caller cannot see it.
      *
-     * Error codes: `endpoint_not_found`, `invalid_resource_state`, `payment_method_not_found`, `platform_api_error`, `resource_not_found`, `user_not_found`.
+     * Error codes: `endpoint_not_found`, `invalid_resource_state`, `platform_api_error`, `resource_not_found`, `user_not_found`.
      */
     404: _Error;
     /**
@@ -72719,6 +72750,7 @@ export type UpdateManagedBusinessData = {
         registeredAddress?: string;
         registrationDocumentKey?: string;
         representativeIdDocumentKey?: string;
+        sectorLicenceDocumentKey?: string;
         /**
          * Turn automatic account replacement for non-enforcement closures on or off for this business.
          */
@@ -72817,12 +72849,7 @@ export type UpdateManagedBusinessResponses = {
 export type UpdateManagedBusinessResponse = UpdateManagedBusinessResponses[keyof UpdateManagedBusinessResponses];
 
 export type ConfirmManagedBusinessEmailData = {
-    body: {
-        /**
-         * The 6-digit code emailed to the business's contact email.
-         */
-        code: string;
-    };
+    body?: never;
     path: {
         /**
          * The business's id, as the businesses list returns it.
@@ -72837,107 +72864,13 @@ export type ConfirmManagedBusinessEmailErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
      * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
      *
-     * Error codes: `invalid_credentials`, `missing_credentials`, `platform_api_error`, `reconnect_required`.
-     */
-    401: _Error;
-    /**
-     * Payment required: the account is paused, or this action needs a payment that did not go through.
-     *
-     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
-     */
-    402: _Error;
-    /**
-     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
-     *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
-     */
-    403: _Error;
-    /**
-     * Not found: the resource does not exist, or the caller cannot see it.
-     *
-     * Error codes: `endpoint_not_found`, `payment_method_not_found`, `platform_api_error`, `resource_not_found`, `user_not_found`.
-     */
-    404: _Error;
-    /**
-     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
-     *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
-     */
-    409: _Error;
-    /**
-     * Payload too large: the request body is over the size limit.
-     *
-     * Error codes: `payload_too_large`.
-     */
-    413: _Error;
-    /**
-     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
-     *
-     * Error codes: `platform_api_error`, `rate_limited`, `too_many_attempts`.
-     */
-    429: _Error;
-    /**
-     * Internal error: an unexpected failure on our side.
-     *
-     * Error codes: `internal_error`.
-     */
-    500: _Error;
-    /**
-     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
-     *
-     * Error codes: `invalid_resource_state`, `temporarily_unavailable`.
-     */
-    503: _Error;
-    /**
-     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
-     */
-    '4XX': _Error;
-    /**
-     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
-     */
-    '5XX': _Error;
-};
-
-export type ConfirmManagedBusinessEmailError = ConfirmManagedBusinessEmailErrors[keyof ConfirmManagedBusinessEmailErrors];
-
-export type ConfirmManagedBusinessEmailResponses = {
-    /**
-     * Success
-     */
-    200: ManagedBusiness;
-};
-
-export type ConfirmManagedBusinessEmailResponse = ConfirmManagedBusinessEmailResponses[keyof ConfirmManagedBusinessEmailResponses];
-
-export type ResendManagedBusinessEmailCodeData = {
-    body?: never;
-    path: {
-        /**
-         * The business's id, as the businesses list returns it.
-         */
-        enrollmentId: string;
-    };
-    query?: never;
-    url: '/ads/managed-businesses/{enrollmentId}/resend-verification';
-};
-
-export type ResendManagedBusinessEmailCodeErrors = {
-    /**
-     * Bad request: the request was refused as sent. Fix it, then resend.
-     *
-     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
-     */
-    400: _Error;
-    /**
-     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
-     *
-     * Error codes: `invalid_credentials`, `missing_credentials`, `platform_api_error`, `reconnect_required`.
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
      */
     401: _Error;
     /**
@@ -72955,15 +72888,9 @@ export type ResendManagedBusinessEmailCodeErrors = {
     /**
      * Not found: the resource does not exist, or the caller cannot see it.
      *
-     * Error codes: `endpoint_not_found`, `platform_api_error`, `resource_not_found`, `user_not_found`.
+     * Error codes: `platform_api_error`.
      */
     404: _Error;
-    /**
-     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
-     *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
-     */
-    409: _Error;
     /**
      * Payload too large: the request body is over the size limit.
      *
@@ -72985,7 +72912,95 @@ export type ResendManagedBusinessEmailCodeErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `invalid_resource_state`, `temporarily_unavailable`.
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type ConfirmManagedBusinessEmailError = ConfirmManagedBusinessEmailErrors[keyof ConfirmManagedBusinessEmailErrors];
+
+export type ConfirmManagedBusinessEmailResponses = {
+    /**
+     * Success
+     */
+    200: DeprecatedEmailVerificationNoOp;
+};
+
+export type ConfirmManagedBusinessEmailResponse = ConfirmManagedBusinessEmailResponses[keyof ConfirmManagedBusinessEmailResponses];
+
+export type ResendManagedBusinessEmailCodeData = {
+    body?: never;
+    path: {
+        /**
+         * The business's id, as the businesses list returns it.
+         */
+        enrollmentId: string;
+    };
+    query?: never;
+    url: '/ads/managed-businesses/{enrollmentId}/resend-verification';
+};
+
+export type ResendManagedBusinessEmailCodeErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    404: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -73004,7 +73019,7 @@ export type ResendManagedBusinessEmailCodeResponses = {
     /**
      * Success
      */
-    200: ManagedBusiness;
+    200: DeprecatedEmailVerificationNoOp;
 };
 
 export type ResendManagedBusinessEmailCodeResponse = ResendManagedBusinessEmailCodeResponses[keyof ResendManagedBusinessEmailCodeResponses];
@@ -73012,7 +73027,7 @@ export type ResendManagedBusinessEmailCodeResponse = ResendManagedBusinessEmailC
 export type ChangeManagedBusinessContactEmailData = {
     body: {
         /**
-         * The new contact email, on the business's website domain to approve automatically.
+         * The new contact email for the pending business application.
          */
         contactEmail: string;
     };

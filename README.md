@@ -749,7 +749,7 @@ const page = await zernio.v2.posts.listPosts({
 | `adAccounts.assignAdAccountUser()` | Assign a user to an ad account |
 | `adAccounts.assignPageUser()` | Assign a user to a Page |
 | `adAccounts.attachAdLabel()` | Attach a Google Ads label |
-| `adAccounts.changeManagedAdsContactEmail()` | Change the application's contact email |
+| `adAccounts.changeManagedAdsContactEmail()` | Deprecated; update a pending application's contact email without sending a code |
 | `adAccounts.checkManagedAdAccountPage()` | Re-check the Page step now |
 | `adAccounts.checkManagedMerchantCenter()` | Check the Merchant Center website now |
 | `adAccounts.closeManagedAdAccount()` | Close an ad account by Zernio |
@@ -774,14 +774,14 @@ const page = await zernio.v2.posts.listPosts({
 | `adAccounts.removePageUser()` | Remove a user from a Page |
 | `adAccounts.replaceAdNegativeKeywordListKeywords()` | Replace negative list keywords |
 | `adAccounts.replyToAdComment()` | Reply to an ad comment |
-| `adAccounts.resendManagedAdsVerification()` | Resend the contact email code |
+| `adAccounts.resendManagedAdsVerification()` | Deprecated no-op; email verification codes are no longer sent |
 | `adAccounts.resumeManagedAdAccount()` | Resume an ad account by Zernio |
 | `adAccounts.revokeAdAccountUserInvitation()` | Revoke a user access invitation |
 | `adAccounts.setManagedAdAccountMonthlyCap()` | Set the monthly cap of an ad account by Zernio |
 | `adAccounts.setUpAdAccountBilling()` | Set up ad account billing (monthly invoicing) |
 | `adAccounts.startManagedMerchantCenter()` | Set up Merchant Center for a Google ad account by Zernio |
 | `adAccounts.stopManagedAdAccountSpend()` | Stop all ad spend on an ad account by Zernio |
-| `adAccounts.verifyManagedAdsContactEmail()` | Confirm the application's contact email |
+| `adAccounts.verifyManagedAdsContactEmail()` | Deprecated no-op; email verification codes are no longer required |
 | `adAccounts.withdrawAdAccountUserInvitationApproval()` | Withdraw an invitation awaiting multi-party approval |
 
 ### Ad Audiences
