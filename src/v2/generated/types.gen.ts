@@ -10617,7 +10617,7 @@ export type ManagedBusinessWarning = {
 
 export type ManagedFundingNextAction = {
     /**
-     * Funding action required so the ad account opens straight away on approval.
+     * A balance top-up is needed before the ad account can open.
      */
     type: 'fund_account';
     /**
