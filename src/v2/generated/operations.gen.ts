@@ -397,6 +397,7 @@ export const operations = {
   createAdAccountSharedBudget: { method: 'POST', path: '/ad-accounts/{adAccountId}/shared-budgets', idempotencyRequired: true },
   listAdAccountConversionActions: { method: 'GET', path: '/ad-accounts/{adAccountId}/conversion-actions', cursor: 'query' },
   listAdAccountExperiments: { method: 'GET', path: '/ad-accounts/{adAccountId}/experiments', cursor: 'query' },
+  createAdAccountExperiment: { method: 'POST', path: '/ad-accounts/{adAccountId}/experiments', idempotencyRequired: true },
   getAdAccountExperiment: { method: 'GET', path: '/ad-accounts/{adAccountId}/experiments/{experimentId}' },
   getAdAccount: { method: 'GET', path: '/ad-accounts/{adAccountId}' },
   updateAdAccount: { method: 'PATCH', path: '/ad-accounts/{adAccountId}' },
