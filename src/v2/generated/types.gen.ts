@@ -7374,6 +7374,42 @@ export type TargetingSpec = {
     excludedConversationKeywords?: Array<string>;
 };
 
+export type GoogleAdsConversionValueRuleInput = {
+    /**
+     * MULTIPLY multiplies the conversion value, ADD adds an amount in the ad account's currency.
+     */
+    operation: 'MULTIPLY' | 'ADD';
+    /**
+     * From 0.5 to 10 with MULTIPLY, more than 0 with ADD.
+     */
+    value: number;
+    /**
+     * Creates the rule paused. Defaults to false.
+     */
+    paused?: boolean;
+    /**
+     * Google location ids (geo target constants) the rule applies in, such as 2840 for the United States.
+     */
+    geoTargetIds?: Array<string>;
+    /**
+     * Google location ids the rule leaves out.
+     */
+    excludedGeoTargetIds?: Array<string>;
+    /**
+     * ANY (default) also counts people interested in the location, LOCATION_OF_PRESENCE only people in it. Needs geoTargetIds or excludedGeoTargetIds.
+     */
+    geoMatchType?: 'ANY' | 'LOCATION_OF_PRESENCE';
+    devices?: Array<'MOBILE' | 'DESKTOP' | 'TABLET'>;
+    /**
+     * Google audience list ids of this ad account.
+     */
+    userListIds?: Array<string>;
+    /**
+     * Google in-market and affinity audience ids.
+     */
+    userInterestIds?: Array<string>;
+};
+
 export type AdAccountCreativeTestRequest = {
     /**
      * The existing Meta ad set the test ads join. The test runs on its targeting and optimization.
@@ -8513,7 +8549,7 @@ export type AdChangeSummary = {
      * The object the write changes, creates or copies.
      */
     target: {
-        type: 'campaign' | 'ad_set' | 'ad' | 'ad_video' | 'audience' | 'destination' | 'conversion_action' | 'conversion_goals' | 'custom_goal' | 'keyword' | 'creative' | 'high_demand_period' | 'lead_form' | 'value_rule_set' | 'label' | 'negative_keyword_list' | 'bid_strategy' | 'shared_budget' | 'seasonality_adjustment' | 'data_exclusion' | 'ad_account' | 'catalog' | 'catalog_product' | 'catalog_feed' | 'product_set' | 'rf_prediction' | 'custom_conversion';
+        type: 'campaign' | 'ad_set' | 'ad' | 'ad_video' | 'audience' | 'destination' | 'conversion_action' | 'conversion_goals' | 'custom_goal' | 'keyword' | 'creative' | 'high_demand_period' | 'lead_form' | 'value_rule_set' | 'label' | 'negative_keyword_list' | 'bid_strategy' | 'shared_budget' | 'seasonality_adjustment' | 'data_exclusion' | 'conversion_value_rule_set' | 'ad_account' | 'catalog' | 'catalog_product' | 'catalog_feed' | 'product_set' | 'rf_prediction' | 'custom_conversion';
         /**
          * The object as the write names it: its Zernio id, or its platform id where the write takes one (copies of ad sets and campaigns, campaign status changes, tracking destinations, conversion actions and goals, lead forms, Google labels, negative keyword lists and bid strategies, and Meta catalogs, catalog products, product sets, custom conversions and reach and frequency predictions). Null for an object the write creates, except a reach and frequency reservation, which names the prediction it reserves, and for a write that spans several objects.
          */
@@ -11641,7 +11677,7 @@ export type AdChange = {
      * The object the write changes, creates or copies.
      */
     target: {
-        type: 'campaign' | 'ad_set' | 'ad' | 'ad_video' | 'audience' | 'destination' | 'conversion_action' | 'conversion_goals' | 'custom_goal' | 'keyword' | 'creative' | 'high_demand_period' | 'lead_form' | 'value_rule_set' | 'label' | 'negative_keyword_list' | 'bid_strategy' | 'shared_budget' | 'seasonality_adjustment' | 'data_exclusion' | 'ad_account' | 'catalog' | 'catalog_product' | 'catalog_feed' | 'product_set' | 'rf_prediction' | 'custom_conversion';
+        type: 'campaign' | 'ad_set' | 'ad' | 'ad_video' | 'audience' | 'destination' | 'conversion_action' | 'conversion_goals' | 'custom_goal' | 'keyword' | 'creative' | 'high_demand_period' | 'lead_form' | 'value_rule_set' | 'label' | 'negative_keyword_list' | 'bid_strategy' | 'shared_budget' | 'seasonality_adjustment' | 'data_exclusion' | 'conversion_value_rule_set' | 'ad_account' | 'catalog' | 'catalog_product' | 'catalog_feed' | 'product_set' | 'rf_prediction' | 'custom_conversion';
         /**
          * The object as the write names it: its Zernio id, or its platform id where the write takes one (copies of ad sets and campaigns, campaign status changes, tracking destinations, conversion actions and goals, lead forms, Google labels, negative keyword lists and bid strategies, and Meta catalogs, catalog products, product sets, custom conversions and reach and frequency predictions). Null for an object the write creates, except a reach and frequency reservation, which names the prediction it reserves, and for a write that spans several objects.
          */
@@ -13583,6 +13619,50 @@ export type GoogleAdsDataExclusion = {
     devices: Array<string>;
     campaignTypes: Array<string>;
     platformCampaignIds: Array<string>;
+};
+
+export type GoogleAdsConversionValueRuleSet = {
+    /**
+     * The Google Ads conversion value rule set id.
+     */
+    id: string;
+    resourceName: string;
+    /**
+     * PAUSED when every rule is paused.
+     */
+    status: string;
+    /**
+     * CUSTOMER for the whole ad account, CAMPAIGN for platformCampaignId.
+     */
+    scope: string;
+    platformCampaignId: string | null;
+    /**
+     * True when it belongs to a Google manager account above this one. It cannot be changed from here.
+     */
+    inherited: boolean;
+    /**
+     * The kinds of condition its rules use: GEO_LOCATION, DEVICE, AUDIENCE. With any other, such as ITINERARY, that condition is not shown on the rules and the set cannot be changed from here.
+     */
+    dimensions: Array<string>;
+    /**
+     * Empty, unless the set is only for store visits (STORE_VISIT) or store sales (STORE_SALE).
+     */
+    conversionActionCategories: Array<string>;
+    /**
+     * In the order Google tries them.
+     */
+    rules: Array<{
+        id: string;
+        status: string;
+        operation: string;
+        value: number;
+        geoTargetIds: Array<string>;
+        excludedGeoTargetIds: Array<string>;
+        geoMatchType: string | null;
+        devices: Array<string>;
+        userListIds: Array<string>;
+        userInterestIds: Array<string>;
+    }>;
 };
 
 export type GoogleNegativeKeywordList = {
@@ -19360,7 +19440,7 @@ export type AdChangeSummaryOutput = {
      * The object the write changes, creates or copies.
      */
     target: {
-        type: 'campaign' | 'ad_set' | 'ad' | 'ad_video' | 'audience' | 'destination' | 'conversion_action' | 'conversion_goals' | 'custom_goal' | 'keyword' | 'creative' | 'high_demand_period' | 'lead_form' | 'value_rule_set' | 'label' | 'negative_keyword_list' | 'bid_strategy' | 'shared_budget' | 'seasonality_adjustment' | 'data_exclusion' | 'ad_account' | 'catalog' | 'catalog_product' | 'catalog_feed' | 'product_set' | 'rf_prediction' | 'custom_conversion';
+        type: 'campaign' | 'ad_set' | 'ad' | 'ad_video' | 'audience' | 'destination' | 'conversion_action' | 'conversion_goals' | 'custom_goal' | 'keyword' | 'creative' | 'high_demand_period' | 'lead_form' | 'value_rule_set' | 'label' | 'negative_keyword_list' | 'bid_strategy' | 'shared_budget' | 'seasonality_adjustment' | 'data_exclusion' | 'conversion_value_rule_set' | 'ad_account' | 'catalog' | 'catalog_product' | 'catalog_feed' | 'product_set' | 'rf_prediction' | 'custom_conversion';
         /**
          * The object as the write names it: its Zernio id, or its platform id where the write takes one (copies of ad sets and campaigns, campaign status changes, tracking destinations, conversion actions and goals, lead forms, Google labels, negative keyword lists and bid strategies, and Meta catalogs, catalog products, product sets, custom conversions and reach and frequency predictions). Null for an object the write creates, except a reach and frequency reservation, which names the prediction it reserves, and for a write that spans several objects.
          */
@@ -98379,6 +98459,647 @@ export type UpdateAdAccountDataExclusionResponses = {
 };
 
 export type UpdateAdAccountDataExclusionResponse = UpdateAdAccountDataExclusionResponses[keyof UpdateAdAccountDataExclusionResponses];
+
+export type ListAdAccountConversionValueRuleSetsData = {
+    body?: never;
+    path: {
+        /**
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
+         */
+        adAccountId: string;
+    };
+    query?: {
+        /**
+         * Rows per page, 1 to 100. Defaults to 50.
+         */
+        limit?: number;
+        /**
+         * pagination.nextCursor of the previous page, sent with the same query.
+         */
+        cursor?: string;
+        /**
+         * The ads connection to act through. Live reads and writes need it when several connections on the key's profiles reach the ad account (without it, 409 ambiguous_account lists them in accepted), and on a Meta ad account the Facebook or Instagram account id v1 took in accountId works there. That id picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         */
+        connectionId?: string;
+    };
+    url: '/ad-accounts/{adAccountId}/conversion-value-rule-sets';
+};
+
+export type ListAdAccountConversionValueRuleSetsErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `ad_account_not_selected`, `ads_addon_required`, `ads_connection_read_only`, `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `account_not_found`, `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `ads_connection_required`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Not implemented for this resource.
+     *
+     * Error codes: `feature_not_available`.
+     */
+    501: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type ListAdAccountConversionValueRuleSetsError = ListAdAccountConversionValueRuleSetsErrors[keyof ListAdAccountConversionValueRuleSetsErrors];
+
+export type ListAdAccountConversionValueRuleSetsResponses = {
+    /**
+     * Success
+     */
+    200: {
+        data: Array<GoogleAdsConversionValueRuleSet>;
+        pagination: {
+            /**
+             * Send it as cursor, with the same query, to read the next page; null on the last page. To go back, send again a cursor received earlier: it reads from that point. Cursors do not expire, except where the list says so (changedSince) and where a list relays a platform cursor the platform expires.
+             */
+            nextCursor: string | null;
+            hasMore: boolean;
+        };
+        meta: {
+            /**
+             * When Zernio read and stored the list, null when it could not store it. A stored list is reused up to 10 minutes and dropped after every write through Zernio.
+             */
+            cachedAt: string | null;
+            /**
+             * True when Google refused the read for its quota or rate limit and the last stored list is answered instead.
+             */
+            platformStale: boolean;
+        };
+    };
+};
+
+export type ListAdAccountConversionValueRuleSetsResponse = ListAdAccountConversionValueRuleSetsResponses[keyof ListAdAccountConversionValueRuleSetsResponses];
+
+export type CreateAdAccountConversionValueRuleSetData = {
+    body: {
+        /**
+         * The Google campaign id it applies to, a Search or Display campaign. Left out, it applies to the whole ad account.
+         */
+        platformCampaignId?: string;
+        /**
+         * Google applies one rule to a conversion: the first that matches in this order, but the most precise location wins over the order, and so does Google's own priority between audiences. Together they use one or two kinds of condition: location, device or audience.
+         */
+        rules: Array<GoogleAdsConversionValueRuleInput>;
+    };
+    headers: {
+        'idempotency-key': string;
+    };
+    path: {
+        /**
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
+         */
+        adAccountId: string;
+    };
+    query?: {
+        /**
+         * The ads connection to act through. Live reads and writes need it when several connections on the key's profiles reach the ad account (without it, 409 ambiguous_account lists them in accepted), and on a Meta ad account the Facebook or Instagram account id v1 took in accountId works there. That id picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         */
+        connectionId?: string;
+        /**
+         * true stores the write as a staged change instead of sending it. A write with a body can send stage: true in the body instead.
+         */
+        stage?: 'true' | 'false';
+    };
+    url: '/ad-accounts/{adAccountId}/conversion-value-rule-sets';
+};
+
+export type CreateAdAccountConversionValueRuleSetErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `ad_account_not_selected`, `ads_addon_required`, `ads_connection_read_only`, `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `account_not_found`, `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Not implemented for this resource.
+     *
+     * Error codes: `feature_not_available`.
+     */
+    501: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type CreateAdAccountConversionValueRuleSetError = CreateAdAccountConversionValueRuleSetErrors[keyof CreateAdAccountConversionValueRuleSetErrors];
+
+export type CreateAdAccountConversionValueRuleSetResponses = {
+    /**
+     * Success
+     */
+    201: {
+        /**
+         * The Google Ads conversion value rule set id.
+         */
+        id: string;
+        resourceName: string;
+    };
+    /**
+     * Staged, with stage true in the body or ?stage=true: the write is stored and not sent. It answers the change (object ad_change), found at the Location header until POST /v2/ads/changes/{changeId}/confirm sends it.
+     */
+    202: AdChange;
+};
+
+export type CreateAdAccountConversionValueRuleSetResponse = CreateAdAccountConversionValueRuleSetResponses[keyof CreateAdAccountConversionValueRuleSetResponses];
+
+export type DeleteAdAccountConversionValueRuleSetData = {
+    body?: never;
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        /**
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
+         */
+        adAccountId: string;
+        /**
+         * The Google Ads conversion value rule set id, from GET /ad-accounts/{adAccountId}/conversion-value-rule-sets.
+         */
+        ruleSetId: string;
+    };
+    query?: {
+        /**
+         * The ads connection to act through. Live reads and writes need it when several connections on the key's profiles reach the ad account (without it, 409 ambiguous_account lists them in accepted), and on a Meta ad account the Facebook or Instagram account id v1 took in accountId works there. That id picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         */
+        connectionId?: string;
+        /**
+         * true stores the write as a staged change instead of sending it. A write with a body can send stage: true in the body instead.
+         */
+        stage?: 'true' | 'false';
+    };
+    url: '/ad-accounts/{adAccountId}/conversion-value-rule-sets/{ruleSetId}';
+};
+
+export type DeleteAdAccountConversionValueRuleSetErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `ad_account_not_selected`, `ads_addon_required`, `ads_connection_read_only`, `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `account_not_found`, `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Not implemented for this resource.
+     *
+     * Error codes: `feature_not_available`.
+     */
+    501: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type DeleteAdAccountConversionValueRuleSetError = DeleteAdAccountConversionValueRuleSetErrors[keyof DeleteAdAccountConversionValueRuleSetErrors];
+
+export type DeleteAdAccountConversionValueRuleSetResponses = {
+    /**
+     * Staged, with stage true in the body or ?stage=true: the write is stored and not sent. It answers the change (object ad_change), found at the Location header until POST /v2/ads/changes/{changeId}/confirm sends it.
+     */
+    202: AdChange;
+    /**
+     * No content
+     */
+    204: void;
+};
+
+export type DeleteAdAccountConversionValueRuleSetResponse = DeleteAdAccountConversionValueRuleSetResponses[keyof DeleteAdAccountConversionValueRuleSetResponses];
+
+export type GetAdAccountConversionValueRuleSetData = {
+    body?: never;
+    path: {
+        /**
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
+         */
+        adAccountId: string;
+        /**
+         * The Google Ads conversion value rule set id, from GET /ad-accounts/{adAccountId}/conversion-value-rule-sets.
+         */
+        ruleSetId: string;
+    };
+    query?: {
+        /**
+         * The ads connection to act through. Live reads and writes need it when several connections on the key's profiles reach the ad account (without it, 409 ambiguous_account lists them in accepted), and on a Meta ad account the Facebook or Instagram account id v1 took in accountId works there. That id picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         */
+        connectionId?: string;
+    };
+    url: '/ad-accounts/{adAccountId}/conversion-value-rule-sets/{ruleSetId}';
+};
+
+export type GetAdAccountConversionValueRuleSetErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `ad_account_not_selected`, `ads_addon_required`, `ads_connection_read_only`, `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `account_not_found`, `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `ads_connection_required`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Not implemented for this resource.
+     *
+     * Error codes: `feature_not_available`.
+     */
+    501: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type GetAdAccountConversionValueRuleSetError = GetAdAccountConversionValueRuleSetErrors[keyof GetAdAccountConversionValueRuleSetErrors];
+
+export type GetAdAccountConversionValueRuleSetResponses = {
+    /**
+     * Success
+     */
+    200: GoogleAdsConversionValueRuleSet;
+};
+
+export type GetAdAccountConversionValueRuleSetResponse = GetAdAccountConversionValueRuleSetResponses[keyof GetAdAccountConversionValueRuleSetResponses];
+
+export type UpdateAdAccountConversionValueRuleSetData = {
+    body: {
+        /**
+         * Google applies one rule to a conversion: the first that matches in this order, but the most precise location wins over the order, and so does Google's own priority between audiences. Together they use one or two kinds of condition: location, device or audience.
+         */
+        rules: Array<GoogleAdsConversionValueRuleInput>;
+    };
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        /**
+         * The Zernio ad account id, or the platform ad account id as platformAdAccountId shows it (act_<digits> on Meta, the customer id on Google). A platform id that matches more than one of your ad accounts answers 400 with their Zernio ids.
+         */
+        adAccountId: string;
+        /**
+         * The Google Ads conversion value rule set id, from GET /ad-accounts/{adAccountId}/conversion-value-rule-sets.
+         */
+        ruleSetId: string;
+    };
+    query?: {
+        /**
+         * The ads connection to act through. Live reads and writes need it when several connections on the key's profiles reach the ad account (without it, 409 ambiguous_account lists them in accepted), and on a Meta ad account the Facebook or Instagram account id v1 took in accountId works there. That id picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account.
+         */
+        connectionId?: string;
+        /**
+         * true stores the write as a staged change instead of sending it. A write with a body can send stage: true in the body instead.
+         */
+        stage?: 'true' | 'false';
+    };
+    url: '/ad-accounts/{adAccountId}/conversion-value-rule-sets/{ruleSetId}';
+};
+
+export type UpdateAdAccountConversionValueRuleSetErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `ad_account_not_selected`, `ads_addon_required`, `ads_connection_read_only`, `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `account_not_found`, `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Not implemented for this resource.
+     *
+     * Error codes: `feature_not_available`.
+     */
+    501: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type UpdateAdAccountConversionValueRuleSetError = UpdateAdAccountConversionValueRuleSetErrors[keyof UpdateAdAccountConversionValueRuleSetErrors];
+
+export type UpdateAdAccountConversionValueRuleSetResponses = {
+    /**
+     * Success
+     */
+    200: GoogleAdsConversionValueRuleSet;
+    /**
+     * Staged, with stage true in the body or ?stage=true: the write is stored and not sent. It answers the change (object ad_change), found at the Location header until POST /v2/ads/changes/{changeId}/confirm sends it.
+     */
+    202: AdChange;
+};
+
+export type UpdateAdAccountConversionValueRuleSetResponse = UpdateAdAccountConversionValueRuleSetResponses[keyof UpdateAdAccountConversionValueRuleSetResponses];
 
 export type ListAdAccountNegativeKeywordListsData = {
     body?: never;
