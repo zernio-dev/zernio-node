@@ -549,6 +549,8 @@ export const operations = {
   deleteAdSetAssets: { method: 'DELETE', path: '/ad-sets/{adSetId}/assets' },
   getCampaignAdSchedule: { method: 'GET', path: '/campaigns/{campaignId}/ad-schedule' },
   updateCampaignAdSchedule: { method: 'PATCH', path: '/campaigns/{campaignId}/ad-schedule' },
+  getCampaignLocationBidAdjustments: { method: 'GET', path: '/campaigns/{campaignId}/location-bid-adjustments' },
+  updateCampaignLocationBidAdjustments: { method: 'PATCH', path: '/campaigns/{campaignId}/location-bid-adjustments' },
   getCampaignBidding: { method: 'GET', path: '/campaigns/{campaignId}/bidding' },
   listCampaignExclusions: { method: 'GET', path: '/campaigns/{campaignId}/exclusions', cursor: 'query' },
   updateCampaignExclusions: { method: 'PATCH', path: '/campaigns/{campaignId}/exclusions' },

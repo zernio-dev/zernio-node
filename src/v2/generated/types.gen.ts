@@ -18468,6 +18468,33 @@ export type CampaignAdScheduleWritten = {
     servesAroundTheClock: boolean;
 };
 
+export type CampaignLocationBidAdjustments = {
+    /**
+     * The Zernio campaign id.
+     */
+    campaignId: string;
+    /**
+     * Every location the campaign targets. Excluded locations and radius targets are left out.
+     */
+    locations: Array<{
+        /**
+         * Google's geo target id of the location.
+         */
+        geoTargetId: string;
+        name: string | null;
+        canonicalName: string | null;
+        /**
+         * Google geo target type, such as Country, Region or City.
+         */
+        type: string | null;
+        countryCode: string | null;
+        /**
+         * Multiplies the bid in this location: 1.2 bids 20% more. Null is the normal bid.
+         */
+        bidModifier: number | null;
+    }>;
+};
+
 export type CampaignBidding = {
     /**
      * The Zernio campaign id.
@@ -113323,6 +113350,247 @@ export type UpdateCampaignAdScheduleResponses = {
 };
 
 export type UpdateCampaignAdScheduleResponse = UpdateCampaignAdScheduleResponses[keyof UpdateCampaignAdScheduleResponses];
+
+export type GetCampaignLocationBidAdjustmentsData = {
+    body?: never;
+    path: {
+        /**
+         * The Zernio campaign id, or the platform campaign id as platformCampaignId shows it. A platform id that matches more than one of your campaigns answers 400 with their Zernio ids.
+         */
+        campaignId: string;
+    };
+    query?: never;
+    url: '/campaigns/{campaignId}/location-bid-adjustments';
+};
+
+export type GetCampaignLocationBidAdjustmentsErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_resource_state`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `ad_account_not_selected`, `ads_addon_required`, `ads_connection_read_only`, `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `ads_connection_required`, `platform_api_error`, `platform_not_supported`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `feature_not_available`, `platform_api_error`, `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type GetCampaignLocationBidAdjustmentsError = GetCampaignLocationBidAdjustmentsErrors[keyof GetCampaignLocationBidAdjustmentsErrors];
+
+export type GetCampaignLocationBidAdjustmentsResponses = {
+    /**
+     * Success
+     */
+    200: CampaignLocationBidAdjustments;
+};
+
+export type GetCampaignLocationBidAdjustmentsResponse = GetCampaignLocationBidAdjustmentsResponses[keyof GetCampaignLocationBidAdjustmentsResponses];
+
+export type UpdateCampaignLocationBidAdjustmentsData = {
+    body: {
+        /**
+         * The locations to change, up to 500. The ones left out keep their adjustment.
+         */
+        locations: Array<{
+            /**
+             * Google's geo target id of a location the campaign already targets.
+             */
+            geoTargetId: string;
+            /**
+             * Multiplies the bid in this location: 1.2 bids 20% more, 0.8 bids 20% less. From 0.1 to 10, or null to clear the adjustment. Exclude a location through the targeting instead of sending 0.
+             */
+            bidModifier: number | null;
+        }>;
+    };
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        /**
+         * The Zernio campaign id, or the platform campaign id as platformCampaignId shows it. A platform id that matches more than one of your campaigns answers 400 with their Zernio ids.
+         */
+        campaignId: string;
+    };
+    query?: {
+        /**
+         * true stores the write as a staged change instead of sending it. A write with a body can send stage: true in the body instead.
+         */
+        stage?: 'true' | 'false';
+    };
+    url: '/campaigns/{campaignId}/location-bid-adjustments';
+};
+
+export type UpdateCampaignLocationBidAdjustmentsErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `invalid_resource_state`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `ad_account_not_selected`, `ads_addon_required`, `ads_connection_read_only`, `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `account_not_found`, `invalid_resource_state`, `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_field_value`, `platform_api_error`, `platform_not_supported`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Not implemented for this resource.
+     *
+     * Error codes: `feature_not_available`.
+     */
+    501: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `feature_not_available`, `platform_api_error`, `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type UpdateCampaignLocationBidAdjustmentsError = UpdateCampaignLocationBidAdjustmentsErrors[keyof UpdateCampaignLocationBidAdjustmentsErrors];
+
+export type UpdateCampaignLocationBidAdjustmentsResponses = {
+    /**
+     * Success
+     */
+    200: CampaignLocationBidAdjustments;
+    /**
+     * Staged, with stage true in the body or ?stage=true: the write is stored and not sent. It answers the change (object ad_change), found at the Location header until POST /v2/ads/changes/{changeId}/confirm sends it.
+     */
+    202: AdChange;
+};
+
+export type UpdateCampaignLocationBidAdjustmentsResponse = UpdateCampaignLocationBidAdjustmentsResponses[keyof UpdateCampaignLocationBidAdjustmentsResponses];
 
 export type GetCampaignBiddingData = {
     body?: never;

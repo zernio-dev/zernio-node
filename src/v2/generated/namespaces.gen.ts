@@ -769,6 +769,8 @@ export function createNamespaces(transport: Transport<OperationId>) {
       deleteAdSetAssets: (options: OperationInput<T.DeleteAdSetAssetsData>) => transport.send<T.DeleteAdSetAssetsResponse>('deleteAdSetAssets', options),
       getCampaignAdSchedule: (options: OperationInput<T.GetCampaignAdScheduleData>) => transport.send<T.GetCampaignAdScheduleResponse>('getCampaignAdSchedule', options),
       updateCampaignAdSchedule: (options: OperationInput<T.UpdateCampaignAdScheduleData>) => transport.send<T.UpdateCampaignAdScheduleResponse>('updateCampaignAdSchedule', options),
+      getCampaignLocationBidAdjustments: (options: OperationInput<T.GetCampaignLocationBidAdjustmentsData>) => transport.send<T.GetCampaignLocationBidAdjustmentsResponse>('getCampaignLocationBidAdjustments', options),
+      updateCampaignLocationBidAdjustments: (options: OperationInput<T.UpdateCampaignLocationBidAdjustmentsData>) => transport.send<T.UpdateCampaignLocationBidAdjustmentsResponse>('updateCampaignLocationBidAdjustments', options),
       getCampaignBidding: (options: OperationInput<T.GetCampaignBiddingData>) => transport.send<T.GetCampaignBiddingResponse>('getCampaignBidding', options),
       listCampaignExclusions: (options: OperationInput<T.ListCampaignExclusionsData>) => transport.send<T.ListCampaignExclusionsResponse>('listCampaignExclusions', options),
       listCampaignExclusionsAll: (options: OperationInput<T.ListCampaignExclusionsData>) => transport.paginate<T.ListCampaignExclusionsResponse>('listCampaignExclusions', options),
