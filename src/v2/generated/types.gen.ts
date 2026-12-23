@@ -13586,7 +13586,7 @@ export type CampaignListItem = {
         spend: number;
         impressions: number;
         /**
-         * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+         * Meta and TikTok: people counted once over the range when the platform gives us that figure, else the sum of the daily figures, which can be too high. On a daily point, the ads' reach that day added up.
          */
         reach: number;
         clicks: number;
@@ -13658,7 +13658,7 @@ export type CampaignListItem = {
         spend: number;
         impressions: number;
         /**
-         * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+         * Meta and TikTok: people counted once over the range when the platform gives us that figure, else the sum of the daily figures, which can be too high. On a daily point, the ads' reach that day added up.
          */
         reach: number;
         clicks: number;
@@ -13730,7 +13730,7 @@ export type CampaignListItem = {
         spend: number;
         impressions: number;
         /**
-         * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+         * Meta and TikTok: people counted once over the range when the platform gives us that figure, else the sum of the daily figures, which can be too high. On a daily point, the ads' reach that day added up.
          */
         reach: number;
         clicks: number;
@@ -13834,7 +13834,7 @@ export type CampaignListItem = {
             spend: number;
             impressions: number;
             /**
-             * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+             * Meta and TikTok: people counted once over the range when the platform gives us that figure, else the sum of the daily figures, which can be too high. On a daily point, the ads' reach that day added up.
              */
             reach: number;
             clicks: number;
@@ -13906,7 +13906,7 @@ export type CampaignListItem = {
             spend: number;
             impressions: number;
             /**
-             * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+             * Meta and TikTok: people counted once over the range when the platform gives us that figure, else the sum of the daily figures, which can be too high. On a daily point, the ads' reach that day added up.
              */
             reach: number;
             clicks: number;
@@ -13978,7 +13978,7 @@ export type CampaignListItem = {
             spend: number;
             impressions: number;
             /**
-             * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+             * Meta and TikTok: people counted once over the range when the platform gives us that figure, else the sum of the daily figures, which can be too high. On a daily point, the ads' reach that day added up.
              */
             reach: number;
             clicks: number;
@@ -14076,7 +14076,7 @@ export type CampaignListItem = {
                 spend: number;
                 impressions: number;
                 /**
-                 * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+                 * Meta and TikTok: people counted once over the range when the platform gives us that figure, else the sum of the daily figures, which can be too high. On a daily point, the ads' reach that day added up.
                  */
                 reach: number;
                 clicks: number;
@@ -14148,7 +14148,7 @@ export type CampaignListItem = {
                 spend: number;
                 impressions: number;
                 /**
-                 * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+                 * Meta and TikTok: people counted once over the range when the platform gives us that figure, else the sum of the daily figures, which can be too high. On a daily point, the ads' reach that day added up.
                  */
                 reach: number;
                 clicks: number;
@@ -14220,7 +14220,7 @@ export type CampaignListItem = {
                 spend: number;
                 impressions: number;
                 /**
-                 * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+                 * Meta and TikTok: people counted once over the range when the platform gives us that figure, else the sum of the daily figures, which can be too high. On a daily point, the ads' reach that day added up.
                  */
                 reach: number;
                 clicks: number;
@@ -14293,7 +14293,7 @@ export type CampaignListItem = {
                 spend: number;
                 impressions: number;
                 /**
-                 * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+                 * Meta and TikTok: people counted once over the range when the platform gives us that figure, else the sum of the daily figures, which can be too high. On a daily point, the ads' reach that day added up.
                  */
                 reach: number;
                 clicks: number;
@@ -14361,7 +14361,7 @@ export type CampaignListItem = {
                 spend: number;
                 impressions: number;
                 /**
-                 * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+                 * Meta and TikTok: people counted once over the range when the platform gives us that figure, else the sum of the daily figures, which can be too high. On a daily point, the ads' reach that day added up.
                  */
                 reach: number;
                 clicks: number;
@@ -14429,7 +14429,7 @@ export type CampaignListItem = {
                 spend: number;
                 impressions: number;
                 /**
-                 * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+                 * Meta and TikTok: people counted once over the range when the platform gives us that figure, else the sum of the daily figures, which can be too high. On a daily point, the ads' reach that day added up.
                  */
                 reach: number;
                 clicks: number;
@@ -14505,7 +14505,7 @@ export type CampaignListItem = {
             spend: number;
             impressions: number;
             /**
-             * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+             * Meta and TikTok: people counted once over the range when the platform gives us that figure, else the sum of the daily figures, which can be too high. On a daily point, the ads' reach that day added up.
              */
             reach: number;
             clicks: number;
@@ -14573,7 +14573,7 @@ export type CampaignListItem = {
             spend: number;
             impressions: number;
             /**
-             * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+             * Meta and TikTok: people counted once over the range when the platform gives us that figure, else the sum of the daily figures, which can be too high. On a daily point, the ads' reach that day added up.
              */
             reach: number;
             clicks: number;
@@ -14641,7 +14641,7 @@ export type CampaignListItem = {
             spend: number;
             impressions: number;
             /**
-             * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+             * Meta and TikTok: people counted once over the range when the platform gives us that figure, else the sum of the daily figures, which can be too high. On a daily point, the ads' reach that day added up.
              */
             reach: number;
             clicks: number;
@@ -14731,7 +14731,7 @@ export type CampaignListItem = {
                 spend: number;
                 impressions: number;
                 /**
-                 * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+                 * Meta and TikTok: people counted once over the range when the platform gives us that figure, else the sum of the daily figures, which can be too high. On a daily point, the ads' reach that day added up.
                  */
                 reach: number;
                 clicks: number;
@@ -14803,7 +14803,7 @@ export type CampaignListItem = {
                 spend: number;
                 impressions: number;
                 /**
-                 * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+                 * Meta and TikTok: people counted once over the range when the platform gives us that figure, else the sum of the daily figures, which can be too high. On a daily point, the ads' reach that day added up.
                  */
                 reach: number;
                 clicks: number;
@@ -14875,7 +14875,7 @@ export type CampaignListItem = {
                 spend: number;
                 impressions: number;
                 /**
-                 * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+                 * Meta and TikTok: people counted once over the range when the platform gives us that figure, else the sum of the daily figures, which can be too high. On a daily point, the ads' reach that day added up.
                  */
                 reach: number;
                 clicks: number;
@@ -14948,7 +14948,7 @@ export type CampaignListItem = {
                 spend: number;
                 impressions: number;
                 /**
-                 * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+                 * Meta and TikTok: people counted once over the range when the platform gives us that figure, else the sum of the daily figures, which can be too high. On a daily point, the ads' reach that day added up.
                  */
                 reach: number;
                 clicks: number;
@@ -15016,7 +15016,7 @@ export type CampaignListItem = {
                 spend: number;
                 impressions: number;
                 /**
-                 * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+                 * Meta and TikTok: people counted once over the range when the platform gives us that figure, else the sum of the daily figures, which can be too high. On a daily point, the ads' reach that day added up.
                  */
                 reach: number;
                 clicks: number;
@@ -15084,7 +15084,7 @@ export type CampaignListItem = {
                 spend: number;
                 impressions: number;
                 /**
-                 * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+                 * Meta and TikTok: people counted once over the range when the platform gives us that figure, else the sum of the daily figures, which can be too high. On a daily point, the ads' reach that day added up.
                  */
                 reach: number;
                 clicks: number;
@@ -15166,7 +15166,7 @@ export type CampaignListItem = {
         spend: number;
         impressions: number;
         /**
-         * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+         * Meta and TikTok: people counted once over the range when the platform gives us that figure, else the sum of the daily figures, which can be too high. On a daily point, the ads' reach that day added up.
          */
         reach: number;
         clicks: number;
@@ -15234,7 +15234,7 @@ export type CampaignListItem = {
         spend: number;
         impressions: number;
         /**
-         * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+         * Meta and TikTok: people counted once over the range when the platform gives us that figure, else the sum of the daily figures, which can be too high. On a daily point, the ads' reach that day added up.
          */
         reach: number;
         clicks: number;
@@ -15302,7 +15302,7 @@ export type CampaignListItem = {
         spend: number;
         impressions: number;
         /**
-         * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+         * Meta and TikTok: people counted once over the range when the platform gives us that figure, else the sum of the daily figures, which can be too high. On a daily point, the ads' reach that day added up.
          */
         reach: number;
         clicks: number;
@@ -15398,7 +15398,7 @@ export type CampaignListItem = {
             spend: number;
             impressions: number;
             /**
-             * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+             * Meta and TikTok: people counted once over the range when the platform gives us that figure, else the sum of the daily figures, which can be too high. On a daily point, the ads' reach that day added up.
              */
             reach: number;
             clicks: number;
@@ -15470,7 +15470,7 @@ export type CampaignListItem = {
             spend: number;
             impressions: number;
             /**
-             * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+             * Meta and TikTok: people counted once over the range when the platform gives us that figure, else the sum of the daily figures, which can be too high. On a daily point, the ads' reach that day added up.
              */
             reach: number;
             clicks: number;
@@ -15542,7 +15542,7 @@ export type CampaignListItem = {
             spend: number;
             impressions: number;
             /**
-             * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+             * Meta and TikTok: people counted once over the range when the platform gives us that figure, else the sum of the daily figures, which can be too high. On a daily point, the ads' reach that day added up.
              */
             reach: number;
             clicks: number;
@@ -15640,7 +15640,7 @@ export type CampaignListItem = {
                 spend: number;
                 impressions: number;
                 /**
-                 * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+                 * Meta and TikTok: people counted once over the range when the platform gives us that figure, else the sum of the daily figures, which can be too high. On a daily point, the ads' reach that day added up.
                  */
                 reach: number;
                 clicks: number;
@@ -15712,7 +15712,7 @@ export type CampaignListItem = {
                 spend: number;
                 impressions: number;
                 /**
-                 * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+                 * Meta and TikTok: people counted once over the range when the platform gives us that figure, else the sum of the daily figures, which can be too high. On a daily point, the ads' reach that day added up.
                  */
                 reach: number;
                 clicks: number;
@@ -15784,7 +15784,7 @@ export type CampaignListItem = {
                 spend: number;
                 impressions: number;
                 /**
-                 * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+                 * Meta and TikTok: people counted once over the range when the platform gives us that figure, else the sum of the daily figures, which can be too high. On a daily point, the ads' reach that day added up.
                  */
                 reach: number;
                 clicks: number;
@@ -15857,7 +15857,7 @@ export type CampaignListItem = {
                 spend: number;
                 impressions: number;
                 /**
-                 * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+                 * Meta and TikTok: people counted once over the range when the platform gives us that figure, else the sum of the daily figures, which can be too high. On a daily point, the ads' reach that day added up.
                  */
                 reach: number;
                 clicks: number;
@@ -15925,7 +15925,7 @@ export type CampaignListItem = {
                 spend: number;
                 impressions: number;
                 /**
-                 * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+                 * Meta and TikTok: people counted once over the range when the platform gives us that figure, else the sum of the daily figures, which can be too high. On a daily point, the ads' reach that day added up.
                  */
                 reach: number;
                 clicks: number;
@@ -15993,7 +15993,7 @@ export type CampaignListItem = {
                 spend: number;
                 impressions: number;
                 /**
-                 * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+                 * Meta and TikTok: people counted once over the range when the platform gives us that figure, else the sum of the daily figures, which can be too high. On a daily point, the ads' reach that day added up.
                  */
                 reach: number;
                 clicks: number;
@@ -16069,7 +16069,7 @@ export type CampaignListItem = {
             spend: number;
             impressions: number;
             /**
-             * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+             * Meta and TikTok: people counted once over the range when the platform gives us that figure, else the sum of the daily figures, which can be too high. On a daily point, the ads' reach that day added up.
              */
             reach: number;
             clicks: number;
@@ -16137,7 +16137,7 @@ export type CampaignListItem = {
             spend: number;
             impressions: number;
             /**
-             * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+             * Meta and TikTok: people counted once over the range when the platform gives us that figure, else the sum of the daily figures, which can be too high. On a daily point, the ads' reach that day added up.
              */
             reach: number;
             clicks: number;
@@ -16205,7 +16205,7 @@ export type CampaignListItem = {
             spend: number;
             impressions: number;
             /**
-             * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+             * Meta and TikTok: people counted once over the range when the platform gives us that figure, else the sum of the daily figures, which can be too high. On a daily point, the ads' reach that day added up.
              */
             reach: number;
             clicks: number;
@@ -16295,7 +16295,7 @@ export type CampaignListItem = {
                 spend: number;
                 impressions: number;
                 /**
-                 * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+                 * Meta and TikTok: people counted once over the range when the platform gives us that figure, else the sum of the daily figures, which can be too high. On a daily point, the ads' reach that day added up.
                  */
                 reach: number;
                 clicks: number;
@@ -16367,7 +16367,7 @@ export type CampaignListItem = {
                 spend: number;
                 impressions: number;
                 /**
-                 * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+                 * Meta and TikTok: people counted once over the range when the platform gives us that figure, else the sum of the daily figures, which can be too high. On a daily point, the ads' reach that day added up.
                  */
                 reach: number;
                 clicks: number;
@@ -16439,7 +16439,7 @@ export type CampaignListItem = {
                 spend: number;
                 impressions: number;
                 /**
-                 * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+                 * Meta and TikTok: people counted once over the range when the platform gives us that figure, else the sum of the daily figures, which can be too high. On a daily point, the ads' reach that day added up.
                  */
                 reach: number;
                 clicks: number;
@@ -16512,7 +16512,7 @@ export type CampaignListItem = {
                 spend: number;
                 impressions: number;
                 /**
-                 * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+                 * Meta and TikTok: people counted once over the range when the platform gives us that figure, else the sum of the daily figures, which can be too high. On a daily point, the ads' reach that day added up.
                  */
                 reach: number;
                 clicks: number;
@@ -16580,7 +16580,7 @@ export type CampaignListItem = {
                 spend: number;
                 impressions: number;
                 /**
-                 * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+                 * Meta and TikTok: people counted once over the range when the platform gives us that figure, else the sum of the daily figures, which can be too high. On a daily point, the ads' reach that day added up.
                  */
                 reach: number;
                 clicks: number;
@@ -16648,7 +16648,7 @@ export type CampaignListItem = {
                 spend: number;
                 impressions: number;
                 /**
-                 * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+                 * Meta and TikTok: people counted once over the range when the platform gives us that figure, else the sum of the daily figures, which can be too high. On a daily point, the ads' reach that day added up.
                  */
                 reach: number;
                 clicks: number;
@@ -18414,7 +18414,7 @@ export type Ad = {
         spend: number;
         impressions: number;
         /**
-         * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+         * Meta and TikTok: people counted once over the range when the platform gives us that figure, else the sum of the daily figures, which can be too high. On a daily point, the ads' reach that day added up.
          */
         reach: number;
         clicks: number;
@@ -76500,7 +76500,7 @@ export type ListAdAccountAdsResponses = {
                 spend: number;
                 impressions: number;
                 /**
-                 * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+                 * Meta and TikTok: people counted once over the range when the platform gives us that figure, else the sum of the daily figures, which can be too high. On a daily point, the ads' reach that day added up.
                  */
                 reach: number;
                 clicks: number;
@@ -101371,7 +101371,7 @@ export type GetAdMetricsResponses = {
                 spend: number;
                 impressions: number;
                 /**
-                 * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+                 * Meta and TikTok: people counted once over the range when the platform gives us that figure, else the sum of the daily figures, which can be too high. On a daily point, the ads' reach that day added up.
                  */
                 reach: number;
                 clicks: number;
@@ -101451,7 +101451,7 @@ export type GetAdMetricsResponses = {
                 spend: number;
                 impressions: number;
                 /**
-                 * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+                 * Meta and TikTok: people counted once over the range when the platform gives us that figure, else the sum of the daily figures, which can be too high. On a daily point, the ads' reach that day added up.
                  */
                 reach: number;
                 clicks: number;
@@ -101713,13 +101713,13 @@ export type GetCampaignMetricsResponses = {
              */
             currency?: string | null;
             /**
-             * With metrics: the asked metrics summed over every ad of the campaign, rates recomputed from the sums. reach is deduplicated across the range for Meta and TikTok when the platform returns it.
+             * With metrics: the asked metrics summed over every ad of the campaign, rates recomputed from the sums. reach is deduplicated across the range for Meta and TikTok when the platform returns it, else it is the sum of the daily figures, which can be too high.
              */
             metrics?: {
                 spend?: number;
                 impressions?: number;
                 /**
-                 * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+                 * Meta and TikTok: people counted once over the range when the platform gives us that figure, else the sum of the daily figures, which can be too high. On a daily point, the ads' reach that day added up.
                  */
                 reach?: number;
                 clicks?: number;
@@ -101835,7 +101835,7 @@ export type GetCampaignMetricsResponses = {
                 spend?: number;
                 impressions?: number;
                 /**
-                 * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+                 * Meta and TikTok: people counted once over the range when the platform gives us that figure, else the sum of the daily figures, which can be too high. On a daily point, the ads' reach that day added up.
                  */
                 reach?: number;
                 clicks?: number;
@@ -102112,13 +102112,13 @@ export type GetAdSetMetricsResponses = {
              */
             currency: string | null;
             /**
-             * The asked metrics summed over every ad of the ad set, rates recomputed from the sums. reach is deduplicated across the range for Meta and TikTok when the platform returns it.
+             * The asked metrics summed over every ad of the ad set, rates recomputed from the sums. reach is deduplicated across the range for Meta and TikTok when the platform returns it, else it is the sum of the daily figures, which can be too high.
              */
             metrics: {
                 spend?: number;
                 impressions?: number;
                 /**
-                 * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+                 * Meta and TikTok: people counted once over the range when the platform gives us that figure, else the sum of the daily figures, which can be too high. On a daily point, the ads' reach that day added up.
                  */
                 reach?: number;
                 clicks?: number;
@@ -102198,7 +102198,7 @@ export type GetAdSetMetricsResponses = {
                 spend?: number;
                 impressions?: number;
                 /**
-                 * Deduplicated across days for Meta ads when the platform returns it, as in v1.
+                 * Meta and TikTok: people counted once over the range when the platform gives us that figure, else the sum of the daily figures, which can be too high. On a daily point, the ads' reach that day added up.
                  */
                 reach?: number;
                 clicks?: number;

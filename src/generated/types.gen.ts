@@ -1705,7 +1705,7 @@ export type AdMetricRow = {
         spend: number;
         impressions: number;
         /**
-         * Deduplicated across days for Meta ads when the platform returns it.
+         * Meta and TikTok: people counted once over the range when the platform gives us that figure, else the sum of the daily figures, which can be too high. On a daily point, the ads' reach that day added up.
          */
         reach: number;
         clicks: number;
@@ -1768,7 +1768,7 @@ export type AdMetricRow = {
         spend: number;
         impressions: number;
         /**
-         * Deduplicated across days for Meta ads when the platform returns it.
+         * Meta and TikTok: people counted once over the range when the platform gives us that figure, else the sum of the daily figures, which can be too high. On a daily point, the ads' reach that day added up.
          */
         reach: number;
         clicks: number;
@@ -1844,7 +1844,7 @@ export type AdMetrics = {
      * Unique people reached in the requested date range.
      *
      * - **Meta (facebook/instagram) and TikTok:** the platform's own de-duplicated reach for the exact range, fetched live and cached up to ~1 hour (may lag recent delivery).
-     * - **Meta and TikTok fallback:** on a transient platform error the value temporarily falls back to a sum of per-day reach, which overcounts people reached on multiple days or by multiple child ads.
+     * - **Meta and TikTok fallback:** when the platform does not give us that figure (an error, lost access, or many ad accounts on one page) the value is the sum of per-day reach, which overcounts people reached on multiple days or by multiple child ads.
      * - **Not additive (Meta and TikTok):** because reach is de-duplicated, neither daily values nor child nodes sum to the range total.
      * - **LinkedIn:** the campaign's `approximateMemberReach`, de-duplicated by LinkedIn per day and summed over the range here, so it overcounts members reached on more than one day. LinkedIn withholds it below its audience privacy threshold, where it reads 0.
      * - **Google, X, Pinterest, Reddit and OpenAI:** 0 (reach not synced).
@@ -3231,7 +3231,7 @@ export type AdSetMetricRow = {
      */
     currency: (string) | null;
     /**
-     * Only the asked metrics, summed over every ad of the ad set with rates recomputed from the sums. reach is deduplicated across the range for Meta and TikTok when the platform returns it.
+     * Only the asked metrics, summed over every ad of the ad set with rates recomputed from the sums. reach is deduplicated across the range for Meta and TikTok when the platform returns it, else it is the sum of the daily figures, which can be too high.
      */
     metrics: (AdMetrics);
     /**
@@ -3301,7 +3301,7 @@ export type AdsPerformanceResponse = {
             spend?: number;
             impressions?: number;
             /**
-             * People who saw the ad. De-duplicated over the range on Meta and TikTok when the platform returns it; elsewhere the sum of each day's reach, which counts a person once per day.
+             * People who saw the ad. De-duplicated over the range on Meta and TikTok when the platform returns it; otherwise, and on other networks, the sum of each day's reach, which counts a person once per day.
              */
             reach?: number;
             /**
@@ -8316,7 +8316,7 @@ export type CampaignMetricRow = {
      */
     currency?: (string) | null;
     /**
-     * With metrics, only the asked metrics, summed over every ad of the campaign with rates recomputed from the sums. reach is deduplicated across the range for Meta and TikTok when the platform returns it.
+     * With metrics, only the asked metrics, summed over every ad of the campaign with rates recomputed from the sums. reach is deduplicated across the range for Meta and TikTok when the platform returns it, else it is the sum of the daily figures, which can be too high.
      */
     metrics?: (AdMetrics);
     /**
