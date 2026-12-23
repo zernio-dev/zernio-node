@@ -10275,7 +10275,7 @@ export type OpenedManagedAdAccount = {
          * The ads connection's account id once the account is open; null until then.
          */
         accountId: string | null;
-        platform: 'metaads' | 'googleads' | 'microsoftads' | 'linkedinads';
+        platform: 'metaads' | 'googleads' | 'microsoftads' | 'linkedinads' | 'pinterestads';
         /**
          * The network's ad account id (act_<n> on Meta); null until the network confirms the account.
          */
@@ -10363,7 +10363,7 @@ export type OpenedManagedAdAccount = {
          * The ads connection's account id once the account is open; null until then.
          */
         accountId: string | null;
-        platform: 'metaads' | 'googleads' | 'microsoftads' | 'linkedinads';
+        platform: 'metaads' | 'googleads' | 'microsoftads' | 'linkedinads' | 'pinterestads';
         /**
          * The network's ad account id (act_<n> on Meta); null until the network confirms the account.
          */
@@ -10441,7 +10441,7 @@ export type ManagedAdAccountResource = {
      */
     accountId: string | null;
     profileId: string | null;
-    platform: 'metaads' | 'googleads' | 'microsoftads' | 'linkedinads';
+    platform: 'metaads' | 'googleads' | 'microsoftads' | 'linkedinads' | 'pinterestads';
     name: string;
     /**
      * Account billing currency (USD, EUR, or GBP).
@@ -10564,7 +10564,7 @@ export type ManagedAdsOnboarding = {
              * The ads connection's account id once the account is open; null until then.
              */
             accountId: string | null;
-            platform: 'metaads' | 'googleads' | 'microsoftads' | 'linkedinads';
+            platform: 'metaads' | 'googleads' | 'microsoftads' | 'linkedinads' | 'pinterestads';
             /**
              * The network's ad account id (act_<n> on Meta); null until the network confirms the account.
              */
@@ -10652,7 +10652,7 @@ export type ManagedAdsOnboarding = {
              * The ads connection's account id once the account is open; null until then.
              */
             accountId: string | null;
-            platform: 'metaads' | 'googleads' | 'microsoftads' | 'linkedinads';
+            platform: 'metaads' | 'googleads' | 'microsoftads' | 'linkedinads' | 'pinterestads';
             /**
              * The network's ad account id (act_<n> on Meta); null until the network confirms the account.
              */
@@ -10797,7 +10797,7 @@ export type ManagedAdBudget = {
          */
         accountId: string | null;
         profileId: string | null;
-        platform: 'metaads' | 'googleads' | 'microsoftads' | 'linkedinads';
+        platform: 'metaads' | 'googleads' | 'microsoftads' | 'linkedinads' | 'pinterestads';
         name: string;
         /**
          * Account billing currency (USD, EUR, or GBP).
@@ -12134,7 +12134,7 @@ export type ManagedAdAccount = {
      * The ads connection of the account (the connectionId of other ad account operations), not its adAccountId. Null until the account is open.
      */
     accountId: string | null;
-    platform: 'metaads' | 'googleads' | 'microsoftads' | 'linkedinads';
+    platform: 'metaads' | 'googleads' | 'microsoftads' | 'linkedinads' | 'pinterestads';
     /**
      * The ad account id on the network. Null until it is created.
      */
@@ -74169,9 +74169,9 @@ export type ListManagedAdAccountsResponse = ListManagedAdAccountsResponses[keyof
 export type OpenManagedAdAccountData = {
     body: {
         /**
-         * The network the account opens on. microsoftads and linkedinads only where Zernio offers them: 404 elsewhere.
+         * The network the account opens on. microsoftads, linkedinads and pinterestads only where Zernio offers them: 404 elsewhere.
          */
-        platform: 'metaads' | 'googleads' | 'microsoftads' | 'linkedinads';
+        platform: 'metaads' | 'googleads' | 'microsoftads' | 'linkedinads' | 'pinterestads';
         /**
          * Optional: the profile the account opens in. Defaults to the business's linked profile, or creates one for the enrollment when missing.
          */
