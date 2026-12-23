@@ -30519,6 +30519,10 @@ export type Message = {
     isDeleted?: boolean;
     deletedAt?: string;
     deliveryStatus?: ('pending' | 'sent' | 'queued' | 'delivered' | 'read' | 'played' | 'failed' | 'deleted') | null;
+    /**
+     * iMessage: the channel of the delivery result, imessage, sms, rcs or whatsapp. A contact who is not reachable on iMessage gets the message as SMS or RCS. Absent until the provider reports a channel, and on other platforms.
+     */
+    deliveryChannel?: string;
     deliveredAt?: string;
     readAt?: string;
     sentAt?: string;
@@ -31544,6 +31548,10 @@ export type MessageOutput = {
     isDeleted?: boolean;
     deletedAt?: string;
     deliveryStatus?: ('pending' | 'sent' | 'queued' | 'delivered' | 'read' | 'played' | 'failed' | 'deleted') | null;
+    /**
+     * iMessage: the channel of the delivery result, imessage, sms, rcs or whatsapp. A contact who is not reachable on iMessage gets the message as SMS or RCS. Absent until the provider reports a channel, and on other platforms.
+     */
+    deliveryChannel?: string;
     deliveredAt?: string;
     readAt?: string;
     sentAt?: string;
