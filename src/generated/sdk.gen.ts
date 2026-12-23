@@ -4551,9 +4551,9 @@ export const completeMetaAdsBusinessLogin = <ThrowOnError extends boolean = fals
  *
  * ### Scopes
  *
- * Requested scopes are `read_content`, `write_content`, `read_products` and `write_products` (content and products only; no customer or order data).
+ * Every install requests `read_content`, `write_content`, `read_products`, `write_products`, `write_pixels` and `read_customer_events`. The last two are only used by tracking pixels: connecting a store installs none, and an installed pixel receives storefront and checkout events. Reading customers and orders through the API needs separate optional scopes that the merchant approves later.
  *
- * Connecting the same profile to a store again refreshes the stored token in place. This is how a store connected under the older content-only grant picks up product access.
+ * Connecting the same profile to a store again refreshes the stored token in place. This is how a store connected under an older grant picks up the product scopes (added 16 September 2026) or the pixel scopes (added 28 September 2026).
  *
  */
 export const getShopifyConnectUrl = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<GetShopifyConnectUrlData, ThrowOnError>) => {
