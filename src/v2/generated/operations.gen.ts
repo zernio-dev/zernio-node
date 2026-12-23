@@ -350,6 +350,7 @@ export const operations = {
   getManagedAdsCapabilities: { method: 'GET', path: '/ads/managed-capabilities' },
   getManagedAdAccountPage: { method: 'GET', path: '/ads/managed-accounts/{managedAdAccountId}/page' },
   startManagedAdAccountPageShare: { method: 'POST', path: '/ads/managed-accounts/{managedAdAccountId}/page', idempotencyRequired: true },
+  cancelManagedAdAccountPageShare: { method: 'DELETE', path: '/ads/managed-accounts/{managedAdAccountId}/page' },
   getManagedAdAccountMerchantCenter: { method: 'GET', path: '/ads/managed-accounts/{managedAdAccountId}/merchant-center' },
   startManagedAdAccountMerchantCenter: { method: 'POST', path: '/ads/managed-accounts/{managedAdAccountId}/merchant-center', idempotencyRequired: true },
   getAdAccountAppAuthorization: { method: 'GET', path: '/ad-accounts/{adAccountId}/app-authorizations/{appId}' },

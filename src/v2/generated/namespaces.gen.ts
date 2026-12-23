@@ -546,6 +546,7 @@ export function createNamespaces(transport: Transport<OperationId>) {
       getManagedAdsCapabilities: (options?: OperationInput<T.GetManagedAdsCapabilitiesData>) => transport.send<T.GetManagedAdsCapabilitiesResponse>('getManagedAdsCapabilities', options),
       getManagedAdAccountPage: (options: OperationInput<T.GetManagedAdAccountPageData>) => transport.send<T.GetManagedAdAccountPageResponse>('getManagedAdAccountPage', options),
       startManagedAdAccountPageShare: (options: OperationInput<T.StartManagedAdAccountPageShareData>) => transport.send<T.StartManagedAdAccountPageShareResponse>('startManagedAdAccountPageShare', options),
+      cancelManagedAdAccountPageShare: (options: OperationInput<T.CancelManagedAdAccountPageShareData>) => transport.send<T.CancelManagedAdAccountPageShareResponse>('cancelManagedAdAccountPageShare', options),
       getManagedAdAccountMerchantCenter: (options: OperationInput<T.GetManagedAdAccountMerchantCenterData>) => transport.send<T.GetManagedAdAccountMerchantCenterResponse>('getManagedAdAccountMerchantCenter', options),
       startManagedAdAccountMerchantCenter: (options: OperationInput<T.StartManagedAdAccountMerchantCenterData>) => transport.send<T.StartManagedAdAccountMerchantCenterResponse>('startManagedAdAccountMerchantCenter', options),
       getAdAccountAppAuthorization: (options: OperationInput<T.GetAdAccountAppAuthorizationData>) => transport.send<T.GetAdAccountAppAuthorizationResponse>('getAdAccountAppAuthorization', options),
