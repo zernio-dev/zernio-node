@@ -21503,6 +21503,10 @@ export type OwnedPhoneNumber = {
     _id?: string;
     phoneNumber?: string;
     /**
+     * Optional label set by the user to organize numbers (up to 64 characters). Absent when unset.
+     */
+    label?: (string) | null;
+    /**
      * The specific number you asked for at purchase (`phoneNumber` in the purchase body). Absent when you did not pick one. When it differs from `phoneNumber`, WhatsApp refused the picked number (it was likely registered on WhatsApp before), so a different number was issued.
      */
     requestedPhoneNumber?: string;
@@ -21801,7 +21805,9 @@ export type ParameterIdempotencyKeyHeader = string;
  * Read the on/off switches live from the platform instead of returning synced values. See "Status freshness" in the operation description.
  *
  * - The fresh values are stored (later reads return them too), and the response carries `statusReadAt`, the time of the read.
- * - At most 20 platform objects are read per request.
+ * - `GET /v1/ads/campaigns` needs `limit` of 20 or less, or it answers 400.
+ * - `GET /v1/ads/ad-sets` needs `campaignId`, or up to 20 ids in `adSetId`, or it answers 400. Its first 20 ad sets are read live.
+ * - For a whole Meta, Pinterest or TikTok ad account, use GET /v1/ads/accounts/live.
  * - Where a read fails (credentials, platform error, no reader on that platform), stored values come back with `statusReadAt: null`.
  *
  * **On GET /v1/ads/{adId} for a TikTok ad** the creative is read live too: ad text, call to action, landing page, video, format and identity, returned over the stored creative and never stored. See "Status freshness" in GET /v1/ads/{adId}.
@@ -75963,6 +75969,10 @@ export type GetPhoneNumberResponse = ({
     phoneNumber?: {
         id?: string;
         phoneNumber?: string;
+        /**
+         * Optional label set by the user to organize numbers (up to 64 characters). Absent when unset.
+         */
+        label?: (string) | null;
         status?: 'pending_payment' | 'pending_regulatory' | 'regulatory_declined' | 'provisioning' | 'verifying' | 'active' | 'suspended' | 'releasing' | 'released';
         country?: string;
         metaPreverifiedId?: string;
@@ -79580,6 +79590,10 @@ export type GetWhatsAppPhoneNumberResponse = ({
     phoneNumber?: {
         id?: string;
         phoneNumber?: string;
+        /**
+         * Optional label set by the user to organize numbers (up to 64 characters). Absent when unset.
+         */
+        label?: (string) | null;
         status?: 'pending_payment' | 'pending_regulatory' | 'regulatory_declined' | 'provisioning' | 'verifying' | 'active' | 'suspended' | 'releasing' | 'released';
         country?: string;
         metaPreverifiedId?: string;
@@ -87658,7 +87672,9 @@ export type ListAdCampaignsData = {
          * Read the on/off switches live from the platform instead of returning synced values. See "Status freshness" in the operation description.
          *
          * - The fresh values are stored (later reads return them too), and the response carries `statusReadAt`, the time of the read.
-         * - At most 20 platform objects are read per request.
+         * - `GET /v1/ads/campaigns` needs `limit` of 20 or less, or it answers 400.
+         * - `GET /v1/ads/ad-sets` needs `campaignId`, or up to 20 ids in `adSetId`, or it answers 400. Its first 20 ad sets are read live.
+         * - For a whole Meta, Pinterest or TikTok ad account, use GET /v1/ads/accounts/live.
          * - Where a read fails (credentials, platform error, no reader on that platform), stored values come back with `statusReadAt: null`.
          *
          * **On GET /v1/ads/{adId} for a TikTok ad** the creative is read live too: ad text, call to action, landing page, video, format and identity, returned over the stored creative and never stored. See "Status freshness" in GET /v1/ads/{adId}.
@@ -89129,7 +89145,9 @@ export type ListAdSetsData = {
          * Read the on/off switches live from the platform instead of returning synced values. See "Status freshness" in the operation description.
          *
          * - The fresh values are stored (later reads return them too), and the response carries `statusReadAt`, the time of the read.
-         * - At most 20 platform objects are read per request.
+         * - `GET /v1/ads/campaigns` needs `limit` of 20 or less, or it answers 400.
+         * - `GET /v1/ads/ad-sets` needs `campaignId`, or up to 20 ids in `adSetId`, or it answers 400. Its first 20 ad sets are read live.
+         * - For a whole Meta, Pinterest or TikTok ad account, use GET /v1/ads/accounts/live.
          * - Where a read fails (credentials, platform error, no reader on that platform), stored values come back with `statusReadAt: null`.
          *
          * **On GET /v1/ads/{adId} for a TikTok ad** the creative is read live too: ad text, call to action, landing page, video, format and identity, returned over the stored creative and never stored. See "Status freshness" in GET /v1/ads/{adId}.
@@ -89922,7 +89940,7 @@ export type UpdateAdSetData = {
              * - **`null`:** returns the ad group to automatic placements.
              * - **Omitted:** placements are left as they are.
              *
-             * A 400 on a Smart+ ad group, which picks its own placements. The response echoes it as `placements`. TikTok refuses placements other than TikTok alone on an ad group with behavior targeting; its error is returned as is. Read the current value from `nativeSettings` on `GET /v1/ads/ad-sets?live=true`.
+             * A 400 on a Smart+ ad group, which picks its own placements. The response echoes it as `placements`. TikTok refuses placements other than TikTok alone on an ad group with behavior targeting; its error is returned as is. Read the current value from `nativeSettings` on `GET /v1/ads/ad-sets?adSetId=...&live=true`.
              *
              */
             placements?: Array<('PLACEMENT_TIKTOK' | 'PLACEMENT_PANGLE' | 'PLACEMENT_GLOBAL_APP_BUNDLE')> | null;
@@ -90682,7 +90700,9 @@ export type GetAdData = {
          * Read the on/off switches live from the platform instead of returning synced values. See "Status freshness" in the operation description.
          *
          * - The fresh values are stored (later reads return them too), and the response carries `statusReadAt`, the time of the read.
-         * - At most 20 platform objects are read per request.
+         * - `GET /v1/ads/campaigns` needs `limit` of 20 or less, or it answers 400.
+         * - `GET /v1/ads/ad-sets` needs `campaignId`, or up to 20 ids in `adSetId`, or it answers 400. Its first 20 ad sets are read live.
+         * - For a whole Meta, Pinterest or TikTok ad account, use GET /v1/ads/accounts/live.
          * - Where a read fails (credentials, platform error, no reader on that platform), stored values come back with `statusReadAt: null`.
          *
          * **On GET /v1/ads/{adId} for a TikTok ad** the creative is read live too: ad text, call to action, landing page, video, format and identity, returned over the stored creative and never stored. See "Status freshness" in GET /v1/ads/{adId}.

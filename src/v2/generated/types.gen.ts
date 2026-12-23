@@ -10408,9 +10408,9 @@ export type OpenedManagedAdAccount = {
         };
     };
     /**
-     * enrollment: the business's application; capacity: room at the network; provisioning: the account's creation.
+     * enrollment: the business's application; funding: prepaid balance required to open; ach_hold: ACH bank transfer clearing; platform: network currently paused; capacity: room at the network; provisioning: the account's creation.
      */
-    waitingFor: 'enrollment' | 'capacity' | 'provisioning';
+    waitingFor: 'enrollment' | 'capacity' | 'provisioning' | 'funding' | 'ach_hold' | 'platform';
     takingLonger: boolean;
     /**
      * The sentence to show the customer.
@@ -10457,11 +10457,11 @@ export type ManagedAdAccountResource = {
      */
     createdAt: string;
     state: 'requested' | 'open' | 'failed' | 'paused' | 'suspended' | 'settling' | 'closed';
-    waitingFor: ('enrollment' | 'capacity' | 'provisioning') | null;
+    waitingFor: ('enrollment' | 'capacity' | 'provisioning' | 'funding' | 'ach_hold' | 'platform') | null;
     /**
      * Machine-readable reason code for the current account state so platforms can render their own copy. Null when open with no pending warning.
      */
-    reasonCode: ('awaiting_enrollment' | 'awaiting_enrollment_automatic_review' | 'awaiting_enrollment_manual_review' | 'awaiting_capacity' | 'provisioning' | 'awaiting_billing' | 'awaiting_initial_cap' | 'network_pause_unconfirmed' | 'provisioning_delayed' | 'provisioning_failed' | 'google_verification_failed' | 'paused_by_dashboard' | 'paused_by_api' | 'paused_by_customer' | 'network_suspended' | 'closing_stopping_delivery' | 'closing_settling' | 'closing_unused_stopping_delivery' | 'closing_unused_settling' | 'closed_by_customer' | 'closed_unused' | 'closed_application_rejected' | 'unused_close_warning') | null;
+    reasonCode: ('awaiting_enrollment' | 'awaiting_enrollment_automatic_review' | 'awaiting_enrollment_manual_review' | 'awaiting_funding' | 'awaiting_ach_hold' | 'platform_not_offered' | 'awaiting_capacity' | 'provisioning' | 'awaiting_billing' | 'awaiting_initial_cap' | 'network_pause_unconfirmed' | 'provisioning_delayed' | 'provisioning_failed' | 'google_verification_failed' | 'paused_by_dashboard' | 'paused_by_api' | 'paused_by_customer' | 'network_suspended' | 'closing_stopping_delivery' | 'closing_settling' | 'closing_unused_stopping_delivery' | 'closing_unused_settling' | 'closed_by_customer' | 'closed_unused' | 'closed_application_rejected' | 'unused_close_warning') | null;
     reason: string | null;
     message: string | null;
     takingLonger: boolean;
@@ -10697,9 +10697,9 @@ export type ManagedAdsOnboarding = {
             };
         };
         /**
-         * enrollment: the business's application; capacity: room at the network; provisioning: the account's creation.
+         * enrollment: the business's application; funding: prepaid balance required to open; ach_hold: ACH bank transfer clearing; platform: network currently paused; capacity: room at the network; provisioning: the account's creation.
          */
-        waitingFor: 'enrollment' | 'capacity' | 'provisioning';
+        waitingFor: 'enrollment' | 'capacity' | 'provisioning' | 'funding' | 'ach_hold' | 'platform';
         takingLonger: boolean;
         /**
          * The sentence to show the customer.
@@ -10867,11 +10867,11 @@ export type ManagedAdBudget = {
          */
         transition: ('switching_on' | 'switching_off') | null;
         state: 'requested' | 'open' | 'failed' | 'paused' | 'suspended' | 'settling' | 'closed';
-        waitingFor: ('enrollment' | 'capacity' | 'provisioning') | null;
+        waitingFor: ('enrollment' | 'capacity' | 'provisioning' | 'funding' | 'ach_hold' | 'platform') | null;
         /**
          * Machine-readable reason code for the current account state so platforms can render their own copy. Null when open with no pending warning.
          */
-        reasonCode: ('awaiting_enrollment' | 'awaiting_enrollment_automatic_review' | 'awaiting_enrollment_manual_review' | 'awaiting_capacity' | 'provisioning' | 'awaiting_billing' | 'awaiting_initial_cap' | 'network_pause_unconfirmed' | 'provisioning_delayed' | 'provisioning_failed' | 'google_verification_failed' | 'paused_by_dashboard' | 'paused_by_api' | 'paused_by_customer' | 'network_suspended' | 'closing_stopping_delivery' | 'closing_settling' | 'closing_unused_stopping_delivery' | 'closing_unused_settling' | 'closed_by_customer' | 'closed_unused' | 'closed_application_rejected' | 'unused_close_warning') | null;
+        reasonCode: ('awaiting_enrollment' | 'awaiting_enrollment_automatic_review' | 'awaiting_enrollment_manual_review' | 'awaiting_funding' | 'awaiting_ach_hold' | 'platform_not_offered' | 'awaiting_capacity' | 'provisioning' | 'awaiting_billing' | 'awaiting_initial_cap' | 'network_pause_unconfirmed' | 'provisioning_delayed' | 'provisioning_failed' | 'google_verification_failed' | 'paused_by_dashboard' | 'paused_by_api' | 'paused_by_customer' | 'network_suspended' | 'closing_stopping_delivery' | 'closing_settling' | 'closing_unused_stopping_delivery' | 'closing_unused_settling' | 'closed_by_customer' | 'closed_unused' | 'closed_application_rejected' | 'unused_close_warning') | null;
         reason: string | null;
         message: string | null;
         takingLonger: boolean;
@@ -12148,11 +12148,11 @@ export type ManagedAdAccount = {
      */
     monthlyCapCents: number | null;
     state: 'requested' | 'open' | 'failed' | 'paused' | 'suspended' | 'settling' | 'closed';
-    waitingFor: ('enrollment' | 'capacity' | 'provisioning') | null;
+    waitingFor: ('enrollment' | 'capacity' | 'provisioning' | 'funding' | 'ach_hold' | 'platform') | null;
     /**
      * Machine-readable reason code for the current account state so platforms can render their own copy. Null when open with no pending warning.
      */
-    reasonCode: ('awaiting_enrollment' | 'awaiting_enrollment_automatic_review' | 'awaiting_enrollment_manual_review' | 'awaiting_capacity' | 'provisioning' | 'awaiting_billing' | 'awaiting_initial_cap' | 'network_pause_unconfirmed' | 'provisioning_delayed' | 'provisioning_failed' | 'google_verification_failed' | 'paused_by_dashboard' | 'paused_by_api' | 'paused_by_customer' | 'network_suspended' | 'closing_stopping_delivery' | 'closing_settling' | 'closing_unused_stopping_delivery' | 'closing_unused_settling' | 'closed_by_customer' | 'closed_unused' | 'closed_application_rejected' | 'unused_close_warning') | null;
+    reasonCode: ('awaiting_enrollment' | 'awaiting_enrollment_automatic_review' | 'awaiting_enrollment_manual_review' | 'awaiting_funding' | 'awaiting_ach_hold' | 'platform_not_offered' | 'awaiting_capacity' | 'provisioning' | 'awaiting_billing' | 'awaiting_initial_cap' | 'network_pause_unconfirmed' | 'provisioning_delayed' | 'provisioning_failed' | 'google_verification_failed' | 'paused_by_dashboard' | 'paused_by_api' | 'paused_by_customer' | 'network_suspended' | 'closing_stopping_delivery' | 'closing_settling' | 'closing_unused_stopping_delivery' | 'closing_unused_settling' | 'closed_by_customer' | 'closed_unused' | 'closed_application_rejected' | 'unused_close_warning') | null;
     reason: string | null;
     message: string | null;
     takingLonger: boolean;
@@ -25708,6 +25708,10 @@ export type WhatsAppFlowResponse = {
 export type PhoneNumberWithEndUser = {
     id: string;
     phoneNumber: string;
+    /**
+     * Optional label you set to organize this number (up to 64 characters), or null when unset.
+     */
+    label: string | null;
     status: 'pending_payment' | 'provisioning' | 'verifying' | 'pending_regulatory' | 'regulatory_declined' | 'active' | 'suspended' | 'releasing' | 'released';
     country: string | null;
     numberType: string | null;
@@ -25981,6 +25985,10 @@ export type BrandedCallingIdentity = {
 export type PhoneNumber = {
     id: string;
     phoneNumber: string;
+    /**
+     * Optional label you set to organize this number (up to 64 characters), or null when unset.
+     */
+    label: string | null;
     status: 'pending_payment' | 'provisioning' | 'verifying' | 'pending_regulatory' | 'regulatory_declined' | 'active' | 'suspended' | 'releasing' | 'released';
     country: string | null;
     numberType: string | null;
@@ -137933,6 +137941,10 @@ export type UpdatePhoneNumberData = {
          * A SIP trunk of yours to route the number to, or null to route it back to Zernio. Needs usage-based billing.
          */
         sipTrunkId?: string | null;
+        /**
+         * A short name to organize this number (up to 64 characters), or null to clear it. Whitespace-only strings clear it.
+         */
+        label?: string | null;
     };
     path: {
         phoneNumberId: string;
