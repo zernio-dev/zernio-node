@@ -162904,6 +162904,10 @@ export type CreateConversationReadResponses = {
          * Incoming messages that were unread. 0 when the conversation was already read.
          */
         markedCount: number;
+        /**
+         * Whether the platform accepted a read receipt for the contact. false when nothing was unread, the platform takes no receipt, the account is parked, or the platform refused it. A refused receipt is not sent again by a later call, because the messages are already read in Zernio.
+         */
+        receiptSent: boolean;
     };
 };
 
