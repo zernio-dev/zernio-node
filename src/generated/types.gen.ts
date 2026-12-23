@@ -14386,7 +14386,7 @@ export type ErrorResponse = {
      *
      * **Meta ads refusals.** The ones customers hit most come back with their own `code` instead of `platform_api_error`, the field to fix in `param`, and an English `details.hint` saying how to fix it. `details.fix` ({ label, url }) links the Meta page that resolves it, when there is one.
      *
-     * The code is picked from Meta's numeric `code` and `error_subcode` (and Meta's English developer `message` for the carousel case and the missing permissions below), never from `error_user_msg`, so it is the same whatever language Meta wrote `error_user_msg` in. Branch on `code` and show `details.hint`.
+     * The code is picked from Meta's numeric `code` and `error_subcode` (and Meta's English developer `message` for the carousel case, the missing permissions and the creative feature names below), never from `error_user_msg`, so it is the same whatever language Meta wrote `error_user_msg` in. Branch on `code` and show `details.hint`.
      *
      * The error `message` starts with that English hint. When the rest of it was only Meta's own wording, written in the ad account's language, it is dropped; a next step Zernio wrote stays after the hint. Meta's error stays whole in `platformError`.
      *
@@ -14409,6 +14409,7 @@ export type ErrorResponse = {
      * - `post_not_boostable`: Meta does not allow the post to be promoted (subcode 2446187, 2875030, 1487472), or the boosted Instagram carousel has more than 10 items, which a Meta carousel ad cannot hold.
      * - `budget_too_low`: the budget or the campaign spend cap is below Meta's minimum, which `platformError.error_user_msg` states (subcode 1885272, and 2446307 on `platformSpecificData.spendCap`).
      * - `invalid_field_value` on `imageUrl`: Meta could not download an image of the ad, which `platformError.error_user_msg` names; send a public https URL that serves the image without a login or redirect (subcode 3858258).
+     * - `invalid_field_value` on `creativeFeatures`: Meta has no creative feature with that name; `details.hint` names it and links the names Meta accepts (code 100 naming `creative_features_spec`). On `PUT /v1/ads/{adId}` the code stays `platform_api_error`, because the ad's current creative can carry the name.
      * - `invalid_field_value` on `startDate`: an ad set that already started cannot change its start time (subcode 1487057).
      * - `invalid_field_value` on `platformSpecificData`: a published ad set cannot change its pixel, conversion event or optimization; create a new ad set with `POST /v1/ads/ad-sets` (subcode 3260011).
      * - `invalid_field_value` on `callToAction`: the button is not allowed for the objective in a dynamic creative ad set (subcode 1885396).
@@ -20500,6 +20501,10 @@ export type gender2 = 'female' | 'male' | 'unisex';
 
 /**
  * Meta Advantage+ creative enhancements. Map snake_case feature names to OPT_IN or OPT_OUT; Meta validates supported keys. On creation Zernio sends only the keys you name, so Meta's default applies to the rest; on PUT /v1/ads/{adId} omitted keys keep the creative's current value. Send OPT_OUT to switch an enhancement off.
+ *
+ * An unknown name is a 400 when creating (`invalid_field_value` on `creativeFeatures`) and when editing (`platform_api_error`). The list inside Meta's own message is incomplete: the [creative enhancements guide](https://docs.zernio.com/platforms/meta-ads/creatives#advantage-creative-enhancements) has the names Meta accepts.
+ *
+ * `music` is not one of them (send `music_generation` or `audio`), nor is `translate_text` (`text_translation`).
  *
  * auto_promotion_tag is an Advantage+ enhancement, not the Ads Manager Promotion setting. The deprecated standard_enhancements bundle (subcode 3858504) is a 400 before any Meta call. So is multi_advertiser: set multi-advertiser ads with the top-level multiAdvertiser field when creating an ad or a standalone creative.
  *
