@@ -120157,6 +120157,10 @@ export type ListAutomationRunsData = {
          */
         since?: string;
         /**
+         * Workflow runs only: the runs that ended at or after this time, oldest end first. Runs of the last minute wait for the next poll. Adds meta.nextEndedSince. Not with since, include=total or a live status. ISO 8601 such as 2026-12-01T10:00:00Z, a date alone (midnight UTC), or a date and time without Z or an offset, read in UTC.
+         */
+        endedSince?: string;
+        /**
          * For ad rules, event and scheduled automations. acted: the checks that acted or tried to. all: also the checks that did nothing, with status exited and the reason in exitReason (no_match, cooldown, daily_limit or paused). Every other kind lists the same runs with either.
          */
         checks?: 'acted' | 'all';
@@ -120172,7 +120176,7 @@ export type ListAutomationRunsErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`, `unsupported_filter_combination`.
+     * Error codes: `invalid_field_value`, `mutually_exclusive_fields`, `platform_api_error`, `unknown_field`, `unsupported_filter_combination`.
      */
     400: _Error;
     /**
@@ -120242,6 +120246,15 @@ export type ListAutomationRunsResponses = {
             nextCursor: string | null;
             hasMore: boolean;
             total?: ListTotal;
+        };
+        /**
+         * Only with endedSince.
+         */
+        meta?: {
+            /**
+             * Only on the last page, null before it: send it as endedSince on the next poll.
+             */
+            nextEndedSince: string | null;
         };
     };
 };
