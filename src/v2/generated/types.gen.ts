@@ -9141,6 +9141,10 @@ export type ManagedAdsApplicationSubmittedWebhook = {
     apiVersion: 2;
     createdAt: string;
     data: {
+        /**
+         * Machine-readable reason code for this event so white-label platforms can render their own copy.
+         */
+        reasonCode: 'application_submitted';
         object: ManagedBusiness | {
             id: string;
             type: 'managed_business';
@@ -9169,6 +9173,10 @@ export type ManagedAdsApplicationNeedsInfoWebhook = {
     apiVersion: 2;
     createdAt: string;
     data: {
+        /**
+         * Machine-readable reason code for this event so white-label platforms can render their own copy.
+         */
+        reasonCode: 'application_under_review' | 'contact_email_verification_required' | 'review_question_pending';
         /**
          * answer_review_question: answer object.infoRequest with answerManagedBusinessInfoRequest. confirm_contact_email is a legacy value no longer emitted.
          */
@@ -9201,6 +9209,10 @@ export type ManagedAdsApplicationApprovedWebhook = {
     apiVersion: 2;
     createdAt: string;
     data: {
+        /**
+         * Machine-readable reason code for this event so white-label platforms can render their own copy.
+         */
+        reasonCode: 'application_approved';
         object: ManagedBusiness | {
             id: string;
             type: 'managed_business';
@@ -9229,6 +9241,10 @@ export type ManagedAdsApplicationRejectedWebhook = {
     apiVersion: 2;
     createdAt: string;
     data: {
+        /**
+         * Machine-readable reason code for this event so white-label platforms can render their own copy.
+         */
+        reasonCode: 'application_rejected';
         object: ManagedBusiness | {
             id: string;
             type: 'managed_business';
@@ -9257,6 +9273,10 @@ export type ManagedAdsAccountOpenedWebhook = {
     apiVersion: 2;
     createdAt: string;
     data: {
+        /**
+         * Machine-readable reason code for this event so white-label platforms can render their own copy.
+         */
+        reasonCode: 'account_opened_awaiting_billing';
         object: ManagedAdAccountResource | {
             id: string;
             type: 'managed_ad_account';
@@ -9285,6 +9305,10 @@ export type ManagedAdsAccountReadyWebhook = {
     apiVersion: 2;
     createdAt: string;
     data: {
+        /**
+         * Machine-readable reason code for this event so white-label platforms can render their own copy.
+         */
+        reasonCode: 'account_ready' | 'account_ready_verified';
         object: ManagedAdAccountResource | {
             id: string;
             type: 'managed_ad_account';
@@ -9313,6 +9337,10 @@ export type ManagedAdsAccountPausedWebhook = {
     apiVersion: 2;
     createdAt: string;
     data: {
+        /**
+         * Machine-readable reason code for this event so white-label platforms can render their own copy.
+         */
+        reasonCode: 'paused_balance' | 'paused_monthly_cap' | 'paused_instant_ramp' | 'paused_fleet_limit' | 'paused_spend_limit' | 'paused_policy' | 'paused_customer' | 'paused_network_suspended';
         /**
          * balance: the balance is under the run line. cap: the account reached its own monthly cap. instant_ramp: a newly approved account reached its daily spend ramp limit for today. fleet_limit: Zernio's monthly platform spend limit was reached. guard: another Zernio spend guard stop, such as spend Zernio could not charge. policy: Zernio paused it. customer: paused through the API or the dashboard. suspended: the network disabled it.
          */
@@ -9350,6 +9378,10 @@ export type ManagedAdsAccountResumedWebhook = {
     createdAt: string;
     data: {
         /**
+         * Machine-readable reason code for this event so white-label platforms can render their own copy.
+         */
+        reasonCode: 'resumed_balance' | 'resumed_monthly_cap' | 'resumed_instant_ramp' | 'resumed_fleet_limit' | 'resumed_spend_limit' | 'resumed_policy' | 'resumed_customer' | 'resumed_network_reenabled';
+        /**
          * The pause that ended.
          */
         resumedFrom: 'balance' | 'cap' | 'instant_ramp' | 'fleet_limit' | 'guard' | 'policy' | 'customer' | 'suspended';
@@ -9382,6 +9414,10 @@ export type ManagedAdsAccountSuspendedWebhook = {
     createdAt: string;
     data: {
         /**
+         * Machine-readable reason code for this event so white-label platforms can render their own copy.
+         */
+        reasonCode: 'account_suspended';
+        /**
          * The network status reported for the suspended account (for example disabled or suspended).
          */
         platformStatus: string | null;
@@ -9413,6 +9449,10 @@ export type ManagedAdsAccountReplacementOpenedWebhook = {
     apiVersion: 2;
     createdAt: string;
     data: {
+        /**
+         * Machine-readable reason code for this event so white-label platforms can render their own copy.
+         */
+        reasonCode: 'account_replacement_opened';
         /**
          * The suspended managed ad account id being replaced.
          */
@@ -9449,6 +9489,10 @@ export type ManagedAdsAccountReplacementLiveWebhook = {
     apiVersion: 2;
     createdAt: string;
     data: {
+        /**
+         * Machine-readable reason code for this event so white-label platforms can render their own copy.
+         */
+        reasonCode: 'account_replacement_live';
         /**
          * The suspended managed ad account id that was replaced.
          */
@@ -9497,14 +9541,21 @@ export type ManagedAdsVerificationActionNeededWebhook = {
     createdAt: string;
     data: {
         /**
+         * Machine-readable reason code for this event so white-label platforms can render their own copy.
+         */
+        reasonCode: 'verification_identity_required' | 'verification_documents_required';
+        /**
          * Google's advertiser verification of the account.
          */
         verification: {
             state: 'action_needed' | 'in_review' | 'verified' | 'failed';
             /**
-             * What the business does: verify_with_google (open actionUrl, Google's own page) or upload_documents (in Zernio, at actionUrl). Null once verified.
+             * What the business does: verify_with_google (open actionUrl, Google's own page) or upload_documents (upload via API or dashboard). Null once verified.
              */
             action: ('verify_with_google' | 'upload_documents') | null;
+            /**
+             * Google's verification URL for verify_with_google, or the dashboard upload link for upload_documents (null when workspace white-label mode is enabled).
+             */
             actionUrl: string | null;
             /**
              * The documents asked for with upload_documents.
@@ -9544,14 +9595,21 @@ export type ManagedAdsVerificationVerifiedWebhook = {
     createdAt: string;
     data: {
         /**
+         * Machine-readable reason code for this event so white-label platforms can render their own copy.
+         */
+        reasonCode: 'verification_verified';
+        /**
          * Google's advertiser verification of the account.
          */
         verification: {
             state: 'action_needed' | 'in_review' | 'verified' | 'failed';
             /**
-             * What the business does: verify_with_google (open actionUrl, Google's own page) or upload_documents (in Zernio, at actionUrl). Null once verified.
+             * What the business does: verify_with_google (open actionUrl, Google's own page) or upload_documents (upload via API or dashboard). Null once verified.
              */
             action: ('verify_with_google' | 'upload_documents') | null;
+            /**
+             * Google's verification URL for verify_with_google, or the dashboard upload link for upload_documents (null when workspace white-label mode is enabled).
+             */
             actionUrl: string | null;
             /**
              * The documents asked for with upload_documents.
@@ -9590,6 +9648,10 @@ export type ManagedAdsPagePendingWebhook = {
     apiVersion: 2;
     createdAt: string;
     data: {
+        /**
+         * Machine-readable reason code for this event so white-label platforms can render their own copy.
+         */
+        reasonCode: 'page_facebook_permission_required' | 'page_portfolio_required' | 'page_business_settings_approval_required';
         /**
          * The Facebook Page step of a Meta ad account by Zernio.
          */
@@ -9647,6 +9709,10 @@ export type ManagedAdsPageApprovedWebhook = {
     createdAt: string;
     data: {
         /**
+         * Machine-readable reason code for this event so white-label platforms can render their own copy.
+         */
+        reasonCode: 'page_approved';
+        /**
          * The Facebook Page step of a Meta ad account by Zernio.
          */
         page: {
@@ -9702,6 +9768,10 @@ export type ManagedAdsPageFailedWebhook = {
     apiVersion: 2;
     createdAt: string;
     data: {
+        /**
+         * Machine-readable reason code for this event so white-label platforms can render their own copy.
+         */
+        reasonCode: 'page_failed';
         /**
          * The Facebook Page step of a Meta ad account by Zernio.
          */
@@ -9759,6 +9829,10 @@ export type ManagedAdsAdReviewWebhook = {
     createdAt: string;
     data: {
         /**
+         * Machine-readable reason code for this event so white-label platforms can render their own copy.
+         */
+        reasonCode: 'ad_review_approved' | 'ad_review_held' | 'ad_review_rejected';
+        /**
          * The ad account by Zernio the ad is on.
          */
         managedAdAccountId: string;
@@ -9804,6 +9878,10 @@ export type ManagedAdsChangeReviewWebhook = {
     apiVersion: 2;
     createdAt: string;
     data: {
+        /**
+         * Machine-readable reason code for this event so white-label platforms can render their own copy.
+         */
+        reasonCode: 'change_review_approved' | 'change_review_held' | 'change_review_rejected' | 'change_review_failed';
         change: {
             /**
              * The held change id returned in managedReview.id.
@@ -9861,13 +9939,17 @@ export type ManagedAdsBalanceLowWebhook = {
     createdAt: string;
     data: {
         /**
+         * Machine-readable reason code for this alert so white-label platforms can render their own copy.
+         */
+        reasonCode: 'balance_low' | 'balance_critical';
+        /**
          * One sentence for a person. The fields of data.object carry the same facts for code.
          */
         reason: string;
         /**
-         * Dashboard link that opens the top-up drawer in Billing.
+         * Dashboard link that opens the top-up drawer in Billing. Omitted when workspace white-label mode is enabled.
          */
-        fundingUrl: string;
+        fundingUrl?: string;
         object: ManagedAdsBalanceAlert | {
             id: string;
             type: 'managed_ads_balance_alert';
@@ -10376,6 +10458,10 @@ export type ManagedAdAccountResource = {
     createdAt: string;
     state: 'requested' | 'open' | 'failed' | 'paused' | 'suspended' | 'settling' | 'closed';
     waitingFor: ('enrollment' | 'capacity' | 'provisioning') | null;
+    /**
+     * Machine-readable reason code for the current account state so platforms can render their own copy. Null when open with no pending warning.
+     */
+    reasonCode: ('awaiting_enrollment' | 'awaiting_enrollment_automatic_review' | 'awaiting_enrollment_manual_review' | 'awaiting_capacity' | 'provisioning' | 'awaiting_billing' | 'awaiting_initial_cap' | 'network_pause_unconfirmed' | 'provisioning_delayed' | 'provisioning_failed' | 'google_verification_failed' | 'paused_by_dashboard' | 'paused_by_api' | 'paused_by_customer' | 'network_suspended' | 'closing_stopping_delivery' | 'closing_settling' | 'closing_unused_stopping_delivery' | 'closing_unused_settling' | 'closed_by_customer' | 'closed_unused' | 'closed_application_rejected' | 'unused_close_warning') | null;
     reason: string | null;
     message: string | null;
     takingLonger: boolean;
@@ -10642,6 +10728,10 @@ export type ManagedAdBudget = {
      * What the balance is below zero (usually ad spend reported late); the next top-up pays it first. 0 when nothing is owed.
      */
     owedCents: number;
+    /**
+     * Machine-readable code for owedCents. Null when nothing is owed.
+     */
+    owedCode: 'negative_balance' | null;
     owedExplanation: string | null;
     /**
      * The whole balance, as Billing shows it. Absent before billing is set up.
@@ -10723,6 +10813,10 @@ export type ManagedAdBudget = {
          */
         pause: {
             reason: 'budget' | 'monthly_limit' | 'fleet_limit' | 'instant_ramp' | 'charge_failed' | 'policy' | 'paused_by_you' | 'paused_by_api' | 'suspended' | 'verification_deadline' | 'verification_failed';
+            /**
+             * Machine-readable pause code distinguishing customer caps, platform limits, instant ramp, awaiting first funds, and network or policy pauses.
+             */
+            code: 'awaiting_first_funds' | 'low_balance' | 'charge_failed' | 'customer_monthly_limit' | 'platform_spend_limit' | 'instant_ramp' | 'policy' | 'paused_by_dashboard' | 'paused_by_api' | 'suspended' | 'verification_deadline' | 'verification_failed';
             message: string;
         } | null;
         /**
@@ -10774,6 +10868,10 @@ export type ManagedAdBudget = {
         transition: ('switching_on' | 'switching_off') | null;
         state: 'requested' | 'open' | 'failed' | 'paused' | 'suspended' | 'settling' | 'closed';
         waitingFor: ('enrollment' | 'capacity' | 'provisioning') | null;
+        /**
+         * Machine-readable reason code for the current account state so platforms can render their own copy. Null when open with no pending warning.
+         */
+        reasonCode: ('awaiting_enrollment' | 'awaiting_enrollment_automatic_review' | 'awaiting_enrollment_manual_review' | 'awaiting_capacity' | 'provisioning' | 'awaiting_billing' | 'awaiting_initial_cap' | 'network_pause_unconfirmed' | 'provisioning_delayed' | 'provisioning_failed' | 'google_verification_failed' | 'paused_by_dashboard' | 'paused_by_api' | 'paused_by_customer' | 'network_suspended' | 'closing_stopping_delivery' | 'closing_settling' | 'closing_unused_stopping_delivery' | 'closing_unused_settling' | 'closed_by_customer' | 'closed_unused' | 'closed_application_rejected' | 'unused_close_warning') | null;
         reason: string | null;
         message: string | null;
         takingLonger: boolean;
@@ -10888,6 +10986,10 @@ export type ManagedAdSpendStatement = {
      * Only with currency usd: what the balance is below zero now.
      */
     owedCents?: number;
+    /**
+     * Only with currency usd: machine-readable code for owedCents. Null when nothing is owed.
+     */
+    owedCode?: 'negative_balance' | null;
     /**
      * Only with currency usd: the sentence to show while something is owed.
      */
@@ -12047,6 +12149,10 @@ export type ManagedAdAccount = {
     monthlyCapCents: number | null;
     state: 'requested' | 'open' | 'failed' | 'paused' | 'suspended' | 'settling' | 'closed';
     waitingFor: ('enrollment' | 'capacity' | 'provisioning') | null;
+    /**
+     * Machine-readable reason code for the current account state so platforms can render their own copy. Null when open with no pending warning.
+     */
+    reasonCode: ('awaiting_enrollment' | 'awaiting_enrollment_automatic_review' | 'awaiting_enrollment_manual_review' | 'awaiting_capacity' | 'provisioning' | 'awaiting_billing' | 'awaiting_initial_cap' | 'network_pause_unconfirmed' | 'provisioning_delayed' | 'provisioning_failed' | 'google_verification_failed' | 'paused_by_dashboard' | 'paused_by_api' | 'paused_by_customer' | 'network_suspended' | 'closing_stopping_delivery' | 'closing_settling' | 'closing_unused_stopping_delivery' | 'closing_unused_settling' | 'closed_by_customer' | 'closed_unused' | 'closed_application_rejected' | 'unused_close_warning') | null;
     reason: string | null;
     message: string | null;
     takingLonger: boolean;
@@ -36260,6 +36366,18 @@ export type WorkspaceAdChangeApprovalUpdate = {
      * How many staged changes nobody had approved now wait for approval. 0 when turned off: changes that wait keep waiting until reviewed, discarded or expired.
      */
     heldChanges: number;
+};
+
+export type WorkspaceManagedAdsWhiteLabel = {
+    workspaceId: string;
+    /**
+     * Whether managed-ads white-label mode is enabled for this workspace. When true, no Zernio-branded mail is sent (operational alerts go to alertEmail in a neutral template; when null, optional alerts are suppressed while required notices fall back to the workspace owner in neutral form and network ad rejection statements deliver neutrally), webhook prose is brand-neutral, and zernio.com dashboard URLs are omitted from webhooks.
+     */
+    enabled: boolean;
+    /**
+     * Workspace-owned email address where neutral managed-ads operational alerts are sent while white-label mode is enabled. Null suppresses optional alerts while required notices fall back to the workspace owner in neutral form.
+     */
+    alertEmail: string | null;
 };
 
 export type WorkspaceNotificationSettings = {
@@ -178842,6 +178960,191 @@ export type UpdateWorkspaceAdChangeApprovalResponses = {
 };
 
 export type UpdateWorkspaceAdChangeApprovalResponse = UpdateWorkspaceAdChangeApprovalResponses[keyof UpdateWorkspaceAdChangeApprovalResponses];
+
+export type GetWorkspaceManagedAdsWhiteLabelData = {
+    body?: never;
+    path: {
+        workspaceId: string;
+    };
+    query?: never;
+    url: '/workspaces/{workspaceId}/managed-ads-white-label';
+};
+
+export type GetWorkspaceManagedAdsWhiteLabelErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `workspace_forbidden`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `endpoint_not_found`, `invalid_resource_state`, `platform_api_error`, `workspace_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type GetWorkspaceManagedAdsWhiteLabelError = GetWorkspaceManagedAdsWhiteLabelErrors[keyof GetWorkspaceManagedAdsWhiteLabelErrors];
+
+export type GetWorkspaceManagedAdsWhiteLabelResponses = {
+    /**
+     * Success
+     */
+    200: WorkspaceManagedAdsWhiteLabel;
+};
+
+export type GetWorkspaceManagedAdsWhiteLabelResponse = GetWorkspaceManagedAdsWhiteLabelResponses[keyof GetWorkspaceManagedAdsWhiteLabelResponses];
+
+export type UpdateWorkspaceManagedAdsWhiteLabelData = {
+    body: {
+        /**
+         * Turn managed-ads white-label mode on or off.
+         */
+        enabled?: boolean;
+        /**
+         * Workspace-owned email address for neutral operational alerts while white-label mode is enabled, or null to suppress optional alerts (required notices still fall back to the workspace owner in neutral form).
+         */
+        alertEmail?: string | null;
+    };
+    path: {
+        workspaceId: string;
+    };
+    query?: never;
+    url: '/workspaces/{workspaceId}/managed-ads-white-label';
+};
+
+export type UpdateWorkspaceManagedAdsWhiteLabelErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `workspace_forbidden`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `endpoint_not_found`, `invalid_resource_state`, `platform_api_error`, `workspace_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type UpdateWorkspaceManagedAdsWhiteLabelError = UpdateWorkspaceManagedAdsWhiteLabelErrors[keyof UpdateWorkspaceManagedAdsWhiteLabelErrors];
+
+export type UpdateWorkspaceManagedAdsWhiteLabelResponses = {
+    /**
+     * Success
+     */
+    200: WorkspaceManagedAdsWhiteLabel;
+};
+
+export type UpdateWorkspaceManagedAdsWhiteLabelResponse = UpdateWorkspaceManagedAdsWhiteLabelResponses[keyof UpdateWorkspaceManagedAdsWhiteLabelResponses];
 
 export type GetWorkspaceNotificationSettingsData = {
     body?: never;

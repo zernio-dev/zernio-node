@@ -1182,6 +1182,8 @@ export const operations = {
   updateWorkspaceInboxSync: { method: 'PATCH', path: '/workspaces/{workspaceId}/inbox-sync' },
   getWorkspaceAdChangeApproval: { method: 'GET', path: '/workspaces/{workspaceId}/ad-change-approval' },
   updateWorkspaceAdChangeApproval: { method: 'PATCH', path: '/workspaces/{workspaceId}/ad-change-approval' },
+  getWorkspaceManagedAdsWhiteLabel: { method: 'GET', path: '/workspaces/{workspaceId}/managed-ads-white-label' },
+  updateWorkspaceManagedAdsWhiteLabel: { method: 'PATCH', path: '/workspaces/{workspaceId}/managed-ads-white-label' },
   getWorkspaceNotificationSettings: { method: 'GET', path: '/workspaces/{workspaceId}/notification-settings' },
   updateWorkspaceNotificationSettings: { method: 'PATCH', path: '/workspaces/{workspaceId}/notification-settings' },
   listPosts: { method: 'GET', path: '/posts', cursor: 'query' },

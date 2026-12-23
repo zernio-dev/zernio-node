@@ -1585,6 +1585,8 @@ export function createNamespaces(transport: Transport<OperationId>) {
       updateWorkspaceInboxSync: (options: OperationInput<T.UpdateWorkspaceInboxSyncData>) => transport.send<T.UpdateWorkspaceInboxSyncResponse>('updateWorkspaceInboxSync', options),
       getWorkspaceAdChangeApproval: (options: OperationInput<T.GetWorkspaceAdChangeApprovalData>) => transport.send<T.GetWorkspaceAdChangeApprovalResponse>('getWorkspaceAdChangeApproval', options),
       updateWorkspaceAdChangeApproval: (options: OperationInput<T.UpdateWorkspaceAdChangeApprovalData>) => transport.send<T.UpdateWorkspaceAdChangeApprovalResponse>('updateWorkspaceAdChangeApproval', options),
+      getWorkspaceManagedAdsWhiteLabel: (options: OperationInput<T.GetWorkspaceManagedAdsWhiteLabelData>) => transport.send<T.GetWorkspaceManagedAdsWhiteLabelResponse>('getWorkspaceManagedAdsWhiteLabel', options),
+      updateWorkspaceManagedAdsWhiteLabel: (options: OperationInput<T.UpdateWorkspaceManagedAdsWhiteLabelData>) => transport.send<T.UpdateWorkspaceManagedAdsWhiteLabelResponse>('updateWorkspaceManagedAdsWhiteLabel', options),
       getWorkspaceNotificationSettings: (options: OperationInput<T.GetWorkspaceNotificationSettingsData>) => transport.send<T.GetWorkspaceNotificationSettingsResponse>('getWorkspaceNotificationSettings', options),
       updateWorkspaceNotificationSettings: (options: OperationInput<T.UpdateWorkspaceNotificationSettingsData>) => transport.send<T.UpdateWorkspaceNotificationSettingsResponse>('updateWorkspaceNotificationSettings', options),
     },
