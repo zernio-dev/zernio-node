@@ -97622,7 +97622,7 @@ export type CreateAdAccountError = (ErrorResponse | {
 export type ListAdAccountsData = {
     query: {
         /**
-         * Account ID
+         * Id of the connection (`_id` in `GET /v1/accounts`)
          */
         accountId: string;
         /**

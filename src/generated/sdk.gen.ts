@@ -21513,6 +21513,8 @@ export const createAdAccount = <ThrowOnError extends boolean = false>(options: O
  * List ad accounts
  * Lists the ad accounts a connection can manage, such as Meta ad accounts, TikTok advertisers or Google Ads customers.
  *
+ * `accountId` is the id of one connection. A `profileId` is not accepted: `GET /v1/accounts?category=ads&profileId=...` lists the ads connections of a profile, and `_id` is the value to pass.
+ *
  * Returns the platform ad accounts available for the given account (e.g. Meta ad accounts, TikTok advertiser IDs, Google Ads customer IDs).
  *
  * ### Meta
