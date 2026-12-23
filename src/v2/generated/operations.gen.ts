@@ -350,6 +350,7 @@ export const operations = {
   deleteAdAccountVideo: { method: 'DELETE', path: '/ad-accounts/{adAccountId}/videos/{videoId}' },
   getAdMedia: { method: 'GET', path: '/ads/{adId}/media' },
   listManagedAdReviews: { method: 'GET', path: '/ads/managed-reviews', cursor: 'query' },
+  getManagedAdChange: { method: 'GET', path: '/ads/managed-changes/{changeId}' },
   getManagedAdsCapabilities: { method: 'GET', path: '/ads/managed-capabilities' },
   getManagedAdAccountPage: { method: 'GET', path: '/ads/managed-accounts/{managedAdAccountId}/page' },
   startManagedAdAccountPageShare: { method: 'POST', path: '/ads/managed-accounts/{managedAdAccountId}/page', idempotencyRequired: true },

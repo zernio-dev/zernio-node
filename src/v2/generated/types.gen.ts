@@ -12246,6 +12246,49 @@ export type ManagedAdReview = {
     } | null;
 };
 
+export type ManagedAdChange = {
+    /**
+     * The id the edit answered in managedReview.id.
+     */
+    id: string;
+    /**
+     * pending: in the Zernio check, or being written to the network. applied: passed and written. rejected: refused, never written. failed: passed, but the network refused the write or the account could not take it. Zernio does not retry it by itself: send the edit again.
+     */
+    status: 'pending' | 'applied' | 'rejected' | 'failed';
+    /**
+     * Why it was rejected or failed. Null otherwise.
+     */
+    reason: string | null;
+    /**
+     * The type of edit.
+     */
+    kind: 'ad_set_targeting' | 'campaign_targeting' | 'ad_group_audiences' | 'ad_group_keywords' | 'campaign_extensions_attach' | 'ad_group_extensions_attach' | 'extensions_update' | 'account_assets_add' | 'account_assets_update' | 'asset_group_update' | 'asset_group_assets';
+    /**
+     * The platform id of what the edit changes: an ad set or ad group, campaign, asset group or ad account.
+     */
+    targetId: string;
+    /**
+     * A label of the edit.
+     */
+    name: string | null;
+    /**
+     * The network, such as metaads or googleads.
+     */
+    platform: string;
+    /**
+     * The ad account by Zernio the edit is on.
+     */
+    managedAdAccountId: string;
+    /**
+     * When the edit was sent (ISO 8601).
+     */
+    createdAt: string;
+    /**
+     * When it was decided (ISO 8601). Null while pending or failed.
+     */
+    decidedAt: string | null;
+};
+
 export type ManagedAdsCapabilities = {
     /**
      * Meta special ad categories refused (400) on an ad account by Zernio.
@@ -86418,6 +86461,88 @@ export type ListManagedAdReviewsResponses = {
 };
 
 export type ListManagedAdReviewsResponse = ListManagedAdReviewsResponses[keyof ListManagedAdReviewsResponses];
+
+export type GetManagedAdChangeData = {
+    body?: never;
+    path: {
+        /**
+         * The managedReview.id of the edit.
+         */
+        changeId: string;
+    };
+    query?: never;
+    url: '/ads/managed-changes/{changeId}';
+};
+
+export type GetManagedAdChangeErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type GetManagedAdChangeError = GetManagedAdChangeErrors[keyof GetManagedAdChangeErrors];
+
+export type GetManagedAdChangeResponses = {
+    /**
+     * Success
+     */
+    200: ManagedAdChange;
+};
+
+export type GetManagedAdChangeResponse = GetManagedAdChangeResponses[keyof GetManagedAdChangeResponses];
 
 export type GetManagedAdsCapabilitiesData = {
     body?: never;
