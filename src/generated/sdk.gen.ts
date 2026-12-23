@@ -22053,7 +22053,7 @@ export const keepManagedAdAccount = <ThrowOnError extends boolean = false>(optio
 
 /**
  * Close an ad account by Zernio
- * Closes an ad account by Zernio: ads stop now, spend the network reports late is charged for about 72 hours (`state: settling`, `settlesAt`), then the account closes (`state: closed`) and leaves your profile. Works on a running, paused or suspended account.
+ * Closes an ad account by Zernio and stops ads immediately. Late network spend is charged during about 72 hours of settling; then the account closes and leaves your profile. An account that never spent and never held a campaign closes right away. Works on running, paused or suspended accounts.
  *
  * Unspent money stays in your balance. Repeating it answers the account as it stands; it cannot be undone.
  *
