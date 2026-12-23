@@ -17750,7 +17750,7 @@ export const getCampaignBidding = <ThrowOnError extends boolean = false>(options
  *
  * ### Fields and errors
  *
- * - `fields` is a raw-passthrough override; unknown fields return Meta's 400 verbatim.
+ * - `fields` is a raw-passthrough override; an unknown field returns Meta's 400 message, followed by what to change.
  * - A campaign the resolved connection cannot see comes back as Meta's own 400, not a 404.
  *
  */
@@ -18378,7 +18378,7 @@ export const duplicateAd = <ThrowOnError extends boolean = false>(options: Optio
  * - dayparting (`adset_schedule`, `pacing_type`)
  * - targeting
  *
- * `fields` is a raw-passthrough override; unknown fields return Meta's 400 verbatim.
+ * `fields` is a raw-passthrough override; an unknown field returns Meta's 400 message, followed by what to change.
  *
  */
 export const getAdSetDetails = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<GetAdSetDetailsData, ThrowOnError>) => {
