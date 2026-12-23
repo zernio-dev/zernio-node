@@ -10521,7 +10521,7 @@ export type ManagedGoogleVerification = {
     deadline: string | null;
 };
 
-export type ManagedBusinessCreateResult = {
+export type ManagedBusinessCreateResponse = {
     /**
      * The business's id: enrollmentId when opening an ad account by Zernio for it.
      */
@@ -10599,12 +10599,31 @@ export type ManagedBusinessCreateResult = {
      * Applicant-fixable hints from registry, website, and contact checks. These do not independently block submission or approval. VIES-unavailable warnings do not mean the tax ID is invalid.
      */
     warnings?: Array<ManagedBusinessWarning>;
+    /**
+     * Returned when the workspace is unfunded (omitted for internal-billing workspaces and owners already funded for opening). Direct the owner to url so approval opens the account straight away.
+     */
+    nextAction?: ManagedFundingNextAction;
 };
 
 export type ManagedBusinessWarning = {
     field: 'vatId' | 'legalName' | 'website' | 'contactEmail' | 'industry' | 'country';
     code: string;
     message: string;
+};
+
+export type ManagedFundingNextAction = {
+    /**
+     * Funding action required so the ad account opens straight away on approval.
+     */
+    type: 'fund_account';
+    /**
+     * 24-hour hosted Zernio Billing link bound to this enrollment and billing owner; one top-up attempt is accepted and retries of the same payment are safe.
+     */
+    url: string;
+    /**
+     * Plain-English explanation of why funding is needed and the refund-if-not-approved guarantee.
+     */
+    reason: string;
 };
 
 export type DeprecatedEmailVerificationNoOp = {
@@ -73995,7 +74014,7 @@ export type CreateManagedBusinessResponses = {
     /**
      * Success
      */
-    201: ManagedBusinessCreateResult;
+    201: ManagedBusinessCreateResponse;
 };
 
 export type CreateManagedBusinessResponse = CreateManagedBusinessResponses[keyof CreateManagedBusinessResponses];
@@ -87838,7 +87857,7 @@ export type ResumeManagedAdAccountErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
+     * Error codes: `billing_address_required`, `invalid_billing_address`, `invalid_field_value`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -87850,7 +87869,7 @@ export type ResumeManagedAdAccountErrors = {
     /**
      * Payment required: the account is paused, or this action needs a payment that did not go through.
      *
-     * Error codes: `payment_required`, `platform_api_error`.
+     * Error codes: `card_declined`, `invalid_resource_state`, `payment_method_required`, `payment_required`, `platform_api_error`.
      */
     402: _Error;
     /**
@@ -87862,13 +87881,13 @@ export type ResumeManagedAdAccountErrors = {
     /**
      * Not found: the resource does not exist, or the caller cannot see it.
      *
-     * Error codes: `endpoint_not_found`, `platform_api_error`, `resource_not_found`.
+     * Error codes: `endpoint_not_found`, `payment_method_not_found`, `platform_api_error`, `resource_not_found`, `user_not_found`.
      */
     404: _Error;
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_parked`, `ambiguous_account`, `funding_bonus_changed`, `funding_total_changed`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -87886,7 +87905,7 @@ export type ResumeManagedAdAccountErrors = {
     /**
      * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
      *
-     * Error codes: `platform_api_error`, `rate_limited`.
+     * Error codes: `payment_attempts_limited`, `platform_api_error`, `rate_limited`.
      */
     429: _Error;
     /**
@@ -87896,9 +87915,15 @@ export type ResumeManagedAdAccountErrors = {
      */
     500: _Error;
     /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
+    /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `platform_api_error`, `temporarily_unavailable`.
+     * Error codes: `platform_api_error`, `platform_disabled`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
