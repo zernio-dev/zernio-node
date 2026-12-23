@@ -97847,6 +97847,32 @@ export type UpdateAdAccountError = (ErrorResponse | {
     billingUrl?: string;
 } | (ErrorResponse | ApiKeyRateLimitError));
 
+export type GetManagedAdsEnrollmentData = {
+    query?: {
+        /**
+         * Only the business owning this account (matches managedAdAccountId or the connected ads accountId).
+         */
+        accountId?: string;
+        /**
+         * Opaque cursor from the previous response's pagination.nextCursor.
+         */
+        cursor?: string;
+        /**
+         * Only this business (enrollmentId).
+         */
+        enrollmentId?: string;
+        limit?: number;
+        /**
+         * Only businesses linked to this profile.
+         */
+        profileId?: string;
+        /**
+         * Only businesses with this application status.
+         */
+        status?: 'awaiting_email_verification' | 'pending' | 'approved' | 'rejected';
+    };
+};
+
 export type GetManagedAdsEnrollmentResponse = ({
     /**
      * Null until the workspace applies.
@@ -97894,6 +97920,16 @@ export type GetManagedAdsEnrollmentResponse = ({
          * The workspace's billing address, to suggest as the registered address. Null when there is none.
          */
         registeredAddress?: (string) | null;
+    };
+    pagination?: {
+        /**
+         * Opaque cursor to pass as `cursor` for the next page, or null when no more records remain.
+         */
+        nextCursor: (string) | null;
+        /**
+         * True when more records follow this page.
+         */
+        hasMore: boolean;
     };
 });
 
@@ -98372,7 +98408,23 @@ export type GetManagedAppAuthorizationError = (ErrorResponse | {
 
 export type ListManagedAdReviewsData = {
     query?: {
+        /**
+         * Only reviews for this account (matches managedAdAccountId or the connected ads accountId).
+         */
+        accountId?: string;
+        /**
+         * Opaque cursor from the previous response's pagination.nextCursor.
+         */
+        cursor?: string;
+        /**
+         * Only reviews for accounts belonging to this business (enrollmentId).
+         */
+        enrollmentId?: string;
         limit?: number;
+        /**
+         * Only reviews with this status.
+         */
+        status?: 'pending' | 'approved' | 'rejected' | 'paused';
     };
 };
 
@@ -98399,6 +98451,16 @@ export type ListManagedAdReviewsResponse = ({
         submittedAt?: string;
     } | null;
 })>;
+    pagination?: {
+        /**
+         * Opaque cursor to pass as `cursor` for the next page, or null when no more records remain.
+         */
+        nextCursor: (string) | null;
+        /**
+         * True when more records follow this page.
+         */
+        hasMore: boolean;
+    };
 });
 
 export type ListManagedAdReviewsError = (ErrorResponse | {
@@ -98474,6 +98536,32 @@ export type RecheckManagedAdReviewError = (ErrorResponse | {
      */
     billingUrl?: string;
 } | (ErrorResponse | ApiKeyRateLimitError));
+
+export type GetAdBudgetData = {
+    query?: {
+        /**
+         * Only this account (matches managedAdAccountId or the connected ads accountId).
+         */
+        accountId?: string;
+        /**
+         * Opaque cursor from the previous response's pagination.nextCursor.
+         */
+        cursor?: string;
+        /**
+         * Only accounts belonging to this business (enrollmentId).
+         */
+        enrollmentId?: string;
+        limit?: number;
+        /**
+         * Only accounts in this profile.
+         */
+        profileId?: string;
+        /**
+         * Only accounts with this lifecycle status.
+         */
+        status?: ManagedAdAccountStatus;
+    };
+};
 
 export type GetAdBudgetResponse = ({
     adBudget: {
@@ -98638,6 +98726,16 @@ export type GetAdBudgetResponse = ({
      */
     transition: ('switching_on' | 'switching_off') | null;
 } & ManagedAdAccountState)>;
+        pagination?: {
+            /**
+             * Opaque cursor to pass as `cursor` for the next page, or null when no more records remain.
+             */
+            nextCursor: (string) | null;
+            /**
+             * True when more records follow this page.
+             */
+            hasMore: boolean;
+        };
     };
 });
 
@@ -98655,11 +98753,24 @@ export type GetAdBudgetError = (ErrorResponse | {
 
 export type GetAdSpendStatementData = {
     query: {
+        /**
+         * Only charges for this account (matches managedAdAccountId or the connected ads accountId).
+         */
+        accountId?: string;
         currency?: 'usd' | 'eur';
+        /**
+         * Opaque cursor from the previous response's pagination.nextCursor.
+         */
+        cursor?: string;
+        /**
+         * Only charges for accounts belonging to this business (enrollmentId).
+         */
+        enrollmentId?: string;
         /**
          * Start, included (ISO 8601).
          */
         from: string;
+        limit?: number;
         /**
          * End, excluded (ISO 8601). After `from`.
          */
@@ -98733,6 +98844,16 @@ export type GetAdSpendStatementResponse = ({
      * Only with `currency: usd`: the sentence to show while something is owed.
      */
     owedExplanation?: (string) | null;
+    pagination?: {
+        /**
+         * Opaque cursor to pass as `cursor` for the next page, or null when no more records remain.
+         */
+        nextCursor: (string) | null;
+        /**
+         * True when more records follow this page.
+         */
+        hasMore: boolean;
+    };
 });
 
 export type GetAdSpendStatementError = (ErrorResponse | {

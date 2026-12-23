@@ -10322,6 +10322,19 @@ export type ManagedAdBudget = {
         canPause: boolean;
         canResume: boolean;
     }>;
+    /**
+     * Cursor pagination over accounts.
+     */
+    pagination?: {
+        /**
+         * Opaque cursor to pass as `cursor` for the next page, or null when no more records remain.
+         */
+        nextCursor: string | null;
+        /**
+         * True when more records follow this page.
+         */
+        hasMore: boolean;
+    };
 };
 
 export type ManagedAdSpendStatement = {
@@ -10390,6 +10403,19 @@ export type ManagedAdSpendStatement = {
      * Only with currency usd: the sentence to show while something is owed.
      */
     owedExplanation?: string | null;
+    /**
+     * Cursor pagination over accounts.
+     */
+    pagination?: {
+        /**
+         * Opaque cursor to pass as `cursor` for the next page, or null when no more records remain.
+         */
+        nextCursor: string | null;
+        /**
+         * True when more records follow this page.
+         */
+        hasMore: boolean;
+    };
 };
 
 export type AdChange = {
@@ -72049,9 +72075,21 @@ export type ListManagedBusinessesData = {
          */
         cursor?: string;
         /**
+         * Only this business (enrollmentId).
+         */
+        enrollmentId?: string;
+        /**
+         * Only the business owning this account (matches managedAdAccountId or the connected ads accountId).
+         */
+        accountId?: string;
+        /**
          * Only the businesses linked to this profile.
          */
         profileId?: string;
+        /**
+         * Only businesses with this application status.
+         */
+        status?: 'awaiting_email_verification' | 'pending' | 'approved' | 'rejected';
         /**
          * Comma-separated, each added on the first page only: googleVerifications (what Google's advertiser verification asks for on each Google ad account by Zernio), registeredAddressSuggestion (the workspace's billing address).
          */
@@ -72064,7 +72102,7 @@ export type ListManagedBusinessesErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`, `unsupported_filter_combination`.
      */
     400: _Error;
     /**
@@ -73475,7 +73513,32 @@ export type GetManagedAdAccountResponse = GetManagedAdAccountResponses[keyof Get
 export type GetManagedAdBudgetData = {
     body?: never;
     path?: never;
-    query?: never;
+    query?: {
+        /**
+         * Only accounts belonging to this business (enrollmentId).
+         */
+        enrollmentId?: string;
+        /**
+         * Only this account (matches either managedAdAccountId or the connected ads accountId).
+         */
+        accountId?: string;
+        /**
+         * Only accounts in this profile.
+         */
+        profileId?: string;
+        /**
+         * Only accounts with this lifecycle status.
+         */
+        status?: 'requested' | 'provisioning' | 'active' | 'paused_budget' | 'paused_policy' | 'paused_customer' | 'suspended' | 'settling' | 'closed' | 'failed';
+        /**
+         * Maximum accounts per page (1 to 200; defaults to 50).
+         */
+        limit?: number;
+        /**
+         * Opaque cursor from the previous response's pagination.nextCursor.
+         */
+        cursor?: string;
+    };
     url: '/ads/managed-budget';
 };
 
@@ -73483,7 +73546,7 @@ export type GetManagedAdBudgetErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -73501,13 +73564,13 @@ export type GetManagedAdBudgetErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
      * Not found: the resource does not exist, or the caller cannot see it.
      *
-     * Error codes: `endpoint_not_found`, `invalid_resource_state`, `platform_api_error`, `user_not_found`.
+     * Error codes: `endpoint_not_found`, `platform_api_error`, `user_not_found`.
      */
     404: _Error;
     /**
@@ -73571,6 +73634,22 @@ export type GetManagedAdSpendStatementData = {
          * The statement's currency; usd when absent.
          */
         currency?: 'usd' | 'eur';
+        /**
+         * Only charges for accounts belonging to this business (enrollmentId).
+         */
+        enrollmentId?: string;
+        /**
+         * Only charges for this account (matches either managedAdAccountId or the connected ads accountId).
+         */
+        accountId?: string;
+        /**
+         * Maximum accounts per page (1 to 200; defaults to 50).
+         */
+        limit?: number;
+        /**
+         * Opaque cursor from the previous response's pagination.nextCursor.
+         */
+        cursor?: string;
     };
     url: '/ads/managed-spend-statement';
 };
@@ -84142,6 +84221,18 @@ export type ListManagedAdReviewsData = {
          * pagination.nextCursor of the previous page, sent with the same query.
          */
         cursor?: string;
+        /**
+         * Only reviews for this account (matches managedAdAccountId or the connected ads accountId).
+         */
+        accountId?: string;
+        /**
+         * Only reviews for accounts belonging to this business (enrollmentId).
+         */
+        enrollmentId?: string;
+        /**
+         * Only reviews with this status.
+         */
+        status?: 'pending' | 'approved' | 'rejected' | 'paused';
     };
     url: '/ads/managed-reviews';
 };
