@@ -6870,6 +6870,19 @@ export type AdAccountAdRequest = {
         };
         audienceId?: string;
         /**
+         * Runs the new Demand Gen campaign with the products of a Merchant Center linked to the Google Ads account, all of them or those of `feedLabel`. With images or YouTube videos the ad shows them next to the products. With only `images.logo` it is a Google product ad, which takes exactly one headline, one description and one logo, and no `callToAction`. Not with `carouselCards`, `existingCampaignId` or `adSetId`.
+         */
+        products?: {
+            /**
+             * The Merchant Center account whose products the campaign advertises. It must already be linked to the Google Ads account, and it cannot be changed after the campaign is created.
+             */
+            merchantId: string;
+            /**
+             * Advertise only the products of the feeds with this label. Omitted, the campaign uses every feed in the Merchant Center. A label that is a country code does not target that country: send `countries` too.
+             */
+            feedLabel?: string;
+        };
+        /**
          * Google user list ids (Customer Match, website visitors and other lists) the new ad group excludes. Zernio writes them as the exclusions of the Audience it creates for the ad group from `audience`, which must be sent too: Google does not document an Audience that only excludes. A repeated id is sent once. The ids are not looked up first: an unknown list, or one from another account, fails the create, and Google's refusal is answered on this field. Not with `audienceId` (an existing Audience is never changed) or `adSetId` (the ad group exists: change its exclusions with `PATCH /v2/ad-sets/{adSetId}/audiences` `audienceExclude`). A list cannot be both in `audience.userLists` and here. Like all of `demandGen`, it needs campaignType `demand_gen`.
          */
         excludedUserLists?: Array<string>;
