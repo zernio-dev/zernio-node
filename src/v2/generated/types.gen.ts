@@ -10390,9 +10390,9 @@ export type ManagedAdsOnboarding = {
          */
         id: string;
         /**
-         * approved when the checks passed, pending while Zernio reviews it, or rejected with decisionReason. awaiting_email_verification is a legacy status only.
+         * approved when the checks passed, pending while the application is being reviewed, or rejected with decisionReason. awaiting_email_verification is legacy and no longer returned (those businesses report pending).
          */
-        status: 'awaiting_email_verification' | 'pending' | 'approved' | 'rejected';
+        status: 'pending' | 'approved' | 'rejected' | 'awaiting_email_verification';
         /**
          * While pending: automatic (minutes) or person (about a business day). Null once decided.
          */
