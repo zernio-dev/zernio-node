@@ -163038,6 +163038,10 @@ export type CreateTypingIndicatorData = {
          * The account the conversation is on. It only narrows: a platformConversationId resolves to that account's conversation with that platformConversationId, or else to the one that had it as an earlier id (400 when two did), and our conversation id of a conversation on another account answers 404 conversation_not_found. An account outside your key answers 404 account_not_found.
          */
         accountId?: string;
+        /**
+         * iMessage only: how long the indicator shows, in seconds, from 1 to 60. Defaults to 15. Other platforms use their own fixed time and ignore it.
+         */
+        durationSeconds?: number;
     };
     url: '/conversations/{conversationId}/typing-indicators';
 };
