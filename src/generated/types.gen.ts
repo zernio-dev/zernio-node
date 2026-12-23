@@ -98757,6 +98757,10 @@ export type GetAdBudgetResponse = ({
     profileId: (string) | null;
     platform: 'metaads' | 'googleads';
     name: string;
+    /**
+     * Account billing currency (`USD`, `EUR`, or `GBP`).
+     */
+    currency: string;
     platformAdAccountId: (string) | null;
     status: ManagedAdAccountStatus;
     /**
@@ -98767,13 +98771,17 @@ export type GetAdBudgetResponse = ({
         message?: string;
     } | null;
     /**
-     * Your own monthly cap on the account, in cents. Null when none.
+     * Your own monthly cap on the account, in USD cents. Null when none.
      */
     monthlyCapCents: (number) | null;
     /**
-     * The account's media spend charged this calendar month (UTC), in cents.
+     * The account's media spend charged this calendar month (UTC), in USD cents.
      */
     spendMonthCents: number;
+    /**
+     * Non-USD accounts only: media spend charged this calendar month in the account's native currency cents.
+     */
+    nativeSpendMonthCents?: number;
     /**
      * When Zernio last switched the account's campaigns back on after a pause.
      */
@@ -98880,6 +98888,14 @@ export type GetAdSpendStatementResponse = ({
         enrollmentId: (string) | null;
         spendCents: number;
         feeCents: number;
+        /**
+         * Non-USD accounts only: ISO 4217 currency of the ad account (`EUR` or `GBP`).
+         */
+        accountCurrency?: string;
+        /**
+         * Non-USD accounts only: total media spend in the period in the account's native currency cents.
+         */
+        nativeSpendCents?: number;
         days: Array<{
             /**
              * The account's local day the charge is for.
@@ -98895,6 +98911,22 @@ export type GetAdSpendStatementResponse = ({
              * Google: spend Google served above what can be billed so far. Cost above 2x the daily budget is never charged; other excess may be charged later in the month.
              */
             heldSpendCents?: number;
+            /**
+             * Non-USD accounts only: ISO 4217 currency of the ad account (`EUR` or `GBP`).
+             */
+            accountCurrency?: string;
+            /**
+             * Non-USD accounts only: cumulative day spend in the account's native currency cents.
+             */
+            nativeSpendCents?: number;
+            /**
+             * Non-USD accounts only: locked daily ECB reference rate (USD per 1 unit of `accountCurrency`, 0% pass-through).
+             */
+            fxRate?: number;
+            /**
+             * Non-USD accounts only: ECB publication date in force on the day.
+             */
+            fxRateDate?: string;
         }>;
     }>;
     /**
