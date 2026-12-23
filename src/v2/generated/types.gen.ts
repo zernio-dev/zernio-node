@@ -9191,11 +9191,11 @@ export type ManagedAdsApplicationNeedsInfoWebhook = {
         /**
          * Machine-readable reason code for this event so white-label platforms can render their own copy.
          */
-        reasonCode: 'application_under_review' | 'contact_email_verification_required' | 'review_question_pending';
+        reasonCode: 'application_under_review' | 'contact_email_verification_required' | 'review_question_pending' | 'application_needs_funding' | 'dns_proof_requested';
         /**
-         * answer_review_question: answer object.infoRequest with answerManagedBusinessInfoRequest. confirm_contact_email is a legacy value no longer emitted.
+         * answer_review_question: answer object.infoRequest with answerManagedBusinessInfoRequest; add_funds: add balance to continue; publish_dns_record: publish the DNS record requested to verify the business website. confirm_contact_email is a legacy value no longer emitted.
          */
-        needs: Array<'confirm_contact_email' | 'answer_review_question'>;
+        needs: Array<'confirm_contact_email' | 'answer_review_question' | 'add_funds' | 'publish_dns_record'>;
         object: ManagedBusiness | {
             id: string;
             type: 'managed_business';
