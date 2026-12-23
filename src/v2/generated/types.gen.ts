@@ -27489,6 +27489,39 @@ export type StoreOrder = {
     total: StoreMoney;
     refundedTotal: StoreMoney;
     discountCodes: Array<string>;
+    /**
+     * The first 50 discounts applied to the order when it was placed, without the ones added by later order edits. Null on WooCommerce.
+     */
+    discountApplications: Array<{
+        /**
+         * Identifies the discount in the lines' discountAllocations.
+         */
+        index: number;
+        /**
+         * The name of the discount, or the code for a discount code.
+         */
+        title: string;
+        method: 'code' | 'automatic' | 'manual' | 'script';
+        value: {
+            type: 'percentage';
+            /**
+             * From 0 to 100.
+             */
+            percentage: number;
+        } | {
+            type: 'fixed_amount';
+            amount: StoreMoney;
+        };
+        /**
+         * across splits the value over the discounted lines, each applies it to every one of them. Shopify deprecated one.
+         */
+        allocationMethod: 'across' | 'each' | 'one';
+        /**
+         * Whether the discount covers all lines, only the lines entitled to it, or lines chosen one by one.
+         */
+        targetSelection: 'all' | 'entitled' | 'explicit';
+        targetType: 'line_item' | 'shipping_line';
+    }> | null;
     paymentMethods: Array<string>;
     customer: {
         id: string | null;
@@ -27554,6 +27587,20 @@ export type StoreOrder = {
         unitPrice: StoreMoney;
         subtotal: StoreMoney;
         discountTotal: StoreMoney;
+        /**
+         * How much of each discount falls on the line; the amounts add up to discountTotal. Null on WooCommerce, which does not split a line's discount by coupon.
+         */
+        discountAllocations: Array<{
+            /**
+             * The index of the discount in the order's discountApplications. A discount added by a later order edit may not be listed there.
+             */
+            discountApplicationIndex: number;
+            /**
+             * The name of the discount, or the code for a discount code.
+             */
+            title: string;
+            amount: StoreMoney;
+        }> | null;
         total: StoreMoney;
         taxLines: Array<{
             title: string;
@@ -27566,6 +27613,20 @@ export type StoreOrder = {
         title: string;
         amount: StoreMoney;
         discountTotal: StoreMoney;
+        /**
+         * How much of each discount falls on the line; the amounts add up to discountTotal. Null on WooCommerce, which does not split a line's discount by coupon.
+         */
+        discountAllocations: Array<{
+            /**
+             * The index of the discount in the order's discountApplications. A discount added by a later order edit may not be listed there.
+             */
+            discountApplicationIndex: number;
+            /**
+             * The name of the discount, or the code for a discount code.
+             */
+            title: string;
+            amount: StoreMoney;
+        }> | null;
         taxLines: Array<{
             title: string;
             ratePercent: number | null;
@@ -27577,6 +27638,20 @@ export type StoreOrder = {
         title: string;
         amount: StoreMoney;
         discountTotal: StoreMoney;
+        /**
+         * How much of each discount falls on the line; the amounts add up to discountTotal. Null on WooCommerce, which does not split a line's discount by coupon.
+         */
+        discountAllocations: Array<{
+            /**
+             * The index of the discount in the order's discountApplications. A discount added by a later order edit may not be listed there.
+             */
+            discountApplicationIndex: number;
+            /**
+             * The name of the discount, or the code for a discount code.
+             */
+            title: string;
+            amount: StoreMoney;
+        }> | null;
         taxLines: Array<{
             title: string;
             ratePercent: number | null;
