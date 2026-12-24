@@ -10668,6 +10668,10 @@ export type ManagedBusiness = {
     verifiesWithGoogle: boolean;
     legalName: string;
     website: string;
+    /**
+     * Extra landing domains allowlisted for this business. Domain ownership proof is a signal only and is never required.
+     */
+    allowedDomains: Array<string>;
     industry: string;
     vatId: string;
     country: string;
@@ -10825,6 +10829,10 @@ export type ManagedBusinessCreateResponse = {
     verifiesWithGoogle: boolean;
     legalName: string;
     website: string;
+    /**
+     * Extra landing domains allowlisted for this business. Domain ownership proof is a signal only and is never required.
+     */
+    allowedDomains: Array<string>;
     industry: string;
     vatId: string;
     country: string;
@@ -11217,6 +11225,10 @@ export type ManagedAdsOnboarding = {
         verifiesWithGoogle: boolean;
         legalName: string;
         website: string;
+        /**
+         * Extra landing domains allowlisted for this business. Domain ownership proof is a signal only and is never required.
+         */
+        allowedDomains: Array<string>;
         industry: string;
         vatId: string;
         country: string;
@@ -75189,6 +75201,10 @@ export type CreateManagedBusinessData = {
          */
         acceptFee?: boolean;
         /**
+         * Up to 20 extra landing domains for this business. They are an allowlist for landing checks; domain ownership proof is a signal only and is never required to add a domain.
+         */
+        allowedDomains?: Array<string>;
+        /**
          * Deprecated: optional. Documents are requested later via PATCH only if Google advertiser verification asks.
          * @deprecated
          */
@@ -75483,6 +75499,10 @@ export type GetManagedBusinessResponse = GetManagedBusinessResponses[keyof GetMa
 export type UpdateManagedBusinessData = {
     body: {
         profileId?: string | null;
+        /**
+         * Up to 20 extra landing domains. These are an allowlist for landing checks; domain ownership proof is a signal only and is never required to add a domain.
+         */
+        allowedDomains?: Array<string>;
         registeredAddress?: string;
         registrationDocumentKey?: string;
         representativeIdDocumentKey?: string;
@@ -76545,6 +76565,10 @@ export type CreateManagedAdsOnboardingData = {
          * @deprecated
          */
         acceptFee?: boolean;
+        /**
+         * Up to 20 extra landing domains for this business. They are an allowlist for landing checks; domain ownership proof is a signal only and is never required to add a domain.
+         */
+        allowedDomains?: Array<string>;
         /**
          * Deprecated: optional. Documents are requested later via PATCH only if Google advertiser verification asks.
          * @deprecated
