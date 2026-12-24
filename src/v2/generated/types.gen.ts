@@ -4160,7 +4160,11 @@ export type AccountPost = {
     boardId?: string | null;
     boardOwnerUsername?: string | null;
     isOwner?: boolean | null;
-    [key: string]: unknown | string | (string | null) | (string | null) | (string | null) | (string | null) | (number | null) | (number | null) | (number | null) | (number | null) | (string | null) | (string | null) | (string | null) | (string | null) | (string | null) | (string | null) | (boolean | null) | undefined;
+    /**
+     * YouTube only: public (anyone), unlisted (link only) or private. Left out when YouTube did not return it, so do not read a missing value as public.
+     */
+    visibility?: 'public' | 'unlisted' | 'private';
+    [key: string]: unknown | string | (string | null) | (string | null) | (string | null) | (string | null) | (number | null) | (number | null) | (number | null) | (number | null) | (string | null) | (string | null) | (string | null) | (string | null) | (string | null) | (string | null) | (boolean | null) | ('public' | 'unlisted' | 'private') | undefined;
 };
 
 export type ExternalPost = {
