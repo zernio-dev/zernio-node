@@ -98693,7 +98693,7 @@ export type UpdateKeywordErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `feature_not_available`, `temporarily_unavailable`.
+     * Error codes: `feature_not_available`, `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
