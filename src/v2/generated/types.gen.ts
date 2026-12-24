@@ -7727,6 +7727,16 @@ export type AdAccountBoostRequest = {
         audienceInclude?: Array<string>;
         audienceExclude?: Array<string>;
     };
+    /**
+     * Meta only: Meta's own targeting object, with Meta's field names (`geo_locations`, `flexible_spec`). On any other network the boost job fails with `invalid_field_value` naming `rawTargeting` as `param`; with `stage=true` the request answers that 400 instead.
+     *
+     * Without `targeting`, it goes to Meta as sent. With `targeting`, the two are merged, and `targeting` wins on each top-level key both set:
+     *
+     * - `geo_locations` and `excluded_geo_locations` merge one level deeper, so a key only `rawTargeting` has, such as `location_types`, is kept.
+     * - Any other key is replaced whole, lists included: `targeting.interests` replaces the `flexible_spec` of `rawTargeting`.
+     *
+     * In both cases, when `advantage_audience` is not set, Zernio adds `targeting_automation: { advantage_audience: 0 }` (off).
+     */
     rawTargeting?: {};
     metaSavedAudienceId?: string;
     tracking?: {
@@ -25701,8 +25711,14 @@ export type AutomationVersionDetail = {
     nodes: Array<unknown>;
     edges: Array<unknown>;
     platform: string;
-    accountId: string;
-    profileId: string;
+    /**
+     * Null on a version saved without one.
+     */
+    accountId: string | null;
+    /**
+     * Null on a version saved without one.
+     */
+    profileId: string | null;
 };
 
 /**
@@ -127056,12 +127072,6 @@ export type UpdateAiProviderErrors = {
      * Error codes: `platform_api_error`, `user_not_found`.
      */
     404: _Error;
-    /**
-     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
-     *
-     * Error codes: `invalid_resource_state`, `platform_api_error`.
-     */
-    409: _Error;
     /**
      * Payload too large: the request body is over the size limit.
      *
