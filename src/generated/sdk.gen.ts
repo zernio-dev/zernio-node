@@ -6686,6 +6686,16 @@ export const getFacebookPages = <ThrowOnError extends boolean = false>(options: 
  *
  * The Page must be in the list returned by GET (use refresh=true to pick up newly granted Pages).
  *
+ * Switching a `facebook` account to another Page permanently deletes what Zernio stored for the previous Page:
+ *
+ * - Conversations and messages, and the contacts only this account had.
+ * - Synced posts and the follower history.
+ * - The account's place in its account groups. A group left empty is deleted.
+ *
+ * Scheduled posts are kept, and publish to the new Page unless they set `pageId`.
+ *
+ * Switching back does not restore it: Zernio can only import again what Facebook still returns. To keep both Pages, connect the second one as its own account ([pricing](https://docs.zernio.com/pricing/social#connected-accounts)).
+ *
  */
 export const updateFacebookPage = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<UpdateFacebookPageData, ThrowOnError>) => {
     return (options?.client ?? client).put<UpdateFacebookPageResponse, UpdateFacebookPageError, ThrowOnError>({
