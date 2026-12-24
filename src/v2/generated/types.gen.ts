@@ -32639,7 +32639,7 @@ export type SentMessage = {
      */
     platformConversationId?: string;
     /**
-     * The message id on the platform. On Facebook, Instagram and WhatsApp it is the same value as id on GET /conversations/{conversationId}/messages and the webhook message id (data.object.id on v2 webhooks, message.platformMessageId on v1 webhooks).
+     * The message id on the platform. On Facebook, Instagram, WhatsApp and Microsoft Teams it is the same value as id on GET /conversations/{conversationId}/messages and the webhook message id (data.object.id on v2 webhooks, message.platformMessageId on v1 webhooks).
      */
     messageId?: string;
     /**
@@ -166084,7 +166084,7 @@ export type ListContactsData = {
         /**
          * Contacts with a channel on this platform. Each row carries that channel. On a platform with more than 10,000 of the team's channels a page examines at most 2,000 contacts, so it can hold fewer rows than limit and still answer hasMore: follow nextCursor.
          */
-        platform?: 'instagram' | 'facebook' | 'telegram' | 'twitter' | 'bluesky' | 'reddit' | 'whatsapp' | 'slack' | 'sms' | 'rcs' | 'imessage' | 'line' | 'wechat' | 'tiktok' | 'google' | 'microsoft' | 'imap';
+        platform?: 'instagram' | 'facebook' | 'telegram' | 'twitter' | 'bluesky' | 'reddit' | 'whatsapp' | 'slack' | 'sms' | 'rcs' | 'imessage' | 'line' | 'wechat' | 'tiktok' | 'google' | 'microsoft' | 'imap' | 'teams';
         /**
          * total adds pagination.total, counted on the first page up to 10,000 and carried by the cursor.
          */
@@ -172142,7 +172142,7 @@ export type GetConversationErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `platform_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -174599,7 +174599,7 @@ export type SendMessageErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `billing_setup_incomplete`, `idempotency_conflict`, `invalid_field_value`, `invalid_resource_state`, `not_thread_owner`, `platform_api_error`, `recipient_must_message_first`, `recipient_opted_out`, `whatsapp_account_restricted`.
+     * Error codes: `account_disconnected`, `account_parked`, `ads_connection_required`, `billing_setup_incomplete`, `idempotency_conflict`, `invalid_field_value`, `invalid_resource_state`, `not_thread_owner`, `platform_api_error`, `recipient_must_message_first`, `recipient_opted_out`, `whatsapp_account_restricted`.
      */
     409: _Error;
     /**
