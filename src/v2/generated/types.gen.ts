@@ -22794,7 +22794,7 @@ export type Automation = {
          */
         completed: number;
         /**
-         * Runs that left early: a handoff step, an agent step that hands off with handoffPolicy end_run, a newer run in the same conversation, or a wait that expired. A failed run counts as started only.
+         * Runs that left early: a handoff step, an agent step that hands off with handoffPolicy end_run, a newer run in the same conversation, a human reply when the trigger has exitOnHumanReply, or a wait that expired. A failed run counts as started only.
          */
         exited: number;
     };
@@ -23208,7 +23208,7 @@ export type Automation = {
          */
         completed: number;
         /**
-         * Runs that left early: a handoff step, an agent step that hands off with handoffPolicy end_run, a newer run in the same conversation, or a wait that expired. A failed run counts as started only.
+         * Runs that left early: a handoff step, an agent step that hands off with handoffPolicy end_run, a newer run in the same conversation, a human reply when the trigger has exitOnHumanReply, or a wait that expired. A failed run counts as started only.
          */
         exited: number;
     } | Array<{
@@ -24402,7 +24402,7 @@ export type ActivatedAutomation = {
          */
         completed: number;
         /**
-         * Runs that left early: a handoff step, an agent step that hands off with handoffPolicy end_run, a newer run in the same conversation, or a wait that expired. A failed run counts as started only.
+         * Runs that left early: a handoff step, an agent step that hands off with handoffPolicy end_run, a newer run in the same conversation, a human reply when the trigger has exitOnHumanReply, or a wait that expired. A failed run counts as started only.
          */
         exited: number;
     };
@@ -24826,7 +24826,7 @@ export type ActivatedAutomation = {
          */
         completed: number;
         /**
-         * Runs that left early: a handoff step, an agent step that hands off with handoffPolicy end_run, a newer run in the same conversation, or a wait that expired. A failed run counts as started only.
+         * Runs that left early: a handoff step, an agent step that hands off with handoffPolicy end_run, a newer run in the same conversation, a human reply when the trigger has exitOnHumanReply, or a wait that expired. A failed run counts as started only.
          */
         exited: number;
     } | Array<{
