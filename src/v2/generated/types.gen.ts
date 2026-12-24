@@ -10863,9 +10863,9 @@ export type ManagedBusinessCreateResponse = {
      */
     id: string;
     /**
-     * approved when the checks passed, pending while the application is being reviewed, or rejected with decisionReason. awaiting_email_verification is legacy and no longer returned (those businesses report pending).
+     * The application is pending review or has been approved or rejected. Approved applications can still need funding or Google advertiser verification before an ad account opens.
      */
-    status: 'pending' | 'approved' | 'rejected' | 'awaiting_email_verification';
+    status: 'pending' | 'approved' | 'rejected';
     /**
      * While pending: automatic (minutes) or person (about a business day). Null once decided.
      */
