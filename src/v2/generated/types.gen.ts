@@ -7103,7 +7103,7 @@ export type AdAccountAdRequest = {
      */
     appCampaign?: {
         /**
-         * What the campaign gets. `installs` (the default): installs of a published app. `pre_registration`: pre-registrations of an app that is open for pre-registration on Google Play and not released yet, which needs `appStore: google_play` and a target cost per pre-registration (`bidStrategy: COST_CAP` with `bidAmount`). `engagement`: actions from people who already have the app, which needs `appUrl`, `conversionActionIds`, `userListIds` and a target cost per action. It cannot be changed after the campaign is created.
+         * What the campaign gets. `installs` (the default): installs of a published app. `pre_registration`: pre-registrations of an app that is open for pre-registration on Google Play and not released yet, which needs `appStore: google_play` and a target cost per pre-registration (`bidStrategy: COST_CAP` with `bidAmount`). `engagement`: actions from people who already have the app, which needs `appUrl`, `conversionActionIds`, `userListIds` and a target: a cost per action or a return on ad spend. It cannot be changed after the campaign is created.
          */
         subtype?: 'installs' | 'pre_registration' | 'engagement';
         /**
@@ -7135,7 +7135,7 @@ export type AdAccountAdRequest = {
          */
         appUrl?: string;
         /**
-         * Required by `engagement`, and refused by the other subtypes: the Google ids of the in-app conversion actions to optimize for, such as a purchase. A first open or an install is not one of them.
+         * The Google ids of the in-app conversion actions to optimize for, such as a purchase. Required by `engagement`, where a first open or an install is not one of them. On `installs`, send them to get those actions from new users instead of just installs; they are required with a target return on ad spend. Refused by `pre_registration`.
          */
         conversionActionIds?: Array<string>;
         /**
@@ -89804,7 +89804,7 @@ export type SetAdAccountMonthlyCapErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `invalid_resource_state`, `platform_api_error`, `temporarily_unavailable`.
+     * Error codes: `invalid_resource_state`, `platform_api_error`, `platform_disabled`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
