@@ -54705,7 +54705,7 @@ export type CreateConnectionData = {
         profileId?: string;
         reconnectAccountId?: string;
         /**
-         * Where the user lands after the platform login, with `connectionId` and `connected`, `accountId` and `username`, or `error` and `error_message`, added to it. A hosted WhatsApp signup adds no `connectionId`. Left out, the login ends on a Zernio page that shows the result with your brand, and Zernio always shows its own picker when there is something to pick, as with hostedSelection true. Follow the connection with GET /v2/connections/{connectionId}.
+         * Where the user lands after the platform login, with `connectionId` and `connected`, `accountId` and `username`, or `error` and `error_message`, added to it. A login that ends awaiting_selection adds `connectionId`, `connection_status` and `completionToken` instead. A hosted WhatsApp signup adds no `connectionId`. Left out, the login ends on a Zernio page that shows the result with your brand, and Zernio always shows its own picker when there is something to pick, as with hostedSelection true. Follow the connection with GET /v2/connections/{connectionId}.
          */
         redirectUrl?: string;
         /**
@@ -54717,7 +54717,7 @@ export type CreateConnectionData = {
          */
         oauthAppId?: string;
         /**
-         * When the login can reach several Pages, organizations, locations, boards, channels, numbers, properties, sites or profiles, Zernio shows its own picker to the user instead of sending them to redirectUrl with connection_status=awaiting_selection. After the pick the user lands on redirectUrl with connectionId, connection_status=connected, connected and accountId. Defaults to false: you show the options yourself and call POST /v2/connections/{connectionId}/complete.
+         * When the login can reach several Pages, organizations, locations, boards, channels, numbers, properties, sites or profiles, Zernio shows its own picker to the user instead of sending them to redirectUrl with connection_status=awaiting_selection and completionToken. After the pick the user lands on redirectUrl with connectionId, connection_status=connected, connected and accountId. Defaults to false: you show the options yourself and call POST /v2/connections/{connectionId}/complete with that completionToken.
          */
         hostedSelection?: boolean;
         /**
@@ -54789,7 +54789,7 @@ export type CreateConnectionData = {
         identifier?: string;
         appPassword?: string;
         /**
-         * Where the user lands after the platform login, with `connectionId` and `connected`, `accountId` and `username`, or `error` and `error_message`, added to it. A hosted WhatsApp signup adds no `connectionId`. Left out, the login ends on a Zernio page that shows the result with your brand, and Zernio always shows its own picker when there is something to pick, as with hostedSelection true. Follow the connection with GET /v2/connections/{connectionId}.
+         * Where the user lands after the platform login, with `connectionId` and `connected`, `accountId` and `username`, or `error` and `error_message`, added to it. A login that ends awaiting_selection adds `connectionId`, `connection_status` and `completionToken` instead. A hosted WhatsApp signup adds no `connectionId`. Left out, the login ends on a Zernio page that shows the result with your brand, and Zernio always shows its own picker when there is something to pick, as with hostedSelection true. Follow the connection with GET /v2/connections/{connectionId}.
          */
         redirectUrl?: string;
         /**
@@ -54861,7 +54861,7 @@ export type CreateConnectionData = {
         profileId?: string;
         reconnectAccountId?: string;
         /**
-         * Where the user lands after the platform login, with `connectionId` and `connected`, `accountId` and `username`, or `error` and `error_message`, added to it. A hosted WhatsApp signup adds no `connectionId`. Left out, the login ends on a Zernio page that shows the result with your brand, and Zernio always shows its own picker when there is something to pick, as with hostedSelection true. Follow the connection with GET /v2/connections/{connectionId}.
+         * Where the user lands after the platform login, with `connectionId` and `connected`, `accountId` and `username`, or `error` and `error_message`, added to it. A login that ends awaiting_selection adds `connectionId`, `connection_status` and `completionToken` instead. A hosted WhatsApp signup adds no `connectionId`. Left out, the login ends on a Zernio page that shows the result with your brand, and Zernio always shows its own picker when there is something to pick, as with hostedSelection true. Follow the connection with GET /v2/connections/{connectionId}.
          */
         redirectUrl?: string;
         /**
@@ -54873,7 +54873,7 @@ export type CreateConnectionData = {
          */
         oauthAppId?: string;
         /**
-         * When the login can reach several Pages, organizations, locations, boards, channels, numbers, properties, sites or profiles, Zernio shows its own picker to the user instead of sending them to redirectUrl with connection_status=awaiting_selection. After the pick the user lands on redirectUrl with connectionId, connection_status=connected, connected and accountId. Defaults to false: you show the options yourself and call POST /v2/connections/{connectionId}/complete.
+         * When the login can reach several Pages, organizations, locations, boards, channels, numbers, properties, sites or profiles, Zernio shows its own picker to the user instead of sending them to redirectUrl with connection_status=awaiting_selection and completionToken. After the pick the user lands on redirectUrl with connectionId, connection_status=connected, connected and accountId. Defaults to false: you show the options yourself and call POST /v2/connections/{connectionId}/complete with that completionToken.
          */
         hostedSelection?: boolean;
         /**
@@ -54892,7 +54892,7 @@ export type CreateConnectionData = {
         profileId?: string;
         reconnectAccountId?: string;
         /**
-         * Where the user lands after the platform login, with `connectionId` and `connected`, `accountId` and `username`, or `error` and `error_message`, added to it. A hosted WhatsApp signup adds no `connectionId`. Left out, the login ends on a Zernio page that shows the result with your brand, and Zernio always shows its own picker when there is something to pick, as with hostedSelection true. Follow the connection with GET /v2/connections/{connectionId}.
+         * Where the user lands after the platform login, with `connectionId` and `connected`, `accountId` and `username`, or `error` and `error_message`, added to it. A login that ends awaiting_selection adds `connectionId`, `connection_status` and `completionToken` instead. A hosted WhatsApp signup adds no `connectionId`. Left out, the login ends on a Zernio page that shows the result with your brand, and Zernio always shows its own picker when there is something to pick, as with hostedSelection true. Follow the connection with GET /v2/connections/{connectionId}.
          */
         redirectUrl?: string;
         /**
@@ -54904,7 +54904,7 @@ export type CreateConnectionData = {
          */
         oauthAppId?: string;
         /**
-         * When the login can reach several Pages, organizations, locations, boards, channels, numbers, properties, sites or profiles, Zernio shows its own picker to the user instead of sending them to redirectUrl with connection_status=awaiting_selection. After the pick the user lands on redirectUrl with connectionId, connection_status=connected, connected and accountId. Defaults to false: you show the options yourself and call POST /v2/connections/{connectionId}/complete.
+         * When the login can reach several Pages, organizations, locations, boards, channels, numbers, properties, sites or profiles, Zernio shows its own picker to the user instead of sending them to redirectUrl with connection_status=awaiting_selection and completionToken. After the pick the user lands on redirectUrl with connectionId, connection_status=connected, connected and accountId. Defaults to false: you show the options yourself and call POST /v2/connections/{connectionId}/complete with that completionToken.
          */
         hostedSelection?: boolean;
         /**
@@ -54990,7 +54990,7 @@ export type CreateConnectionData = {
         profileId?: string;
         reconnectAccountId?: string;
         /**
-         * Where the user lands after the platform login, with `connectionId` and `connected`, `accountId` and `username`, or `error` and `error_message`, added to it. A hosted WhatsApp signup adds no `connectionId`. Left out, the login ends on a Zernio page that shows the result with your brand, and Zernio always shows its own picker when there is something to pick, as with hostedSelection true. Follow the connection with GET /v2/connections/{connectionId}.
+         * Where the user lands after the platform login, with `connectionId` and `connected`, `accountId` and `username`, or `error` and `error_message`, added to it. A login that ends awaiting_selection adds `connectionId`, `connection_status` and `completionToken` instead. A hosted WhatsApp signup adds no `connectionId`. Left out, the login ends on a Zernio page that shows the result with your brand, and Zernio always shows its own picker when there is something to pick, as with hostedSelection true. Follow the connection with GET /v2/connections/{connectionId}.
          */
         redirectUrl?: string;
         /**
@@ -55002,7 +55002,7 @@ export type CreateConnectionData = {
          */
         oauthAppId?: string;
         /**
-         * When the login can reach several Pages, organizations, locations, boards, channels, numbers, properties, sites or profiles, Zernio shows its own picker to the user instead of sending them to redirectUrl with connection_status=awaiting_selection. After the pick the user lands on redirectUrl with connectionId, connection_status=connected, connected and accountId. Defaults to false: you show the options yourself and call POST /v2/connections/{connectionId}/complete.
+         * When the login can reach several Pages, organizations, locations, boards, channels, numbers, properties, sites or profiles, Zernio shows its own picker to the user instead of sending them to redirectUrl with connection_status=awaiting_selection and completionToken. After the pick the user lands on redirectUrl with connectionId, connection_status=connected, connected and accountId. Defaults to false: you show the options yourself and call POST /v2/connections/{connectionId}/complete with that completionToken.
          */
         hostedSelection?: boolean;
         /**
@@ -55080,7 +55080,7 @@ export type CreateConnectionData = {
         profileId?: string;
         reconnectAccountId?: string;
         /**
-         * Where the user lands after the platform login, with `connectionId` and `connected`, `accountId` and `username`, or `error` and `error_message`, added to it. A hosted WhatsApp signup adds no `connectionId`. Left out, the login ends on a Zernio page that shows the result with your brand, and Zernio always shows its own picker when there is something to pick, as with hostedSelection true. Follow the connection with GET /v2/connections/{connectionId}.
+         * Where the user lands after the platform login, with `connectionId` and `connected`, `accountId` and `username`, or `error` and `error_message`, added to it. A login that ends awaiting_selection adds `connectionId`, `connection_status` and `completionToken` instead. A hosted WhatsApp signup adds no `connectionId`. Left out, the login ends on a Zernio page that shows the result with your brand, and Zernio always shows its own picker when there is something to pick, as with hostedSelection true. Follow the connection with GET /v2/connections/{connectionId}.
          */
         redirectUrl?: string;
         /**
@@ -55092,7 +55092,7 @@ export type CreateConnectionData = {
          */
         oauthAppId?: string;
         /**
-         * When the login can reach several Pages, organizations, locations, boards, channels, numbers, properties, sites or profiles, Zernio shows its own picker to the user instead of sending them to redirectUrl with connection_status=awaiting_selection. After the pick the user lands on redirectUrl with connectionId, connection_status=connected, connected and accountId. Defaults to false: you show the options yourself and call POST /v2/connections/{connectionId}/complete.
+         * When the login can reach several Pages, organizations, locations, boards, channels, numbers, properties, sites or profiles, Zernio shows its own picker to the user instead of sending them to redirectUrl with connection_status=awaiting_selection and completionToken. After the pick the user lands on redirectUrl with connectionId, connection_status=connected, connected and accountId. Defaults to false: you show the options yourself and call POST /v2/connections/{connectionId}/complete with that completionToken.
          */
         hostedSelection?: boolean;
         /**
@@ -55178,7 +55178,7 @@ export type CreateConnectionData = {
         profileId?: string;
         reconnectAccountId?: string;
         /**
-         * Where the user lands after the platform login, with `connectionId` and `connected`, `accountId` and `username`, or `error` and `error_message`, added to it. A hosted WhatsApp signup adds no `connectionId`. Left out, the login ends on a Zernio page that shows the result with your brand, and Zernio always shows its own picker when there is something to pick, as with hostedSelection true. Follow the connection with GET /v2/connections/{connectionId}.
+         * Where the user lands after the platform login, with `connectionId` and `connected`, `accountId` and `username`, or `error` and `error_message`, added to it. A login that ends awaiting_selection adds `connectionId`, `connection_status` and `completionToken` instead. A hosted WhatsApp signup adds no `connectionId`. Left out, the login ends on a Zernio page that shows the result with your brand, and Zernio always shows its own picker when there is something to pick, as with hostedSelection true. Follow the connection with GET /v2/connections/{connectionId}.
          */
         redirectUrl?: string;
         /**
@@ -55186,7 +55186,7 @@ export type CreateConnectionData = {
          */
         phoneHandoff?: boolean;
         /**
-         * When the login can reach several Pages, organizations, locations, boards, channels, numbers, properties, sites or profiles, Zernio shows its own picker to the user instead of sending them to redirectUrl with connection_status=awaiting_selection. After the pick the user lands on redirectUrl with connectionId, connection_status=connected, connected and accountId. Defaults to false: you show the options yourself and call POST /v2/connections/{connectionId}/complete.
+         * When the login can reach several Pages, organizations, locations, boards, channels, numbers, properties, sites or profiles, Zernio shows its own picker to the user instead of sending them to redirectUrl with connection_status=awaiting_selection and completionToken. After the pick the user lands on redirectUrl with connectionId, connection_status=connected, connected and accountId. Defaults to false: you show the options yourself and call POST /v2/connections/{connectionId}/complete with that completionToken.
          */
         hostedSelection?: boolean;
         accessToken?: string;
@@ -55269,7 +55269,7 @@ export type CreateConnectionData = {
         profileId?: string;
         reconnectAccountId?: string;
         /**
-         * Where the user lands after the platform login, with `connectionId` and `connected`, `accountId` and `username`, or `error` and `error_message`, added to it. A hosted WhatsApp signup adds no `connectionId`. Left out, the login ends on a Zernio page that shows the result with your brand, and Zernio always shows its own picker when there is something to pick, as with hostedSelection true. Follow the connection with GET /v2/connections/{connectionId}.
+         * Where the user lands after the platform login, with `connectionId` and `connected`, `accountId` and `username`, or `error` and `error_message`, added to it. A login that ends awaiting_selection adds `connectionId`, `connection_status` and `completionToken` instead. A hosted WhatsApp signup adds no `connectionId`. Left out, the login ends on a Zernio page that shows the result with your brand, and Zernio always shows its own picker when there is something to pick, as with hostedSelection true. Follow the connection with GET /v2/connections/{connectionId}.
          */
         redirectUrl?: string;
         /**
@@ -55281,7 +55281,7 @@ export type CreateConnectionData = {
          */
         oauthAppId?: string;
         /**
-         * When the login can reach several Pages, organizations, locations, boards, channels, numbers, properties, sites or profiles, Zernio shows its own picker to the user instead of sending them to redirectUrl with connection_status=awaiting_selection. After the pick the user lands on redirectUrl with connectionId, connection_status=connected, connected and accountId. Defaults to false: you show the options yourself and call POST /v2/connections/{connectionId}/complete.
+         * When the login can reach several Pages, organizations, locations, boards, channels, numbers, properties, sites or profiles, Zernio shows its own picker to the user instead of sending them to redirectUrl with connection_status=awaiting_selection and completionToken. After the pick the user lands on redirectUrl with connectionId, connection_status=connected, connected and accountId. Defaults to false: you show the options yourself and call POST /v2/connections/{connectionId}/complete with that completionToken.
          */
         hostedSelection?: boolean;
         /**
@@ -55359,7 +55359,7 @@ export type CreateConnectionData = {
         profileId?: string;
         reconnectAccountId?: string;
         /**
-         * Where the user lands after the platform login, with `connectionId` and `connected`, `accountId` and `username`, or `error` and `error_message`, added to it. A hosted WhatsApp signup adds no `connectionId`. Left out, the login ends on a Zernio page that shows the result with your brand, and Zernio always shows its own picker when there is something to pick, as with hostedSelection true. Follow the connection with GET /v2/connections/{connectionId}.
+         * Where the user lands after the platform login, with `connectionId` and `connected`, `accountId` and `username`, or `error` and `error_message`, added to it. A login that ends awaiting_selection adds `connectionId`, `connection_status` and `completionToken` instead. A hosted WhatsApp signup adds no `connectionId`. Left out, the login ends on a Zernio page that shows the result with your brand, and Zernio always shows its own picker when there is something to pick, as with hostedSelection true. Follow the connection with GET /v2/connections/{connectionId}.
          */
         redirectUrl?: string;
         /**
@@ -55371,7 +55371,7 @@ export type CreateConnectionData = {
          */
         oauthAppId?: string;
         /**
-         * When the login can reach several Pages, organizations, locations, boards, channels, numbers, properties, sites or profiles, Zernio shows its own picker to the user instead of sending them to redirectUrl with connection_status=awaiting_selection. After the pick the user lands on redirectUrl with connectionId, connection_status=connected, connected and accountId. Defaults to false: you show the options yourself and call POST /v2/connections/{connectionId}/complete.
+         * When the login can reach several Pages, organizations, locations, boards, channels, numbers, properties, sites or profiles, Zernio shows its own picker to the user instead of sending them to redirectUrl with connection_status=awaiting_selection and completionToken. After the pick the user lands on redirectUrl with connectionId, connection_status=connected, connected and accountId. Defaults to false: you show the options yourself and call POST /v2/connections/{connectionId}/complete with that completionToken.
          */
         hostedSelection?: boolean;
         /**
@@ -55394,7 +55394,7 @@ export type CreateConnectionData = {
         profileId?: string;
         reconnectAccountId?: string;
         /**
-         * Where the user lands after the platform login, with `connectionId` and `connected`, `accountId` and `username`, or `error` and `error_message`, added to it. A hosted WhatsApp signup adds no `connectionId`. Left out, the login ends on a Zernio page that shows the result with your brand, and Zernio always shows its own picker when there is something to pick, as with hostedSelection true. Follow the connection with GET /v2/connections/{connectionId}.
+         * Where the user lands after the platform login, with `connectionId` and `connected`, `accountId` and `username`, or `error` and `error_message`, added to it. A login that ends awaiting_selection adds `connectionId`, `connection_status` and `completionToken` instead. A hosted WhatsApp signup adds no `connectionId`. Left out, the login ends on a Zernio page that shows the result with your brand, and Zernio always shows its own picker when there is something to pick, as with hostedSelection true. Follow the connection with GET /v2/connections/{connectionId}.
          */
         redirectUrl?: string;
         /**
@@ -55410,7 +55410,7 @@ export type CreateConnectionData = {
          */
         environment?: 'production' | 'sandbox';
         /**
-         * When the login can reach several Pages, organizations, locations, boards, channels, numbers, properties, sites or profiles, Zernio shows its own picker to the user instead of sending them to redirectUrl with connection_status=awaiting_selection. After the pick the user lands on redirectUrl with connectionId, connection_status=connected, connected and accountId. Defaults to false: you show the options yourself and call POST /v2/connections/{connectionId}/complete.
+         * When the login can reach several Pages, organizations, locations, boards, channels, numbers, properties, sites or profiles, Zernio shows its own picker to the user instead of sending them to redirectUrl with connection_status=awaiting_selection and completionToken. After the pick the user lands on redirectUrl with connectionId, connection_status=connected, connected and accountId. Defaults to false: you show the options yourself and call POST /v2/connections/{connectionId}/complete with that completionToken.
          */
         hostedSelection?: boolean;
         /**
@@ -55464,7 +55464,7 @@ export type CreateConnectionData = {
         profileId?: string;
         reconnectAccountId?: string;
         /**
-         * Where the user lands after the platform login, with `connectionId` and `connected`, `accountId` and `username`, or `error` and `error_message`, added to it. A hosted WhatsApp signup adds no `connectionId`. Left out, the login ends on a Zernio page that shows the result with your brand, and Zernio always shows its own picker when there is something to pick, as with hostedSelection true. Follow the connection with GET /v2/connections/{connectionId}.
+         * Where the user lands after the platform login, with `connectionId` and `connected`, `accountId` and `username`, or `error` and `error_message`, added to it. A login that ends awaiting_selection adds `connectionId`, `connection_status` and `completionToken` instead. A hosted WhatsApp signup adds no `connectionId`. Left out, the login ends on a Zernio page that shows the result with your brand, and Zernio always shows its own picker when there is something to pick, as with hostedSelection true. Follow the connection with GET /v2/connections/{connectionId}.
          */
         redirectUrl?: string;
         siteUrl?: string;
@@ -55478,7 +55478,7 @@ export type CreateConnectionData = {
         profileId?: string;
         reconnectAccountId?: string;
         /**
-         * Where the user lands after the platform login, with `connectionId` and `connected`, `accountId` and `username`, or `error` and `error_message`, added to it. A hosted WhatsApp signup adds no `connectionId`. Left out, the login ends on a Zernio page that shows the result with your brand, and Zernio always shows its own picker when there is something to pick, as with hostedSelection true. Follow the connection with GET /v2/connections/{connectionId}.
+         * Where the user lands after the platform login, with `connectionId` and `connected`, `accountId` and `username`, or `error` and `error_message`, added to it. A login that ends awaiting_selection adds `connectionId`, `connection_status` and `completionToken` instead. A hosted WhatsApp signup adds no `connectionId`. Left out, the login ends on a Zernio page that shows the result with your brand, and Zernio always shows its own picker when there is something to pick, as with hostedSelection true. Follow the connection with GET /v2/connections/{connectionId}.
          */
         redirectUrl?: string;
         siteToken?: string;
@@ -55497,7 +55497,7 @@ export type CreateConnectionData = {
          */
         accessToken?: string;
         /**
-         * Where the user lands after the platform login, with `connectionId` and `connected`, `accountId` and `username`, or `error` and `error_message`, added to it. A hosted WhatsApp signup adds no `connectionId`. Left out, the login ends on a Zernio page that shows the result with your brand, and Zernio always shows its own picker when there is something to pick, as with hostedSelection true. Follow the connection with GET /v2/connections/{connectionId}.
+         * Where the user lands after the platform login, with `connectionId` and `connected`, `accountId` and `username`, or `error` and `error_message`, added to it. A login that ends awaiting_selection adds `connectionId`, `connection_status` and `completionToken` instead. A hosted WhatsApp signup adds no `connectionId`. Left out, the login ends on a Zernio page that shows the result with your brand, and Zernio always shows its own picker when there is something to pick, as with hostedSelection true. Follow the connection with GET /v2/connections/{connectionId}.
          */
         redirectUrl?: string;
     } | {
@@ -55512,7 +55512,7 @@ export type CreateConnectionData = {
          */
         loginMethod?: 'qr_code';
         /**
-         * Where the user lands after the platform login, with `connectionId` and `connected`, `accountId` and `username`, or `error` and `error_message`, added to it. A hosted WhatsApp signup adds no `connectionId`. Left out, the login ends on a Zernio page that shows the result with your brand, and Zernio always shows its own picker when there is something to pick, as with hostedSelection true. Follow the connection with GET /v2/connections/{connectionId}.
+         * Where the user lands after the platform login, with `connectionId` and `connected`, `accountId` and `username`, or `error` and `error_message`, added to it. A login that ends awaiting_selection adds `connectionId`, `connection_status` and `completionToken` instead. A hosted WhatsApp signup adds no `connectionId`. Left out, the login ends on a Zernio page that shows the result with your brand, and Zernio always shows its own picker when there is something to pick, as with hostedSelection true. Follow the connection with GET /v2/connections/{connectionId}.
          */
         redirectUrl?: string;
         appId?: string;
@@ -55563,7 +55563,7 @@ export type CreateConnectionData = {
          */
         redirectUrl?: string;
         /**
-         * When the login can reach several Pages, organizations, locations, boards, channels, numbers, properties, sites or profiles, Zernio shows its own picker to the user instead of sending them to redirectUrl with connection_status=awaiting_selection. After the pick the user lands on redirectUrl with connectionId, connection_status=connected, connected and accountId. Defaults to false: you show the options yourself and call POST /v2/connections/{connectionId}/complete.
+         * When the login can reach several Pages, organizations, locations, boards, channels, numbers, properties, sites or profiles, Zernio shows its own picker to the user instead of sending them to redirectUrl with connection_status=awaiting_selection and completionToken. After the pick the user lands on redirectUrl with connectionId, connection_status=connected, connected and accountId. Defaults to false: you show the options yourself and call POST /v2/connections/{connectionId}/complete with that completionToken.
          */
         hostedSelection?: boolean;
         /**
@@ -55640,11 +55640,11 @@ export type CreateConnectionData = {
          */
         reconnectAccountId?: string;
         /**
-         * Required with rebind, except with loginMode business. Without loginMode it opens a Facebook login that asks for the ads permissions when the Facebook or Instagram account it would use is missing, inactive, needs reconnecting or lacks them, and the ads connect at once, with no login, when it has them. That login ends awaiting_selection with the Pages, or the Instagram accounts with postingPlatform instagram, and connects the one picked and its Meta Ads account. Without redirectUrl, an account that cannot be used answers 409 reconnect_required, unless welcome or force is true: the login then opens and ends on a Zernio result page. An active account with no stored token that does not need reconnecting answers 409 reconnect_required, unless force is true. A working Business Login connection is used as it is, with or without redirectUrl; one that needs reconnecting answers 409 reconnect_required, also with welcome true, until you send loginMode business or force true. With loginMode business, the user lands here after the login with `connected`, `accountId` and `profileId`, or `error` and, when there are, `error_message` and `error_reason` (such as page_not_granted or ad_accounts_not_granted), added to it.
+         * Required with rebind, except with loginMode business. Without loginMode it opens a Facebook login that asks for the ads permissions when the Facebook or Instagram account it would use is missing, inactive, needs reconnecting or lacks them, and the ads connect at once, with no login, when it has them. That login ends awaiting_selection with the Pages, or the Instagram accounts with postingPlatform instagram, adds `completionToken` to redirectUrl, and connects the one picked and its Meta Ads account. Without redirectUrl, an account that cannot be used answers 409 reconnect_required, unless welcome or force is true: the login then opens and ends on a Zernio result page. An active account with no stored token that does not need reconnecting answers 409 reconnect_required, unless force is true. A working Business Login connection is used as it is, with or without redirectUrl; one that needs reconnecting answers 409 reconnect_required, also with welcome true, until you send loginMode business or force true. With loginMode business, the user lands here after the login with `connected`, `accountId` and `profileId`, or `error` and, when there are, `error_message` and `error_reason` (such as page_not_granted or ad_accounts_not_granted), added to it.
          */
         redirectUrl?: string;
         /**
-         * When the login can reach several Pages, organizations, locations, boards, channels, numbers, properties, sites or profiles, Zernio shows its own picker to the user instead of sending them to redirectUrl with connection_status=awaiting_selection. After the pick the user lands on redirectUrl with connectionId, connection_status=connected, connected and accountId. Defaults to false: you show the options yourself and call POST /v2/connections/{connectionId}/complete.
+         * When the login can reach several Pages, organizations, locations, boards, channels, numbers, properties, sites or profiles, Zernio shows its own picker to the user instead of sending them to redirectUrl with connection_status=awaiting_selection and completionToken. After the pick the user lands on redirectUrl with connectionId, connection_status=connected, connected and accountId. Defaults to false: you show the options yourself and call POST /v2/connections/{connectionId}/complete with that completionToken.
          */
         hostedSelection?: boolean;
         /**
@@ -56658,6 +56658,10 @@ export type CompleteConnectionData = {
          * WhatsApp only, for a number that is live on another app. false: answer 409 before connecting it, so the user can confirm first. true: the user confirmed, connect it. Left out: connect it and answer the WHATSAPP_NUMBER_LIVE_ON_ANOTHER_APP warning.
          */
         acknowledgeLiveOnAnotherApp?: boolean;
+        /**
+         * The completionToken the redirect to redirectUrl carried. It proves the browser calling back did the login. A wrong one answers 400. Left out, it is not checked.
+         */
+        completionToken?: string;
     };
     path: {
         connectionId: string;
