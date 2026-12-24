@@ -4006,6 +4006,14 @@ export type AccountHealthCheck = {
             description: string;
             possibleSolution: string | null;
         }> | null;
+        /**
+         * What the account's access token may do on its WhatsApp Business Account, as Meta reports it. `whatsapp_business_messaging` is needed to send and receive messages, `whatsapp_business_management` to manage templates and numbers. Null when it could not be read, or when the number runs on Zernio's own token.
+         */
+        tokenPermissions: Array<{
+            scope: string;
+            granted: boolean;
+            required: boolean;
+        }> | null;
     } | null;
     /**
      * LINE only: live read of the channel's webhook settings.
