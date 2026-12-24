@@ -12495,7 +12495,7 @@ export type ManagedAdChange = {
     /**
      * The type of edit.
      */
-    kind: 'ad_set_targeting' | 'campaign_targeting' | 'ad_group_audiences' | 'ad_group_keywords' | 'campaign_extensions_attach' | 'ad_group_extensions_attach' | 'extensions_update' | 'account_assets_add' | 'account_assets_update' | 'asset_group_update' | 'asset_group_assets' | 'exclusions_change';
+    kind: 'ad_set_targeting' | 'campaign_targeting' | 'ad_group_audiences' | 'ad_group_keywords' | 'campaign_extensions_attach' | 'ad_group_extensions_attach' | 'extensions_update' | 'account_assets_add' | 'account_assets_update' | 'asset_group_update' | 'asset_group_assets' | 'exclusions_change' | 'customizer_values';
     /**
      * The platform id of what the edit changes: an ad set or ad group, campaign, asset group or ad account.
      */
@@ -28594,6 +28594,14 @@ export type Review = {
      * When the location or page was last listed at its platform.
      */
     syncedAt: string | null;
+    /**
+     * Only with updatedSince: when we last saw the review change. The order of that list.
+     */
+    changedAt?: string;
+    /**
+     * Only with updatedSince: when we saw that the platform no longer lists the review, null while it is listed. A deleted review carries no text, reviewer, photos or reply text.
+     */
+    deletedAt?: string | null;
 };
 
 export type ReviewThreadComment = {
@@ -97973,6 +97981,15 @@ export type SetAdAccountCustomizerValuesResponses = {
          * The targets that already had that value.
          */
         unchanged: number;
+        /**
+         * Only on an ad account by Zernio: the values wait for the Zernio check and none is set yet. The managed_ads.change.review webhook says when they are applied or refused, with this id.
+         */
+        managedReview?: {
+            id: string;
+            status: 'pending';
+            change: 'held';
+            message: string;
+        };
     };
     /**
      * Staged, with stage true in the body or ?stage=true: the write is stored and not sent. It answers the change (object ad_change), found at the Location header until POST /v2/ads/changes/{changeId}/confirm sends it.
@@ -152463,9 +152480,13 @@ export type ListReviewsData = {
          */
         locationsOnly?: boolean;
         /**
-         * The rating sorts list equal ratings newest first and reviews without a rating last.
+         * Defaults to created-desc. Not with updatedSince. The rating sorts list equal ratings newest first and reviews without a rating last.
          */
         sort?: 'created-desc' | 'created-asc' | 'rating-desc' | 'rating-asc';
+        /**
+         * ISO 8601 date-time with Z or an offset, at most 90 days ago. Lists only the reviews that are new, edited, replied to, deleted or listed again at or after it, oldest change first, and adds changedAt, deletedAt and sync.nextUpdatedSince. Not with sort, include, minRating, maxRating, hasReply or recommendation.
+         */
+        updatedSince?: string;
         profileId?: string;
         minRating?: number;
         maxRating?: number;
@@ -152487,7 +152508,7 @@ export type ListReviewsErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `platform_not_supported`, `unknown_field`, `unsupported_filter_combination`.
+     * Error codes: `invalid_field_value`, `mutually_exclusive_fields`, `platform_api_error`, `platform_not_supported`, `unknown_field`, `unsupported_filter_combination`.
      */
     400: _Error;
     /**
@@ -152577,6 +152598,15 @@ export type ListReviewsResponses = {
             };
         };
         summary?: ReviewSummary;
+        /**
+         * Only with updatedSince.
+         */
+        sync?: {
+            /**
+             * Only on the last page, null before it: send it as updatedSince on the next sync. It trails the start of the read by one minute, so a review can come back once more.
+             */
+            nextUpdatedSince: string | null;
+        };
     };
 };
 
