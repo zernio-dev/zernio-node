@@ -10917,7 +10917,7 @@ export type ManagedFundingNextAction = {
      */
     url: string;
     /**
-     * Plain-English explanation of why funding is needed and the refund-if-not-approved guarantee.
+     * Plain-English explanation of why funding is needed and the refund-if-not-approved guarantee. Includes the exact top-up when the balance is known; otherwise asks the owner to add funds without quoting an amount.
      */
     reason: string;
 };
