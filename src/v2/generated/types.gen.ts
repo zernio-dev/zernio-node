@@ -92003,7 +92003,7 @@ export type ApplyAdAccountRecommendationsErrors = {
     /**
      * Payment required: the account is paused, or this action needs a payment that did not go through.
      *
-     * Error codes: `payment_required`, `platform_api_error`.
+     * Error codes: `insufficient_balance`, `payment_required`, `platform_api_error`.
      */
     402: _Error;
     /**
@@ -113270,7 +113270,7 @@ export type ConfirmAdChangeErrors = {
     /**
      * Payment required: the account is paused, or this action needs a payment that did not go through.
      *
-     * Error codes: `payment_required`, `platform_api_error`.
+     * Error codes: `insufficient_balance`, `payment_required`, `platform_api_error`.
      */
     402: _Error;
     /**
@@ -114134,7 +114134,7 @@ export type UpdateCampaignErrors = {
     /**
      * Payment required: the account is paused, or this action needs a payment that did not go through.
      *
-     * Error codes: `payment_required`, `platform_api_error`.
+     * Error codes: `insufficient_balance`, `payment_required`, `platform_api_error`.
      */
     402: _Error;
     /**
@@ -120686,7 +120686,7 @@ export type UpdateAdErrors = {
     /**
      * Payment required: the account is paused, or this action needs a payment that did not go through.
      *
-     * Error codes: `payment_required`, `platform_api_error`.
+     * Error codes: `insufficient_balance`, `payment_required`, `platform_api_error`.
      */
     402: _Error;
     /**
@@ -125421,7 +125421,7 @@ export type UndoAutomationActionErrors = {
     /**
      * Payment required: the account is paused, or this action needs a payment that did not go through.
      *
-     * Error codes: `payment_required`, `platform_api_error`.
+     * Error codes: `insufficient_balance`, `payment_required`, `platform_api_error`.
      */
     402: _Error;
     /**
