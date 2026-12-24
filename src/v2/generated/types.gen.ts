@@ -571,7 +571,7 @@ export type ExternalPostCreatedWebhook = {
         legId?: string;
     };
     /**
-     * True when the external_post was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/accounts/{accountId}/external-posts` lists it.
+     * True when the external_post was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/external-posts` lists it (send `accountId` and `includeZernioPosts=true`).
      */
     dataTruncated?: true;
     /**
@@ -604,7 +604,7 @@ export type ExternalPostUpdatedWebhook = {
         legId?: string;
     };
     /**
-     * True when the external_post was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/accounts/{accountId}/external-posts` lists it.
+     * True when the external_post was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/external-posts` lists it (send `accountId` and `includeZernioPosts=true`).
      */
     dataTruncated?: true;
     /**
@@ -690,7 +690,7 @@ export type PostTrackingCompletedWebhook = {
         legId?: string;
     };
     /**
-     * True when the external_post was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/accounts/{accountId}/external-posts` lists it.
+     * True when the external_post was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/external-posts` lists it (send `accountId` and `includeZernioPosts=true`).
      */
     dataTruncated?: true;
     /**
@@ -732,7 +732,7 @@ export type PostAuthenticityChangedWebhook = {
         legId?: string;
     };
     /**
-     * True when the external_post was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/accounts/{accountId}/external-posts` lists it.
+     * True when the external_post was too large to send: `data.object` holds only `id` and `type`, and `GET /v2/external-posts` lists it (send `accountId` and `includeZernioPosts=true`).
      */
     dataTruncated?: true;
     /**
@@ -4169,6 +4169,11 @@ export type AccountPost = {
 
 export type ExternalPost = {
     id: string;
+    accountId: string;
+    /**
+     * The profile the post is stored under, null when none is stored.
+     */
+    profileId: string | null;
     platform: string;
     platformPostId: string;
     platformPostUrl: string | null;
@@ -4185,6 +4190,10 @@ export type ExternalPost = {
     isAiGenerated: boolean | null;
     isSharedToFeed: boolean | null;
     mediaAudioType: string | null;
+    /**
+     * YouTube: start of an upcoming Premiere or scheduled live, null once it airs and for any other post. Until it airs, `publishedAt` is the upload time.
+     */
+    upcomingStartAt: string | null;
 };
 
 export type ExternalPostMediaItem = {
@@ -20024,6 +20033,10 @@ export type PostMetricContent = {
     isAiGenerated?: boolean;
     isSharedToFeed?: boolean;
     mediaAudioType?: string;
+    /**
+     * YouTube: start of an upcoming Premiere or scheduled live, until it airs.
+     */
+    upcomingStartAt?: string;
 };
 
 export type PostMetricMediaItem = {
@@ -21847,7 +21860,7 @@ export type AutomationCheckAction = {
      */
     checkId: string;
     /**
-     * What the action is about: the platform's id of the campaign, ad set, ad, keyword or search term for an ad rule, the external post for a scheduled automation (its id in GET /accounts/{accountId}/external-posts, not a postId of GET /posts/{postId}), and the subject as kind:id, such as conversation:665f1c2e8b3a4d0012345678, for an event automation.
+     * What the action is about: the platform's id of the campaign, ad set, ad, keyword or search term for an ad rule, the external post for a scheduled automation (its id in GET /external-posts, not a postId of GET /posts/{postId}), and the subject as kind:id, such as conversation:665f1c2e8b3a4d0012345678, for an event automation.
      */
     subjectId: string;
     /**
@@ -58252,6 +58265,125 @@ export type ListExternalPostsResponses = {
 };
 
 export type ListExternalPostsResponse = ListExternalPostsResponses[keyof ListExternalPostsResponses];
+
+export type ListTeamExternalPostsData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Rows per page, 1 to 100. Defaults to 50.
+         */
+        limit?: number;
+        /**
+         * pagination.nextCursor of the previous page, sent with the same query.
+         */
+        cursor?: string;
+        accountId?: string;
+        profileId?: string;
+        /**
+         * One platform. Takes accountId or profileId.
+         */
+        platform?: 'tiktok' | 'instagram' | 'facebook' | 'youtube' | 'linkedin' | 'twitter' | 'threads' | 'pinterest' | 'reddit' | 'bluesky' | 'googlebusiness' | 'telegram' | 'snapchat' | 'whatsapp' | 'discord' | 'slack';
+        /**
+         * First day of publication, YYYY-MM-DD, inclusive, in `timezone`.
+         */
+        fromDate?: string;
+        /**
+         * Last day of publication, YYYY-MM-DD, inclusive, in `timezone`.
+         */
+        toDate?: string;
+        /**
+         * IANA timezone the days of fromDate and toDate are counted in. Defaults to UTC.
+         */
+        timezone?: string;
+        /**
+         * Also list the posts published with Zernio, left out by default. Takes accountId or profileId.
+         */
+        includeZernioPosts?: boolean;
+        include?: string;
+    };
+    url: '/external-posts';
+};
+
+export type ListTeamExternalPostsErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`, `unsupported_filter_combination`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `account_not_found`, `platform_api_error`, `profile_not_found`.
+     */
+    404: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type ListTeamExternalPostsError = ListTeamExternalPostsErrors[keyof ListTeamExternalPostsErrors];
+
+export type ListTeamExternalPostsResponses = {
+    /**
+     * Success
+     */
+    200: {
+        data: Array<ExternalPost>;
+        pagination: {
+            /**
+             * Send it as cursor, with the same query, to read the next page; null on the last page. To go back, send again a cursor received earlier: it reads from that point. Cursors do not expire, except where the list says so (changedSince) and where a list relays a platform cursor the platform expires.
+             */
+            nextCursor: string | null;
+            hasMore: boolean;
+            total?: ListTotal;
+        };
+    };
+};
+
+export type ListTeamExternalPostsResponse = ListTeamExternalPostsResponses[keyof ListTeamExternalPostsResponses];
 
 export type ListPostReactionsData = {
     body?: never;

@@ -286,6 +286,8 @@ export function createNamespaces(transport: Transport<OperationId>) {
     externalPosts: {
       listExternalPosts: (options: OperationInput<T.ListExternalPostsData>) => transport.send<T.ListExternalPostsResponse>('listExternalPosts', options),
       listExternalPostsAll: (options: OperationInput<T.ListExternalPostsData>) => transport.paginate<T.ListExternalPostsResponse>('listExternalPosts', options),
+      listTeamExternalPosts: (options?: OperationInput<T.ListTeamExternalPostsData>) => transport.send<T.ListTeamExternalPostsResponse>('listTeamExternalPosts', options),
+      listTeamExternalPostsAll: (options?: OperationInput<T.ListTeamExternalPostsData>) => transport.paginate<T.ListTeamExternalPostsResponse>('listTeamExternalPosts', options),
       createExternalPostsSync: (options: OperationInput<T.CreateExternalPostsSyncData>) => transport.send<T.CreateExternalPostsSyncResponse>('createExternalPostsSync', options),
     },
     posts: {

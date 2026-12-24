@@ -89,6 +89,7 @@ export const operations = {
   createAccountHealthCheck: { method: 'POST', path: '/accounts/{accountId}/health-checks' },
   listAccountPosts: { method: 'GET', path: '/accounts/{accountId}/posts', cursor: 'query' },
   listExternalPosts: { method: 'GET', path: '/accounts/{accountId}/external-posts', cursor: 'query' },
+  listTeamExternalPosts: { method: 'GET', path: '/external-posts', cursor: 'query' },
   listPostReactions: { method: 'GET', path: '/accounts/{accountId}/posts/{postId}/reactions', cursor: 'query' },
   createExternalPostsSync: { method: 'POST', path: '/accounts/{accountId}/external-posts/syncs', idempotencyRequired: true, job: true },
   createYouTubeVideoEdit: { method: 'POST', path: '/accounts/{accountId}/youtube-videos/{videoId}/edits', idempotencyRequired: true, job: true },
