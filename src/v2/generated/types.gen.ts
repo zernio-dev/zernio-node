@@ -10407,11 +10407,11 @@ export type ManagedAdsAdReviewWebhook = {
         managedAdAccountId: string;
         review: {
             /**
-             * held: waiting for a person at Zernio, or switched off by Zernio. approved: passed, and switched on when it was asked to run. rejected: refused.
+             * held: waiting for a person at Zernio, or switched off by Zernio. approved: passed, and switched on when it was asked to run, unless the balance was too low: then its campaign stays off and reason says so. rejected: refused.
              */
             status: 'held' | 'approved' | 'rejected';
             /**
-             * The policy reason, with the policy's name and link. Null on an approval.
+             * The policy reason, with the policy's name and link. On an approval, null or what the balance is short of.
              */
             reason: string | null;
             /**
