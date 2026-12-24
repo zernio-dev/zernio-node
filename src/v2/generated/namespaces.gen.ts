@@ -442,6 +442,7 @@ export function createNamespaces(transport: Transport<OperationId>) {
       resendManagedBusinessEmailCode: (options: OperationInput<T.ResendManagedBusinessEmailCodeData>) => transport.send<T.ResendManagedBusinessEmailCodeResponse>('resendManagedBusinessEmailCode', options),
       changeManagedBusinessContactEmail: (options: OperationInput<T.ChangeManagedBusinessContactEmailData>) => transport.send<T.ChangeManagedBusinessContactEmailResponse>('changeManagedBusinessContactEmail', options),
       answerManagedBusinessInfoRequest: (options: OperationInput<T.AnswerManagedBusinessInfoRequestData>) => transport.send<T.AnswerManagedBusinessInfoRequestResponse>('answerManagedBusinessInfoRequest', options),
+      verifyManagedBusinessDns: (options: OperationInput<T.VerifyManagedBusinessDnsData>) => transport.send<T.VerifyManagedBusinessDnsResponse>('verifyManagedBusinessDns', options),
       lookupManagedAdsRegistry: (options: OperationInput<T.LookupManagedAdsRegistryData>) => transport.send<T.LookupManagedAdsRegistryResponse>('lookupManagedAdsRegistry', options),
       createManagedAdsDocumentUpload: (options: OperationInput<T.CreateManagedAdsDocumentUploadData>) => transport.send<T.CreateManagedAdsDocumentUploadResponse>('createManagedAdsDocumentUpload', options),
       askManagedAdsOwners: (options?: OperationInput<T.AskManagedAdsOwnersData>) => transport.send<T.AskManagedAdsOwnersResponse>('askManagedAdsOwners', options),

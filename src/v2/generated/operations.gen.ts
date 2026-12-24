@@ -259,6 +259,7 @@ export const operations = {
   resendManagedBusinessEmailCode: { method: 'POST', path: '/ads/managed-businesses/{enrollmentId}/resend-verification' },
   changeManagedBusinessContactEmail: { method: 'POST', path: '/ads/managed-businesses/{enrollmentId}/contact-email' },
   answerManagedBusinessInfoRequest: { method: 'POST', path: '/ads/managed-businesses/{enrollmentId}/info-answer' },
+  verifyManagedBusinessDns: { method: 'POST', path: '/ads/managed-businesses/{enrollmentId}/verify-dns' },
   lookupManagedAdsRegistry: { method: 'POST', path: '/ads/managed-registry-lookups' },
   createManagedAdsDocumentUpload: { method: 'POST', path: '/ads/managed-document-uploads' },
   askManagedAdsOwners: { method: 'POST', path: '/ads/managed-owner-requests' },

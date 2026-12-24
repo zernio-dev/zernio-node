@@ -20023,6 +20023,35 @@ export type ManagedAdsEnrollment = {
         documentCount?: number;
     } | null;
     /**
+     * Active or verified DNS TXT domain-ownership check for this application. Add the TXT record and trigger an immediate check with `POST /v2/ads/managed-businesses/{enrollmentId}/verify-dns`. Null when none is active.
+     */
+    dnsProof?: {
+        /**
+         * The business domain to add the TXT record to.
+         */
+        domain: string;
+        /**
+         * The exact DNS TXT record value to add.
+         */
+        token: string;
+        /**
+         * When the 72-hour verification window ends.
+         */
+        expiresAt: string;
+        /**
+         * When the TXT record was verified, or null while waiting.
+         */
+        verifiedAt: (string) | null;
+        /**
+         * When Zernio last checked DNS for this record, or null before the first check.
+         */
+        checkedAt: (string) | null;
+        /**
+         * True when the last DNS lookup hit a temporary resolver error instead of a missing record.
+         */
+        lookupFailed: boolean;
+    } | null;
+    /**
      * The Zernio fee on media spend the applicant accepted, in basis points. Current managed ad spend has no platform fee.
      */
     feeBps: number;

@@ -9526,7 +9526,7 @@ export type ManagedAdsApplicationNeedsInfoWebhook = {
          */
         reasonCode: 'application_under_review' | 'contact_email_verification_required' | 'review_question_pending' | 'application_needs_funding' | 'dns_proof_requested';
         /**
-         * answer_review_question: answer object.infoRequest with answerManagedBusinessInfoRequest; add_funds: add balance to continue; publish_dns_record: publish the DNS record requested to verify the business website. confirm_contact_email is a legacy value no longer emitted.
+         * answer_review_question: answer object.infoRequest with answerManagedBusinessInfoRequest; add_funds: add balance to continue. confirm_contact_email and publish_dns_record are legacy values no longer emitted.
          */
         needs: Array<'confirm_contact_email' | 'answer_review_question' | 'add_funds' | 'publish_dns_record'>;
         object: ManagedBusiness | {
@@ -10780,6 +10780,35 @@ export type ManagedBusiness = {
         documentCount?: number;
     } | null;
     /**
+     * Active or verified DNS domain-ownership proof for this application. Add the TXT record and trigger an immediate check with verifyManagedBusinessDns. Null when none is active.
+     */
+    dnsProof: {
+        /**
+         * The business domain to add the DNS TXT record to.
+         */
+        domain: string;
+        /**
+         * The exact DNS TXT record value to add.
+         */
+        token: string;
+        /**
+         * When the 72-hour DNS verification window ends (ISO 8601).
+         */
+        expiresAt: string;
+        /**
+         * When the TXT record was verified (ISO 8601), or null while waiting.
+         */
+        verifiedAt: string | null;
+        /**
+         * When Zernio last checked DNS for this record (ISO 8601), or null before the first check.
+         */
+        checkedAt: string | null;
+        /**
+         * True when the last DNS lookup hit a temporary resolver error instead of a missing record.
+         */
+        lookupFailed: boolean;
+    } | null;
+    /**
      * The Zernio fee on media spend, in basis points. Current managed ad spend has no platform fee.
      */
     feeBps: number;
@@ -10941,6 +10970,35 @@ export type ManagedBusinessCreateResponse = {
         documentCount?: number;
     } | null;
     /**
+     * Active or verified DNS domain-ownership proof for this application. Add the TXT record and trigger an immediate check with verifyManagedBusinessDns. Null when none is active.
+     */
+    dnsProof: {
+        /**
+         * The business domain to add the DNS TXT record to.
+         */
+        domain: string;
+        /**
+         * The exact DNS TXT record value to add.
+         */
+        token: string;
+        /**
+         * When the 72-hour DNS verification window ends (ISO 8601).
+         */
+        expiresAt: string;
+        /**
+         * When the TXT record was verified (ISO 8601), or null while waiting.
+         */
+        verifiedAt: string | null;
+        /**
+         * When Zernio last checked DNS for this record (ISO 8601), or null before the first check.
+         */
+        checkedAt: string | null;
+        /**
+         * True when the last DNS lookup hit a temporary resolver error instead of a missing record.
+         */
+        lookupFailed: boolean;
+    } | null;
+    /**
      * The Zernio fee on media spend, in basis points. Current managed ad spend has no platform fee.
      */
     feeBps: number;
@@ -11001,6 +11059,20 @@ export type DeprecatedEmailVerificationNoOp = {
      * Explains that email verification codes are no longer required and nothing was sent or verified.
      */
     message: string;
+};
+
+export type ManagedBusinessDnsVerifyResponse = {
+    business: {
+        status: 'pending' | 'approved' | 'rejected' | 'awaiting_email_verification' | 'withdrawn';
+    };
+    /**
+     * True when the DNS TXT record matched.
+     */
+    verified: boolean;
+    /**
+     * True when the DNS lookup hit a temporary resolver error instead of a missing record.
+     */
+    lookupFailed: boolean;
 };
 
 export type ManagedRegistryPrefill = {
@@ -11335,6 +11407,35 @@ export type ManagedAdsOnboarding = {
              * Number of files attached to your answer (omitted when none).
              */
             documentCount?: number;
+        } | null;
+        /**
+         * Active or verified DNS domain-ownership proof for this application. Add the TXT record and trigger an immediate check with verifyManagedBusinessDns. Null when none is active.
+         */
+        dnsProof: {
+            /**
+             * The business domain to add the DNS TXT record to.
+             */
+            domain: string;
+            /**
+             * The exact DNS TXT record value to add.
+             */
+            token: string;
+            /**
+             * When the 72-hour DNS verification window ends (ISO 8601).
+             */
+            expiresAt: string;
+            /**
+             * When the TXT record was verified (ISO 8601), or null while waiting.
+             */
+            verifiedAt: string | null;
+            /**
+             * When Zernio last checked DNS for this record (ISO 8601), or null before the first check.
+             */
+            checkedAt: string | null;
+            /**
+             * True when the last DNS lookup hit a temporary resolver error instead of a missing record.
+             */
+            lookupFailed: boolean;
         } | null;
         /**
          * The Zernio fee on media spend, in basis points. Current managed ad spend has no platform fee.
@@ -76316,6 +76417,100 @@ export type AnswerManagedBusinessInfoRequestResponses = {
 };
 
 export type AnswerManagedBusinessInfoRequestResponse = AnswerManagedBusinessInfoRequestResponses[keyof AnswerManagedBusinessInfoRequestResponses];
+
+export type VerifyManagedBusinessDnsData = {
+    body?: never;
+    path: {
+        /**
+         * The business's id, as the businesses list returns it.
+         */
+        enrollmentId: string;
+    };
+    query?: never;
+    url: '/ads/managed-businesses/{enrollmentId}/verify-dns';
+};
+
+export type VerifyManagedBusinessDnsErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `endpoint_not_found`, `platform_api_error`, `resource_not_found`, `user_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `invalid_resource_state`, `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type VerifyManagedBusinessDnsError = VerifyManagedBusinessDnsErrors[keyof VerifyManagedBusinessDnsErrors];
+
+export type VerifyManagedBusinessDnsResponses = {
+    /**
+     * Success
+     */
+    200: ManagedBusinessDnsVerifyResponse;
+};
+
+export type VerifyManagedBusinessDnsResponse = VerifyManagedBusinessDnsResponses[keyof VerifyManagedBusinessDnsResponses];
 
 export type LookupManagedAdsRegistryData = {
     body: {
