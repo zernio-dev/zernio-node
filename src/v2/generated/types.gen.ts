@@ -120337,6 +120337,31 @@ export type UpdateAdData = {
             authorizationCategory?: 'POLITICAL' | 'POLITICAL_WITH_DIGITALLY_CREATED_MEDIA';
         };
         rawTargeting?: unknown;
+        /**
+         * Changes the ad of a Google App campaign in place: its texts, images, videos and, on an engagement campaign, its app link. Each list sent replaces the one on the ad; what is left out is kept. The app, its store and the subtype cannot be changed. Not available on ad accounts by Zernio yet (400).
+         */
+        appCampaign?: {
+            /**
+             * The full new list: 2 to 5 distinct headlines of up to 30 characters.
+             */
+            headlines?: Array<string>;
+            /**
+             * The full new list: 1 to 5 distinct descriptions of up to 90 characters.
+             */
+            descriptions?: Array<string>;
+            /**
+             * The full new list: up to 20 public JPG or PNG image URLs of at most 5 MB each, in landscape (1.91:1), square (1:1) or portrait (4:5). An empty list takes every image off the ad.
+             */
+            imageUrls?: Array<string>;
+            /**
+             * The full new list: up to 20 YouTube video ids (11 characters each). An empty list takes every video off the ad.
+             */
+            youtubeVideoIds?: Array<string>;
+            /**
+             * Engagement campaigns only: the deep link the ad opens inside the app, such as `exampleapp://cart` or `https://example.com/cart`.
+             */
+            appUrl?: string;
+        };
     };
     headers?: {
         /**
@@ -120725,6 +120750,31 @@ export type ValidateAdUpdateData = {
             authorizationCategory?: 'POLITICAL' | 'POLITICAL_WITH_DIGITALLY_CREATED_MEDIA';
         };
         rawTargeting?: unknown;
+        /**
+         * Changes the ad of a Google App campaign in place: its texts, images, videos and, on an engagement campaign, its app link. Each list sent replaces the one on the ad; what is left out is kept. The app, its store and the subtype cannot be changed. Not available on ad accounts by Zernio yet (400).
+         */
+        appCampaign?: {
+            /**
+             * The full new list: 2 to 5 distinct headlines of up to 30 characters.
+             */
+            headlines?: Array<string>;
+            /**
+             * The full new list: 1 to 5 distinct descriptions of up to 90 characters.
+             */
+            descriptions?: Array<string>;
+            /**
+             * The full new list: up to 20 public JPG or PNG image URLs of at most 5 MB each, in landscape (1.91:1), square (1:1) or portrait (4:5). An empty list takes every image off the ad.
+             */
+            imageUrls?: Array<string>;
+            /**
+             * The full new list: up to 20 YouTube video ids (11 characters each). An empty list takes every video off the ad.
+             */
+            youtubeVideoIds?: Array<string>;
+            /**
+             * Engagement campaigns only: the deep link the ad opens inside the app, such as `exampleapp://cart` or `https://example.com/cart`.
+             */
+            appUrl?: string;
+        };
     };
     path: {
         /**
