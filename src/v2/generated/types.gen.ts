@@ -79288,7 +79288,7 @@ export type SearchAdLibraryData = {
          */
         cursor?: string;
         accountId?: string;
-        platform?: 'meta' | 'linkedin';
+        platform?: 'meta' | 'linkedin' | 'apple';
         q?: string;
         pageIds?: string;
         advertiser?: string;
@@ -79303,6 +79303,18 @@ export type SearchAdLibraryData = {
         searchType?: 'KEYWORD_UNORDERED' | 'KEYWORD_EXACT_PHRASE';
         fields?: string;
         includeMedia?: boolean;
+        /**
+         * Apple only: the App Store id of the app whose ads to list.
+         */
+        appId?: string;
+        /**
+         * Apple only: the App Store id of the developer whose ads to list.
+         */
+        developerId?: string;
+        /**
+         * Apple only: how far back to look. Defaults to last_90_days.
+         */
+        period?: 'last_90_days' | 'last_180_days' | 'last_year';
     };
     url: '/ad-library';
 };
@@ -79335,7 +79347,7 @@ export type SearchAdLibraryErrors = {
     /**
      * Not found: the resource does not exist, or the caller cannot see it.
      *
-     * Error codes: `account_not_found`, `platform_api_error`, `user_not_found`.
+     * Error codes: `account_not_found`, `platform_api_error`, `resource_not_found`, `user_not_found`.
      */
     404: _Error;
     /**
@@ -79405,10 +79417,10 @@ export type SearchAdLibraryResponses = {
             nextCursor: string | null;
             hasMore: boolean;
         };
-        platform: 'meta' | 'linkedin';
+        platform: 'meta' | 'linkedin' | 'apple';
         meta: {
             /**
-             * LinkedIn: how many ads match the search. Null on Meta, which does not count them.
+             * LinkedIn and Apple: how many ads match the search. Null on Meta, which does not count them.
              */
             total: number | null;
         };
