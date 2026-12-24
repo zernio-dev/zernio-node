@@ -87966,7 +87966,7 @@ export type CancelManagedAdAccountPageShareData = {
         managedAdAccountId: string;
     };
     query?: never;
-    url: '/ads/managed-accounts/{managedAdAccountId}/page';
+    url: '/ads/managed-ad-accounts/{managedAdAccountId}/page';
 };
 
 export type CancelManagedAdAccountPageShareErrors = {
@@ -88106,7 +88106,7 @@ export type GetManagedAdAccountPageData = {
         managedAdAccountId: string;
     };
     query?: never;
-    url: '/ads/managed-accounts/{managedAdAccountId}/page';
+    url: '/ads/managed-ad-accounts/{managedAdAccountId}/page';
 };
 
 export type GetManagedAdAccountPageErrors = {
@@ -88206,7 +88206,7 @@ export type StartManagedAdAccountPageShareData = {
         managedAdAccountId: string;
     };
     query?: never;
-    url: '/ads/managed-accounts/{managedAdAccountId}/page';
+    url: '/ads/managed-ad-accounts/{managedAdAccountId}/page';
 };
 
 export type StartManagedAdAccountPageShareErrors = {
@@ -88306,7 +88306,7 @@ export type GetManagedAdAccountMerchantCenterData = {
         managedAdAccountId: string;
     };
     query?: never;
-    url: '/ads/managed-accounts/{managedAdAccountId}/merchant-center';
+    url: '/ads/managed-ad-accounts/{managedAdAccountId}/merchant-center';
 };
 
 export type GetManagedAdAccountMerchantCenterErrors = {
@@ -88418,7 +88418,7 @@ export type StartManagedAdAccountMerchantCenterData = {
         managedAdAccountId: string;
     };
     query?: never;
-    url: '/ads/managed-accounts/{managedAdAccountId}/merchant-center';
+    url: '/ads/managed-ad-accounts/{managedAdAccountId}/merchant-center';
 };
 
 export type StartManagedAdAccountMerchantCenterErrors = {
@@ -88856,7 +88856,7 @@ export type CreateManagedAdAccountPageCheckData = {
         managedAdAccountId: string;
     };
     query?: never;
-    url: '/ads/managed-accounts/{managedAdAccountId}/page/checks';
+    url: '/ads/managed-ad-accounts/{managedAdAccountId}/page/checks';
 };
 
 export type CreateManagedAdAccountPageCheckErrors = {
@@ -88950,7 +88950,7 @@ export type RefreshManagedAdAccountPageInstagramData = {
         managedAdAccountId: string;
     };
     query?: never;
-    url: '/ads/managed-accounts/{managedAdAccountId}/page/instagram-refreshes';
+    url: '/ads/managed-ad-accounts/{managedAdAccountId}/page/instagram-refreshes';
 };
 
 export type RefreshManagedAdAccountPageInstagramErrors = {
@@ -89096,7 +89096,7 @@ export type CreateManagedAdAccountPagePortfolioData = {
         managedAdAccountId: string;
     };
     query?: never;
-    url: '/ads/managed-accounts/{managedAdAccountId}/page/portfolios';
+    url: '/ads/managed-ad-accounts/{managedAdAccountId}/page/portfolios';
 };
 
 export type CreateManagedAdAccountPagePortfolioErrors = {
@@ -89196,7 +89196,7 @@ export type CreateManagedAdAccountMerchantCenterCheckData = {
         managedAdAccountId: string;
     };
     query?: never;
-    url: '/ads/managed-accounts/{managedAdAccountId}/merchant-center/checks';
+    url: '/ads/managed-ad-accounts/{managedAdAccountId}/merchant-center/checks';
 };
 
 export type CreateManagedAdAccountMerchantCenterCheckErrors = {
@@ -89311,7 +89311,7 @@ export type CreateManagedAdAccountConversionLinkData = {
         managedAdAccountId: string;
     };
     query?: never;
-    url: '/ads/managed-accounts/{managedAdAccountId}/conversion-links';
+    url: '/ads/managed-ad-accounts/{managedAdAccountId}/conversion-links';
 };
 
 export type CreateManagedAdAccountConversionLinkErrors = {
@@ -89397,6 +89397,1136 @@ export type CreateManagedAdAccountConversionLinkResponses = {
 };
 
 export type CreateManagedAdAccountConversionLinkResponse = CreateManagedAdAccountConversionLinkResponses[keyof CreateManagedAdAccountConversionLinkResponses];
+
+export type CancelManagedAccountPageShareData = {
+    body?: never;
+    path: {
+        /**
+         * The ad account by Zernio's id.
+         */
+        managedAdAccountId: string;
+    };
+    query?: never;
+    url: '/ads/managed-accounts/{managedAdAccountId}/page';
+};
+
+export type CancelManagedAccountPageShareErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_resource_state`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `missing_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `ads_connection_read_only`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `endpoint_not_found`, `invalid_resource_state`, `platform_api_error`, `resource_not_found`, `user_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `invalid_resource_state`, `linked_account_required`, `missing_required_field`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `linked_account_required`, `platform_api_error`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `feature_not_available`, `invalid_resource_state`, `platform_api_error`, `platform_disabled`, `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type CancelManagedAccountPageShareError = CancelManagedAccountPageShareErrors[keyof CancelManagedAccountPageShareErrors];
+
+export type CancelManagedAccountPageShareResponses = {
+    /**
+     * Success
+     */
+    200: {
+        /**
+         * approved once ads can run as the Page; pending with the step left in nextAction; none until a Page is shared.
+         */
+        status: 'none' | 'pending' | 'approved' | 'failed';
+        pageId: string | null;
+        /**
+         * The Instagram account linked to the Page, when there is one.
+         */
+        instagramAccountId: string | null;
+        /**
+         * What a pending share waits for. Null otherwise.
+         */
+        waitingFor: ('facebook_permission' | 'business_settings_approval' | 'page_portfolio') | null;
+        /**
+         * The one step left for a pending share: reconnect_facebook (reconnect the Facebook account accountId), approve_in_business_settings or add_page_to_business_portfolio (open url), or create_business_portfolio (with the customer's consent, the sentence in consent, or in Meta at fallbackUrl). connect and request name the v1 operations that do it.
+         */
+        nextAction: ({
+            type: 'reconnect_facebook';
+            accountId: string;
+            connect: string;
+        } | {
+            type: 'approve_in_business_settings';
+            url: string;
+        } | {
+            type: 'add_page_to_business_portfolio';
+            url: string;
+        } | {
+            type: 'create_business_portfolio';
+            request: string;
+            consent: string;
+            fallbackUrl: string;
+        }) | null;
+        failureReason: string | null;
+        approvedAt: string | null;
+        checkedAt: string | null;
+        /**
+         * Zernio chose the Page (the only one connected, or the one the account posts as most) rather than you naming it.
+         */
+        pickedAutomatically: boolean;
+    };
+};
+
+export type CancelManagedAccountPageShareResponse = CancelManagedAccountPageShareResponses[keyof CancelManagedAccountPageShareResponses];
+
+export type GetManagedAccountPageData = {
+    body?: never;
+    path: {
+        /**
+         * The ad account by Zernio's id.
+         */
+        managedAdAccountId: string;
+    };
+    query?: never;
+    url: '/ads/managed-accounts/{managedAdAccountId}/page';
+};
+
+export type GetManagedAccountPageErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `missing_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `ads_connection_read_only`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `endpoint_not_found`, `invalid_resource_state`, `platform_api_error`, `resource_not_found`, `user_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `feature_not_available`, `invalid_resource_state`, `platform_api_error`, `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type GetManagedAccountPageError = GetManagedAccountPageErrors[keyof GetManagedAccountPageErrors];
+
+export type GetManagedAccountPageResponses = {
+    /**
+     * Success
+     */
+    200: ManagedAdAccountPage;
+};
+
+export type GetManagedAccountPageResponse = GetManagedAccountPageResponses[keyof GetManagedAccountPageResponses];
+
+export type StartManagedAccountPageShareData = {
+    body: {
+        /**
+         * The numeric id of the Facebook Page to share. When connected on the profile, Zernio shares it automatically; otherwise Zernio sends a direct partner access request to the Page (no prior Facebook OAuth required). Omit to use the profile's only connected Page.
+         */
+        pageId?: string;
+        /**
+         * Send a direct Meta Business partner access request instead of using a connected Facebook OAuth token. Useful for white-label onboarding or when the connected Facebook account lacks business_management.
+         */
+        direct?: boolean;
+    };
+    headers: {
+        'idempotency-key': string;
+    };
+    path: {
+        /**
+         * The ad account by Zernio's id.
+         */
+        managedAdAccountId: string;
+    };
+    query?: never;
+    url: '/ads/managed-accounts/{managedAdAccountId}/page';
+};
+
+export type StartManagedAccountPageShareErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `invalid_resource_state`, `linked_account_required`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `missing_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `ads_connection_read_only`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `endpoint_not_found`, `invalid_resource_state`, `platform_api_error`, `resource_not_found`, `user_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `idempotency_conflict`, `invalid_resource_state`, `linked_account_required`, `missing_required_field`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `idempotency_key_reused`, `invalid_resource_state`, `linked_account_required`, `missing_required_field`, `platform_api_error`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `feature_not_available`, `invalid_resource_state`, `platform_api_error`, `platform_disabled`, `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type StartManagedAccountPageShareError = StartManagedAccountPageShareErrors[keyof StartManagedAccountPageShareErrors];
+
+export type StartManagedAccountPageShareResponses = {
+    /**
+     * Success
+     */
+    200: ManagedAdAccountPageConnection;
+};
+
+export type StartManagedAccountPageShareResponse = StartManagedAccountPageShareResponses[keyof StartManagedAccountPageShareResponses];
+
+export type GetManagedAccountMerchantCenterData = {
+    body?: never;
+    path: {
+        /**
+         * The ad account by Zernio's id.
+         */
+        managedAdAccountId: string;
+    };
+    query?: never;
+    url: '/ads/managed-accounts/{managedAdAccountId}/merchant-center';
+};
+
+export type GetManagedAccountMerchantCenterErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `missing_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `endpoint_not_found`, `invalid_resource_state`, `platform_api_error`, `resource_not_found`, `user_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `invalid_resource_state`, `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type GetManagedAccountMerchantCenterError = GetManagedAccountMerchantCenterErrors[keyof GetManagedAccountMerchantCenterErrors];
+
+export type GetManagedAccountMerchantCenterResponses = {
+    /**
+     * Success
+     */
+    200: ManagedMerchantCenter;
+};
+
+export type GetManagedAccountMerchantCenterResponse = GetManagedAccountMerchantCenterResponses[keyof GetManagedAccountMerchantCenterResponses];
+
+export type StartManagedAccountMerchantCenterData = {
+    body: {
+        /**
+         * The store's website, which the meta tag or DNS record proves is yours.
+         */
+        websiteUrl: string;
+        /**
+         * A Shopify or WooCommerce store connected in the ad account's workspace; Zernio serves its feed.
+         */
+        storeAccountId?: string;
+        /**
+         * A product feed URL, instead of storeAccountId.
+         */
+        feedUrl?: string;
+        /**
+         * The feed's language. Google disapproves products whose language does not match the feed.
+         */
+        contentLanguage?: string;
+        /**
+         * Where the products sell. The first one is the feed label.
+         */
+        targetCountries: Array<string>;
+    };
+    headers: {
+        'idempotency-key': string;
+    };
+    path: {
+        /**
+         * The ad account by Zernio's id.
+         */
+        managedAdAccountId: string;
+    };
+    query?: never;
+    url: '/ads/managed-accounts/{managedAdAccountId}/merchant-center';
+};
+
+export type StartManagedAccountMerchantCenterErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `missing_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `endpoint_not_found`, `invalid_resource_state`, `platform_api_error`, `resource_not_found`, `user_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `idempotency_key_reused`, `platform_api_error`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `invalid_resource_state`, `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type StartManagedAccountMerchantCenterError = StartManagedAccountMerchantCenterErrors[keyof StartManagedAccountMerchantCenterErrors];
+
+export type StartManagedAccountMerchantCenterResponses = {
+    /**
+     * Success
+     */
+    200: {
+        /**
+         * Null until a Merchant Center is opened for the account.
+         */
+        merchantCenter: {
+            merchantId: string;
+            websiteUrl: string;
+            /**
+             * verify_website until Google sees the meta tag or DNS record; linking while the product feed and the ad account link finish; ready after.
+             */
+            status: 'verify_website' | 'linking' | 'ready';
+            /**
+             * The meta tag to put on the homepage, or the DNS TXT record, that proves the website is yours.
+             */
+            verification: {
+                metaTag: string | null;
+                dnsTxt: string | null;
+            };
+            feedUrl: string;
+            lastError: string | null;
+            /**
+             * Set when the connected store can carry the tag itself: opening enableUrl replaces the copy-paste step. Null when no store can or the store did not take the tag, absent when the Merchant Center was already started.
+             */
+            oneClick?: {
+                enableUrl: string;
+            } | null;
+        } | null;
+    };
+};
+
+export type StartManagedAccountMerchantCenterResponse = StartManagedAccountMerchantCenterResponses[keyof StartManagedAccountMerchantCenterResponses];
+
+export type CreateManagedAccountPageCheckData = {
+    body?: never;
+    path: {
+        /**
+         * The ad account by Zernio's id.
+         */
+        managedAdAccountId: string;
+    };
+    query?: never;
+    url: '/ads/managed-accounts/{managedAdAccountId}/page/checks';
+};
+
+export type CreateManagedAccountPageCheckErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `missing_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `ads_connection_read_only`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `endpoint_not_found`, `invalid_resource_state`, `platform_api_error`, `resource_not_found`, `user_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `feature_not_available`, `invalid_resource_state`, `platform_api_error`, `platform_disabled`, `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type CreateManagedAccountPageCheckError = CreateManagedAccountPageCheckErrors[keyof CreateManagedAccountPageCheckErrors];
+
+export type CreateManagedAccountPageCheckResponses = {
+    /**
+     * Success
+     */
+    200: ManagedAdAccountPageConnection;
+};
+
+export type CreateManagedAccountPageCheckResponse = CreateManagedAccountPageCheckResponses[keyof CreateManagedAccountPageCheckResponses];
+
+export type RefreshManagedAccountPageInstagramData = {
+    body?: never;
+    path: {
+        /**
+         * The ad account by Zernio's id.
+         */
+        managedAdAccountId: string;
+    };
+    query?: never;
+    url: '/ads/managed-accounts/{managedAdAccountId}/page/instagram-refreshes';
+};
+
+export type RefreshManagedAccountPageInstagramErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `missing_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `ads_connection_read_only`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `endpoint_not_found`, `invalid_resource_state`, `platform_api_error`, `resource_not_found`, `user_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `feature_not_available`, `invalid_resource_state`, `platform_api_error`, `platform_disabled`, `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type RefreshManagedAccountPageInstagramError = RefreshManagedAccountPageInstagramErrors[keyof RefreshManagedAccountPageInstagramErrors];
+
+export type RefreshManagedAccountPageInstagramResponses = {
+    /**
+     * Success
+     */
+    200: {
+        /**
+         * approved once ads can run as the Page; pending with the step left in nextAction; none until a Page is shared.
+         */
+        status: 'none' | 'pending' | 'approved' | 'failed';
+        pageId: string | null;
+        /**
+         * The Instagram account linked to the Page, when there is one.
+         */
+        instagramAccountId: string | null;
+        /**
+         * What a pending share waits for. Null otherwise.
+         */
+        waitingFor: ('facebook_permission' | 'business_settings_approval' | 'page_portfolio') | null;
+        /**
+         * The one step left for a pending share: reconnect_facebook (reconnect the Facebook account accountId), approve_in_business_settings or add_page_to_business_portfolio (open url), or create_business_portfolio (with the customer's consent, the sentence in consent, or in Meta at fallbackUrl). connect and request name the v1 operations that do it.
+         */
+        nextAction: ({
+            type: 'reconnect_facebook';
+            accountId: string;
+            connect: string;
+        } | {
+            type: 'approve_in_business_settings';
+            url: string;
+        } | {
+            type: 'add_page_to_business_portfolio';
+            url: string;
+        } | {
+            type: 'create_business_portfolio';
+            request: string;
+            consent: string;
+            fallbackUrl: string;
+        }) | null;
+        failureReason: string | null;
+        approvedAt: string | null;
+        checkedAt: string | null;
+        /**
+         * Zernio chose the Page (the only one connected, or the one the account posts as most) rather than you naming it.
+         */
+        pickedAutomatically: boolean;
+    };
+};
+
+export type RefreshManagedAccountPageInstagramResponse = RefreshManagedAccountPageInstagramResponses[keyof RefreshManagedAccountPageInstagramResponses];
+
+export type CreateManagedAccountPagePortfolioData = {
+    body: {
+        /**
+         * Meta keeps the portfolio permanently, so the customer's consent is required.
+         */
+        consent: true;
+        /**
+         * The portfolio's name. Defaults to the Page's name.
+         */
+        name?: string;
+    };
+    headers: {
+        'idempotency-key': string;
+    };
+    path: {
+        /**
+         * The ad account by Zernio's id.
+         */
+        managedAdAccountId: string;
+    };
+    query?: never;
+    url: '/ads/managed-accounts/{managedAdAccountId}/page/portfolios';
+};
+
+export type CreateManagedAccountPagePortfolioErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `missing_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `ads_connection_read_only`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `reconnect_required`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `endpoint_not_found`, `invalid_resource_state`, `platform_api_error`, `resource_not_found`, `user_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `idempotency_key_reused`, `platform_api_error`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `feature_not_available`, `invalid_resource_state`, `platform_api_error`, `platform_disabled`, `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type CreateManagedAccountPagePortfolioError = CreateManagedAccountPagePortfolioErrors[keyof CreateManagedAccountPagePortfolioErrors];
+
+export type CreateManagedAccountPagePortfolioResponses = {
+    /**
+     * Success
+     */
+    200: ManagedAdAccountPageConnection;
+};
+
+export type CreateManagedAccountPagePortfolioResponse = CreateManagedAccountPagePortfolioResponses[keyof CreateManagedAccountPagePortfolioResponses];
+
+export type CreateManagedAccountMerchantCenterCheckData = {
+    body?: never;
+    path: {
+        /**
+         * The ad account by Zernio's id.
+         */
+        managedAdAccountId: string;
+    };
+    query?: never;
+    url: '/ads/managed-accounts/{managedAdAccountId}/merchant-center/checks';
+};
+
+export type CreateManagedAccountMerchantCenterCheckErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `missing_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `endpoint_not_found`, `invalid_resource_state`, `platform_api_error`, `resource_not_found`, `user_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `invalid_resource_state`, `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type CreateManagedAccountMerchantCenterCheckError = CreateManagedAccountMerchantCenterCheckErrors[keyof CreateManagedAccountMerchantCenterCheckErrors];
+
+export type CreateManagedAccountMerchantCenterCheckResponses = {
+    /**
+     * Success
+     */
+    200: {
+        /**
+         * Null until a Merchant Center is opened for the account.
+         */
+        merchantCenter: {
+            merchantId: string;
+            websiteUrl: string;
+            /**
+             * verify_website until Google sees the meta tag or DNS record; linking while the product feed and the ad account link finish; ready after.
+             */
+            status: 'verify_website' | 'linking' | 'ready';
+            /**
+             * The meta tag to put on the homepage, or the DNS TXT record, that proves the website is yours.
+             */
+            verification: {
+                metaTag: string | null;
+                dnsTxt: string | null;
+            };
+            feedUrl: string;
+            lastError: string | null;
+        } | null;
+    };
+};
+
+export type CreateManagedAccountMerchantCenterCheckResponse = CreateManagedAccountMerchantCenterCheckResponses[keyof CreateManagedAccountMerchantCenterCheckResponses];
+
+export type CreateManagedAccountConversionLinkData = {
+    body?: never;
+    path: {
+        /**
+         * The ad account by Zernio's id.
+         */
+        managedAdAccountId: string;
+    };
+    query?: never;
+    url: '/ads/managed-accounts/{managedAdAccountId}/conversion-links';
+};
+
+export type CreateManagedAccountConversionLinkErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `missing_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `endpoint_not_found`, `invalid_resource_state`, `platform_api_error`, `resource_not_found`, `user_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `invalid_resource_state`, `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type CreateManagedAccountConversionLinkError = CreateManagedAccountConversionLinkErrors[keyof CreateManagedAccountConversionLinkErrors];
+
+export type CreateManagedAccountConversionLinkResponses = {
+    /**
+     * Success
+     */
+    200: {
+        conversions: ManagedAdAccountConversions;
+    };
+};
+
+export type CreateManagedAccountConversionLinkResponse = CreateManagedAccountConversionLinkResponses[keyof CreateManagedAccountConversionLinkResponses];
 
 export type PauseManagedAdAccountData = {
     body?: never;
