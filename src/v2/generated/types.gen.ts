@@ -7095,9 +7095,13 @@ export type AdAccountAdRequest = {
      */
     authorizationCategory?: 'POLITICAL' | 'POLITICAL_WITH_DIGITALLY_CREATED_MEDIA';
     /**
-     * A Google App campaign that gets installs of one app, with campaignType `app`: the app, and the texts, images and videos Google builds its ads from. The ads link to the store listing, so the request takes no linkUrl.
+     * A Google App campaign that gets installs or pre-registrations of one app, with campaignType `app`: the app, and the texts, images and videos Google builds its ads from. The ads link to the store listing, so the request takes no linkUrl.
      */
     appCampaign?: {
+        /**
+         * What the campaign gets. `installs` (the default): installs of a published app. `pre_registration`: pre-registrations of an app that is open for pre-registration on Google Play and not released yet, which needs `appStore: google_play` and a target cost per pre-registration (`bidStrategy: COST_CAP` with `bidAmount`). It cannot be changed after the campaign is created.
+         */
+        subtype?: 'installs' | 'pre_registration';
         /**
          * The app as its store names it: the package name on Google Play (`com.example.app`), the numeric id on the App Store (`1234567890`). It cannot be changed after the campaign is created.
          */
