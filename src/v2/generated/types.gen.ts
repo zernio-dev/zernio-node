@@ -174402,6 +174402,9 @@ export type SendMessageData = {
         };
         contacts?: Array<{}>;
         messagingType?: string;
+        /**
+         * Facebook and Instagram. To reply after the 24h window, send HUMAN_AGENT with messagingType MESSAGE_TAG: it works up to 7 days after the person's last message, for replies typed by a person only (Meta does not allow it on automated messages). Meta retired the other tags, so they fail.
+         */
         messageTag?: string;
         /**
          * Platform message id to quote-reply to (message.platformMessageId): the wamid on WhatsApp, the message id on Telegram, the mid on Facebook Messenger. On Slack it threads the reply (thread_ts) instead of quoting. Instagram has no send-side quote replies: the message is sent without a quote and warnings carries ignored_field for replyTo.
