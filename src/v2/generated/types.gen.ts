@@ -1927,6 +1927,10 @@ export type _Error = {
                 } | undefined;
             }>;
             /**
+             * On a native Google Ads mutate that Google refused: Google's own error object, unchanged. details[0] holds its requestId and errors, each with errorCode, message and location.fieldPathElements, where mutate_operations names the operation by index. Absent when Zernio refused the request.
+             */
+            googleError?: {};
+            /**
              * On audience_in_use: how many uses the list has, also past the 100 in uses.
              */
             useCount?: number;
@@ -1956,7 +1960,7 @@ export type _Error = {
                     id: string;
                     name: string;
                 } | undefined;
-            }> | undefined;
+            }> | {} | undefined;
         } | {
             accountId?: string;
             platform?: string;
@@ -7095,13 +7099,13 @@ export type AdAccountAdRequest = {
      */
     authorizationCategory?: 'POLITICAL' | 'POLITICAL_WITH_DIGITALLY_CREATED_MEDIA';
     /**
-     * A Google App campaign that gets installs or pre-registrations of one app, with campaignType `app`: the app, and the texts, images and videos Google builds its ads from. The ads link to the store listing, so the request takes no linkUrl.
+     * A Google App campaign that gets installs, pre-registrations or in-app actions of one app, with campaignType `app`: the app, and the texts, images and videos Google builds its ads from. The ads link to the store listing, so the request takes no linkUrl.
      */
     appCampaign?: {
         /**
-         * What the campaign gets. `installs` (the default): installs of a published app. `pre_registration`: pre-registrations of an app that is open for pre-registration on Google Play and not released yet, which needs `appStore: google_play` and a target cost per pre-registration (`bidStrategy: COST_CAP` with `bidAmount`). It cannot be changed after the campaign is created.
+         * What the campaign gets. `installs` (the default): installs of a published app. `pre_registration`: pre-registrations of an app that is open for pre-registration on Google Play and not released yet, which needs `appStore: google_play` and a target cost per pre-registration (`bidStrategy: COST_CAP` with `bidAmount`). `engagement`: actions from people who already have the app, which needs `appUrl`, `conversionActionIds`, `userListIds` and a target cost per action. It cannot be changed after the campaign is created.
          */
-        subtype?: 'installs' | 'pre_registration';
+        subtype?: 'installs' | 'pre_registration' | 'engagement';
         /**
          * The app as its store names it: the package name on Google Play (`com.example.app`), the numeric id on the App Store (`1234567890`). It cannot be changed after the campaign is created.
          */
@@ -7126,6 +7130,18 @@ export type AdAccountAdRequest = {
          * Up to 20 YouTube video ids (11 characters each).
          */
         youtubeVideoIds?: Array<string>;
+        /**
+         * Required by `engagement`, and refused by the other subtypes: the deep link the ad opens inside the app, such as `exampleapp://cart` or `https://example.com/cart`.
+         */
+        appUrl?: string;
+        /**
+         * Required by `engagement`, and refused by the other subtypes: the Google ids of the in-app conversion actions to optimize for, such as a purchase. A first open or an install is not one of them.
+         */
+        conversionActionIds?: Array<string>;
+        /**
+         * Required by `engagement`, and refused by the other subtypes: the Google ids of the user lists of people who have the app. Google only takes lists built from the data of the app.
+         */
+        userListIds?: Array<string>;
     };
     /**
      * A Google Standard Shopping campaign, with campaignType `shopping`: Google builds the ads from the products in the Merchant Center, so the request takes no text, link or image. Not available on ad accounts by Zernio.
