@@ -3406,6 +3406,14 @@ export type ConnectionOptionMetadata = {
      */
     storeCode?: string;
     /**
+     * The Google Maps place id of a Google Business location. Left out when the location is not on Google Maps.
+     */
+    placeId?: string;
+    /**
+     * Google Business: whether Google lets this listing control the business on Google (Voice of Merchant). False on a listing that is unverified, under review, suspended or a duplicate of another one.
+     */
+    isVerified?: boolean;
+    /**
      * The website of a Google Business location or a LinkedIn organization.
      */
     websiteUrl?: string;
@@ -5544,6 +5552,26 @@ export type DestinationLocation = {
     category: string | null;
     websiteUrl: string | null;
     storeCode: string | null;
+    /**
+     * The Google Maps place id. Null when the location is not on Google Maps.
+     */
+    placeId: string | null;
+    /**
+     * Whether Google lets this listing control the business on Google (Voice of Merchant). False on a listing that is unverified, under review, suspended or a duplicate of another one. Null when Google did not say.
+     */
+    isVerified: boolean | null;
+    /**
+     * With include=rating: the average star rating, 1 to 5. Null when the location has no reviews, is not verified, or the read failed.
+     */
+    averageRating?: number | null;
+    /**
+     * With include=rating: how many reviews the location has. Null when it is not verified or the read failed.
+     */
+    totalReviewCount?: number | null;
+    /**
+     * With include=businessAuthority: whether Google gives this listing ownership of the business, so no other listing can replace it on Maps. Null when the read failed.
+     */
+    hasBusinessAuthority?: boolean | null;
 };
 
 /**
@@ -63014,7 +63042,7 @@ export type ListAccountDestinationsData = {
          */
         id?: string;
         /**
-         * Reddit, with id: rules, flairs, or both.
+         * Reddit, with id: rules, flairs, or both. Google Business: rating, businessAuthority, or both, read from Google location by location, with limit at most 50.
          */
         include?: string;
     };
