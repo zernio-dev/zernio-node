@@ -3274,7 +3274,7 @@ export type Connection = {
      */
     options: Array<ConnectionOption> | null;
     /**
-     * Why a failed connection failed. A connection awaiting_selection carries `options_truncated` when a Facebook, Instagram, Google Business, Pinterest, Google Analytics or Slack listing stopped at the Zernio cap while the platform had more: `options` holds the first ones, and the connection can still be completed (the error is informational). A connected one can carry an error too: after a selection, `some_options_failed` names the options that were refused. After an ads login through a sign-in page (`authUrl`), `some_options_failed` names the ad accounts that could not get their own account, or the error names a step that failed after the account was saved. `some_options_failed` also names the ad accounts refused when an ads connection is used again without a login.
+     * Why a failed connection failed. Microsoft Teams fails with `admin_consent_required` when an administrator of the organization must approve Zernio first: send them `adminConsentUrl`, then open a new connection. A connection awaiting_selection carries `options_truncated` when a Facebook, Instagram, Google Business, Pinterest, Google Analytics or Slack listing stopped at the Zernio cap while the platform had more: `options` holds the first ones, and the connection can still be completed (the error is informational). A connected one can carry an error too: after a selection, `some_options_failed` names the options that were refused. After an ads login through a sign-in page (`authUrl`), `some_options_failed` names the ad accounts that could not get their own account, or the error names a step that failed after the account was saved. `some_options_failed` also names the ad accounts refused when an ads connection is used again without a login.
      */
     error: {
         code: string;
@@ -3301,6 +3301,10 @@ export type Connection = {
      * The platform login to send the user to. Only in the answer that opens an OAuth connection.
      */
     authUrl?: string;
+    /**
+     * Microsoft Teams only, and only in the answer that opens the connection. A link for an administrator of the user's Microsoft organization to approve Zernio for it, valid for 30 days whatever happens to this connection. The administrator lands on `redirectUrl` with `adminConsent=granted`, or `adminConsent=denied` when the approval was not given; without `redirectUrl`, or when it opens an app (`myapp://...`), they land on a Zernio page. Treat `adminConsent` as a hint, not as proof: the approval is confirmed when a new connection opened after it succeeds.
+     */
+    adminConsentUrl?: string;
     /**
      * Telegram without chatId: how the user connects a chat. Only in the answer that opens the connection. Opening it again while the code is unused and live answers the same connection and code.
      */
@@ -54694,7 +54698,7 @@ export type CreateConnectionData = {
         apiKey: string;
         name?: string;
     } | {
-        platform: 'tiktok' | 'youtube' | 'twitter' | 'threads' | 'reddit' | 'linkedin' | 'snapchat' | 'pinterest' | 'googlechat';
+        platform: 'tiktok' | 'youtube' | 'twitter' | 'threads' | 'reddit' | 'linkedin' | 'snapchat' | 'pinterest' | 'googlechat' | 'teams';
         /**
          * The profile the account connects to. Leave it out when your key reaches exactly one profile, profiles past the plan limit included: that one is used. With several, it is required: list them with GET /v2/profiles?includeOverLimit=true.
          */
@@ -171635,7 +171639,7 @@ export type ListConversationsData = {
         cursor?: string;
         profileId?: string;
         accountId?: string;
-        platform?: 'facebook' | 'instagram' | 'twitter' | 'bluesky' | 'reddit' | 'telegram' | 'whatsapp' | 'sms' | 'rcs' | 'slack' | 'tiktok' | 'imessage' | 'line' | 'wechat' | 'googlechat' | 'google' | 'microsoft' | 'imap';
+        platform?: 'facebook' | 'instagram' | 'twitter' | 'bluesky' | 'reddit' | 'telegram' | 'whatsapp' | 'sms' | 'rcs' | 'slack' | 'tiktok' | 'imessage' | 'line' | 'wechat' | 'googlechat' | 'google' | 'microsoft' | 'imap' | 'teams';
         status?: 'active' | 'archived';
         /**
          * requests: Facebook Page message requests, read live, one page and no cursor. An Instagram accountId answers 400 platform_limitation.
@@ -171789,7 +171793,7 @@ export type SearchConversationsData = {
         /**
          * Searches only the accounts of this platform.
          */
-        platform?: 'facebook' | 'instagram' | 'twitter' | 'reddit' | 'telegram' | 'whatsapp' | 'sms' | 'rcs' | 'slack' | 'tiktok' | 'imessage' | 'line' | 'wechat' | 'googlechat' | 'google' | 'microsoft' | 'imap';
+        platform?: 'facebook' | 'instagram' | 'twitter' | 'reddit' | 'telegram' | 'whatsapp' | 'sms' | 'rcs' | 'slack' | 'tiktok' | 'imessage' | 'line' | 'wechat' | 'googlechat' | 'google' | 'microsoft' | 'imap' | 'teams';
     };
     url: '/conversations/search';
 };
@@ -174104,7 +174108,7 @@ export type SearchMessagesData = {
         /**
          * Searches only the accounts of this platform.
          */
-        platform?: 'facebook' | 'instagram' | 'twitter' | 'reddit' | 'telegram' | 'whatsapp' | 'sms' | 'rcs' | 'slack' | 'tiktok' | 'imessage' | 'line' | 'wechat' | 'googlechat' | 'google' | 'microsoft' | 'imap';
+        platform?: 'facebook' | 'instagram' | 'twitter' | 'reddit' | 'telegram' | 'whatsapp' | 'sms' | 'rcs' | 'slack' | 'tiktok' | 'imessage' | 'line' | 'wechat' | 'googlechat' | 'google' | 'microsoft' | 'imap' | 'teams';
     };
     url: '/messages/search';
 };
