@@ -58057,7 +58057,7 @@ export type ListAccountPostsErrors = {
     /**
      * Payment required: the account is paused, or this action needs a payment that did not go through.
      *
-     * Error codes: `payment_required`, `platform_api_error`.
+     * Error codes: `account_deletion_scheduled`, `insufficient_balance`, `payment_required`, `platform_api_error`, `usage_limit_reached`.
      */
     402: _Error;
     /**

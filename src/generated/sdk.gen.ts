@@ -3704,6 +3704,10 @@ export const getAccountHealth = <ThrowOnError extends boolean = false>(options: 
  *
  * The account's token is refreshed before the call when it has expired. When the refresh cannot recover it, the response is a 401 with code `TOKEN_EXPIRED` and the account has to be reconnected.
  *
+ * ### X reads that cannot be paid
+ *
+ * An X read is refused with a 402, never an empty list, when the balance is at $0 (`insufficient_balance` or `usage_limit_reached`, with `funding_url`), the X spend cap is reached, or the workspace has no billing set up.
+ *
  */
 export const getAccountPosts = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<GetAccountPostsData, ThrowOnError>) => {
     return (options?.client ?? client).get<GetAccountPostsResponse, GetAccountPostsError, ThrowOnError>({

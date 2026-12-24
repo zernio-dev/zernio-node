@@ -44072,11 +44072,27 @@ export type SyncExternalPostsError = (ErrorResponse | unknown | {
      * Human-readable error message.
      */
     error: string;
-    code: 'PAYMENT_REQUIRED' | 'workspace_billing_required';
+    /**
+     * Error class. Absent with `PAYMENT_REQUIRED`.
+     */
+    type?: string;
+    code: 'PAYMENT_REQUIRED' | 'workspace_billing_required' | 'insufficient_balance' | 'usage_limit_reached' | 'account_deletion_scheduled' | 'platform_api_error';
+    /**
+     * Only with `PAYMENT_REQUIRED`: `workspace_billing_required` when the workspace has no billing set up.
+     */
+    reason?: string;
+    /**
+     * Only with `platform_api_error`: `twitter`.
+     */
+    platform?: string;
     /**
      * Only with `PAYMENT_REQUIRED`: the billing page where the overdue bill is paid.
      */
     billingUrl?: string;
+    /**
+     * Only with `insufficient_balance`, `usage_limit_reached` and `account_deletion_scheduled`: the dashboard Billing page that adds funds.
+     */
+    funding_url?: string;
 } | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetPostData = {
@@ -46445,11 +46461,27 @@ export type GetAccountPostsError = (unknown | ErrorResponse | {
      * Human-readable error message.
      */
     error: string;
-    code: 'PAYMENT_REQUIRED' | 'workspace_billing_required';
+    /**
+     * Error class. Absent with `PAYMENT_REQUIRED`.
+     */
+    type?: string;
+    code: 'PAYMENT_REQUIRED' | 'workspace_billing_required' | 'insufficient_balance' | 'usage_limit_reached' | 'account_deletion_scheduled' | 'platform_api_error';
+    /**
+     * Only with `PAYMENT_REQUIRED`: `workspace_billing_required` when the workspace has no billing set up.
+     */
+    reason?: string;
+    /**
+     * Only with `platform_api_error`: `twitter`.
+     */
+    platform?: string;
     /**
      * Only with `PAYMENT_REQUIRED`: the billing page where the overdue bill is paid.
      */
     billingUrl?: string;
+    /**
+     * Only with `insufficient_balance`, `usage_limit_reached` and `account_deletion_scheduled`: the dashboard Billing page that adds funds.
+     */
+    funding_url?: string;
 } | (ApiKeyRateLimitError | ErrorResponse));
 
 export type GetInstagramFollowStatusData = {
