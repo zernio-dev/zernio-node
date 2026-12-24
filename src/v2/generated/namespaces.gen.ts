@@ -797,6 +797,8 @@ export function createNamespaces(transport: Transport<OperationId>) {
       getCampaignLocationBidAdjustments: (options: OperationInput<T.GetCampaignLocationBidAdjustmentsData>) => transport.send<T.GetCampaignLocationBidAdjustmentsResponse>('getCampaignLocationBidAdjustments', options),
       updateCampaignLocationBidAdjustments: (options: OperationInput<T.UpdateCampaignLocationBidAdjustmentsData>) => transport.send<T.UpdateCampaignLocationBidAdjustmentsResponse>('updateCampaignLocationBidAdjustments', options),
       getCampaignBidding: (options: OperationInput<T.GetCampaignBiddingData>) => transport.send<T.GetCampaignBiddingResponse>('getCampaignBidding', options),
+      getCampaignTextGuidelines: (options: OperationInput<T.GetCampaignTextGuidelinesData>) => transport.send<T.GetCampaignTextGuidelinesResponse>('getCampaignTextGuidelines', options),
+      updateCampaignTextGuidelines: (options: OperationInput<T.UpdateCampaignTextGuidelinesData>) => transport.send<T.UpdateCampaignTextGuidelinesResponse>('updateCampaignTextGuidelines', options),
       listCampaignBrandLists: (options: OperationInput<T.ListCampaignBrandListsData>) => transport.send<T.ListCampaignBrandListsResponse>('listCampaignBrandLists', options),
       updateCampaignBrandLists: (options: OperationInput<T.UpdateCampaignBrandListsData>) => transport.send<T.UpdateCampaignBrandListsResponse>('updateCampaignBrandLists', options),
       listCampaignExclusions: (options: OperationInput<T.ListCampaignExclusionsData>) => transport.send<T.ListCampaignExclusionsResponse>('listCampaignExclusions', options),
