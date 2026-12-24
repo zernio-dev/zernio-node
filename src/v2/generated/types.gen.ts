@@ -7007,6 +7007,10 @@ export type AdAccountAdRequest = {
          */
         targetCostPerInstall?: number;
         /**
+         * Where a new campaign's ads show on the App Store: search_results (the default), search_tab (top of the suggested apps on the Search tab), today_tab (the Today tab) or product_pages (while people view other apps' pages). Only search_results takes keywords, negative keywords, searchMatch and targetCostPerInstall. Refused with existingCampaignId, whose campaign keeps its own.
+         */
+        placement?: 'search_results' | 'search_tab' | 'today_tab' | 'product_pages';
+        /**
          * The campaign's answer to France's Sapin Law: true when the advertiser is a French business, false when it is not. Apple asks it of every campaign and may limit or pause delivery in France while it is unanswered. Apple takes it only when the campaign is created; afterwards it changes in Apple Ads. Unanswered when omitted.
          */
         frenchBusiness?: boolean;
