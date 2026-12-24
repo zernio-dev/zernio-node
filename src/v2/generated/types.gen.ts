@@ -20080,7 +20080,7 @@ export type PostMetricSample = {
      */
     watchSeconds: number | null;
     /**
-     * null when the platform gives no watch signal.
+     * Share of views watched to the end, from 0 to 1; null when the platform gives no watch signal.
      */
     completionRate: number | null;
 };
@@ -123545,7 +123545,7 @@ export type GetPostMetricsData = {
          */
         sort?: string;
         /**
-         * Comma-separated includes from the catalog. Values: post: Content, media and publishing details of each post. total: Number of posts the list holds, counted on the first page and carried in the cursor. Ranges of up to 92 days. authenticity: The authenticity score of each post with its confidence, reasons, model version, sample count and when it was computed. Reading one post computes a score that is missing or over 30 minutes old; with several posts it is the stored one, null until the post has been scored. samples: The raw readings behind each post, one per analytics sync, oldest first: the newest 500 per post, or samplesLimit (up to 2,000 for one post), narrowed by fromDate and toDate on the sync time. Posts read by postId or platformPostId, up to 10, with granularity=total and no groupBy. impressionSources (tiktok): Where views came from, in percent. audienceTypes (tiktok): Viewer types, in percent. audienceCountries (tiktok): Viewer countries, in percent. retentionCurve (tiktok, facebook): Share of viewers still watching at each second.
+         * Comma-separated includes from the catalog. Values: post: Content, media and publishing details of each post. total: Number of posts the list holds, counted on the first page and carried in the cursor. Ranges of up to 92 days. authenticity: The authenticity score of each post with its confidence, reasons, model version, sample count and when it was computed. Reading one post computes a score that is missing or over 30 minutes old; with several posts it is the stored one, null until the post has been scored. samples: The raw readings behind each post, one per analytics sync, oldest first: the newest 500 per post, or samplesLimit (up to 2,000 for one post), narrowed by fromDate and toDate on the sync time. Posts read by postId or platformPostId, up to 10, with granularity=total and no groupBy. impressionSources (tiktok): Where views came from, as shares from 0 to 1. audienceTypes (tiktok): Viewer types, as shares from 0 to 1. audienceCountries (tiktok): Viewer countries, as shares from 0 to 1. retentionCurve (tiktok, facebook): Share of viewers still watching at each second.
          */
         include?: string;
         /**
