@@ -172585,6 +172585,10 @@ export type CreateConversationReadData = {
          * The account the conversation is on. It only narrows: a platformConversationId resolves to that account's conversation with that platformConversationId, or else to the one that had it as an earlier id (400 when two did), and our conversation id of a conversation on another account answers 404 conversation_not_found. An account outside your key answers 404 account_not_found.
          */
         accountId?: string;
+        /**
+         * false marks the messages read in Zernio without telling the platform or the contact: no read receipt, mark_seen or read signal on any platform. Defaults to true. Only true or false is accepted.
+         */
+        sendReceipt?: boolean;
     };
     url: '/conversations/{conversationId}/reads';
 };
@@ -172673,7 +172677,7 @@ export type CreateConversationReadResponses = {
          */
         markedCount: number;
         /**
-         * Whether the platform accepted a read receipt for the contact. false when nothing was unread, the platform takes no receipt, the account is parked, or the platform refused it. A refused receipt is not sent again by a later call, because the messages are already read in Zernio.
+         * Whether the platform accepted a read receipt for the contact. false when nothing was unread, sendReceipt is false, the platform takes no receipt, the account is parked, or the platform refused it. A refused receipt is not sent again by a later call, because the messages are already read in Zernio.
          */
         receiptSent: boolean;
     };
