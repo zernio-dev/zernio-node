@@ -26024,7 +26024,12 @@ export type TikTokPlatformData = {
      */
     autoAddMusic?: boolean;
     /**
-     * Commercial Music Library track to attach. Business app accounts only; developer-app accounts fail at publish time. Pick musicSoundId from GET /v1/accounts/{accountId}/tiktok/commercial-music. Ignored on video drafts; used on photo drafts if TikTok requires music.
+     * Commercial Music Library track to attach to a video post or photo carousel (carousels use musicSoundId only). Pick musicSoundId from GET /v1/accounts/{accountId}/tiktok/commercial-music.
+     *
+     * Business app accounts only; developer-app accounts fail at publish time. Ignored on video drafts; used on photo drafts if TikTok requires music.
+     *
+     * On direct posts, published means TikTok accepted the ID: Zernio does not verify playback or regional availability.
+     *
      */
     musicSoundInfo?: {
         /**
