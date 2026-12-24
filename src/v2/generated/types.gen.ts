@@ -18733,6 +18733,43 @@ export type CampaignBidding = {
     syncedAt?: string;
 };
 
+export type GoogleCampaignBrandList = {
+    /**
+     * The brand list id.
+     */
+    listId: string;
+    name: string | null;
+    /**
+     * `exclude` keeps the ads off searches for these brands. `only` limits the campaign to them.
+     */
+    mode: 'exclude' | 'only';
+};
+
+export type GoogleCampaignBrandListsChanged = {
+    /**
+     * Brand lists added. One the campaign already used that way is not counted.
+     */
+    created: number;
+    /**
+     * Brand lists taken off. One the campaign did not use is not counted.
+     */
+    removed: number;
+    /**
+     * Only on ad accounts by Zernio, when the request takes a list off or adds one with `only`: nothing was written yet, and the whole request waits for the Zernio check.
+     */
+    managedReview?: {
+        /**
+         * Read the edit with GET /v2/ads/managed-changes/{changeId}.
+         */
+        id: string;
+        status: 'pending';
+        /**
+         * The sentence to show.
+         */
+        message: string;
+    };
+};
+
 export type CampaignNegativeKeywordListsChanged = {
     /**
      * Lists newly attached to the campaign.
@@ -116661,6 +116698,263 @@ export type GetCampaignBiddingResponses = {
 };
 
 export type GetCampaignBiddingResponse = GetCampaignBiddingResponses[keyof GetCampaignBiddingResponses];
+
+export type ListCampaignBrandListsData = {
+    body?: never;
+    path: {
+        /**
+         * The Zernio campaign id, or the platform campaign id as platformCampaignId shows it. A platform id that matches more than one of your campaigns answers 400 with their Zernio ids.
+         */
+        campaignId: string;
+    };
+    query?: never;
+    url: '/campaigns/{campaignId}/brand-lists';
+};
+
+export type ListCampaignBrandListsErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_resource_state`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `ad_account_not_selected`, `ads_addon_required`, `ads_connection_read_only`, `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `account_not_found`, `invalid_resource_state`, `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `ads_connection_required`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Not implemented for this resource.
+     *
+     * Error codes: `feature_not_available`.
+     */
+    501: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `feature_not_available`, `platform_api_error`, `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type ListCampaignBrandListsError = ListCampaignBrandListsErrors[keyof ListCampaignBrandListsErrors];
+
+export type ListCampaignBrandListsResponses = {
+    /**
+     * Success
+     */
+    200: {
+        data: Array<GoogleCampaignBrandList>;
+        meta: {
+            /**
+             * When Zernio read and stored the answer, null when it could not store it. A stored copy is reused up to 10 minutes and dropped after every brand list write through Zernio.
+             */
+            cachedAt: string | null;
+            /**
+             * True when Google refused the read for its quota or rate limit and the last stored copy is answered instead.
+             */
+            platformStale: boolean;
+        };
+    };
+};
+
+export type ListCampaignBrandListsResponse = ListCampaignBrandListsResponses[keyof ListCampaignBrandListsResponses];
+
+export type UpdateCampaignBrandListsData = {
+    body: {
+        add?: Array<{
+            /**
+             * The brand list id, from GET /ad-accounts/{adAccountId}/brand-lists.
+             */
+            listId: string;
+            /**
+             * `exclude` keeps the ads off searches for these brands. `only` limits the campaign to them.
+             */
+            mode: 'exclude' | 'only';
+        }>;
+        remove?: Array<string>;
+    };
+    headers?: {
+        /**
+         * Counts only with stage true: a retry with the same key answers the first staged change and stores no second one. A write sent without stage ignores it.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        /**
+         * The Zernio campaign id, or the platform campaign id as platformCampaignId shows it. A platform id that matches more than one of your campaigns answers 400 with their Zernio ids.
+         */
+        campaignId: string;
+    };
+    query?: {
+        /**
+         * true stores the write as a staged change instead of sending it. A write with a body can send stage: true in the body instead.
+         */
+        stage?: 'true' | 'false';
+    };
+    url: '/campaigns/{campaignId}/brand-lists';
+};
+
+export type UpdateCampaignBrandListsErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `invalid_resource_state`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `ad_account_not_selected`, `ads_addon_required`, `ads_connection_read_only`, `insufficient_permissions`, `platform_api_error`, `reconnect_required`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `account_not_found`, `invalid_resource_state`, `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_resource_state`, `platform_api_error`, `platform_not_supported`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Not implemented for this resource.
+     *
+     * Error codes: `feature_not_available`.
+     */
+    501: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `feature_not_available`, `platform_api_error`, `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type UpdateCampaignBrandListsError = UpdateCampaignBrandListsErrors[keyof UpdateCampaignBrandListsErrors];
+
+export type UpdateCampaignBrandListsResponses = {
+    /**
+     * Success
+     */
+    200: GoogleCampaignBrandListsChanged;
+    /**
+     * Staged, with stage true in the body or ?stage=true: the write is stored and not sent. It answers the change (object ad_change), found at the Location header until POST /v2/ads/changes/{changeId}/confirm sends it.
+     */
+    202: AdChange;
+};
+
+export type UpdateCampaignBrandListsResponse = UpdateCampaignBrandListsResponses[keyof UpdateCampaignBrandListsResponses];
 
 export type ListCampaignExclusionsData = {
     body?: never;

@@ -573,6 +573,8 @@ export const operations = {
   getCampaignLocationBidAdjustments: { method: 'GET', path: '/campaigns/{campaignId}/location-bid-adjustments' },
   updateCampaignLocationBidAdjustments: { method: 'PATCH', path: '/campaigns/{campaignId}/location-bid-adjustments' },
   getCampaignBidding: { method: 'GET', path: '/campaigns/{campaignId}/bidding' },
+  listCampaignBrandLists: { method: 'GET', path: '/campaigns/{campaignId}/brand-lists' },
+  updateCampaignBrandLists: { method: 'PATCH', path: '/campaigns/{campaignId}/brand-lists' },
   listCampaignExclusions: { method: 'GET', path: '/campaigns/{campaignId}/exclusions', cursor: 'query' },
   updateCampaignExclusions: { method: 'PATCH', path: '/campaigns/{campaignId}/exclusions' },
   listCampaignNegativeKeywordLists: { method: 'GET', path: '/campaigns/{campaignId}/negative-keyword-lists' },
