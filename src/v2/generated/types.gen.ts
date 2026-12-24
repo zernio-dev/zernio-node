@@ -3123,7 +3123,7 @@ export type OAuthApp = {
     clientId: string;
     metaAppId: string | null;
     hasSlackSigningSecret: boolean;
-    scopeAreas: Array<'posting' | 'analytics' | 'comments' | 'messaging' | 'comments_read' | 'messaging_read' | 'ads' | 'ads_read' | 'email' | 'shared_mailboxes' | 'calendar' | 'files' | 'contacts' | 'directory'>;
+    scopeAreas: Array<'posting' | 'analytics' | 'comments' | 'messaging' | 'comments_read' | 'messaging_read' | 'ads' | 'ads_read' | 'email' | 'shared_mailboxes' | 'calendar' | 'files' | 'contacts' | 'directory' | 'portfolio'>;
     status: 'unchecked' | 'ok' | 'invalid';
     lastCheckedAt: string | null;
     lastError: string | null;
@@ -52409,7 +52409,7 @@ export type CreateOAuthAppData = {
         metaAppId?: string;
         metaAppSecret?: string;
         slackSigningSecret?: string;
-        scopeAreas?: Array<'posting' | 'analytics' | 'comments' | 'messaging' | 'comments_read' | 'messaging_read' | 'ads' | 'ads_read' | 'email' | 'shared_mailboxes' | 'calendar' | 'files' | 'contacts' | 'directory'>;
+        scopeAreas?: Array<'posting' | 'analytics' | 'comments' | 'messaging' | 'comments_read' | 'messaging_read' | 'ads' | 'ads_read' | 'email' | 'shared_mailboxes' | 'calendar' | 'files' | 'contacts' | 'directory' | 'portfolio'>;
         /**
          * Put the OAuth callback on your active connect domain, so the provider can verify your brand. Defaults to false. Allow the new redirectUri in the provider console first, since the keys are checked against it.
          */
@@ -52688,7 +52688,7 @@ export type UpdateOAuthAppData = {
         metaAppId?: string;
         metaAppSecret?: string;
         slackSigningSecret?: string;
-        scopeAreas?: Array<'posting' | 'analytics' | 'comments' | 'messaging' | 'comments_read' | 'messaging_read' | 'ads' | 'ads_read' | 'email' | 'shared_mailboxes' | 'calendar' | 'files' | 'contacts' | 'directory'>;
+        scopeAreas?: Array<'posting' | 'analytics' | 'comments' | 'messaging' | 'comments_read' | 'messaging_read' | 'ads' | 'ads_read' | 'email' | 'shared_mailboxes' | 'calendar' | 'files' | 'contacts' | 'directory' | 'portfolio'>;
         /**
          * Put the OAuth callback on your active connect domain, so the provider can verify your brand. Defaults to false. Allow the new redirectUri in the provider console first, since the keys are checked against it.
          */
@@ -54689,9 +54689,9 @@ export type CreateConnectionData = {
          */
         redirectUrl?: string;
         /**
-         * The areas to ask for. Required for google and microsoft; leave it out elsewhere to ask for every permission.
+         * The areas to ask for. Required for google and microsoft; leave it out elsewhere to ask for every permission. portfolio (facebook only) also lists the Pages a business portfolio owns when ads is not in the list; it is asked for only when named.
          */
-        scopes?: Array<'posting' | 'analytics' | 'comments' | 'messaging' | 'comments_read' | 'messaging_read' | 'ads' | 'ads_read' | 'email' | 'shared_mailboxes' | 'calendar' | 'files' | 'contacts' | 'directory'>;
+        scopes?: Array<'posting' | 'analytics' | 'comments' | 'messaging' | 'comments_read' | 'messaging_read' | 'ads' | 'ads_read' | 'email' | 'shared_mailboxes' | 'calendar' | 'files' | 'contacts' | 'directory' | 'portfolio'>;
         /**
          * One of your own OAuth apps for this platform. The login runs on it, under your brand, with the scope areas the app enables, and the account keeps using it. Not for ads, Instagram through Facebook Login or WhatsApp by login.
          */
@@ -54845,9 +54845,9 @@ export type CreateConnectionData = {
          */
         redirectUrl?: string;
         /**
-         * The areas to ask for. Required for google and microsoft; leave it out elsewhere to ask for every permission.
+         * The areas to ask for. Required for google and microsoft; leave it out elsewhere to ask for every permission. portfolio (facebook only) also lists the Pages a business portfolio owns when ads is not in the list; it is asked for only when named.
          */
-        scopes?: Array<'posting' | 'analytics' | 'comments' | 'messaging' | 'comments_read' | 'messaging_read' | 'ads' | 'ads_read' | 'email' | 'shared_mailboxes' | 'calendar' | 'files' | 'contacts' | 'directory'>;
+        scopes?: Array<'posting' | 'analytics' | 'comments' | 'messaging' | 'comments_read' | 'messaging_read' | 'ads' | 'ads_read' | 'email' | 'shared_mailboxes' | 'calendar' | 'files' | 'contacts' | 'directory' | 'portfolio'>;
         /**
          * One of your own OAuth apps for this platform. The login runs on it, under your brand, with the scope areas the app enables, and the account keeps using it. Not for ads, Instagram through Facebook Login or WhatsApp by login.
          */
@@ -54876,9 +54876,9 @@ export type CreateConnectionData = {
          */
         redirectUrl?: string;
         /**
-         * The areas to ask for. Required for google and microsoft; leave it out elsewhere to ask for every permission.
+         * The areas to ask for. Required for google and microsoft; leave it out elsewhere to ask for every permission. portfolio (facebook only) also lists the Pages a business portfolio owns when ads is not in the list; it is asked for only when named.
          */
-        scopes?: Array<'posting' | 'analytics' | 'comments' | 'messaging' | 'comments_read' | 'messaging_read' | 'ads' | 'ads_read' | 'email' | 'shared_mailboxes' | 'calendar' | 'files' | 'contacts' | 'directory'>;
+        scopes?: Array<'posting' | 'analytics' | 'comments' | 'messaging' | 'comments_read' | 'messaging_read' | 'ads' | 'ads_read' | 'email' | 'shared_mailboxes' | 'calendar' | 'files' | 'contacts' | 'directory' | 'portfolio'>;
         /**
          * One of your own OAuth apps for this platform. The login runs on it, under your brand, with the scope areas the app enables, and the account keeps using it. Not for ads, Instagram through Facebook Login or WhatsApp by login.
          */
@@ -54974,9 +54974,9 @@ export type CreateConnectionData = {
          */
         redirectUrl?: string;
         /**
-         * The areas to ask for. Required for google and microsoft; leave it out elsewhere to ask for every permission.
+         * The areas to ask for. Required for google and microsoft; leave it out elsewhere to ask for every permission. portfolio (facebook only) also lists the Pages a business portfolio owns when ads is not in the list; it is asked for only when named.
          */
-        scopes?: Array<'posting' | 'analytics' | 'comments' | 'messaging' | 'comments_read' | 'messaging_read' | 'ads' | 'ads_read' | 'email' | 'shared_mailboxes' | 'calendar' | 'files' | 'contacts' | 'directory'>;
+        scopes?: Array<'posting' | 'analytics' | 'comments' | 'messaging' | 'comments_read' | 'messaging_read' | 'ads' | 'ads_read' | 'email' | 'shared_mailboxes' | 'calendar' | 'files' | 'contacts' | 'directory' | 'portfolio'>;
         /**
          * One of your own OAuth apps for this platform. The login runs on it, under your brand, with the scope areas the app enables, and the account keeps using it. Not for ads, Instagram through Facebook Login or WhatsApp by login.
          */
@@ -55064,9 +55064,9 @@ export type CreateConnectionData = {
          */
         redirectUrl?: string;
         /**
-         * The areas to ask for. Required for google and microsoft; leave it out elsewhere to ask for every permission.
+         * The areas to ask for. Required for google and microsoft; leave it out elsewhere to ask for every permission. portfolio (facebook only) also lists the Pages a business portfolio owns when ads is not in the list; it is asked for only when named.
          */
-        scopes?: Array<'posting' | 'analytics' | 'comments' | 'messaging' | 'comments_read' | 'messaging_read' | 'ads' | 'ads_read' | 'email' | 'shared_mailboxes' | 'calendar' | 'files' | 'contacts' | 'directory'>;
+        scopes?: Array<'posting' | 'analytics' | 'comments' | 'messaging' | 'comments_read' | 'messaging_read' | 'ads' | 'ads_read' | 'email' | 'shared_mailboxes' | 'calendar' | 'files' | 'contacts' | 'directory' | 'portfolio'>;
         /**
          * One of your own OAuth apps for this platform. The login runs on it, under your brand, with the scope areas the app enables, and the account keeps using it. Not for ads, Instagram through Facebook Login or WhatsApp by login.
          */
@@ -55253,9 +55253,9 @@ export type CreateConnectionData = {
          */
         redirectUrl?: string;
         /**
-         * The areas to ask for. Required for google and microsoft; leave it out elsewhere to ask for every permission.
+         * The areas to ask for. Required for google and microsoft; leave it out elsewhere to ask for every permission. portfolio (facebook only) also lists the Pages a business portfolio owns when ads is not in the list; it is asked for only when named.
          */
-        scopes?: Array<'posting' | 'analytics' | 'comments' | 'messaging' | 'comments_read' | 'messaging_read' | 'ads' | 'ads_read' | 'email' | 'shared_mailboxes' | 'calendar' | 'files' | 'contacts' | 'directory'>;
+        scopes?: Array<'posting' | 'analytics' | 'comments' | 'messaging' | 'comments_read' | 'messaging_read' | 'ads' | 'ads_read' | 'email' | 'shared_mailboxes' | 'calendar' | 'files' | 'contacts' | 'directory' | 'portfolio'>;
         /**
          * One of your own OAuth apps for this platform. The login runs on it, under your brand, with the scope areas the app enables, and the account keeps using it. Not for ads, Instagram through Facebook Login or WhatsApp by login.
          */
@@ -55343,9 +55343,9 @@ export type CreateConnectionData = {
          */
         redirectUrl?: string;
         /**
-         * The areas to ask for. Required for google and microsoft; leave it out elsewhere to ask for every permission.
+         * The areas to ask for. Required for google and microsoft; leave it out elsewhere to ask for every permission. portfolio (facebook only) also lists the Pages a business portfolio owns when ads is not in the list; it is asked for only when named.
          */
-        scopes?: Array<'posting' | 'analytics' | 'comments' | 'messaging' | 'comments_read' | 'messaging_read' | 'ads' | 'ads_read' | 'email' | 'shared_mailboxes' | 'calendar' | 'files' | 'contacts' | 'directory'>;
+        scopes?: Array<'posting' | 'analytics' | 'comments' | 'messaging' | 'comments_read' | 'messaging_read' | 'ads' | 'ads_read' | 'email' | 'shared_mailboxes' | 'calendar' | 'files' | 'contacts' | 'directory' | 'portfolio'>;
         /**
          * One of your own OAuth apps for this platform. The login runs on it, under your brand, with the scope areas the app enables, and the account keeps using it. Not for ads, Instagram through Facebook Login or WhatsApp by login.
          */
