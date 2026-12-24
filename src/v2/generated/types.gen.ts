@@ -27312,6 +27312,42 @@ export type WhatsAppTemplate = {
 };
 
 /**
+ * One language of a template of Meta's library, in Meta's own fields.
+ */
+export type WhatsAppLibraryTemplateVariant = {
+    id: string;
+    name: string;
+    language: string;
+    topic?: string;
+    usecase?: string;
+    industry?: Array<string>;
+    header?: string;
+    category?: string;
+    body?: string;
+    /**
+     * A sample of each variable of the body, in order.
+     */
+    body_params?: Array<string>;
+    /**
+     * type is as Meta names it, such as QUICK_REPLY, URL, PHONE_NUMBER or OTP.
+     */
+    buttons?: Array<{
+        type?: string;
+        text?: string;
+        [key: string]: unknown | string | undefined;
+    }>;
+    /**
+     * The type Meta checks each body variable against when you send, in order, such as TEXT, DATE or AMOUNT.
+     */
+    body_param_types?: Array<string>;
+    [key: string]: unknown | string | Array<string> | Array<string> | Array<{
+        type?: string;
+        text?: string;
+        [key: string]: unknown | string | undefined;
+    }> | Array<string> | undefined;
+};
+
+/**
  * A template of Meta's library in Meta's own fields, with every language it exists in.
  */
 export type WhatsAppLibraryTemplate = {
@@ -43210,7 +43246,7 @@ export type InstagramPlatformOptionsOutput = {
         extendedDuration?: boolean;
     };
     /**
-     * Collaborator usernames Instagram dropped during publishing, with the reason reported by Instagram.
+     * Collaborator usernames Instagram dropped during publishing, with the reason reported by Instagram. In post webhooks, platformOptions holds only this field, on a published entry that dropped any.
      */
     readonly droppedCollaborators?: Array<{
         /**
@@ -136056,6 +136092,132 @@ export type UpdateWhatsAppTemplateResponses = {
 };
 
 export type UpdateWhatsAppTemplateResponse = UpdateWhatsAppTemplateResponses[keyof UpdateWhatsAppTemplateResponses];
+
+export type ListWhatsAppLibraryTemplatesData = {
+    body?: never;
+    path: {
+        /**
+         * A connected WhatsApp account.
+         */
+        accountId: string;
+    };
+    query?: {
+        /**
+         * Rows per page, 1 to 100. Defaults to 50.
+         */
+        limit?: number;
+        /**
+         * pagination.nextCursor of the previous page, sent with the same query.
+         */
+        cursor?: string;
+        /**
+         * Text to find in a template's name, header, body or footer.
+         */
+        search?: string;
+        /**
+         * Meta's topic: ACCOUNT_UPDATE, CUSTOMER_FEEDBACK, ORDER_MANAGEMENT or PAYMENTS. A topic Meta adds later is accepted too.
+         */
+        topic?: string;
+        /**
+         * Meta's use case, such as SHIPMENT_CONFIRMATION, DELIVERY_UPDATE or PAYMENT_DUE_REMINDER.
+         */
+        usecase?: string;
+        /**
+         * Meta's industry, such as E_COMMERCE or FINANCIAL_SERVICES.
+         */
+        industry?: string;
+        /**
+         * Meta language code, such as en_US. Without it, each language of a template is its own entry.
+         */
+        language?: string;
+    };
+    url: '/channels/whatsapp/{accountId}/template-library';
+};
+
+export type ListWhatsAppLibraryTemplatesErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `account_not_found`, `platform_api_error`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `ads_connection_required`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type ListWhatsAppLibraryTemplatesError = ListWhatsAppLibraryTemplatesErrors[keyof ListWhatsAppLibraryTemplatesErrors];
+
+export type ListWhatsAppLibraryTemplatesResponses = {
+    /**
+     * Success
+     */
+    200: {
+        data: Array<WhatsAppLibraryTemplateVariant>;
+        pagination: {
+            /**
+             * Send it as cursor, with the same query, to read the next page; null on the last page. To go back, send again a cursor received earlier: it reads from that point. Cursors do not expire, except where the list says so (changedSince) and where a list relays a platform cursor the platform expires.
+             */
+            nextCursor: string | null;
+            hasMore: boolean;
+        };
+    };
+};
+
+export type ListWhatsAppLibraryTemplatesResponse = ListWhatsAppLibraryTemplatesResponses[keyof ListWhatsAppLibraryTemplatesResponses];
 
 export type GetWhatsAppLibraryTemplateData = {
     body?: never;

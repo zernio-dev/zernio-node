@@ -1036,6 +1036,8 @@ export function createNamespaces(transport: Transport<OperationId>) {
       getWhatsAppTemplate: (options: OperationInput<T.GetWhatsAppTemplateData>) => transport.send<T.GetWhatsAppTemplateResponse>('getWhatsAppTemplate', options),
       updateWhatsAppTemplate: (options: OperationInput<T.UpdateWhatsAppTemplateData>) => transport.send<T.UpdateWhatsAppTemplateResponse>('updateWhatsAppTemplate', options),
       deleteWhatsAppTemplate: (options: OperationInput<T.DeleteWhatsAppTemplateData>) => transport.send<T.DeleteWhatsAppTemplateResponse>('deleteWhatsAppTemplate', options),
+      listWhatsAppLibraryTemplates: (options: OperationInput<T.ListWhatsAppLibraryTemplatesData>) => transport.send<T.ListWhatsAppLibraryTemplatesResponse>('listWhatsAppLibraryTemplates', options),
+      listWhatsAppLibraryTemplatesAll: (options: OperationInput<T.ListWhatsAppLibraryTemplatesData>) => transport.paginate<T.ListWhatsAppLibraryTemplatesResponse>('listWhatsAppLibraryTemplates', options),
       getWhatsAppLibraryTemplate: (options: OperationInput<T.GetWhatsAppLibraryTemplateData>) => transport.send<T.GetWhatsAppLibraryTemplateResponse>('getWhatsAppLibraryTemplate', options),
       getWhatsAppFlowsEncryptionKey: (options: OperationInput<T.GetWhatsAppFlowsEncryptionKeyData>) => transport.send<T.GetWhatsAppFlowsEncryptionKeyResponse>('getWhatsAppFlowsEncryptionKey', options),
       updateWhatsAppFlowsEncryptionKey: (options: OperationInput<T.UpdateWhatsAppFlowsEncryptionKeyData>) => transport.send<T.UpdateWhatsAppFlowsEncryptionKeyResponse>('updateWhatsAppFlowsEncryptionKey', options),

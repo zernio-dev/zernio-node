@@ -737,6 +737,7 @@ export const operations = {
   getWhatsAppTemplate: { method: 'GET', path: '/channels/whatsapp/{accountId}/templates/{templateId}' },
   updateWhatsAppTemplate: { method: 'PATCH', path: '/channels/whatsapp/{accountId}/templates/{templateId}' },
   deleteWhatsAppTemplate: { method: 'DELETE', path: '/channels/whatsapp/{accountId}/templates/{templateId}' },
+  listWhatsAppLibraryTemplates: { method: 'GET', path: '/channels/whatsapp/{accountId}/template-library', cursor: 'query' },
   getWhatsAppLibraryTemplate: { method: 'GET', path: '/channels/whatsapp/{accountId}/template-library/{name}' },
   getWhatsAppFlowsEncryptionKey: { method: 'GET', path: '/channels/whatsapp/{accountId}/flows/encryption-key' },
   updateWhatsAppFlowsEncryptionKey: { method: 'PATCH', path: '/channels/whatsapp/{accountId}/flows/encryption-key' },

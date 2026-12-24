@@ -18853,7 +18853,7 @@ export type InstagramPlatformData = {
      *
      * A collaborator Instagram rejects does not fail the post on its own: Zernio retries once without the usernames Instagram named (all of them when it names none). If the retry fails, the post fails with that error.
      *
-     * No error or webhook reports the removal: read droppedCollaborators on the Instagram entry of `GET /v1/posts/{postId}`. Invites stay pending until each collaborator accepts; `GET /v1/accounts/{accountId}/instagram/media/{mediaId}/collaborators` shows who accepted.
+     * The removal gives no error, and v1 webhooks do not report it: read droppedCollaborators on the Instagram entry of `GET /v1/posts/{postId}`. Webhooks created with `POST /v2/webhooks` carry it. Invites stay pending until each collaborator accepts; `GET /v1/accounts/{accountId}/instagram/media/{mediaId}/collaborators` shows who accepted.
      *
      * More than 3 usable usernames returns 400. Values that are not Instagram usernames, and collaborators on a Story, are not sent and return a warning.
      *
