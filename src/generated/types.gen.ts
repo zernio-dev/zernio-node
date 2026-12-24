@@ -51387,7 +51387,9 @@ export type GetGoogleBusinessLocationDetailsData = {
          */
         locationId?: string;
         /**
-         * Comma-separated fields to return. Available: name, title, phoneNumbers, categories, storefrontAddress, websiteUri, regularHours, specialHours, serviceArea, serviceItems, profile, openInfo, metadata, moreHours.
+         * Comma-separated fields to return. Available: name, title, phoneNumbers, categories, storefrontAddress, websiteUri, regularHours, specialHours, serviceArea, serviceItems, latlng, profile, openInfo, metadata, moreHours, storeCode, languageCode, labels, relationshipData, adWordsLocationExtensions.
+         *
+         * If omitted: name, title, phoneNumbers, categories, storefrontAddress, websiteUri, regularHours, specialHours, serviceArea, profile, openInfo, metadata, moreHours. Request any other field, such as `latlng` or `serviceItems`, by name.
          *
          * `title` and `metadata` are always included in the response so the `location` summary block can be populated, even if you omit them here.
          *
@@ -51399,9 +51401,9 @@ export type GetGoogleBusinessLocationDetailsData = {
 };
 
 export type GetGoogleBusinessLocationDetailsResponse = ({
-    success?: boolean;
-    accountId?: string;
-    locationId?: string;
+    success: boolean;
+    accountId: string;
+    locationId: string;
     /**
      * Compact public-facing summary derived from Google's `metadata`. Useful
      * for surfacing the "leave a review" URL (e.g. behind a QR code) without
@@ -51410,7 +51412,7 @@ export type GetGoogleBusinessLocationDetailsResponse = ({
      * so those return as null and `isVerified` is false.
      *
      */
-    location?: {
+    location: {
         /**
          * Business name as set in Google Business Profile
          */
@@ -51436,17 +51438,23 @@ export type GetGoogleBusinessLocationDetailsResponse = ({
      * Business name
      */
     title?: string;
+    /**
+     * Google sends `openTime` and `closeTime` as objects, not strings: `{ "hours": 9, "minutes": 30 }` is 09:30. A zero part is omitted, so midnight is `{}`.
+     */
     regularHours?: {
         periods?: Array<{
             openDay?: 'MONDAY' | 'TUESDAY' | 'WEDNESDAY' | 'THURSDAY' | 'FRIDAY' | 'SATURDAY' | 'SUNDAY';
             /**
-             * Opening time in HH:MM format
+             * Sent as an object, see `regularHours`
              */
             openTime?: string;
             closeDay?: string;
             closeTime?: string;
         }>;
     };
+    /**
+     * Google sends `openTime` and `closeTime` as objects, not strings: `{ "hours": 9, "minutes": 30 }` is 09:30. A zero part is omitted, so midnight is `{}`.
+     */
     specialHours?: {
         specialHourPeriods?: Array<{
             startDate?: {
@@ -51488,10 +51496,34 @@ export type GetGoogleBusinessLocationDetailsResponse = ({
              * Human-readable category name
              */
             displayName?: string;
+            /**
+             * Service types available for this category
+             */
+            serviceTypes?: Array<{
+                serviceTypeId?: string;
+                displayName?: string;
+            }>;
+            /**
+             * Values `moreHours` accepts for this category
+             */
+            moreHoursTypes?: Array<{
+                hoursTypeId?: string;
+                displayName?: string;
+                localizedDisplayName?: string;
+            }>;
         };
         additionalCategories?: Array<{
             name?: string;
             displayName?: string;
+            serviceTypes?: Array<{
+                serviceTypeId?: string;
+                displayName?: string;
+            }>;
+            moreHoursTypes?: Array<{
+                hoursTypeId?: string;
+                displayName?: string;
+                localizedDisplayName?: string;
+            }>;
         }>;
     };
     /**
@@ -51506,6 +51538,7 @@ export type GetGoogleBusinessLocationDetailsResponse = ({
             category?: string;
             label?: {
                 displayName?: string;
+                description?: string;
                 languageCode?: string;
             };
         };
@@ -51515,6 +51548,153 @@ export type GetGoogleBusinessLocationDetailsResponse = ({
             nanos?: number;
         };
     }>;
+    /**
+     * Google resource name, `locations/{locationId}`
+     */
+    name?: string;
+    /**
+     * Coordinates the business provided, returned when readMask includes 'latlng'. Google sends them only if it accepted them when the location was created, or they were set on the Google Business Profile website.
+     */
+    latlng?: {
+        latitude?: number;
+        longitude?: number;
+    };
+    /**
+     * Business address, only for a business with a storefront
+     */
+    storefrontAddress?: {
+        /**
+         * CLDR country or region code, such as US
+         */
+        regionCode?: string;
+        languageCode?: string;
+        postalCode?: string;
+        sortingCode?: string;
+        /**
+         * State or province
+         */
+        administrativeArea?: string;
+        /**
+         * City or town
+         */
+        locality?: string;
+        sublocality?: string;
+        addressLines?: Array<(string)>;
+        recipients?: Array<(string)>;
+        organization?: string;
+        revision?: number;
+    };
+    /**
+     * Where a business that travels to its customers works
+     */
+    serviceArea?: {
+        businessType?: 'BUSINESS_TYPE_UNSPECIFIED' | 'CUSTOMER_LOCATION_ONLY' | 'CUSTOMER_AND_BUSINESS_LOCATION';
+        regionCode?: string;
+        places?: {
+            placeInfos?: Array<{
+                placeId?: string;
+                /**
+                 * Localized name, such as Scottsdale, AZ
+                 */
+                placeName?: string;
+            }>;
+        };
+    };
+    openInfo?: {
+        status?: 'OPEN_FOR_BUSINESS_UNSPECIFIED' | 'OPEN' | 'CLOSED_PERMANENTLY' | 'CLOSED_TEMPORARILY';
+        canReopen?: boolean;
+        openingDate?: {
+            year?: number;
+            month?: number;
+            day?: number;
+        };
+    };
+    /**
+     * Read-only Google data, the source of the `location` block
+     */
+    metadata?: {
+        /**
+         * Same as `location.placeId`
+         */
+        placeId?: string;
+        /**
+         * Same as `location.mapsUri`
+         */
+        mapsUri?: string;
+        /**
+         * Same as `location.reviewUrl`
+         */
+        newReviewUri?: string;
+        /**
+         * Same as `location.isVerified`
+         */
+        hasVoiceOfMerchant?: boolean;
+        /**
+         * Google has updates for this location to review
+         */
+        hasGoogleUpdated?: boolean;
+        hasPendingEdits?: boolean;
+        canDelete?: boolean;
+        canModifyServiceList?: boolean;
+        canHaveFoodMenus?: boolean;
+        canOperateHealthData?: boolean;
+        canOperateLodgingData?: boolean;
+        isParticularlyPersonalPlace?: boolean;
+        /**
+         * Resource name of the location this one duplicates
+         */
+        duplicateLocation?: string;
+    };
+    /**
+     * Extra hours for a department or a type of customer
+     */
+    moreHours?: Array<{
+        hoursTypeId?: string;
+        periods?: Array<{
+            openDay?: string;
+            openTime?: {
+                hours?: number;
+                minutes?: number;
+            };
+            closeDay?: string;
+            closeTime?: {
+                hours?: number;
+                minutes?: number;
+            };
+        }>;
+    }>;
+    /**
+     * Your own identifier for the location (returned when readMask includes 'storeCode')
+     */
+    storeCode?: string;
+    /**
+     * Language of the location (returned when readMask includes 'languageCode')
+     */
+    languageCode?: string;
+    /**
+     * Your private tags (returned when readMask includes 'labels')
+     */
+    labels?: Array<(string)>;
+    /**
+     * Related locations and chain (returned when readMask includes 'relationshipData')
+     */
+    relationshipData?: {
+        parentLocation?: {
+            placeId?: string;
+            relationType?: string;
+        };
+        childrenLocations?: Array<{
+            placeId?: string;
+            relationType?: string;
+        }>;
+        parentChain?: string;
+    };
+    /**
+     * Google Ads location data (returned when readMask includes 'adWordsLocationExtensions')
+     */
+    adWordsLocationExtensions?: {
+        adPhone?: string;
+    };
 });
 
 export type GetGoogleBusinessLocationDetailsError = (ErrorResponse | {
