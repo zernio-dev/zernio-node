@@ -10367,9 +10367,9 @@ export type ManagedAdsPagePendingWebhook = {
         /**
          * Machine-readable reason code for this event so white-label platforms can render their own copy.
          */
-        reasonCode: 'page_facebook_permission_required' | 'page_portfolio_required' | 'page_business_settings_approval_required';
+        reasonCode: 'page_facebook_permission_required' | 'page_portfolio_required' | 'page_business_settings_approval_required' | 'page_linkedin_approval_required';
         /**
-         * The Facebook Page step of a Meta ad account by Zernio.
+         * Page access for a Meta or LinkedIn ad account by Zernio.
          */
         page: {
             status: 'pending' | 'approved' | 'failed';
@@ -10392,6 +10392,15 @@ export type ManagedAdsPagePendingWebhook = {
                 consent: string;
                 fallbackUrl: string;
             }) | null;
+            /**
+             * The Page super admin opens url and follows instructions to give memberName the Sponsored Content poster role.
+             */
+            linkedinApproval?: {
+                type: 'approve_linkedin_page';
+                url: string;
+                memberName: string;
+                instructions: string;
+            };
             failureReason: string | null;
             approvedAt: string | null;
             pickedAutomatically: boolean;
@@ -10429,7 +10438,7 @@ export type ManagedAdsPageApprovedWebhook = {
          */
         reasonCode: 'page_approved';
         /**
-         * The Facebook Page step of a Meta ad account by Zernio.
+         * Page access for a Meta or LinkedIn ad account by Zernio.
          */
         page: {
             status: 'pending' | 'approved' | 'failed';
@@ -10452,6 +10461,15 @@ export type ManagedAdsPageApprovedWebhook = {
                 consent: string;
                 fallbackUrl: string;
             }) | null;
+            /**
+             * The Page super admin opens url and follows instructions to give memberName the Sponsored Content poster role.
+             */
+            linkedinApproval?: {
+                type: 'approve_linkedin_page';
+                url: string;
+                memberName: string;
+                instructions: string;
+            };
             failureReason: string | null;
             approvedAt: string | null;
             pickedAutomatically: boolean;
@@ -10489,7 +10507,7 @@ export type ManagedAdsPageFailedWebhook = {
          */
         reasonCode: 'page_failed';
         /**
-         * The Facebook Page step of a Meta ad account by Zernio.
+         * Page access for a Meta or LinkedIn ad account by Zernio.
          */
         page: {
             status: 'pending' | 'approved' | 'failed';
@@ -10512,6 +10530,15 @@ export type ManagedAdsPageFailedWebhook = {
                 consent: string;
                 fallbackUrl: string;
             }) | null;
+            /**
+             * The Page super admin opens url and follows instructions to give memberName the Sponsored Content poster role.
+             */
+            linkedinApproval?: {
+                type: 'approve_linkedin_page';
+                url: string;
+                memberName: string;
+                instructions: string;
+            };
             failureReason: string | null;
             approvedAt: string | null;
             pickedAutomatically: boolean;
@@ -12839,7 +12866,7 @@ export type ManagedAdsCapabilities = {
 export type ManagedAdAccountPage = {
     pageConnection: {
         /**
-         * approved once ads can run as the Page; pending with the step left in nextAction; none until a Page is shared.
+         * Pending until the Page grants access. See linkedinApproval for LinkedIn or nextAction for Meta.
          */
         status: 'none' | 'pending' | 'approved' | 'failed';
         pageId: string | null;
@@ -12877,6 +12904,15 @@ export type ManagedAdAccountPage = {
          * Zernio chose the Page (the only one connected, or the one the account posts as most) rather than you naming it.
          */
         pickedAutomatically: boolean;
+        /**
+         * The Page super admin opens url and follows instructions to give memberName the Sponsored Content poster role.
+         */
+        linkedinApproval?: {
+            type: 'approve_linkedin_page';
+            url: string;
+            memberName: string;
+            instructions: string;
+        };
     };
     /**
      * The Facebook Pages connected on the account's profile that it may run as, with the connection (accountId) each comes through.
