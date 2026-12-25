@@ -102367,6 +102367,8 @@ export type CreateStandaloneAdResponse = ({
      *
      * An `activation_failed:` entry means Meta refused the final switch to ACTIVE. The entry names what was kept PAUSED (the ad, plus its ad set or campaign when Meta refused those) and what was switched ACTIVE, and quotes Meta's error and the status calls that switch the PAUSED ones on later.
      *
+     * Meta ads with `translations` and `video.id`: `uploaded_video_refused:` means Meta refused the video, so it is an image ad with `video.thumbnailUrl`. `uploaded_video_unused:` names the media you also sent that took the video's place.
+     *
      */
     warnings?: Array<(string)>;
 } | {
