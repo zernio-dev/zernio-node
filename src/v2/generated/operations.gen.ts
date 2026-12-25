@@ -228,6 +228,8 @@ export const operations = {
   deleteCalendarEvent: { method: 'DELETE', path: '/calendars/events/{eventId}' },
   listCalendarEventInstances: { method: 'GET', path: '/calendars/events/{eventId}/instances', cursor: 'query' },
   createCalendarEventRsvp: { method: 'POST', path: '/calendars/events/{eventId}/rsvps', idempotencyRequired: true },
+  getAppStoreListing: { method: 'GET', path: '/accounts/{accountId}/apps/{appId}/listing' },
+  updateAppStoreListing: { method: 'PATCH', path: '/accounts/{accountId}/apps/{appId}/listing' },
   getGoogleBusinessLocation: { method: 'GET', path: '/accounts/{accountId}/locations/{locationId}' },
   updateGoogleBusinessLocation: { method: 'PATCH', path: '/accounts/{accountId}/locations/{locationId}' },
   listGoogleBusinessMedia: { method: 'GET', path: '/accounts/{accountId}/locations/{locationId}/media', cursor: 'query' },

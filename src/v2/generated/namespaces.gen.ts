@@ -402,6 +402,10 @@ export function createNamespaces(transport: Transport<OperationId>) {
       listCalendarEventInstancesAll: (options: OperationInput<T.ListCalendarEventInstancesData>) => transport.paginate<T.ListCalendarEventInstancesResponse>('listCalendarEventInstances', options),
       createCalendarEventRsvp: (options: OperationInput<T.CreateCalendarEventRsvpData>) => transport.send<T.CreateCalendarEventRsvpResponse>('createCalendarEventRsvp', options),
     },
+    appStore: {
+      getAppStoreListing: (options: OperationInput<T.GetAppStoreListingData>) => transport.send<T.GetAppStoreListingResponse>('getAppStoreListing', options),
+      updateAppStoreListing: (options: OperationInput<T.UpdateAppStoreListingData>) => transport.send<T.UpdateAppStoreListingResponse>('updateAppStoreListing', options),
+    },
     googleBusiness: {
       getGoogleBusinessLocation: (options: OperationInput<T.GetGoogleBusinessLocationData>) => transport.send<T.GetGoogleBusinessLocationResponse>('getGoogleBusinessLocation', options),
       updateGoogleBusinessLocation: (options: OperationInput<T.UpdateGoogleBusinessLocationData>) => transport.send<T.UpdateGoogleBusinessLocationResponse>('updateGoogleBusinessLocation', options),
