@@ -67038,7 +67038,7 @@ export type SendInboxMessageData = {
          */
         accountId: string;
         /**
-         * Message text
+         * Message text. Instagram takes up to 1,000 characters (640 with `buttons`); split a longer text into several messages.
          */
         message?: string;
         /**
