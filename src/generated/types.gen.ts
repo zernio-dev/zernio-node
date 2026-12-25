@@ -88149,6 +88149,9 @@ export type ListAdCampaignsData = {
          * Set `false` to skip metrics: no `metrics` field, no metrics read, no reach overlay. Campaigns then sort by their newest ad's creation date, newest first; one with no ads (`includeEmpty`) by its own platform creation date, undated last. A delivery filter (`hasDelivery=true`, or `minSpend` above 0) answers 400.
          */
         includeMetrics?: boolean;
+        /**
+         * Campaigns per page, at most 100. With `live=true` at most 20: a higher value answers 400, so use `page` for more.
+         */
         limit?: number;
         /**
          * Read the on/off switches live from the platform instead of returning synced values. See "Status freshness" in the operation description.
@@ -89615,13 +89618,16 @@ export type ListAdSetsData = {
          */
         adAccountId?: string;
         /**
-         * Platform ad set ID, or up to 100 comma-separated (`?adSetId=123,456`).
+         * Platform ad set ID, or up to 100 comma-separated (`?adSetId=123,456`). With `live=true` at most 20: more answer 400.
          */
         adSetId?: string;
         /**
          * Platform campaign ID
          */
         campaignId?: string;
+        /**
+         * Ad sets per page, at most 500. With `live=true` only the first 20 of each page are read live: use `limit=20` and `page` to reach the rest.
+         */
         limit?: number;
         /**
          * Read the on/off switches live from the platform instead of returning synced values. See "Status freshness" in the operation description.
