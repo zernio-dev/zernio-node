@@ -75617,7 +75617,7 @@ export type CreateManagedBusinessData = {
         website: string;
         industry?: 'ecommerce' | 'software' | 'agency' | 'professional_services' | 'education' | 'hospitality' | 'local_services' | 'media' | 'real_estate' | 'nonprofit' | 'other' | 'crypto' | 'gambling' | 'finance' | 'health' | 'weight_loss' | 'political' | 'dating' | 'adult' | 'weapons' | 'tobacco';
         /**
-         * The business's VAT ID, EIN or national tax ID. Required for a business. A person or sole trader without one leaves it out and sends `entityType: individual`.
+         * Optional VAT ID, EIN or national tax ID. You may apply without it and add it later. If Google asks for business verification documents and no registry can be reached without the number, provide it or a registration document by the deadline when Google provides one (usually about 30 days).
          */
         vatId?: string;
         country?: string;
@@ -75951,6 +75951,10 @@ export type UpdateManagedBusinessData = {
          */
         allowedDomains?: Array<string>;
         registeredAddress?: string;
+        /**
+         * Optional VAT ID, EIN or national tax ID. You may apply without it and add it later. If Google asks for business verification documents and no registry can be reached without the number, provide it or a registration document by the deadline when Google provides one (usually about 30 days).
+         */
+        vatId?: string;
         registrationDocumentKey?: string;
         representativeIdDocumentKey?: string;
         sectorLicenceDocumentKey?: string;
@@ -77073,7 +77077,7 @@ export type CreateManagedAdsOnboardingData = {
         website: string;
         industry?: 'ecommerce' | 'software' | 'agency' | 'professional_services' | 'education' | 'hospitality' | 'local_services' | 'media' | 'real_estate' | 'nonprofit' | 'other' | 'crypto' | 'gambling' | 'finance' | 'health' | 'weight_loss' | 'political' | 'dating' | 'adult' | 'weapons' | 'tobacco';
         /**
-         * The business's VAT ID, EIN or national tax ID. Required for a business. A person or sole trader without one leaves it out and sends `entityType: individual`.
+         * Optional VAT ID, EIN or national tax ID. You may apply without it and add it later. If Google asks for business verification documents and no registry can be reached without the number, provide it or a registration document by the deadline when Google provides one (usually about 30 days).
          */
         vatId?: string;
         country?: string;

@@ -21657,7 +21657,11 @@ export const getManagedAdsEnrollment = <ThrowOnError extends boolean = false>(op
  *
  * One application per business: an agency, or a platform for its customers, applies once for each business it advertises for. Each is verified on its own; one Zernio approved opens more ad accounts without applying again.
  *
- * No email verification code is sent. A clean application (tax id confirmed, funded usage balance or active auto-recharge, unrestricted industry) is approved at once; any other waits for Zernio's review (`pending`).
+ * No email verification code is sent. Businesses can omit `vatId` and go through the same automatic checks. A clean application can be approved and a requested account can open with $5 in the balance.
+ *
+ * To add the number later, send `vatId` to `PATCH /v2/ads/managed-businesses/{enrollmentId}` with the same API key. Use `enrollment.id` from this response. This works after approval without reopening review or pausing the account.
+ *
+ * If Google requests business verification and we cannot retrieve the registration document without the number, `managed_ads.verification.action_needed` includes the action `upload_documents` and the deadline when Google provides one (usually about 30 days). Provide the tax ID or upload a registration document by then.
  *
  * In the dashboard, unfunded workspaces add a first top-up or save a card for auto-recharge on the final step (skipped for already-funded owners and internal-billing workspaces).
  *
@@ -21665,14 +21669,13 @@ export const getManagedAdsEnrollment = <ThrowOnError extends boolean = false>(op
  *
  * Ad accounts by Zernio are paid from the usage balance, so the workspace must be on usage-based billing. Send `switchBilling: true` to switch a per-seat workspace in the same request, with the rules and permission of `POST /v1/billing/upgrade-to-metronome`.
  *
- * - Only `legalName`, `website`, and `vatId` (tax ID) are required.
+ * - Only `legalName` and `website` are required.
  * - A tax ID with a known country format that is malformed is rejected with HTTP 400, `invalid_field_value`, and `param: vatId`. VIES validity is different: a VIES-invalid or temporarily unverifiable number is returned as an enrollment warning.
  * - When omitted, `entityType`, `country`, `industry`, `contactName`, and `contactEmail` are derived automatically from the VAT ID, website, and workspace.
  * - Consent is implied under the Terms of Service; documents are requested later via PATCH only if Google advertiser verification asks.
  *
  * ### Errors
  *
- * - 400 `missing_required_field` on `vatId`: a tax ID (VAT ID or EIN) is required.
  * - 400 `missing_required_field` on `country`: `country` was omitted and could not be inferred from `vatId`, address, website ccTLD or workspace billing.
  * - 400 `invalid_field_value` on `country`: sanctioned/blocked country (Cuba, Iran, North Korea, Russia).
  * - 400 `invalid_field_value` on `vatId`: malformed tax ID for the resolved country. Fix the format before applying.

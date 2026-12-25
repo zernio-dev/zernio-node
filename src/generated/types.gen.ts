@@ -98520,9 +98520,9 @@ export type CreateManagedAdsEnrollmentData = {
          */
         industry?: 'ecommerce' | 'software' | 'agency' | 'professional_services' | 'education' | 'hospitality' | 'local_services' | 'media' | 'real_estate' | 'nonprofit' | 'other' | 'crypto' | 'gambling' | 'finance' | 'health' | 'weight_loss' | 'political' | 'dating' | 'adult' | 'weapons' | 'tobacco';
         /**
-         * Required: the business's VAT ID, EIN, or national tax ID.
+         * Optional VAT ID, EIN or national tax ID. Add it later with `PATCH /v2/ads/managed-businesses/{enrollmentId}`, even after approval. If Google asks and we cannot retrieve the document without it, send the number or a registration document by the deadline when Google provides one (usually about 30 days).
          */
-        vatId: string;
+        vatId?: string;
         /**
          * Optional: two-letter country code of the business. Derived from `vatId` prefix, address, website ccTLD or workspace billing when omitted.
          */
