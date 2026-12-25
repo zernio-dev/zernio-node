@@ -11448,6 +11448,7 @@ export const getWhatsAppTemplates = <ThrowOnError extends boolean = false>(optio
  * Create a new message template. Supports two modes:
  *
  * Custom template: Provide components with your own content. Submitted to Meta for review (can take up to 24h).
+ * Meta refuses a text that starts or ends with a variable such as {{1}}, or that has too many variables for its length.
  *
  * Library template: Provide library_template_name instead of components to use a pre-built template
  * from Meta's template library. Library templates are pre-approved (no review wait). You can optionally
