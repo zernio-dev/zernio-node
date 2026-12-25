@@ -67531,7 +67531,7 @@ export type SendInboxMessageData = {
             oneTime?: boolean;
         };
         /**
-         * Facebook messaging type. Send MESSAGE_TAG with messageTag on Facebook. Instagram ignores it and needs only messageTag.
+         * Facebook and Instagram. Send MESSAGE_TAG whenever you send messageTag: either one without the other is a 400.
          */
         messagingType?: 'RESPONSE' | 'UPDATE' | 'MESSAGE_TAG';
         /**
