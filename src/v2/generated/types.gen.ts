@@ -2670,9 +2670,14 @@ export type ImapConnection = {
         [key: string]: unknown | string;
     } | null;
     /**
-     * Each check the connect ran (DNS, IMAP login, SMTP login, folders) with its outcome.
+     * Each check the connect ran: reaching the IMAP and SMTP servers, and signing in to both.
      */
-    stages: Array<unknown>;
+    stages: {
+        imapConnect: 'ok' | 'failed' | 'skipped';
+        imapAuth: 'ok' | 'failed' | 'skipped';
+        smtpConnect: 'ok' | 'failed' | 'skipped';
+        smtpAuth: 'ok' | 'failed' | 'skipped';
+    };
     folders: unknown;
     /**
      * The servers used, without passwords.
