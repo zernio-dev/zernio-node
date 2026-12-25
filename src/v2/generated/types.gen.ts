@@ -116747,7 +116747,7 @@ export type UpdateCampaignTargetingErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `linked_account_required`, `platform_api_error`.
+     * Error codes: `ads_connection_required`, `feature_not_available`, `idempotency_key_reused`, `invalid_field_value`, `linked_account_required`, `platform_api_error`.
      */
     422: _Error;
     /**
