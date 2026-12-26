@@ -2456,7 +2456,7 @@ export type _Error = {
                 type: 'create_setup_link';
                 method: 'POST';
                 /**
-                 * The call that returns a link where a person adds a card, on the v1 API (https://zernio.com/api) with the same key.
+                 * POST /v2/billing/payment-method-setup-links with the same key, a new Idempotency-Key and a JSON body of {} to get the hosted card setup URL.
                  */
                 path: string;
                 hint: string;
@@ -2484,7 +2484,7 @@ export type _Error = {
                 type: 'create_setup_link';
                 method: 'POST';
                 /**
-                 * The call that returns a link where a person adds a card, on the v1 API (https://zernio.com/api) with the same key.
+                 * POST /v2/billing/payment-method-setup-links with the same key, a new Idempotency-Key and a JSON body of {} to get the hosted card setup URL.
                  */
                 path: string;
                 hint: string;
@@ -106118,7 +106118,7 @@ export type UpdateAdAccountManagerLinkData = {
          */
         adAccountId: string;
         /**
-         * The numeric id, from GET /v1/ads/accounts/hierarchy.
+         * The numeric id, from GET /v2/accounts/{accountId}/ad-account-hierarchy.
          */
         managerLinkId: string;
     };
