@@ -124153,7 +124153,7 @@ export type GetPostMetricsData = {
          */
         accountId?: string;
         /**
-         * One profile id. Without it and without any other id the answer covers every profile you can read.
+         * One profile id. To list the posts of every profile, leave it out with every other id and send syncStatus=synced or a metric sort such as engagement-desc: without one of them the list is refused. A groupBy over every profile needs neither.
          */
         profileId?: string;
         /**
@@ -124209,7 +124209,7 @@ export type GetPostMetricsData = {
          */
         cursor?: string;
         /**
-         * Lists only, without groupBy. synced: only the posts with stored metrics, in the rows and in include=total, sorted by sort (published-desc by default) and paged by position. Without it a list also holds the posts not synced yet.
+         * Lists only, without groupBy. Send it to list the posts of every profile (no accountId, profileId or post ids), unless sort is a metric. synced: only the posts with stored metrics, in the rows and in include=total, sorted by sort (published-desc by default) and paged by position. Without it a list also holds the posts not synced yet.
          */
         syncStatus?: 'synced';
         /**
@@ -192302,6 +192302,9 @@ export type CreatePostData = {
         };
         queuedFromProfile?: string;
         queueId?: string;
+        /**
+         * Only for a draft without platforms: the profile that keeps the draft, sent with isDraft true. Leave it out when you send platforms: each accountId already says where the post goes.
+         */
         profileId?: string;
         externalId?: string;
     };
@@ -192485,6 +192488,9 @@ export type ValidatePostData = {
         };
         queuedFromProfile?: string;
         queueId?: string;
+        /**
+         * Leave it out: a check needs platforms, and profileId is only for a draft without them.
+         */
         profileId?: string;
         externalId?: string;
     };
