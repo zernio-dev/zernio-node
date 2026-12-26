@@ -131033,7 +131033,7 @@ export type ListAutomationRunsData = {
          */
         cursor?: string;
         /**
-         * live: running or waiting. running and waiting: workflow runs only, as workflow.state says. completed: done (for comment automations, the DM went out). exited: stopped early, with the reason in exitReason.
+         * live: running or waiting. running and waiting: workflow runs only, as workflow.state says. completed: done (for comment automations, comment.outcome says what happened to the DM). exited: stopped early, with the reason in exitReason.
          */
         status?: 'live' | 'paused' | 'completed' | 'exited' | 'failed' | 'running' | 'waiting';
         /**
@@ -152336,6 +152336,7 @@ export type CreateSmsRegistrationData = {
             businessRegistrationType: string;
             businessRegistrationCountry: string;
             entityType?: 'PRIVATE_PROFIT' | 'PUBLIC_PROFIT' | 'NON_PROFIT' | 'GOVERNMENT' | 'SOLE_PROPRIETOR';
+            doingBusinessAs?: string;
             privacyPolicyLink?: string;
             termsAndConditionsLink?: string;
             optInKeyword?: string;
