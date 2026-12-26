@@ -10956,9 +10956,11 @@ export const getInboxPostComments = <ThrowOnError extends boolean = false>(optio
  *
  * Keys are retained for 24 hours and are scoped to the credential and to this exact path. Reusing a key against a different postId returns 422 rather than replaying the other post's response.
  *
- * Only successful (2xx) responses are stored for replay. If the request throws or returns a non-2xx status the key is released, so the header protects the "request succeeded but the response was lost" case.
+ * Successful (2xx) responses are stored for replay. A `502` or `503` that says the comment may already be posted is stored too, so the same key never posts it twice. Any other failure releases the key.
  *
- * After an ambiguous failure (a 5xx or a network timeout), list the post's comments before retrying with the same key. Treat an empty result as inconclusive rather than as proof nothing was posted.
+ * After such an answer, list the post's comments. If yours isn't there, send it again with a new key. After any other `5xx`, list them before you retry. Treat an empty list as inconclusive: a comment can take a moment to appear.
+ *
+ * If your own request times out, retry with the same key.
  *
  */
 export const replyToInboxPost = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<ReplyToInboxPostData, ThrowOnError>) => {
