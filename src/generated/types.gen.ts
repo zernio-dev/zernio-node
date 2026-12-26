@@ -56082,7 +56082,7 @@ export type ConnectWhatsAppCredentialsData = {
          */
         pin?: string;
         /**
-         * Your own WhatsApp OAuth app (see /v1/connect/oauth-apps) holding the Meta app the access token belongs to. The WABA's webhooks then go to that app's own callback URL and every delivery is checked against its app secret. Without it, deliveries come to Zernio's shared Meta webhook.
+         * The issuing WhatsApp app's Zernio ID (see /v1/connect/oauth-apps). Zernio verifies webhook signatures with that app's secret. Without oauthAppId, Zernio authenticates the callback with a signed WABA-specific URL and filters events by WABA ID without verifying the Meta app's body signature.
          */
         oauthAppId?: string;
     };

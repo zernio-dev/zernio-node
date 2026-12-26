@@ -6361,9 +6361,7 @@ export const connectWhopAdsCredentials = <ThrowOnError extends boolean = false>(
  *
  * ### Warning: webhook delivery moves to Zernio
  *
- * Connecting subscribes your own Meta app to this WABA with an override callback that redirects its webhook delivery to Zernio.
- *
- * This WABA's events stop reaching any callback URL you had configured before, immediately and with no overlap window.
+ * Zernio requests a callback override for your Meta app's subscription to this WABA. Once it succeeds, events for this WABA go to Zernio immediately and stop reaching that app's previous callback.
  *
  * Do not unsubscribe your app from the WABA afterward: that also cuts off Zernio's delivery, and recovery requires calling this endpoint again.
  *
