@@ -29042,13 +29042,13 @@ export type Review = {
      */
     id: string;
     /**
-     * The id v1 answers: accounts/{gbpAccountId}/locations/{locationId}/reviews/{reviewId} on Google, the review story id on Facebook.
+     * The id v1 answers: accounts/{gbpAccountId}/locations/{locationId}/reviews/{reviewId} on Google, the review story id on Facebook, the customer review id on the App Store.
      */
     name: string;
     accountId: string;
-    platform: 'googlebusiness' | 'facebook';
+    platform: 'googlebusiness' | 'facebook' | 'appstoreconnect';
     /**
-     * The Google Business location, or the Facebook page.
+     * The Google Business location, the Facebook page, or the App Store app id.
      */
     locationId: string;
     /**
@@ -29056,11 +29056,11 @@ export type Review = {
      */
     rating: number | null;
     /**
-     * Whether a Facebook reviewer recommends the page. Null on Google.
+     * Whether a Facebook reviewer recommends the page. Null on Google and the App Store.
      */
     recommendation: ('positive' | 'negative') | null;
     /**
-     * Null when the review has no text or the team keeps no content.
+     * Null when the review has no text or the team keeps no content. On the App Store, the title and the body separated by a blank line.
      */
     text: string | null;
     createdAt: string;
@@ -29075,6 +29075,9 @@ export type Review = {
         isAnonymous: boolean | null;
     };
     hasReply: boolean;
+    /**
+     * On the App Store, a new reply shows in the store only once Apple publishes it, after a delay.
+     */
     reply: {
         /**
          * Null when the team keeps no content.
@@ -29087,7 +29090,7 @@ export type Review = {
         updatedAt: string;
     } | null;
     /**
-     * Facebook only: every comment on the review in thread order (each top-level comment, oldest first, followed by its answers), the Page's own replies and the reviewer's answers alike (up to 25 top-level comments and 25 replies to each). Empty on Google, which keeps a single reply in reply.
+     * Facebook only: every comment on the review in thread order (each top-level comment, oldest first, followed by its answers), the Page's own replies and the reviewer's answers alike (up to 25 top-level comments and 25 replies to each). Empty on Google and the App Store, which keep a single reply in reply.
      */
     replies: Array<ReviewThreadComment>;
     /**
@@ -156359,7 +156362,7 @@ export type ListReviewsData = {
          */
         cursor?: string;
         /**
-         * One Google Business or Facebook account, or up to 25 comma separated. locations takes exactly one.
+         * One Google Business, Facebook or App Store Connect account, or up to 25 comma separated. locations takes exactly one.
          */
         accountId?: string;
         /**
@@ -156375,20 +156378,20 @@ export type ListReviewsData = {
          */
         sort?: 'created-desc' | 'created-asc' | 'rating-desc' | 'rating-asc';
         /**
-         * ISO 8601 date-time with Z or an offset, at most 90 days ago. Lists only the reviews that are new, edited, replied to, deleted or listed again at or after it, oldest change first, and adds changedAt, deletedAt and sync.nextUpdatedSince. Not with sort, include, minRating, maxRating, hasReply or recommendation.
+         * ISO 8601 date-time with Z or an offset, at most 90 days ago. Lists only the reviews that are new, edited, replied to, deleted or listed again at or after it, oldest change first, and adds changedAt, deletedAt and sync.nextUpdatedSince. Not with sort, include, minRating, maxRating, hasReply or recommendation. App Store accounts are left out of it, and a scope of App Store accounts only answers 400.
          */
         updatedSince?: string;
         profileId?: string;
         minRating?: number;
         maxRating?: number;
         hasReply?: boolean;
-        platform?: 'googlebusiness' | 'facebook';
+        platform?: 'googlebusiness' | 'facebook' | 'appstoreconnect';
         /**
-         * Facebook reviews that recommend the page, or not. Leaves out Google reviews.
+         * Facebook reviews that recommend the page, or not. Leaves out Google and App Store reviews.
          */
         recommendation?: 'positive' | 'negative';
         /**
-         * total adds pagination.total with the filters of the list, counted on the first page and carried by the cursor. summary adds the rating counts of the scope, on the first page only.
+         * total adds pagination.total with the filters of the list, counted on the first page and carried by the cursor. summary adds the rating counts of the scope, on the first page only. App Store reviews are not counted yet, so a scope with an App Store app answers precision atLeast.
          */
         include?: string;
     };
