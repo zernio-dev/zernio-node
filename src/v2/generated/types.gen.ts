@@ -4955,6 +4955,10 @@ export type AccountContactTag = {
 
 export type MessagingProfile = {
     platform: 'facebook' | 'instagram' | 'telegram';
+    /**
+     * Present when PATCH applied the changes but could not read the full profile.
+     */
+    warnings?: Array<string>;
     menu?: Array<{
         locale: string;
         composerInputDisabled?: boolean;
