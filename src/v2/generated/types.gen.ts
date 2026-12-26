@@ -6398,6 +6398,81 @@ export type AppStoreListing = {
     namesEditable: boolean;
 };
 
+export type AppStoreProductPageTest = {
+    id: string;
+    name: string;
+    /**
+     * IOS, MAC_OS, TV_OS or VISION_OS.
+     */
+    platform: string | null;
+    /**
+     * The test's state in App Store Connect: PREPARE_FOR_SUBMISSION, READY_FOR_REVIEW, WAITING_FOR_REVIEW, IN_REVIEW, ACCEPTED, APPROVED, REJECTED, COMPLETED or STOPPED.
+     */
+    state: string;
+    /**
+     * The percent of the product page traffic sent to the treatments, split evenly between them.
+     */
+    trafficProportion: number | null;
+    reviewRequired: boolean;
+    startDate: string | null;
+    endDate: string | null;
+    treatments: Array<{
+        id: string;
+        name: string;
+        /**
+         * The alternate app icon the treatment shows, when it tests one.
+         */
+        appIconName: string | null;
+        /**
+         * When the treatment was applied to the original product page, if it was.
+         */
+        promotedAt: string | null;
+    }>;
+};
+
+export type AppStoreProductPageTestWithLocalizations = {
+    id: string;
+    name: string;
+    /**
+     * IOS, MAC_OS, TV_OS or VISION_OS.
+     */
+    platform: string | null;
+    /**
+     * The test's state in App Store Connect: PREPARE_FOR_SUBMISSION, READY_FOR_REVIEW, WAITING_FOR_REVIEW, IN_REVIEW, ACCEPTED, APPROVED, REJECTED, COMPLETED or STOPPED.
+     */
+    state: string;
+    /**
+     * The percent of the product page traffic sent to the treatments, split evenly between them.
+     */
+    trafficProportion: number | null;
+    reviewRequired: boolean;
+    startDate: string | null;
+    endDate: string | null;
+    treatments: Array<{
+        id: string;
+        name: string;
+        /**
+         * The alternate app icon the treatment shows, when it tests one.
+         */
+        appIconName: string | null;
+        /**
+         * When the treatment was applied to the original product page, if it was.
+         */
+        promotedAt: string | null;
+        localizations: Array<{
+            locale: string;
+            /**
+             * The device sizes this locale of the treatment has screenshots for, as Apple names them, such as APP_IPHONE_67.
+             */
+            screenshotDisplayTypes: Array<string>;
+            /**
+             * The device sizes this locale of the treatment has app previews for, such as IPHONE_67.
+             */
+            previewTypes: Array<string>;
+        }>;
+    }>;
+};
+
 export type GoogleBusinessLocationDetails = {
     locationId: string;
     /**
@@ -73427,6 +73502,196 @@ export type UpdateAppStoreListingResponses = {
 };
 
 export type UpdateAppStoreListingResponse = UpdateAppStoreListingResponses[keyof UpdateAppStoreListingResponses];
+
+export type ListAppStoreProductPageTestsData = {
+    body?: never;
+    path: {
+        /**
+         * A connected App Store Connect account.
+         */
+        accountId: string;
+        /**
+         * The app's Apple id, one of the apps the connection lists.
+         */
+        appId: string;
+    };
+    query?: never;
+    url: '/accounts/{accountId}/apps/{appId}/product-page-tests';
+};
+
+export type ListAppStoreProductPageTestsErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `account_not_found`, `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type ListAppStoreProductPageTestsError = ListAppStoreProductPageTestsErrors[keyof ListAppStoreProductPageTestsErrors];
+
+export type ListAppStoreProductPageTestsResponses = {
+    /**
+     * Success
+     */
+    200: {
+        data: Array<AppStoreProductPageTest>;
+    };
+};
+
+export type ListAppStoreProductPageTestsResponse = ListAppStoreProductPageTestsResponses[keyof ListAppStoreProductPageTestsResponses];
+
+export type GetAppStoreProductPageTestData = {
+    body?: never;
+    path: {
+        /**
+         * A connected App Store Connect account.
+         */
+        accountId: string;
+        /**
+         * The app's Apple id, one of the apps the connection lists.
+         */
+        appId: string;
+        /**
+         * The id of a test, as the list of tests gives it.
+         */
+        testId: string;
+    };
+    query?: never;
+    url: '/accounts/{accountId}/apps/{appId}/product-page-tests/{testId}';
+};
+
+export type GetAppStoreProductPageTestErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `account_not_found`, `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type GetAppStoreProductPageTestError = GetAppStoreProductPageTestErrors[keyof GetAppStoreProductPageTestErrors];
+
+export type GetAppStoreProductPageTestResponses = {
+    /**
+     * Success
+     */
+    200: AppStoreProductPageTestWithLocalizations;
+};
+
+export type GetAppStoreProductPageTestResponse = GetAppStoreProductPageTestResponses[keyof GetAppStoreProductPageTestResponses];
 
 export type GetGoogleBusinessLocationData = {
     body?: never;
