@@ -84,7 +84,7 @@ export type AccountConnectedWebhook = {
     createdAt: string;
     data: {
         /**
-         * True when a reconnect restored an existing account (same id).
+         * True when a reconnect restored an existing account (same id), including automatic recovery after an IMAP outage.
          */
         reconnected: boolean;
         /**
@@ -121,7 +121,7 @@ export type AccountDisconnectedWebhook = {
     data: {
         reason: {
             /**
-             * intentional: someone disconnected the account. unintentional: the platform refused its token, removed the number or uninstalled the app.
+             * intentional: someone disconnected the account. unintentional: the platform refused its token, removed the number or uninstalled the app, or the mail server was unreachable.
              */
             type: 'intentional' | 'unintentional';
             message: string;

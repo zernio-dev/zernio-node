@@ -28384,7 +28384,7 @@ export type WebhookPayloadAccountDisconnected = {
          */
         reasonCode?: 'auth_failed' | 'imap_disabled' | 'tls_error' | 'unreachable' | 'replaced' | 'app_uninstalled';
         /**
-         * IMAP mailboxes only: a hosted link, valid seven days, that reconnects the same account in place. Send it to the user.
+         * IMAP mailboxes only: a hosted link, valid seven days, that reconnects the same account in place. An unreachable server can recover automatically.
          */
         reconnectUrl?: string;
         providerError?: AuthProviderError;
