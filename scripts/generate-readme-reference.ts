@@ -169,9 +169,16 @@ function extractMethodsFromSpec(spec: OpenAPISpec): {
       const summary = operation.summary || '';
       const description = summary || operationId.replace(/([A-Z])/g, ' $1').trim();
 
+      // Keep display names and ordering separate from the SDK's case-sensitive paths.
+      // Match generate-client.ts, including nested Connect methods.
+      const namespace = RESOURCE_KEY_OVERRIDES[tag] || resourceName.toLowerCase();
+      const sub = namespace === 'connect'
+        ? pathStr.toLowerCase().match(/\/connect\/(facebook|googlebusiness|linkedin|pinterest|snapchat|bluesky|telegram)(?:\/|$)/)?.[1]
+        : undefined;
+      const prefix = sub ? `connect.${sub === 'googlebusiness' ? 'googleBusiness' : sub}` : namespace;
       resources[resourceName].push({
         name: operationId,
-        fullPath: `${resourceName}.${operationId}`,
+        fullPath: `${prefix}.${operationId}`,
         description,
       });
     }
@@ -205,7 +212,12 @@ function generateReferenceSection(
   resourceOrder: string[],
   displayNames: Record<string, string>
 ): string {
-  const lines: string[] = ['## SDK Reference', ''];
+  const lines: string[] = [
+    '## SDK Reference',
+    '',
+    'These tables cover the legacy v1 client. See the [v1 examples and configuration](https://github.com/zernio-dev/zernio-node/blob/f4d38fd1cbfcd364b3123c31df73d7aeb3bebed7/README.md#quick-start) for existing integrations. For new code, use [API v2](https://docs.zernio.com/sdks/node).',
+    '',
+  ];
 
   for (const resourceName of resourceOrder) {
     const methods = resources[resourceName] || [];

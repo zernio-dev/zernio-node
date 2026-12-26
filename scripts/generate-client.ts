@@ -327,14 +327,8 @@ export interface ClientOptions {
  * });
  *
  * async function main() {
- *   const post = await zernio.posts.create({
- *     body: {
- *       content: 'Hello from the Zernio SDK!',
- *       platforms: [{ platform: 'twitter', accountId: 'acc_123' }],
- *       publishNow: true,
- *     },
- *   });
- *   console.log(post.data);
+ *   const page = await zernio.v2.accounts.listAccounts({ query: { limit: 20 } });
+ *   for (const account of page.data) console.log(account.platform, account.id);
  * }
  *
  * main();
@@ -457,7 +451,7 @@ export class Zernio {
 ${namespaceProps.join('\n\n')}
 
   /**
-   * Send one conversion event to every destination saved for the profile (\`POST /v1/events\`). Rate limits, server
+   * Legacy v1 helper. For v2 use zernio.v2.tracking.createTrackingEvents. Rate limits, server
    * errors and network failures are retried with backoff; a refused event throws a \`TrackError\` naming the field
    * to fix. Resolves with the event's \`eventId\` (generated when you pass none), so your browser pixel can send
    * the same one and the platforms count the conversion once.

@@ -1,44 +1,38 @@
 /**
- * Example: send a purchase to every ad platform saved for a profile, deduplicated with the browser pixel.
- *
- * Run with: ZERNIO_API_KEY=... ZERNIO_PROFILE_ID=... npx tsx examples/send-conversion.ts
+ * Send a purchase with the browser's event ID and the original Unix timestamp in seconds.
+ * Use an API key with ads access and the ID of a profile with forwarding rules.
+ * Set ZERNIO_API_KEY, ZERNIO_PROFILE_ID, EVENT_ID, EVENT_TIME, BUYER_EMAIL and
+ * IDEMPOTENCY_KEY (a unique string per request, up to 255 characters), then run
+ * npx tsx examples/send-conversion.ts
  */
+import Zernio from '@zernio/node';
 
-import Zernio, { TrackError } from '@zernio/node';
+function required(name: string): string {
+  const value = process.env[name];
+  if (!value) throw new Error('Set ' + name);
+  return value;
+}
 
 async function main() {
   const zernio = new Zernio();
-
-  try {
-    const { eventId, response } = await zernio.track('Purchase', {
-      profileId: process.env['ZERNIO_PROFILE_ID'] ?? '',
-      value: 49.9,
-      currency: 'EUR',
-      orderId: 'ord_1',
-      user: {
-        email: 'jane@example.com',
-        phone: '+34600000000',
-        ip: '203.0.113.7',
-        userAgent: 'Mozilla/5.0',
-        fbp: 'fb.1.1700000000000.1234567890',
-        gclid: 'Cj0KCQiA',
-      },
-      properties: { content_type: 'product' },
-    });
-
-    // Give the same id to the pixel: fbq('track', 'Purchase', { value: 49.9, currency: 'EUR' }, { eventID: eventId })
-    console.log(`Sent ${eventId}`);
-    for (const destination of response.destinations) {
-      const outcome = destination.error ?? `${destination.eventsSent ?? 0} sent, ${destination.eventsFailed ?? 0} failed`;
-      console.log(`  - ${destination.platform}: ${outcome}`);
-    }
-  } catch (error) {
-    if (error instanceof TrackError) {
-      console.error(`Not sent (${error.code}${error.field ? `, fix ${error.field}` : ''}): ${error.message}`);
-      process.exit(1);
-    }
-    throw error;
-  }
+  const eventTime = Number(required('EVENT_TIME'));
+  if (!Number.isSafeInteger(eventTime) || eventTime <= 0) throw new Error('Expected Unix seconds');
+  const result = await zernio.v2.tracking.createTrackingEvents({
+    idempotencyKey: required('IDEMPOTENCY_KEY'), // reuse only for retries of this request
+    body: {
+      profileId: required('ZERNIO_PROFILE_ID'),
+      events: [{
+        eventName: 'Purchase',
+        eventId: required('EVENT_ID'),
+        eventTime,
+        value: 49.9,
+        currency: 'EUR',
+        user: { email: required('BUYER_EMAIL') },
+      }],
+    },
+  });
+  // Accepted for processing. Check delivery separately with getTrackingEvent using the same eventId and profileId.
+  console.log(result.eventsReceived, result.queuedDestinations);
 }
 
 main();
