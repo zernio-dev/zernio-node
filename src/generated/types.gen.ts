@@ -100503,6 +100503,14 @@ export type BoostPostResponse = ({
         reason?: string;
     }>;
     message?: string;
+    /**
+     * Top-level request fields this endpoint does not accept. Nothing is applied from them.
+     */
+    ignoredFields?: Array<(string)>;
+    /**
+     * Present with `ignoredFields` and names the ignored fields.
+     */
+    warnings?: Array<(string)>;
 } | {
     ad?: SingleAdWithIssues;
     message?: string;
@@ -100513,12 +100521,17 @@ export type BoostPostResponse = ({
      */
     managedReview?: (ManagedAdReview);
     /**
+     * Top-level request fields this endpoint does not accept. Nothing is applied from them.
+     */
+    ignoredFields?: Array<(string)>;
+    /**
      * Human-readable notes about the boost.
      *
      * - **With instagramVideoFallback:** one line saying how the Instagram video was boosted.
      * - **`activation_failed:` (Meta):** Meta refused the final switch to ACTIVE of the campaign, ad set or ad this boost created. Nothing was deleted and `message` says not everything is ACTIVE.
      * - **`activation_failed:` content:** names what was kept PAUSED and what was switched ACTIVE, and quotes Meta's error and the status calls that switch the PAUSED ones on later.
      * - **`replayed_paused:`:** a retry without Idempotency-Key inside the 10-minute dedup window found the stored ad PAUSED although it asks for ACTIVE. Carries the same status calls.
+     * - **`Ignored fields`:** names the request fields this endpoint does not accept, listed in `ignoredFields`.
      *
      */
     warnings?: Array<(string)>;

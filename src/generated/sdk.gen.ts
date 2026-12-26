@@ -22186,6 +22186,8 @@ export const getDsaRecommendations = <ThrowOnError extends boolean = false>(opti
  *
  * By default it provisions the whole hierarchy (campaign, ad set, ad).
  *
+ * A top-level field this endpoint does not accept does not fail the request: the response lists it in `ignoredFields`, with a `warnings` entry, and nothing is applied from it.
+ *
  * ### Attach shape (Meta)
  *
  * Send `adSetId` to put the ad under an EXISTING ad set instead, so that ad set keeps its learning phase.
