@@ -1,7 +1,8 @@
 /**
  * Example: Create and publish a post
  *
- * Run with: npx tsx examples/create-post.ts
+ * This publishes immediately to the first available X account.
+ * Set ZERNIO_API_KEY, then run: npx tsx examples/create-post.ts
  */
 
 import Zernio, { ZernioV2Error } from '@zernio/node';
@@ -12,16 +13,18 @@ async function main() {
 
   try {
     // List connected X accounts
-    const accountsData = await zernio.v2.accounts.listAccounts({ query: { platform: 'twitter' } });
+    const accountsData = await zernio.v2.accounts.listAccounts({
+      query: { platform: 'twitter', status: 'connected', excludeHidden: true },
+    });
     console.log('Connected accounts:');
     for (const account of accountsData.data) {
       console.log(`  - ${account.platform}: @${account.username} (${account.id})`);
     }
 
     // Find a Twitter account
-    const twitterAccount = accountsData.data.find((a) => a.platform === 'twitter');
+    const twitterAccount = accountsData.data.find((a) => !a.needsReconnection && a.platformStatus === 'active');
     if (!twitterAccount) {
-      console.log('No Twitter account connected. Skipping post creation.');
+      console.log('No X account ready to publish. Skipping post creation.');
       return;
     }
 

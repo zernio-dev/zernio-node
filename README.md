@@ -25,14 +25,16 @@ npm install @zernio/node
 
 ## Quick Start
 
-Set `ZERNIO_API_KEY` and use `zernio.v2` for new code. This example saves a draft for a connected X account. The v2 client returns each response body directly.
+Set `ZERNIO_API_KEY` in your environment. Save each TypeScript example as a separate `.mts` file and run it with `npx tsx example.mts`. This example saves a draft for a connected X account. The v2 client returns each response body directly.
 
 ```typescript
 import Zernio from '@zernio/node';
 
 const zernio = new Zernio();
-const page = await zernio.v2.accounts.listAccounts({ query: { platform: 'twitter', limit: 1 } });
-const account = page.data[0];
+const page = await zernio.v2.accounts.listAccounts({
+  query: { platform: 'twitter', status: 'connected', excludeHidden: true },
+});
+const account = page.data.find(a => !a.needsReconnection && a.platformStatus === 'active');
 if (!account) throw new Error('Connect an X account first');
 
 const post = await zernio.v2.posts.createPost({
@@ -45,17 +47,19 @@ const post = await zernio.v2.posts.createPost({
 console.log(post.id, post.status);
 ```
 
-To schedule, replace `isDraft` with `scheduledFor` set to a future ISO timestamp. For immediate publishing, use `publishNow: true` and check the job with `zernio.v2.waitForJob("job_post_" + post.id)`.
+To schedule, replace `isDraft` with `scheduledFor` set to a future ISO timestamp. For immediate publishing, replace `isDraft: true` with `publishNow: true` and check the job with `await zernio.v2.waitForJob("job_post_" + post.id)`.
 
 ### Send a conversion
 
-Use [createTrackingEvents](examples/send-conversion.ts) for API v2. Each event needs `eventName`, `eventTime` in Unix seconds, a stable `eventId` and `user`. Reuse the browser event ID for the same conversion. The older `zernio.track()` helper still uses API v1.
+Use [createTrackingEvents](https://github.com/zernio-dev/zernio-node/blob/main/examples/send-conversion.ts) with a profile ID and an API key with ads access. Each event needs `eventName`, `eventTime` in Unix seconds, a stable `eventId` and `user`. Reuse the browser event ID for the same conversion. The older `zernio.track()` helper still uses API v1.
 
 ## API v2
 
 See the [v2 operations](https://zernio.com/openapi-v2.json) for request fields and response schemas.
 
-The same client and API key reach v2 under `client.v2`, at `https://api.zernio.com/v2`. Namespaces follow the v2 tags and method names follow the v2 operation ids.
+The same client and API key reach v2 under `zernio.v2`, at `https://api.zernio.com/v2`. Namespaces follow the v2 tags and method names follow the v2 operation IDs.
+
+Set `VIDEO_URL` to a publicly accessible video URL before running this example.
 
 ```typescript
 import Zernio, { ZernioV2Error, ZernioV2JobError } from '@zernio/node';
@@ -69,14 +73,17 @@ for await (const post of zernio.v2.posts.listPostsAll({ query: { status: 'schedu
 }
 
 try {
+  const url = process.env.VIDEO_URL;
+  if (!url) throw new Error('Set VIDEO_URL');
   const job = await zernio.v2.media.createMediaPreparation({
-    body: { url: 'https://example.com/video.mp4', target: 'instagram' },
+    body: { url, target: 'instagram' },
   });
   const finished = await zernio.v2.waitForJob(job, { timeoutMs: 120_000 });
   console.log(finished.result);
 } catch (error) {
   if (error instanceof ZernioV2JobError) console.log(error.reason, error.job);
   else if (error instanceof ZernioV2Error) console.log(error.status, error.code, error.param, error.requestId);
+  else throw error;
 }
 ```
 
@@ -87,7 +94,7 @@ try {
 - Read-only POSTs without an idempotency key, such as the platform queries under `metrics`, are not replayed after a timeout or a lost response either.
 - `timeout` (60 s by default, `0` disables it) applies to each attempt; a per-call `timeout` or `signal` is also accepted.
 - Every list paged with a cursor has an `...All` method that yields each item across pages.
-- `waitForJob(jobOrId, { timeoutMs, intervalMs })` polls `GET /jobs/{id}` until the job succeeds and throws a `ZernioV2JobError` when it fails or the wait runs out.
+- `waitForJob(jobOrId, { timeoutMs, intervalMs })` polls `GET /jobs/{jobId}` until the job succeeds and throws a `ZernioV2JobError` when it fails or the wait runs out.
 - v2 types are exported under the `V2` namespace: `import type { V2 } from '@zernio/node'`.
 
 ### Retries, deadlines and observing calls
@@ -95,6 +102,9 @@ try {
 Every v2 method also takes these call options, and `deadline` and `onAttempt` can be set for the whole client under `v2`:
 
 ```typescript
+import Zernio from '@zernio/node';
+
+const zernio = new Zernio();
 const page = await zernio.v2.posts.listPosts({
   query: { limit: 20 },
   deadline: 5_000,
@@ -113,6 +123,8 @@ const page = await zernio.v2.posts.listPosts({
 - An error thrown by `onAttempt` or `onResponse` is ignored and never changes the call.
 
 ## SDK Reference
+
+These tables cover the legacy v1 client. See the [v1 examples and configuration](https://github.com/zernio-dev/zernio-node/blob/f4d38fd1cbfcd364b3123c31df73d7aeb3bebed7/README.md#quick-start) for existing integrations. For new code, use [API v2](https://docs.zernio.com/sdks/node).
 
 ### Posts
 | Method | Description |
@@ -336,19 +348,19 @@ const page = await zernio.v2.posts.listPosts({
 |--------|-------------|
 | `connect.listCampaignManagerProfiles()` | List Campaign Manager 360 profiles for a pending connect |
 | `connect.listConnectCustomDomains()` | List the workspace's custom domains |
-| `connect.listFacebookPages()` | List Facebook pages |
+| `connect.facebook.listFacebookPages()` | List Facebook pages |
 | `connect.listGoogleAnalyticsProperties()` | List Google Analytics properties for a pending connect |
 | `connect.listGoogleBusinessCategories()` | List Google Business Profile categories |
-| `connect.listGoogleBusinessLocations()` | List Google Business Profile locations |
+| `connect.googleBusiness.listGoogleBusinessLocations()` | List Google Business Profile locations |
 | `connect.listGoogleSearchConsoleSites()` | List Search Console sites for a pending connect |
 | `connect.listInstagramPages()` | List Pages with a linked Instagram account |
-| `connect.listLinkedInOrganizations()` | List LinkedIn orgs |
+| `connect.linkedin.listLinkedInOrganizations()` | List LinkedIn orgs |
 | `connect.listOAuthApps()` | List your OAuth apps |
 | `connect.listOrgConnections()` | List organization connections |
 | `connect.listOrgConnectionUsers()` | List an organization's users |
-| `connect.listPinterestBoardsForSelection()` | List Pinterest boards |
+| `connect.pinterest.listPinterestBoardsForSelection()` | List Pinterest boards |
 | `connect.listSlackChannels()` | List Slack channels for the channel picker |
-| `connect.listSnapchatProfiles()` | List Snapchat profiles |
+| `connect.snapchat.listSnapchatProfiles()` | List Snapchat profiles |
 | `connect.listWhatsAppPhoneNumbers()` | List numbers for selection |
 | `connect.createConnectCustomDomain()` | Add a custom domain |
 | `connect.createGoogleBusinessLocation()` | Create Google Business Profile location |
@@ -383,7 +395,7 @@ const page = await zernio.v2.posts.listPosts({
 | `connect.getShopifyConnectUrl()` | Get Shopify OAuth connect URL |
 | `connect.getStripeConnectUrl()` | Get Stripe connect URL |
 | `connect.getSubredditRules()` | Get subreddit rules |
-| `connect.getTelegramConnectStatus()` | Generate Telegram code |
+| `connect.telegram.getTelegramConnectStatus()` | Generate Telegram code |
 | `connect.getWebflowConnectUrl()` | Get Webflow OAuth URL |
 | `connect.getWechatConnectUrl()` | Get WeChat QR authorization URL |
 | `connect.getWechatIpWhitelist()` | Get WeChat IP whitelist |
@@ -408,7 +420,7 @@ const page = await zernio.v2.posts.listPosts({
 | `connect.addOrgConnectionMailbox()` | Add a mailbox from an organization connection |
 | `connect.assignGoogleBusinessLocation()` | Assign Google Business Profile location to another profile |
 | `connect.completeMetaAdsBusinessLogin()` | Complete Meta business login |
-| `connect.completeTelegramConnect()` | Check Telegram status |
+| `connect.telegram.completeTelegramConnect()` | Check Telegram status |
 | `connect.completeWhatsAppPhoneSelection()` | Complete number selection |
 | `connect.configureTikTokAdsBrandIdentity()` | Set TikTok brand identity |
 | `connect.connectAdRollAdsCredentials()` | Connect AdRoll conversions |
@@ -416,7 +428,7 @@ const page = await zernio.v2.posts.listPosts({
 | `connect.connectAppLovinAdsCredentials()` | Connect an AppLovin account (not available yet) |
 | `connect.connectAttentiveCredentials()` | Connect an Attentive company |
 | `connect.connectAwinCredentials()` | Connect an Awin advertiser |
-| `connect.connectBlueskyCredentials()` | Connect Bluesky account |
+| `connect.bluesky.connectBlueskyCredentials()` | Connect Bluesky account |
 | `connect.connectChargebeeCredentials()` | Connect a Chargebee site |
 | `connect.connectCriteoAdsCredentials()` | Connect a Criteo partner |
 | `connect.connectCustomEndpointCredentials()` | Connect a custom endpoint |
@@ -444,18 +456,18 @@ const page = await zernio.v2.posts.listPosts({
 | `connect.connectWhopAdsCredentials()` | Connect a Whop account |
 | `connect.connectWordPressWithApplicationPassword()` | Connect self-hosted WordPress with an application password |
 | `connect.handleOAuthCallback()` | Complete OAuth callback |
-| `connect.initiateTelegramConnect()` | Connect Telegram directly |
+| `connect.telegram.initiateTelegramConnect()` | Connect Telegram directly |
 | `connect.resyncPageWebhookSubscription()` | Re-subscribe an account to Zernio's webhooks |
 | `connect.searchGoogleBusinessLocations()` | Search existing Google listings |
 | `connect.selectCampaignManagerProfile()` | Connect the chosen Campaign Manager 360 profile |
-| `connect.selectFacebookPage()` | Select Facebook page |
+| `connect.facebook.selectFacebookPage()` | Select Facebook page |
 | `connect.selectGoogleAnalyticsProperty()` | Connect the chosen Google Analytics property |
-| `connect.selectGoogleBusinessLocation()` | Select Google Business Profile location |
+| `connect.googleBusiness.selectGoogleBusinessLocation()` | Select Google Business Profile location |
 | `connect.selectGoogleSearchConsoleSite()` | Connect the chosen Search Console site |
 | `connect.selectInstagramAccount()` | Select the Page whose Instagram account to connect |
-| `connect.selectLinkedInOrganization()` | Select LinkedIn org |
-| `connect.selectPinterestBoard()` | Select Pinterest board |
-| `connect.selectSnapchatProfile()` | Select Snapchat profile |
+| `connect.linkedin.selectLinkedInOrganization()` | Select LinkedIn org |
+| `connect.pinterest.selectPinterestBoard()` | Select Pinterest board |
+| `connect.snapchat.selectSnapchatProfile()` | Select Snapchat profile |
 | `connect.setRedditPostFlair()` | Set Reddit post flair |
 | `connect.startMicrosoftAdminConsent()` | Admin-consent link for a Microsoft tenant |
 | `connect.testOAuthApp()` | Check an OAuth app's keys |
@@ -473,340 +485,340 @@ const page = await zernio.v2.posts.listPosts({
 ### Account Settings
 | Method | Description |
 |--------|-------------|
-| `accountSettings.listFacebookAlbums()` | List a Facebook Page's photo albums |
-| `accountSettings.listFacebookBlockedUsers()` | List the people blocked on a Facebook Page |
-| `accountSettings.getFacebookPageImages()` | Get a Facebook Page's profile picture and cover |
-| `accountSettings.getFacebookPageInfo()` | Get a Facebook Page's public info |
-| `accountSettings.getInstagramIceBreakers()` | Get IG ice breakers |
-| `accountSettings.getMessengerGetStarted()` | Get FB Get Started button |
-| `accountSettings.getMessengerGreeting()` | Get FB greeting text |
-| `accountSettings.getMessengerIceBreakers()` | Get FB ice breakers |
-| `accountSettings.getMessengerMenu()` | Get persistent menu |
-| `accountSettings.getTelegramCommands()` | Get TG bot commands |
-| `accountSettings.getWechatServerConfig()` | Get WeChat server config |
-| `accountSettings.updateFacebookPageImages()` | Set a Facebook Page's profile picture or cover |
-| `accountSettings.updateFacebookPageInfo()` | Update a Facebook Page's public info |
-| `accountSettings.deleteInstagramIceBreakers()` | Delete IG ice breakers |
-| `accountSettings.deleteMessengerGetStarted()` | Delete FB Get Started button |
-| `accountSettings.deleteMessengerGreeting()` | Delete FB greeting text |
-| `accountSettings.deleteMessengerIceBreakers()` | Delete FB ice breakers |
-| `accountSettings.deleteMessengerMenu()` | Delete persistent menu |
-| `accountSettings.deleteTelegramCommands()` | Delete TG bot commands |
-| `accountSettings.blockFacebookUser()` | Block a person on a Facebook Page |
-| `accountSettings.setInstagramIceBreakers()` | Set IG ice breakers |
-| `accountSettings.setMessengerGetStarted()` | Set FB Get Started button |
-| `accountSettings.setMessengerGreeting()` | Set FB greeting text |
-| `accountSettings.setMessengerIceBreakers()` | Set FB ice breakers |
-| `accountSettings.setMessengerMenu()` | Set persistent menu |
-| `accountSettings.setTelegramCommands()` | Set TG bot commands |
-| `accountSettings.unblockFacebookUser()` | Unblock a person on a Facebook Page |
+| `accountsettings.listFacebookAlbums()` | List a Facebook Page's photo albums |
+| `accountsettings.listFacebookBlockedUsers()` | List the people blocked on a Facebook Page |
+| `accountsettings.getFacebookPageImages()` | Get a Facebook Page's profile picture and cover |
+| `accountsettings.getFacebookPageInfo()` | Get a Facebook Page's public info |
+| `accountsettings.getInstagramIceBreakers()` | Get IG ice breakers |
+| `accountsettings.getMessengerGetStarted()` | Get FB Get Started button |
+| `accountsettings.getMessengerGreeting()` | Get FB greeting text |
+| `accountsettings.getMessengerIceBreakers()` | Get FB ice breakers |
+| `accountsettings.getMessengerMenu()` | Get persistent menu |
+| `accountsettings.getTelegramCommands()` | Get TG bot commands |
+| `accountsettings.getWechatServerConfig()` | Get WeChat server config |
+| `accountsettings.updateFacebookPageImages()` | Set a Facebook Page's profile picture or cover |
+| `accountsettings.updateFacebookPageInfo()` | Update a Facebook Page's public info |
+| `accountsettings.deleteInstagramIceBreakers()` | Delete IG ice breakers |
+| `accountsettings.deleteMessengerGetStarted()` | Delete FB Get Started button |
+| `accountsettings.deleteMessengerGreeting()` | Delete FB greeting text |
+| `accountsettings.deleteMessengerIceBreakers()` | Delete FB ice breakers |
+| `accountsettings.deleteMessengerMenu()` | Delete persistent menu |
+| `accountsettings.deleteTelegramCommands()` | Delete TG bot commands |
+| `accountsettings.blockFacebookUser()` | Block a person on a Facebook Page |
+| `accountsettings.setInstagramIceBreakers()` | Set IG ice breakers |
+| `accountsettings.setMessengerGetStarted()` | Set FB Get Started button |
+| `accountsettings.setMessengerGreeting()` | Set FB greeting text |
+| `accountsettings.setMessengerIceBreakers()` | Set FB ice breakers |
+| `accountsettings.setMessengerMenu()` | Set persistent menu |
+| `accountsettings.setTelegramCommands()` | Set TG bot commands |
+| `accountsettings.unblockFacebookUser()` | Unblock a person on a Facebook Page |
 
 ### Ad Accounts
 | Method | Description |
 |--------|-------------|
-| `adAccounts.listAccountCallAssets()` | List account call assets |
-| `adAccounts.listAccountCallouts()` | List account callouts |
-| `adAccounts.listAccountSitelinks()` | List account sitelinks |
-| `adAccounts.listAccountStructuredSnippets()` | List account snippets |
-| `adAccounts.listAdAccounts()` | List ad accounts |
-| `adAccounts.listAdAccountUserInvitationApprovals()` | List invitations awaiting multi-party approval |
-| `adAccounts.listAdAccountUserInvitations()` | List user access invitations |
-| `adAccounts.listAdAccountUsers()` | Ad account users |
-| `adAccounts.listAdLabels()` | List ad labels |
-| `adAccounts.listAdNegativeKeywordLists()` | List negative keyword lists |
-| `adAccounts.listAdsBusinessCenters()` | List TikTok Business Centers |
-| `adAccounts.listAdsInstagramAccounts()` | List Instagram ad identities |
-| `adAccounts.listAdsInstagramPosts()` | List Instagram posts to boost |
-| `adAccounts.listAdStudies()` | A/B tests and lift studies |
-| `adAccounts.listAdvertisableApplications()` | List advertisable apps |
-| `adAccounts.listCustomConversions()` | List custom conversions |
-| `adAccounts.listHighDemandPeriods()` | List high-demand periods |
-| `adAccounts.listManagedAdReviews()` | List the Zernio check of ads |
-| `adAccounts.listMetaBusinesses()` | Businesses list |
-| `adAccounts.listMetaBusinessUsers()` | Business users |
-| `adAccounts.listPageUsers()` | Page users of a business |
-| `adAccounts.listTikTokAdPixels()` | List TikTok ad pixels |
-| `adAccounts.listValueRuleSets()` | List value rule sets |
-| `adAccounts.createAdAccount()` | Create ad account |
-| `adAccounts.createAdLabel()` | Create a Google Ads label |
-| `adAccounts.createAdNegativeKeywordList()` | Create a negative keyword list |
-| `adAccounts.createCustomConversion()` | Create custom conversion |
-| `adAccounts.createHighDemandPeriod()` | Schedule a budget increase |
-| `adAccounts.createManagedAdAccountPagePortfolio()` | Create a business portfolio for the Page |
-| `adAccounts.createManagedAdsDocumentUpload()` | Get an upload link for a verification document |
-| `adAccounts.createManagedAdsEnrollment()` | Apply for ad accounts by Zernio |
-| `adAccounts.createValueRuleSet()` | Create a value rule set |
-| `adAccounts.createZernioManagedAdAccount()` | Open an ad account by Zernio |
-| `adAccounts.getAdAccountBilling()` | Get ad account billing |
-| `adAccounts.getAdAccountFinance()` | Ad account finances |
-| `adAccounts.getAdAccountHealth()` | Check an ad account before creating ads |
-| `adAccounts.getAdAccountHierarchy()` | Get manager account hierarchy |
-| `adAccounts.getAdAccountLiveEntities()` | Read an ad account's campaigns and ad sets live |
-| `adAccounts.getAdBudget()` | Get the ad budget of ad accounts by Zernio |
-| `adAccounts.getAdComments()` | List comments on an ad |
-| `adAccounts.getAdNegativeKeywordList()` | Get a negative keyword list |
-| `adAccounts.getAdsActivityLog()` | Ad account change / audit log |
-| `adAccounts.getAdSpendStatement()` | Get the ad spend statement |
-| `adAccounts.getDsaDefaults()` | Get ad account DSA defaults |
-| `adAccounts.getDsaRecommendations()` | Get DSA recommendations |
-| `adAccounts.getIosFourteenCampaignLimits()` | Get iOS 14 campaign limits |
-| `adAccounts.getManagedAdAccountPage()` | Get the Page step of a Meta ad account by Zernio |
-| `adAccounts.getManagedAdsCapabilities()` | What ad accounts by Zernio cannot run |
-| `adAccounts.getManagedAdsEnrollment()` | Get the application for ad accounts by Zernio |
-| `adAccounts.getManagedAppAuthorization()` | Check a Meta app's authorization of an ad account by Zernio |
-| `adAccounts.getManagedMerchantCenter()` | Get the Merchant Center of a Google ad account by Zernio |
-| `adAccounts.getValueRuleSet()` | Read a value rule set |
-| `adAccounts.updateAccountCallAssets()` | Update account call assets |
-| `adAccounts.updateAccountCallouts()` | Update account callouts |
-| `adAccounts.updateAccountSitelinks()` | Update account sitelinks |
-| `adAccounts.updateAccountStructuredSnippets()` | Update account snippets |
-| `adAccounts.updateAdAccount()` | Update ad account settings |
-| `adAccounts.updateAdAccountManagerLink()` | Accept, decline, cancel or end a manager link |
-| `adAccounts.updateAdLabel()` | Update a Google Ads label |
-| `adAccounts.updateAdNegativeKeywordList()` | Rename a negative keyword list |
-| `adAccounts.updateManagedAdsEnrollment()` | Add verification details to the application |
-| `adAccounts.updateValueRuleSet()` | Replace a value rule set |
-| `adAccounts.deleteAdComment()` | Delete an ad comment |
-| `adAccounts.deleteAdNegativeKeywordList()` | Delete a negative keyword list |
-| `adAccounts.deleteValueRuleSet()` | Delete a value rule set |
-| `adAccounts.addAccountCallAssets()` | Add account call assets |
-| `adAccounts.addAccountCallouts()` | Add account callouts |
-| `adAccounts.addAccountSitelinks()` | Add account sitelinks |
-| `adAccounts.addAccountStructuredSnippets()` | Add account snippets |
-| `adAccounts.answerManagedAdsInfoRequest()` | Answer the review's request for a detail |
-| `adAccounts.askManagedAdsOwner()` | Ask an owner to finish the application |
-| `adAccounts.assignAdAccountUser()` | Assign a user to an ad account |
-| `adAccounts.assignPageUser()` | Assign a user to a Page |
-| `adAccounts.attachAdLabel()` | Attach a Google Ads label |
-| `adAccounts.changeManagedAdsContactEmail()` | Deprecated; update a pending application's contact email without sending a code |
-| `adAccounts.checkManagedAdAccountPage()` | Re-check the Page step now |
-| `adAccounts.checkManagedMerchantCenter()` | Check the Merchant Center website now |
-| `adAccounts.closeManagedAdAccount()` | Close an ad account by Zernio |
-| `adAccounts.connectManagedAdAccountConversions()` | Connect conversion tracking to an ad account by Zernio |
-| `adAccounts.connectManagedAdAccountPage()` | Connect a Page to a Meta ad account by Zernio |
-| `adAccounts.detachAdLabel()` | Detach a Google Ads label |
-| `adAccounts.disputeManagedAdReview()` | Ask a person to review an ad |
-| `adAccounts.editAdNegativeKeywordListKeywords()` | Add or remove negative list keywords |
-| `adAccounts.hideAdComment()` | Hide or unhide an ad comment |
-| `adAccounts.inviteAdAccountToManager()` | Invite a client account to a manager |
-| `adAccounts.inviteAdAccountUser()` | Invite a user to an ad account by email |
-| `adAccounts.keepManagedAdAccount()` | Keep an unused ad account by Zernio |
-| `adAccounts.pauseManagedAdAccount()` | Pause an ad account by Zernio |
-| `adAccounts.prefillManagedAdsEnrollment()` | Look up the business in a public registry |
-| `adAccounts.recheckManagedAdReview()` | Ask for a recheck of a paused ad |
-| `adAccounts.removeAccountCallAsset()` | Remove account call asset |
-| `adAccounts.removeAccountCallout()` | Remove account callout |
-| `adAccounts.removeAccountSitelink()` | Remove account sitelink |
-| `adAccounts.removeAccountStructuredSnippet()` | Remove account snippet |
-| `adAccounts.removeAdAccountUser()` | Remove a user from an ad account |
-| `adAccounts.removeAdLabel()` | Remove a Google Ads label |
-| `adAccounts.removePageUser()` | Remove a user from a Page |
-| `adAccounts.replaceAdNegativeKeywordListKeywords()` | Replace negative list keywords |
-| `adAccounts.replyToAdComment()` | Reply to an ad comment |
-| `adAccounts.resendManagedAdsVerification()` | Deprecated no-op; email verification codes are no longer sent |
-| `adAccounts.resumeManagedAdAccount()` | Resume an ad account by Zernio |
-| `adAccounts.revokeAdAccountUserInvitation()` | Revoke a user access invitation |
-| `adAccounts.setManagedAdAccountMonthlyCap()` | Set the monthly cap of an ad account by Zernio |
-| `adAccounts.setUpAdAccountBilling()` | Set up ad account billing (monthly invoicing) |
-| `adAccounts.startManagedMerchantCenter()` | Set up Merchant Center for a Google ad account by Zernio |
-| `adAccounts.stopManagedAdAccountSpend()` | Stop all ad spend on an ad account by Zernio |
-| `adAccounts.verifyManagedAdsContactEmail()` | Deprecated no-op; email verification codes are no longer required |
-| `adAccounts.withdrawAdAccountUserInvitationApproval()` | Withdraw an invitation awaiting multi-party approval |
+| `adaccounts.listAccountCallAssets()` | List account call assets |
+| `adaccounts.listAccountCallouts()` | List account callouts |
+| `adaccounts.listAccountSitelinks()` | List account sitelinks |
+| `adaccounts.listAccountStructuredSnippets()` | List account snippets |
+| `adaccounts.listAdAccounts()` | List ad accounts |
+| `adaccounts.listAdAccountUserInvitationApprovals()` | List invitations awaiting multi-party approval |
+| `adaccounts.listAdAccountUserInvitations()` | List user access invitations |
+| `adaccounts.listAdAccountUsers()` | Ad account users |
+| `adaccounts.listAdLabels()` | List ad labels |
+| `adaccounts.listAdNegativeKeywordLists()` | List negative keyword lists |
+| `adaccounts.listAdsBusinessCenters()` | List TikTok Business Centers |
+| `adaccounts.listAdsInstagramAccounts()` | List Instagram ad identities |
+| `adaccounts.listAdsInstagramPosts()` | List Instagram posts to boost |
+| `adaccounts.listAdStudies()` | A/B tests and lift studies |
+| `adaccounts.listAdvertisableApplications()` | List advertisable apps |
+| `adaccounts.listCustomConversions()` | List custom conversions |
+| `adaccounts.listHighDemandPeriods()` | List high-demand periods |
+| `adaccounts.listManagedAdReviews()` | List the Zernio check of ads |
+| `adaccounts.listMetaBusinesses()` | Businesses list |
+| `adaccounts.listMetaBusinessUsers()` | Business users |
+| `adaccounts.listPageUsers()` | Page users of a business |
+| `adaccounts.listTikTokAdPixels()` | List TikTok ad pixels |
+| `adaccounts.listValueRuleSets()` | List value rule sets |
+| `adaccounts.createAdAccount()` | Create ad account |
+| `adaccounts.createAdLabel()` | Create a Google Ads label |
+| `adaccounts.createAdNegativeKeywordList()` | Create a negative keyword list |
+| `adaccounts.createCustomConversion()` | Create custom conversion |
+| `adaccounts.createHighDemandPeriod()` | Schedule a budget increase |
+| `adaccounts.createManagedAdAccountPagePortfolio()` | Create a business portfolio for the Page |
+| `adaccounts.createManagedAdsDocumentUpload()` | Get an upload link for a verification document |
+| `adaccounts.createManagedAdsEnrollment()` | Apply for ad accounts by Zernio |
+| `adaccounts.createValueRuleSet()` | Create a value rule set |
+| `adaccounts.createZernioManagedAdAccount()` | Open an ad account by Zernio |
+| `adaccounts.getAdAccountBilling()` | Get ad account billing |
+| `adaccounts.getAdAccountFinance()` | Ad account finances |
+| `adaccounts.getAdAccountHealth()` | Check an ad account before creating ads |
+| `adaccounts.getAdAccountHierarchy()` | Get manager account hierarchy |
+| `adaccounts.getAdAccountLiveEntities()` | Read an ad account's campaigns and ad sets live |
+| `adaccounts.getAdBudget()` | Get the ad budget of ad accounts by Zernio |
+| `adaccounts.getAdComments()` | List comments on an ad |
+| `adaccounts.getAdNegativeKeywordList()` | Get a negative keyword list |
+| `adaccounts.getAdsActivityLog()` | Ad account change / audit log |
+| `adaccounts.getAdSpendStatement()` | Get the ad spend statement |
+| `adaccounts.getDsaDefaults()` | Get ad account DSA defaults |
+| `adaccounts.getDsaRecommendations()` | Get DSA recommendations |
+| `adaccounts.getIosFourteenCampaignLimits()` | Get iOS 14 campaign limits |
+| `adaccounts.getManagedAdAccountPage()` | Get the Page step of a Meta ad account by Zernio |
+| `adaccounts.getManagedAdsCapabilities()` | What ad accounts by Zernio cannot run |
+| `adaccounts.getManagedAdsEnrollment()` | Get the application for ad accounts by Zernio |
+| `adaccounts.getManagedAppAuthorization()` | Check a Meta app's authorization of an ad account by Zernio |
+| `adaccounts.getManagedMerchantCenter()` | Get the Merchant Center of a Google ad account by Zernio |
+| `adaccounts.getValueRuleSet()` | Read a value rule set |
+| `adaccounts.updateAccountCallAssets()` | Update account call assets |
+| `adaccounts.updateAccountCallouts()` | Update account callouts |
+| `adaccounts.updateAccountSitelinks()` | Update account sitelinks |
+| `adaccounts.updateAccountStructuredSnippets()` | Update account snippets |
+| `adaccounts.updateAdAccount()` | Update ad account settings |
+| `adaccounts.updateAdAccountManagerLink()` | Accept, decline, cancel or end a manager link |
+| `adaccounts.updateAdLabel()` | Update a Google Ads label |
+| `adaccounts.updateAdNegativeKeywordList()` | Rename a negative keyword list |
+| `adaccounts.updateManagedAdsEnrollment()` | Add verification details to the application |
+| `adaccounts.updateValueRuleSet()` | Replace a value rule set |
+| `adaccounts.deleteAdComment()` | Delete an ad comment |
+| `adaccounts.deleteAdNegativeKeywordList()` | Delete a negative keyword list |
+| `adaccounts.deleteValueRuleSet()` | Delete a value rule set |
+| `adaccounts.addAccountCallAssets()` | Add account call assets |
+| `adaccounts.addAccountCallouts()` | Add account callouts |
+| `adaccounts.addAccountSitelinks()` | Add account sitelinks |
+| `adaccounts.addAccountStructuredSnippets()` | Add account snippets |
+| `adaccounts.answerManagedAdsInfoRequest()` | Answer the review's request for a detail |
+| `adaccounts.askManagedAdsOwner()` | Ask an owner to finish the application |
+| `adaccounts.assignAdAccountUser()` | Assign a user to an ad account |
+| `adaccounts.assignPageUser()` | Assign a user to a Page |
+| `adaccounts.attachAdLabel()` | Attach a Google Ads label |
+| `adaccounts.changeManagedAdsContactEmail()` | Deprecated; update a pending application's contact email without sending a code |
+| `adaccounts.checkManagedAdAccountPage()` | Re-check the Page step now |
+| `adaccounts.checkManagedMerchantCenter()` | Check the Merchant Center website now |
+| `adaccounts.closeManagedAdAccount()` | Close an ad account by Zernio |
+| `adaccounts.connectManagedAdAccountConversions()` | Connect conversion tracking to an ad account by Zernio |
+| `adaccounts.connectManagedAdAccountPage()` | Connect a Page to a Meta ad account by Zernio |
+| `adaccounts.detachAdLabel()` | Detach a Google Ads label |
+| `adaccounts.disputeManagedAdReview()` | Ask a person to review an ad |
+| `adaccounts.editAdNegativeKeywordListKeywords()` | Add or remove negative list keywords |
+| `adaccounts.hideAdComment()` | Hide or unhide an ad comment |
+| `adaccounts.inviteAdAccountToManager()` | Invite a client account to a manager |
+| `adaccounts.inviteAdAccountUser()` | Invite a user to an ad account by email |
+| `adaccounts.keepManagedAdAccount()` | Keep an unused ad account by Zernio |
+| `adaccounts.pauseManagedAdAccount()` | Pause an ad account by Zernio |
+| `adaccounts.prefillManagedAdsEnrollment()` | Look up the business in a public registry |
+| `adaccounts.recheckManagedAdReview()` | Ask for a recheck of a paused ad |
+| `adaccounts.removeAccountCallAsset()` | Remove account call asset |
+| `adaccounts.removeAccountCallout()` | Remove account callout |
+| `adaccounts.removeAccountSitelink()` | Remove account sitelink |
+| `adaccounts.removeAccountStructuredSnippet()` | Remove account snippet |
+| `adaccounts.removeAdAccountUser()` | Remove a user from an ad account |
+| `adaccounts.removeAdLabel()` | Remove a Google Ads label |
+| `adaccounts.removePageUser()` | Remove a user from a Page |
+| `adaccounts.replaceAdNegativeKeywordListKeywords()` | Replace negative list keywords |
+| `adaccounts.replyToAdComment()` | Reply to an ad comment |
+| `adaccounts.resendManagedAdsVerification()` | Deprecated no-op; email verification codes are no longer sent |
+| `adaccounts.resumeManagedAdAccount()` | Resume an ad account by Zernio |
+| `adaccounts.revokeAdAccountUserInvitation()` | Revoke a user access invitation |
+| `adaccounts.setManagedAdAccountMonthlyCap()` | Set the monthly cap of an ad account by Zernio |
+| `adaccounts.setUpAdAccountBilling()` | Set up ad account billing (monthly invoicing) |
+| `adaccounts.startManagedMerchantCenter()` | Set up Merchant Center for a Google ad account by Zernio |
+| `adaccounts.stopManagedAdAccountSpend()` | Stop all ad spend on an ad account by Zernio |
+| `adaccounts.verifyManagedAdsContactEmail()` | Deprecated no-op; email verification codes are no longer required |
+| `adaccounts.withdrawAdAccountUserInvitationApproval()` | Withdraw an invitation awaiting multi-party approval |
 
 ### Ad Audiences
 | Method | Description |
 |--------|-------------|
-| `adAudiences.listAdAudiences()` | List custom audiences |
-| `adAudiences.listMetaSavedAudiences()` | List Meta saved audiences |
-| `adAudiences.createAdAudience()` | Create custom audience |
-| `adAudiences.getAdAudience()` | Get audience details |
-| `adAudiences.getMetaSavedAudience()` | Read a Meta saved audience |
-| `adAudiences.updateAdAudience()` | Update an audience |
-| `adAudiences.deleteAdAudience()` | Delete custom audience |
-| `adAudiences.addUsersToAdAudience()` | Add users to audience |
-| `adAudiences.removeUsersFromAdAudience()` | Remove users from audience |
-| `adAudiences.replaceAdAudienceCompanies()` | Replace audience companies |
+| `adaudiences.listAdAudiences()` | List custom audiences |
+| `adaudiences.listMetaSavedAudiences()` | List Meta saved audiences |
+| `adaudiences.createAdAudience()` | Create custom audience |
+| `adaudiences.getAdAudience()` | Get audience details |
+| `adaudiences.getMetaSavedAudience()` | Read a Meta saved audience |
+| `adaudiences.updateAdAudience()` | Update an audience |
+| `adaudiences.deleteAdAudience()` | Delete custom audience |
+| `adaudiences.addUsersToAdAudience()` | Add users to audience |
+| `adaudiences.removeUsersFromAdAudience()` | Remove users from audience |
+| `adaudiences.replaceAdAudienceCompanies()` | Replace audience companies |
 
 ### Ad Campaign Results
 | Method | Description |
 |--------|-------------|
-| `adCampaignResults.listCampaignResultConversionActions()` | List Google conversion actions for formulas |
-| `adCampaignResults.listCampaignResultMetrics()` | List your result metrics |
-| `adCampaignResults.listCampaignResults()` | List your results per campaign |
-| `adCampaignResults.getCampaignResultEvents()` | List the events that count as campaign results |
-| `adCampaignResults.getCampaignResultProfit()` | Get your profit setting |
-| `adCampaignResults.getCampaignResultsTotals()` | Get your results totals |
-| `adCampaignResults.getCampaignResultsUpload()` | Check a results upload |
-| `adCampaignResults.getTagNewAds()` | Get the Tag new ads setting |
-| `adCampaignResults.deleteCampaignResultMetric()` | Delete a formula |
-| `adCampaignResults.setCampaignResultEvents()` | Choose the events that count as campaign results |
-| `adCampaignResults.setCampaignResultMetric()` | Name a result metric or define a formula |
-| `adCampaignResults.setCampaignResultProfit()` | Set your margin and cost per order |
-| `adCampaignResults.setTagNewAds()` | Turn Tag new ads on or off |
-| `adCampaignResults.uploadCampaignResults()` | Upload your results per campaign |
+| `adcampaignresults.listCampaignResultConversionActions()` | List Google conversion actions for formulas |
+| `adcampaignresults.listCampaignResultMetrics()` | List your result metrics |
+| `adcampaignresults.listCampaignResults()` | List your results per campaign |
+| `adcampaignresults.getCampaignResultEvents()` | List the events that count as campaign results |
+| `adcampaignresults.getCampaignResultProfit()` | Get your profit setting |
+| `adcampaignresults.getCampaignResultsTotals()` | Get your results totals |
+| `adcampaignresults.getCampaignResultsUpload()` | Check a results upload |
+| `adcampaignresults.getTagNewAds()` | Get the Tag new ads setting |
+| `adcampaignresults.deleteCampaignResultMetric()` | Delete a formula |
+| `adcampaignresults.setCampaignResultEvents()` | Choose the events that count as campaign results |
+| `adcampaignresults.setCampaignResultMetric()` | Name a result metric or define a formula |
+| `adcampaignresults.setCampaignResultProfit()` | Set your margin and cost per order |
+| `adcampaignresults.setTagNewAds()` | Turn Tag new ads on or off |
+| `adcampaignresults.uploadCampaignResults()` | Upload your results per campaign |
 
 ### Ad Campaigns
 | Method | Description |
 |--------|-------------|
-| `adCampaigns.listAdCampaigns()` | List campaigns |
-| `adCampaigns.listAdGroupAssets()` | List ad-group assets |
-| `adCampaigns.listAdKeywords()` | List Search keywords |
-| `adCampaigns.listAds()` | List ads |
-| `adCampaigns.listAdsAlerts()` | List ads that need attention |
-| `adCampaigns.listAdsByPerformance()` | Rank ads by performance |
-| `adCampaigns.listAdSets()` | List ad sets |
-| `adCampaigns.listBidStrategies()` | List portfolio bid strategies |
-| `adCampaigns.listCampaignAssets()` | List campaign assets |
-| `adCampaigns.listCampaignNegativeKeywordLists()` | List campaign negative lists |
-| `adCampaigns.listCampaignNegativeKeywords()` | List campaign-level negative keywords |
-| `adCampaigns.listGoogleAssetGroups()` | List Performance Max asset groups |
-| `adCampaigns.listGoogleRecommendations()` | List Google Ads recommendations |
-| `adCampaigns.listSharedBudgets()` | List shared budgets |
-| `adCampaigns.listTikTokSmartPlusReviews()` | Review status of every TikTok Smart+ ad of an advertiser |
-| `adCampaigns.bulkUpdateAdCampaignStatus()` | Pause or resume many campaigns |
-| `adCampaigns.createAdCampaign()` | Create a standalone campaign |
-| `adCampaigns.createAdSet()` | Create a standalone ad group |
-| `adCampaigns.createBidStrategy()` | Create portfolio bid strategy |
-| `adCampaigns.createGoogleAssetGroup()` | Create a Performance Max asset group |
-| `adCampaigns.createSharedBudget()` | Create a shared budget |
-| `adCampaigns.createStandaloneAd()` | Create standalone ad |
-| `adCampaigns.getAd()` | Get ad details |
-| `adCampaigns.getAdCampaignDetails()` | Get live campaign details |
-| `adCampaigns.getAdReview()` | Read the platform's review verdict for an ad |
-| `adCampaigns.getAdSetDetails()` | Get live ad-set details |
-| `adCampaigns.getAdSetTargeting()` | Read an ad group's targeting and schedule |
-| `adCampaigns.getAdsTimeline()` | Get daily account metrics |
-| `adCampaigns.getAdTree()` | Get campaign tree |
-| `adCampaigns.getCampaignAdSchedule()` | Read a campaign's ad schedule (dayparting) |
-| `adCampaigns.getCampaignBidding()` | Read a campaign's current bidding |
-| `adCampaigns.getCampaignConversionGoals()` | Get campaign conversion goals |
-| `adCampaigns.getCampaignTargeting()` | Read a Google campaign's device, location, excluded location, language, and user list targeting |
-| `adCampaigns.getGoogleAssetGroup()` | Get a Performance Max asset group |
-| `adCampaigns.getTikTokSmartPlusAdReview()` | Review status of each creative in a TikTok Smart+ ad |
-| `adCampaigns.updateAd()` | Update ad |
-| `adCampaigns.updateAdCampaign()` | Update a campaign |
-| `adCampaigns.updateAdCampaignStatus()` | Pause or resume a campaign |
-| `adCampaigns.updateAdGroupAssets()` | Update ad-group assets |
-| `adCampaigns.updateAdKeyword()` | Update a Search keyword |
-| `adCampaigns.updateAdSet()` | Update an ad set |
-| `adCampaigns.updateAdSetStatus()` | Pause or resume a single ad set |
-| `adCampaigns.updateAdStatus()` | Pause or resume a single ad |
-| `adCampaigns.updateBidStrategy()` | Update portfolio bid strategy |
-| `adCampaigns.updateCampaignAdSchedule()` | Replace a campaign's ad schedule (dayparting) |
-| `adCampaigns.updateCampaignAssets()` | Update campaign assets |
-| `adCampaigns.updateCampaignConversionGoals()` | Update campaign conversion goals |
-| `adCampaigns.updateCampaignTargeting()` | Edit a Google campaign's device, location, excluded location, language, user list, or audience mode targeting |
-| `adCampaigns.updateGoogleAssetGroup()` | Update a Performance Max asset group |
-| `adCampaigns.deleteAd()` | Cancel an ad |
-| `adCampaigns.deleteAdCampaign()` | Delete a campaign |
-| `adCampaigns.deleteAdSet()` | Delete an ad set |
-| `adCampaigns.addAdKeywords()` | Add Search ad-group keywords |
-| `adCampaigns.applyGoogleRecommendations()` | Apply Google Ads recommendations |
-| `adCampaigns.attachAdGroupAssets()` | Attach ad-group assets |
-| `adCampaigns.attachCampaignAssets()` | Attach campaign assets |
-| `adCampaigns.boostPost()` | Boost post as ad |
-| `adCampaigns.dismissAdsAlert()` | Dismiss an ads alert |
-| `adCampaigns.dismissGoogleRecommendations()` | Dismiss Google Ads recommendations |
-| `adCampaigns.duplicateAd()` | Duplicate an ad |
-| `adCampaigns.duplicateAdCampaign()` | Duplicate a campaign |
-| `adCampaigns.duplicateAdSet()` | Duplicate an ad set |
-| `adCampaigns.editCampaignNegativeKeywordLists()` | Attach or detach campaign negative lists |
-| `adCampaigns.editCampaignNegativeKeywords()` | Add or remove campaign-level negative keywords |
-| `adCampaigns.editGoogleAssetGroupAssets()` | Link or unlink asset group assets |
-| `adCampaigns.removeAdGroupAssets()` | Remove ad-group assets |
-| `adCampaigns.removeAdKeyword()` | Remove a Search keyword |
-| `adCampaigns.removeCampaignAssets()` | Remove campaign assets |
-| `adCampaigns.removeGoogleAssetGroup()` | Remove a Performance Max asset group |
-| `adCampaigns.replaceCampaignNegativeKeywordLists()` | Replace campaign negative lists |
-| `adCampaigns.replaceCampaignNegativeKeywords()` | Replace campaign-level negative keywords |
-| `adCampaigns.replaceGoogleListingGroupFilters()` | Replace an asset group's listing-group tree |
+| `adcampaigns.listAdCampaigns()` | List campaigns |
+| `adcampaigns.listAdGroupAssets()` | List ad-group assets |
+| `adcampaigns.listAdKeywords()` | List Search keywords |
+| `adcampaigns.listAds()` | List ads |
+| `adcampaigns.listAdsAlerts()` | List ads that need attention |
+| `adcampaigns.listAdsByPerformance()` | Rank ads by performance |
+| `adcampaigns.listAdSets()` | List ad sets |
+| `adcampaigns.listBidStrategies()` | List portfolio bid strategies |
+| `adcampaigns.listCampaignAssets()` | List campaign assets |
+| `adcampaigns.listCampaignNegativeKeywordLists()` | List campaign negative lists |
+| `adcampaigns.listCampaignNegativeKeywords()` | List campaign-level negative keywords |
+| `adcampaigns.listGoogleAssetGroups()` | List Performance Max asset groups |
+| `adcampaigns.listGoogleRecommendations()` | List Google Ads recommendations |
+| `adcampaigns.listSharedBudgets()` | List shared budgets |
+| `adcampaigns.listTikTokSmartPlusReviews()` | Review status of every TikTok Smart+ ad of an advertiser |
+| `adcampaigns.bulkUpdateAdCampaignStatus()` | Pause or resume many campaigns |
+| `adcampaigns.createAdCampaign()` | Create a standalone campaign |
+| `adcampaigns.createAdSet()` | Create a standalone ad group |
+| `adcampaigns.createBidStrategy()` | Create portfolio bid strategy |
+| `adcampaigns.createGoogleAssetGroup()` | Create a Performance Max asset group |
+| `adcampaigns.createSharedBudget()` | Create a shared budget |
+| `adcampaigns.createStandaloneAd()` | Create standalone ad |
+| `adcampaigns.getAd()` | Get ad details |
+| `adcampaigns.getAdCampaignDetails()` | Get live campaign details |
+| `adcampaigns.getAdReview()` | Read the platform's review verdict for an ad |
+| `adcampaigns.getAdSetDetails()` | Get live ad-set details |
+| `adcampaigns.getAdSetTargeting()` | Read an ad group's targeting and schedule |
+| `adcampaigns.getAdsTimeline()` | Get daily account metrics |
+| `adcampaigns.getAdTree()` | Get campaign tree |
+| `adcampaigns.getCampaignAdSchedule()` | Read a campaign's ad schedule (dayparting) |
+| `adcampaigns.getCampaignBidding()` | Read a campaign's current bidding |
+| `adcampaigns.getCampaignConversionGoals()` | Get campaign conversion goals |
+| `adcampaigns.getCampaignTargeting()` | Read a Google campaign's device, location, excluded location, language, and user list targeting |
+| `adcampaigns.getGoogleAssetGroup()` | Get a Performance Max asset group |
+| `adcampaigns.getTikTokSmartPlusAdReview()` | Review status of each creative in a TikTok Smart+ ad |
+| `adcampaigns.updateAd()` | Update ad |
+| `adcampaigns.updateAdCampaign()` | Update a campaign |
+| `adcampaigns.updateAdCampaignStatus()` | Pause or resume a campaign |
+| `adcampaigns.updateAdGroupAssets()` | Update ad-group assets |
+| `adcampaigns.updateAdKeyword()` | Update a Search keyword |
+| `adcampaigns.updateAdSet()` | Update an ad set |
+| `adcampaigns.updateAdSetStatus()` | Pause or resume a single ad set |
+| `adcampaigns.updateAdStatus()` | Pause or resume a single ad |
+| `adcampaigns.updateBidStrategy()` | Update portfolio bid strategy |
+| `adcampaigns.updateCampaignAdSchedule()` | Replace a campaign's ad schedule (dayparting) |
+| `adcampaigns.updateCampaignAssets()` | Update campaign assets |
+| `adcampaigns.updateCampaignConversionGoals()` | Update campaign conversion goals |
+| `adcampaigns.updateCampaignTargeting()` | Edit a Google campaign's device, location, excluded location, language, user list, or audience mode targeting |
+| `adcampaigns.updateGoogleAssetGroup()` | Update a Performance Max asset group |
+| `adcampaigns.deleteAd()` | Cancel an ad |
+| `adcampaigns.deleteAdCampaign()` | Delete a campaign |
+| `adcampaigns.deleteAdSet()` | Delete an ad set |
+| `adcampaigns.addAdKeywords()` | Add Search ad-group keywords |
+| `adcampaigns.applyGoogleRecommendations()` | Apply Google Ads recommendations |
+| `adcampaigns.attachAdGroupAssets()` | Attach ad-group assets |
+| `adcampaigns.attachCampaignAssets()` | Attach campaign assets |
+| `adcampaigns.boostPost()` | Boost post as ad |
+| `adcampaigns.dismissAdsAlert()` | Dismiss an ads alert |
+| `adcampaigns.dismissGoogleRecommendations()` | Dismiss Google Ads recommendations |
+| `adcampaigns.duplicateAd()` | Duplicate an ad |
+| `adcampaigns.duplicateAdCampaign()` | Duplicate a campaign |
+| `adcampaigns.duplicateAdSet()` | Duplicate an ad set |
+| `adcampaigns.editCampaignNegativeKeywordLists()` | Attach or detach campaign negative lists |
+| `adcampaigns.editCampaignNegativeKeywords()` | Add or remove campaign-level negative keywords |
+| `adcampaigns.editGoogleAssetGroupAssets()` | Link or unlink asset group assets |
+| `adcampaigns.removeAdGroupAssets()` | Remove ad-group assets |
+| `adcampaigns.removeAdKeyword()` | Remove a Search keyword |
+| `adcampaigns.removeCampaignAssets()` | Remove campaign assets |
+| `adcampaigns.removeGoogleAssetGroup()` | Remove a Performance Max asset group |
+| `adcampaigns.replaceCampaignNegativeKeywordLists()` | Replace campaign negative lists |
+| `adcampaigns.replaceCampaignNegativeKeywords()` | Replace campaign-level negative keywords |
+| `adcampaigns.replaceGoogleListingGroupFilters()` | Replace an asset group's listing-group tree |
 
 ### Ad Changes
 | Method | Description |
 |--------|-------------|
-| `adChanges.listAdChanges()` | List staged ad changes |
-| `adChanges.getAdChange()` | Get a staged ad change |
-| `adChanges.updateAdChange()` | Edit or refresh a staged ad change |
-| `adChanges.confirmAdChange()` | Confirm a staged ad change |
-| `adChanges.discardAdChange()` | Discard a staged ad change |
-| `adChanges.restageAdChange()` | Stage a failed ad change again |
+| `adchanges.listAdChanges()` | List staged ad changes |
+| `adchanges.getAdChange()` | Get a staged ad change |
+| `adchanges.updateAdChange()` | Edit or refresh a staged ad change |
+| `adchanges.confirmAdChange()` | Confirm a staged ad change |
+| `adchanges.discardAdChange()` | Discard a staged ad change |
+| `adchanges.restageAdChange()` | Stage a failed ad change again |
 
 ### Ad Creatives
 | Method | Description |
 |--------|-------------|
-| `adCreatives.listAdCreatives()` | Creative library |
-| `adCreatives.listAdImages()` | Ad image library |
-| `adCreatives.listAdsTikTokIdentities()` | List TikTok ad identities |
-| `adCreatives.listAdVideos()` | Ad video library |
-| `adCreatives.listPartnershipAdContent()` | List partnership ad content |
-| `adCreatives.listPartnershipAdPermissions()` | List partnership permissions |
-| `adCreatives.listPartnershipBoostAccess()` | List brands allowed to boost a post |
-| `adCreatives.listPartnershipCreatorPosts()` | List creator posts |
-| `adCreatives.createAdCreative()` | Create a standalone creative |
-| `adCreatives.createPartnershipAdCode()` | Create a partnership ad code |
-| `adCreatives.getAdCreative()` | Creative details |
-| `adCreatives.getAdMedia()` | Direct video and image URLs for an ad |
-| `adCreatives.getAdPreviews()` | Render previews of an existing ad |
-| `adCreatives.getAdVideoStatus()` | Get ad video processing status |
-| `adCreatives.updateAdCreative()` | Rename a creative |
-| `adCreatives.deleteAdCreative()` | Delete a creative |
-| `adCreatives.deleteAdVideo()` | Delete an ad video |
-| `adCreatives.deletePartnershipAdCode()` | Delete a partnership ad code |
-| `adCreatives.approvePartnershipCreator()` | Approve a creator |
-| `adCreatives.checkPartnershipApprovedCreators()` | Check approved creators |
-| `adCreatives.generateAdPreviews()` | Render pre-create ad previews |
-| `adCreatives.removePartnershipApprovedCreator()` | Remove an approved creator |
-| `adCreatives.setPartnershipAdPermission()` | Set partnership permission |
-| `adCreatives.setPartnershipBoostAccess()` | Allow or stop a brand boosting a post |
-| `adCreatives.uploadAdImage()` | Upload an ad image from base64 |
-| `adCreatives.uploadAdVideo()` | Upload an ad video |
+| `adcreatives.listAdCreatives()` | Creative library |
+| `adcreatives.listAdImages()` | Ad image library |
+| `adcreatives.listAdsTikTokIdentities()` | List TikTok ad identities |
+| `adcreatives.listAdVideos()` | Ad video library |
+| `adcreatives.listPartnershipAdContent()` | List partnership ad content |
+| `adcreatives.listPartnershipAdPermissions()` | List partnership permissions |
+| `adcreatives.listPartnershipBoostAccess()` | List brands allowed to boost a post |
+| `adcreatives.listPartnershipCreatorPosts()` | List creator posts |
+| `adcreatives.createAdCreative()` | Create a standalone creative |
+| `adcreatives.createPartnershipAdCode()` | Create a partnership ad code |
+| `adcreatives.getAdCreative()` | Creative details |
+| `adcreatives.getAdMedia()` | Direct video and image URLs for an ad |
+| `adcreatives.getAdPreviews()` | Render previews of an existing ad |
+| `adcreatives.getAdVideoStatus()` | Get ad video processing status |
+| `adcreatives.updateAdCreative()` | Rename a creative |
+| `adcreatives.deleteAdCreative()` | Delete a creative |
+| `adcreatives.deleteAdVideo()` | Delete an ad video |
+| `adcreatives.deletePartnershipAdCode()` | Delete a partnership ad code |
+| `adcreatives.approvePartnershipCreator()` | Approve a creator |
+| `adcreatives.checkPartnershipApprovedCreators()` | Check approved creators |
+| `adcreatives.generateAdPreviews()` | Render pre-create ad previews |
+| `adcreatives.removePartnershipApprovedCreator()` | Remove an approved creator |
+| `adcreatives.setPartnershipAdPermission()` | Set partnership permission |
+| `adcreatives.setPartnershipBoostAccess()` | Allow or stop a brand boosting a post |
+| `adcreatives.uploadAdImage()` | Upload an ad image from base64 |
+| `adcreatives.uploadAdVideo()` | Upload an ad video |
 
 ### Ad Insights
 | Method | Description |
 |--------|-------------|
-| `adInsights.listLocalServicesLeadConversations()` | List lead conversations |
-| `adInsights.listLocalServicesLeads()` | Google Local Services Ads leads |
-| `adInsights.createAdInsightsReport()` | Submit async insights report |
-| `adInsights.getAdAnalytics()` | Get ad analytics |
-| `adInsights.getAdInsightsReport()` | Poll an async insights report run |
-| `adInsights.getAdsSearchTerms()` | Search terms report |
-| `adInsights.getCampaignAnalytics()` | Get campaign analytics |
-| `adInsights.getTikTokSmartPlusMaterialReport()` | Per-creative performance inside TikTok Smart+ ads |
-| `adInsights.generateKeywordHistoricalMetrics()` | Get historical keyword metrics |
-| `adInsights.generateKeywordIdeas()` | Generate keyword ideas |
-| `adInsights.queryAdInsights()` | Flexible live insights query |
+| `adinsights.listLocalServicesLeadConversations()` | List lead conversations |
+| `adinsights.listLocalServicesLeads()` | Google Local Services Ads leads |
+| `adinsights.createAdInsightsReport()` | Submit async insights report |
+| `adinsights.getAdAnalytics()` | Get ad analytics |
+| `adinsights.getAdInsightsReport()` | Poll an async insights report run |
+| `adinsights.getAdsSearchTerms()` | Search terms report |
+| `adinsights.getCampaignAnalytics()` | Get campaign analytics |
+| `adinsights.getTikTokSmartPlusMaterialReport()` | Per-creative performance inside TikTok Smart+ ads |
+| `adinsights.generateKeywordHistoricalMetrics()` | Get historical keyword metrics |
+| `adinsights.generateKeywordIdeas()` | Generate keyword ideas |
+| `adinsights.queryAdInsights()` | Flexible live insights query |
 
 ### Ad Library
 | Method | Description |
 |--------|-------------|
-| `adLibrary.searchAdLibrary()` | Search the public Ad Library |
+| `adlibrary.searchAdLibrary()` | Search the public Ad Library |
 
 ### Ad Rules
 | Method | Description |
 |--------|-------------|
-| `adRules.listAdAccountRuleAlerts()` | List an ad account's open alerts |
-| `adRules.listAdRuleActivity()` | List every change ad rules made |
-| `adRules.listAdRuleAlerts()` | List a rule's alerts |
-| `adRules.listAdRuleRuns()` | List an ad rule's runs |
-| `adRules.listAdRules()` | List ad rules |
-| `adRules.listAdRuleTemplates()` | List ready-made ad rules |
-| `adRules.createAdRule()` | Create an ad rule |
-| `adRules.getAdRule()` | Get an ad rule |
-| `adRules.getAdRuleHourlyWindows()` | Check whether an ad account has hourly windows |
-| `adRules.updateAdRule()` | Update an ad rule |
-| `adRules.deleteAdRule()` | Delete an ad rule |
-| `adRules.previewAdRule()` | Preview an ad rule |
-| `adRules.undoAdRuleActivity()` | Undo a change an ad rule made |
+| `adrules.listAdAccountRuleAlerts()` | List an ad account's open alerts |
+| `adrules.listAdRuleActivity()` | List every change ad rules made |
+| `adrules.listAdRuleAlerts()` | List a rule's alerts |
+| `adrules.listAdRuleRuns()` | List an ad rule's runs |
+| `adrules.listAdRules()` | List ad rules |
+| `adrules.listAdRuleTemplates()` | List ready-made ad rules |
+| `adrules.createAdRule()` | Create an ad rule |
+| `adrules.getAdRule()` | Get an ad rule |
+| `adrules.getAdRuleHourlyWindows()` | Check whether an ad account has hourly windows |
+| `adrules.updateAdRule()` | Update an ad rule |
+| `adrules.deleteAdRule()` | Delete an ad rule |
+| `adrules.previewAdRule()` | Preview an ad rule |
+| `adrules.undoAdRuleActivity()` | Undo a change an ad rule made |
 
 ### Ad Targeting
 | Method | Description |
 |--------|-------------|
-| `adTargeting.getLinkedInBidPricing()` | Suggested bid and budget bounds |
-| `adTargeting.getLinkedInSupplyForecast()` | Forecast ad delivery |
-| `adTargeting.browseAdTargeting()` | Browse targeting categories |
-| `adTargeting.estimateAdReach()` | Estimate audience reach |
-| `adTargeting.searchAdInterests()` | Search targeting interests |
-| `adTargeting.searchAdTargeting()` | Search targeting options |
+| `adtargeting.getLinkedInBidPricing()` | Suggested bid and budget bounds |
+| `adtargeting.getLinkedInSupplyForecast()` | Forecast ad delivery |
+| `adtargeting.browseAdTargeting()` | Browse targeting categories |
+| `adtargeting.estimateAdReach()` | Estimate audience reach |
+| `adtargeting.searchAdInterests()` | Search targeting interests |
+| `adtargeting.searchAdTargeting()` | Search targeting options |
 
 ### Automations
 | Method | Description |
@@ -869,23 +881,23 @@ const page = await zernio.v2.posts.listPosts({
 ### Branded Calling
 | Method | Description |
 |--------|-------------|
-| `brandedCalling.listBrandedCallingCallReasons()` | List pre-approved call reasons |
-| `brandedCalling.listBrandedCallingEnterprises()` | List registered businesses |
-| `brandedCalling.listBrandedCallingIdentities()` | List caller identities |
-| `brandedCalling.listBrandedCallingIdentityNumbers()` | List the numbers on a caller identity |
-| `brandedCalling.createBrandedCallingEnterprise()` | Register a business for Branded Calling |
-| `brandedCalling.createBrandedCallingIdentity()` | Create a caller identity |
-| `brandedCalling.getBrandedCallingEnterprise()` | Get a registered business |
-| `brandedCalling.getBrandedCallingIdentity()` | Get a caller identity |
-| `brandedCalling.updateBrandedCallingIdentity()` | Edit or resubmit a caller identity |
-| `brandedCalling.deleteBrandedCallingEnterprise()` | Delete a registered business |
-| `brandedCalling.deleteBrandedCallingIdentity()` | Delete a caller identity |
-| `brandedCalling.attachBrandedCallingNumbers()` | Attach numbers to a verified identity |
-| `brandedCalling.confirmBrandedCallingAuthorizerEmail()` | Confirm the authorizer's code |
-| `brandedCalling.detachBrandedCallingNumbers()` | Detach numbers from an identity |
-| `brandedCalling.preflightBrandedCallingIdentity()` | Dry-run a caller identity before creating it |
-| `brandedCalling.resendBrandedCallingAuthorizerCode()` | Resend the authorizer's code |
-| `brandedCalling.shareBrandedCallingIdentityForm()` | Create a caller identity share link |
+| `brandedcalling.listBrandedCallingCallReasons()` | List pre-approved call reasons |
+| `brandedcalling.listBrandedCallingEnterprises()` | List registered businesses |
+| `brandedcalling.listBrandedCallingIdentities()` | List caller identities |
+| `brandedcalling.listBrandedCallingIdentityNumbers()` | List the numbers on a caller identity |
+| `brandedcalling.createBrandedCallingEnterprise()` | Register a business for Branded Calling |
+| `brandedcalling.createBrandedCallingIdentity()` | Create a caller identity |
+| `brandedcalling.getBrandedCallingEnterprise()` | Get a registered business |
+| `brandedcalling.getBrandedCallingIdentity()` | Get a caller identity |
+| `brandedcalling.updateBrandedCallingIdentity()` | Edit or resubmit a caller identity |
+| `brandedcalling.deleteBrandedCallingEnterprise()` | Delete a registered business |
+| `brandedcalling.deleteBrandedCallingIdentity()` | Delete a caller identity |
+| `brandedcalling.attachBrandedCallingNumbers()` | Attach numbers to a verified identity |
+| `brandedcalling.confirmBrandedCallingAuthorizerEmail()` | Confirm the authorizer's code |
+| `brandedcalling.detachBrandedCallingNumbers()` | Detach numbers from an identity |
+| `brandedcalling.preflightBrandedCallingIdentity()` | Dry-run a caller identity before creating it |
+| `brandedcalling.resendBrandedCallingAuthorizerCode()` | Resend the authorizer's code |
+| `brandedcalling.shareBrandedCallingIdentityForm()` | Create a caller identity share link |
 
 ### Broadcasts
 | Method | Description |
@@ -904,61 +916,61 @@ const page = await zernio.v2.posts.listPosts({
 ### Business Agent
 | Method | Description |
 |--------|-------------|
-| `businessAgent.listBusinessAgentAllowlist()` | List allowlisted consumers |
-| `businessAgent.listBusinessAgentConnectors()` | List connectors |
-| `businessAgent.listBusinessAgentConnectorTools()` | List connector tools |
-| `businessAgent.listBusinessAgentFaqs()` | List FAQs |
-| `businessAgent.listBusinessAgentFiles()` | List knowledge files |
-| `businessAgent.listBusinessAgentSettings()` | List agent settings |
-| `businessAgent.listBusinessAgentSkills()` | List skills |
-| `businessAgent.listBusinessAgentUiSkills()` | List UI skills |
-| `businessAgent.listBusinessAgentWebsites()` | List crawled websites |
-| `businessAgent.createBusinessAgentConnector()` | Create a connector |
-| `businessAgent.createBusinessAgentConnectorTool()` | Create a connector tool |
-| `businessAgent.createBusinessAgentFaq()` | Create a FAQ |
-| `businessAgent.createBusinessAgentSkill()` | Create a skill |
-| `businessAgent.createBusinessAgentUiSkill()` | Create a UI skill |
-| `businessAgent.getBusinessAgentBudget()` | Get usage budgets |
-| `businessAgent.getBusinessAgentBusinessInformation()` | Get business information |
-| `businessAgent.getBusinessAgentConnector()` | Get a connector |
-| `businessAgent.getBusinessAgentConnectorLogs()` | Get connector failure logs |
-| `businessAgent.getBusinessAgentConnectorTool()` | Get a connector tool |
-| `businessAgent.getBusinessAgentEvent()` | Get a business event status |
-| `businessAgent.getBusinessAgentFaq()` | Get a FAQ |
-| `businessAgent.getBusinessAgentFile()` | Get a knowledge file |
-| `businessAgent.getBusinessAgentSkill()` | Get a skill |
-| `businessAgent.getBusinessAgentStatus()` | Get agent setup status |
-| `businessAgent.getBusinessAgentUiSkill()` | Get a UI skill |
-| `businessAgent.getBusinessAgentWebsite()` | Get a crawled website |
-| `businessAgent.updateBusinessAgentConnector()` | Update a connector |
-| `businessAgent.updateBusinessAgentConnectorTool()` | Update a connector tool |
-| `businessAgent.updateBusinessAgentFaq()` | Update a FAQ |
-| `businessAgent.updateBusinessAgentSettings()` | Update agent settings |
-| `businessAgent.updateBusinessAgentSkill()` | Update a skill |
-| `businessAgent.updateBusinessAgentUiSkill()` | Update a UI skill |
-| `businessAgent.updateBusinessAgentWebsite()` | Update a crawled website |
-| `businessAgent.deleteBusinessAgentConnector()` | Delete a connector |
-| `businessAgent.deleteBusinessAgentConnectorTool()` | Delete a connector tool |
-| `businessAgent.deleteBusinessAgentFaq()` | Delete a FAQ |
-| `businessAgent.deleteBusinessAgentFile()` | Delete a knowledge file |
-| `businessAgent.deleteBusinessAgentSkill()` | Delete a skill |
-| `businessAgent.deleteBusinessAgentUiSkill()` | Delete a UI skill |
-| `businessAgent.deleteBusinessAgentWebsite()` | Remove a crawled website |
-| `businessAgent.addBusinessAgentAllowlistEntry()` | Allowlist a consumer |
-| `businessAgent.addBusinessAgentWebsite()` | Add a website to crawl |
-| `businessAgent.onboardBusinessAgent()` | Create the agent |
-| `businessAgent.readBusinessAgentEvals()` | Read evaluation data |
-| `businessAgent.refreshBusinessAgentConnectorTools()` | Refresh MCP connector tools |
-| `businessAgent.removeBusinessAgentAllowlistEntry()` | Remove an allowlisted consumer |
-| `businessAgent.replaceBusinessAgentBudget()` | Replace usage budgets |
-| `businessAgent.replaceBusinessAgentBusinessInformation()` | Replace business information |
-| `businessAgent.resetBusinessAgentBusinessInformation()` | Reset business information |
-| `businessAgent.runBusinessAgentConnectorTool()` | Run a connector tool once |
-| `businessAgent.sendBusinessAgentEvent()` | Send a business event |
-| `businessAgent.sendBusinessAgentTestMessage()` | Send a test message |
-| `businessAgent.setBusinessAgentConnectorCredentials()` | Set connector credentials |
-| `businessAgent.startBusinessAgentEvalRun()` | Start an evaluation run |
-| `businessAgent.uploadBusinessAgentFile()` | Upload a knowledge file |
+| `businessagent.listBusinessAgentAllowlist()` | List allowlisted consumers |
+| `businessagent.listBusinessAgentConnectors()` | List connectors |
+| `businessagent.listBusinessAgentConnectorTools()` | List connector tools |
+| `businessagent.listBusinessAgentFaqs()` | List FAQs |
+| `businessagent.listBusinessAgentFiles()` | List knowledge files |
+| `businessagent.listBusinessAgentSettings()` | List agent settings |
+| `businessagent.listBusinessAgentSkills()` | List skills |
+| `businessagent.listBusinessAgentUiSkills()` | List UI skills |
+| `businessagent.listBusinessAgentWebsites()` | List crawled websites |
+| `businessagent.createBusinessAgentConnector()` | Create a connector |
+| `businessagent.createBusinessAgentConnectorTool()` | Create a connector tool |
+| `businessagent.createBusinessAgentFaq()` | Create a FAQ |
+| `businessagent.createBusinessAgentSkill()` | Create a skill |
+| `businessagent.createBusinessAgentUiSkill()` | Create a UI skill |
+| `businessagent.getBusinessAgentBudget()` | Get usage budgets |
+| `businessagent.getBusinessAgentBusinessInformation()` | Get business information |
+| `businessagent.getBusinessAgentConnector()` | Get a connector |
+| `businessagent.getBusinessAgentConnectorLogs()` | Get connector failure logs |
+| `businessagent.getBusinessAgentConnectorTool()` | Get a connector tool |
+| `businessagent.getBusinessAgentEvent()` | Get a business event status |
+| `businessagent.getBusinessAgentFaq()` | Get a FAQ |
+| `businessagent.getBusinessAgentFile()` | Get a knowledge file |
+| `businessagent.getBusinessAgentSkill()` | Get a skill |
+| `businessagent.getBusinessAgentStatus()` | Get agent setup status |
+| `businessagent.getBusinessAgentUiSkill()` | Get a UI skill |
+| `businessagent.getBusinessAgentWebsite()` | Get a crawled website |
+| `businessagent.updateBusinessAgentConnector()` | Update a connector |
+| `businessagent.updateBusinessAgentConnectorTool()` | Update a connector tool |
+| `businessagent.updateBusinessAgentFaq()` | Update a FAQ |
+| `businessagent.updateBusinessAgentSettings()` | Update agent settings |
+| `businessagent.updateBusinessAgentSkill()` | Update a skill |
+| `businessagent.updateBusinessAgentUiSkill()` | Update a UI skill |
+| `businessagent.updateBusinessAgentWebsite()` | Update a crawled website |
+| `businessagent.deleteBusinessAgentConnector()` | Delete a connector |
+| `businessagent.deleteBusinessAgentConnectorTool()` | Delete a connector tool |
+| `businessagent.deleteBusinessAgentFaq()` | Delete a FAQ |
+| `businessagent.deleteBusinessAgentFile()` | Delete a knowledge file |
+| `businessagent.deleteBusinessAgentSkill()` | Delete a skill |
+| `businessagent.deleteBusinessAgentUiSkill()` | Delete a UI skill |
+| `businessagent.deleteBusinessAgentWebsite()` | Remove a crawled website |
+| `businessagent.addBusinessAgentAllowlistEntry()` | Allowlist a consumer |
+| `businessagent.addBusinessAgentWebsite()` | Add a website to crawl |
+| `businessagent.onboardBusinessAgent()` | Create the agent |
+| `businessagent.readBusinessAgentEvals()` | Read evaluation data |
+| `businessagent.refreshBusinessAgentConnectorTools()` | Refresh MCP connector tools |
+| `businessagent.removeBusinessAgentAllowlistEntry()` | Remove an allowlisted consumer |
+| `businessagent.replaceBusinessAgentBudget()` | Replace usage budgets |
+| `businessagent.replaceBusinessAgentBusinessInformation()` | Replace business information |
+| `businessagent.resetBusinessAgentBusinessInformation()` | Reset business information |
+| `businessagent.runBusinessAgentConnectorTool()` | Run a connector tool once |
+| `businessagent.sendBusinessAgentEvent()` | Send a business event |
+| `businessagent.sendBusinessAgentTestMessage()` | Send a test message |
+| `businessagent.setBusinessAgentConnectorCredentials()` | Set connector credentials |
+| `businessagent.startBusinessAgentEvalRun()` | Start an evaluation run |
+| `businessagent.uploadBusinessAgentFile()` | Upload a knowledge file |
 
 ### Calendar
 | Method | Description |
@@ -989,14 +1001,14 @@ const page = await zernio.v2.posts.listPosts({
 ### Comment Automations
 | Method | Description |
 |--------|-------------|
-| `commentAutomations.listCommentAutomationLogs()` | List automation logs |
-| `commentAutomations.listCommentAutomations()` | List comment-to-DM automations |
-| `commentAutomations.createCommentAutomation()` | Create comment-to-DM automation |
-| `commentAutomations.getCommentAutomation()` | Get automation details |
-| `commentAutomations.getCommentLinkTracking()` | Get comment-to-DM link tracking |
-| `commentAutomations.updateCommentAutomation()` | Update automation settings |
-| `commentAutomations.updateCommentLinkTracking()` | Turn comment-to-DM link tracking on or off |
-| `commentAutomations.deleteCommentAutomation()` | Delete automation |
+| `commentautomations.listCommentAutomationLogs()` | List automation logs |
+| `commentautomations.listCommentAutomations()` | List comment-to-DM automations |
+| `commentautomations.createCommentAutomation()` | Create comment-to-DM automation |
+| `commentautomations.getCommentAutomation()` | Get automation details |
+| `commentautomations.getCommentLinkTracking()` | Get comment-to-DM link tracking |
+| `commentautomations.updateCommentAutomation()` | Update automation settings |
+| `commentautomations.updateCommentLinkTracking()` | Turn comment-to-DM link tracking on or off |
+| `commentautomations.deleteCommentAutomation()` | Delete automation |
 
 ### Comments (Inbox)
 | Method | Description |
@@ -1109,8 +1121,8 @@ const page = await zernio.v2.posts.listPosts({
 ### Connected Apps
 | Method | Description |
 |--------|-------------|
-| `connectedApps.listConnectedApps()` | List connected apps |
-| `connectedApps.revokeConnectedApp()` | Revoke connected app |
+| `connectedapps.listConnectedApps()` | List connected apps |
+| `connectedapps.revokeConnectedApp()` | Revoke connected app |
 
 ### Contacts
 | Method | Description |
@@ -1128,18 +1140,18 @@ const page = await zernio.v2.posts.listPosts({
 ### Content Retention
 | Method | Description |
 |--------|-------------|
-| `contentRetention.getContentRetention()` | Get content retention mode |
-| `contentRetention.updateContentRetention()` | Turn zero content retention on or off |
+| `contentretention.getContentRetention()` | Get content retention mode |
+| `contentretention.updateContentRetention()` | Turn zero content retention on or off |
 
 ### Conversion Audit
 | Method | Description |
 |--------|-------------|
-| `conversionAudit.listConversionAuditMonitors()` | List watched domains |
-| `conversionAudit.createConversionAuditMonitor()` | Watch a domain |
-| `conversionAudit.getLatestConversionAudit()` | Get a host's latest stored conversion audit |
-| `conversionAudit.getMetaConversionAudit()` | Audit a connected Meta pixel from inside Events Manager |
-| `conversionAudit.deleteConversionAuditMonitor()` | Stop watching a domain |
-| `conversionAudit.auditConversionTracking()` | Audit a site's ad conversion tracking |
+| `conversionaudit.listConversionAuditMonitors()` | List watched domains |
+| `conversionaudit.createConversionAuditMonitor()` | Watch a domain |
+| `conversionaudit.getLatestConversionAudit()` | Get a host's latest stored conversion audit |
+| `conversionaudit.getMetaConversionAudit()` | Audit a connected Meta pixel from inside Events Manager |
+| `conversionaudit.deleteConversionAuditMonitor()` | Stop watching a domain |
+| `conversionaudit.auditConversionTracking()` | Audit a site's ad conversion tracking |
 
 ### Conversions
 | Method | Description |
@@ -1220,68 +1232,68 @@ const page = await zernio.v2.posts.listPosts({
 ### Creator Campaigns
 | Method | Description |
 |--------|-------------|
-| `creatorCampaigns.listCampaignDrafts()` | List campaign drafts |
-| `creatorCampaigns.listCampaignLedger()` | List campaign ledger |
-| `creatorCampaigns.listCampaignOrders()` | List campaign orders |
-| `creatorCampaigns.listCampaignParticipants()` | List campaign participants |
-| `creatorCampaigns.listCampaignPayables()` | List campaign payables |
-| `creatorCampaigns.listCampaignPayoutBatches()` | List payout batches |
-| `creatorCampaigns.listCampaignSamples()` | List campaign sample requests |
-| `creatorCampaigns.listCampaignSubmissions()` | List campaign submissions |
-| `creatorCampaigns.listCreatorCampaigns()` | List creator campaigns |
-| `creatorCampaigns.createCampaignAdjustment()` | Create campaign adjustment |
-| `creatorCampaigns.createCampaignInviteLink()` | Create campaign invite link |
-| `creatorCampaigns.createCampaignParticipant()` | Invite campaign participant |
-| `creatorCampaigns.createCampaignPayoutBatch()` | Pay creators with one card payment |
-| `creatorCampaigns.createCreatorCampaign()` | Create creator campaign |
-| `creatorCampaigns.getCampaignAdResults()` | Get campaign ad results |
-| `creatorCampaigns.getCampaignDraft()` | Get campaign draft |
-| `creatorCampaigns.getCampaignParticipant()` | Get campaign participant |
-| `creatorCampaigns.getCampaignReport()` | Get campaign report |
-| `creatorCampaigns.getCampaignSubmission()` | Get campaign submission |
-| `creatorCampaigns.getCreatorCampaign()` | Get creator campaign |
-| `creatorCampaigns.updateCreatorCampaign()` | Update creator campaign |
-| `creatorCampaigns.activateCreatorCampaign()` | Activate creator campaign |
-| `creatorCampaigns.approveCampaignDraft()` | Approve campaign draft |
-| `creatorCampaigns.approveCampaignParticipant()` | Approve pending campaign participant |
-| `creatorCampaigns.approveCampaignSample()` | Approve campaign sample request |
-| `creatorCampaigns.approveCampaignSubmission()` | Approve campaign submission |
-| `creatorCampaigns.closeCreatorCampaign()` | Close creator campaign |
-| `creatorCampaigns.declineCampaignSample()` | Decline campaign sample request |
-| `creatorCampaigns.denyCampaignParticipant()` | Deny pending campaign participant |
-| `creatorCampaigns.launchCampaignAds()` | Launch campaign posts as ads |
-| `creatorCampaigns.moveCampaignParticipant()` | Move participant to another campaign |
-| `creatorCampaigns.pauseCreatorCampaign()` | Pause creator campaign |
-| `creatorCampaigns.previewCampaignPayoutBatch()` | Preview a payout batch |
-| `creatorCampaigns.raiseCreatorCampaignBudget()` | Raise creator campaign budget |
-| `creatorCampaigns.reinstateCampaignParticipant()` | Reinstate campaign participant |
-| `creatorCampaigns.rejectCampaignDraft()` | Reject campaign draft |
-| `creatorCampaigns.rejectCampaignSubmission()` | Reject campaign submission |
-| `creatorCampaigns.removeCampaignParticipant()` | Remove campaign participant |
-| `creatorCampaigns.reopenCampaignSubmission()` | Reopen campaign submission |
-| `creatorCampaigns.requestCampaignDraftRevision()` | Request changes on a campaign draft |
-| `creatorCampaigns.resendCampaignParticipantInvite()` | Resend campaign participant invite |
-| `creatorCampaigns.settleCampaignParticipant()` | Settle campaign participant |
-| `creatorCampaigns.shipCampaignSample()` | Mark campaign sample shipped |
-| `creatorCampaigns.suspendCampaignParticipant()` | Suspend campaign participant |
+| `creatorcampaigns.listCampaignDrafts()` | List campaign drafts |
+| `creatorcampaigns.listCampaignLedger()` | List campaign ledger |
+| `creatorcampaigns.listCampaignOrders()` | List campaign orders |
+| `creatorcampaigns.listCampaignParticipants()` | List campaign participants |
+| `creatorcampaigns.listCampaignPayables()` | List campaign payables |
+| `creatorcampaigns.listCampaignPayoutBatches()` | List payout batches |
+| `creatorcampaigns.listCampaignSamples()` | List campaign sample requests |
+| `creatorcampaigns.listCampaignSubmissions()` | List campaign submissions |
+| `creatorcampaigns.listCreatorCampaigns()` | List creator campaigns |
+| `creatorcampaigns.createCampaignAdjustment()` | Create campaign adjustment |
+| `creatorcampaigns.createCampaignInviteLink()` | Create campaign invite link |
+| `creatorcampaigns.createCampaignParticipant()` | Invite campaign participant |
+| `creatorcampaigns.createCampaignPayoutBatch()` | Pay creators with one card payment |
+| `creatorcampaigns.createCreatorCampaign()` | Create creator campaign |
+| `creatorcampaigns.getCampaignAdResults()` | Get campaign ad results |
+| `creatorcampaigns.getCampaignDraft()` | Get campaign draft |
+| `creatorcampaigns.getCampaignParticipant()` | Get campaign participant |
+| `creatorcampaigns.getCampaignReport()` | Get campaign report |
+| `creatorcampaigns.getCampaignSubmission()` | Get campaign submission |
+| `creatorcampaigns.getCreatorCampaign()` | Get creator campaign |
+| `creatorcampaigns.updateCreatorCampaign()` | Update creator campaign |
+| `creatorcampaigns.activateCreatorCampaign()` | Activate creator campaign |
+| `creatorcampaigns.approveCampaignDraft()` | Approve campaign draft |
+| `creatorcampaigns.approveCampaignParticipant()` | Approve pending campaign participant |
+| `creatorcampaigns.approveCampaignSample()` | Approve campaign sample request |
+| `creatorcampaigns.approveCampaignSubmission()` | Approve campaign submission |
+| `creatorcampaigns.closeCreatorCampaign()` | Close creator campaign |
+| `creatorcampaigns.declineCampaignSample()` | Decline campaign sample request |
+| `creatorcampaigns.denyCampaignParticipant()` | Deny pending campaign participant |
+| `creatorcampaigns.launchCampaignAds()` | Launch campaign posts as ads |
+| `creatorcampaigns.moveCampaignParticipant()` | Move participant to another campaign |
+| `creatorcampaigns.pauseCreatorCampaign()` | Pause creator campaign |
+| `creatorcampaigns.previewCampaignPayoutBatch()` | Preview a payout batch |
+| `creatorcampaigns.raiseCreatorCampaignBudget()` | Raise creator campaign budget |
+| `creatorcampaigns.reinstateCampaignParticipant()` | Reinstate campaign participant |
+| `creatorcampaigns.rejectCampaignDraft()` | Reject campaign draft |
+| `creatorcampaigns.rejectCampaignSubmission()` | Reject campaign submission |
+| `creatorcampaigns.removeCampaignParticipant()` | Remove campaign participant |
+| `creatorcampaigns.reopenCampaignSubmission()` | Reopen campaign submission |
+| `creatorcampaigns.requestCampaignDraftRevision()` | Request changes on a campaign draft |
+| `creatorcampaigns.resendCampaignParticipantInvite()` | Resend campaign participant invite |
+| `creatorcampaigns.settleCampaignParticipant()` | Settle campaign participant |
+| `creatorcampaigns.shipCampaignSample()` | Mark campaign sample shipped |
+| `creatorcampaigns.suspendCampaignParticipant()` | Suspend campaign participant |
 
 ### Creator Portal
 | Method | Description |
 |--------|-------------|
-| `creatorPortal.createCreatorPayoutLogin()` | Open the creator's Stripe dashboard |
-| `creatorPortal.getCreatorPayouts()` | List a creator's earnings history |
-| `creatorPortal.getCreatorPayoutStatement()` | Download a payout statement |
-| `creatorPortal.getCreatorPortal()` | Read a creator invite or participant page |
-| `creatorPortal.joinCreatorCampaign()` | Join a campaign |
-| `creatorPortal.presignCreatorDraftUpload()` | Get an upload URL for a draft |
-| `creatorPortal.recoverCreatorPortalLinks()` | Email a creator their campaign links |
-| `creatorPortal.removeCreatorAccount()` | Remove a connected account |
-| `creatorPortal.requestCreatorSample()` | Request a product sample |
-| `creatorPortal.setCreatorSparkCode()` | Set a post's Spark code |
-| `creatorPortal.startCreatorConnect()` | Start connecting a creator account |
-| `creatorPortal.startCreatorPayouts()` | Start payout onboarding |
-| `creatorPortal.submitCreatorDraft()` | Submit a draft for review |
-| `creatorPortal.submitCreatorPost()` | Submit a post |
+| `creatorportal.createCreatorPayoutLogin()` | Open the creator's Stripe dashboard |
+| `creatorportal.getCreatorPayouts()` | List a creator's earnings history |
+| `creatorportal.getCreatorPayoutStatement()` | Download a payout statement |
+| `creatorportal.getCreatorPortal()` | Read a creator invite or participant page |
+| `creatorportal.joinCreatorCampaign()` | Join a campaign |
+| `creatorportal.presignCreatorDraftUpload()` | Get an upload URL for a draft |
+| `creatorportal.recoverCreatorPortalLinks()` | Email a creator their campaign links |
+| `creatorportal.removeCreatorAccount()` | Remove a connected account |
+| `creatorportal.requestCreatorSample()` | Request a product sample |
+| `creatorportal.setCreatorSparkCode()` | Set a post's Spark code |
+| `creatorportal.startCreatorConnect()` | Start connecting a creator account |
+| `creatorportal.startCreatorPayouts()` | Start payout onboarding |
+| `creatorportal.submitCreatorDraft()` | Submit a draft for review |
+| `creatorportal.submitCreatorPost()` | Submit a post |
 
 ### CRM
 | Method | Description |
@@ -1299,12 +1311,12 @@ const page = await zernio.v2.posts.listPosts({
 ### Custom Fields
 | Method | Description |
 |--------|-------------|
-| `customFields.listCustomFields()` | List custom field definitions |
-| `customFields.createCustomField()` | Create custom field |
-| `customFields.updateCustomField()` | Update custom field |
-| `customFields.deleteCustomField()` | Delete custom field |
-| `customFields.clearContactFieldValue()` | Clear custom field value |
-| `customFields.setContactFieldValue()` | Set custom field value |
+| `customfields.listCustomFields()` | List custom field definitions |
+| `customfields.createCustomField()` | Create custom field |
+| `customfields.updateCustomField()` | Update custom field |
+| `customfields.deleteCustomField()` | Delete custom field |
+| `customfields.clearContactFieldValue()` | Clear custom field value |
+| `customfields.setContactFieldValue()` | Set custom field value |
 
 ### Discord
 | Method | Description |
@@ -1396,50 +1408,50 @@ const page = await zernio.v2.posts.listPosts({
 ### GMB Attributes
 | Method | Description |
 |--------|-------------|
-| `gmbAttributes.getGmbAttributeMetadata()` | Get attribute metadata |
-| `gmbAttributes.getGoogleBusinessAttributes()` | Get attributes |
-| `gmbAttributes.updateGoogleBusinessAttributes()` | Update attributes |
+| `gmbattributes.getGmbAttributeMetadata()` | Get attribute metadata |
+| `gmbattributes.getGoogleBusinessAttributes()` | Get attributes |
+| `gmbattributes.updateGoogleBusinessAttributes()` | Update attributes |
 
 ### GMB Food Menus
 | Method | Description |
 |--------|-------------|
-| `gmbFoodMenus.getGoogleBusinessFoodMenus()` | Get food menus |
-| `gmbFoodMenus.updateGoogleBusinessFoodMenus()` | Update food menus |
+| `gmbfoodmenus.getGoogleBusinessFoodMenus()` | Get food menus |
+| `gmbfoodmenus.updateGoogleBusinessFoodMenus()` | Update food menus |
 
 ### GMB Location Details
 | Method | Description |
 |--------|-------------|
-| `gmbLocationDetails.getGoogleBusinessLocationDetails()` | Get location details |
-| `gmbLocationDetails.updateGoogleBusinessLocationDetails()` | Update location details |
+| `gmblocationdetails.getGoogleBusinessLocationDetails()` | Get location details |
+| `gmblocationdetails.updateGoogleBusinessLocationDetails()` | Update location details |
 
 ### GMB Media
 | Method | Description |
 |--------|-------------|
-| `gmbMedia.listGoogleBusinessMedia()` | List media |
-| `gmbMedia.createGoogleBusinessMedia()` | Upload photo |
-| `gmbMedia.deleteGoogleBusinessMedia()` | Delete photo |
+| `gmbmedia.listGoogleBusinessMedia()` | List media |
+| `gmbmedia.createGoogleBusinessMedia()` | Upload photo |
+| `gmbmedia.deleteGoogleBusinessMedia()` | Delete photo |
 
 ### GMB Place Actions
 | Method | Description |
 |--------|-------------|
-| `gmbPlaceActions.listGoogleBusinessPlaceActions()` | List action links |
-| `gmbPlaceActions.createGoogleBusinessPlaceAction()` | Create action link |
-| `gmbPlaceActions.updateGoogleBusinessPlaceAction()` | Update action link |
-| `gmbPlaceActions.deleteGoogleBusinessPlaceAction()` | Delete action link |
+| `gmbplaceactions.listGoogleBusinessPlaceActions()` | List action links |
+| `gmbplaceactions.createGoogleBusinessPlaceAction()` | Create action link |
+| `gmbplaceactions.updateGoogleBusinessPlaceAction()` | Update action link |
+| `gmbplaceactions.deleteGoogleBusinessPlaceAction()` | Delete action link |
 
 ### GMB Services
 | Method | Description |
 |--------|-------------|
-| `gmbServices.getGoogleBusinessServices()` | Get services |
-| `gmbServices.updateGoogleBusinessServices()` | Replace services |
+| `gmbservices.getGoogleBusinessServices()` | Get services |
+| `gmbservices.updateGoogleBusinessServices()` | Replace services |
 
 ### GMB Verifications
 | Method | Description |
 |--------|-------------|
-| `gmbVerifications.getGoogleBusinessVerifications()` | Get verification state |
-| `gmbVerifications.completeGoogleBusinessVerification()` | Complete a verification |
-| `gmbVerifications.fetchGoogleBusinessVerificationOptions()` | Fetch verification options |
-| `gmbVerifications.startGoogleBusinessVerification()` | Start a verification |
+| `gmbverifications.getGoogleBusinessVerifications()` | Get verification state |
+| `gmbverifications.completeGoogleBusinessVerification()` | Complete a verification |
+| `gmbverifications.fetchGoogleBusinessVerificationOptions()` | Fetch verification options |
+| `gmbverifications.startGoogleBusinessVerification()` | Start a verification |
 
 ### iMessage
 | Method | Description |
@@ -1468,13 +1480,13 @@ const page = await zernio.v2.posts.listPosts({
 ### Inbox Analytics
 | Method | Description |
 |--------|-------------|
-| `inboxAnalytics.listInboxConversationAnalytics()` | List conversation analytics |
-| `inboxAnalytics.getInboxConversationAnalytics()` | Get conversation analytics |
-| `inboxAnalytics.getInboxHeatmap()` | Get day × hour heatmap |
-| `inboxAnalytics.getInboxResponseTime()` | Get inbox response-time stats |
-| `inboxAnalytics.getInboxSourceBreakdown()` | Get inbox source breakdown |
-| `inboxAnalytics.getInboxTopAccounts()` | Get top accounts by inbox volume |
-| `inboxAnalytics.getInboxVolume()` | Get inbox messaging volume |
+| `inboxanalytics.listInboxConversationAnalytics()` | List conversation analytics |
+| `inboxanalytics.getInboxConversationAnalytics()` | Get conversation analytics |
+| `inboxanalytics.getInboxHeatmap()` | Get day × hour heatmap |
+| `inboxanalytics.getInboxResponseTime()` | Get inbox response-time stats |
+| `inboxanalytics.getInboxSourceBreakdown()` | Get inbox source breakdown |
+| `inboxanalytics.getInboxTopAccounts()` | Get top accounts by inbox volume |
+| `inboxanalytics.getInboxVolume()` | Get inbox messaging volume |
 
 ### Instagram
 | Method | Description |
@@ -1497,18 +1509,18 @@ const page = await zernio.v2.posts.listPosts({
 ### Lead Gen
 | Method | Description |
 |--------|-------------|
-| `leadGen.listFormLeads()` | List leads for a single form |
-| `leadGen.listLeadForms()` | List lead forms |
-| `leadGen.listLeads()` | List submitted leads |
-| `leadGen.createLead()` | Create a lead from your own form |
-| `leadGen.createLeadForm()` | Create a lead form |
-| `leadGen.createTestLead()` | Create a test lead |
-| `leadGen.getLeadForm()` | Get a lead form |
-| `leadGen.updateLead()` | Update a lead's status |
-| `leadGen.deleteLead()` | Delete a Meta lead |
-| `leadGen.deleteTestLead()` | Delete a test lead |
-| `leadGen.archiveLeadForm()` | Archive a lead form |
-| `leadGen.countLeads()` | Count leads by status |
+| `leadgen.listFormLeads()` | List leads for a single form |
+| `leadgen.listLeadForms()` | List lead forms |
+| `leadgen.listLeads()` | List submitted leads |
+| `leadgen.createLead()` | Create a lead from your own form |
+| `leadgen.createLeadForm()` | Create a lead form |
+| `leadgen.createTestLead()` | Create a test lead |
+| `leadgen.getLeadForm()` | Get a lead form |
+| `leadgen.updateLead()` | Update a lead's status |
+| `leadgen.deleteLead()` | Delete a Meta lead |
+| `leadgen.deleteTestLead()` | Delete a test lead |
+| `leadgen.archiveLeadForm()` | Archive a lead form |
+| `leadgen.countLeads()` | Count leads by status |
 
 ### Ledger
 | Method | Description |
@@ -1555,10 +1567,10 @@ const page = await zernio.v2.posts.listPosts({
 ### Messaging Ads
 | Method | Description |
 |--------|-------------|
-| `messagingAds.listAdPresets()` | List ad presets |
-| `messagingAds.createCallAd()` | Create Click-to-Call ad |
-| `messagingAds.createCtwaAd()` | Create CTWA ad (deprecated) |
-| `messagingAds.createMessagingAd()` | Create messaging ad |
+| `messagingads.listAdPresets()` | List ad presets |
+| `messagingads.createCallAd()` | Create Click-to-Call ad |
+| `messagingads.createCtwaAd()` | Create CTWA ad (deprecated) |
+| `messagingads.createMessagingAd()` | Create messaging ad |
 
 ### Metrics
 | Method | Description |
@@ -1580,69 +1592,69 @@ const page = await zernio.v2.posts.listPosts({
 ### OAuth Server
 | Method | Description |
 |--------|-------------|
-| `oauthServer.getOAuthUserInfo()` | Get the signed-in user |
-| `oauthServer.deleteOAuthClient()` | Delete an OAuth client |
-| `oauthServer.exchangeOAuthToken()` | Exchange a code or refresh token |
-| `oauthServer.registerOAuthClient()` | Register an OAuth client |
-| `oauthServer.revokeOAuthToken()` | Revoke a token |
+| `oauthserver.getOAuthUserInfo()` | Get the signed-in user |
+| `oauthserver.deleteOAuthClient()` | Delete an OAuth client |
+| `oauthserver.exchangeOAuthToken()` | Exchange a code or refresh token |
+| `oauthserver.registerOAuthClient()` | Register an OAuth client |
+| `oauthserver.revokeOAuthToken()` | Revoke a token |
 
 ### Phone Numbers
 | Method | Description |
 |--------|-------------|
-| `phoneNumbers.listPhoneNumberCountries()` | List offerable number countries |
-| `phoneNumbers.listPhoneNumberPortIns()` | List port-in orders |
-| `phoneNumbers.listPhoneNumbers()` | List phone numbers |
-| `phoneNumbers.listPhoneNumberStockWatches()` | List stock watches |
-| `phoneNumbers.createPhoneNumberKycLink()` | Create a hosted KYC link |
-| `phoneNumbers.createPhoneNumberPortIn()` | Port numbers in |
-| `phoneNumbers.createPhoneNumberStockWatch()` | Watch an out-of-stock country |
-| `phoneNumbers.getPhoneNumber()` | Get phone number |
-| `phoneNumbers.getPhoneNumberClaim()` | Resolve a number claim |
-| `phoneNumbers.getPhoneNumberKycForm()` | Get KYC form spec |
-| `phoneNumbers.getPhoneNumberPortClaim()` | Resolve a port claim |
-| `phoneNumbers.getPhoneNumberPortInOrderRequirements()` | A port-in order's pending requirements |
-| `phoneNumbers.getPhoneNumberPortInRequirements()` | Country porting requirements |
-| `phoneNumbers.getPhoneNumberRemediation()` | Get declined requirements |
-| `phoneNumbers.deletePhoneNumberStockWatch()` | Stop watching a country |
-| `phoneNumbers.cancelPhoneNumberPortIn()` | Cancel a port-in |
-| `phoneNumbers.checkPhoneNumberAvailability()` | Check country availability |
-| `phoneNumbers.checkPhoneNumberPortability()` | Check portability |
-| `phoneNumbers.purchasePhoneNumber()` | Purchase phone number |
-| `phoneNumbers.releasePhoneNumber()` | Release phone number |
-| `phoneNumbers.remediatePhoneNumber()` | Resubmit a declined number |
-| `phoneNumbers.replyToPhoneNumberReviewer()` | Reply to the regulatory reviewer |
-| `phoneNumbers.requestPhoneNumberWhatsAppCode()` | Request the WhatsApp verification code for a number |
-| `phoneNumbers.respondToPhoneNumberReviewer()` | Respond to the regulatory reviewer (message + corrections) |
-| `phoneNumbers.reviewPhoneNumberKycPacket()` | Pre-review a KYC packet |
-| `phoneNumbers.searchAvailablePhoneNumbers()` | Search available numbers |
-| `phoneNumbers.submitPhoneNumberKyc()` | Submit KYC |
-| `phoneNumbers.uploadPhoneNumberKycDocument()` | Upload a KYC document |
-| `phoneNumbers.uploadPhoneNumberPortInDocument()` | Upload a porting document |
-| `phoneNumbers.validatePhoneNumberKycAddress()` | Pre-validate KYC address |
-| `phoneNumbers.viewPhoneNumberKycDocument()` | View a KYC document on file |
+| `phonenumbers.listPhoneNumberCountries()` | List offerable number countries |
+| `phonenumbers.listPhoneNumberPortIns()` | List port-in orders |
+| `phonenumbers.listPhoneNumbers()` | List phone numbers |
+| `phonenumbers.listPhoneNumberStockWatches()` | List stock watches |
+| `phonenumbers.createPhoneNumberKycLink()` | Create a hosted KYC link |
+| `phonenumbers.createPhoneNumberPortIn()` | Port numbers in |
+| `phonenumbers.createPhoneNumberStockWatch()` | Watch an out-of-stock country |
+| `phonenumbers.getPhoneNumber()` | Get phone number |
+| `phonenumbers.getPhoneNumberClaim()` | Resolve a number claim |
+| `phonenumbers.getPhoneNumberKycForm()` | Get KYC form spec |
+| `phonenumbers.getPhoneNumberPortClaim()` | Resolve a port claim |
+| `phonenumbers.getPhoneNumberPortInOrderRequirements()` | A port-in order's pending requirements |
+| `phonenumbers.getPhoneNumberPortInRequirements()` | Country porting requirements |
+| `phonenumbers.getPhoneNumberRemediation()` | Get declined requirements |
+| `phonenumbers.deletePhoneNumberStockWatch()` | Stop watching a country |
+| `phonenumbers.cancelPhoneNumberPortIn()` | Cancel a port-in |
+| `phonenumbers.checkPhoneNumberAvailability()` | Check country availability |
+| `phonenumbers.checkPhoneNumberPortability()` | Check portability |
+| `phonenumbers.purchasePhoneNumber()` | Purchase phone number |
+| `phonenumbers.releasePhoneNumber()` | Release phone number |
+| `phonenumbers.remediatePhoneNumber()` | Resubmit a declined number |
+| `phonenumbers.replyToPhoneNumberReviewer()` | Reply to the regulatory reviewer |
+| `phonenumbers.requestPhoneNumberWhatsAppCode()` | Request the WhatsApp verification code for a number |
+| `phonenumbers.respondToPhoneNumberReviewer()` | Respond to the regulatory reviewer (message + corrections) |
+| `phonenumbers.reviewPhoneNumberKycPacket()` | Pre-review a KYC packet |
+| `phonenumbers.searchAvailablePhoneNumbers()` | Search available numbers |
+| `phonenumbers.submitPhoneNumberKyc()` | Submit KYC |
+| `phonenumbers.uploadPhoneNumberKycDocument()` | Upload a KYC document |
+| `phonenumbers.uploadPhoneNumberPortInDocument()` | Upload a porting document |
+| `phonenumbers.validatePhoneNumberKycAddress()` | Pre-validate KYC address |
+| `phonenumbers.viewPhoneNumberKycDocument()` | View a KYC document on file |
 
 ### Product Catalogs
 | Method | Description |
 |--------|-------------|
-| `productCatalogs.listAdCatalogFeeds()` | List a catalog's product feeds |
-| `productCatalogs.listAdCatalogFeedUploads()` | List a feed's uploads |
-| `productCatalogs.listAdCatalogProducts()` | List a catalog's products |
-| `productCatalogs.listAdCatalogProductSets()` | List a catalog's product sets |
-| `productCatalogs.listAdCatalogs()` | List Meta product catalogs |
-| `productCatalogs.createAdCatalog()` | Create a Meta product catalog |
-| `productCatalogs.createAdCatalogFeed()` | Create a product feed |
-| `productCatalogs.createAdCatalogFeedUpload()` | Fetch a feed file now |
-| `productCatalogs.createAdCatalogProduct()` | Add a product to a catalog |
-| `productCatalogs.createAdCatalogProductSet()` | Create a product set |
-| `productCatalogs.getAdCatalog()` | Get a product catalog |
-| `productCatalogs.getAdCatalogBatch()` | Get a bulk request's status |
-| `productCatalogs.getAdCatalogProduct()` | Get a product |
-| `productCatalogs.updateAdCatalogProduct()` | Update a product |
-| `productCatalogs.updateAdCatalogProductSet()` | Update a product set |
-| `productCatalogs.deleteAdCatalog()` | Delete a product catalog |
-| `productCatalogs.deleteAdCatalogProduct()` | Delete a product |
-| `productCatalogs.deleteAdCatalogProductSet()` | Delete a product set |
-| `productCatalogs.batchAdCatalogProducts()` | Create, update or delete products in bulk |
+| `productcatalogs.listAdCatalogFeeds()` | List a catalog's product feeds |
+| `productcatalogs.listAdCatalogFeedUploads()` | List a feed's uploads |
+| `productcatalogs.listAdCatalogProducts()` | List a catalog's products |
+| `productcatalogs.listAdCatalogProductSets()` | List a catalog's product sets |
+| `productcatalogs.listAdCatalogs()` | List Meta product catalogs |
+| `productcatalogs.createAdCatalog()` | Create a Meta product catalog |
+| `productcatalogs.createAdCatalogFeed()` | Create a product feed |
+| `productcatalogs.createAdCatalogFeedUpload()` | Fetch a feed file now |
+| `productcatalogs.createAdCatalogProduct()` | Add a product to a catalog |
+| `productcatalogs.createAdCatalogProductSet()` | Create a product set |
+| `productcatalogs.getAdCatalog()` | Get a product catalog |
+| `productcatalogs.getAdCatalogBatch()` | Get a bulk request's status |
+| `productcatalogs.getAdCatalogProduct()` | Get a product |
+| `productcatalogs.updateAdCatalogProduct()` | Update a product |
+| `productcatalogs.updateAdCatalogProductSet()` | Update a product set |
+| `productcatalogs.deleteAdCatalog()` | Delete a product catalog |
+| `productcatalogs.deleteAdCatalogProduct()` | Delete a product |
+| `productcatalogs.deleteAdCatalogProductSet()` | Delete a product set |
+| `productcatalogs.batchAdCatalogProducts()` | Create, update or delete products in bulk |
 
 ### Products
 | Method | Description |
@@ -1671,10 +1683,10 @@ const page = await zernio.v2.posts.listPosts({
 ### Reach and Frequency
 | Method | Description |
 |--------|-------------|
-| `reachAndFrequency.createRfPrediction()` | Create reach-frequency prediction |
-| `reachAndFrequency.getRfPrediction()` | Get reach-frequency prediction |
-| `reachAndFrequency.cancelRfReservation()` | Cancel reach-frequency booking |
-| `reachAndFrequency.reserveRfPrediction()` | Reserve reach-frequency inventory |
+| `reachandfrequency.createRfPrediction()` | Create reach-frequency prediction |
+| `reachandfrequency.getRfPrediction()` | Get reach-frequency prediction |
+| `reachandfrequency.cancelRfReservation()` | Cancel reach-frequency booking |
+| `reachandfrequency.reserveRfPrediction()` | Reserve reach-frequency inventory |
 
 ### Reviews (Inbox)
 | Method | Description |
@@ -1733,46 +1745,46 @@ const page = await zernio.v2.posts.listPosts({
 ### Support Assistant
 | Method | Description |
 |--------|-------------|
-| `supportAssistant.listSupportAnswers()` | List a thread's support answers |
-| `supportAssistant.getSupportAnswer()` | Get a support answer |
-| `supportAssistant.askSupportQuestion()` | Ask a support question |
+| `supportassistant.listSupportAnswers()` | List a thread's support answers |
+| `supportassistant.getSupportAnswer()` | Get a support answer |
+| `supportassistant.askSupportQuestion()` | Ask a support question |
 
 ### Tracking links
 | Method | Description |
 |--------|-------------|
-| `trackingLinks.listTrackingLinks()` | List tracking links |
-| `trackingLinks.createTrackingLink()` | Create a tracking link |
-| `trackingLinks.getTrackingLink()` | Get a tracking link |
-| `trackingLinks.getTrackingLinkStats()` | Get a tracking link's results |
-| `trackingLinks.updateTrackingLink()` | Update a tracking link |
-| `trackingLinks.deleteTrackingLink()` | Delete a tracking link |
-| `trackingLinks.rotateTrackingLinkPostbackToken()` | Rotate a tracking link's postback URL |
+| `trackinglinks.listTrackingLinks()` | List tracking links |
+| `trackinglinks.createTrackingLink()` | Create a tracking link |
+| `trackinglinks.getTrackingLink()` | Get a tracking link |
+| `trackinglinks.getTrackingLinkStats()` | Get a tracking link's results |
+| `trackinglinks.updateTrackingLink()` | Update a tracking link |
+| `trackinglinks.deleteTrackingLink()` | Delete a tracking link |
+| `trackinglinks.rotateTrackingLinkPostbackToken()` | Rotate a tracking link's postback URL |
 
 ### Tracking Tags
 | Method | Description |
 |--------|-------------|
-| `trackingTags.listTrackingTagEvents()` | List conversion events |
-| `trackingTags.listTrackingTagPartners()` | List partner businesses of a tag |
-| `trackingTags.listTrackingTags()` | List tracking tags |
-| `trackingTags.listTrackingTagSharedAccounts()` | List accounts it is shared with |
-| `trackingTags.listTrackingTagUsers()` | List tag users |
-| `trackingTags.createTrackingTag()` | Create a tracking tag |
-| `trackingTags.createTrackingTagEvent()` | Create a conversion event |
-| `trackingTags.getAdTrackingTags()` | Get ad tracking tags |
-| `trackingTags.getTrackingTag()` | Get a tracking tag |
-| `trackingTags.getTrackingTagDiagnostics()` | Get tag diagnostics |
-| `trackingTags.getTrackingTagStats()` | Get aggregated event stats |
-| `trackingTags.getTrackingTagStoreInstall()` | Get store install status |
-| `trackingTags.updateAdTrackingTags()` | Set ad tracking tags |
-| `trackingTags.updateTrackingTag()` | Update a tracking tag |
-| `trackingTags.updateTrackingTagEvent()` | Update a conversion event |
-| `trackingTags.deleteTrackingTagEvent()` | Delete a conversion event |
-| `trackingTags.addTrackingTagSharedAccount()` | Share with an ad account |
-| `trackingTags.assignTrackingTagUser()` | Assign a user to a tag |
-| `trackingTags.installTrackingTagOnStore()` | Install on a Shopify, WordPress, Wix or Webflow site |
-| `trackingTags.removeTrackingTagFromStore()` | Remove from a Shopify, WordPress, Wix or Webflow site |
-| `trackingTags.removeTrackingTagSharedAccount()` | Stop sharing with an account |
-| `trackingTags.removeTrackingTagUser()` | Remove a user from a tag |
+| `trackingtags.listTrackingTagEvents()` | List conversion events |
+| `trackingtags.listTrackingTagPartners()` | List partner businesses of a tag |
+| `trackingtags.listTrackingTags()` | List tracking tags |
+| `trackingtags.listTrackingTagSharedAccounts()` | List accounts it is shared with |
+| `trackingtags.listTrackingTagUsers()` | List tag users |
+| `trackingtags.createTrackingTag()` | Create a tracking tag |
+| `trackingtags.createTrackingTagEvent()` | Create a conversion event |
+| `trackingtags.getAdTrackingTags()` | Get ad tracking tags |
+| `trackingtags.getTrackingTag()` | Get a tracking tag |
+| `trackingtags.getTrackingTagDiagnostics()` | Get tag diagnostics |
+| `trackingtags.getTrackingTagStats()` | Get aggregated event stats |
+| `trackingtags.getTrackingTagStoreInstall()` | Get store install status |
+| `trackingtags.updateAdTrackingTags()` | Set ad tracking tags |
+| `trackingtags.updateTrackingTag()` | Update a tracking tag |
+| `trackingtags.updateTrackingTagEvent()` | Update a conversion event |
+| `trackingtags.deleteTrackingTagEvent()` | Delete a conversion event |
+| `trackingtags.addTrackingTagSharedAccount()` | Share with an ad account |
+| `trackingtags.assignTrackingTagUser()` | Assign a user to a tag |
+| `trackingtags.installTrackingTagOnStore()` | Install on a Shopify, WordPress, Wix or Webflow site |
+| `trackingtags.removeTrackingTagFromStore()` | Remove from a Shopify, WordPress, Wix or Webflow site |
+| `trackingtags.removeTrackingTagSharedAccount()` | Stop sharing with an account |
+| `trackingtags.removeTrackingTagUser()` | Remove a user from a tag |
 
 ### Treasury
 | Method | Description |
@@ -1804,14 +1816,14 @@ const page = await zernio.v2.posts.listPosts({
 ### Twitter Engagement
 | Method | Description |
 |--------|-------------|
-| `twitterEngagement.getTweet()` | Look up a tweet |
-| `twitterEngagement.bookmarkPost()` | Bookmark a tweet |
-| `twitterEngagement.followUser()` | Follow a user |
-| `twitterEngagement.removeBookmark()` | Remove bookmark |
-| `twitterEngagement.retweetPost()` | Retweet a post |
-| `twitterEngagement.searchTweets()` | Search recent tweets |
-| `twitterEngagement.undoRetweet()` | Undo retweet |
-| `twitterEngagement.unfollowUser()` | Unfollow a user |
+| `twitterengagement.getTweet()` | Look up a tweet |
+| `twitterengagement.bookmarkPost()` | Bookmark a tweet |
+| `twitterengagement.followUser()` | Follow a user |
+| `twitterengagement.removeBookmark()` | Remove bookmark |
+| `twitterengagement.retweetPost()` | Retweet a post |
+| `twitterengagement.searchTweets()` | Search recent tweets |
+| `twitterengagement.undoRetweet()` | Undo retweet |
+| `twitterengagement.unfollowUser()` | Unfollow a user |
 
 ### Validate
 | Method | Description |
@@ -1907,74 +1919,74 @@ const page = await zernio.v2.posts.listPosts({
 ### WhatsApp Calling
 | Method | Description |
 |--------|-------------|
-| `whatsappCalling.listWhatsAppCalls()` | List call history for an account |
-| `whatsappCalling.getWhatsAppCall()` | Get a single call |
-| `whatsappCalling.getWhatsAppCallEstimate()` | Estimate per-minute cost |
-| `whatsappCalling.getWhatsAppCalling()` | Get calling config for a number |
-| `whatsappCalling.getWhatsAppCallingConfig()` | Get calling config for an account |
-| `whatsappCalling.getWhatsAppCallPermissions()` | Check call permission |
-| `whatsappCalling.getWhatsAppCallRecording()` | Get a call recording |
-| `whatsappCalling.updateWhatsAppCalling()` | Update calling config |
-| `whatsappCalling.updateWhatsAppCallingLegacy()` | Update calling config |
-| `whatsappCalling.disableWhatsAppCalling()` | Disable calling on a number |
-| `whatsappCalling.disableWhatsAppCallingLegacy()` | Disable calling on a number |
-| `whatsappCalling.enableWhatsAppCalling()` | Enable calling on a number |
-| `whatsappCalling.enableWhatsAppCallingLegacy()` | Enable calling on a number |
-| `whatsappCalling.initiateWhatsAppCall()` | Initiate outbound call |
-| `whatsappCalling.startWhatsAppCallerIdVerification()` | Start caller-ID verification for a customer-brought number |
-| `whatsappCalling.verifyWhatsAppCallerId()` | Confirm the caller-ID verification code |
+| `whatsappcalling.listWhatsAppCalls()` | List call history for an account |
+| `whatsappcalling.getWhatsAppCall()` | Get a single call |
+| `whatsappcalling.getWhatsAppCallEstimate()` | Estimate per-minute cost |
+| `whatsappcalling.getWhatsAppCalling()` | Get calling config for a number |
+| `whatsappcalling.getWhatsAppCallingConfig()` | Get calling config for an account |
+| `whatsappcalling.getWhatsAppCallPermissions()` | Check call permission |
+| `whatsappcalling.getWhatsAppCallRecording()` | Get a call recording |
+| `whatsappcalling.updateWhatsAppCalling()` | Update calling config |
+| `whatsappcalling.updateWhatsAppCallingLegacy()` | Update calling config |
+| `whatsappcalling.disableWhatsAppCalling()` | Disable calling on a number |
+| `whatsappcalling.disableWhatsAppCallingLegacy()` | Disable calling on a number |
+| `whatsappcalling.enableWhatsAppCalling()` | Enable calling on a number |
+| `whatsappcalling.enableWhatsAppCallingLegacy()` | Enable calling on a number |
+| `whatsappcalling.initiateWhatsAppCall()` | Initiate outbound call |
+| `whatsappcalling.startWhatsAppCallerIdVerification()` | Start caller-ID verification for a customer-brought number |
+| `whatsappcalling.verifyWhatsAppCallerId()` | Confirm the caller-ID verification code |
 
 ### WhatsApp Flows
 | Method | Description |
 |--------|-------------|
-| `whatsappFlows.listWhatsAppFlowResponses()` | List flow responses |
-| `whatsappFlows.listWhatsAppFlows()` | List flows |
-| `whatsappFlows.listWhatsAppFlowVersions()` | List flow versions |
-| `whatsappFlows.createWhatsAppFlow()` | Create flow |
-| `whatsappFlows.getWhatsAppFlow()` | Get flow |
-| `whatsappFlows.getWhatsAppFlowJson()` | Get flow JSON asset |
-| `whatsappFlows.getWhatsAppFlowPreview()` | Get flow preview URL |
-| `whatsappFlows.getWhatsAppFlowsEncryptionKey()` | Get Flows encryption key status |
-| `whatsappFlows.updateWhatsAppFlow()` | Update flow |
-| `whatsappFlows.deleteWhatsAppFlow()` | Delete flow |
-| `whatsappFlows.deprecateWhatsAppFlow()` | Deprecate flow |
-| `whatsappFlows.publishWhatsAppFlow()` | Publish flow |
-| `whatsappFlows.sendWhatsAppFlowMessage()` | Send flow message |
-| `whatsappFlows.setWhatsAppFlowsEncryptionKey()` | Register a Flows encryption key |
-| `whatsappFlows.uploadWhatsAppFlowJson()` | Upload flow JSON |
+| `whatsappflows.listWhatsAppFlowResponses()` | List flow responses |
+| `whatsappflows.listWhatsAppFlows()` | List flows |
+| `whatsappflows.listWhatsAppFlowVersions()` | List flow versions |
+| `whatsappflows.createWhatsAppFlow()` | Create flow |
+| `whatsappflows.getWhatsAppFlow()` | Get flow |
+| `whatsappflows.getWhatsAppFlowJson()` | Get flow JSON asset |
+| `whatsappflows.getWhatsAppFlowPreview()` | Get flow preview URL |
+| `whatsappflows.getWhatsAppFlowsEncryptionKey()` | Get Flows encryption key status |
+| `whatsappflows.updateWhatsAppFlow()` | Update flow |
+| `whatsappflows.deleteWhatsAppFlow()` | Delete flow |
+| `whatsappflows.deprecateWhatsAppFlow()` | Deprecate flow |
+| `whatsappflows.publishWhatsAppFlow()` | Publish flow |
+| `whatsappflows.sendWhatsAppFlowMessage()` | Send flow message |
+| `whatsappflows.setWhatsAppFlowsEncryptionKey()` | Register a Flows encryption key |
+| `whatsappflows.uploadWhatsAppFlowJson()` | Upload flow JSON |
 
 ### WhatsApp Phone Numbers
 | Method | Description |
 |--------|-------------|
-| `whatsappPhoneNumbers.listWhatsAppNumberCountries()` | List offerable number countries |
-| `whatsappPhoneNumbers.createWhatsAppNumberKycLink()` | Create a hosted KYC link |
-| `whatsappPhoneNumbers.getWhatsAppNumberInfo()` | Get number status |
-| `whatsappPhoneNumbers.getWhatsAppNumberKycForm()` | Get KYC form spec |
-| `whatsappPhoneNumbers.getWhatsAppNumberRemediation()` | Get declined requirements |
-| `whatsappPhoneNumbers.getWhatsAppPhoneNumber()` | Get phone number |
-| `whatsappPhoneNumbers.getWhatsAppPhoneNumbers()` | List phone numbers |
-| `whatsappPhoneNumbers.getWhatsAppPricingAnalytics()` | Get pricing analytics |
-| `whatsappPhoneNumbers.checkWhatsAppNumberAvailability()` | Check country availability |
-| `whatsappPhoneNumbers.moveWhatsAppNumberToProfile()` | Move a number to another profile |
-| `whatsappPhoneNumbers.purchaseWhatsAppPhoneNumber()` | Purchase phone number |
-| `whatsappPhoneNumbers.releaseWhatsAppPhoneNumber()` | Release phone number |
-| `whatsappPhoneNumbers.remediateWhatsAppNumber()` | Resubmit a declined number |
-| `whatsappPhoneNumbers.searchAvailableWhatsAppNumbers()` | Search available numbers |
-| `whatsappPhoneNumbers.submitWhatsAppNumberKyc()` | Submit KYC |
-| `whatsappPhoneNumbers.uploadWhatsAppNumberKycDocument()` | Upload a KYC document |
-| `whatsappPhoneNumbers.validateWhatsAppNumberKycAddress()` | Pre-validate KYC address |
+| `whatsappphonenumbers.listWhatsAppNumberCountries()` | List offerable number countries |
+| `whatsappphonenumbers.createWhatsAppNumberKycLink()` | Create a hosted KYC link |
+| `whatsappphonenumbers.getWhatsAppNumberInfo()` | Get number status |
+| `whatsappphonenumbers.getWhatsAppNumberKycForm()` | Get KYC form spec |
+| `whatsappphonenumbers.getWhatsAppNumberRemediation()` | Get declined requirements |
+| `whatsappphonenumbers.getWhatsAppPhoneNumber()` | Get phone number |
+| `whatsappphonenumbers.getWhatsAppPhoneNumbers()` | List phone numbers |
+| `whatsappphonenumbers.getWhatsAppPricingAnalytics()` | Get pricing analytics |
+| `whatsappphonenumbers.checkWhatsAppNumberAvailability()` | Check country availability |
+| `whatsappphonenumbers.moveWhatsAppNumberToProfile()` | Move a number to another profile |
+| `whatsappphonenumbers.purchaseWhatsAppPhoneNumber()` | Purchase phone number |
+| `whatsappphonenumbers.releaseWhatsAppPhoneNumber()` | Release phone number |
+| `whatsappphonenumbers.remediateWhatsAppNumber()` | Resubmit a declined number |
+| `whatsappphonenumbers.searchAvailableWhatsAppNumbers()` | Search available numbers |
+| `whatsappphonenumbers.submitWhatsAppNumberKyc()` | Submit KYC |
+| `whatsappphonenumbers.uploadWhatsAppNumberKycDocument()` | Upload a KYC document |
+| `whatsappphonenumbers.validateWhatsAppNumberKycAddress()` | Pre-validate KYC address |
 
 ### WhatsApp Sandbox
 | Method | Description |
 |--------|-------------|
-| `whatsappSandbox.listWhatsAppSandboxSessions()` | List your sandbox sessions |
-| `whatsappSandbox.createWhatsAppSandboxSession()` | Start a sandbox activation |
-| `whatsappSandbox.deleteWhatsAppSandboxSession()` | Revoke a sandbox session |
+| `whatsappsandbox.listWhatsAppSandboxSessions()` | List your sandbox sessions |
+| `whatsappsandbox.createWhatsAppSandboxSession()` | Start a sandbox activation |
+| `whatsappsandbox.deleteWhatsAppSandboxSession()` | Revoke a sandbox session |
 
 ### WhatsApp Templates
 | Method | Description |
 |--------|-------------|
-| `whatsappTemplates.getWhatsAppLibraryTemplate()` | Look up a library template |
+| `whatsapptemplates.getWhatsAppLibraryTemplate()` | Look up a library template |
 
 ### Workflows
 | Method | Description |
