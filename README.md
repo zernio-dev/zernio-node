@@ -25,208 +25,35 @@ npm install @zernio/node
 
 ## Quick Start
 
+Set `ZERNIO_API_KEY` and use `zernio.v2` for new code. This example saves a draft for a connected X account. The v2 client returns each response body directly.
+
 ```typescript
 import Zernio from '@zernio/node';
 
-const zernio = new Zernio(); // Uses ZERNIO_API_KEY env var
-
-// Publish to multiple platforms with one call
-const { data: post } = await zernio.posts.createPost({
-  body: {
-    content: 'Hello world from Zernio!',
-    platforms: [
-      { platform: 'twitter', accountId: 'acc_xxx' },
-      { platform: 'linkedin', accountId: 'acc_yyy' },
-      { platform: 'instagram', accountId: 'acc_zzz' },
-    ],
-    publishNow: true,
-  },
-});
-
-console.log(`Published to ${post.platforms.length} platforms!`);
-```
-
-## Configuration
-
-```typescript
-const zernio = new Zernio({
-  apiKey: 'your-api-key', // Defaults to process.env['ZERNIO_API_KEY']
-  baseURL: 'https://zernio.com/api',
-  timeout: 300000,
-  fetch: myFetch, // optional, wraps every request
-});
-```
-
-A per-call `signal` overrides `timeout`, and a timed-out call rejects with a `TimeoutError`.
-
-## Examples
-
-### Schedule a Post
-
-```typescript
-const { data: post } = await zernio.posts.createPost({
-  body: {
-    content: 'This post will go live tomorrow at 10am',
-    platforms: [{ platform: 'instagram', accountId: 'acc_xxx' }],
-    scheduledFor: '2025-02-01T10:00:00Z',
-  },
-});
-```
-
-### Platform-Specific Content
-
-Customize content per platform while posting to all at once:
-
-```typescript
-const { data: post } = await zernio.posts.createPost({
-  body: {
-    content: 'Default content',
-    platforms: [
-      {
-        platform: 'twitter',
-        accountId: 'acc_twitter',
-        platformSpecificContent: 'Short & punchy for X',
-      },
-      {
-        platform: 'linkedin',
-        accountId: 'acc_linkedin',
-        platformSpecificContent: 'Professional tone for LinkedIn with more detail.',
-      },
-    ],
-    publishNow: true,
-  },
-});
-```
-
-### Upload Media
-
-```typescript
-// 1. Get presigned upload URL
-const { data: presign } = await zernio.media.getMediaPresignedUrl({
-  body: { filename: 'video.mp4', contentType: 'video/mp4' },
-});
-
-// 2. Upload your file
-await fetch(presign.uploadUrl, {
-  method: 'PUT',
-  body: videoBuffer,
-  headers: { 'Content-Type': 'video/mp4' },
-});
-
-// 3. Create post with media
-const { data: post } = await zernio.posts.createPost({
-  body: {
-    content: 'Check out this video!',
-    mediaUrls: [presign.publicUrl],
-    platforms: [
-      { platform: 'tiktok', accountId: 'acc_xxx' },
-      { platform: 'youtube', accountId: 'acc_yyy', youtubeTitle: 'My Video' },
-    ],
-    publishNow: true,
-  },
-});
-```
-
-### Get Analytics
-
-```typescript
-const { data } = await zernio.analytics.getAnalytics({
-  query: { postId: 'post_xxx' },
-});
-
-console.log('Views:', data.analytics.views);
-console.log('Likes:', data.analytics.likes);
-console.log('Engagement Rate:', data.analytics.engagementRate);
-```
-
-### List Connected Accounts
-
-```typescript
-const { data } = await zernio.accounts.listAccounts();
-
-for (const account of data.accounts) {
-  console.log(`${account.platform}: @${account.username}`);
-}
-```
-
-### Embed White-Label Creator Campaigns
-
-Run creator and clipping campaigns inside your own product, isolated per end user via `profileId`, with no hosted Zernio join pages. Each profile can save its own brand payout card for creator payouts (`POST /v2/profiles/{profileId}/payout-card/setup`, embedded Stripe Elements or hosted link) without affecting workspace billing:
-
-```typescript
-const { data } = await zernio.creatorcampaigns.createCreatorCampaign({
-  body: {
-    profileId: 'prof_xxx',
-    name: 'Spring launch clips',
-    brandName: 'Acme',
-    platforms: ['tiktok', 'instagram'],
-    settlement: 'external',
-    hostedJoinPage: false,
-    creatorReturnOrigins: ['https://app.example.com'],
-    creatorPortalUrl: 'https://app.example.com/creators',
-    economics: { type: 'cpm', ratePer1kCents: 100, minViewsToEarn: 1000, budgetCents: 100000 },
-  },
-});
-```
-
-See [Add creator campaigns to your product](https://docs.zernio.com/guides/creator-campaigns-in-your-product) for the full headless walkthrough.
-
-## Send conversions
-
-```typescript
 const zernio = new Zernio();
-const { eventId } = await zernio.track('Purchase', { profileId: 'prof_xxx', value: 49.9, currency: 'EUR', orderId: 'ord_1', user: { email, ip, userAgent, fbp, fbc } });
+const page = await zernio.v2.accounts.listAccounts({ query: { platform: 'twitter', limit: 1 } });
+const account = page.data[0];
+if (!account) throw new Error('Connect an X account first');
+
+const post = await zernio.v2.posts.createPost({
+  body: {
+    content: 'Hello from Zernio!',
+    platforms: [{ platform: 'twitter', accountId: account.id }],
+    isDraft: true,
+  },
+});
+console.log(post.id, post.status);
 ```
 
-`track()` sends the event to every ad platform destination saved for the profile (`POST /v1/events`). Pass `email`, `phone` and names in plain text: Zernio normalizes and hashes them for each platform and stores them only as SHA-256 hashes, so a value you hash yourself would not match (`track()` refuses one).
+To schedule, replace `isDraft` with `scheduledFor` set to a future ISO timestamp. For immediate publishing, use `publishNow: true` and check the job with `zernio.v2.waitForJob("job_post_" + post.id)`.
 
-**Share the eventId with your browser pixel** so each platform counts the conversion once. `eventId` defaults to `orderId`, else a random UUID, and is returned either way:
+### Send a conversion
 
-```typescript
-// Server: create the id, send the event, hand the id to the page
-const { eventId } = await zernio.track('Lead', { profileId, user: { email, ip, userAgent } });
-
-// Browser: the same id on the pixel event
-fbq('track', 'Lead', {}, { eventID: eventId });
-```
-
-Two events for the same order share an event id by default: pass distinct `eventId`s for `InitiateCheckout` and `Purchase`, or a platform may drop the second as a duplicate.
-
-Rate limits (`Retry-After` respected), server errors and network failures are retried with backoff, up to 3 attempts in total. A refused event throws a `TrackError` with the API's `code`, its message and `field`, the `track()` option to fix:
-
-```typescript
-import Zernio, { TrackError } from '@zernio/node';
-
-try {
-  await zernio.track('Purchase', { profileId, currency: 'EURO' });
-} catch (error) {
-  if (error instanceof TrackError) console.log(error.field, error.code, error.message); // "currency", "invalid_field_value", ...
-}
-```
-
-When the API stays unreachable through the last attempt, the `TrackError` has `statusCode` 0 (the API could not be reached) and carries the network error as `cause`; a timeout or an abort rejects as it is, without retries. One destination failing does not fail the call: check `response.destinations[i].error` and `eventsFailed`. Works on Node 18+ and edge runtimes with `fetch` (Vercel Edge, Cloudflare Workers, Deno). See [examples/send-conversion.ts](examples/send-conversion.ts).
-
-## Error Handling
-
-```typescript
-import Zernio, { ZernioApiError, RateLimitError, ValidationError } from '@zernio/node';
-
-try {
-  await zernio.posts.createPost({ body: { /* ... */ } });
-} catch (error) {
-  if (error instanceof RateLimitError) {
-    console.log(`Rate limited. Retry in ${error.retryAfter ?? error.getSecondsUntilReset()}s`);
-  } else if (error instanceof ValidationError) {
-    console.log('Invalid request:', error.fields);
-  } else if (error instanceof ZernioApiError) {
-    console.log(`Error ${error.statusCode}: ${error.message}`);
-  }
-}
-```
+Use [createTrackingEvents](examples/send-conversion.ts) for API v2. Each event needs `eventName`, `eventTime` in Unix seconds, a stable `eventId` and `user`. Reuse the browser event ID for the same conversion. The older `zernio.track()` helper still uses API v1.
 
 ## API v2
 
-> API v2 is available from December 7, 2026. API v1 (every namespace above) stays supported until March 7, 2027.
+See the [v2 operations](https://zernio.com/openapi-v2.json) for request fields and response schemas.
 
 The same client and API key reach v2 under `client.v2`, at `https://api.zernio.com/v2`. Namespaces follow the v2 tags and method names follow the v2 operation ids.
 
@@ -242,7 +69,9 @@ for await (const post of zernio.v2.posts.listPostsAll({ query: { status: 'schedu
 }
 
 try {
-  const job = await zernio.v2.posts.createPostJob({ body: { /* ... */ } });
+  const job = await zernio.v2.media.createMediaPreparation({
+    body: { url: 'https://example.com/video.mp4', target: 'instagram' },
+  });
   const finished = await zernio.v2.waitForJob(job, { timeoutMs: 120_000 });
   console.log(finished.result);
 } catch (error) {
@@ -270,8 +99,8 @@ const page = await zernio.v2.posts.listPosts({
   query: { limit: 20 },
   deadline: 5_000,
   maxRetries: 2,
-  onAttempt: (event) => log.info(event),
-  onResponse: ({ status, requestId }) => log.info({ status, requestId }),
+  onAttempt: (event) => console.info(event),
+  onResponse: ({ status, requestId }) => console.info({ status, requestId }),
 });
 ```
 

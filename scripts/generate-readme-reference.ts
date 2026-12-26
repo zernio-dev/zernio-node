@@ -205,7 +205,7 @@ function generateReferenceSection(
   resourceOrder: string[],
   displayNames: Record<string, string>
 ): string {
-  const lines: string[] = ['## SDK Reference', ''];
+  const lines: string[] = ['## SDK Reference', '', 'For new integrations, use [API v2](https://docs.zernio.com/sdks/node). The following table covers the legacy v1 client only.', ''];
 
   for (const resourceName of resourceOrder) {
     const methods = resources[resourceName] || [];

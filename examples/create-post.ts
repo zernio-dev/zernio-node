@@ -4,47 +4,47 @@
  * Run with: npx tsx examples/create-post.ts
  */
 
-import Late, { LateApiError } from '@getlatedev/node';
+import Zernio, { ZernioV2Error } from '@zernio/node';
 
 async function main() {
-  // Initialize the client (uses LATE_API_KEY env var by default)
-  const late = new Late();
+  // Initialize the client (uses ZERNIO_API_KEY env var by default)
+  const zernio = new Zernio();
 
   try {
-    // First, list available accounts
-    const { data: accountsData } = await late.accounts.listAccounts();
+    // List connected X accounts
+    const accountsData = await zernio.v2.accounts.listAccounts({ query: { platform: 'twitter' } });
     console.log('Connected accounts:');
-    for (const account of accountsData.accounts) {
-      console.log(`  - ${account.platform}: @${account.username} (${account._id})`);
+    for (const account of accountsData.data) {
+      console.log(`  - ${account.platform}: @${account.username} (${account.id})`);
     }
 
     // Find a Twitter account
-    const twitterAccount = accountsData.accounts.find((a) => a.platform === 'twitter');
+    const twitterAccount = accountsData.data.find((a) => a.platform === 'twitter');
     if (!twitterAccount) {
       console.log('No Twitter account connected. Skipping post creation.');
       return;
     }
 
     // Create a post (publish immediately)
-    const { data: post } = await late.posts.createPost({
+    const post = await zernio.v2.posts.createPost({
       body: {
-        content: 'Hello from the Late SDK! This is a test post. 🚀',
+        content: 'Hello from the Zernio SDK! This is a test post. 🚀',
         platforms: [
           {
             platform: 'twitter',
-            accountId: twitterAccount._id,
+            accountId: twitterAccount.id,
           },
         ],
         publishNow: true,
       },
     });
 
-    console.log('\nPost created successfully!');
-    console.log(`  ID: ${post._id}`);
+    console.log('\nPost accepted for publishing.');
+    console.log(`  ID: ${post.id}`);
     console.log(`  Status: ${post.status}`);
   } catch (error) {
-    if (error instanceof LateApiError) {
-      console.error(`API Error (${error.statusCode}): ${error.message}`);
+    if (error instanceof ZernioV2Error) {
+      console.error(`API Error (${error.status}): ${error.message}`);
       if (error.code) {
         console.error(`  Code: ${error.code}`);
       }
