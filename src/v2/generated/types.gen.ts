@@ -41142,13 +41142,17 @@ export type FinishedPostEditJob = {
         code: string;
         message: string;
         /**
-         * Set when the platform answered the call that failed the job with its own error.
+         * Set when the platform answered with its own error, or when the edit may have been applied.
          */
         details?: {
             /**
              * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
              */
             platformError?: {};
+            /**
+             * True when the platform failed or did not answer after an attempt sent the edit: it may have been applied. Check the post on the platform before sending the edit again. When absent, that is not proof that nothing changed.
+             */
+            writeMayHaveCompleted?: boolean;
         };
     }>;
     /**
@@ -45043,13 +45047,17 @@ export type PostEditJob = {
         code: string;
         message: string;
         /**
-         * Set when the platform answered the call that failed the job with its own error.
+         * Set when the platform answered with its own error, or when the edit may have been applied.
          */
         details?: {
             /**
              * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
              */
             platformError?: {};
+            /**
+             * True when the platform failed or did not answer after an attempt sent the edit: it may have been applied. Check the post on the platform before sending the edit again. When absent, that is not proof that nothing changed.
+             */
+            writeMayHaveCompleted?: boolean;
         };
     }>;
 };
