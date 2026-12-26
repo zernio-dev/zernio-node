@@ -6398,6 +6398,71 @@ export type AppStoreListing = {
     namesEditable: boolean;
 };
 
+export type AppStoreListingMedia = {
+    appId: string;
+    /**
+     * The media of the version asked for. Null when the app has no such version.
+     */
+    version: {
+        versionString: string;
+        state: string;
+        locales: Array<{
+            locale: string;
+            screenshotSets: Array<{
+                /**
+                 * The device size the screenshots are for, such as APP_IPHONE_67 or APP_IPAD_PRO_3GEN_129.
+                 */
+                displayType: string;
+                /**
+                 * In the order the App Store shows them.
+                 */
+                screenshots: Array<{
+                    fileName: string | null;
+                    /**
+                     * The image at its full size, as PNG. Null until Apple has processed the upload.
+                     */
+                    url: string | null;
+                    width: number | null;
+                    height: number | null;
+                    /**
+                     * Apple's delivery state of the file: AWAITING_UPLOAD, UPLOAD_COMPLETE, PROCESSING (previews), COMPLETE or FAILED.
+                     */
+                    state: string | null;
+                }>;
+            }>;
+            previewSets: Array<{
+                /**
+                 * The device size the previews are for, such as IPHONE_67.
+                 */
+                previewType: string;
+                /**
+                 * In the order the App Store shows them.
+                 */
+                previews: Array<{
+                    fileName: string | null;
+                    /**
+                     * The processed video. Null until Apple has processed the upload.
+                     */
+                    videoUrl: string | null;
+                    mimeType: string | null;
+                    /**
+                     * The moment of the video shown as its poster frame, such as 00:00:05:00.
+                     */
+                    previewFrameTimeCode: string | null;
+                    /**
+                     * The poster frame at its full size, as PNG.
+                     */
+                    posterUrl: string | null;
+                    /**
+                     * Apple's delivery state of the file: AWAITING_UPLOAD, UPLOAD_COMPLETE, PROCESSING (previews), COMPLETE or FAILED.
+                     */
+                    state: string | null;
+                }>;
+            }>;
+        }>;
+    } | null;
+};
+
 export type AppStoreProductPageTest = {
     id: string;
     name: string;
@@ -73502,6 +73567,107 @@ export type UpdateAppStoreListingResponses = {
 };
 
 export type UpdateAppStoreListingResponse = UpdateAppStoreListingResponses[keyof UpdateAppStoreListingResponses];
+
+export type GetAppStoreListingMediaData = {
+    body?: never;
+    path: {
+        /**
+         * A connected App Store Connect account.
+         */
+        accountId: string;
+        /**
+         * The app's Apple id, one of the apps the connection lists.
+         */
+        appId: string;
+    };
+    query?: {
+        /**
+         * Which version to read: the one on sale (`live`) or the one being prepared (`editable`).
+         */
+        version?: 'live' | 'editable';
+        /**
+         * Read only this locale, as App Store Connect names it, such as en-US. Without it, every locale of the version is read.
+         */
+        locale?: string;
+    };
+    url: '/accounts/{accountId}/apps/{appId}/listing/media';
+};
+
+export type GetAppStoreListingMediaErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `account_not_found`, `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type GetAppStoreListingMediaError = GetAppStoreListingMediaErrors[keyof GetAppStoreListingMediaErrors];
+
+export type GetAppStoreListingMediaResponses = {
+    /**
+     * Success
+     */
+    200: AppStoreListingMedia;
+};
+
+export type GetAppStoreListingMediaResponse = GetAppStoreListingMediaResponses[keyof GetAppStoreListingMediaResponses];
 
 export type ListAppStoreProductPageTestsData = {
     body?: never;

@@ -405,6 +405,7 @@ export function createNamespaces(transport: Transport<OperationId>) {
     appStore: {
       getAppStoreListing: (options: OperationInput<T.GetAppStoreListingData>) => transport.send<T.GetAppStoreListingResponse>('getAppStoreListing', options),
       updateAppStoreListing: (options: OperationInput<T.UpdateAppStoreListingData>) => transport.send<T.UpdateAppStoreListingResponse>('updateAppStoreListing', options),
+      getAppStoreListingMedia: (options: OperationInput<T.GetAppStoreListingMediaData>) => transport.send<T.GetAppStoreListingMediaResponse>('getAppStoreListingMedia', options),
       listAppStoreProductPageTests: (options: OperationInput<T.ListAppStoreProductPageTestsData>) => transport.send<T.ListAppStoreProductPageTestsResponse>('listAppStoreProductPageTests', options),
       getAppStoreProductPageTest: (options: OperationInput<T.GetAppStoreProductPageTestData>) => transport.send<T.GetAppStoreProductPageTestResponse>('getAppStoreProductPageTest', options),
     },

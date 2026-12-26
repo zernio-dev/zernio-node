@@ -230,6 +230,7 @@ export const operations = {
   createCalendarEventRsvp: { method: 'POST', path: '/calendars/events/{eventId}/rsvps', idempotencyRequired: true },
   getAppStoreListing: { method: 'GET', path: '/accounts/{accountId}/apps/{appId}/listing' },
   updateAppStoreListing: { method: 'PATCH', path: '/accounts/{accountId}/apps/{appId}/listing' },
+  getAppStoreListingMedia: { method: 'GET', path: '/accounts/{accountId}/apps/{appId}/listing/media' },
   listAppStoreProductPageTests: { method: 'GET', path: '/accounts/{accountId}/apps/{appId}/product-page-tests' },
   getAppStoreProductPageTest: { method: 'GET', path: '/accounts/{accountId}/apps/{appId}/product-page-tests/{testId}' },
   getGoogleBusinessLocation: { method: 'GET', path: '/accounts/{accountId}/locations/{locationId}' },
