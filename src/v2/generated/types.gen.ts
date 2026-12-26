@@ -73277,7 +73277,7 @@ export type GetAppStoreListingErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `platform_api_error`.
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
