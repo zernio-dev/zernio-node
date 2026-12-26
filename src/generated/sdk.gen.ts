@@ -3540,6 +3540,8 @@ export const moveAccountToProfile = <ThrowOnError extends boolean = false>(optio
  *
  * 2. Call `DELETE /v1/accounts/{accountId}?purge=true` with the same account ID. Check that `purged` is true. The response omits `gracePeriodEndsAt`.
  *
+ * If the connection changes before the disconnect starts, the purge can return 409. Check the current connection before retrying.
+ *
  * A true `purged` value confirms removal of the connection. A reconnect or another deletion can prevent this request from removing it. Pending post deliveries can already be cancelled in that case.
  *
  * Connection cleanup removes messages, conversations and account-specific contact channels. Contacts stay if they have another channel. Otherwise, cleanup deletes them. It also removes forwarding rules, provider subscriptions and account blog articles. Some analytics are deleted asynchronously with no fixed completion time.
@@ -3548,9 +3550,19 @@ export const moveAccountToProfile = <ThrowOnError extends boolean = false>(optio
  *
  * If you skip the conversation purge, Zernio only attempts attachment cleanup for Google Chat. Files can remain indefinitely, even after a successful conversation purge or account deletion. Neither operation removes messages or posts from the social platform.
  *
- * Legacy comment automation logs can retain comment text, names, email addresses, phone numbers and tracked links indefinitely. Newer comment runs can keep comment IDs and recipient details beyond 90 days. Older runs are eligible for removal in monthly batches, with no guaranteed removal date.
+ * Only a successful `purge=true` deletion queues redaction of legacy comment automation logs created before deletion with this account ID. This includes direct messages and story replies. Ordinary disconnect and grace period cleanup leave these logs unchanged. You cannot select one person.
  *
- * WhatsApp removal records can keep the business account ID, phone number ID and phone number indefinitely. Comment automations can keep recipient identifiers to prevent repeat sends until you delete the automation.
+ * Redaction clears names, usernames, comment and reply text, follower details, collected email addresses and phone numbers, and free text in errors and skip reasons. Exports keep recipients but lose these values from redacted logs. Other records may still supply contact details.
+ *
+ * We erase most content within about an hour. We check daily for finished conversations and clear all eligible content within 7 days, even for open conversations. Logs without the original account ID can keep personal details indefinitely.
+ *
+ * If you moved an automation to another account, a later interaction can add new data to the same log.
+ *
+ * Legacy logs keep log, automation, account, commenter, comment, post, incoming and outgoing message IDs and platform error trace IDs indefinitely. Message hashes, tracked URLs, statuses, timestamps, billing, click and receipt records also have no fixed deletion date. URLs may contain personal details.
+ *
+ * Newer comment runs can keep comment IDs and recipient details beyond 90 days. Older runs are eligible for removal in monthly batches, with no guaranteed removal date.
+ *
+ * WhatsApp removal records can keep the business account ID, phone number ID and phone number indefinitely. Separate repeat protection records can retain recipient identifiers until you delete the automation. Your repeat settings determine when another message can be sent.
  *
  * These retention periods run independently of account deletion. Expired records may remain until cleanup runs.
  *
