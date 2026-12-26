@@ -45732,7 +45732,7 @@ export type DeleteAccountData = {
     };
     query?: {
         /**
-         * Delete the account and all its data now, including the chat history of a WhatsApp Business app number, instead of keeping it through the grace window. Only true or false is accepted.
+         * Skip the grace period and delete the connection and inbox history, including WhatsApp chats. Workspace posts and some other data remain. Also applies during the grace period. Only true or false is accepted.
          */
         purge?: boolean;
     };
@@ -45741,15 +45741,15 @@ export type DeleteAccountData = {
 export type DeleteAccountResponse = ({
     message?: string;
     /**
-     * Present with purge=true: whether the account and its data were deleted. False only when the account was reconnected before the delete.
+     * Present with purge=true. True if this request deleted the connection. Retained records and files can remain.
      */
     purged?: boolean;
     /**
-     * When the account is deleted for good unless reconnected. Absent with purge=true.
+     * When the grace period ends. Cleanup can delete the connection after this time unless you reconnect. Absent with purge=true.
      */
     gracePeriodEndsAt?: string;
     /**
-     * Present for a WhatsApp Business app number, whose synced chat history is kept 30 days and comes back only on a reconnect in the same workspace.
+     * Present when the chat history of a WhatsApp Business app number is kept for 30 days, with how to get it back or delete it now. Never present with purge=true.
      */
     warning?: {
         code: 'whatsapp_history_retained';

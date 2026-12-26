@@ -3518,19 +3518,45 @@ export const moveAccountToProfile = <ThrowOnError extends boolean = false>(optio
 
 /**
  * Disconnect account
- * Disconnects and removes a connected account, and fires account.disconnected with disconnectionType intentional.
+ * Disconnects an account. Disconnecting or deleting an Outlook parent account also disconnects its active shared mailboxes. Zernio deletes each mailbox's inbox history after its own one-hour grace period unless you reconnect that mailbox.
  *
- * The account is kept for a 1h grace window, 7 days for a WhatsApp Business app number that Meta had already disconnected (after a phone move, for example). After that it is deleted permanently and its remaining scheduled posts are cancelled.
+ * Disconnecting triggers `account.disconnected` with `disconnectionType` set to `intentional`. It clears stored access and refresh tokens, removes the account from groups and deletes imported posts and account statistics.
  *
- * Reconnecting the same account within the grace window restores it with the same accountId and its scheduled posts. Posts that came due in the meantime then publish late, if their scheduled time is less than 7 days past.
+ * Linked ad accounts with separate credentials also disconnect. Zernio can move ad records to another connection that still has access before deleting the remaining ad records for this account.
  *
- * Repeating the call for an account already disconnected returns 404, the account stays in its grace window and the disconnect is not re-run. With `purge=true` the repeat deletes that account at once instead.
+ * By default, Zernio keeps the connection and inbox for 1 hour, until `gracePeriodEndsAt`. Reconnect the same account on the same profile during this period to keep its `accountId` and pending posts. Overdue posts can still publish if less than 7 days late.
  *
- * A WhatsApp Business app (coexistence) number is kept for 30 days with its synced chat history, because Meta shares a number's history only once. Connecting the same number again in the same workspace within that time, on any profile, brings the account back with its history.
+ * For a WhatsApp Business app number, the grace period is 7 days if Meta already disconnected it. Otherwise, Zernio keeps the number and synced chat history for 30 days and returns a `whatsapp_history_retained` warning.
  *
- * The response then carries `warning` with code `whatsapp_history_retained`. Another workspace that connects the number gets a new account and never sees this history, which is deleted when the 30 days end.
+ * Reconnect the same number on its original profile within those 30 days to restore its chat history. Another workspace gets a new account without that history.
  *
- * Pass `purge=true` to skip the grace window and the 30 days: the account, its chat history and the rest of its data are deleted at once, and `gracePeriodEndsAt` is absent. Deleting the Zernio user also deletes everything at once.
+ * Cleanup deletes the connection after the grace period. Pass `purge=true` to skip the wait, including WhatsApp history retention. During the grace period, a new disconnect request returns 404, but `purge=true` still works without repeating the disconnect or its webhook.
+ *
+ * To request attachment cleanup, purge conversations before deleting the connection. Zernio uses the messages to find stored attachments and may delete files used elsewhere. To remove only one Outlook shared mailbox, use its own `accountId` for both calls.
+ *
+ * 1. Call `POST /v2/conversations/purge` with `{"confirm":true,"accountId":"<accountId>"}` and an `Idempotency-Key` header. Use a full-access API key from a workspace owner or admin with inbox access. Omitting `accountId` from this request can erase the entire workspace inbox.
+ *
+ * Wait for success and check that `accountsPurged` is 1. Only the specified inbox counts. If you delete an Outlook parent in step 2, its active shared mailboxes also disconnect, even when this count is 1.
+ *
+ * 2. Call `DELETE /v1/accounts/{accountId}?purge=true` with the same account ID. Check that `purged` is true. The response omits `gracePeriodEndsAt`.
+ *
+ * A true `purged` value confirms removal of the connection. A reconnect or another deletion can prevent this request from removing it. Pending post deliveries can already be cancelled in that case.
+ *
+ * Connection cleanup removes messages, conversations and account-specific contact channels. Contacts stay if they have another channel. Otherwise, cleanup deletes them. It also removes forwarding rules, provider subscriptions and account blog articles. Some analytics are deleted asynchronously with no fixed completion time.
+ *
+ * Published and cancelled posts remain in the workspace as its own history. Pending deliveries to this account are cancelled. Deliveries already in progress can finish. These post records and their media have no fixed deletion date.
+ *
+ * If you skip the conversation purge, Zernio only attempts attachment cleanup for Google Chat. Files can remain indefinitely, even after a successful conversation purge or account deletion. Neither operation removes messages or posts from the social platform.
+ *
+ * Legacy comment automation logs can retain comment text, names, email addresses, phone numbers and tracked links indefinitely. Newer comment runs can keep comment IDs and recipient details beyond 90 days. Older runs are eligible for removal in monthly batches, with no guaranteed removal date.
+ *
+ * WhatsApp removal records can keep the business account ID, phone number ID and phone number indefinitely. Comment automations can keep recipient identifiers to prevent repeat sends until you delete the automation.
+ *
+ * These retention periods run independently of account deletion. Expired records may remain until cleanup runs.
+ *
+ * - WhatsApp delivery failures expire after 1 hour. Recent comment references, mentions and ordinary comment deduplication records expire after 7 days. Daily samples of unmatched comments expire 14 days after the first sample that day.
+ * - Webhook logs expire after 30 days. Request logs, contact delivery records and completed analytics deletion records expire after 90 days, measured from the last update for deliveries and completion for deletions.
+ * - Cached Facebook author details expire after 180 days. Tracked links and recipient IDs stored separately by the newer automation engine expire after 365 days. Automation events expire after 400 days.
  */
 export const deleteAccount = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<DeleteAccountData, ThrowOnError>) => {
     return (options?.client ?? client).delete<DeleteAccountResponse, DeleteAccountError, ThrowOnError>({

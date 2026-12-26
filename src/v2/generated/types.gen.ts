@@ -3925,7 +3925,7 @@ export type AccountDisconnectJob = {
             message: string;
         };
         /**
-         * Present with purge=true: whether the account and all its data were deleted. False only when the account was reconnected before the delete.
+         * Present with purge=true. True if this job deleted the connection. Retained records and files can remain.
          */
         purged?: boolean;
     } | null;
@@ -41020,7 +41020,7 @@ export type FinishedAccountDisconnectJob = {
             message: string;
         };
         /**
-         * Present with purge=true: whether the account and all its data were deleted. False only when the account was reconnected before the delete.
+         * Present with purge=true. True if this job deleted the connection. Retained records and files can remain.
          */
         purged?: boolean;
     } | null;
@@ -57806,7 +57806,7 @@ export type DeleteAccountData = {
     };
     query?: {
         /**
-         * Delete the account and all its data now, including the chat history of a WhatsApp Business app number, instead of keeping it through the grace window. Also reaches an account already disconnected. Only true or false is accepted.
+         * Skip the grace period and delete the connection and inbox history, including WhatsApp chats. Workspace posts and some other data remain. Also applies during the grace period. Only true or false is accepted.
          */
         purge?: boolean;
     };
