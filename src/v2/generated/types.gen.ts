@@ -3266,12 +3266,15 @@ export type OrganizationUser = {
 };
 
 export type Connection = {
+    /**
+     * The login flow ID for GET /v2/connections/{connectionId}. Once connected, use accountIds to identify the connected accounts.
+     */
     id: string;
     platform: string;
     profileId: string;
     status: 'awaiting_authorization' | 'awaiting_selection' | 'connected' | 'failed' | 'expired';
     /**
-     * The accounts this connection connected, readable at /v2/accounts/{accountId}.
+     * Connected account IDs for /v2/accounts/{accountId}. For ads, pass the connected ads account ID as connectionId to GET /v2/ad-accounts. Save each returned id for /v2/ad-accounts/{adAccountId} paths.
      */
     accountIds: Array<string>;
     /**
@@ -3623,7 +3626,7 @@ export type Account = {
      */
     isEnabled: boolean;
     /**
-     * True only for an ad account opened by Zernio and paid from your Zernio balance. It cannot be reconnected and is not counted as a connected account.
+     * True for the connection to an ad account Zernio opened and funds from your balance. Its id is the connection ID. You cannot reconnect it, and it does not count towards connected accounts.
      */
     managedByZernio: boolean;
     /**
@@ -11160,7 +11163,7 @@ export type OpenedManagedAdAccount = {
     state: 'open';
     account: {
         /**
-         * The account by Zernio's id.
+         * Save this managed account ID for /v2/ads/managed-ad-accounts/{managedAdAccountId} paths.
          */
         id: string;
         /**
@@ -11168,12 +11171,12 @@ export type OpenedManagedAdAccount = {
          */
         enrollmentId: string | null;
         /**
-         * The ads connection's account id once the account is open; null until then.
+         * The ads connection ID once open. Pass it as connectionId to GET /v2/ad-accounts to find the Zernio ad account ID. Null until open.
          */
         accountId: string | null;
         platform: 'metaads' | 'googleads' | 'microsoftads' | 'linkedinads' | 'pinterestads' | 'snapchatads';
         /**
-         * The network's ad account id (act_<n> on Meta); null until the network confirms the account.
+         * The network ID, such as act_123 on Meta. The ad account list returns this as platformAdAccountId. Null until the network confirms the account.
          */
         adAccountId: string | null;
         name: string;
@@ -11248,7 +11251,7 @@ export type OpenedManagedAdAccount = {
     state: 'requested';
     account: {
         /**
-         * The account by Zernio's id.
+         * Save this managed account ID for /v2/ads/managed-ad-accounts/{managedAdAccountId} paths.
          */
         id: string;
         /**
@@ -11256,12 +11259,12 @@ export type OpenedManagedAdAccount = {
          */
         enrollmentId: string | null;
         /**
-         * The ads connection's account id once the account is open; null until then.
+         * The ads connection ID once open. Pass it as connectionId to GET /v2/ad-accounts to find the Zernio ad account ID. Null until open.
          */
         accountId: string | null;
         platform: 'metaads' | 'googleads' | 'microsoftads' | 'linkedinads' | 'pinterestads' | 'snapchatads';
         /**
-         * The network's ad account id (act_<n> on Meta); null until the network confirms the account.
+         * The network ID, such as act_123 on Meta. The ad account list returns this as platformAdAccountId. Null until the network confirms the account.
          */
         adAccountId: string | null;
         name: string;
@@ -11333,7 +11336,7 @@ export type ManagedAdAccountResource = {
      */
     enrollmentId: string | null;
     /**
-     * The ads account id to use with the other ads operations. Null until the account is open, and once it is closed.
+     * The ads connection ID. Pass it as connectionId to GET /v2/ad-accounts and save the id of the matching row for /v2/ad-accounts/{adAccountId} paths. Null before opening and after closure.
      */
     accountId: string | null;
     profileId: string | null;
@@ -11343,6 +11346,9 @@ export type ManagedAdAccountResource = {
      * Account billing currency (USD, EUR, or GBP).
      */
     currency: string;
+    /**
+     * The network ID returned as adAccountId when the managed account opens. Null until assigned.
+     */
     platformAdAccountId: string | null;
     /**
      * The account's stored status, such as requested, provisioning, active, paused_budget, paused_customer, suspended, settling, closed or failed.
@@ -11490,7 +11496,7 @@ export type ManagedAdsOnboarding = {
         state: 'open';
         account: {
             /**
-             * The account by Zernio's id.
+             * Save this managed account ID for /v2/ads/managed-ad-accounts/{managedAdAccountId} paths.
              */
             id: string;
             /**
@@ -11498,12 +11504,12 @@ export type ManagedAdsOnboarding = {
              */
             enrollmentId: string | null;
             /**
-             * The ads connection's account id once the account is open; null until then.
+             * The ads connection ID once open. Pass it as connectionId to GET /v2/ad-accounts to find the Zernio ad account ID. Null until open.
              */
             accountId: string | null;
             platform: 'metaads' | 'googleads' | 'microsoftads' | 'linkedinads' | 'pinterestads' | 'snapchatads';
             /**
-             * The network's ad account id (act_<n> on Meta); null until the network confirms the account.
+             * The network ID, such as act_123 on Meta. The ad account list returns this as platformAdAccountId. Null until the network confirms the account.
              */
             adAccountId: string | null;
             name: string;
@@ -11578,7 +11584,7 @@ export type ManagedAdsOnboarding = {
         state: 'requested';
         account: {
             /**
-             * The account by Zernio's id.
+             * Save this managed account ID for /v2/ads/managed-ad-accounts/{managedAdAccountId} paths.
              */
             id: string;
             /**
@@ -11586,12 +11592,12 @@ export type ManagedAdsOnboarding = {
              */
             enrollmentId: string | null;
             /**
-             * The ads connection's account id once the account is open; null until then.
+             * The ads connection ID once open. Pass it as connectionId to GET /v2/ad-accounts to find the Zernio ad account ID. Null until open.
              */
             accountId: string | null;
             platform: 'metaads' | 'googleads' | 'microsoftads' | 'linkedinads' | 'pinterestads' | 'snapchatads';
             /**
-             * The network's ad account id (act_<n> on Meta); null until the network confirms the account.
+             * The network ID, such as act_123 on Meta. The ad account list returns this as platformAdAccountId. Null until the network confirms the account.
              */
             adAccountId: string | null;
             name: string;
@@ -11730,7 +11736,7 @@ export type ManagedAdBudget = {
          */
         enrollmentId: string | null;
         /**
-         * The ads account id to use with the other ads operations. Null until the account is open, and once it is closed.
+         * The ads connection ID. Pass it as connectionId to GET /v2/ad-accounts and save the id of the matching row for /v2/ad-accounts/{adAccountId} paths. Null before opening and after closure.
          */
         accountId: string | null;
         profileId: string | null;
@@ -11740,6 +11746,9 @@ export type ManagedAdBudget = {
          * Account billing currency (USD, EUR, or GBP).
          */
         currency: string;
+        /**
+         * The network ID returned as adAccountId when the managed account opens. Null until assigned.
+         */
         platformAdAccountId: string | null;
         /**
          * The account's stored status, such as requested, provisioning, active, paused_budget, paused_customer, suspended, settling, closed or failed.
@@ -13132,7 +13141,7 @@ export type ManagedAdAccountStopDeliveryStartedJob = {
 
 export type ManagedAdAccount = {
     /**
-     * The ad account by Zernio's id.
+     * The managed account ID for /v2/ads/managed-ad-accounts/{managedAdAccountId} paths.
      */
     id: string;
     /**
@@ -13522,6 +13531,9 @@ export type AdAccount = {
      * facebook for Meta ad accounts, which run Facebook and Instagram ads.
      */
     platform: string;
+    /**
+     * The network ID, such as act_123 on Meta or a customer ID on Google. Ad account paths also accept this value when it identifies a single ad account.
+     */
     platformAdAccountId: string;
     name: string | null;
     currency: string | null;
@@ -46609,8 +46621,14 @@ export type TrackingSiteAdClicks = {
 };
 
 export type TrackingAdAccount = {
+    /**
+     * The connection ID. Keep it together with adAccountId when linking this row.
+     */
     accountId: string;
     platform: string;
+    /**
+     * The network ID for this connection, such as act_123 on Meta. Can be null, for example when pixels belong directly to the login.
+     */
     adAccountId: string | null;
     name: string | null;
     destinations: Array<{
@@ -61420,7 +61438,7 @@ export type CreateAudienceSyncData = {
              */
             accountId: string;
             /**
-             * One of the selected ad accounts of that connection (GET /accounts/{accountId}/ad-accounts?selectedOnly=true), where the audience is created.
+             * Use platformAdAccountId from GET /v2/accounts/{accountId}/ad-accounts?selectedOnly=true with the target ads connection ID. The audience is created in that network ad account.
              */
             adAccountId: string;
         }>;
@@ -77893,7 +77911,7 @@ export type ListAdAccountsData = {
          */
         cursor?: string;
         /**
-         * Only the ad accounts this ads connection reaches.
+         * The connected ads account ID from GET /v2/accounts. Limits the list to ad accounts that login reaches.
          */
         connectionId?: string;
         /**
@@ -77985,6 +78003,9 @@ export type ListAdAccountsResponses = {
              * facebook for Meta ad accounts, which run Facebook and Instagram ads.
              */
             platform: string;
+            /**
+             * The network ID, such as act_123 on Meta or a customer ID on Google. Ad account paths also accept this value when it identifies a single ad account.
+             */
             platformAdAccountId: string;
             name: string | null;
             currency: string | null;
@@ -107644,9 +107665,12 @@ export type ListConnectionAdAccountsResponses = {
     200: {
         data: Array<{
             /**
-             * The Zernio ad account id, used by every /v2/ad-accounts/{adAccountId} route. Null when Zernio has no such id for the profile of the connection, such as for an ad account no connection on that profile has selected, or one read through an Instagram account before a Facebook account or a Meta Ads connection read it.
+             * Save this Zernio ad account ID for /v2/ad-accounts/{adAccountId} paths. Null if the profile has no stored ID, for example when no connection on it selected the ad account or only an Instagram account has read it.
              */
             id: string | null;
+            /**
+             * The network ID, such as act_123 on Meta or a customer ID on Google. Ad account paths also accept this value when it identifies a single ad account.
+             */
             platformAdAccountId: string;
             name?: string | null;
             currency?: string | null;
@@ -112095,7 +112119,7 @@ export type ListConversionActionDaysResponse = ListConversionActionDaysResponses
 export type QueryMetaAdsData = {
     body: {
         /**
-         * The Zernio id of the connected Meta ads account.
+         * The Meta Ads connection ID from GET /v2/accounts. Send the network ID separately as adAccountId when specifying an ad account.
          */
         accountId: string;
         /**
@@ -112275,7 +112299,7 @@ export type QueryMetaAdsResponse = QueryMetaAdsResponses[keyof QueryMetaAdsRespo
 export type QueryGoogleAdsData = {
     body: {
         /**
-         * The Zernio id of the connected Google Ads account.
+         * The Google Ads connection ID from GET /v2/accounts. Send the network ID separately as adAccountId when specifying an ad account.
          */
         accountId: string;
         /**
@@ -112399,7 +112423,7 @@ export type QueryGoogleAdsResponse = QueryGoogleAdsResponses[keyof QueryGoogleAd
 export type QueryTikTokAdsData = {
     body: {
         /**
-         * The Zernio id of the connected TikTok ads account.
+         * The TikTok Ads connection ID from GET /v2/accounts. Send the network ID separately as adAccountId when specifying an ad account.
          */
         accountId: string;
         /**
@@ -125878,7 +125902,7 @@ export type ListCampaignManagerAdsResponse = ListCampaignManagerAdsResponses[key
 export type CreateMetricReportData = {
     body: {
         /**
-         * The Zernio id of the connected Meta ads account.
+         * The Meta Ads connection ID from GET /v2/accounts. Send the network ID separately as adAccountId when specifying an ad account.
          */
         accountId: string;
         /**
@@ -198123,7 +198147,13 @@ export type CreateTrackingSiteData = {
          * The ad accounts the new site sends its conversions to, named as the ad account link names them. Each is checked before the site is created and linked to this site only.
          */
         adAccounts?: Array<{
+            /**
+             * The connection ID from the selected row of GET /v2/tracking/ad-accounts.
+             */
             accountId: string;
+            /**
+             * Copy adAccountId from the same tracking row as accountId. Use the network value, such as act_123 on Meta, or null when the row returns null.
+             */
             adAccountId: string | null;
             destinationId?: string;
             eventNames?: Array<string> | null;
@@ -198135,7 +198165,13 @@ export type CreateTrackingSiteData = {
          * The ad accounts the new site sends its conversions to, named as the ad account link names them. Each is checked before the site is created and linked to this site only.
          */
         adAccounts?: Array<{
+            /**
+             * The connection ID from the selected row of GET /v2/tracking/ad-accounts.
+             */
             accountId: string;
+            /**
+             * Copy adAccountId from the same tracking row as accountId. Use the network value, such as act_123 on Meta, or null when the row returns null.
+             */
             adAccountId: string | null;
             destinationId?: string;
             eventNames?: Array<string> | null;
@@ -199485,7 +199521,13 @@ export type ListTrackingAdAccountsResponse = ListTrackingAdAccountsResponses[key
 export type CreateTrackingAdAccountLinkData = {
     body: {
         profileId: string;
+        /**
+         * The connection ID from the selected row of GET /v2/tracking/ad-accounts.
+         */
         accountId: string;
+        /**
+         * Copy adAccountId from the same tracking row as accountId. Use the network value, such as act_123 on Meta, or null when the row returns null.
+         */
         adAccountId: string | null;
         destinationId?: string;
         replaceRuleId?: string;
