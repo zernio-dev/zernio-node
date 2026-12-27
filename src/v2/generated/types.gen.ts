@@ -1246,7 +1246,7 @@ export type EmailThreadRepliedWebhook = {
             } | null;
             receivedAt: string;
             /**
-             * The new text of the reply without the quoted history; fallback when nothing could be stripped safely.
+             * A plain-text copy of the reply with best-effort removal of quoted history. It keeps the signature.
              */
             clean: {
                 text: string;
@@ -2771,6 +2771,9 @@ export type EmailDraft = {
         id: string;
         filename: string;
         contentType: string;
+        /**
+         * Attachment size in bytes. Outlook reports this value separately from the download. It can differ from the downloaded byte count and cannot verify file integrity.
+         */
         size: number;
         isInline: boolean;
         contentId?: string | null;
@@ -2782,7 +2785,7 @@ export type EmailDraft = {
         [key: string]: string;
     };
     /**
-     * The RFC 822 source, base64url. Only with raw=true.
+     * RFC 822 message source as UTF-8 MIME text, only when requested with raw=true and available. Zernio decodes base64url for Gmail and reads MIME text directly from Outlook and IMAP.
      */
     raw?: string;
     date: string;
@@ -2800,9 +2803,12 @@ export type EmailDraft = {
     draftId?: string | null;
     forwardedFrom?: string | null;
     /**
-     * The mail without quoted history or boilerplate, with the signature and forward headers split out. Only with clean=true.
+     * Only with clean=true. The original text and html stay unchanged.
      */
     clean?: {
+        /**
+         * A plain-text copy with best-effort removal of quoted replies. It keeps the signature.
+         */
         text: string;
         status: 'stripped' | 'unchanged' | 'fallback';
         removed: {
@@ -2810,6 +2816,9 @@ export type EmailDraft = {
             forwardHeader: boolean;
             boilerplate: boolean;
         };
+        /**
+         * A copy of the signature kept in clean.text, or null if none was detected.
+         */
         signature: string | null;
         forwarded: {
             from: string | null;
@@ -2873,6 +2882,9 @@ export type EmailMessage = {
         id: string;
         filename: string;
         contentType: string;
+        /**
+         * Attachment size in bytes. Outlook reports this value separately from the download. It can differ from the downloaded byte count and cannot verify file integrity.
+         */
         size: number;
         isInline: boolean;
         contentId?: string | null;
@@ -2884,7 +2896,7 @@ export type EmailMessage = {
         [key: string]: string;
     };
     /**
-     * The RFC 822 source, base64url. Only with raw=true.
+     * RFC 822 message source as UTF-8 MIME text, only when requested with raw=true and available. Zernio decodes base64url for Gmail and reads MIME text directly from Outlook and IMAP.
      */
     raw?: string;
     date: string;
@@ -2902,9 +2914,12 @@ export type EmailMessage = {
     draftId?: string | null;
     forwardedFrom?: string | null;
     /**
-     * The mail without quoted history or boilerplate, with the signature and forward headers split out. Only with clean=true.
+     * Only with clean=true. The original text and html stay unchanged.
      */
     clean?: {
+        /**
+         * A plain-text copy with best-effort removal of quoted replies. It keeps the signature.
+         */
         text: string;
         status: 'stripped' | 'unchanged' | 'fallback';
         removed: {
@@ -2912,6 +2927,9 @@ export type EmailMessage = {
             forwardHeader: boolean;
             boilerplate: boolean;
         };
+        /**
+         * A copy of the signature kept in clean.text, or null if none was detected.
+         */
         signature: string | null;
         forwarded: {
             from: string | null;
@@ -50817,11 +50835,11 @@ export type GetEmailMessageData = {
          */
         includeHeaders?: boolean;
         /**
-         * Add the RFC 822 source.
+         * Request the RFC 822 message source as MIME text when available.
          */
         raw?: boolean;
         /**
-         * Add clean: the text without quoted history, signature and forward headers.
+         * Add clean.text to each message. Zernio tries to remove quoted replies and keeps the signature.
          */
         clean?: boolean;
     };
@@ -51064,7 +51082,7 @@ export type GetEmailThreadData = {
          */
         accountId: string;
         /**
-         * Add clean to each message.
+         * Add clean.text to each message. Zernio tries to remove quoted replies and keeps the signature.
          */
         clean?: boolean;
     };
@@ -169442,7 +169460,7 @@ export type EstimateCallData = {
          */
         via?: 'trunk' | 'voice';
         /**
-         * tel:, sip: or wss:// destination of the bridged leg instead of the number's; Voice API only.
+         * Voice API only. Overrides the default forwarding destination. A `sip:` leg adds $0.004 per minute. A `tel:` leg adds its route rate plus $0.004 per minute. A `wss://` stream uses the existing leg.
          */
         forwardTo?: string;
         /**

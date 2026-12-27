@@ -7909,7 +7909,7 @@ export type CallRecord = {
      */
     endReason?: 'hangup' | 'no_answer' | 'rejected' | 'meta_rejected' | 'error';
     /**
-     * Raw carrier hangup cause behind endReason (e.g. normal_clearing, not_found, time_limit). The actual motive when endReason is a coarse bucket.
+     * The specific reason the call ended, such as normal_clearing, not_found or time_limit. Use it when endReason is too general.
      */
     hangupCause?: (string) | null;
     /**
@@ -30179,7 +30179,7 @@ export type changeType = 'created' | 'updated' | 'deleted';
 
 /**
  * Webhook payload for the `call.ended` event. Fires on call hangup
- * with the duration and a zero-markup billing breakdown.
+ * with the duration and a breakdown of call charges.
  *
  */
 export type WebhookPayloadCallEnded = {
@@ -30213,7 +30213,7 @@ export type WebhookPayloadCallEnded = {
          */
         endReason?: 'hangup' | 'no_answer' | 'rejected' | 'meta_rejected' | 'error';
         /**
-         * Raw carrier hangup cause behind endReason (e.g. normal_clearing, call_rejected, not_found). Null when the carrier reported none.
+         * The specific reason the call ended, such as normal_clearing, call_rejected or not_found. Null when no reason was reported.
          */
         hangupCause?: (string) | null;
         /**
@@ -72227,11 +72227,11 @@ export type TransferVoiceCallError = (ErrorResponse | {
 export type GetVoiceCallEstimateData = {
     query: {
         /**
-         * Voice API only. Destination the call bridges to: `tel:+E164`, `sip:...` or `wss://...`. Defaults to the dialing number's configured forward. A `tel:` destination adds a second carrier leg to the quote. Encode the `+` as `%2B`.
+         * Voice API only. Overrides the number's forwarding setting. A `sip:` leg adds $0.004 per minute. A `tel:` leg adds its route rate plus $0.004 per minute. A `wss://` stream adds no leg. Encode `+` as `%2B`.
          */
         forwardTo?: string;
         /**
-         * Caller ID the call would present, E.164. Picks the carrier's caller-ID rates, and prices a trunk call when the number is attached to a SIP trunk. A verified Branded Calling number calling the US adds the per-call surcharge.
+         * Caller ID in E.164 format. Determines the route price and selects trunk pricing when attached to a SIP trunk. A verified Branded Calling number calling the US adds the per-call surcharge.
          */
         from?: string;
         /**
@@ -72306,7 +72306,7 @@ export type GetVoiceCallEstimateResponse = ({
         id?: (string) | null;
         limitsSource?: 'trunk' | 'default';
         /**
-         * Per-minute cap, compared with the carrier's rate for the route (half the billed rate). Default 0.30, null when the trunk has no cap.
+         * Route limit in USD per minute. Default 0.30, null for no cap. Check `rateCheck` for the result and `perMinuteUsd` for the price.
          */
         maxDestinationRateUsd?: (number) | null;
         /**
@@ -72326,15 +72326,15 @@ export type GetVoiceCallEstimateResponse = ({
     };
     breakdown?: {
         /**
-         * Raw Telnyx cost: carrierCostUSD plus callControlCostUSD.
+         * Connection subtotal for reference. Use billableCostUSD for the quoted charge.
          */
         telnyxCostUSD?: number;
         /**
-         * Raw carrier cost of the legs, without call control.
+         * Routing component of the connection subtotal, excluding call control.
          */
         carrierCostUSD?: number;
         /**
-         * Voice API call-control fee, part of telnyxCostUSD. 0 on trunk calls.
+         * Call control component of the connection subtotal. Zero on SIP trunks.
          */
         callControlCostUSD?: number;
         recordingCostUSD?: number;
@@ -76731,7 +76731,7 @@ export type ListPhoneNumberCountriesResponse = ({
         code?: string;
         tier?: 1 | 2 | 3 | 4;
         /**
-         * Price a NEW number in this country costs per month, in cents, for the default (first) type. 1.5x the carrier's monthly cost, rounded up to a whole dollar, minimum $3.
+         * Monthly price in cents for a new number of the default (first) type. See types for each option. Prices range from $3 to $30 per month.
          */
         monthlyCents?: number;
         needsKyc?: boolean;
@@ -77235,7 +77235,7 @@ export type ListWhatsAppNumberCountriesResponse = ({
         code?: string;
         tier?: 1 | 2 | 3 | 4;
         /**
-         * Price a NEW number in this country costs per month, in cents, for the default (first) type. 1.5x the carrier's monthly cost, rounded up to a whole dollar, minimum $3.
+         * Monthly price in cents for a new number of the default (first) type. See types for each option. Prices range from $3 to $30 per month.
          */
         monthlyCents?: number;
         needsKyc?: boolean;

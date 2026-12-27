@@ -11793,9 +11793,7 @@ export const getWhatsAppCallRecording = <ThrowOnError extends boolean = false>(o
 
 /**
  * Estimate per-minute cost
- * Returns a zero-markup estimated cost for an outbound call to the
- * given destination, broken down by Meta + Telnyx + recording line
- * items. Costs are pass-through, no margin applied.
+ * Estimates an outbound WhatsApp call. Use `breakdown.billableCostUSD` for the Zernio charge, including optional recording at $0.004 per minute. Meta bills its outbound minutes separately.
  *
  */
 export const getWhatsAppCallEstimate = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<GetWhatsAppCallEstimateData, ThrowOnError>) => {
@@ -11982,21 +11980,7 @@ export const transferVoiceCall = <ThrowOnError extends boolean = false>(options:
 
 /**
  * Estimate call cost
- * Pre-call cost estimate for an outbound phone call, placed through the Voice API or through a [SIP trunk](/platforms/voice/integrations/elevenlabs).
- *
- * Rates come from the carrier's live price list. The carrier prices a route by the caller ID, so pass the number you will call from (`from` or `fromNumberId`).
- *
- * - **Caller-ID rates.** A caller in the destination country gets local rates. EEA callers get cheaper rates to EEA destinations, and some caller prefixes pay a surcharge. `rates.*.origination` names the band used.
- * - **Mobile and landline.** `rates.mobile` and `rates.landline` are quoted separately, with every network the carrier lists. `lineType` says which one `to` is, and `perMinuteUsd` follows it.
- * - **Trunk or Voice API.** Trunk calls bill twice the carrier rate. Voice API calls add a $0.002/min call-control fee before the markup, plus optional forward, recording and transcription legs.
- *
- * `via` defaults to `trunk` when the caller number is attached to a SIP trunk (or `trunkId` is passed), and to `voice` otherwise. For trunk calls, `trunk` reports whether the trunk's limits would refuse the call.
- *
- * `trunk.maxDestinationRateUsd` is compared with the carrier's rate for the route, which is half the billed rate. Isle of Man, Jersey and Guernsey numbers on +44 count as their own countries for the whitelist.
- *
- * The dialed network cannot be known from the number, so the invoice can differ within the `minPerMinuteUsd` to `maxPerMinuteUsd` range. The real cost comes from the settled carrier record after the call.
- *
- * PSTN calls have no separate Meta bill, so `totalCostUSD` equals `billableCostUSD`.
+ * Quote an outbound call with `to` and `from` or `fromNumberId`. Voice API calls include $0.004 per minute per leg for call control. SIP trunks skip this fee. Check `trunk.wouldBlock` for restrictions. The final price depends on the destination network.
  *
  */
 export const getVoiceCallEstimate = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<GetVoiceCallEstimateData, ThrowOnError>) => {
