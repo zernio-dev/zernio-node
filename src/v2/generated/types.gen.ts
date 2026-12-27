@@ -127356,7 +127356,7 @@ export type UpdateAutomationTemplateResponse = UpdateAutomationTemplateResponses
 export type InstallAutomationTemplateData = {
     body: {
         /**
-         * The values of the template's inputs, by key.
+         * The values of the template's inputs, by key. For comment-to-DM templates, link is optional. A bare domain gets https://.
          */
         inputs?: {};
         /**
@@ -127562,7 +127562,7 @@ export type GetSharedAutomationTemplateResponse = GetSharedAutomationTemplateRes
 export type InstallSharedAutomationTemplateData = {
     body: {
         /**
-         * The values of the template's inputs, by key.
+         * The values of the template's inputs, by key. For comment-to-DM templates, link is optional. A bare domain gets https://.
          */
         inputs?: {};
         /**
