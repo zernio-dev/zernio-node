@@ -3440,7 +3440,7 @@ export const listAccounts = <ThrowOnError extends boolean = false>(options?: Opt
  * - When that default page cuts the list, the response also carries a `warning` and the headers `X-Result-Truncated: true` and `X-Result-Limit: 25`.
  * - At most 1 year between `fromDate` and `toDate`. A longer range is cut to the year before `toDate`: `dateRange.from` shows where the data starts and the response carries a `warning`.
  *
- * The newer way to read this is `GET /v1/metrics/accounts` with `metrics=followers,followersGrowth` and the granularity you need.
+ * The newer way to read this is `GET /v1/metrics/accounts` with `metrics=followers` and the granularity you need. `followersGrowth` works with `granularity=total` only.
  *
  */
 export const getFollowerStats = <ThrowOnError extends boolean = false>(options?: OptionsLegacyParser<GetFollowerStatsData, ThrowOnError>) => {

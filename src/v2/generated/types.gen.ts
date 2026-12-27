@@ -123996,7 +123996,7 @@ export type GetPostMetricsData = {
          */
         profileId?: string;
         /**
-         * Comma-separated metric names from the catalog. Defaults to every metric. Names: impressions, reach, likes, comments, shares, saves, clicks, views, engagement, engagementRate, follows, profileViews, websiteClicks, sends, replays, reposts, averageWatchTime, totalWatchTime, skipRate, completionRate, viewsIncludingPaid, likesIncludingPaid, commentsIncludingPaid, authenticityScore.
+         * Comma-separated metric names from the catalog. Defaults to every metric. Names: impressions, reach, likes, comments, shares, saves, clicks, views, engagement, engagementRate, follows, profileViews, websiteClicks, sends, replays, reposts, averageWatchTime, totalWatchTime, skipRate, completionRate, viewsIncludingPaid, likesIncludingPaid, commentsIncludingPaid, authenticityScore. Only with granularity=total: authenticityScore.
          */
         metrics?: string;
         /**
@@ -124210,7 +124210,7 @@ export type GetAccountMetricsData = {
          */
         profileId?: string;
         /**
-         * Comma-separated metric names from the catalog. Defaults to every metric. Names: followers, followersGrowth, followersGrowthPercent, following, mediaCount, videoCount, tweetCount, postsCount, listedCount, pinCount, boardCount, monthlyViews, channelViews, profileLikes, impressions, reach, likes, comments, shares, saves, clicks, views, engagement, engagementRate, postCount.
+         * Comma-separated metric names from the catalog. Defaults to every metric. Names: followers, followersGrowth, followersGrowthPercent, following, mediaCount, videoCount, tweetCount, postsCount, listedCount, pinCount, boardCount, monthlyViews, channelViews, profileLikes, impressions, reach, likes, comments, shares, saves, clicks, views, engagement, engagementRate, postCount. Only with granularity=total: followersGrowth, followersGrowthPercent.
          */
         metrics?: string;
         /**
