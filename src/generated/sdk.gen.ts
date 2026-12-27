@@ -2616,8 +2616,7 @@ export const getCallsUsage = <ThrowOnError extends boolean = false>(options?: Op
  * total message counts, with an optional breakdown by UTC day or by
  * number. Defaults to the last 30 days.
  *
- * Volumes only, deliberately: SMS cost is carrier-rated asynchronously
- * and billed to your invoice, so per-message cost is not available here.
+ * This endpoint returns message counts only.
  * Calling usage (GET /v1/usage/calls) does include billable cost.
  *
  * ### Per profile
@@ -12571,10 +12570,8 @@ export const getRcsCapabilities = <ThrowOnError extends boolean = false>(options
 /**
  * Look up carrier + line type
  * Carrier name and line type (mobile / landline / voip / toll-free) for a
- * number, plus `smsReachable`. Use it to
- * validate recipients before sending. Each lookup is billed by the
- * carrier-data provider, so call it explicitly (e.g. pre-validating an
- * opt-in list), not on every send.
+ * number, plus `smsReachable`. Zernio does not charge for lookups.
+ * Use this endpoint to validate an opt-in list before sending.
  *
  */
 export const lookupSmsNumber = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<LookupSmsNumberData, ThrowOnError>) => {

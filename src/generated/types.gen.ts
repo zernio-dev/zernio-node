@@ -7947,15 +7947,24 @@ export type CallRecord = {
         metaMinutes?: number;
         telnyxSeconds?: number;
         transcriptionSeconds?: number;
+        /**
+         * Component amount. Read billableCostUSD for the Zernio charge.
+         */
         transcriptionCostUSD?: number;
         /**
          * WhatsApp channel only. Meta per-minute charge, billed by Meta directly to your WABA. Display only; not billed by Zernio.
          */
         metaCostUSD?: number;
+        /**
+         * Component amount. Read billableCostUSD for the Zernio charge.
+         */
         telnyxCostUSD?: number;
+        /**
+         * Component amount. Read billableCostUSD for the Zernio charge.
+         */
         recordingCostUSD?: number;
         /**
-         * Amount Zernio bills you = telephony leg + recording + transcription (excludes any Meta portion).
+         * The amount Zernio charges you. Meta bills its fees separately.
          */
         billableCostUSD?: number;
         /**
@@ -30244,14 +30253,20 @@ export type WebhookPayloadCallEnded = {
              * Meta per-minute charge. Billed by Meta DIRECTLY to your WhatsApp Business Account payment method (your separate Meta invoice). Zernio does NOT charge this. Display only.
              */
             metaCostUSD?: number;
+            /**
+             * Component amount. Read billableCostUSD for the Zernio charge.
+             */
             telnyxCostUSD?: number;
+            /**
+             * Component amount. Read billableCostUSD for the Zernio charge.
+             */
             recordingCostUSD?: number;
             /**
-             * The amount Zernio bills you = Telnyx leg + recording. Excludes Meta (billed by Meta directly).
+             * The amount Zernio charges you. Meta bills its fees separately.
              */
             billableCostUSD?: number;
             /**
-             * Full economic cost incl. the Meta portion you pay directly (Meta + Telnyx + recording). Display only, not the Zernio-billed amount.
+             * Combined total of the Zernio charge and any fees billed directly by Meta.
              */
             totalCostUSD?: number;
         };
@@ -71681,10 +71696,16 @@ export type ListWhatsAppCallsResponse = ({
              * Meta per-minute charge, billed by Meta directly to your WABA. Display only; not billed by Zernio.
              */
             metaCostUSD?: number;
+            /**
+             * Component amount. Read billableCostUSD for the Zernio charge.
+             */
             telnyxCostUSD?: number;
+            /**
+             * Component amount. Read billableCostUSD for the Zernio charge.
+             */
             recordingCostUSD?: number;
             /**
-             * Amount Zernio bills you = Telnyx leg + recording (excludes Meta).
+             * The amount Zernio charges you. Meta bills its fees separately.
              */
             billableCostUSD?: number;
             /**
@@ -71796,10 +71817,16 @@ export type GetWhatsAppCallEstimateResponse = ({
          * Estimated Meta per-minute charge, billed by Meta directly to your WABA. Display only; not billed by Zernio.
          */
         metaCostUSD?: number;
+        /**
+         * Component amount. Read billableCostUSD for the Zernio charge.
+         */
         telnyxCostUSD?: number;
+        /**
+         * Component amount. Read billableCostUSD for the Zernio charge.
+         */
         recordingCostUSD?: number;
         /**
-         * Estimated amount Zernio bills you = Telnyx leg + recording (excludes Meta).
+         * Estimated Zernio charge for the requested minutes. Meta bills its fees separately.
          */
         billableCostUSD?: number;
         /**
@@ -72337,7 +72364,13 @@ export type GetVoiceCallEstimateResponse = ({
          * Call control component of the connection subtotal. Zero on SIP trunks.
          */
         callControlCostUSD?: number;
+        /**
+         * Component amount. Read billableCostUSD for the Zernio charge.
+         */
         recordingCostUSD?: number;
+        /**
+         * Component amount. Read billableCostUSD for the Zernio charge.
+         */
         transcriptionCostUSD?: number;
         /**
          * Branded Calling surcharge, 0 unless `from` is a verified branded number calling a US destination.

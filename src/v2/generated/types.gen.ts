@@ -31322,10 +31322,16 @@ export type Call = {
          */
         metaCostUSD?: number | null;
         /**
-         * The cost of the phone leg.
+         * Component amount. Read billableCostUSD for the Zernio charge.
          */
         telnyxCostUSD?: number | null;
+        /**
+         * Component amount. Read billableCostUSD for the Zernio charge.
+         */
         recordingCostUSD?: number | null;
+        /**
+         * Component amount. Read billableCostUSD for the Zernio charge.
+         */
         transcriptionCostUSD?: number | null;
         /**
          * What Zernio charges you for the call. Read it instead of adding up the other amounts. What Meta charges you directly is not in it.
@@ -31364,10 +31370,16 @@ export type Call = {
          */
         metaCostUSD?: number | null;
         /**
-         * The cost of the phone leg.
+         * Component amount. Read billableCostUSD for the Zernio charge.
          */
         telnyxCostUSD?: number | null;
+        /**
+         * Component amount. Read billableCostUSD for the Zernio charge.
+         */
         recordingCostUSD?: number | null;
+        /**
+         * Component amount. Read billableCostUSD for the Zernio charge.
+         */
         transcriptionCostUSD?: number | null;
         /**
          * What Zernio charges you for the call. Read it instead of adding up the other amounts. What Meta charges you directly is not in it.
@@ -31442,12 +31454,30 @@ export type CallEstimate = {
         blockReasons: Array<'destination_not_whitelisted' | 'rate_above_cap' | 'outbound_paused'>;
     };
     breakdown: {
+        /**
+         * Component amount. Read billableCostUSD for the Zernio charge.
+         */
         telnyxCostUSD: number;
+        /**
+         * Component amount. Read billableCostUSD for the Zernio charge.
+         */
         carrierCostUSD: number;
+        /**
+         * Component amount. Read billableCostUSD for the Zernio charge.
+         */
         callControlCostUSD: number;
+        /**
+         * Component amount. Read billableCostUSD for the Zernio charge.
+         */
         recordingCostUSD: number;
+        /**
+         * Component amount. Read billableCostUSD for the Zernio charge.
+         */
         transcriptionCostUSD: number;
         brandedCallUSD: number;
+        /**
+         * Estimated Zernio charge for the requested minutes.
+         */
         billableCostUSD: number;
         totalCostUSD: number;
     };
@@ -31524,14 +31554,32 @@ export type WhatsAppCallEstimate = {
     perMinuteUsd: number | null;
     breakdown: {
         metaCostUSD: number;
+        /**
+         * Component amount. Read billableCostUSD for the Zernio charge.
+         */
         telnyxCostUSD: number;
+        /**
+         * Component amount. Read billableCostUSD for the Zernio charge.
+         */
         recordingCostUSD: number;
+        /**
+         * Estimated Zernio charge for the requested minutes. Meta bills its fees separately.
+         */
         billableCostUSD: number;
         totalCostUSD: number;
     };
     rates: {
+        /**
+         * Estimated Meta rate per minute. Meta bills its fees separately.
+         */
         metaUsdPerMinute: number;
+        /**
+         * Connection component per minute. See breakdown.billableCostUSD for the Zernio charge.
+         */
         telnyxUsdPerMinute: number;
+        /**
+         * Recording component per minute. See breakdown.billableCostUSD for the Zernio charge.
+         */
         recordingUsdPerMinute: number;
     };
 };
