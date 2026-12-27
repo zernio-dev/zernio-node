@@ -31305,7 +31305,7 @@ export type Call = {
         [key: string]: unknown | (string | null) | (number | null) | (string | null) | undefined;
     }> | null;
     /**
-     * What the call cost, null until it is known. Each amount is there only when it applies.
+     * What you pay for the call. Null until the price is known.
      */
     billing: {
         /**
@@ -31322,19 +31322,19 @@ export type Call = {
          */
         metaCostUSD?: number | null;
         /**
-         * Component amount. Read billableCostUSD for the Zernio charge.
+         * Your price for the connection.
          */
         telnyxCostUSD?: number | null;
         /**
-         * Component amount. Read billableCostUSD for the Zernio charge.
+         * Your price for recording.
          */
         recordingCostUSD?: number | null;
         /**
-         * Component amount. Read billableCostUSD for the Zernio charge.
+         * Your price for transcription.
          */
         transcriptionCostUSD?: number | null;
         /**
-         * What Zernio charges you for the call. Read it instead of adding up the other amounts. What Meta charges you directly is not in it.
+         * Your total Zernio charge, including any SIP trunk and Branded Calling charges. Meta bills its fees separately.
          */
         billableCostUSD?: number | null;
         /**
@@ -31370,19 +31370,19 @@ export type Call = {
          */
         metaCostUSD?: number | null;
         /**
-         * Component amount. Read billableCostUSD for the Zernio charge.
+         * Your price for the connection.
          */
         telnyxCostUSD?: number | null;
         /**
-         * Component amount. Read billableCostUSD for the Zernio charge.
+         * Your price for recording.
          */
         recordingCostUSD?: number | null;
         /**
-         * Component amount. Read billableCostUSD for the Zernio charge.
+         * Your price for transcription.
          */
         transcriptionCostUSD?: number | null;
         /**
-         * What Zernio charges you for the call. Read it instead of adding up the other amounts. What Meta charges you directly is not in it.
+         * Your total Zernio charge, including any SIP trunk and Branded Calling charges. Meta bills its fees separately.
          */
         billableCostUSD?: number | null;
         /**
@@ -31446,6 +31446,9 @@ export type CallEstimate = {
     trunk?: {
         id: string | null;
         limitsSource: 'trunk' | 'default';
+        /**
+         * Your route limit in USD per minute. Null for no cap. Check rateCheck for the result.
+         */
         maxDestinationRateUsd: number | null;
         destinationWhitelisted: boolean;
         rateCheck: 'under' | 'partial' | 'over';
@@ -31455,25 +31458,28 @@ export type CallEstimate = {
     };
     breakdown: {
         /**
-         * Component amount. Read billableCostUSD for the Zernio charge.
+         * Your connection subtotal, including routing and call control. Count it once.
          */
         telnyxCostUSD: number;
         /**
-         * Component amount. Read billableCostUSD for the Zernio charge.
+         * Your routing charge, included in telnyxCostUSD.
          */
         carrierCostUSD: number;
         /**
-         * Component amount. Read billableCostUSD for the Zernio charge.
+         * Your call control charge, included in telnyxCostUSD. Zero on SIP trunks.
          */
         callControlCostUSD: number;
         /**
-         * Component amount. Read billableCostUSD for the Zernio charge.
+         * Your price for recording.
          */
         recordingCostUSD: number;
         /**
-         * Component amount. Read billableCostUSD for the Zernio charge.
+         * Your price for transcription.
          */
         transcriptionCostUSD: number;
+        /**
+         * Your per-call charge for Branded Calling.
+         */
         brandedCallUSD: number;
         /**
          * Estimated Zernio charge for the requested minutes.
@@ -31555,11 +31561,11 @@ export type WhatsAppCallEstimate = {
     breakdown: {
         metaCostUSD: number;
         /**
-         * Component amount. Read billableCostUSD for the Zernio charge.
+         * Your price for the connection.
          */
         telnyxCostUSD: number;
         /**
-         * Component amount. Read billableCostUSD for the Zernio charge.
+         * Your price for recording.
          */
         recordingCostUSD: number;
         /**
@@ -31574,11 +31580,11 @@ export type WhatsAppCallEstimate = {
          */
         metaUsdPerMinute: number;
         /**
-         * Connection component per minute. See breakdown.billableCostUSD for the Zernio charge.
+         * Your estimated connection price per minute.
          */
         telnyxUsdPerMinute: number;
         /**
-         * Recording component per minute. See breakdown.billableCostUSD for the Zernio charge.
+         * Your recording price per minute.
          */
         recordingUsdPerMinute: number;
     };
@@ -124210,7 +124216,7 @@ export type GetAccountMetricsData = {
          */
         profileId?: string;
         /**
-         * Comma-separated metric names from the catalog. Defaults to every metric. Names: followers, followersGrowth, followersGrowthPercent, following, mediaCount, videoCount, tweetCount, postsCount, listedCount, pinCount, boardCount, monthlyViews, channelViews, profileLikes, impressions, reach, likes, comments, shares, saves, clicks, views, engagement, engagementRate, postCount. Only with granularity=total: followersGrowth, followersGrowthPercent.
+         * Comma-separated metric names from the catalog. Defaults to every metric. Names: followers, followersGrowth, followersGrowthPercent, following, mediaCount, videoCount, tweetCount, postsCount, listedCount, pinCount, boardCount, monthlyViews, channelViews, profileLikes, impressions, reach, likes, comments, shares, saves, clicks, views, engagement, engagementRate, postCount.
          */
         metrics?: string;
         /**

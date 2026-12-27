@@ -11792,7 +11792,7 @@ export const getWhatsAppCallRecording = <ThrowOnError extends boolean = false>(o
 
 /**
  * Estimate per-minute cost
- * Estimates an outbound WhatsApp call. Use `breakdown.billableCostUSD` for the Zernio charge, including optional recording at $0.004 per minute. Meta bills its outbound minutes separately.
+ * Estimate an outbound WhatsApp call. Each amount shows your price. Read `breakdown.billableCostUSD` for the Zernio charge, including optional recording at $0.004 per minute. Meta bills its outbound minutes separately.
  *
  */
 export const getWhatsAppCallEstimate = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<GetWhatsAppCallEstimateData, ThrowOnError>) => {
@@ -11979,7 +11979,7 @@ export const transferVoiceCall = <ThrowOnError extends boolean = false>(options:
 
 /**
  * Estimate call cost
- * Quote an outbound call with `to` and `from` or `fromNumberId`. Voice API calls include $0.004 per minute per leg for call control. SIP trunks skip this fee. Check `trunk.wouldBlock` for restrictions. The final price depends on the destination network.
+ * Quote an outbound call with `to` and `from` or `fromNumberId`. Each amount shows your price. Voice API calls include $0.004 per minute per leg for call control. SIP trunks skip this fee. Check `trunk.wouldBlock` for restrictions. The final price depends on the destination network.
  *
  */
 export const getVoiceCallEstimate = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<GetVoiceCallEstimateData, ThrowOnError>) => {

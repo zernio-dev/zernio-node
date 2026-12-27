@@ -7948,7 +7948,7 @@ export type CallRecord = {
         telnyxSeconds?: number;
         transcriptionSeconds?: number;
         /**
-         * Component amount. Read billableCostUSD for the Zernio charge.
+         * Your price for transcription.
          */
         transcriptionCostUSD?: number;
         /**
@@ -7956,11 +7956,11 @@ export type CallRecord = {
          */
         metaCostUSD?: number;
         /**
-         * Component amount. Read billableCostUSD for the Zernio charge.
+         * Your price for the connection.
          */
         telnyxCostUSD?: number;
         /**
-         * Component amount. Read billableCostUSD for the Zernio charge.
+         * Your price for recording.
          */
         recordingCostUSD?: number;
         /**
@@ -30188,7 +30188,7 @@ export type changeType = 'created' | 'updated' | 'deleted';
 
 /**
  * Webhook payload for the `call.ended` event. Fires on call hangup
- * with the duration and a breakdown of call charges.
+ * with the duration and a breakdown of what you pay.
  *
  */
 export type WebhookPayloadCallEnded = {
@@ -30254,11 +30254,11 @@ export type WebhookPayloadCallEnded = {
              */
             metaCostUSD?: number;
             /**
-             * Component amount. Read billableCostUSD for the Zernio charge.
+             * Your charge for everything except recording and separate Meta fees.
              */
             telnyxCostUSD?: number;
             /**
-             * Component amount. Read billableCostUSD for the Zernio charge.
+             * Your price for recording.
              */
             recordingCostUSD?: number;
             /**
@@ -71697,11 +71697,11 @@ export type ListWhatsAppCallsResponse = ({
              */
             metaCostUSD?: number;
             /**
-             * Component amount. Read billableCostUSD for the Zernio charge.
+             * Your price for the connection.
              */
             telnyxCostUSD?: number;
             /**
-             * Component amount. Read billableCostUSD for the Zernio charge.
+             * Your price for recording.
              */
             recordingCostUSD?: number;
             /**
@@ -71814,15 +71814,15 @@ export type GetWhatsAppCallEstimateResponse = ({
     breakdown?: {
         metaMinutes?: number;
         /**
-         * Estimated Meta per-minute charge, billed by Meta directly to your WABA. Display only; not billed by Zernio.
+         * Estimated amount Meta bills separately to your WhatsApp Business Account.
          */
         metaCostUSD?: number;
         /**
-         * Component amount. Read billableCostUSD for the Zernio charge.
+         * Your price for the connection.
          */
         telnyxCostUSD?: number;
         /**
-         * Component amount. Read billableCostUSD for the Zernio charge.
+         * Your price for recording.
          */
         recordingCostUSD?: number;
         /**
@@ -72317,7 +72317,7 @@ export type GetVoiceCallEstimateResponse = ({
         next?: number;
     };
     /**
-     * Billed per-minute rates for each line type at this destination. Null where the carrier publishes none.
+     * Your price per minute for each line type at this destination. Null when unavailable.
      */
     rates?: {
         mobile?: VoiceCallLineRates;
@@ -72333,7 +72333,7 @@ export type GetVoiceCallEstimateResponse = ({
         id?: (string) | null;
         limitsSource?: 'trunk' | 'default';
         /**
-         * Route limit in USD per minute. Default 0.30, null for no cap. Check `rateCheck` for the result and `perMinuteUsd` for the price.
+         * Your route limit in USD per minute. Null for no cap. Check rateCheck for the result.
          */
         maxDestinationRateUsd?: (number) | null;
         /**
@@ -72353,23 +72353,23 @@ export type GetVoiceCallEstimateResponse = ({
     };
     breakdown?: {
         /**
-         * Connection subtotal for reference. Use billableCostUSD for the quoted charge.
+         * Your connection subtotal, including routing and call control. Count it once.
          */
         telnyxCostUSD?: number;
         /**
-         * Routing component of the connection subtotal, excluding call control.
+         * Your routing charge, included in telnyxCostUSD.
          */
         carrierCostUSD?: number;
         /**
-         * Call control component of the connection subtotal. Zero on SIP trunks.
+         * Your call control charge, included in telnyxCostUSD. Zero on SIP trunks.
          */
         callControlCostUSD?: number;
         /**
-         * Component amount. Read billableCostUSD for the Zernio charge.
+         * Your price for recording.
          */
         recordingCostUSD?: number;
         /**
-         * Component amount. Read billableCostUSD for the Zernio charge.
+         * Your price for transcription.
          */
         transcriptionCostUSD?: number;
         /**
