@@ -15318,6 +15318,14 @@ export const updateContact = <ThrowOnError extends boolean = false>(options: Opt
 /**
  * Delete contact
  * Permanently deletes a contact and all associated channels.
+ *
+ * Conversations and messages stay until you delete them separately.
+ *
+ * Within seven days, we clear personal details from earlier comment automation logs and runs that match the contact’s platform ID and the original account in this workspace. Later comments create new records.
+ *
+ * We include deleted automations that we can still link to the account. Older logs without an account ID and records whose automation has lost that link stay unchanged.
+ *
+ * This clears names, usernames, comment and reply text, follower details, collected email and phone numbers, and free text in errors and skip reasons. IDs, counts, billing, delivery records and tracked links remain. Links may contain personal data. Accounts stay connected and rules that prevent duplicate replies still apply.
  */
 export const deleteContact = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<DeleteContactData, ThrowOnError>) => {
     return (options?.client ?? client).delete<DeleteContactResponse, DeleteContactError, ThrowOnError>({
