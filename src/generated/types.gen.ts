@@ -29053,7 +29053,7 @@ export type WebhookPayloadAdRuleTriggered = {
              *
              * Skipped: `already_paused`, `already_active`, `at_limit`, `budget_unknown`, `budget_not_daily`, `budget_level_mismatch`, `no_live_ads`, `budget_shared`, `portfolio_bid_strategy`, `unsupported_bid_strategy`, `no_target_cpa`, `no_target_roas`.
              *
-             * `daily_limit_reached`: held back by the action's `maxChangesPerDay`. `ads_allowance_exceeded`: a reactivation or budget increase for a team past its free live-ads allowance.
+             * `daily_limit_reached`: held back by the action's `maxChangesPerDay`. `ads_allowance_exceeded`: a reactivation or budget increase for a team past its free live-ads allowance. `account_suspended`: a reactivation, copy, increase or budget move while the account is suspended.
              *
              * `reallocation_incomplete` (failed): a receiver left alone because a giver's cut did not apply, tried again next run.
              */
