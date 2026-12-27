@@ -3792,7 +3792,7 @@ export type AccountHealth = {
         [key: string]: 'granted' | 'missing' | 'not_requested';
     } | null;
     /**
-     * False when the stored token expired on a platform where expiry counts. Tokens Zernio refreshes itself, tokens that do not expire and ads accounts on their parent account's token stay valid. `GET /accounts/{accountId}/health` answers v1 `tokenStatus.valid`, the rule of `POST /accounts/{accountId}/health-checks`. `GET /account-health` answers v1 `GET /v1/accounts/health` `tokenValid`, also false for a LinkedIn account without a refresh token. A token the platform revoked shows in `needsReconnect`.
+     * False on expiry where enforced. Auto-refreshed, nonexpiring and inherited ads tokens stay valid. For LinkedIn without a refresh token, GET /account-health reports false. GET /accounts/{accountId}/health follows POST /accounts/{accountId}/health-checks and reports true only while the token remains valid. Revocation appears in needsReconnect.
      */
     tokenValid: boolean;
     tokenExpiresAt: string | null;
@@ -18615,7 +18615,7 @@ export type ChangedCampaignTargeting = {
 
 export type AssetGroup = {
     /**
-     * The Zernio id of the asset group, null until Zernio stores an ad set for it: the create stores it at once, the ads sync at the next Google ad set refresh of its account (about once a day, or right away on connect or a manual sync with POST /v1/ads/sync) for a group created in Google Ads. A group with a null id cannot be read or edited by id.
+     * Zernio assigns this ID when it stores the corresponding ad set, immediately on creation here or at the next Google Ads refresh (daily, on connection or via POST /v2/ads/syncs with profileId). While null, you cannot read or edit the group by ID.
      */
     id: string | null;
     /**
@@ -21174,7 +21174,7 @@ export type AutomationRun = {
         eventId: string;
     } | null;
     /**
-     * Comment automation runs only: what happened on the comment, in the field names of /v1/comment-automations/{id}/logs. outcome is the DM outcome of v1 status.
+     * Comment automation runs only. The outcome field tracks the direct message (called status in v1). Separate fields track the public reply, follow check and clicks.
      */
     comment?: {
         commentId: string;
@@ -22295,7 +22295,7 @@ export type AutomationTemplateSummary = {
 };
 
 /**
- * A template a team saved, or one of Zernio's, in the shape of /v1/automations/templates.
+ * A template saved by a team or provided by Zernio.
  */
 export type AutomationTemplate = {
     id: string;
@@ -23427,7 +23427,7 @@ export type Automation = {
 };
 
 /**
- * One action an ad rule took or held back, in the shape of GET /v1/automations/actions.
+ * One action an ad rule took or held back.
  */
 export type AutomationAction = {
     id: string;
@@ -23624,7 +23624,7 @@ export type AutomationCatalog = {
 };
 
 /**
- * What the unsaved ad rule would match and do now, in the shape of POST /v1/automations/preview.
+ * What the unsaved ad rule would match and do now.
  */
 export type AutomationDraftPreview = {
     evaluatedAt: string;
@@ -23815,7 +23815,7 @@ export type AutomationDraftPreview = {
 };
 
 /**
- * Each check the ad rule's schedule would have run over the replayed days and what it would have done, in the shape of POST /v1/automations/backtest.
+ * Replay totals and a daily breakdown of scheduled checks, matches, actions and skipped changes. Each day groups the actions from all its checks.
  */
 export type AutomationBacktest = {
     /**
@@ -25051,7 +25051,7 @@ export type ActivatedAutomation = {
 };
 
 /**
- * What the ad rule would match and do, in the shape of POST /v1/automations/{id}/preview.
+ * What the ad rule would match and do now.
  */
 export type AutomationPreview = {
     evaluatedAt: string;
@@ -25278,7 +25278,7 @@ export type AutomationPreview = {
 };
 
 /**
- * Changes an ad rule held until a named approver decides, in the shape of /v1/automations/{id}/approvals.
+ * Changes an ad rule held for a named approver to accept or reject.
  */
 export type AutomationApproval = {
     id: string;
@@ -25427,7 +25427,7 @@ export type AutomationRunDetail = {
         eventId: string;
     } | null;
     /**
-     * Comment automation runs only: what happened on the comment, in the field names of /v1/comment-automations/{id}/logs. outcome is the DM outcome of v1 status.
+     * Comment automation runs only. The outcome field tracks the direct message (called status in v1). Separate fields track the public reply, follow check and clicks.
      */
     comment?: {
         commentId: string;
@@ -25948,7 +25948,7 @@ export type AutomationRunOutput = {
         eventId: string;
     } | null;
     /**
-     * Comment automation runs only: what happened on the comment, in the field names of /v1/comment-automations/{id}/logs. outcome is the DM outcome of v1 status.
+     * Comment automation runs only. The outcome field tracks the direct message (called status in v1). Separate fields track the public reply, follow check and clicks.
      */
     comment?: {
         commentId: string;
@@ -37147,7 +37147,7 @@ export type VerifiedKey = {
         plan: string | null;
     };
     /**
-     * The workspace the credential acts in, as GET /v1/users/me names it. null while the account has no workspace yet, or when it cannot be read.
+     * The workspace this credential acts in. Null if the account has no workspace yet or the workspace cannot be read.
      */
     workspace: {
         id: string;
@@ -148476,7 +148476,7 @@ export type GetPhoneNumberKycFormResponses = {
          */
         fieldsCheckedAt: string | null;
         /**
-         * Verifications already approved for this country and type that a submission can reuse instead of the form. Always null for a country and type that needs no KYC: buy those with POST /v1/phone-numbers/purchase.
+         * Approved verifications you can reuse instead of submitting a new form for this country and number type. Always null when no verification is required. In that case, buy the number with POST /v2/phone-numbers.
          */
         reusable: {
             available: true;
@@ -174681,7 +174681,7 @@ export type SendMessageData = {
          */
         accountId?: string;
         /**
-         * With accountId, a Facebook or Instagram account: answer a message request by its id on the platform, as POST /v1/inbox/conversations/{conversationId}/accept did. On Facebook pass the platformConversationId GET /v2/conversations?folder=requests lists (the request's thread); on Instagram the person's Instagram-scoped id. The message fields of a reply in a conversation apply. The reply accepts the request, and the answer carries our stored conversationId. Another platform answers 400 platform_not_supported.
+         * With accountId, reply to accept a message request using the usual message fields. For Facebook, use the thread ID from GET /v2/conversations?folder=requests. For Instagram, use the person’s Instagram-scoped ID. The response includes the stored conversationId. Other platforms return 400 platform_not_supported.
          */
         platformConversationId?: string;
         /**
@@ -174743,7 +174743,7 @@ export type SendMessageData = {
             phone?: string;
         }>;
         /**
-         * WhatsApp: an approved template, { name, language, components }; { elements: [{ name, language, components }] }, the shape v1 takes, works too. Facebook and Instagram: a generic template, { type: "generic", elements: [{ title, subtitle, imageUrl, buttons }] }.
+         * For WhatsApp, send an approved template as { name, language, components } or { elements: [{ name, language, components }] }. For Facebook and Instagram, send a generic template as { type: "generic", elements: [{ title, subtitle, imageUrl, buttons }] }.
          */
         template?: {
             /**
@@ -200596,7 +200596,7 @@ export type CreateConversionsData = {
          */
         accountId: string;
         /**
-         * Required for an ads account: the pixel, dataset or conversion action, as on POST /v1/ads/conversions. Refused for a WhatsApp account, which sends to the Meta dataset set on it.
+         * For ads accounts, specify the pixel, dataset or conversion action. WhatsApp accounts reject this field and use their configured Meta dataset.
          */
         destinationId?: string;
         /**
