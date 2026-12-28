@@ -1669,6 +1669,9 @@ export type _Error = {
              * Which limit refused the call: minute, second, team_group, account_route, platform_query_target, in_flight, team_budget, concurrent_analytics_queries or events_per_minute.
              */
             scope: string;
+            /**
+             * For in_flight, the applicable parallel call limit. Above 600 requests per minute, send, write and live default to the minute limit divided by 20, rounded down, up to 120. Separate pools override this default.
+             */
             limit: number;
             window?: string;
             retryAfterSeconds: number;
