@@ -3768,7 +3768,9 @@ export type AdTreeCampaign = {
      *
      * Set by ads sync, so the key is absent on other platforms and on TikTok campaigns not synced since this field shipped.
      *
-     * On Smart+ objects Zernio can pause, resume, rename, delete and change the budget of the campaign and ad set, and pause or resume an ad. Other edits answer 422 and belong in TikTok Ads Manager.
+     * On Smart+ objects Zernio can pause, resume, rename, delete and change the budget of the campaign and ad set, and pause, resume or rename an ad.
+     *
+     * The ad set's targeting and bid amount and the ad's text and video can change too. Other edits answer 422 and belong in TikTok Ads Manager.
      */
     isSmartPlus?: boolean;
     /**
