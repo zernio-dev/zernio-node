@@ -6873,6 +6873,48 @@ export type AdAccountAdRequest = {
                 whatsappPositions?: Array<'status'>;
                 devicePlatforms?: Array<'mobile' | 'desktop'>;
             };
+            /**
+             * The 2 to 10 carousel cards for this rule's placements. When one rule sends cards, every rule and defaultCarouselCards must, because Meta allows one ad format per creative. Not with this rule's imageUrl, video, headline or description.
+             */
+            carouselCards?: Array<{
+                /**
+                 * The public URL of the card's image, in the shape these placements show best (1:1 in Feed, 9:16 in Stories and Reels).
+                 */
+                imageUrl: string;
+                /**
+                 * The card's headline. When omitted, the ad's own headline applies.
+                 */
+                headline?: string;
+                /**
+                 * The card's description. When omitted, the ad's own description applies.
+                 */
+                description?: string;
+                /**
+                 * Where the card leads. When omitted, the ad's linkUrl applies.
+                 */
+                linkUrl?: string;
+            }>;
+        }>;
+        /**
+         * The 2 to 10 carousel cards for placements no rule matches. Required when a rule sends carouselCards, and not with the other default media.
+         */
+        defaultCarouselCards?: Array<{
+            /**
+             * The public URL of the card's image, in the shape these placements show best (1:1 in Feed, 9:16 in Stories and Reels).
+             */
+            imageUrl: string;
+            /**
+             * The card's headline. When omitted, the ad's own headline applies.
+             */
+            headline?: string;
+            /**
+             * The card's description. When omitted, the ad's own description applies.
+             */
+            description?: string;
+            /**
+             * Where the card leads. When omitted, the ad's linkUrl applies.
+             */
+            linkUrl?: string;
         }>;
     };
     defaultLocale?: string;
