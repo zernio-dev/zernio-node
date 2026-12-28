@@ -56624,6 +56624,31 @@ export type CreateConnectionData = {
          */
         language?: 'en' | 'es' | 'pt-BR';
         /**
+         * With signup hosted: business details Meta's popup fills in when the user creates a business portfolio. The user can edit them, and Meta does not use them for a portfolio that already exists. They travel in the fragment of authUrl, so whoever holds the link can read them.
+         */
+        businessPrefill?: {
+            /**
+             * The business name, 1 to 75 characters. Meta also uses it for the new WhatsApp Business Account.
+             */
+            name: string;
+            /**
+             * The business email.
+             */
+            email: string;
+            /**
+             * The business website, an http or https URL.
+             */
+            website: string;
+            /**
+             * ISO 3166-1 alpha-2 country code of the business.
+             */
+            country: string;
+            /**
+             * The business phone in E.164 (+, then 6 to 15 digits). It is a contact detail, not the WhatsApp number to connect.
+             */
+            phone?: string;
+        };
+        /**
          * true shows a Zernio welcome screen with your brand before the platform login; false skips it even when the workspace shows it by default. Defaults to the workspace setting.
          */
         welcome?: boolean;
