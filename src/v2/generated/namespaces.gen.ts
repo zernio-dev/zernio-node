@@ -922,6 +922,7 @@ export function createNamespaces(transport: Transport<OperationId>) {
       getInboxMetrics: (options?: OperationInput<T.GetInboxMetricsData>) => transport.send<T.GetInboxMetricsResponse>('getInboxMetrics', options),
       getInboxMetricsAll: (options?: OperationInput<T.GetInboxMetricsData>) => transport.paginate<T.GetInboxMetricsResponse>('getInboxMetrics', options),
       getAppMetrics: (options: OperationInput<T.GetAppMetricsData>) => transport.send<T.GetAppMetricsResponse>('getAppMetrics', options),
+      getAttributionMetrics: (options: OperationInput<T.GetAttributionMetricsData>) => transport.send<T.GetAttributionMetricsResponse>('getAttributionMetrics', options),
       queryGoogleAnalytics: (options: OperationInput<T.QueryGoogleAnalyticsData>) => transport.send<T.QueryGoogleAnalyticsResponse>('queryGoogleAnalytics', options),
       queryGoogleAnalyticsAll: (options: OperationInput<T.QueryGoogleAnalyticsData>) => transport.paginate<T.QueryGoogleAnalyticsResponse>('queryGoogleAnalytics', options),
       querySearchConsole: (options: OperationInput<T.QuerySearchConsoleData>) => transport.send<T.QuerySearchConsoleResponse>('querySearchConsole', options),

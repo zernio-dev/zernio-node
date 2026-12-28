@@ -21719,6 +21719,102 @@ export type AppMetrics = {
     stale: boolean;
 };
 
+export type AttributionMetrics = {
+    /**
+     * The app's AppsFlyer id: id plus the Apple ID on iOS, the package name on Android.
+     */
+    appId: string;
+    appName: string;
+    /**
+     * The currency AppsFlyer reports this app in.
+     */
+    currency: string;
+    /**
+     * First UTC install day of the period.
+     */
+    fromDate: string;
+    /**
+     * Last UTC install day of the period: yesterday, the last complete day.
+     */
+    toDate: string;
+    /**
+     * When Zernio last read AppsFlyer for this app (once a day); null before the first read.
+     */
+    readAt: string | null;
+    totals: {
+        /**
+         * Impressions AppsFlyer recorded.
+         */
+        impressions: number;
+        /**
+         * Clicks AppsFlyer recorded.
+         */
+        clicks: number;
+        /**
+         * Installs AppsFlyer attributes, by install day.
+         */
+        installs: number;
+        /**
+         * Sessions of those installs.
+         */
+        sessions: number;
+        /**
+         * Installs that opened the app at least three times.
+         */
+        loyalUsers: number;
+        /**
+         * Revenue of those installs so far: it keeps growing after the install day. In the app's currency; null when AppsFlyer has no value (no cost data for the network, for instance), which is not 0.
+         */
+        revenue: number | null;
+        /**
+         * Cost AppsFlyer holds for the campaign. In the app's currency; null when AppsFlyer has no value (no cost data for the network, for instance), which is not 0.
+         */
+        cost: number | null;
+    };
+    campaigns: Array<{
+        /**
+         * Impressions AppsFlyer recorded.
+         */
+        impressions: number;
+        /**
+         * Clicks AppsFlyer recorded.
+         */
+        clicks: number;
+        /**
+         * Installs AppsFlyer attributes, by install day.
+         */
+        installs: number;
+        /**
+         * Sessions of those installs.
+         */
+        sessions: number;
+        /**
+         * Installs that opened the app at least three times.
+         */
+        loyalUsers: number;
+        /**
+         * Revenue of those installs so far: it keeps growing after the install day. In the app's currency; null when AppsFlyer has no value (no cost data for the network, for instance), which is not 0.
+         */
+        revenue: number | null;
+        /**
+         * Cost AppsFlyer holds for the campaign. In the app's currency; null when AppsFlyer has no value (no cost data for the network, for instance), which is not 0.
+         */
+        cost: number | null;
+        /**
+         * AppsFlyer's media source (pid), such as Apple Search Ads, Facebook Ads, googleadwords_int or organic.
+         */
+        mediaSource: string;
+        /**
+         * The ad platform of that media source as Zernio names it (apple, facebook, google, tiktok, applovin, snapchat, reddit, twitter); null for any other.
+         */
+        platform: string | null;
+        /**
+         * The campaign name as AppsFlyer reports it.
+         */
+        campaign: string;
+    }>;
+};
+
 export type GoogleAnalyticsMetadata = {
     accountId: string;
     propertyId: string;
@@ -130404,6 +130500,104 @@ export type GetAppMetricsResponses = {
 };
 
 export type GetAppMetricsResponse = GetAppMetricsResponses[keyof GetAppMetricsResponses];
+
+export type GetAttributionMetricsData = {
+    body?: never;
+    path?: never;
+    query: {
+        /**
+         * A connected AppsFlyer account.
+         */
+        accountId: string;
+        /**
+         * An app the AppsFlyer connection reaches, by its AppsFlyer id. Defaults to its first.
+         */
+        appId?: string;
+        /**
+         * The period: the last 7, 28 or 90 complete UTC days, by install day.
+         */
+        days?: number;
+    };
+    url: '/metrics/attribution';
+};
+
+export type GetAttributionMetricsErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `account_not_found`, `platform_api_error`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type GetAttributionMetricsError = GetAttributionMetricsErrors[keyof GetAttributionMetricsErrors];
+
+export type GetAttributionMetricsResponses = {
+    /**
+     * Success
+     */
+    200: {
+        data: AttributionMetrics;
+    };
+};
+
+export type GetAttributionMetricsResponse = GetAttributionMetricsResponses[keyof GetAttributionMetricsResponses];
 
 export type QueryGoogleAnalyticsData = {
     body: {

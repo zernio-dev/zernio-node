@@ -666,6 +666,7 @@ export const operations = {
   getInsightsMetrics: { method: 'GET', path: '/metrics/insights', cursor: 'query' },
   getInboxMetrics: { method: 'GET', path: '/metrics/inbox', cursor: 'query' },
   getAppMetrics: { method: 'GET', path: '/metrics/apps' },
+  getAttributionMetrics: { method: 'GET', path: '/metrics/attribution' },
   queryGoogleAnalytics: { method: 'POST', path: '/metrics/platform-queries/google-analytics', cursor: 'body' },
   querySearchConsole: { method: 'POST', path: '/metrics/platform-queries/google-search-console', cursor: 'body' },
   getGoogleAnalyticsMetadata: { method: 'GET', path: '/metrics/platform-queries/google-analytics/metadata' },
