@@ -7044,6 +7044,8 @@ export const getInstagramAudio = <ThrowOnError extends boolean = false>(options:
  *
  * Media URLs are temporary, and fields Meta does not return come back as null, never omitted.
  *
+ * Lookups count toward your workspace's [rate limit](https://docs.zernio.com/guides/rate-limits). Meta's [Platform Rate Limits](https://developers.facebook.com/docs/graph-api/overview/rate-limiting/) also apply.
+ *
  */
 export const getInstagramBusinessDiscovery = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<GetInstagramBusinessDiscoveryData, ThrowOnError>) => {
     return (options?.client ?? client).get<GetInstagramBusinessDiscoveryResponse, GetInstagramBusinessDiscoveryError, ThrowOnError>({
