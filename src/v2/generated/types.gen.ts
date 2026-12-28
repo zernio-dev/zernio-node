@@ -3792,12 +3792,12 @@ export type AccountHealth = {
         [key: string]: 'granted' | 'missing' | 'not_requested';
     } | null;
     /**
-     * False on expiry where enforced. Auto-refreshed, nonexpiring and inherited ads tokens stay valid. For LinkedIn without a refresh token, GET /account-health reports false. GET /accounts/{accountId}/health follows POST /accounts/{accountId}/health-checks and reports true only while the token remains valid. Revocation appears in needsReconnect.
+     * False when the platform rejected access or when an enforced expiry passed. Expiry alone does not invalidate auto-refreshed, nonexpiring or inherited ads tokens. For LinkedIn without a refresh token, GET /account-health reports false. GET /accounts/{accountId}/health follows POST /accounts/{accountId}/health-checks and reports true only while the token remains valid. Revocation appears in needsReconnect.
      */
     tokenValid: boolean;
     tokenExpiresAt: string | null;
     /**
-     * v1 `tokenStatus.expiresIn`: the time left before the token expires, such as `3 days`, or `Never expires`, `Auto-refreshes`, `No expiry` or `Uses the parent account's token`. Null once a token that expiry counts for has expired.
+     * v1 `tokenStatus.expiresIn`: the time left before the token expires, such as `3 days`, or `Never expires`, `Auto-refreshes`, `No expiry` or `Uses the parent account's token`. Null after rejection or an enforced expiry.
      */
     tokenExpiresIn: string | null;
     /**
@@ -33005,6 +33005,7 @@ export type MessageReceivedWebhook = {
         zernioMessageId: string;
         conversation: MessageEventConversation;
         attribution: MessageSendAttribution;
+        workflowTap?: WorkflowButtonTap;
         /**
          * What the platform sent beside the message: quick reply and postback payloads, an ad referral, a WhatsApp order or location.
          */
@@ -33056,8 +33057,34 @@ export type MessageSendAttribution = {
      * The workflow run that sent the message.
      */
     executionId: string | null;
+    /**
+     * The workflow node that sent the message. Absent when no workflow sent it.
+     */
+    nodeId?: string;
     broadcastId: string | null;
     sequenceId: string | null;
+};
+
+/**
+ * Set when the person tapped a button, quick reply or list row that a workflow sent on WhatsApp, Facebook or Instagram. Facebook and Instagram do not say which message was tapped, so this is the latest one of the last 50 messages with that button. Absent when no such message is found, and on those two platforms when zero content retention is on.
+ */
+export type WorkflowButtonTap = {
+    workflowId: string;
+    /**
+     * The workflow run that sent the button.
+     */
+    executionId: string;
+    /**
+     * The workflow node that sent the button. null when the message was sent before Zernio recorded nodes.
+     */
+    nodeId: string | null;
+    button: {
+        /**
+         * On WhatsApp, the id of the button or list row, or the payload of a template button.
+         */
+        payload: string;
+        title: string | null;
+    };
 };
 
 export type Message = {
