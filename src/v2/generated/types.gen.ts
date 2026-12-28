@@ -6737,6 +6737,9 @@ export type AdAccountAdRequest = {
     budgetAmount?: number;
     budgetType?: 'daily' | 'lifetime';
     budgetLevel?: 'adset' | 'campaign';
+    /**
+     * ISO 4217 currency code of the ad account. Optional. On Meta, amounts are always read in the ad account's currency, taken from Meta; a currency that would convert them differently (one zero-decimal like JPY, the other not) is refused with `invalid_field_value`, and nothing is created. Ignored on Meta with `adSetId`, which sends no amount.
+     */
     currency?: string;
     headline?: string;
     longHeadline?: string;
@@ -7704,6 +7707,9 @@ export type AdAccountBoostRequest = {
     existingCampaignId?: string;
     identityId?: string;
     identityType?: 'TT_USER' | 'CUSTOMIZED_USER' | 'BC_AUTH_TT';
+    /**
+     * ISO 4217 currency code of the ad account. Optional. On Meta, amounts are always read in the ad account's currency, taken from Meta; a currency that would convert them differently (one zero-decimal like JPY, the other not) is refused with `invalid_field_value`, and nothing is created. Ignored on Meta with `adSetId`, which sends no amount.
+     */
     currency?: string;
     bidStrategy?: 'LOWEST_COST_WITHOUT_CAP' | 'LOWEST_COST_WITH_BID_CAP' | 'COST_CAP' | 'LOWEST_COST_WITH_MIN_ROAS';
     bidAmount?: number;
@@ -8023,6 +8029,9 @@ export type AdAccountMessagingAdRequest = {
     adSetId?: string;
     budgetAmount?: number;
     budgetType?: 'daily' | 'lifetime';
+    /**
+     * ISO 4217 currency code of the ad account. Optional. On Meta, amounts are always read in the ad account's currency, taken from Meta; a currency that would convert them differently (one zero-decimal like JPY, the other not) is refused with `invalid_field_value`, and nothing is created. Ignored on Meta with `adSetId`, which sends no amount.
+     */
     currency?: string;
     budgetLevel?: 'adset' | 'campaign';
     startDate?: string;

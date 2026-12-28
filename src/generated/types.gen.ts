@@ -13182,12 +13182,11 @@ export type CtwaAdRequestBody = {
      */
     budgetType?: 'daily' | 'lifetime';
     /**
-     * ISO 4217 currency code matching the ad account's currency
-     * (e.g. `USD`). Optional: Zernio resolves it from the ad account
-     * when omitted. The value selects the minor-unit exponent Zernio
-     * converts budget/bid amounts by before calling Meta (most
-     * currencies are cents; zero-decimal currencies like JPY/KRW are
-     * sent as-is).
+     * ISO 4217 currency code of the ad account. Optional. Amounts are
+     * always read in the ad account's currency, taken from Meta; a
+     * currency that would convert them differently (one zero-decimal
+     * like JPY, the other not) is a 400. Ignored with `adSetId`, which
+     * sends no amount.
      *
      */
     currency?: string;
@@ -99952,7 +99951,7 @@ export type BoostPostData = {
          */
         workflowId?: string;
         /**
-         * ISO 4217 currency code matching the ad account's currency. Meta only. Optional: Zernio resolves it from the ad account when omitted. The value selects the minor-unit exponent Zernio converts budget/bid amounts by before calling Meta (most currencies are cents; zero-decimal currencies like JPY/KRW are sent as-is).
+         * ISO 4217 currency code of the ad account. Optional. On Meta, amounts are always read in the ad account's currency, taken from Meta; a currency that would convert them differently (one zero-decimal like JPY, the other not) is a 400. Ignored on Meta with `adSetId`, which sends no amount.
          */
         currency?: string;
         /**
@@ -101217,7 +101216,7 @@ export type CreateStandaloneAdData = {
          */
         budgetLevel?: 'adset' | 'campaign';
         /**
-         * ISO 4217 currency code matching the ad account's currency (e.g. `USD`). Meta only. Optional: Zernio resolves it from the ad account when omitted. The value selects the minor-unit exponent Zernio converts budget/bid amounts by before calling Meta (most currencies are cents; zero-decimal currencies like JPY/KRW are sent as-is).
+         * ISO 4217 currency code of the ad account. Optional. On Meta, amounts are always read in the ad account's currency, taken from Meta; a currency that would convert them differently (one zero-decimal like JPY, the other not) is a 400. Ignored on Meta with `adSetId`, which sends no amount.
          */
         currency?: string;
         /**
