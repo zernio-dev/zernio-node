@@ -7363,7 +7363,10 @@ export type LeadFormRequest = {
     customDisclaimer?: {
         title: string;
         body: string;
-        checkboxes: Array<{
+        /**
+         * Consent checkboxes shown with the disclaimer. Omit them for a text-only disclaimer.
+         */
+        checkboxes?: Array<{
             key: string;
             text: string;
             isRequired?: boolean;
