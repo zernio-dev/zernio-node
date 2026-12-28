@@ -10470,6 +10470,13 @@ export type AdStatusChangedWebhook = {
          * The connection the change was reported through.
          */
         accountId: string;
+        /**
+         * The confirmed profile for this account, even when dataTruncated is true. externalId is your customer ID or null if unset. Absent when the profile cannot be confirmed.
+         */
+        profile?: {
+            id: string;
+            externalId: string | null;
+        };
         object: AdStatusChange | {
             id: string;
             type: 'ad_status_change';
@@ -10595,6 +10602,13 @@ export type LeadReceivedWebhook = {
     apiVersion: 2;
     createdAt: string;
     data: {
+        /**
+         * The confirmed profile for this account, even when dataTruncated is true. externalId is your customer ID or null if unset. Absent when the profile cannot be confirmed.
+         */
+        profile?: {
+            id: string;
+            externalId: string | null;
+        };
         object: Lead | {
             id: string;
             type: 'lead';
@@ -29775,6 +29789,13 @@ export type CommentUpdatedWebhook = {
             imageUrl: string | null;
             permalink: string | null;
         };
+        /**
+         * The confirmed profile for this account, even when dataTruncated is true. externalId is your customer ID or null if unset. Absent when the profile cannot be confirmed.
+         */
+        profile?: {
+            id: string;
+            externalId: string | null;
+        };
         object: Comment | {
             id: string;
             type: 'comment';
@@ -29818,6 +29839,13 @@ export type CommentDeletedWebhook = {
              */
             imageUrl: string | null;
             permalink: string | null;
+        };
+        /**
+         * The confirmed profile for this account, even when dataTruncated is true. externalId is your customer ID or null if unset. Absent when the profile cannot be confirmed.
+         */
+        profile?: {
+            id: string;
+            externalId: string | null;
         };
         object: DeletedComment | {
             id: string;
@@ -29899,6 +29927,13 @@ export type CommentReceivedWebhook = {
              * The platform campaign id, when the ad is synced in Zernio under the user that owns the commented account.
              */
             campaignId?: string;
+        };
+        /**
+         * The confirmed profile for this account, even when dataTruncated is true. externalId is your customer ID or null if unset. Absent when the profile cannot be confirmed.
+         */
+        profile?: {
+            id: string;
+            externalId: string | null;
         };
         object: Comment | {
             id: string;
@@ -30066,6 +30101,13 @@ export type MentionReceivedWebhook = {
     apiVersion: 2;
     createdAt: string;
     data: {
+        /**
+         * The confirmed profile for this account, even when dataTruncated is true. externalId is your customer ID or null if unset. Absent when the profile cannot be confirmed.
+         */
+        profile?: {
+            id: string;
+            externalId: string | null;
+        };
         object: StoredMention | {
             id: string;
             type: 'mention';
@@ -33110,6 +33152,13 @@ export type MessageReceivedWebhook = {
          * What the platform sent beside the message: quick reply and postback payloads, an ad referral, a WhatsApp order or location.
          */
         metadata?: {};
+        /**
+         * The confirmed profile for this account, even when dataTruncated is true. externalId is your customer ID or null if unset. Absent when the profile cannot be confirmed.
+         */
+        profile?: {
+            id: string;
+            externalId: string | null;
+        };
         object: Message | {
             id: string;
             type: 'message';
@@ -33294,6 +33343,13 @@ export type MessageSentWebhook = {
          * WhatsApp: the billing conversation this message opened or belongs to.
          */
         billingConversation?: unknown;
+        /**
+         * The confirmed profile for this account, even when dataTruncated is true. externalId is your customer ID or null if unset. Absent when the profile cannot be confirmed.
+         */
+        profile?: {
+            id: string;
+            externalId: string | null;
+        };
         object: Message | {
             id: string;
             type: 'message';
@@ -33337,6 +33393,13 @@ export type MessageDeliveredWebhook = {
          * WhatsApp: the billing conversation this message opened or belongs to.
          */
         billingConversation?: unknown;
+        /**
+         * The confirmed profile for this account, even when dataTruncated is true. externalId is your customer ID or null if unset. Absent when the profile cannot be confirmed.
+         */
+        profile?: {
+            id: string;
+            externalId: string | null;
+        };
         object: Message | {
             id: string;
             type: 'message';
@@ -33380,6 +33443,13 @@ export type MessageReadWebhook = {
          * WhatsApp: the billing conversation this message opened or belongs to.
          */
         billingConversation?: unknown;
+        /**
+         * The confirmed profile for this account, even when dataTruncated is true. externalId is your customer ID or null if unset. Absent when the profile cannot be confirmed.
+         */
+        profile?: {
+            id: string;
+            externalId: string | null;
+        };
         object: Message | {
             id: string;
             type: 'message';
@@ -33424,6 +33494,13 @@ export type MessagePlayedWebhook = {
          * WhatsApp: the billing conversation this message opened or belongs to.
          */
         billingConversation?: unknown;
+        /**
+         * The confirmed profile for this account, even when dataTruncated is true. externalId is your customer ID or null if unset. Absent when the profile cannot be confirmed.
+         */
+        profile?: {
+            id: string;
+            externalId: string | null;
+        };
         object: Message | {
             id: string;
             type: 'message';
@@ -33460,6 +33537,13 @@ export type MessageHeldWebhook = {
         zernioMessageId: string;
         conversation: MessageEventConversation;
         heldAt: string;
+        /**
+         * The confirmed profile for this account, even when dataTruncated is true. externalId is your customer ID or null if unset. Absent when the profile cannot be confirmed.
+         */
+        profile?: {
+            id: string;
+            externalId: string | null;
+        };
         object: Message | {
             id: string;
             type: 'message';
@@ -33503,6 +33587,13 @@ export type MessageFailedWebhook = {
          * WhatsApp: the billing conversation this message opened or belongs to.
          */
         billingConversation?: unknown;
+        /**
+         * The confirmed profile for this account, even when dataTruncated is true. externalId is your customer ID or null if unset. Absent when the profile cannot be confirmed.
+         */
+        profile?: {
+            id: string;
+            externalId: string | null;
+        };
         object: Message | {
             id: string;
             type: 'message';
@@ -33538,6 +33629,13 @@ export type MessageEditedWebhook = {
          */
         zernioMessageId: string;
         conversation: MessageEventConversation;
+        /**
+         * The confirmed profile for this account, even when dataTruncated is true. externalId is your customer ID or null if unset. Absent when the profile cannot be confirmed.
+         */
+        profile?: {
+            id: string;
+            externalId: string | null;
+        };
         object: Message | {
             id: string;
             type: 'message';
@@ -33573,6 +33671,13 @@ export type MessageDeletedWebhook = {
          */
         zernioMessageId: string;
         conversation: MessageEventConversation;
+        /**
+         * The confirmed profile for this account, even when dataTruncated is true. externalId is your customer ID or null if unset. Absent when the profile cannot be confirmed.
+         */
+        profile?: {
+            id: string;
+            externalId: string | null;
+        };
         object: Message | {
             id: string;
             type: 'message';
