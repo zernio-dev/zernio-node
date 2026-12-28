@@ -13663,6 +13663,10 @@ export type AdKeyword = {
          * Apple Ads bidding keywords only: new paid subscriptions (trial conversions, direct subscriptions and intro offers) RevenueCat attributes to the keyword over the same window; null without a RevenueCat row.
          */
         paidSubscriptions?: number | null;
+        /**
+         * Apple Ads bidding keywords only: what the customers RevenueCat attributes to the keyword, first bought in the same window, have paid to date (renewals added, refunds taken off), in the ad account currency, from RevenueCat purchase events; null without a RevenueCat row or without any such customer.
+         */
+        lifetimeRevenue?: number | null;
     } | null;
 };
 
@@ -52852,12 +52856,6 @@ export type DeleteOAuthAppErrors = {
      */
     500: _Error;
     /**
-     * Bad gateway: the platform behind this request answered with an error.
-     *
-     * Error codes: `provider_unavailable`.
-     */
-    502: _Error;
-    /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
      * Error codes: `temporarily_unavailable`.
@@ -53898,7 +53896,7 @@ export type UpdateConnectionDomainErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `custom_hostname_taken`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `custom_hostname_taken`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -56556,7 +56554,7 @@ export type CreateConnectionErrors = {
     /**
      * Bad gateway: the platform behind this request answered with an error.
      *
-     * Error codes: `platform_api_error`, `provider_unavailable`.
+     * Error codes: `platform_api_error`.
      */
     502: _Error;
     /**
@@ -183344,12 +183342,6 @@ export type CreateCreatorPortalPayoutOnboardingErrors = {
      * Error codes: `internal_error`.
      */
     500: _Error;
-    /**
-     * Bad gateway: the platform behind this request answered with an error.
-     *
-     * Error codes: `provider_unavailable`.
-     */
-    502: _Error;
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *

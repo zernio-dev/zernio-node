@@ -1559,6 +1559,10 @@ export type AdKeywordListItem = AdKeyword & {
          * Apple Ads bidding keywords only: new paid subscriptions (trial conversions, direct subscriptions and intro offers) RevenueCat attributes to the keyword over the same window; null without a RevenueCat row.
          */
         paidSubscriptions?: (number) | null;
+        /**
+         * Apple Ads bidding keywords only: what the customers RevenueCat attributes to the keyword, first bought in the same window, have paid to date (renewals added, refunds taken off), in the ad account currency, from RevenueCat purchase events; null without a RevenueCat row or without any such customer.
+         */
+        lifetimeRevenue?: (number) | null;
     } | null;
 };
 
