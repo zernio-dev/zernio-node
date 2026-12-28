@@ -28909,13 +28909,13 @@ export const setPartnershipBoostAccess = <ThrowOnError extends boolean = false>(
 
 /**
  * Prepare media for a platform
- * Turn any image or video into a version the target platform accepts, using the same per-platform processing Zernio runs before publishing.
+ * Turn any image or video into a version the target platform accepts.
  *
  * Each team can prepare up to 60 files per hour; past that the endpoint answers 429 with `retryAfterSeconds`.
  *
  * ### Video, per target
  *
- * - `instagram`, `facebook_reel`: re-encode to H.264 Main 4.1, 30 fps, 1080 wide (HDR sources only get the size step, so they are not flattened to SDR).
+ * - `instagram`, `facebook_reel`: always re-encode an SDR video, even one that already complies, to H.264 Main 4.1, 30 fps and at most 1080 wide. HDR sources only get the size step, to keep the HDR. Publishing first sends an Instagram Reel of up to 300 MB without re-encoding it.
  * - `instagram_story`: re-encodes a video over 100MB, or one that is not MP4 or MOV, to fit 60 seconds and 100MB.
  * - `facebook_story`: reframes anything wider than 9:16 onto a 1080x1920 canvas with a blurred background (Facebook otherwise publishes such stories with 0 seconds of video and no error).
  * - `threads`: re-encodes to the conservative H.264 Baseline profile Threads processes reliably.
@@ -28932,7 +28932,7 @@ export const setPartnershipBoostAccess = <ThrowOnError extends boolean = false>(
  *
  * ### Result
  *
- * When the file already complies, `changed` is false and `url` is the input URL (after redirects). Otherwise `url` points to the prepared file in Zernio storage, kept under the same retention as uploaded media.
+ * When nothing needed to change, `changed` is false and `url` is the input URL (after redirects). Otherwise `url` points to the prepared file in Zernio storage, kept under the same retention as uploaded media.
  *
  * The request is synchronous: a long video can take a few minutes.
  *
