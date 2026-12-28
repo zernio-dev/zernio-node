@@ -3004,6 +3004,7 @@ export const hidePost = <ThrowOnError extends boolean = false>(options: OptionsL
  * Immediately retries publishing a failed or partial post and returns the updated post with a per-platform result.
  *
  * - Without a body, every failed or pending platform is retried.
+ * - On a `publishing` post, only the failed platforms are retried, and the waiting ones are left alone. Listing a waiting one in `platforms` answers 400 `invalid_resource_state` and retries nothing.
  * - Pass `platforms` to retry only some of them, for example the one platform that failed on a partial post. Platforms not listed are left alone.
  * - Prefer this over creating the post again, which posts a second time to the platforms that already published.
  * - If a platform's error says the post may already be live, check the profile before retrying: a retry sends the post again and can publish it twice.
@@ -9861,9 +9862,9 @@ export const addOrgConnectionMailbox = <ThrowOnError extends boolean = false>(op
  *
  * ### X limitation
  *
- * X has replaced traditional DMs with encrypted "X Chat" for many accounts. Messages sent or received through encrypted X Chat are not accessible via X's API (the /2/dm_events endpoint only returns legacy unencrypted DMs).
+ * X has replaced traditional DMs with encrypted "X Chat" for many accounts. Zernio does not return encrypted X Chat messages: it reads X's legacy DM endpoints, which only return unencrypted DMs.
  *
- * This means some X conversations may show only outgoing messages or appear empty. This is an X platform limitation that affects all third-party applications. See X's docs on encrypted messaging for more details.
+ * This means some X conversations may show only outgoing messages or appear empty. X serves encrypted chats through its separate X Chat API, which Zernio does not use.
  *
  * ### Instagram and Facebook pre-connect history
  *
@@ -10137,7 +10138,7 @@ export const deleteInboxConversation = <ThrowOnError extends boolean = false>(op
  *
  * - **Reddit**: threads are paginated client-side because Reddit's API has no per-thread cursor. Very long threads may be upstream-truncated by Reddit's inbox/sent windows (~100 most-recent items each); this is a Reddit platform limitation.
  * - **Instagram and Facebook**: conversations include history from before the account was connected, replayed from Meta. See below.
- * - **X**: X's encrypted "X Chat" messages are not accessible via the API. Conversations where the other participant uses encrypted X Chat may only show your outgoing messages. See the list conversations endpoint for more details.
+ * - **X**: Zernio does not return encrypted "X Chat" messages. Conversations where the other participant uses encrypted X Chat may only show your outgoing messages. See the list conversations endpoint for more details.
  *
  * The Meta replay covers the 500 most recent messages per conversation: a longer thread keeps its newest 500 and older messages are not retrievable. Messages that arrived after the account was connected are unaffected. Replayed messages are stored as already read and emit no webhooks.
  *
@@ -15989,7 +15990,8 @@ export const listCommentAutomations = <ThrowOnError extends boolean = false>(opt
  * - The tap starts that workflow directly, without matching its keyword or first-message condition.
  * - A tap on a workflow that is waiting on `wait_for_reply` in that conversation answers that wait and resumes the run.
  * - A tap on a different active workflow starts it and exits the other live runs.
- * - Stale or invalid targets still do nothing.
+ * - A tap for a paused or invalid target does nothing.
+ * - A tap after the workflow was deleted can start another active workflow whose keywords match the button title.
  *
  * The initial comment DM alone does not start the workflow: the recipient must tap.
  *

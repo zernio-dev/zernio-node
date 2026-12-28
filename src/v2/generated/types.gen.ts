@@ -31322,7 +31322,20 @@ export type Call = {
     transcriptionEnabled: boolean | null;
     transcriptionLanguage: 'auto' | 'en' | 'es';
     startedAt: string | null;
+    /**
+     * Outbound calls: when the person answered. With amd, when the detection result arrived, so it is later than the pickup, and null if the call ended first. Always null on inbound calls.
+     */
     answeredAt: string | null;
+    /**
+     * When Zernio started connecting the two sides, after any greeting or recording notice. Null if the call ended before that, and on inbound WhatsApp calls without a notice. It can be set on a call whose connection failed, whose forward destination did not pick up, or that went to voicemail.
+     *
+     * Outbound calls without a greeting or notice: set once the connection request succeeds, null if it fails. Browser calls: when the person answered, or when the greeting or notice ended; null if the call ended before that.
+     */
+    bridgeStartedAt: string | null;
+    /**
+     * Internal marker, not a transfer you asked for (that is transferredAt). Outbound calls: the same moment as answeredAt, or when your browser joined on a browser call. Inbound calls: set only when one of several ringing browsers picks up. Use bridgeStartedAt for when the bridge started.
+     */
+    transferStartedAt: string | null;
     /**
      * When the call was transferred to another number.
      */
@@ -31404,7 +31417,7 @@ export type Call = {
     } | null;
     createdAt: string;
     updatedAt: string;
-    [key: string]: unknown | string | ('pstn' | 'whatsapp') | ('inbound' | 'outbound') | ('ringing' | 'answered' | 'ended' | 'failed') | (string | null) | (string | null) | (string | null) | (string | null) | true | (string | null) | (string | null) | (string | null) | (string | null) | (boolean | null) | boolean | (boolean | null) | ('business' | 'caller') | (boolean | null) | (boolean | null) | ('auto' | 'en' | 'es') | (string | null) | (string | null) | (string | null) | (string | null) | (number | null) | (('hangup' | 'no_answer' | 'rejected' | 'meta_rejected' | 'error') | null) | (string | null) | (string | null) | (Array<{
+    [key: string]: unknown | string | ('pstn' | 'whatsapp') | ('inbound' | 'outbound') | ('ringing' | 'answered' | 'ended' | 'failed') | (string | null) | (string | null) | (string | null) | (string | null) | true | (string | null) | (string | null) | (string | null) | (string | null) | (boolean | null) | boolean | (boolean | null) | ('business' | 'caller') | (boolean | null) | (boolean | null) | ('auto' | 'en' | 'es') | (string | null) | (string | null) | (string | null) | (string | null) | (string | null) | (string | null) | (number | null) | (('hangup' | 'no_answer' | 'rejected' | 'meta_rejected' | 'error') | null) | (string | null) | (string | null) | (Array<{
         code?: number | null;
         message?: string | null;
         [key: string]: unknown | (number | null) | (string | null) | undefined;

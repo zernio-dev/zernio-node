@@ -7901,7 +7901,20 @@ export type CallRecord = {
     transcriptionEnabled?: boolean;
     transcriptionLanguage?: 'auto' | 'en' | 'es';
     startedAt?: string;
+    /**
+     * Outbound calls: when the person answered. With `amd`, when the detection result arrived, so it is later than the pickup, and null if the call ended first. Always null on inbound calls.
+     */
     answeredAt?: (string) | null;
+    /**
+     * When Zernio started connecting the two sides, after any greeting or recording notice. Null if the call ended before that, and on inbound WhatsApp calls without a notice. It can be set on a call whose connection failed, whose forward destination did not pick up, or that went to voicemail.
+     *
+     * Outbound calls without a greeting or notice: set once the connection request succeeds, null if it fails. Browser calls: when the person answered, or when the greeting or notice ended; null if the call ended before that.
+     */
+    bridgeStartedAt?: (string) | null;
+    /**
+     * Internal marker, not a transfer you asked for (that is `transferredAt`). Outbound calls: the same moment as `answeredAt`, or when your browser joined on a browser call. Inbound calls: set only when one of several ringing browsers picks up. Use `bridgeStartedAt` for when the bridge started.
+     */
+    transferStartedAt?: (string) | null;
     endedAt?: (string) | null;
     /**
      * When the call was blind-transferred (POST /v1/voice/calls/{id}/transfer).
@@ -23133,7 +23146,7 @@ export type PostRetryPlatformResult = {
 };
 
 /**
- * Optional. Omit the body to retry every failed or pending platform of the post.
+ * Optional. Omit the body to retry every failed or pending platform of the post, or only the failed ones while the post is `publishing`.
  */
 export type PostRetryRequest = {
     /**
