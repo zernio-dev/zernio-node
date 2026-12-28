@@ -5690,6 +5690,10 @@ export type DestinationPlaylist = {
     privacy: string;
     itemCount: number;
     thumbnailUrl: string | null;
+    /**
+     * enabled when YouTube shows the playlist as a podcast. Null when YouTube did not say.
+     */
+    podcastStatus: ('enabled' | 'disabled') | null;
 };
 
 /**
@@ -6506,24 +6510,45 @@ export type GoogleBusinessCategory = {
 };
 
 export type AdAccountAdRequest = {
+    /**
+     * ISO 3166-1 alpha-2 country codes to target, such as ['NL']. Defaults to ['US'] when no other location is sent.
+     */
     countries?: Array<string>;
+    /**
+     * Meta only: continents and trade blocs to target, added to countries. Find them with `GET /ad-accounts/{adAccountId}/targeting/search`.
+     */
     countryGroups?: Array<'africa' | 'asia' | 'europe' | 'north_america' | 'south_america' | 'oceania' | 'central_america' | 'caribbean' | 'eea' | 'euro_area' | 'nafta' | 'mercosur' | 'afta' | 'apec' | 'gcc' | 'cisfta' | 'emerging_markets' | 'itunes_app_store' | 'android_free_store' | 'android_paid_store'>;
+    /**
+     * Cities to target, each as { key } or the key alone. Find keys with `GET /ad-accounts/{adAccountId}/targeting/search`. Meta also takes radius with distance_unit, and refuses a city inside a country that is also in countries. LinkedIn, Pinterest, Snapchat and OpenAI Ads do not target by city.
+     */
     cities?: Array<{
         key: string;
         radius?: number;
         distance_unit?: 'mile' | 'kilometer';
     }>;
+    /**
+     * States or provinces to target, each as { key } or the key alone. Find keys with `GET /ad-accounts/{adAccountId}/targeting/search`. OpenAI Ads targets by country only.
+     */
     regions?: Array<{
         key: string;
     }>;
+    /**
+     * Postal codes to target, by the network's location key from `GET /ad-accounts/{adAccountId}/targeting/search`. Meta, Google, TikTok, Pinterest, X, Reddit and Snapchat.
+     */
     zips?: Array<{
         key: string;
         name?: string;
     }>;
+    /**
+     * Metro areas (DMAs) to target, by the network's key from `GET /ad-accounts/{adAccountId}/targeting/search`.
+     */
     metros?: Array<{
         key: string;
         name?: string;
     }>;
+    /**
+     * Points on the map to target, each with a radius. Refused on networks that cannot target by radius, such as TikTok and LinkedIn.
+     */
     customLocations?: Array<{
         latitude: number;
         longitude: number;
@@ -6532,12 +6557,21 @@ export type AdAccountAdRequest = {
         name?: string;
         address?: string;
     }>;
+    /**
+     * Meta only: named places to target, by key from `GET /ad-accounts/{adAccountId}/targeting/search`. Send countries too, or the default country is added.
+     */
     places?: Array<{
         key: string;
     }>;
+    /**
+     * Meta only: neighborhoods to target, by key from `GET /ad-accounts/{adAccountId}/targeting/search`. Send countries too, or the default country is added.
+     */
     neighborhoods?: Array<{
         key: string;
     }>;
+    /**
+     * Locations the ad must not show in, with the same location fields as above except metros. Each network takes only some of them. Not on Microsoft or Apple Ads, nor with campaignType demand_gen.
+     */
     excludedLocations?: {
         countries?: Array<string>;
         countryGroups?: Array<'africa' | 'asia' | 'europe' | 'north_america' | 'south_america' | 'oceania' | 'central_america' | 'caribbean' | 'eea' | 'euro_area' | 'nafta' | 'mercosur' | 'afta' | 'apec' | 'gcc' | 'cisfta' | 'emerging_markets' | 'itunes_app_store' | 'android_free_store' | 'android_paid_store'>;
@@ -6567,27 +6601,57 @@ export type AdAccountAdRequest = {
             address?: string;
         }>;
     };
+    /**
+     * Meta, TikTok and LinkedIn: behaviors to target, each with its id from `GET /ad-accounts/{adAccountId}/targeting/search`. On TikTok they count as one group with interests: matching any of them is enough.
+     */
     behaviors?: Array<{
         id: string;
         name?: string;
     }>;
+    /**
+     * Meta only: job titles to target, each with its id from `GET /ad-accounts/{adAccountId}/targeting/search`. On LinkedIn use jobTitles.
+     */
     workPositions?: Array<{
         id: string;
         name?: string;
     }>;
+    /**
+     * Meta only: employers to target, each with its id from `GET /ad-accounts/{adAccountId}/targeting/search`.
+     */
     workEmployers?: Array<{
         id: string;
         name?: string;
     }>;
+    /**
+     * Meta only: work industries to target, each with its id from `GET /ad-accounts/{adAccountId}/targeting/search`. On LinkedIn use industries.
+     */
     workIndustries?: Array<{
         id: string;
         name?: string;
     }>;
+    /**
+     * Household income tier. Meta and TikTok take all four, Google only top_10; every other network refuses it. On Meta it cannot go with a housing, employment or credit specialAdCategories.
+     */
     incomeTier?: 'top_5' | 'top_10' | 'top_10_25' | 'top_25_50';
+    /**
+     * Language codes to target, such as ['en', 'es']. On Meta a bare code covers every regional variant; send en_GB or pt_BR for one. Google takes its own language codes.
+     */
     languages?: Array<string>;
+    /**
+     * Meta and Snapchat: operating systems to target. On Meta an entry can carry a version range, such as iOS_ver_14.0_and_above.
+     */
     userOs?: Array<string>;
+    /**
+     * Meta only: device models to target, such as iPhone.
+     */
     userDevice?: Array<string>;
+    /**
+     * The id of a targeting preset (`GET /targeting-presets`) to start from. Targeting fields sent in this request go on top of it.
+     */
     savedTargetingId?: string;
+    /**
+     * The targeting as one object, in the format targeting presets and reach estimates use. Targeting fields sent outside it replace the same field in it.
+     */
     targeting?: {
         countries?: Array<string>;
         countryGroups?: Array<'africa' | 'asia' | 'europe' | 'north_america' | 'south_america' | 'oceania' | 'central_america' | 'caribbean' | 'eea' | 'euro_area' | 'nafta' | 'mercosur' | 'afta' | 'apec' | 'gcc' | 'cisfta' | 'emerging_markets' | 'itunes_app_store' | 'android_free_store' | 'android_paid_store'>;
@@ -6710,15 +6774,45 @@ export type AdAccountAdRequest = {
         conversationKeywords?: Array<string>;
         excludedConversationKeywords?: Array<string>;
     };
+    /**
+     * Meta only: a targeting spec in Meta's own format (geo_locations, age_min, flexible_spec), to copy an existing one exactly. Sent alone it reaches Meta as it is; other targeting fields in the request replace the same keys in it.
+     */
     rawTargeting?: {};
+    /**
+     * Ids of audiences to target, from `GET /ad-accounts/{adAccountId}/audiences`.
+     */
     audienceInclude?: Array<string>;
+    /**
+     * Ids of audiences the ad must not reach, from `GET /ad-accounts/{adAccountId}/audiences`.
+     */
     audienceExclude?: Array<string>;
+    /**
+     * Who sees the ad, by gender. Defaults to all.
+     */
     gender?: 'all' | 'male' | 'female';
+    /**
+     * Meta only: the id of a saved audience of this ad account (`GET /ad-accounts/{adAccountId}/saved-audiences`), used as the starting targeting. Not with rawTargeting, savedTargetingId or adSetId.
+     */
     metaSavedAudienceId?: string;
+    /**
+     * The ad's name, also used to name its campaign and ad set. Defaults to the headline, then the main text, then the creation time.
+     */
     name?: string;
+    /**
+     * The exact name of the new campaign, instead of name followed by "- Campaign". Meta, Reddit, Google, Microsoft, Amazon, Snapchat and Apple Ads. Ignored when the ad joins an existing campaign or ad set.
+     */
     campaignName?: string;
+    /**
+     * The exact name of the new ad set or ad group. Meta, Reddit, Google, Microsoft, Amazon, Snapchat and Apple Ads. Ignored with adSetId, and refused with campaignType pmax or demand_gen.
+     */
     adSetName?: string;
+    /**
+     * Meta only: the exact name of the ad, instead of name. With creatives, each entry can set its own name.
+     */
     adName?: string;
+    /**
+     * Click and conversion tracking on the ad: pixelId (Meta, Reddit), urlTags (Meta, OpenAI Ads) and zernioTag (Meta, Google, Snapchat). It measures; to optimize for a conversion send promotedObject.
+     */
     tracking?: {
         pixelId?: string;
         urlTags?: Array<{
@@ -6727,53 +6821,129 @@ export type AdAccountAdRequest = {
         }>;
         zernioTag?: boolean;
     };
+    /**
+     * What the ad should achieve. When omitted, Zernio picks one from the ad's content where it can; with adSetId it comes from the ad set.
+     *
+     * - Meta: engagement, traffic, awareness, video_views, lead_generation, lead_conversion, conversions, app_promotion, catalog_sales, page_likes, page_visits.
+     * - TikTok: engagement, traffic, awareness, video_views, lead_generation, conversions, app_promotion.
+     * - LinkedIn: engagement, traffic, awareness, video_views, lead_generation, conversions, job_applicants.
+     * - Google Search and Display: traffic, awareness, engagement (bids for conversions). Performance Max and Demand Gen also take conversions and lead_generation.
+     * - Reddit: traffic, awareness, conversions, video_views, lead_generation.
+     * - Snapchat: awareness, engagement, traffic, video_views, conversions.
+     * - Pinterest: engagement, traffic, awareness, video_views. X also takes app_promotion and conversions.
+     * - OpenAI Ads: traffic, awareness, conversions. Microsoft: traffic.
+     *
+     * On TikTok, conversions needs promotedObject with pixelId and customEventType. On Reddit and Snapchat, conversions needs promotedObject with customEventType.
+     *
+     * On Meta, conversions and lead_conversion need promotedObject with pixelId and customEventType, or with customConversionId. catalog_sales needs promotedObject with productSetId, pixelId and customEventType. app_promotion needs promotedObject with applicationId and objectStoreUrl. lead_generation needs leadGenFormId.
+     */
     goal?: string;
+    /**
+     * What the network optimizes delivery for, when goal alone is not enough. Meta takes its ad set optimization_goal values, such as LANDING_PAGE_VIEWS, LINK_CLICKS or REACH. TikTok (ENGAGED_VIEW, ENGAGED_VIEW_FIFTEEN) and Reddit (VIDEO_VIEW_6S, VIDEO_VIEW_15S) take it with goal video_views.
+     */
     optimizationGoal?: string;
+    /**
+     * Meta only: the ad set's billing_event. Defaults to IMPRESSIONS.
+     */
     billingEvent?: string;
+    /**
+     * TikTok only: lets TikTok deliver beyond the audience and interests you picked. Not with adSetId.
+     */
     smartTargeting?: {
         audience?: boolean;
         interestsBehaviors?: boolean;
     };
+    /**
+     * The budget in whole currency units, not cents: 50 is $50.00. Required for a new campaign. Leave it out when the ad joins an existing ad set, or an existing campaign that holds the budget itself.
+     */
     budgetAmount?: number;
+    /**
+     * Whether budgetAmount is spent per day (daily) or over the ad's whole run (lifetime). Defaults to daily; campaignType pmax and demand_gen need daily sent. Google, Microsoft and Apple Ads take daily only, and Amazon takes lifetime only for Sponsored Brands.
+     */
     budgetType?: 'daily' | 'lifetime';
+    /**
+     * Meta: where the budget lives, on the ad set (adset, the default) or on the campaign (campaign, which Meta shares out across its ad sets). TikTok reads it with smartPlus, where it defaults to campaign. Google Performance Max and Demand Gen take only campaign. Amazon and Apple Ads refuse it.
+     */
     budgetLevel?: 'adset' | 'campaign';
     /**
      * ISO 4217 currency code of the ad account. Optional. On Meta, amounts are always read in the ad account's currency, taken from Meta; a currency that would convert them differently (one zero-decimal like JPY, the other not) is refused with `invalid_field_value`, and nothing is created. Ignored on Meta with `adSetId`, which sends no amount.
      */
     currency?: string;
+    /**
+     * The ad's headline. Required on Meta, Google, Microsoft, Pinterest, LinkedIn, OpenAI Ads, Reddit and Snapchat unless creatives carries its own; TikTok ignores it. Longest: Google and Microsoft 30 characters, Snapchat 34, OpenAI Ads 50, X 70, Pinterest 100, Meta 255, Reddit 300, LinkedIn 400.
+     */
     headline?: string;
+    /**
+     * Google Display: the long headline, which defaults to headline. LinkedIn: the smaller text under the headline of a link ad.
+     */
     longHeadline?: string;
+    /**
+     * The ad's main text: the primary text on Meta, the post text on LinkedIn and X, the description on Google. Longest: Google 90 characters, OpenAI Ads 100, X 280 with the link, Pinterest 500.
+     */
     body?: string;
     /**
      * Meta only: the secondary text below the headline. When omitted, Meta writes one from the page at linkUrl, unless a placementAssets rule sets its own: placements without one are then blank. With placementAssets, send a single space (" ") to keep it blank.
      */
     description?: string;
+    /**
+     * Meta only: 1 to 5 variations of the primary text, which Meta picks from in one ad. Send headlines with it, plus an image or video, linkUrl and callToAction.
+     */
     bodies?: Array<string>;
+    /**
+     * Meta only: 1 to 5 variations of the headline, sent together with bodies.
+     */
     headlines?: Array<string>;
+    /**
+     * Meta only: 1 to 5 variations of the description, sent together with bodies and headlines.
+     */
     descriptions?: Array<string>;
+    /**
+     * The ad's button, such as LEARN_MORE, SHOP_NOW or SIGN_UP. Required on Meta, except on an engagement ad with no linkUrl, which has no button. On LinkedIn it defaults to LEARN_MORE when linkUrl is sent. Each network takes its own list. Google and Pinterest ignore it; X, Amazon and Apple Ads refuse it.
+     */
     callToAction?: string;
+    /**
+     * The page the ad opens. Required for most ads. Not needed on Meta with goal lead_generation, where the ad opens its form, on TikTok with goal engagement or app_promotion, or when creatives carries its own.
+     */
     linkUrl?: string;
+    /**
+     * Meta only: the map location a GET_DIRECTIONS button opens, as fbgeo://<latitude>, <longitude>, "<address>". Required with that button on an image ad, and only valid with it.
+     */
     callToActionLink?: string;
     /**
      * The public URL of the ad's image. On TikTok, the public URL of the ad's video: a TikTok ad reads its video from imageUrl, which it requires, and refuses video.
      */
     imageUrl?: '' | string;
+    /**
+     * Google only. Display needs landscape (1.91:1) and square (1:1); imageUrl can stand in for landscape. Search takes logo, the business logo.
+     */
     images?: {
         landscape?: '' | string;
         square?: '' | string;
         logo?: '' | string;
     };
     /**
-     * The ad's video: url (a public URL Zernio uploads) or id (a video already in the ad account), with an optional thumbnailUrl. X takes url only (MP4 or MOV, up to 512 MB). Refused on TikTok (invalid_field_value): send the video URL as imageUrl.
+     * The ad's video: url (a public URL Zernio uploads) or, on Meta only, id (a video already in the ad account), with an optional thumbnailUrl. X takes url only (MP4 or MOV, up to 512 MB). Refused on TikTok (invalid_field_value): send the video URL as imageUrl.
      */
     video?: {
         url?: '' | string;
         id?: string;
         thumbnailUrl?: '' | string;
     };
+    /**
+     * The business name shown with the ad. Google takes at most 25 characters: required on Display, and on Search shown only for a verified advertiser. On Snapchat it is the brand name, at most 32 characters.
+     */
     businessName?: string;
+    /**
+     * Pinterest only: the board the Pin is saved to. Zernio creates one when omitted.
+     */
     boardId?: string;
+    /**
+     * LinkedIn only: the id of the Company Page the ad runs as. Required unless the connection or the ad account already belongs to one Page.
+     */
     organizationId?: string;
+    /**
+     * Meta only: where the ad shows. Leave it out for automatic placements, which Meta recommends.
+     */
     placements?: {
         publisherPlatforms?: Array<'facebook' | 'instagram' | 'threads' | 'messenger' | 'audience_network' | 'whatsapp'>;
         facebookPositions?: Array<'feed' | 'right_hand_column' | 'marketplace' | 'story' | 'search' | 'instream_video' | 'facebook_reels' | 'facebook_reels_overlay' | 'profile_feed' | 'notification'>;
@@ -6784,7 +6954,13 @@ export type AdAccountAdRequest = {
         whatsappPositions?: Array<'status'>;
         devicePlatforms?: Array<'mobile' | 'desktop'>;
     };
+    /**
+     * The special category of the ad, which the law or the network requires for housing, employment, credit and political ads. Meta takes every value; TikTok and Reddit take HOUSING, EMPLOYMENT and CREDIT, on a new campaign only. A category limits targeting by age, gender, postal code and income.
+     */
     specialAdCategories?: Array<'HOUSING' | 'EMPLOYMENT' | 'CREDIT' | 'ISSUES_ELECTIONS_POLITICS' | 'FINANCIAL_PRODUCTS_SERVICES' | 'ONLINE_GAMBLING_AND_GAMING'>;
+    /**
+     * Meta only: the countries the special category applies to, as 2-letter codes. Requires specialAdCategories.
+     */
     specialAdCategoryCountry?: Array<string>;
     /**
      * Meta only: forwards regional_regulated_categories on the ad set (for example ["VOLUNTARY_VERIFICATION"], ["SPAIN_FINSERV", "VOLUNTARY_VERIFICATION"], or market categories like ["BRAZIL_REGULATION"]).
@@ -6800,10 +6976,19 @@ export type AdAccountAdRequest = {
     regionalRegulationIdentities?: {
         [key: string]: number;
     };
+    /**
+     * Meta only: Advantage+ creative enhancements to switch on (OPT_IN) or off (OPT_OUT), by Meta's snake_case name. Meta's default applies to the ones you leave out.
+     */
     creativeFeatures?: {
         [key: string]: 'OPT_IN' | 'OPT_OUT';
     };
+    /**
+     * Meta catalog ads only: the format Meta builds from the product set. Leave it out to let Meta choose.
+     */
     catalogFormat?: 'single_image' | 'carousel_images_multi_items' | 'carousel_images_single_item' | 'carousel_slideshows';
+    /**
+     * Meta catalog ads only: cards of your own shown before the catalog's products.
+     */
     catalogIntroCards?: Array<{
         imageUrl: string;
         linkUrl?: string;
@@ -6811,32 +6996,101 @@ export type AdAccountAdRequest = {
         description?: string;
         callToAction?: string;
     }>;
+    /**
+     * Not supported: Meta drops it. Set the promotion on the ad in Ads Manager.
+     */
     promotion?: unknown | null;
+    /**
+     * Meta only: whether Meta may show the ad next to other advertisers' ads. Meta does so by default; send OPT_OUT to leave.
+     */
     multiAdvertiser?: 'OPT_IN' | 'OPT_OUT';
+    /**
+     * Meta only: adds a messaging option to the ad.
+     */
     messageExtensions?: [
         {
             type: 'whatsapp';
         }
     ];
+    /**
+     * Meta only: declares whether the ad has media made or edited with AI (OPT_IN) or not (OPT_OUT). Meta's default applies when omitted.
+     */
     aiDisclosure?: 'OPT_IN' | 'OPT_OUT';
+    /**
+     * Meta only: true sends people to the website only, never to an app. Not with existingCreativeId.
+     */
     websiteOnly?: boolean;
+    /**
+     * Reddit only: false turns comments off on the ad's post. Defaults to true.
+     */
     allowComments?: boolean;
+    /**
+     * Meta only: false stops Zernio from sending a create again after Meta answers with a server error.
+     */
     retryOnServerError?: boolean;
+    /**
+     * Meta only: AUCTION (the default) or RESERVED. RESERVED needs rfPredictionId and takes budget, dates and price from that reservation.
+     */
     buyingType?: 'AUCTION' | 'RESERVED';
+    /**
+     * Meta only, with buyingType RESERVED: the id of the reserved prediction, from `POST /ad-accounts/{adAccountId}/rf-predictions/{predictionId}/reservations`.
+     */
     rfPredictionId?: string;
+    /**
+     * The youngest age to target. Each network sets its own lowest age.
+     */
     ageMin?: number;
+    /**
+     * The oldest age to target. Must not be below ageMin.
+     */
     ageMax?: number;
+    /**
+     * LinkedIn only: company industries to target, by id from `GET /ad-accounts/{adAccountId}/targeting/search`.
+     */
     industries?: Array<string>;
+    /**
+     * LinkedIn only: company sizes to target, by id from `GET /ad-accounts/{adAccountId}/targeting/search`.
+     */
     companySizes?: Array<string>;
+    /**
+     * LinkedIn only: seniority levels to target, by id from `GET /ad-accounts/{adAccountId}/targeting/search`.
+     */
     seniorities?: Array<string>;
+    /**
+     * LinkedIn only: job functions to target, by id from `GET /ad-accounts/{adAccountId}/targeting/search`.
+     */
     jobFunctions?: Array<string>;
+    /**
+     * LinkedIn only: job titles to target, by id from `GET /ad-accounts/{adAccountId}/targeting/search`. On Meta use workPositions.
+     */
     jobTitles?: Array<string>;
+    /**
+     * LinkedIn only: skills to target, by id from `GET /ad-accounts/{adAccountId}/targeting/search`.
+     */
     skills?: Array<string>;
+    /**
+     * Interests to target, each with its id and name from `GET /ad-accounts/{adAccountId}/targeting/search`.
+     */
     interests?: Array<unknown>;
+    /**
+     * When the ad ends, read like startDate; a date alone runs to the end of that day. When omitted, a daily budget runs until paused and the lifetime budget of a new campaign ends 7 days after it starts.
+     */
     endDate?: string;
+    /**
+     * When the ad starts, as an ISO 8601 date or time. It starts right away when omitted. A value without an offset is read in the ad account's timezone (UTC on LinkedIn). Google runs whole days.
+     */
     startDate?: string;
+    /**
+     * Meta only: the Facebook Page the ad runs as. Defaults to the connection's Page.
+     */
     pageId?: string;
+    /**
+     * Meta only: the Instagram account the ad runs as, from `GET /ad-accounts/{adAccountId}/instagram-identities`. Defaults to the one linked to the Page.
+     */
     instagramAccountId?: string;
+    /**
+     * Meta only: a pool of images or videos, texts and links that Meta combines in one ad. It replaces the single-ad fields (imageUrl, headline, body, linkUrl, callToAction). Send imageUrls or videoUrls, not both. Not with creatives or adSetId.
+     */
     dynamicCreative?: {
         imageUrls?: Array<string>;
         videoUrls?: Array<string>;
@@ -6917,7 +7171,13 @@ export type AdAccountAdRequest = {
             linkUrl?: string;
         }>;
     };
+    /**
+     * Meta only, with translations: the language of the main text, such as en or pt_BR. Defaults to en.
+     */
     defaultLocale?: string;
+    /**
+     * Meta only: one ad in several languages. Each entry needs its own headline, body and description, all different from each other and from the main text.
+     */
     translations?: Array<{
         locale: string;
         headline?: string;
@@ -6928,6 +7188,9 @@ export type AdAccountAdRequest = {
         videoUrl?: '' | string;
         thumbnailUrl?: '' | string;
     }>;
+    /**
+     * A carousel ad of 2 to 10 cards, shown in this order. Meta and Reddit. Each card has its own imageUrl (Meta also takes video), and its link and button default to the ad's.
+     */
     carouselCards?: Array<{
         imageUrl?: string;
         video?: {
@@ -6940,11 +7203,36 @@ export type AdAccountAdRequest = {
         description?: string;
         callToAction?: string;
     }>;
+    /**
+     * Meta only, with carouselCards: false keeps your card order. When omitted, Meta may reorder the cards.
+     */
     optimizeCardOrder?: boolean;
+    /**
+     * The id of a custom audience to target, from `GET /ad-accounts/{adAccountId}/audiences`.
+     */
     audienceId?: string;
+    /**
+     * Google only: the device types the ad runs on. Every device when omitted.
+     */
     devices?: Array<'MOBILE' | 'DESKTOP' | 'TABLET' | 'CONNECTED_TV'>;
+    /**
+     * Google Ads only: the kind of campaign. Leave it out on every other network, Meta included. Defaults to display on a new campaign, and to the campaign's own type when the ad joins one.
+     *
+     * - search: needs keywords.
+     * - display: needs images and businessName.
+     * - pmax (Performance Max): needs assetGroup. Starts paused unless status is ACTIVE.
+     * - demand_gen: needs demandGen. Always starts paused.
+     * - app: needs appCampaign.
+     * - shopping: needs shopping.
+     */
     campaignType?: 'display' | 'search' | 'pmax' | 'demand_gen' | 'app' | 'shopping';
+    /**
+     * Google only: whether locations reach people who are there (presence) or also people interested in them (presence_or_interest, Google's default).
+     */
     locationTargetingType?: 'presence' | 'presence_or_interest';
+    /**
+     * Google only, required with campaignType pmax: the texts, images and logos Performance Max builds its ads from.
+     */
     assetGroup?: {
         name?: string;
         finalUrl: string;
@@ -6959,11 +7247,17 @@ export type AdAccountAdRequest = {
         };
         youtubeVideoId?: string;
     };
+    /**
+     * Google only, with campaignType pmax: the Merchant Center account whose products the campaign shows. It must be linked to the ad account.
+     */
     merchantCenter?: {
         merchantId: string;
         feedLabel?: string;
         listingType?: 'vehicles';
     };
+    /**
+     * Google Ads only, required with campaignType demand_gen: the campaign's texts, images or YouTube videos, channels and audiences.
+     */
     demandGen?: {
         adGroupName?: string;
         finalUrl: string;
@@ -7019,37 +7313,64 @@ export type AdAccountAdRequest = {
          */
         excludedUserLists?: Array<string>;
     };
+    /**
+     * Google Search, Microsoft, Amazon and Apple Ads: the keywords of the new ad group, as text (broad match) or as text with matchType. On Google, start with 5 to 15 short, common terms. X also targets people by keywords.
+     */
     keywords?: Array<string | {
         text: string;
         matchType?: string;
     }>;
+    /**
+     * Google Search, Microsoft, Amazon and Apple Ads: searches the new ad group must not show for.
+     */
     negativeKeywords?: Array<string | {
         text: string;
         matchType?: string;
     }>;
+    /**
+     * Google Search, Microsoft, Amazon Sponsored Products and Apple Ads: searches the whole campaign must not show for.
+     */
     campaignNegativeKeywords?: Array<string | {
         text: string;
         matchType?: string;
     }>;
+    /**
+     * Google Search and Microsoft: more headlines, each at most 30 characters. With headline, an ad has 3 to 15. On Google, send at least 2 here, or Zernio fills the rest from businessName or the link's domain.
+     */
     additionalHeadlines?: Array<string | {
         text: string;
         pinnedField?: 'HEADLINE_1' | 'HEADLINE_2' | 'HEADLINE_3';
     }>;
+    /**
+     * Google Search and Microsoft: more descriptions, each at most 90 characters. With body, an ad has 2 to 4. On Google, send at least 1 here, or Zernio fills it from the link's domain.
+     */
     additionalDescriptions?: Array<string | {
         text: string;
         pinnedField?: 'DESCRIPTION_1' | 'DESCRIPTION_2';
     }>;
+    /**
+     * Google Search only: 2 to 20 extra links shown under the ad. Google advises four or more.
+     */
     sitelinks?: Array<{
         text: string;
         linkUrl: string;
         description1?: string;
         description2?: string;
     }>;
+    /**
+     * Google Search only: short texts under the ad, such as Free shipping, each at most 25 characters.
+     */
     callouts?: Array<string>;
+    /**
+     * Google Search only: a header from Google's list with 3 to 10 values, each at most 25 characters.
+     */
     structuredSnippets?: Array<{
         header: GoogleStructuredSnippetHeader;
         values: Array<string>;
     }>;
+    /**
+     * Google Search only: phone numbers shown with the ad.
+     */
     callAssets?: Array<{
         countryCode: string;
         phoneNumber: string;
@@ -7063,36 +7384,93 @@ export type AdAccountAdRequest = {
             endMinute?: 0 | 15 | 30 | 45;
         }>;
     }>;
+    /**
+     * Meta only: 1 or true lets Meta reach people beyond your targeting, 0 or false (the default) does not. With 1, ageMin must be 18 to 25 and ageMax 65.
+     */
     advantageAudience?: 0 | 1 | boolean;
+    /**
+     * Meta only: the ad set's conversion attribution window, for conversion goals. Meta's default (7-day click and 1-day view) applies when omitted. Not with adSetId.
+     */
     attributionSpec?: Array<{
         eventType: 'CLICK_THROUGH' | 'VIEW_THROUGH' | 'ENGAGED_VIDEO_VIEW';
         windowDays: 1 | 7 | 28;
     }>;
+    /**
+     * Adds the ad to this existing ad set or ad group, which keeps its goal, budget, targeting, schedule and bidding: leave those out. When omitted, a new ad set is created. Not with creatives on Meta.
+     */
     adSetId?: string;
+    /**
+     * Meta only, with adSetId: the phone number of an ad added to a website and phone call ad set, such as +4712345678. Defaults to the number its other ads use.
+     */
     phoneNumber?: string;
+    /**
+     * Meta only: the id of a creative to reuse. The text and media fields are then ignored. Not with creatives, dynamicCreative or placementAssets.
+     */
     existingCreativeId?: string;
+    /**
+     * Creates the new ad set and ad in this existing campaign, given by its id on the network. When that campaign holds the budget itself, leave out budgetAmount and budgetType. Not with adSetId.
+     */
     existingCampaignId?: string;
+    /**
+     * PAUSED creates the ad without spending: it pauses the highest new object (campaign, ad set or ad), so switching that one on starts the ad. ACTIVE publishes it live, and is the default except for campaignType pmax and shopping, which start paused. demand_gen always starts paused and refuses ACTIVE. campaignStatus, adSetStatus and adStatus override it for their level.
+     */
     status?: 'ACTIVE' | 'PAUSED';
+    /**
+     * Whether the new campaign starts ACTIVE or PAUSED. Follows status when omitted, and is ignored when no campaign is created.
+     */
     campaignStatus?: 'ACTIVE' | 'PAUSED';
+    /**
+     * Whether the new ad set (ad group, or LinkedIn campaign) starts ACTIVE or PAUSED. Follows status when omitted. Not with adSetId. Demand Gen takes PAUSED only.
+     */
     adSetStatus?: 'ACTIVE' | 'PAUSED';
+    /**
+     * Whether the new ad starts ACTIVE or PAUSED. Follows status when omitted. Not on X, where adSetStatus does it.
+     */
     adStatus?: 'ACTIVE' | 'PAUSED';
+    /**
+     * How the network bids. LOWEST_COST_WITHOUT_CAP bids automatically. LOWEST_COST_WITH_BID_CAP and COST_CAP need bidAmount, and LOWEST_COST_WITH_MIN_ROAS needs roasAverageFloor; on Google, a bid cap without bidAmount maximizes clicks and a minimum ROAS without roasAverageFloor maximizes conversion value. Not with adSetId. Not on Microsoft, Amazon or Apple Ads.
+     */
     bidStrategy?: 'LOWEST_COST_WITHOUT_CAP' | 'LOWEST_COST_WITH_BID_CAP' | 'COST_CAP' | 'LOWEST_COST_WITH_MIN_ROAS';
+    /**
+     * The bid or cost cap in whole currency units, not cents: 5 is $5.00. Goes with bidStrategy LOWEST_COST_WITH_BID_CAP or COST_CAP. Not with adSetId.
+     */
     bidAmount?: number;
+    /**
+     * The minimum return on ad spend, as a multiplier: 2.0 is twice the spend. Goes with bidStrategy LOWEST_COST_WITH_MIN_ROAS.
+     */
     roasAverageFloor?: number;
+    /**
+     * Google Search and Display only: the id of a shared bid strategy, from `GET /ad-accounts/{adAccountId}/bid-strategies`. Not with bidStrategy.
+     */
     portfolioBidStrategyId?: string;
+    /**
+     * Google Search only: bids so the ad shows in the chosen location for this percent of searches.
+     */
     targetImpressionShare?: {
         location: 'ANYWHERE_ON_PAGE' | 'TOP_OF_PAGE' | 'ABSOLUTE_TOP_OF_PAGE';
         percent: number;
         maxCpc: number;
     };
+    /**
+     * Google Search and Display only: a fixed bid per click. Not with any other bidding field.
+     */
     manualCpc?: {
         maxCpc: number;
     };
+    /**
+     * Google Search only: whether the campaign also runs on search partners (on by default) and the Display Network (off by default).
+     */
     networkSettings?: {
         searchPartners?: boolean;
         displayNetwork?: boolean;
     };
+    /**
+     * Meta only: the value rule set of the new ad set, from `GET /ad-accounts/{adAccountId}/value-rule-sets`. Not with adSetId.
+     */
     valueRuleSetId?: string;
+    /**
+     * Meta only: optional next to valueRuleSetId; a new ad set takes only true.
+     */
     valueRulesApplied?: boolean;
     /**
      * Options for the ad account's network. Apple Ads takes the fields of the first shape; every other network takes its own fields, as its platform pages describe.
@@ -7164,31 +7542,97 @@ export type AdAccountAdRequest = {
          */
         productPageId?: string;
     } | {};
+    /**
+     * Meta only: the legal entity the ad is for. Required when targeting the EU, unless the ad account has a default.
+     */
     dsaBeneficiary?: string;
+    /**
+     * Meta only: the legal entity that pays for the ad. Required when targeting the EU, unless the ad account has a default.
+     */
     dsaPayor?: string;
+    /**
+     * TikTok only: the name and picture the ad runs under when it has no TikTok account. Needed on the first such ad of a connection; later ads reuse it.
+     */
     brandIdentity?: {
         displayName: string;
         imageUrl: string;
     };
+    /**
+     * TikTok only: whether the ad runs as a TikTok account (TT_USER, the default when one is connected), as brandIdentity (CUSTOMIZED_USER), or as an account authorized in Business Center (BC_AUTH_TT).
+     */
     identityType?: 'TT_USER' | 'CUSTOMIZED_USER' | 'BC_AUTH_TT';
+    /**
+     * The profile the ad runs as. TikTok: an id from `GET /ad-accounts/{adAccountId}/tiktok-identities`. Snapchat: the Public Profile id, which most organizations need.
+     */
     identityId?: string;
+    /**
+     * TikTok only: creates a Smart+ campaign, where TikTok automates targeting, bidding and placements. Needs goal: conversions or lead_generation (with promotedObject pixelId and customEventType), or app_promotion (with promotedObject applicationId).
+     */
     smartPlus?: boolean;
+    /**
+     * What the ad optimizes for: a pixel event, a custom conversion, an app or a product set. Meta requires it with goal conversions, lead_conversion, catalog_sales and app_promotion, except with adSetId. TikTok, Reddit and Snapchat require it with goal conversions. Example for a purchase pixel: { "pixelId": "123", "customEventType": "PURCHASE" }. Google, LinkedIn, Pinterest and X ignore it.
+     */
     promotedObject?: {
+        /**
+         * The pixel to optimize for: a Meta, TikTok, Reddit or Snapchat pixel id. On Meta it needs customEventType next to it.
+         */
         pixelId?: string;
+        /**
+         * The event to optimize for. Meta: a standard event such as PURCHASE, LEAD, COMPLETE_REGISTRATION or ADD_TO_CART, or OTHER with customEventStr. TikTok: its own codes, such as SHOPPING (purchase), FORM (lead) or ON_WEB_REGISTER, or the event's name in Events Manager.
+         */
         customEventType?: string;
+        /**
+         * Meta only: the name of your own pixel event, exactly as Events Manager shows it. Requires customEventType OTHER.
+         */
         customEventStr?: string;
+        /**
+         * Meta only: the Facebook Page of a lead ad. Defaults to the connected Page.
+         */
         pageId?: string;
+        /**
+         * The app to promote. Required on Meta and TikTok with goal app_promotion.
+         */
         applicationId?: string;
+        /**
+         * The app's App Store or Play Store address. Required on Meta with goal app_promotion.
+         */
         objectStoreUrl?: string;
+        /**
+         * Meta only: a custom conversion to optimize for, instead of pixelId and customEventType.
+         */
         customConversionId?: string;
+        /**
+         * Meta only: the catalog of productSetId. It does not replace productSetId.
+         */
         productCatalogId?: string;
+        /**
+         * Meta only: the product set a catalog ad shows. Required with goal catalog_sales.
+         */
         productSetId?: string;
+        /**
+         * Meta only: the dataset of offline events to optimize for.
+         */
         offlineConversionDataSetId?: string;
+        /**
+         * Meta only: the WhatsApp number of an ad set that opens chats.
+         */
         whatsappPhoneNumber?: string;
     };
+    /**
+     * Meta only, with goal app_promotion: true for a new iOS 14+ SKAdNetwork campaign. Needs campaignAttribution SKADNETWORK and promotedObject with applicationId and objectStoreUrl. Not with existingCampaignId.
+     */
     isSkadnetworkAttribution?: boolean;
+    /**
+     * Meta only: the app campaign's attribution, SKADNETWORK or AEM. Leave it out with existingCampaignId to follow that campaign.
+     */
     campaignAttribution?: 'AEM' | 'SKADNETWORK';
+    /**
+     * The lead form the ad opens, from `GET /accounts/{accountId}/lead-forms`. Required on Meta and LinkedIn with goal lead_generation, and on every ad added to a Meta lead form ad set.
+     */
     leadGenFormId?: string;
+    /**
+     * Several ads in one request, one per entry, sharing the ad set, budget and targeting. On Meta the text, media and link go in each entry instead of the top level. On TikTok each entry is a carousel ad.
+     */
     creatives?: Array<{
         name?: string | null;
         creativeFeatures?: {
@@ -7886,16 +8330,49 @@ export type AdAccountBoostRequest = {
         minimumPurchaseCurrency?: string;
     }>;
     promotedObject?: {
+        /**
+         * The pixel to optimize for: a Meta, TikTok, Reddit or Snapchat pixel id. On Meta it needs customEventType next to it.
+         */
         pixelId?: string;
+        /**
+         * The event to optimize for. Meta: a standard event such as PURCHASE, LEAD, COMPLETE_REGISTRATION or ADD_TO_CART, or OTHER with customEventStr. TikTok: its own codes, such as SHOPPING (purchase), FORM (lead) or ON_WEB_REGISTER, or the event's name in Events Manager.
+         */
         customEventType?: string;
+        /**
+         * Meta only: the name of your own pixel event, exactly as Events Manager shows it. Requires customEventType OTHER.
+         */
         customEventStr?: string;
+        /**
+         * Meta only: the Facebook Page of a lead ad. Defaults to the connected Page.
+         */
         pageId?: string;
+        /**
+         * The app to promote. Required on Meta and TikTok with goal app_promotion.
+         */
         applicationId?: string;
+        /**
+         * The app's App Store or Play Store address. Required on Meta with goal app_promotion.
+         */
         objectStoreUrl?: string;
+        /**
+         * Meta only: a custom conversion to optimize for, instead of pixelId and customEventType.
+         */
         customConversionId?: string;
+        /**
+         * Meta only: the catalog of productSetId. It does not replace productSetId.
+         */
         productCatalogId?: string;
+        /**
+         * Meta only: the product set a catalog ad shows. Required with goal catalog_sales.
+         */
         productSetId?: string;
+        /**
+         * Meta only: the dataset of offline events to optimize for.
+         */
         offlineConversionDataSetId?: string;
+        /**
+         * Meta only: the WhatsApp number of an ad set that opens chats.
+         */
         whatsappPhoneNumber?: string;
     };
     dsaBeneficiary?: string;
@@ -8430,16 +8907,49 @@ export type AdAccountCampaignRequest = {
     name: string;
     goal: 'engagement' | 'traffic' | 'awareness' | 'video_views' | 'lead_generation' | 'lead_conversion' | 'job_applicants' | 'conversions' | 'app_promotion' | 'catalog_sales' | 'page_likes' | 'page_visits';
     promotedObject?: {
+        /**
+         * The pixel to optimize for: a Meta, TikTok, Reddit or Snapchat pixel id. On Meta it needs customEventType next to it.
+         */
         pixelId?: string;
+        /**
+         * The event to optimize for. Meta: a standard event such as PURCHASE, LEAD, COMPLETE_REGISTRATION or ADD_TO_CART, or OTHER with customEventStr. TikTok: its own codes, such as SHOPPING (purchase), FORM (lead) or ON_WEB_REGISTER, or the event's name in Events Manager.
+         */
         customEventType?: string;
+        /**
+         * Meta only: the name of your own pixel event, exactly as Events Manager shows it. Requires customEventType OTHER.
+         */
         customEventStr?: string;
+        /**
+         * Meta only: the Facebook Page of a lead ad. Defaults to the connected Page.
+         */
         pageId?: string;
+        /**
+         * The app to promote. Required on Meta and TikTok with goal app_promotion.
+         */
         applicationId?: string;
+        /**
+         * The app's App Store or Play Store address. Required on Meta with goal app_promotion.
+         */
         objectStoreUrl?: string;
+        /**
+         * Meta only: a custom conversion to optimize for, instead of pixelId and customEventType.
+         */
         customConversionId?: string;
+        /**
+         * Meta only: the catalog of productSetId. It does not replace productSetId.
+         */
         productCatalogId?: string;
+        /**
+         * Meta only: the product set a catalog ad shows. Required with goal catalog_sales.
+         */
         productSetId?: string;
+        /**
+         * Meta only: the dataset of offline events to optimize for.
+         */
         offlineConversionDataSetId?: string;
+        /**
+         * Meta only: the WhatsApp number of an ad set that opens chats.
+         */
         whatsappPhoneNumber?: string;
     };
     isSkadnetworkAttribution?: boolean;
@@ -64037,6 +64547,117 @@ export type UpdateDefaultAccountDestinationResponses = {
 };
 
 export type UpdateDefaultAccountDestinationResponse = UpdateDefaultAccountDestinationResponses[keyof UpdateDefaultAccountDestinationResponses];
+
+export type UpdateAccountDestinationData = {
+    /**
+     * kind names what to change and must match the account: playlist on YouTube, the only platform supported yet. Fields left out keep their value.
+     */
+    body: {
+        kind: 'playlist';
+        name?: string;
+        description?: string;
+        privacy?: 'private' | 'public' | 'unlisted';
+        /**
+         * enabled marks the playlist as a podcast. YouTube refuses it while the playlist has no square cover image: send imageCoverUrl with it, or before it.
+         */
+        podcastStatus?: 'enabled' | 'disabled';
+        /**
+         * The public URL of a square JPEG or PNG of up to 50 MB, with no redirect. It replaces the current cover image. YouTube refuses an image more than 5% off square.
+         */
+        imageCoverUrl?: string;
+    };
+    path: {
+        accountId: string;
+        /**
+         * A destination id from the list.
+         */
+        destinationId: string;
+    };
+    query?: never;
+    url: '/accounts/{accountId}/destinations/{destinationId}';
+};
+
+export type UpdateAccountDestinationErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `platform_not_supported`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `creator_account_read_only`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `account_not_found`, `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `oauth_apps_unavailable`, `platform_disabled`, `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type UpdateAccountDestinationError = UpdateAccountDestinationErrors[keyof UpdateAccountDestinationErrors];
+
+export type UpdateAccountDestinationResponses = {
+    /**
+     * Success
+     */
+    200: AccountDestination;
+};
+
+export type UpdateAccountDestinationResponse = UpdateAccountDestinationResponses[keyof UpdateAccountDestinationResponses];
 
 export type ListBusinessAgentFaqsData = {
     body?: never;
@@ -196758,6 +197379,10 @@ export type CreateTrackingEventsData = {
                 id?: string;
                 name?: string;
             };
+            /**
+             * When the phone call behind the conversion started, in Unix seconds, no later than eventTime. Only Google Ads reads it: an UPLOAD_CALLS conversion action needs it, with user.phone as the number the person called from.
+             */
+            callStartTime?: number;
             items?: Array<{
                 id?: string;
                 name?: string;
@@ -200806,6 +201431,10 @@ export type CreateConversionsData = {
                 id?: string;
                 name?: string;
             };
+            /**
+             * When the phone call behind the conversion started, in Unix seconds, no later than eventTime. Only Google Ads reads it: an UPLOAD_CALLS conversion action needs it, with user.phone as the number the person called from.
+             */
+            callStartTime?: number;
             items?: Array<{
                 id?: string;
                 name?: string;
@@ -203920,13 +204549,13 @@ export type ListTrackingConversionActionsResponses = {
     200: {
         data: Array<{
             /**
-             * customers/{customerId}/conversionActions/{id}, the same id GET /v2/tracking/destinations lists for an "Import from clicks" action.
+             * customers/{customerId}/conversionActions/{id}, the same id GET /v2/tracking/destinations lists.
              */
             id: string;
             adAccountId: string;
             name: string;
             /**
-             * WEBPAGE (counted by a tag on the site), UPLOAD_CLICKS (counted by the conversions sent through POST /v2/tracking/conversions), or any other type Google reports.
+             * WEBPAGE (counted by a tag on the site), UPLOAD_CLICKS (counted by the conversions sent through POST /v2/tracking/conversions), UPLOAD_CALLS (the same, for events with a callStartTime), or any other type Google reports.
              */
             type: string;
             status: string;
@@ -203987,9 +204616,9 @@ export type CreateTrackingConversionActionData = {
         connectionId?: string;
         name: string;
         /**
-         * WEBPAGE (counted by a tag on the site), UPLOAD_CLICKS (counted by the conversions sent through POST /v2/tracking/conversions) or AD_CALL (counted by calls from an ad's call asset).
+         * WEBPAGE (counted by a tag on the site), UPLOAD_CLICKS (counted by the conversions sent through POST /v2/tracking/conversions), UPLOAD_CALLS (the same, for events with a callStartTime) or AD_CALL (counted by calls from an ad's call asset).
          */
-        type: 'WEBPAGE' | 'UPLOAD_CLICKS' | 'AD_CALL';
+        type: 'WEBPAGE' | 'UPLOAD_CLICKS' | 'UPLOAD_CALLS' | 'AD_CALL';
         /**
          * On a call action (AD_CALL, WEBSITE_CALL...), how long in seconds a call must last before Google counts it as a conversion.
          */
@@ -204104,13 +204733,13 @@ export type CreateTrackingConversionActionResponses = {
      */
     201: {
         /**
-         * customers/{customerId}/conversionActions/{id}, the same id GET /v2/tracking/destinations lists for an "Import from clicks" action.
+         * customers/{customerId}/conversionActions/{id}, the same id GET /v2/tracking/destinations lists.
          */
         id: string;
         adAccountId: string;
         name: string;
         /**
-         * WEBPAGE (counted by a tag on the site), UPLOAD_CLICKS (counted by the conversions sent through POST /v2/tracking/conversions), or any other type Google reports.
+         * WEBPAGE (counted by a tag on the site), UPLOAD_CLICKS (counted by the conversions sent through POST /v2/tracking/conversions), UPLOAD_CALLS (the same, for events with a callStartTime), or any other type Google reports.
          */
         type: string;
         status: string;
@@ -204414,13 +205043,13 @@ export type UpdateTrackingConversionActionResponses = {
      */
     200: {
         /**
-         * customers/{customerId}/conversionActions/{id}, the same id GET /v2/tracking/destinations lists for an "Import from clicks" action.
+         * customers/{customerId}/conversionActions/{id}, the same id GET /v2/tracking/destinations lists.
          */
         id: string;
         adAccountId: string;
         name: string;
         /**
-         * WEBPAGE (counted by a tag on the site), UPLOAD_CLICKS (counted by the conversions sent through POST /v2/tracking/conversions), or any other type Google reports.
+         * WEBPAGE (counted by a tag on the site), UPLOAD_CLICKS (counted by the conversions sent through POST /v2/tracking/conversions), UPLOAD_CALLS (the same, for events with a callStartTime), or any other type Google reports.
          */
         type: string;
         status: string;

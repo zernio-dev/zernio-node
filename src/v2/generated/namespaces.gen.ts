@@ -252,6 +252,7 @@ export function createNamespaces(transport: Transport<OperationId>) {
       listAccountDestinationsAll: (options: OperationInput<T.ListAccountDestinationsData>) => transport.paginate<T.ListAccountDestinationsResponse>('listAccountDestinations', options),
       createAccountDestination: (options: OperationInput<T.CreateAccountDestinationData>) => transport.send<T.CreateAccountDestinationResponse>('createAccountDestination', options),
       updateDefaultAccountDestination: (options: OperationInput<T.UpdateDefaultAccountDestinationData>) => transport.send<T.UpdateDefaultAccountDestinationResponse>('updateDefaultAccountDestination', options),
+      updateAccountDestination: (options: OperationInput<T.UpdateAccountDestinationData>) => transport.send<T.UpdateAccountDestinationResponse>('updateAccountDestination', options),
       updateAdIdentity: (options: OperationInput<T.UpdateAdIdentityData>) => transport.send<T.UpdateAdIdentityResponse>('updateAdIdentity', options),
       getPageInfo: (options: OperationInput<T.GetPageInfoData>) => transport.send<T.GetPageInfoResponse>('getPageInfo', options),
       updatePageInfo: (options: OperationInput<T.UpdatePageInfoData>) => transport.send<T.UpdatePageInfoResponse>('updatePageInfo', options),

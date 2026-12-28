@@ -142,6 +142,7 @@ export const operations = {
   listAccountDestinations: { method: 'GET', path: '/accounts/{accountId}/destinations', cursor: 'query' },
   createAccountDestination: { method: 'POST', path: '/accounts/{accountId}/destinations', idempotencyRequired: true },
   updateDefaultAccountDestination: { method: 'PATCH', path: '/accounts/{accountId}/destinations/default' },
+  updateAccountDestination: { method: 'PATCH', path: '/accounts/{accountId}/destinations/{destinationId}' },
   listBusinessAgentFaqs: { method: 'GET', path: '/accounts/{accountId}/business-agent/faqs' },
   createBusinessAgentFaq: { method: 'POST', path: '/accounts/{accountId}/business-agent/faqs', idempotencyRequired: true },
   getBusinessAgentFaq: { method: 'GET', path: '/accounts/{accountId}/business-agent/faqs/{itemId}' },
