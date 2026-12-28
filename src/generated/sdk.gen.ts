@@ -179,7 +179,7 @@ export const getAccountMetrics = <ThrowOnError extends boolean = false>(options?
 
 /**
  * Read live account or post insights from the platform
- * Reads insights the platform computes and Zernio does not store (page views, profile visits, watch time, audience demographics...), live from the platform, for one account or one of its posts (`platformPostId`).
+ * Reads insights the platform computes (page views, profile visits, watch time, audience demographics...), live from the platform except for reused YouTube reports (below), for one account or one of its posts (`platformPostId`).
  *
  * Platforms: Facebook, Instagram, LinkedIn, TikTok, YouTube, Pinterest, Google Business and Google Search Console. Another platform answers 400 on `accountId`, a disconnected account 401 `account_disconnected`, and a platform error the platform's own code under `platformError`.
  *
@@ -197,7 +197,7 @@ export const getAccountMetrics = <ThrowOnError extends boolean = false>(options?
  *
  * Without `fromDate` and `toDate` it reads the last 30 days; the window is at most 551 days. `GET /v1/metrics/catalog?entity=insights&platform=...` lists each platform's metrics. Metrics the platform cannot answer for this account are listed in `meta.unavailableMetrics` instead of failing the request.
  *
- * Each request calls the platform: read each account every few minutes at most. These reads share the `account-insights` cap and the 120 reads per hour of one account.
+ * Requests call the platform, except when Zernio reuses a saved YouTube report: read each account every few minutes at most. These reads share the `account-insights` cap and the 120 reads per hour of one account.
  */
 export const getInsightMetrics = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<GetInsightMetricsData, ThrowOnError>) => {
     return (options?.client ?? client).get<GetInsightMetricsResponse, GetInsightMetricsError, ThrowOnError>({

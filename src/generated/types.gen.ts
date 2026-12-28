@@ -18350,7 +18350,7 @@ export type InsightMetricsResponse = {
          */
         provisionalSince: (string) | null;
         /**
-         * True when the platform refused the refresh and the answer is the last stored copy.
+         * True when the platform refused the refresh and the answer is the last stored copy, or when Zernio reused a recent copy of a YouTube demographics or video retention report from an overlapping window. Repeating the same window on YouTube can reuse its saved report with stale false.
          */
         stale: boolean;
     };

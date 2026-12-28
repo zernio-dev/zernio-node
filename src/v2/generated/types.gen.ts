@@ -124543,7 +124543,7 @@ export type GetInsightsMetricsResponses = {
              */
             provisionalSince: string | null;
             /**
-             * True when the platform refused the refresh and the answer is the last stored copy.
+             * True when the platform refused the refresh and the answer is the last stored copy, or when Zernio reused a recent copy of a YouTube demographics or video retention report from an overlapping window. Repeating the same window on YouTube can reuse its saved report with stale false.
              */
             stale: boolean;
             /**
@@ -124570,7 +124570,7 @@ export type GetInsightsMetricsResponses = {
              */
             source?: 'live' | 'archived' | 'cached' | 'unavailable';
             /**
-             * True when the platform refused the read for its quota and the answer is Zernio's last good copy of the same report. stale is true too.
+             * True in two cases: YouTube refused the read for its quota and the answer is the last saved copy, or Zernio reused a recent copy (up to 14 days old) of a YouTube demographics or video retention report from an overlapping window, so some days can differ from the window asked. stale is true too. Repeating the same window can reuse its saved report, up to 30 days old, with cached false.
              */
             cached: boolean;
             /**
