@@ -7675,6 +7675,10 @@ export type AdAccountAdRequest = {
      */
     destinationType?: 'FACEBOOK_PAGE' | 'INSTAGRAM_PROFILE';
     /**
+     * Meta only: the new ad set's conversion count (Meta `attribution_count_type`). `ALL_CONVERSIONS` counts every conversion, `FIRST_CONVERSION` only the first. Omitted: Zernio sends nothing and Meta applies its default. Only when this request creates the ad set (no `adSetId`). Meta decides which ad sets can use it, and its refusal fails the request.
+     */
+    attributionCountType?: 'ALL_CONVERSIONS' | 'FIRST_CONVERSION';
+    /**
      * Meta only: the creative's `authorization_category`, which Meta requires on ads about social issues, elections or politics. `POLITICAL` marks a political ad, `POLITICAL_WITH_DIGITALLY_CREATED_MEDIA` one whose media is digitally created or altered. Omitted: a new creative in a campaign whose special ad categories include `ISSUES_ELECTIONS_POLITICS` is marked `POLITICAL`, an edited creative keeps its category, and a creative created without an ad gets none. Not with `existingCreativeId`, which reuses a creative as it is.
      */
     authorizationCategory?: 'POLITICAL' | 'POLITICAL_WITH_DIGITALLY_CREATED_MEDIA';
