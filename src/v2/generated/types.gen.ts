@@ -19584,6 +19584,15 @@ export type CampaignTargeting = {
         type: string | null;
         countryCode: string | null;
     }>;
+    /**
+     * Points on the map the campaign targets, each with a radius. null when Zernio has not read them from Google yet; the next Google sync stores them.
+     */
+    customLocations: Array<{
+        latitude: number;
+        longitude: number;
+        radius: number;
+        distanceUnit: 'mile' | 'kilometer';
+    }> | null;
     excludedLocations: Array<{
         geoTargetId: string;
         negative: boolean;
@@ -19653,6 +19662,15 @@ export type ChangedCampaignTargeting = {
         type: string | null;
         countryCode: string | null;
     }>;
+    /**
+     * Points on the map the campaign targets, each with a radius. null when Zernio has not read them from Google yet; the next Google sync stores them.
+     */
+    customLocations: Array<{
+        latitude: number;
+        longitude: number;
+        radius: number;
+        distanceUnit: 'mile' | 'kilometer';
+    }> | null;
     excludedLocations: Array<{
         geoTargetId: string;
         negative: boolean;
@@ -122286,6 +122304,15 @@ export type UpdateCampaignTargetingData = {
         audienceInclude?: Array<string> | null;
         audienceExclude?: Array<string> | null;
         audienceMode?: 'observation' | 'targeting';
+        /**
+         * Points on the map to target, each with a radius. Replaces every radius the campaign has and keeps its `locations`: the campaign shows in both. For the radius alone, send `locations` as an empty list too.
+         */
+        customLocations?: Array<{
+            latitude: number;
+            longitude: number;
+            radius: number;
+            distanceUnit: 'mile' | 'kilometer';
+        }>;
     };
     headers?: {
         /**
