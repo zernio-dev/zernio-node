@@ -25883,7 +25883,8 @@ export type TikTokAdsPlatformData = {
      *
      * Rules:
      *
-     * - A 400 with `smartPlus: true` (Smart+ picks its own placements) and with `adSetId` (change an existing ad group with PUT /v1/ads/ad-sets/{adSetId}).
+     * - With `smartPlus: true`, omitting it runs `conversions` on TikTok only and leaves the other goals to TikTok.
+     * - A 400 with `adSetId` (change an existing ad group with PUT /v1/ads/ad-sets/{adSetId}).
      * - `targeting.behaviors` works only with TikTok as the sole placement, so it takes only `["PLACEMENT_TIKTOK"]` (400 otherwise). Without this field, behaviors still pin the ad group to TikTok.
      * - TikTok may refuse a placement for an objective (Product Sales runs on TikTok only); its error is returned as is.
      *
@@ -90465,7 +90466,7 @@ export type UpdateAdSetData = {
              * - **`null`:** returns the ad group to automatic placements.
              * - **Omitted:** placements are left as they are.
              *
-             * A 400 on a Smart+ ad group, which picks its own placements. The response echoes it as `placements`. TikTok refuses placements other than TikTok alone on an ad group with behavior targeting; its error is returned as is. Read the current value from `nativeSettings` on `GET /v1/ads/ad-sets?adSetId=...&live=true`.
+             * A 400 on a Smart+ ad group, whose placements are only set when it is created. The response echoes it as `placements`. TikTok refuses placements other than TikTok alone on an ad group with behavior targeting; its error is returned as is. Read the current value from `nativeSettings` on `GET /v1/ads/ad-sets?adSetId=...&live=true`.
              *
              */
             placements?: Array<('PLACEMENT_TIKTOK' | 'PLACEMENT_PANGLE' | 'PLACEMENT_GLOBAL_APP_BUNDLE')> | null;
@@ -99885,7 +99886,8 @@ export type BoostPostData = {
          * Meta, or TikTok with `smartPlus: true`. Attach the boosted post to this existing ad set instead of creating a campaign.
          *
          * - Meta: the ad set then owns budget, schedule and targeting; sending those too is a 400.
-         * - TikTok: the id is an existing Smart+ ad group. The post is added as one more Spark ad (up to 30 per ad group), under the identity its `sparkAuthCode` creates. Goal and budget are inherited from the Smart+ campaign; a regular ad group is rejected with a 400.
+         * - TikTok: the id is an existing Smart+ ad group. The post is added as one more Spark ad (up to 30 per ad group), under the identity its `sparkAuthCode` creates.
+         * - TikTok: goal and budget are inherited from the Smart+ campaign, or from its ad group when the budget lives there. A regular ad group is rejected with a 400.
          */
         adSetId?: string;
         /**
@@ -100148,7 +100150,7 @@ export type BoostPostData = {
          * - TikTok: HOUSING, EMPLOYMENT and CREDIT, sent as the campaign's `special_industries` (TikTok requires one for these ads aimed at the US or Canada). Other values return 400.
          * - TikTok targeting: a 400 names the field for ZIP codes (`targeting.locations.zips`), gender, ages under 18 (`targeting.ageMin`), interest keywords (`keyword:` ids in `targeting.interests`) and hashtag behaviors.
          * - TikTok also refuses Smart Targeting (`smartTargeting`) and lookalike audiences (`targeting.audienceInclude` / `targeting.audienceExclude`). Without an age, the ad group targets 18+.
-         * - TikTok sets the category when the campaign is created, so it is a 400 with `smartPlus` or `existingCampaignId`.
+         * - TikTok sets the category when the campaign is created, so it is a 400 with `existingCampaignId`.
          * - Reddit: HOUSING, EMPLOYMENT and CREDIT, sent as the new campaign's `special_ad_categories: [HOUSING_EMPLOYMENT_CREDIT]`. Other values return 400.
          *
          */
@@ -100247,7 +100249,9 @@ export type BoostPostData = {
          *
          * A Smart+ Spark ad uses a dynamic CTA portfolio, sent as ad_configuration.call_to_action_id (TikTok accepts no named call to action there). Zernio creates one per ad account and reuses it; `callToAction` is rejected with a 400 on this path.
          *
-         * TikTok bids for a Smart+ ad itself: any `bidStrategy` other than LOWEST_COST_WITHOUT_CAP, or a `bidAmount`, is rejected with a 400.
+         * `bidStrategy` works as on a regular TikTok boost; LOWEST_COST_WITH_MIN_ROAS needs goal `conversions` and a daily budget. With `adSetId` the ad group keeps its bid, so a bid is rejected with a 400.
+         *
+         * The budget lives on the campaign, or on the ad group with `budgetLevel: adset`.
          */
         smartPlus?: boolean;
         /**
@@ -100401,7 +100405,7 @@ export type BoostPostData = {
          */
         adStatus?: AdActivationStatus;
         /**
-         * Meta only, same semantics as POST /v1/ads/create: campaign = Advantage campaign budget (CBO), the budget and bid strategy sit on the campaign and the ad set inherits them. Default adset. Not allowed with adSetId.
+         * Meta, and TikTok with `smartPlus` (where omitted means campaign). Same semantics as POST /v1/ads/create: campaign = Advantage campaign budget (CBO), the budget and bid strategy sit on the campaign and the ad set inherits them. Default adset on Meta. Not allowed with adSetId.
          */
         budgetLevel?: 'adset' | 'campaign';
         /**
@@ -100442,7 +100446,7 @@ export type BoostPostData = {
         /**
          * TikTok only (a 400 elsewhere). TikTok Smart Targeting on the ad group: `audience` is TikTok's `smart_audience_enabled`, `interestsBehaviors` its `smart_interest_behavior_enabled`. When on, TikTok may deliver beyond the selected audiences or interests.
          *
-         * Available on Video views, Traffic, Lead generation, App install, Web conversion and Community interaction. Not available with smartPlus or when attaching to an existing ad set (adSetId).
+         * Available on Video views, Traffic, Lead generation, App install, Web conversion and Community interaction. Not available when attaching to an existing ad set (adSetId).
          *
          * Only the flags you send are written. An unwritten flag reads back null in `nativeSettings`, so send `false` explicitly to be able to verify it is off.
          *
@@ -100951,7 +100955,7 @@ export type CreateStandaloneAdData = {
          * - `audience`: TikTok's `smart_audience_enabled`.
          * - `interestsBehaviors`: TikTok's `smart_interest_behavior_enabled`.
          *
-         * Available on Video views, Traffic, Lead generation, App install, Web conversion and Community interaction. Not available with smartPlus or when attaching to an existing ad set (adSetId).
+         * Available on Video views, Traffic, Lead generation, App install, Web conversion and Community interaction. Not available when attaching to an existing ad set (adSetId).
          *
          * Only the flags you send are written. An unwritten flag reads back null in `nativeSettings`, so send `false` explicitly to be able to verify it is off.
          *
@@ -101198,7 +101202,9 @@ export type CreateStandaloneAdData = {
          *
          * Meta requires the budget at exactly one level, never both. Ignored on the Meta attach shape (`adSetId`), which inherits the existing budget.
          *
-         * Google Demand Gen also reads it. A new Demand Gen campaign accepts only `campaign` or no value. With `existingCampaignId` or `adSetId`, omit it: the budget stays on the existing campaign. Other platforms ignore it.
+         * Google Demand Gen also reads it. A new Demand Gen campaign accepts only `campaign` or no value. With `existingCampaignId` or `adSetId`, omit it: the budget stays on the existing campaign.
+         *
+         * TikTok reads it with `smartPlus: true`, where omitted means `campaign`. Other platforms ignore it.
          *
          */
         budgetLevel?: 'adset' | 'campaign';
@@ -101738,7 +101744,7 @@ export type CreateStandaloneAdData = {
          * - TikTok also refuses Smart Targeting (`smartTargeting`) and lookalike audiences
          * (`targeting.audienceInclude` / `targeting.audienceExclude`). Without an age, the ad group
          * targets 18+.
-         * - TikTok sets the category when the campaign is created, so it is a 400 with `smartPlus`,
+         * - TikTok sets the category when the campaign is created, so it is a 400 with
          * `existingCampaignId` or `adSetId`.
          * - Reddit: HOUSING, EMPLOYMENT and CREDIT, sent as the new campaign's
          * `special_ad_categories: [HOUSING_EMPLOYMENT_CREDIT]`. Other values return 400. Reddit sets it at
@@ -102181,7 +102187,7 @@ export type CreateStandaloneAdData = {
          * - **Google:** not deprecated (this flat field is Google's only shape), applied to the campaign this call creates. LOWEST_COST_WITHOUT_CAP = Maximize Conversions. COST_CAP + bidAmount = Target CPA. LOWEST_COST_WITH_MIN_ROAS + roasAverageFloor = Target ROAS; without roasAverageFloor, Maximize Conversion Value with no target ROAS (400 on Demand Gen).
          * - **Google, continued:** LOWEST_COST_WITH_BID_CAP + bidAmount = Maximize Clicks with a CPC ceiling; without bidAmount, Maximize Clicks with no ceiling. portfolioBidStrategyId attaches a portfolio strategy instead. Omitted, the campaign falls back to a goal-based default.
          * - **TikTok:** flat field, applied to the new ad group. LOWEST_COST_WITHOUT_CAP or omitted = automatic bidding (`BID_TYPE_NO_BID`). LOWEST_COST_WITH_BID_CAP or COST_CAP + `bidAmount` = `BID_TYPE_CUSTOM` with `bid_price` set to that amount. On goal `video_views` with a custom bid, `bid_display_mode` is sent as `CPV` automatically.
-         * - **TikTok, Smart+:** `smartPlus` accepts only LOWEST_COST_WITHOUT_CAP or no `bidStrategy`; any other strategy returns 400.
+         * - **TikTok, Smart+:** same as TikTok. LOWEST_COST_WITH_MIN_ROAS needs goal `conversions` and a daily budget (400 otherwise).
          *
          * @deprecated
          */
@@ -102334,7 +102340,7 @@ export type CreateStandaloneAdData = {
          */
         identityType?: 'TT_USER' | 'CUSTOMIZED_USER' | 'BC_AUTH_TT';
         /**
-         * TikTok only. Creates the ad as a TikTok Upgraded Smart+ campaign: TikTok automates targeting, bidding and delivery. Supported goals:
+         * TikTok only. Creates the ad as a TikTok Upgraded Smart+ campaign. TikTok automates targeting, bidding and placements unless you set them. Supported goals:
          *
          * - `conversions`: Smart+ Web Conversions.
          * - `lead_generation`: Smart+ Lead Generation with a website form on `linkUrl` (TikTok Instant Forms not supported).
@@ -102342,13 +102348,13 @@ export type CreateStandaloneAdData = {
          *
          * The web goals require `promotedObject.pixelId` AND `promotedObject.customEventType`; `app_promotion` requires `promotedObject.applicationId` instead.
          *
-         * Targeting works like on any TikTok ad (defaults to `countries: ["US"]` when omitted), and TikTok automates delivery within it.
+         * Targeting works like on any TikTok ad (defaults to `countries: ["US"]` when omitted), and TikTok automates delivery within it. Ages, gender, interests, behaviors, included audiences, income or `smartTargeting` switch the ad group to TikTok's manual targeting mode, so they are applied.
          *
-         * The budget lives on the Smart+ campaign (Campaign Budget Optimization). A `lifetime` budget without `endDate` ends 7 days after it starts. Smart+ needs `goal` sent; it is never inferred.
+         * The budget lives on the Smart+ campaign (Campaign Budget Optimization), or on the ad group with `budgetLevel: adset`. A `lifetime` budget without `endDate` ends 7 days after it starts. Smart+ needs `goal` sent; it is never inferred.
          *
          * **Adding a creative to an existing Smart+ ad group.** With `adSetId` (an ad group of an Upgraded Smart+ campaign), the uploaded video (`imageUrl`) and `body` become one more Smart+ ad in that ad group, under `identityType` / `identityId`.
          *
-         * - The campaign keeps its goal, budget and bid, so `goal`, `promotedObject` and the budget fields are not needed. Targeting stays the ad group's (`smartTargeting` returns 400).
+         * - The goal, budget and bid stay as they are on the campaign or its ad group, so `goal`, `promotedObject` and the budget fields are not needed. Targeting stays the ad group's (`smartTargeting` returns 400).
          * - `linkUrl` is required unless the campaign is `app_promotion`, where the app is the destination and `linkUrl` is not used. Ad groups that use a TikTok Instant Form are not supported.
          * - An ad group outside a Smart+ campaign returns 400 on `adSetId`.
          * - `status: PAUSED` leaves the new ad paused. `validateOnly` is not supported with `adSetId`.
