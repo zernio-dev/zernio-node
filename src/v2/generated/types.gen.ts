@@ -32032,7 +32032,7 @@ export type MessageSentWebhook = {
         conversation: MessageEventConversation;
         attribution: MessageSendAttribution;
         /**
-         * The sent content that is not text: the reply it quotes, a location, contact cards, interactive buttons or a WhatsApp template.
+         * The sent content that is not text: the reply it quotes, a location, contact cards, interactive buttons or a WhatsApp template. On WhatsApp, `source` says where the send came from: `whatsapp_business_app` (the WhatsApp Business app on a coexistence number), `meta_business_agent` (Meta Business Agent) or `cloud_api` (Zernio). Other platforms carry no `source`.
          */
         metadata?: {};
         /**
