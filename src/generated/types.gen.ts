@@ -99891,7 +99891,11 @@ export type BoostPostData = {
          */
         adSetId?: string;
         /**
-         * TikTok only. Create the ad group and the Spark ad under this existing TikTok campaign instead of creating a new campaign. The campaign keeps its own status and objective (the objective must fit `goal`). Cannot be combined with adSetId or smartPlus. On Meta use POST /v1/ads/create with existingCampaignId.
+         * TikTok only. Create the ad group and the Spark ad under this existing TikTok campaign instead of creating a new campaign. The campaign keeps its own status and objective (the objective must fit `goal`). Cannot be combined with adSetId.
+         *
+         * In a Smart+ campaign the ad group is Smart+, needs a Spark code and takes the campaign's budget when it has one.
+         *
+         * On Meta use POST /v1/ads/create with existingCampaignId.
          */
         existingCampaignId?: string;
         /**
@@ -101121,7 +101125,7 @@ export type CreateStandaloneAdData = {
          *
          * - Advertiser: `message` names its currency when TikTok returns it.
          * - Identity: `identityId` is authorized on the advertiser (the `identity` node). `message` names the identity and type the ad would run as.
-         * - `existingCampaignId`: exists and is not an Upgraded Smart+ campaign.
+         * - `existingCampaignId`: exists, and `goal` fits when it is a Smart+ campaign.
          * - Pixel and optimization event resolve on the advertiser, and the schedule and targeting build.
          * - Not checked (marked `unverified` with the reason): the video (format, size, length, cover), the ad group as TikTok would create it (the budget minimum for the advertiser currency, location and audience ids, bid), a new campaign, and TikTok's review of the ad text, call to action and landing page.
          * - A Brand Identity a real create would make from `brandIdentity` is not made: the `identity` node is `unverified`.
@@ -101442,7 +101446,7 @@ export type CreateStandaloneAdData = {
          *
          * - Apple Ads: `adSetId` is the ad group ID, and the ad opens a custom product page, so `platformSpecificData.productPageId` is required and every other field of the ad group or its campaign returns 400. The ad group then stops showing the app's default product page.
          *
-         * - TikTok: `adSetId` is the ad group ID; the new ad inherits the ad group's bid, budget and targeting. For an ad group of an Upgraded Smart+ campaign, also send `smartPlus: true` (see `smartPlus`).
+         * - TikTok: `adSetId` is the ad group ID; the new ad inherits the ad group's bid, budget and targeting. In an ad group of an Upgraded Smart+ campaign the ad is added as a Smart+ ad, with or without `smartPlus: true` (see `smartPlus`).
          * - LinkedIn: `adSetId` is the LinkedIn Campaign ID (numeric). We attach a new Creative to that Campaign, so its `platformSpecificData` bidding, targeting, budget and schedule are inherited (passing those fields returns 400).
          * - Reddit Ads: `adSetId` is the AD GROUP id. Only the post and the ad are created; the ad group keeps its budget, schedule, targeting, bid and optimization. `goal` is not required. An ad group of another ad account returns 404.
          * - Reddit Ads, rejected with 400: `budgetAmount`, `budgetType`, `startDate`, `endDate`, targeting fields, `promotedObject`, `tracking.pixelId` and `optimizationGoal`.
@@ -101461,7 +101465,7 @@ export type CreateStandaloneAdData = {
         /**
          * Create the new objects under this EXISTING campaign instead of creating a new one. Supported on Meta, Google Ads, LinkedIn, TikTok, Reddit Ads, Microsoft Ads and Apple Ads. Mutually exclusive with `adSetId`.
          *
-         * - TikTok: creates the ad group and the ad under this campaign. The campaign is neither created nor activated, and its objective must fit `goal`. Not with `smartPlus`.
+         * - TikTok: creates the ad group and the ad under this campaign. The campaign is neither created nor activated, and its objective must fit `goal`. In a Smart+ campaign the ad group is Smart+, with or without `smartPlus: true`, and a budget set on the campaign replaces the one you send.
          * - Meta: adds the new ad set under this campaign (multi-ad-set audience testing). Its budget matches the campaign's mode: for a CBO campaign (campaign-level budget) omit `budgetAmount`/`budgetType`, since the campaign owns the budget; for an ABO campaign pass them (they go on the new ad set).
          * - Meta with `creatives[]`: the new ad set gets one ad per entry.
          * - LinkedIn: creates a new Campaign (and its Creative) under this EXISTING CampaignGroup.
