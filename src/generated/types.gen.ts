@@ -19844,9 +19844,9 @@ export type ManagedAdAccountState = {
      */
     state: 'requested' | 'open' | 'failed' | 'paused' | 'suspended' | 'settling' | 'closed';
     /**
-     * While `requested`: `enrollment` (the workspace's application is not approved yet), `capacity` (the network has no room for a new account yet) or `provisioning` (being created, usually minutes). Null otherwise.
+     * While `requested`: `enrollment` (the workspace's application is not approved yet), `funding` (add the amount in `message` to open the saved request), `capacity` (the network has no room for a new account yet) or `provisioning` (being created, usually minutes). Null otherwise.
      */
-    waitingFor: ('enrollment' | 'capacity' | 'provisioning') | null;
+    waitingFor: ('enrollment' | 'capacity' | 'provisioning' | 'funding') | null;
     /**
      * The sentence to show. Null while open with nothing to say.
      */
@@ -19891,9 +19891,9 @@ export type ManagedAdAccountState = {
 export type state2 = 'requested' | 'open' | 'failed' | 'paused' | 'suspended' | 'settling' | 'closed';
 
 /**
- * While `requested`: `enrollment` (the workspace's application is not approved yet), `capacity` (the network has no room for a new account yet) or `provisioning` (being created, usually minutes). Null otherwise.
+ * While `requested`: `enrollment` (the workspace's application is not approved yet), `funding` (add the amount in `message` to open the saved request), `capacity` (the network has no room for a new account yet) or `provisioning` (being created, usually minutes). Null otherwise.
  */
-export type waitingFor = 'enrollment' | 'capacity' | 'provisioning';
+export type waitingFor = 'enrollment' | 'capacity' | 'provisioning' | 'funding';
 
 /**
  * The account's internal status. Read `state` for what to show.
@@ -21606,9 +21606,9 @@ export type OpenedManagedAdAccount = {
         reason?: string;
     };
     /**
-     * `enrollment`: the workspace's application is not approved yet. `capacity`: the network has no room for a new account yet. `provisioning`: being created, usually minutes.
+     * `enrollment`: the workspace's application is not approved yet. `funding`: the request is saved. Add the amount in `message` to open the account automatically. `capacity`: the network has no room for a new account yet. `provisioning`: being created, usually minutes.
      */
-    waitingFor?: 'enrollment' | 'capacity' | 'provisioning';
+    waitingFor?: 'enrollment' | 'capacity' | 'provisioning' | 'funding';
     /**
      * True when opening takes longer than usual; `message` says so.
      */

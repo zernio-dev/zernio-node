@@ -83336,7 +83336,7 @@ export type CreateManagedAdsOnboardingErrors = {
     /**
      * Payment required: the account is paused, or this action needs a payment that did not go through.
      *
-     * Error codes: `account_deletion_scheduled`, `insufficient_balance`, `invalid_resource_state`, `payment_required`, `platform_api_error`, `usage_limit_reached`.
+     * Error codes: `invalid_resource_state`, `payment_required`, `platform_api_error`.
      */
     402: _Error;
     /**
