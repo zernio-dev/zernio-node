@@ -61295,12 +61295,6 @@ export type UpdateAccountSettingsErrors = {
      */
     500: _Error;
     /**
-     * Bad gateway: the platform behind this request answered with an error.
-     *
-     * Error codes: `provider_unavailable`.
-     */
-    502: _Error;
-    /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
      * Error codes: `temporarily_unavailable`.
@@ -115763,12 +115757,6 @@ export type CreateLeadErrors = {
      * Error codes: `internal_error`.
      */
     500: _Error;
-    /**
-     * Bad gateway: the platform behind this request answered with an error.
-     *
-     * Error codes: `provider_unavailable`.
-     */
-    502: _Error;
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
@@ -205669,12 +205657,6 @@ export type CreateTrackingAdAccountLinkErrors = {
      * Error codes: `internal_error`.
      */
     500: _Error;
-    /**
-     * Bad gateway: the platform behind this request answered with an error.
-     *
-     * Error codes: `provider_unavailable`.
-     */
-    502: _Error;
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
