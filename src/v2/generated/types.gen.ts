@@ -86932,7 +86932,7 @@ export type CreateAdAccountCreativeErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `temporarily_unavailable`.
+     * Error codes: `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -87406,7 +87406,7 @@ export type ValidateAdAccountCreativeErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `temporarily_unavailable`.
+     * Error codes: `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -87518,7 +87518,7 @@ export type ListAdAccountSmartPlusMaterialsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -87542,7 +87542,7 @@ export type ListAdAccountSmartPlusMaterialsErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `temporarily_unavailable`.
+     * Error codes: `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -87646,7 +87646,7 @@ export type ListAdAccountSmartPlusReviewsErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -87670,7 +87670,7 @@ export type ListAdAccountSmartPlusReviewsErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `temporarily_unavailable`.
+     * Error codes: `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -89060,7 +89060,7 @@ export type CreateAdAccountPreviewErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `temporarily_unavailable`.
+     * Error codes: `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -102649,7 +102649,7 @@ export type ListAdAccountTikTokIdentitiesErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -102673,7 +102673,7 @@ export type ListAdAccountTikTokIdentitiesErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `temporarily_unavailable`.
+     * Error codes: `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -113203,7 +113203,7 @@ export type ValidateAdAccountBoostErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `temporarily_unavailable`.
+     * Error codes: `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -113441,7 +113441,7 @@ export type ValidateAdAccountMessagingAdErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `temporarily_unavailable`.
+     * Error codes: `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -114160,7 +114160,7 @@ export type ListBusinessesErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `platform_api_error`.
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -114190,7 +114190,7 @@ export type ListBusinessesErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `temporarily_unavailable`.
+     * Error codes: `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -115445,7 +115445,7 @@ export type CreateAdAccountCampaignErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `temporarily_unavailable`.
+     * Error codes: `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -115560,7 +115560,7 @@ export type ValidateAdAccountCampaignErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `temporarily_unavailable`.
+     * Error codes: `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -118298,7 +118298,7 @@ export type QueryMetaAdsErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `temporarily_unavailable`.
+     * Error codes: `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -118422,7 +118422,7 @@ export type QueryGoogleAdsErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `temporarily_unavailable`.
+     * Error codes: `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -118578,7 +118578,7 @@ export type QueryTikTokAdsErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `temporarily_unavailable`.
+     * Error codes: `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -129096,7 +129096,7 @@ export type UpdateAdErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `temporarily_unavailable`.
+     * Error codes: `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -129492,7 +129492,7 @@ export type ValidateAdUpdateErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `temporarily_unavailable`.
+     * Error codes: `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -161171,7 +161171,7 @@ export type ListPostCommentsErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `oauth_apps_unavailable`, `temporarily_unavailable`.
+     * Error codes: `oauth_apps_unavailable`, `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -161451,7 +161451,7 @@ export type CreateCommentReplyErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `oauth_apps_unavailable`, `temporarily_unavailable`.
+     * Error codes: `oauth_apps_unavailable`, `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -161695,7 +161695,7 @@ export type DeleteCommentErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `oauth_apps_unavailable`, `temporarily_unavailable`.
+     * Error codes: `oauth_apps_unavailable`, `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -161844,7 +161844,7 @@ export type UpdateCommentErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `oauth_apps_unavailable`, `temporarily_unavailable`.
+     * Error codes: `oauth_apps_unavailable`, `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
