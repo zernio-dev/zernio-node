@@ -83857,7 +83857,7 @@ export type ListAdAccountsData = {
         /**
          * facebook and instagram both list Meta ad accounts.
          */
-        platform?: 'facebook' | 'instagram' | 'google' | 'tiktok' | 'linkedin' | 'pinterest' | 'twitter' | 'openai' | 'reddit' | 'microsoft' | 'amazon' | 'tradedesk' | 'applovin' | 'snapchat' | 'taboola' | 'apple';
+        platform?: 'facebook' | 'instagram' | 'google' | 'tiktok' | 'linkedin' | 'pinterest' | 'twitter' | 'openai' | 'reddit' | 'microsoft' | 'amazon' | 'tradedesk' | 'applovin' | 'snapchat' | 'taboola' | 'apple' | 'mintegral';
         /**
          * Comma-separated platform ad account ids, such as act_123, up to 100.
          */
@@ -84191,7 +84191,7 @@ export type ListAdAccountAdsData = {
         /**
          * On Meta ad accounts: facebook or instagram.
          */
-        platform?: 'facebook' | 'instagram' | 'google' | 'tiktok' | 'linkedin' | 'pinterest' | 'twitter' | 'openai' | 'reddit' | 'microsoft' | 'amazon' | 'tradedesk' | 'applovin' | 'snapchat' | 'taboola' | 'apple';
+        platform?: 'facebook' | 'instagram' | 'google' | 'tiktok' | 'linkedin' | 'pinterest' | 'twitter' | 'openai' | 'reddit' | 'microsoft' | 'amazon' | 'tradedesk' | 'applovin' | 'snapchat' | 'taboola' | 'apple' | 'mintegral';
         /**
          * The platform campaign id.
          */
@@ -84621,7 +84621,7 @@ export type ListAdAccountAdSetsData = {
         /**
          * On Meta ad accounts: facebook or instagram.
          */
-        platform?: 'facebook' | 'instagram' | 'google' | 'tiktok' | 'linkedin' | 'pinterest' | 'twitter' | 'openai' | 'reddit' | 'microsoft' | 'amazon' | 'tradedesk' | 'applovin' | 'snapchat' | 'taboola' | 'apple';
+        platform?: 'facebook' | 'instagram' | 'google' | 'tiktok' | 'linkedin' | 'pinterest' | 'twitter' | 'openai' | 'reddit' | 'microsoft' | 'amazon' | 'tradedesk' | 'applovin' | 'snapchat' | 'taboola' | 'apple' | 'mintegral';
         /**
          * The platform campaign id.
          */
@@ -115069,7 +115069,7 @@ export type ListAdAccountCampaignsData = {
         /**
          * On Meta ad accounts: facebook or instagram.
          */
-        platform?: 'facebook' | 'instagram' | 'google' | 'tiktok' | 'linkedin' | 'pinterest' | 'twitter' | 'openai' | 'reddit' | 'microsoft' | 'amazon' | 'tradedesk' | 'applovin' | 'snapchat' | 'taboola' | 'apple';
+        platform?: 'facebook' | 'instagram' | 'google' | 'tiktok' | 'linkedin' | 'pinterest' | 'twitter' | 'openai' | 'reddit' | 'microsoft' | 'amazon' | 'tradedesk' | 'applovin' | 'snapchat' | 'taboola' | 'apple' | 'mintegral';
         /**
          * Comma-separated platform campaign ids, up to 100.
          */
@@ -117247,7 +117247,7 @@ export type GetAdAccountMetricsData = {
         /**
          * With granularity=day: only ads on this platform count in daily. Meta ads are facebook.
          */
-        platform?: 'facebook' | 'instagram' | 'google' | 'tiktok' | 'linkedin' | 'pinterest' | 'twitter' | 'openai' | 'reddit' | 'microsoft' | 'amazon' | 'tradedesk' | 'applovin' | 'snapchat' | 'taboola' | 'apple';
+        platform?: 'facebook' | 'instagram' | 'google' | 'tiktok' | 'linkedin' | 'pinterest' | 'twitter' | 'openai' | 'reddit' | 'microsoft' | 'amazon' | 'tradedesk' | 'applovin' | 'snapchat' | 'taboola' | 'apple' | 'mintegral';
         /**
          * With granularity=day: adAccount splits each day of daily per ad account, instead of one row per day and currency.
          */
