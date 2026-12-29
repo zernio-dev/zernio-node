@@ -8174,6 +8174,10 @@ export type AdAccountAdRequest = {
      */
     leadGenFormId?: string;
     /**
+     * Meta only: 1 to 9 more public image URLs for the same ad, beside imageUrl (a Meta multi-media ad, sent as `media_sourcing_spec`). Meta chooses which image each person sees, and every image shares the ad's text, link, button and Instant Form. Each URL must be different. Needs imageUrl. Not with video, carouselCards, dynamicCreative, placementAssets, translations, bodies, headlines, descriptions, existingCreativeId or a catalog ad. With creatives, send it in each entry, up to 50 across them.
+     */
+    additionalImageUrls?: Array<string>;
+    /**
      * Several ads in one request, one per entry, sharing the ad set, budget and targeting. On Meta the text, media and link go in each entry instead of the top level. On TikTok each entry is a carousel ad.
      */
     creatives?: Array<{
@@ -8208,6 +8212,10 @@ export type AdAccountAdRequest = {
         } | {
             musicId: string;
         };
+        /**
+         * Meta only: 1 to 9 more public image URLs for the same ad, beside imageUrl (a Meta multi-media ad, sent as `media_sourcing_spec`). Meta chooses which image each person sees, and every image shares the ad's text, link, button and Instant Form. Each URL must be different. Needs imageUrl. Not with video, carouselCards, dynamicCreative, placementAssets, translations, bodies, headlines, descriptions, existingCreativeId or a catalog ad. With creatives, send it in each entry, up to 50 across them.
+         */
+        additionalImageUrls?: Array<string>;
     }>;
     /**
      * Reddit only: the id of the ad account's payment method (funding instrument) the new campaign bills to. Omitted: the ad account's only usable payment method; with none or several, the campaign is created without one, and a campaign create answers the warning `reddit_payment_method_missing` or `reddit_payment_method_ambiguous`. An id that is not a usable payment method of the ad account is refused with invalid_field_value: a campaign create answers 422, while an ad or boost create, which runs as a job, fails the job with that error. If Reddit cannot list the payment methods, the id is sent as given.
@@ -84590,7 +84598,7 @@ export type CreateAdAccountAdErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `mutually_exclusive_fields`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -112643,7 +112651,7 @@ export type ValidateAdAccountAdErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `mutually_exclusive_fields`, `platform_api_error`, `unknown_field`.
      */
     400: _Error;
     /**
