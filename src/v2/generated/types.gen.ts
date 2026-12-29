@@ -12328,7 +12328,7 @@ export type OpenedManagedAdAccount = {
          * The ads connection ID once open. Pass it as connectionId to GET /v2/ad-accounts to find the Zernio ad account ID. Null until open.
          */
         accountId: string | null;
-        platform: 'metaads' | 'googleads' | 'microsoftads' | 'linkedinads' | 'pinterestads' | 'snapchatads';
+        platform: 'metaads' | 'googleads' | 'microsoftads' | 'linkedinads' | 'pinterestads' | 'snapchatads' | 'tiktokads';
         /**
          * The network ID, such as act_123 on Meta. The ad account list returns this as platformAdAccountId. Null until the network confirms the account.
          */
@@ -12416,7 +12416,7 @@ export type OpenedManagedAdAccount = {
          * The ads connection ID once open. Pass it as connectionId to GET /v2/ad-accounts to find the Zernio ad account ID. Null until open.
          */
         accountId: string | null;
-        platform: 'metaads' | 'googleads' | 'microsoftads' | 'linkedinads' | 'pinterestads' | 'snapchatads';
+        platform: 'metaads' | 'googleads' | 'microsoftads' | 'linkedinads' | 'pinterestads' | 'snapchatads' | 'tiktokads';
         /**
          * The network ID, such as act_123 on Meta. The ad account list returns this as platformAdAccountId. Null until the network confirms the account.
          */
@@ -12494,7 +12494,7 @@ export type ManagedAdAccountResource = {
      */
     accountId: string | null;
     profileId: string | null;
-    platform: 'metaads' | 'googleads' | 'microsoftads' | 'linkedinads' | 'pinterestads' | 'snapchatads';
+    platform: 'metaads' | 'googleads' | 'microsoftads' | 'linkedinads' | 'pinterestads' | 'snapchatads' | 'tiktokads';
     name: string;
     /**
      * Account billing currency (USD, EUR, or GBP).
@@ -12661,7 +12661,7 @@ export type ManagedAdsOnboarding = {
              * The ads connection ID once open. Pass it as connectionId to GET /v2/ad-accounts to find the Zernio ad account ID. Null until open.
              */
             accountId: string | null;
-            platform: 'metaads' | 'googleads' | 'microsoftads' | 'linkedinads' | 'pinterestads' | 'snapchatads';
+            platform: 'metaads' | 'googleads' | 'microsoftads' | 'linkedinads' | 'pinterestads' | 'snapchatads' | 'tiktokads';
             /**
              * The network ID, such as act_123 on Meta. The ad account list returns this as platformAdAccountId. Null until the network confirms the account.
              */
@@ -12749,7 +12749,7 @@ export type ManagedAdsOnboarding = {
              * The ads connection ID once open. Pass it as connectionId to GET /v2/ad-accounts to find the Zernio ad account ID. Null until open.
              */
             accountId: string | null;
-            platform: 'metaads' | 'googleads' | 'microsoftads' | 'linkedinads' | 'pinterestads' | 'snapchatads';
+            platform: 'metaads' | 'googleads' | 'microsoftads' | 'linkedinads' | 'pinterestads' | 'snapchatads' | 'tiktokads';
             /**
              * The network ID, such as act_123 on Meta. The ad account list returns this as platformAdAccountId. Null until the network confirms the account.
              */
@@ -12894,7 +12894,7 @@ export type ManagedAdBudget = {
          */
         accountId: string | null;
         profileId: string | null;
-        platform: 'metaads' | 'googleads' | 'microsoftads' | 'linkedinads' | 'pinterestads' | 'snapchatads';
+        platform: 'metaads' | 'googleads' | 'microsoftads' | 'linkedinads' | 'pinterestads' | 'snapchatads' | 'tiktokads';
         name: string;
         /**
          * Account billing currency (USD, EUR, or GBP).
@@ -14310,7 +14310,7 @@ export type ManagedAdAccount = {
      * The ads connection of the account (the connectionId of other ad account operations), not its adAccountId. Null until the account is open.
      */
     accountId: string | null;
-    platform: 'metaads' | 'googleads' | 'microsoftads' | 'linkedinads' | 'pinterestads' | 'snapchatads';
+    platform: 'metaads' | 'googleads' | 'microsoftads' | 'linkedinads' | 'pinterestads' | 'snapchatads' | 'tiktokads';
     /**
      * The ad account id on the network. Null until it is created.
      */
@@ -83006,9 +83006,9 @@ export type ListManagedAdAccountsResponse = ListManagedAdAccountsResponses[keyof
 export type OpenManagedAdAccountData = {
     body: {
         /**
-         * The network the account opens on. microsoftads, linkedinads, pinterestads and snapchatads only where Zernio offers them: 404 elsewhere.
+         * The network the account opens on. microsoftads, linkedinads, pinterestads, snapchatads and tiktokads only where Zernio offers them: 404 elsewhere.
          */
-        platform: 'metaads' | 'googleads' | 'microsoftads' | 'linkedinads' | 'pinterestads' | 'snapchatads';
+        platform: 'metaads' | 'googleads' | 'microsoftads' | 'linkedinads' | 'pinterestads' | 'snapchatads' | 'tiktokads';
         /**
          * Optional: the profile the account opens in. Defaults to the business's linked profile, or creates one for the enrollment when missing.
          */
@@ -83216,7 +83216,7 @@ export type CreateManagedAdsOnboardingData = {
         /**
          * The ad network to open the managed account on. Answers 404 unless that network is offered for the workspace. `linkedinads` needs exactly one LinkedIn company page connected on the profile.
          */
-        platform: 'metaads' | 'googleads' | 'microsoftads' | 'linkedinads' | 'pinterestads' | 'snapchatads';
+        platform: 'metaads' | 'googleads' | 'microsoftads' | 'linkedinads' | 'pinterestads' | 'snapchatads' | 'tiktokads';
         /**
          * IANA time zone of the ad account, e.g. America/New_York or Europe/Madrid.
          */
