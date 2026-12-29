@@ -149788,7 +149788,7 @@ export type PurchasePhoneNumberErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_suspended`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -150536,7 +150536,7 @@ export type CreatePhoneNumberPortInErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_suspended`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -151406,7 +151406,7 @@ export type CreateSipTrunkErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `feature_not_available`, `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `account_suspended`, `feature_not_available`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -152583,7 +152583,7 @@ export type ReusePhoneNumberSmsRegistrationErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_suspended`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -153432,7 +153432,7 @@ export type CreateBrandedCallingIdentityErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `feature_not_available`, `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `account_suspended`, `feature_not_available`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -154237,7 +154237,7 @@ export type AddBrandedCallingIdentityNumbersErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `account_suspended`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -155169,7 +155169,7 @@ export type SubmitPhoneNumberKycErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_suspended`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -155586,7 +155586,7 @@ export type UpdatePhoneNumberErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `feature_not_available`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_suspended`, `feature_not_available`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -155882,7 +155882,7 @@ export type EnablePhoneNumberSmsErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `feature_not_available`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_suspended`, `feature_not_available`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -156300,7 +156300,7 @@ export type EnablePhoneNumberVoiceErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `feature_not_available`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_suspended`, `feature_not_available`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -156641,7 +156641,7 @@ export type CreateRcsAgentErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `profile_over_limit`.
+     * Error codes: `account_suspended`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `profile_over_limit`.
      */
     403: _Error;
     /**
@@ -157783,7 +157783,7 @@ export type CreateSmsSenderIdErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `feature_not_available`, `insufficient_permissions`, `platform_api_error`, `sender_id_creation_paused`, `sender_id_limit_reached`.
+     * Error codes: `account_suspended`, `feature_not_available`, `insufficient_permissions`, `platform_api_error`, `sender_id_creation_paused`, `sender_id_limit_reached`.
      */
     403: _Error;
     /**
@@ -158297,7 +158297,7 @@ export type CreateSmsRegistrationErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `feature_not_available`, `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `account_suspended`, `feature_not_available`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -159333,7 +159333,7 @@ export type OrderImessageSenderErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `imessage_sender_limit`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `profile_over_limit`.
+     * Error codes: `account_suspended`, `imessage_sender_limit`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `profile_over_limit`.
      */
     403: _Error;
     /**
@@ -175491,7 +175491,7 @@ export type CreateCallErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `feature_not_available`, `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `account_suspended`, `feature_not_available`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -175870,7 +175870,7 @@ export type DialFromBrowserSessionErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `feature_not_available`, `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `account_suspended`, `feature_not_available`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -176300,7 +176300,7 @@ export type CreateWhatsAppCallErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `account_suspended`, `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -176770,7 +176770,7 @@ export type TransferCallErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `account_suspended`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
