@@ -10482,6 +10482,7 @@ export type AdStatusChangedWebhook = {
             id: string;
             externalId: string | null;
         };
+        account?: WebhookEventAccount;
         object: AdStatusChange | {
             id: string;
             type: 'ad_status_change';
@@ -10502,6 +10503,16 @@ export type AdStatusChangedWebhook = {
      * Only on a sample sent by `POST /webhooks/{webhookId}/tests`, whose data is made up.
      */
     test?: true;
+};
+
+/**
+ * The connected account the event is about, as it was when the event happened, even when dataTruncated is true. Absent whenever data.profile is absent, and when the platform gave the account no username. displayName is null on comment and mention events.
+ */
+export type WebhookEventAccount = {
+    id: string;
+    platform: string;
+    username: string;
+    displayName: string | null;
 };
 
 export type AdStatusChange = {
@@ -29849,6 +29860,7 @@ export type CommentUpdatedWebhook = {
             id: string;
             externalId: string | null;
         };
+        account?: WebhookEventAccount;
         object: Comment | {
             id: string;
             type: 'comment';
@@ -29900,6 +29912,7 @@ export type CommentDeletedWebhook = {
             id: string;
             externalId: string | null;
         };
+        account?: WebhookEventAccount;
         object: DeletedComment | {
             id: string;
             type: 'comment';
@@ -29988,6 +30001,7 @@ export type CommentReceivedWebhook = {
             id: string;
             externalId: string | null;
         };
+        account?: WebhookEventAccount;
         object: Comment | {
             id: string;
             type: 'comment';
@@ -30161,6 +30175,7 @@ export type MentionReceivedWebhook = {
             id: string;
             externalId: string | null;
         };
+        account?: WebhookEventAccount;
         object: StoredMention | {
             id: string;
             type: 'mention';
@@ -33199,6 +33214,7 @@ export type MessageReceivedWebhook = {
          */
         zernioMessageId: string;
         conversation: MessageEventConversation;
+        sender: MessageEventSender;
         attribution: MessageSendAttribution;
         workflowTap?: WorkflowButtonTap;
         /**
@@ -33212,6 +33228,7 @@ export type MessageReceivedWebhook = {
             id: string;
             externalId: string | null;
         };
+        account?: WebhookEventAccount;
         object: Message | {
             id: string;
             type: 'message';
@@ -33244,6 +33261,52 @@ export type MessageEventConversation = {
      * The Zernio contact of the participant, as `GET /contacts/{contactId}` reads it. null when no contact matches.
      */
     contactId: string | null;
+};
+
+/**
+ * Who sent the message, as the platform described them when it arrived. The optional fields are absent when the platform did not send them.
+ */
+export type MessageEventSender = {
+    id: string;
+    name: string | null;
+    username?: string;
+    /**
+     * The profile picture URL the platform sent, which can expire.
+     */
+    picture?: string;
+    /**
+     * WhatsApp, SMS and RCS: the sender's phone number.
+     */
+    phoneNumber?: string;
+    /**
+     * WhatsApp only: the sender's business-scoped user id, when Meta sends one.
+     */
+    businessScopedUserId?: string;
+    /**
+     * WhatsApp only: the parent business-scoped user id, when Meta sends one.
+     */
+    parentBusinessScopedUserId?: string;
+    /**
+     * WhatsApp only: the sender's WhatsApp username, when they have one.
+     */
+    whatsappUsername?: string;
+    instagramProfile?: MessageSenderInstagramProfile;
+};
+
+/**
+ * Instagram only, and only when Instagram says whether either side follows the other.
+ */
+export type MessageSenderInstagramProfile = {
+    /**
+     * Whether the sender follows your account.
+     */
+    isFollower: boolean | null;
+    /**
+     * Whether your account follows the sender.
+     */
+    isFollowing: boolean | null;
+    followerCount: number | null;
+    isVerified: boolean | null;
 };
 
 /**
@@ -33383,6 +33446,7 @@ export type MessageSentWebhook = {
          */
         zernioMessageId: string;
         conversation: MessageEventConversation;
+        sender: MessageEventSender;
         attribution: MessageSendAttribution;
         /**
          * The sent content that is not text: the reply it quotes, a location, contact cards, interactive buttons or a WhatsApp template. On WhatsApp, `source` says where the send came from: `whatsapp_business_app` (the WhatsApp Business app on a coexistence number), `meta_business_agent` (Meta Business Agent) or `cloud_api` (Zernio). Other platforms carry no `source`.
@@ -33403,6 +33467,7 @@ export type MessageSentWebhook = {
             id: string;
             externalId: string | null;
         };
+        account?: WebhookEventAccount;
         object: Message | {
             id: string;
             type: 'message';
@@ -33453,6 +33518,7 @@ export type MessageDeliveredWebhook = {
             id: string;
             externalId: string | null;
         };
+        account?: WebhookEventAccount;
         object: Message | {
             id: string;
             type: 'message';
@@ -33503,6 +33569,7 @@ export type MessageReadWebhook = {
             id: string;
             externalId: string | null;
         };
+        account?: WebhookEventAccount;
         object: Message | {
             id: string;
             type: 'message';
@@ -33554,6 +33621,7 @@ export type MessagePlayedWebhook = {
             id: string;
             externalId: string | null;
         };
+        account?: WebhookEventAccount;
         object: Message | {
             id: string;
             type: 'message';
@@ -33597,6 +33665,7 @@ export type MessageHeldWebhook = {
             id: string;
             externalId: string | null;
         };
+        account?: WebhookEventAccount;
         object: Message | {
             id: string;
             type: 'message';
@@ -33647,6 +33716,7 @@ export type MessageFailedWebhook = {
             id: string;
             externalId: string | null;
         };
+        account?: WebhookEventAccount;
         object: Message | {
             id: string;
             type: 'message';
@@ -33689,6 +33759,7 @@ export type MessageEditedWebhook = {
             id: string;
             externalId: string | null;
         };
+        account?: WebhookEventAccount;
         object: Message | {
             id: string;
             type: 'message';
@@ -33731,6 +33802,7 @@ export type MessageDeletedWebhook = {
             id: string;
             externalId: string | null;
         };
+        account?: WebhookEventAccount;
         object: Message | {
             id: string;
             type: 'message';
