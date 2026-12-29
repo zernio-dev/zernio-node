@@ -67744,9 +67744,14 @@ export type SendInboxMessageError = ({
      * - DIRECT_SEND_NOT_ELIGIBLE and DIRECT_SEND_BLOCKED: the WhatsApp Business Account needs Meta to grant or restore Direct Send access.
      * - DIRECT_SEND_LIMITED: temporary; Meta lifts it on its own.
      * - platform_api_error: the platform itself rejected the send (see platformError).
+     * - invalid_field_value: a field of the request is not valid (see param), such as a TikTok image whose attachmentUrl cannot be downloaded. Nothing was sent.
      *
      */
-    code?: 'PLATFORM_LIMITATION' | 'MISSING_PARTICIPANT' | 'INVALID_TEMPLATE_HEADER' | 'DIRECT_SEND_NOT_ELIGIBLE' | 'DIRECT_SEND_LIMITED' | 'DIRECT_SEND_BLOCKED' | 'platform_api_error';
+    code?: 'invalid_field_value' | 'PLATFORM_LIMITATION' | 'MISSING_PARTICIPANT' | 'INVALID_TEMPLATE_HEADER' | 'DIRECT_SEND_NOT_ELIGIBLE' | 'DIRECT_SEND_LIMITED' | 'DIRECT_SEND_BLOCKED' | 'platform_api_error';
+    /**
+     * The request field at fault, when one is (e.g. attachmentUrl).
+     */
+    param?: string;
     /**
      * Present alongside code platform_api_error. The platform that rejected the send (e.g. instagram, facebook, whatsapp, tiktok).
      */
