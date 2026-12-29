@@ -89268,6 +89268,10 @@ export type DuplicateAdCampaignData = {
         startTime?: string;
         /**
          * Reschedule the copied hierarchy's end, read like `startTime`; a date-only end runs to 23:59:59 local. Defaults to the source's end.
+         *
+         * On LinkedIn each copied campaign keeps the end date of its original. If the original has none, or it is before the copy starts, the copy gets the group's end date, or none if the group has none.
+         *
+         * If the group's end date is before the start too, send `endTime`, otherwise the copy is refused.
          */
         endTime?: string;
         /**
