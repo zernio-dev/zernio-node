@@ -76624,7 +76624,7 @@ export type PurchasePhoneNumberData = {
         /**
          * One exact number to buy, in E.164, taken from GET /v1/phone-numbers/available.
          *
-         * Hard constraint: when it is no longer available (bought by someone else, or WhatsApp's buy-time check rejects it), the purchase fails with 409 code PHONE_NUMBER_UNAVAILABLE instead of assigning another number. Search again and pick another.
+         * If the number is gone, the purchase fails with 409 PHONE_NUMBER_UNAVAILABLE. On instant usage-based orders, the same code applies if you requested WhatsApp now or later and WhatsApp refuses your pick before activation. Nothing was bought. Pick another number.
          *
          * Only for countries and types that activate instantly: a regulated one (202 kyc_required) returns 400 when phoneNumber is set.
          *
@@ -76645,7 +76645,7 @@ export type PurchasePhoneNumberData = {
         /**
          * Declare WhatsApp intent on a STANDALONE purchase (connectWhatsapp:false). The number still activates and bills immediately.
          *
-         * If WhatsApp's buy-time check rejects the assigned number, it is automatically swapped for a WhatsApp-eligible one during the purchase, instead of being delivered with WhatsApp unavailable.
+         * If WhatsApp refuses an auto-assigned number, we try another. On instant usage-based orders with an exact phoneNumber, refusal before activation returns 409 PHONE_NUMBER_UNAVAILABLE.
          *
          * Ignored on the WhatsApp provisioning path (connectWhatsapp omitted or true), which always delivers a WhatsApp-verified number.
          *
@@ -77217,7 +77217,7 @@ export type PurchaseWhatsAppPhoneNumberData = {
          */
         country?: string;
         /**
-         * One exact number to buy, in E.164, taken from GET /v1/phone-numbers/available. Fails with 409 code PHONE_NUMBER_UNAVAILABLE when it is no longer available.
+         * One exact number to buy, in E.164, taken from GET /v1/phone-numbers/available. Fails with 409 code PHONE_NUMBER_UNAVAILABLE when it is no longer available or when WhatsApp refuses your pick before activation on an instant usage-based WhatsApp order.
          *
          */
         phoneNumber?: string;

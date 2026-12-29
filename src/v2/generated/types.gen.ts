@@ -149518,7 +149518,7 @@ export type PurchasePhoneNumberData = {
          */
         areaCode?: string;
         /**
-         * A number from GET /v2/phone-numbers/search, in E.164; answers 409 when it is gone.
+         * An E.164 number from GET /v2/phone-numbers/search. Returns 409 phone_number_unavailable if it is gone or if WhatsApp refuses your pick before activation on an instant usage-based order for WhatsApp now or later. Nothing was bought. Pick another number.
          */
         phoneNumber?: string;
         /**
@@ -149526,7 +149526,7 @@ export type PurchasePhoneNumberData = {
          */
         connectWhatsApp?: boolean;
         /**
-         * With connectWhatsApp false: you will connect WhatsApp later, so a number WhatsApp refuses is swapped at purchase.
+         * With connectWhatsApp false, check WhatsApp eligibility for later use. We retry auto-assigned numbers if WhatsApp refuses them.
          */
         whatsAppLater?: boolean;
         /**
