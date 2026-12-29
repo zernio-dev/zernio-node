@@ -8674,7 +8674,7 @@ export type GoogleAdsConversionValueRuleInput = {
 
 export type AdAccountCreativeTestRequest = {
     /**
-     * The existing Meta ad set the test ads join. The test runs on its targeting and optimization.
+     * The existing Meta ad set of the test. Ads made from creatives join it, and every ad in adIds must already be in it. The test runs on its targeting and optimization.
      */
     adSetId: string;
     /**
@@ -8682,9 +8682,9 @@ export type AdAccountCreativeTestRequest = {
      */
     name: string;
     /**
-     * Two to five creatives, each the same shape as a creatives[] item of an ad create. Each becomes one ad in the ad set and one cell of the test.
+     * Two to five creatives, each the same shape as a creatives[] item of an ad create. Each becomes one ad in the ad set and one cell of the test. Send creatives or adIds, not both.
      */
-    creatives: Array<{
+    creatives?: Array<{
         name?: string | null;
         creativeFeatures?: {
             [key: string]: 'OPT_IN' | 'OPT_OUT';
@@ -8705,6 +8705,10 @@ export type AdAccountCreativeTestRequest = {
             thumbnailUrl?: '' | string;
         };
     }>;
+    /**
+     * Two to five ads the ad set already has, as Meta ad ids (platformAdId), one cell each. Send creatives or adIds, not both. The ads keep their status, and a failed test never deletes them.
+     */
+    adIds?: Array<string>;
     /**
      * Send daily or lifetimePercentage, not both.
      */
@@ -8728,7 +8732,7 @@ export type AdAccountCreativeTestRequest = {
      */
     endTime: string;
     /**
-     * The status of the new ads. Default PAUSED, as an ad create.
+     * The status of the new ads. Default PAUSED, as an ad create. Not with adIds.
      */
     status?: 'ACTIVE' | 'PAUSED';
 };
@@ -15569,7 +15573,7 @@ export type CreativeTestJob = {
          */
         testId: string;
         /**
-         * The Meta ad ids created, in the order of creatives.
+         * The Meta ad ids tested, in the order of creatives or adIds.
          */
         adIds: Array<string>;
         cells: Array<{
@@ -44604,7 +44608,7 @@ export type FinishedCreativeTestJob = {
          */
         testId: string;
         /**
-         * The Meta ad ids created, in the order of creatives.
+         * The Meta ad ids tested, in the order of creatives or adIds.
          */
         adIds: Array<string>;
         cells: Array<{
