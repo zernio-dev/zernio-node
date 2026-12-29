@@ -74340,6 +74340,10 @@ export type GetBrandedCallingIdentityError = (ErrorResponse | {
 export type UpdateBrandedCallingIdentityData = {
     body: {
         /**
+         * Send only `true`, with no other fields, to resubmit an expired identity without edits.
+         */
+        resubmit?: boolean;
+        /**
          * Shown on the callee's screen. No emoji.
          */
         displayName?: string;

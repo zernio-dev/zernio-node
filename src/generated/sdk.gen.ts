@@ -12857,10 +12857,14 @@ export const getBrandedCallingIdentity = <ThrowOnError extends boolean = false>(
 
 /**
  * Edit or resubmit a caller identity
- * Allowed while the identity is `requested`, `changes_requested` or `rejected`.
+ * Edit the identity while it is `requested`, `changes_requested` or `rejected`.
  * Answering a change request (send `reviewAnswers` keyed by point id, and any
  * edited fields) puts it back in review. On a carrier rejection the edits are
  * applied at the carrier and the identity is resubmitted straight away.
+ *
+ * If the identity is `expired`, send only `{"resubmit": true}`. The carrier
+ * reviews the same identity and eligible attached numbers again. The identity
+ * returns to `in_review`. You cannot edit it during resubmission.
  *
  */
 export const updateBrandedCallingIdentity = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<UpdateBrandedCallingIdentityData, ThrowOnError>) => {

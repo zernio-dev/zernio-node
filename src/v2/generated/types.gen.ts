@@ -153500,6 +153500,10 @@ export type UpdateBrandedCallingIdentityData = {
                 timezone: string;
             };
         };
+        /**
+         * Send only `true`, with no other fields, to resubmit an expired identity without edits.
+         */
+        resubmit?: boolean;
         reviewAnswers?: {
             [key: string]: {
                 text?: string;
