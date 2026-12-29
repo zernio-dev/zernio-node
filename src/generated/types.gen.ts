@@ -66223,6 +66223,7 @@ export type CreateInboxConversationData = {
          * - X: the numeric user ID.
          * - WhatsApp and SMS: the recipient phone number in international format (digits, country code included).
          * - Slack: the workspace member id (e.g. U01ABCDEF).
+         * - Google Chat: the person's email address, or their Google Chat user (users/123).
          * - iMessage: a phone number in international format with the leading +, or an iMessage email.
          *
          */
@@ -67582,6 +67583,7 @@ export type SendInboxMessageData = {
          * - WhatsApp: the wamid.
          * - Telegram: the Telegram message ID (message.platformMessageId on webhooks, and `id` on each entry of the list-messages endpoint).
          * - Slack: threads the reply (thread_ts) instead of quoting.
+         * - Google Chat: answers in the thread of that message instead of quoting.
          * - Facebook Messenger: the mid of the message to quote (message.platformMessageId), sent as Meta's reply_to. It can be a message the Page or the person sent.
          * - Instagram: no send-side quote replies. The message is sent without a quote and the successful response includes a warnings entry with code ignored_field and param replyTo.
          * - Other platforms without send-side reply support ignore this field.

@@ -9895,7 +9895,7 @@ export const listInboxConversations = <ThrowOnError extends boolean = false>(opt
  * Create conversation
  * Start a direct message conversation with a user. If a conversation with that recipient already exists, the message is added to the existing thread.
  *
- * Supported platforms: X, Bluesky, Reddit, WhatsApp, SMS, Slack, iMessage, and email (Google, Microsoft and IMAP accounts). Other platforms return PLATFORM_NOT_SUPPORTED.
+ * Supported platforms: X, Bluesky, Reddit, WhatsApp, SMS, Slack, Google Chat, iMessage, and email (Google, Microsoft and IMAP accounts). Other platforms return PLATFORM_NOT_SUPPORTED.
  *
  * ### Email (Google, Microsoft, IMAP)
  *
