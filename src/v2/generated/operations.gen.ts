@@ -1282,6 +1282,7 @@ export const operations = {
   updateBillingDetails: { method: 'PATCH', path: '/billing/details', idempotencyRequired: true },
   getBillingInvoiceReceipt: { method: 'GET', path: '/billing/invoices/{invoiceId}/receipt' },
   createFeedback: { method: 'POST', path: '/feedback' },
+  getFeedback: { method: 'GET', path: '/feedback/{feedbackId}' },
   listConnectedApps: { method: 'GET', path: '/connected-apps' },
   deleteConnectedApp: { method: 'DELETE', path: '/connected-apps/{clientId}' },
   listSupportRuns: { method: 'GET', path: '/support/runs', cursor: 'query' },

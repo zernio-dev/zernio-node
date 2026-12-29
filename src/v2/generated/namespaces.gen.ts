@@ -1689,6 +1689,7 @@ export function createNamespaces(transport: Transport<OperationId>) {
     },
     feedback: {
       createFeedback: (options: OperationInput<T.CreateFeedbackData>) => transport.send<T.CreateFeedbackResponse>('createFeedback', options),
+      getFeedback: (options: OperationInput<T.GetFeedbackData>) => transport.send<T.GetFeedbackResponse>('getFeedback', options),
     },
     connectedApps: {
       listConnectedApps: (options?: OperationInput<T.ListConnectedAppsData>) => transport.send<T.ListConnectedAppsResponse>('listConnectedApps', options),

@@ -13295,6 +13295,14 @@ export type AdCreateJob = {
         ads: Array<{
             adId: string;
             platformAdId: string | null;
+            /**
+             * The ad's name as Zernio stored it. Absent on a job that finished before this field existed.
+             */
+            name?: string | null;
+            /**
+             * The campaign's status on the network, such as `PAUSED`, as Zernio had it when the ad was created. Reading the job again does not refresh it. Null when the create did not read it, which is always so on LinkedIn, Mintegral and Pinterest, even when the campaign has a status. Absent on a job that finished before this field existed.
+             */
+            platformCampaignStatus?: string | null;
         }>;
         /**
          * The campaign's Zernio id, which /v2/campaigns/{campaignId} takes (campaign copies take platformCampaignId). Null when Zernio has no stored campaign for it, or could not read it back after the create.
@@ -15635,6 +15643,14 @@ export type AdBoostJob = {
         ads: Array<{
             adId: string;
             platformAdId: string | null;
+            /**
+             * The ad's name as Zernio stored it. Absent on a job that finished before this field existed.
+             */
+            name?: string | null;
+            /**
+             * The campaign's status on the network, such as `PAUSED`, as Zernio had it when the ad was created. Reading the job again does not refresh it. Null when the create did not read it, which is always so on LinkedIn, Mintegral and Pinterest, even when the campaign has a status. Absent on a job that finished before this field existed.
+             */
+            platformCampaignStatus?: string | null;
         }>;
         /**
          * The campaign's Zernio id, which /v2/campaigns/{campaignId} takes (campaign copies take platformCampaignId). Null when Zernio has no stored campaign for it, or could not read it back after the create.
@@ -15694,6 +15710,14 @@ export type AdMessagingJob = {
         ads: Array<{
             adId: string;
             platformAdId: string | null;
+            /**
+             * The ad's name as Zernio stored it. Absent on a job that finished before this field existed.
+             */
+            name?: string | null;
+            /**
+             * The campaign's status on the network, such as `PAUSED`, as Zernio had it when the ad was created. Reading the job again does not refresh it. Null when the create did not read it, which is always so on LinkedIn, Mintegral and Pinterest, even when the campaign has a status. Absent on a job that finished before this field existed.
+             */
+            platformCampaignStatus?: string | null;
         }>;
         /**
          * The campaign's Zernio id, which /v2/campaigns/{campaignId} takes (campaign copies take platformCampaignId). Null when Zernio has no stored campaign for it, or could not read it back after the create.
@@ -40011,6 +40035,11 @@ export type Feedback = {
     duplicate: boolean;
 };
 
+export type FeedbackStatus = {
+    id: string;
+    status: 'received' | 'planned' | 'in_progress' | 'completed' | 'declined';
+};
+
 export type ConnectedApp = {
     id: string;
     name: string;
@@ -43589,6 +43618,14 @@ export type FinishedAdCreateJob = {
         ads: Array<{
             adId: string;
             platformAdId: string | null;
+            /**
+             * The ad's name as Zernio stored it. Absent on a job that finished before this field existed.
+             */
+            name?: string | null;
+            /**
+             * The campaign's status on the network, such as `PAUSED`, as Zernio had it when the ad was created. Reading the job again does not refresh it. Null when the create did not read it, which is always so on LinkedIn, Mintegral and Pinterest, even when the campaign has a status. Absent on a job that finished before this field existed.
+             */
+            platformCampaignStatus?: string | null;
         }>;
         /**
          * The campaign's Zernio id, which /v2/campaigns/{campaignId} takes (campaign copies take platformCampaignId). Null when Zernio has no stored campaign for it, or could not read it back after the create.
@@ -43655,6 +43692,14 @@ export type FinishedAdBoostJob = {
         ads: Array<{
             adId: string;
             platformAdId: string | null;
+            /**
+             * The ad's name as Zernio stored it. Absent on a job that finished before this field existed.
+             */
+            name?: string | null;
+            /**
+             * The campaign's status on the network, such as `PAUSED`, as Zernio had it when the ad was created. Reading the job again does not refresh it. Null when the create did not read it, which is always so on LinkedIn, Mintegral and Pinterest, even when the campaign has a status. Absent on a job that finished before this field existed.
+             */
+            platformCampaignStatus?: string | null;
         }>;
         /**
          * The campaign's Zernio id, which /v2/campaigns/{campaignId} takes (campaign copies take platformCampaignId). Null when Zernio has no stored campaign for it, or could not read it back after the create.
@@ -43721,6 +43766,14 @@ export type FinishedAdMessagingJob = {
         ads: Array<{
             adId: string;
             platformAdId: string | null;
+            /**
+             * The ad's name as Zernio stored it. Absent on a job that finished before this field existed.
+             */
+            name?: string | null;
+            /**
+             * The campaign's status on the network, such as `PAUSED`, as Zernio had it when the ad was created. Reading the job again does not refresh it. Null when the create did not read it, which is always so on LinkedIn, Mintegral and Pinterest, even when the campaign has a status. Absent on a job that finished before this field existed.
+             */
+            platformCampaignStatus?: string | null;
         }>;
         /**
          * The campaign's Zernio id, which /v2/campaigns/{campaignId} takes (campaign copies take platformCampaignId). Null when Zernio has no stored campaign for it, or could not read it back after the create.
@@ -196054,6 +196107,85 @@ export type CreateFeedbackResponses = {
 };
 
 export type CreateFeedbackResponse = CreateFeedbackResponses[keyof CreateFeedbackResponses];
+
+export type GetFeedbackData = {
+    body?: never;
+    path: {
+        feedbackId: string;
+    };
+    query?: never;
+    url: '/feedback/{feedbackId}';
+};
+
+export type GetFeedbackErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `platform_api_error`, `resource_not_found`.
+     */
+    404: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type GetFeedbackError = GetFeedbackErrors[keyof GetFeedbackErrors];
+
+export type GetFeedbackResponses = {
+    /**
+     * Success
+     */
+    200: FeedbackStatus;
+};
+
+export type GetFeedbackResponse = GetFeedbackResponses[keyof GetFeedbackResponses];
 
 export type ListConnectedAppsData = {
     body?: never;
