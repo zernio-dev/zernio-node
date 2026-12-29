@@ -13285,6 +13285,10 @@ export type AdCreateJob = {
             status: 'pending' | 'approved' | 'rejected' | 'paused';
             reason: string | null;
         };
+        /**
+         * Notes on ads that were created, present only when there is one, in plain words. Some start with a code, such as `activation_failed:` (Meta refused to switch part of the new campaign on, and the note names what stays paused) and `tiktok_daily_budget_is_weekly_average:` (Zernio created the TikTok campaign as Smart+, where TikTok can spend up to 125% of the daily budget on one day).
+         */
+        warnings?: Array<string>;
     } | null;
     errors: Array<{
         code: string;
@@ -15608,6 +15612,10 @@ export type AdBoostJob = {
             status: 'pending' | 'approved' | 'rejected' | 'paused';
             reason: string | null;
         };
+        /**
+         * Notes on ads that were created, present only when there is one, in plain words. Some start with a code, such as `activation_failed:` (Meta refused to switch part of the new campaign on, and the note names what stays paused) and `tiktok_daily_budget_is_weekly_average:` (Zernio created the TikTok campaign as Smart+, where TikTok can spend up to 125% of the daily budget on one day).
+         */
+        warnings?: Array<string>;
     } | null;
     errors: Array<{
         code: string;
@@ -15663,6 +15671,10 @@ export type AdMessagingJob = {
             status: 'pending' | 'approved' | 'rejected' | 'paused';
             reason: string | null;
         };
+        /**
+         * Notes on ads that were created, present only when there is one, in plain words. Some start with a code, such as `activation_failed:` (Meta refused to switch part of the new campaign on, and the note names what stays paused) and `tiktok_daily_budget_is_weekly_average:` (Zernio created the TikTok campaign as Smart+, where TikTok can spend up to 125% of the daily budget on one day).
+         */
+        warnings?: Array<string>;
     } | null;
     errors: Array<{
         code: string;
@@ -18906,7 +18918,7 @@ export type CreatedAdAccountCampaign = {
      */
     status: string;
     /**
-     * Non-blocking notes on the create, each starting with its code. Reddit: `reddit_payment_method_missing` (the ad account has no usable payment method) and `reddit_payment_method_ambiguous` (it has several and no fundingInstrumentId was sent): the campaign is created without a payment method, and Reddit reviews it only once one is assigned in Reddit Ads Manager.
+     * Non-blocking notes on the create, each starting with its code. Reddit: `reddit_payment_method_missing` (the ad account has no usable payment method) and `reddit_payment_method_ambiguous` (it has several and no fundingInstrumentId was sent): the campaign is created without a payment method, and Reddit reviews it only once one is assigned in Reddit Ads Manager. TikTok: `tiktok_daily_budget_is_weekly_average` (Zernio created it as Smart+, where TikTok can spend up to 125% of the daily budget on one day).
      */
     warnings?: Array<string>;
 };
@@ -43461,6 +43473,10 @@ export type FinishedAdCreateJob = {
             status: 'pending' | 'approved' | 'rejected' | 'paused';
             reason: string | null;
         };
+        /**
+         * Notes on ads that were created, present only when there is one, in plain words. Some start with a code, such as `activation_failed:` (Meta refused to switch part of the new campaign on, and the note names what stays paused) and `tiktok_daily_budget_is_weekly_average:` (Zernio created the TikTok campaign as Smart+, where TikTok can spend up to 125% of the daily budget on one day).
+         */
+        warnings?: Array<string>;
     } | null;
     errors: Array<{
         code: string;
@@ -43523,6 +43539,10 @@ export type FinishedAdBoostJob = {
             status: 'pending' | 'approved' | 'rejected' | 'paused';
             reason: string | null;
         };
+        /**
+         * Notes on ads that were created, present only when there is one, in plain words. Some start with a code, such as `activation_failed:` (Meta refused to switch part of the new campaign on, and the note names what stays paused) and `tiktok_daily_budget_is_weekly_average:` (Zernio created the TikTok campaign as Smart+, where TikTok can spend up to 125% of the daily budget on one day).
+         */
+        warnings?: Array<string>;
     } | null;
     errors: Array<{
         code: string;
@@ -43585,6 +43605,10 @@ export type FinishedAdMessagingJob = {
             status: 'pending' | 'approved' | 'rejected' | 'paused';
             reason: string | null;
         };
+        /**
+         * Notes on ads that were created, present only when there is one, in plain words. Some start with a code, such as `activation_failed:` (Meta refused to switch part of the new campaign on, and the note names what stays paused) and `tiktok_daily_budget_is_weekly_average:` (Zernio created the TikTok campaign as Smart+, where TikTok can spend up to 125% of the daily budget on one day).
+         */
+        warnings?: Array<string>;
     } | null;
     errors: Array<{
         code: string;

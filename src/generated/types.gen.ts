@@ -100593,6 +100593,7 @@ export type BoostPostResponse = ({
      * - **With instagramVideoFallback:** one line saying how the Instagram video was boosted.
      * - **`activation_failed:` (Meta):** Meta refused the final switch to ACTIVE of the campaign, ad set or ad this boost created. Nothing was deleted and `message` says not everything is ACTIVE.
      * - **`activation_failed:` content:** names what was kept PAUSED and what was switched ACTIVE, and quotes Meta's error and the status calls that switch the PAUSED ones on later.
+     * - **`tiktok_daily_budget_is_weekly_average:`** (TikTok): Zernio created the request as Smart+, where TikTok can spend up to 125% of the daily budget on one day.
      * - **`replayed_paused:`:** a retry without Idempotency-Key inside the 10-minute dedup window found the stored ad PAUSED although it asks for ACTIVE. Carries the same status calls.
      * - **`Ignored fields`:** names the request fields this endpoint does not accept, listed in `ignoredFields`.
      *
@@ -102451,9 +102452,10 @@ export type CreateStandaloneAdResponse = ({
     recoveredWrites?: MetaRecoveredWrites;
     managedReview?: ManagedAdReview;
     /**
-     * Meta and Google Search, present only when needed. The create itself succeeded.
+     * Meta, Google Search and TikTok, present only when needed. The create itself succeeded.
      *
      * - Google Search: a `business_name_not_attached:`, `business_logo_not_attached:` or `business_identity_not_attached:` entry names the `businessName` or `images.logo` left off the new campaign and quotes the reason (Google's refusal, a logo that fails the checks, a name over 25 characters, or a create joining an existing campaign).
+     * - `tiktok_daily_budget_is_weekly_average:` (TikTok): Zernio created the request as Smart+, where TikTok can spend up to 125% of the daily budget on one day.
      *
      * An `activation_failed:` entry means Meta refused the final switch to ACTIVE. The entry names what was kept PAUSED (the ad, plus its ad set or campaign when Meta refused those) and what was switched ACTIVE, and quotes Meta's error and the status calls that switch the PAUSED ones on later.
      *
