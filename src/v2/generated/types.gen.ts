@@ -207160,7 +207160,7 @@ export type ListTrackingDestinationsErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -214490,13 +214490,17 @@ export type UnshareTrackingTagResponse = UnshareTrackingTagResponses[keyof Unsha
 export type InstallTrackingTagData = {
     body: {
         /**
-         * The Zernio ad account the tag belongs to.
+         * The Zernio ad account the tag belongs to. Required for every tag except a Whop pixel, which takes accountId.
          */
-        adAccountId: string;
+        adAccountId?: string;
         /**
          * The ads connection to act through. Live reads and writes need it when several connections on the key's profiles reach the ad account (without it, 409 ambiguous_account lists them in accepted), and on a Meta ad account the Facebook or Instagram account id v1 took in accountId works there. That id picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
+        /**
+         * Whop only, in place of adAccountId: the connected Whop account (platform whopads) whose pixel this is. Its tagId is the platformUserId of that account (biz_...).
+         */
+        accountId?: string;
         /**
          * The account id of a connected Shopify store or WordPress, Wix or Webflow site.
          */
@@ -214744,15 +214748,19 @@ export type RemoveTrackingTagInstallData = {
          */
         storeAccountId: string;
     };
-    query: {
+    query?: {
         /**
-         * A Zernio ad account (GET /v2/ad-accounts) on Meta, Google Ads, TikTok, LinkedIn, X, Pinterest or OpenAI. Other platforms answer 422.
+         * The Zernio ad account the tag belongs to. Required for every tag except a Whop pixel, which takes accountId.
          */
-        adAccountId: string;
+        adAccountId?: string;
         /**
          * The ads connection to act through. Live reads and writes need it when several connections on the key's profiles reach the ad account (without it, 409 ambiguous_account lists them in accepted), and on a Meta ad account the Facebook or Instagram account id v1 took in accountId works there. That id picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
+        /**
+         * Whop only, in place of adAccountId: the connected Whop account (platform whopads) whose pixel this is. Its tagId is the platformUserId of that account (biz_...).
+         */
+        accountId?: string;
     };
     url: '/tracking/tags/{tagId}/installs/{storeAccountId}';
 };
@@ -214981,15 +214989,19 @@ export type GetTrackingTagInstallData = {
          */
         storeAccountId: string;
     };
-    query: {
+    query?: {
         /**
-         * A Zernio ad account (GET /v2/ad-accounts) on Meta, Google Ads, TikTok, LinkedIn, X, Pinterest or OpenAI. Other platforms answer 422.
+         * The Zernio ad account the tag belongs to. Required for every tag except a Whop pixel, which takes accountId.
          */
-        adAccountId: string;
+        adAccountId?: string;
         /**
          * The ads connection to act through. Live reads and writes need it when several connections on the key's profiles reach the ad account (without it, 409 ambiguous_account lists them in accepted), and on a Meta ad account the Facebook or Instagram account id v1 took in accountId works there. That id picks the Meta ads connection on that account's profile, preferring the one linked to that account; several others there answer 409 ambiguous_account. On a profile without a Meta Ads connection, a Facebook account that read the ad account in GET /v2/accounts/{accountId}/ad-accounts acts itself.
          */
         connectionId?: string;
+        /**
+         * Whop only, in place of adAccountId: the connected Whop account (platform whopads) whose pixel this is. Its tagId is the platformUserId of that account (biz_...).
+         */
+        accountId?: string;
     };
     url: '/tracking/tags/{tagId}/installs/{storeAccountId}';
 };
