@@ -38149,11 +38149,11 @@ export type ApiChangelogEntry = {
      */
     platforms: Array<string>;
     /**
-     * The outcome in a few words. Null on entries written before titles existed.
+     * The outcome in a few words. Null on any entry published without one, recent entries included: read message when it is null.
      */
     title: string | null;
     /**
-     * One or two plain sentences under the title. Null when title is null.
+     * One or two plain sentences under the title. Null on any entry published without one, normally together with title.
      */
     summary: string | null;
     /**

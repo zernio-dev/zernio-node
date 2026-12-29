@@ -4734,11 +4734,11 @@ export type ApiChangelogEntry = {
      */
     platforms: Array<(string)>;
     /**
-     * The change in a few words, for example `Delete inbox conversations`. Null on older entries.
+     * The change in a few words, for example `Delete inbox conversations`. Null on any entry published without one, recent entries included: read `message` when it is null.
      */
     title: (string) | null;
     /**
-     * One or two plain sentences on what changed and why it matters. Null when `title` is.
+     * One or two plain sentences on what changed and why it matters. Null on any entry published without one, normally together with `title`.
      */
     summary: (string) | null;
     /**
