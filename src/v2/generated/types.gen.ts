@@ -7400,6 +7400,8 @@ export type AdAccountAdRequest = {
     budgetAmount?: number;
     /**
      * Whether budgetAmount is spent per day (daily) or over the ad's whole run (lifetime). Defaults to daily; campaignType pmax and demand_gen need daily sent. Google, Microsoft and Apple Ads take daily only, and Amazon takes lifetime only for Sponsored Brands.
+     *
+     * On LinkedIn, a lifetime budget is spread until the end date, except for text, spotlight, follower, jobs and conversation ads.
      */
     budgetType?: 'daily' | 'lifetime';
     /**
@@ -13353,7 +13355,11 @@ export type AdSetListItem = {
     budget: {
         amount?: number;
         type?: 'daily' | 'lifetime';
-        [key: string]: unknown | number | ('daily' | 'lifetime') | undefined;
+        /**
+         * LinkedIn only, on the budget of a synced ad set (a LinkedIn Campaign) or its ads: the Campaign's pacingStrategy. LIFETIME spreads the budget over the ad set's whole run. The list is open.
+         */
+        pacing?: string;
+        [key: string]: unknown | number | ('daily' | 'lifetime') | string | undefined;
     } | null;
     schedule: {
         startDate?: string;
@@ -19532,7 +19538,11 @@ export type Campaign = {
     budget: {
         amount?: number;
         type?: 'daily' | 'lifetime';
-        [key: string]: unknown | number | ('daily' | 'lifetime') | undefined;
+        /**
+         * LinkedIn only, on the budget of a synced ad set (a LinkedIn Campaign) or its ads: the Campaign's pacingStrategy. LIFETIME spreads the budget over the ad set's whole run. The list is open.
+         */
+        pacing?: string;
+        [key: string]: unknown | number | ('daily' | 'lifetime') | string | undefined;
     } | null;
     budgetScheduleEnabled: boolean;
     schedule: {
@@ -19580,7 +19590,11 @@ export type CampaignLiveStatus = {
     budget: {
         amount?: number;
         type?: 'daily' | 'lifetime';
-        [key: string]: unknown | number | ('daily' | 'lifetime') | undefined;
+        /**
+         * LinkedIn only, on the budget of a synced ad set (a LinkedIn Campaign) or its ads: the Campaign's pacingStrategy. LIFETIME spreads the budget over the ad set's whole run. The list is open.
+         */
+        pacing?: string;
+        [key: string]: unknown | number | ('daily' | 'lifetime') | string | undefined;
     } | null;
     /**
      * TikTok, Amazon Ads, Apple Ads and AppLovin: the settings as the platform names them, read now. Null on every other network and when configReadAt is null.
@@ -20492,7 +20506,11 @@ export type AdSet = {
     budget: {
         amount?: number;
         type?: 'daily' | 'lifetime';
-        [key: string]: unknown | number | ('daily' | 'lifetime') | undefined;
+        /**
+         * LinkedIn only, on the budget of a synced ad set (a LinkedIn Campaign) or its ads: the Campaign's pacingStrategy. LIFETIME spreads the budget over the ad set's whole run. The list is open.
+         */
+        pacing?: string;
+        [key: string]: unknown | number | ('daily' | 'lifetime') | string | undefined;
     } | null;
     schedule: {
         startDate?: string;
@@ -20567,7 +20585,11 @@ export type ChangedAdSet = {
     budget: {
         amount?: number;
         type?: 'daily' | 'lifetime';
-        [key: string]: unknown | number | ('daily' | 'lifetime') | undefined;
+        /**
+         * LinkedIn only, on the budget of a synced ad set (a LinkedIn Campaign) or its ads: the Campaign's pacingStrategy. LIFETIME spreads the budget over the ad set's whole run. The list is open.
+         */
+        pacing?: string;
+        [key: string]: unknown | number | ('daily' | 'lifetime') | string | undefined;
     } | null;
     schedule: {
         startDate?: string;
@@ -20649,7 +20671,11 @@ export type AdSetLiveStatus = {
     budget: {
         amount?: number;
         type?: 'daily' | 'lifetime';
-        [key: string]: unknown | number | ('daily' | 'lifetime') | undefined;
+        /**
+         * LinkedIn only, on the budget of a synced ad set (a LinkedIn Campaign) or its ads: the Campaign's pacingStrategy. LIFETIME spreads the budget over the ad set's whole run. The list is open.
+         */
+        pacing?: string;
+        [key: string]: unknown | number | ('daily' | 'lifetime') | string | undefined;
     } | null;
     /**
      * TikTok, Amazon Ads, Apple Ads and AppLovin: the settings as the platform names them, read now. Null on every other network and when configReadAt is null.
@@ -21069,7 +21095,11 @@ export type AdLiveStatus = {
     budget: {
         amount?: number;
         type?: 'daily' | 'lifetime';
-        [key: string]: unknown | number | ('daily' | 'lifetime') | undefined;
+        /**
+         * LinkedIn only, on the budget of a synced ad set (a LinkedIn Campaign) or its ads: the Campaign's pacingStrategy. LIFETIME spreads the budget over the ad set's whole run. The list is open.
+         */
+        pacing?: string;
+        [key: string]: unknown | number | ('daily' | 'lifetime') | string | undefined;
     } | null;
     /**
      * As the platform stores it, in the ad account currency; Google Ads adds amountMicros and the shared budget.
@@ -21077,7 +21107,11 @@ export type AdLiveStatus = {
     adSetBudget: {
         amount?: number;
         type?: 'daily' | 'lifetime';
-        [key: string]: unknown | number | ('daily' | 'lifetime') | undefined;
+        /**
+         * LinkedIn only, on the budget of a synced ad set (a LinkedIn Campaign) or its ads: the Campaign's pacingStrategy. LIFETIME spreads the budget over the ad set's whole run. The list is open.
+         */
+        pacing?: string;
+        [key: string]: unknown | number | ('daily' | 'lifetime') | string | undefined;
     } | null;
     /**
      * As the platform stores it, in the ad account currency; Google Ads adds amountMicros and the shared budget.
@@ -21085,7 +21119,11 @@ export type AdLiveStatus = {
     campaignBudget: {
         amount?: number;
         type?: 'daily' | 'lifetime';
-        [key: string]: unknown | number | ('daily' | 'lifetime') | undefined;
+        /**
+         * LinkedIn only, on the budget of a synced ad set (a LinkedIn Campaign) or its ads: the Campaign's pacingStrategy. LIFETIME spreads the budget over the ad set's whole run. The list is open.
+         */
+        pacing?: string;
+        [key: string]: unknown | number | ('daily' | 'lifetime') | string | undefined;
     } | null;
     budgetLevel: string | null;
     /**

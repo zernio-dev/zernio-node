@@ -662,7 +662,7 @@ export type AdFields = {
          */
         lifetime?: number;
         /**
-         * LinkedIn only. The campaign's `pacingStrategy`: how fast LinkedIn may spend the budget. Typically LINEAR or ACCELERATED; the list is open.
+         * LinkedIn only. The campaign's `pacingStrategy`: how LinkedIn spreads the budget. `LIFETIME` optimizes delivery over the campaign's whole run. Absent when LinkedIn reports none; the list is open.
          */
         pacing?: string;
     } | null;
@@ -3519,7 +3519,7 @@ export type AdTreeAdSet = {
          */
         lifetime?: number;
         /**
-         * LinkedIn only. The campaign's `pacingStrategy`: how fast LinkedIn may spend the budget. Typically LINEAR or ACCELERATED; the list is open.
+         * LinkedIn only. The campaign's `pacingStrategy`: how LinkedIn spreads the budget. `LIFETIME` optimizes delivery over the campaign's whole run. Absent when LinkedIn reports none; the list is open.
          */
         pacing?: string;
     } | null;
@@ -89756,7 +89756,7 @@ export type ListAdSetsResponse = ({
              */
             lifetime?: number;
             /**
-             * LinkedIn only. The campaign's `pacingStrategy`: how fast LinkedIn may spend the budget. Typically LINEAR or ACCELERATED; the list is open.
+             * LinkedIn only. The campaign's `pacingStrategy`: how LinkedIn spreads the budget. `LIFETIME` optimizes delivery over the campaign's whole run. Absent when LinkedIn reports none; the list is open.
              */
             pacing?: string;
         } | null;
