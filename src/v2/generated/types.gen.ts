@@ -44662,6 +44662,10 @@ export type TiktokPostLeg = {
     publishedAt: string | null;
     platformPostId: string | null;
     platformPostUrl: string | null;
+    /**
+     * TikTok accounts on the Business app: true on a published leg when TikTok accepted the post but Zernio stopped checking before TikTok returned a public post id, so the post may not be public. platformPostId is then the publish id. Goes away if the id arrives later. Absent otherwise, also for drafts and posts only the creator or friends can see.
+     */
+    publicPostUnconfirmed?: boolean;
     customContent: string | null;
     customMedia: Array<PostMediaItem>;
     error: {
@@ -44755,6 +44759,10 @@ export type InstagramPostLeg = {
     publishedAt: string | null;
     platformPostId: string | null;
     platformPostUrl: string | null;
+    /**
+     * TikTok accounts on the Business app: true on a published leg when TikTok accepted the post but Zernio stopped checking before TikTok returned a public post id, so the post may not be public. platformPostId is then the publish id. Goes away if the id arrives later. Absent otherwise, also for drafts and posts only the creator or friends can see.
+     */
+    publicPostUnconfirmed?: boolean;
     customContent: string | null;
     customMedia: Array<PostMediaItem>;
     error: {
@@ -45004,6 +45012,10 @@ export type FacebookPostLeg = {
     publishedAt: string | null;
     platformPostId: string | null;
     platformPostUrl: string | null;
+    /**
+     * TikTok accounts on the Business app: true on a published leg when TikTok accepted the post but Zernio stopped checking before TikTok returned a public post id, so the post may not be public. platformPostId is then the publish id. Goes away if the id arrives later. Absent otherwise, also for drafts and posts only the creator or friends can see.
+     */
+    publicPostUnconfirmed?: boolean;
     customContent: string | null;
     customMedia: Array<PostMediaItem>;
     error: {
@@ -45174,6 +45186,10 @@ export type YoutubePostLeg = {
     publishedAt: string | null;
     platformPostId: string | null;
     platformPostUrl: string | null;
+    /**
+     * TikTok accounts on the Business app: true on a published leg when TikTok accepted the post but Zernio stopped checking before TikTok returned a public post id, so the post may not be public. platformPostId is then the publish id. Goes away if the id arrives later. Absent otherwise, also for drafts and posts only the creator or friends can see.
+     */
+    publicPostUnconfirmed?: boolean;
     customContent: string | null;
     customMedia: Array<PostMediaItem>;
     error: {
@@ -45344,6 +45360,10 @@ export type LinkedinPostLeg = {
     publishedAt: string | null;
     platformPostId: string | null;
     platformPostUrl: string | null;
+    /**
+     * TikTok accounts on the Business app: true on a published leg when TikTok accepted the post but Zernio stopped checking before TikTok returned a public post id, so the post may not be public. platformPostId is then the publish id. Goes away if the id arrives later. Absent otherwise, also for drafts and posts only the creator or friends can see.
+     */
+    publicPostUnconfirmed?: boolean;
     customContent: string | null;
     customMedia: Array<PostMediaItem>;
     error: {
@@ -45437,6 +45457,10 @@ export type TwitterPostLeg = {
     publishedAt: string | null;
     platformPostId: string | null;
     platformPostUrl: string | null;
+    /**
+     * TikTok accounts on the Business app: true on a published leg when TikTok accepted the post but Zernio stopped checking before TikTok returned a public post id, so the post may not be public. platformPostId is then the publish id. Goes away if the id arrives later. Absent otherwise, also for drafts and posts only the creator or friends can see.
+     */
+    publicPostUnconfirmed?: boolean;
     customContent: string | null;
     customMedia: Array<PostMediaItem>;
     error: {
@@ -45530,6 +45554,10 @@ export type ThreadsPostLeg = {
     publishedAt: string | null;
     platformPostId: string | null;
     platformPostUrl: string | null;
+    /**
+     * TikTok accounts on the Business app: true on a published leg when TikTok accepted the post but Zernio stopped checking before TikTok returned a public post id, so the post may not be public. platformPostId is then the publish id. Goes away if the id arrives later. Absent otherwise, also for drafts and posts only the creator or friends can see.
+     */
+    publicPostUnconfirmed?: boolean;
     customContent: string | null;
     customMedia: Array<PostMediaItem>;
     error: {
@@ -45623,6 +45651,10 @@ export type PinterestPostLeg = {
     publishedAt: string | null;
     platformPostId: string | null;
     platformPostUrl: string | null;
+    /**
+     * TikTok accounts on the Business app: true on a published leg when TikTok accepted the post but Zernio stopped checking before TikTok returned a public post id, so the post may not be public. platformPostId is then the publish id. Goes away if the id arrives later. Absent otherwise, also for drafts and posts only the creator or friends can see.
+     */
+    publicPostUnconfirmed?: boolean;
     customContent: string | null;
     customMedia: Array<PostMediaItem>;
     error: {
@@ -45716,6 +45748,10 @@ export type RedditPostLeg = {
     publishedAt: string | null;
     platformPostId: string | null;
     platformPostUrl: string | null;
+    /**
+     * TikTok accounts on the Business app: true on a published leg when TikTok accepted the post but Zernio stopped checking before TikTok returned a public post id, so the post may not be public. platformPostId is then the publish id. Goes away if the id arrives later. Absent otherwise, also for drafts and posts only the creator or friends can see.
+     */
+    publicPostUnconfirmed?: boolean;
     customContent: string | null;
     customMedia: Array<PostMediaItem>;
     error: {
@@ -45809,6 +45845,10 @@ export type BlueskyPostLeg = {
     publishedAt: string | null;
     platformPostId: string | null;
     platformPostUrl: string | null;
+    /**
+     * TikTok accounts on the Business app: true on a published leg when TikTok accepted the post but Zernio stopped checking before TikTok returned a public post id, so the post may not be public. platformPostId is then the publish id. Goes away if the id arrives later. Absent otherwise, also for drafts and posts only the creator or friends can see.
+     */
+    publicPostUnconfirmed?: boolean;
     customContent: string | null;
     customMedia: Array<PostMediaItem>;
     error: {
@@ -45902,6 +45942,10 @@ export type GooglebusinessPostLeg = {
     publishedAt: string | null;
     platformPostId: string | null;
     platformPostUrl: string | null;
+    /**
+     * TikTok accounts on the Business app: true on a published leg when TikTok accepted the post but Zernio stopped checking before TikTok returned a public post id, so the post may not be public. platformPostId is then the publish id. Goes away if the id arrives later. Absent otherwise, also for drafts and posts only the creator or friends can see.
+     */
+    publicPostUnconfirmed?: boolean;
     customContent: string | null;
     customMedia: Array<PostMediaItem>;
     error: {
@@ -45995,6 +46039,10 @@ export type TelegramPostLeg = {
     publishedAt: string | null;
     platformPostId: string | null;
     platformPostUrl: string | null;
+    /**
+     * TikTok accounts on the Business app: true on a published leg when TikTok accepted the post but Zernio stopped checking before TikTok returned a public post id, so the post may not be public. platformPostId is then the publish id. Goes away if the id arrives later. Absent otherwise, also for drafts and posts only the creator or friends can see.
+     */
+    publicPostUnconfirmed?: boolean;
     customContent: string | null;
     customMedia: Array<PostMediaItem>;
     error: {
@@ -46088,6 +46136,10 @@ export type SnapchatPostLeg = {
     publishedAt: string | null;
     platformPostId: string | null;
     platformPostUrl: string | null;
+    /**
+     * TikTok accounts on the Business app: true on a published leg when TikTok accepted the post but Zernio stopped checking before TikTok returned a public post id, so the post may not be public. platformPostId is then the publish id. Goes away if the id arrives later. Absent otherwise, also for drafts and posts only the creator or friends can see.
+     */
+    publicPostUnconfirmed?: boolean;
     customContent: string | null;
     customMedia: Array<PostMediaItem>;
     error: {
@@ -46181,6 +46233,10 @@ export type WhatsappPostLeg = {
     publishedAt: string | null;
     platformPostId: string | null;
     platformPostUrl: string | null;
+    /**
+     * TikTok accounts on the Business app: true on a published leg when TikTok accepted the post but Zernio stopped checking before TikTok returned a public post id, so the post may not be public. platformPostId is then the publish id. Goes away if the id arrives later. Absent otherwise, also for drafts and posts only the creator or friends can see.
+     */
+    publicPostUnconfirmed?: boolean;
     customContent: string | null;
     customMedia: Array<PostMediaItem>;
     error: {
@@ -46274,6 +46330,10 @@ export type DiscordPostLeg = {
     publishedAt: string | null;
     platformPostId: string | null;
     platformPostUrl: string | null;
+    /**
+     * TikTok accounts on the Business app: true on a published leg when TikTok accepted the post but Zernio stopped checking before TikTok returned a public post id, so the post may not be public. platformPostId is then the publish id. Goes away if the id arrives later. Absent otherwise, also for drafts and posts only the creator or friends can see.
+     */
+    publicPostUnconfirmed?: boolean;
     customContent: string | null;
     customMedia: Array<PostMediaItem>;
     error: {
@@ -46367,6 +46427,10 @@ export type SlackPostLeg = {
     publishedAt: string | null;
     platformPostId: string | null;
     platformPostUrl: string | null;
+    /**
+     * TikTok accounts on the Business app: true on a published leg when TikTok accepted the post but Zernio stopped checking before TikTok returned a public post id, so the post may not be public. platformPostId is then the publish id. Goes away if the id arrives later. Absent otherwise, also for drafts and posts only the creator or friends can see.
+     */
+    publicPostUnconfirmed?: boolean;
     customContent: string | null;
     customMedia: Array<PostMediaItem>;
     error: {
