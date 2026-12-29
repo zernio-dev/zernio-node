@@ -12978,6 +12978,10 @@ export type ManagedAdBudget = {
          * Zernio is switching the account back on (switching_on) or off (switching_off). Set until the network confirms, a minute at most; read the budget again until it is null.
          */
         transition: ('switching_on' | 'switching_off') | null;
+        /**
+         * Only where ads run as your own social account: pending until you approve it (`GET /v2/ads/managed-ad-accounts/{id}/page` has the step left), then approved. While you change to another social account it is pending again, and ads keep running as the old one until the new one is approved. Absent elsewhere and before the account opens.
+         */
+        accountApproval?: 'pending' | 'approved';
         state: 'requested' | 'open' | 'failed' | 'paused' | 'suspended' | 'settling' | 'closed';
         waitingFor: ('enrollment' | 'capacity' | 'provisioning' | 'funding' | 'ach_hold' | 'platform') | null;
         /**
@@ -13996,7 +14000,7 @@ export type ManagedAdsCapabilities = {
 export type ManagedAdAccountPage = {
     pageConnection: {
         /**
-         * Pending until the Page grants access. See linkedinApproval for LinkedIn or nextAction for Meta.
+         * Pending until the Page grants access. See linkedinApproval for LinkedIn, identityApproval where ads run as the customer's own social account, or nextAction for Meta.
          */
         status: 'none' | 'pending' | 'approved' | 'failed';
         pageId: string | null;
@@ -14042,6 +14046,15 @@ export type ManagedAdAccountPage = {
             url: string;
             memberName: string;
             instructions: string;
+        };
+        /**
+         * On a network whose ads run as the customer's own social account: what the customer does before they can. connect_account: connect that account to the profile. approve_account: approve handle by opening url in that network's app; show url as a QR code, and as a link on a phone. Whoever opens it approves their own account, so show it only to your customer. Every read answers a new url. wait: nothing to do, read it again in a moment. url is null for connect_account and wait.
+         */
+        identityApproval?: {
+            type: 'connect_account' | 'approve_account' | 'wait';
+            handle: string | null;
+            instructions: string;
+            url: string | null;
         };
     };
     /**
@@ -71022,7 +71035,7 @@ export type UpdateAdIdentityErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `temporarily_unavailable`.
+     * Error codes: `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
