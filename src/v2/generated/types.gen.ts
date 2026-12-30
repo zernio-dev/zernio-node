@@ -11507,13 +11507,20 @@ export type ManagedAdsPagePendingWebhook = {
         /**
          * Machine-readable reason code for this event so white-label platforms can render their own copy.
          */
-        reasonCode: 'page_facebook_permission_required' | 'page_portfolio_required' | 'page_business_settings_approval_required' | 'page_linkedin_approval_required';
+        reasonCode: 'page_facebook_permission_required' | 'page_portfolio_required' | 'page_business_settings_approval_required' | 'page_linkedin_approval_required' | 'page_account_approval_required';
         /**
          * Page access for a Meta or LinkedIn ad account by Zernio.
          */
         page: {
             status: 'pending' | 'approved' | 'failed';
+            /**
+             * The Page id. Where ads run as the customer's own social account there is no Page id: it holds the username of that account, as handle does. A username can change, so do not store it as a stable id.
+             */
             pageId: string;
+            /**
+             * Set only when ads run as the customer's own social account instead of a Page: the username of that account on the ad network.
+             */
+            handle?: string;
             instagramAccountId: string | null;
             waitingFor: ('facebook_permission' | 'business_settings_approval' | 'page_portfolio') | null;
             nextAction: ({
@@ -11582,7 +11589,14 @@ export type ManagedAdsPageApprovedWebhook = {
          */
         page: {
             status: 'pending' | 'approved' | 'failed';
+            /**
+             * The Page id. Where ads run as the customer's own social account there is no Page id: it holds the username of that account, as handle does. A username can change, so do not store it as a stable id.
+             */
             pageId: string;
+            /**
+             * Set only when ads run as the customer's own social account instead of a Page: the username of that account on the ad network.
+             */
+            handle?: string;
             instagramAccountId: string | null;
             waitingFor: ('facebook_permission' | 'business_settings_approval' | 'page_portfolio') | null;
             nextAction: ({
@@ -11651,7 +11665,14 @@ export type ManagedAdsPageFailedWebhook = {
          */
         page: {
             status: 'pending' | 'approved' | 'failed';
+            /**
+             * The Page id. Where ads run as the customer's own social account there is no Page id: it holds the username of that account, as handle does. A username can change, so do not store it as a stable id.
+             */
             pageId: string;
+            /**
+             * Set only when ads run as the customer's own social account instead of a Page: the username of that account on the ad network.
+             */
+            handle?: string;
             instagramAccountId: string | null;
             waitingFor: ('facebook_permission' | 'business_settings_approval' | 'page_portfolio') | null;
             nextAction: ({
