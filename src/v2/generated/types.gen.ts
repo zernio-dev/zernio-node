@@ -83653,7 +83653,7 @@ export type ListManagedAdAccountsResponse = ListManagedAdAccountsResponses[keyof
 export type OpenManagedAdAccountData = {
     body: {
         /**
-         * The network the account opens on. microsoftads, linkedinads, pinterestads, snapchatads and tiktokads only where Zernio offers them: 404 elsewhere. tiktokads needs exactly one TikTok account connected on the profile, else 400.
+         * The network the account opens on. microsoftads, linkedinads, pinterestads, snapchatads and tiktokads only where Zernio offers them: 404 elsewhere. tiktokads needs exactly one TikTok account connected on the profile, else 400. pinterestads needs the business to have agreed to its Pinterest profile in the dashboard, else 409.
          */
         platform: 'metaads' | 'googleads' | 'microsoftads' | 'linkedinads' | 'pinterestads' | 'snapchatads' | 'tiktokads';
         /**
@@ -83861,7 +83861,7 @@ export type CreateManagedAdsOnboardingData = {
          */
         replaceOnSuspension?: boolean;
         /**
-         * The ad network to open the managed account on. Answers 404 unless that network is offered for the workspace. `linkedinads` needs exactly one LinkedIn company page connected on the profile, and `tiktokads` exactly one TikTok account.
+         * The ad network to open the managed account on. Answers 404 unless that network is offered for the workspace. `linkedinads` needs exactly one LinkedIn company page connected on the profile, and `tiktokads` exactly one TikTok account. `pinterestads` needs the business to have agreed to its Pinterest profile in the dashboard, else 409.
          */
         platform: 'metaads' | 'googleads' | 'microsoftads' | 'linkedinads' | 'pinterestads' | 'snapchatads' | 'tiktokads';
         /**
