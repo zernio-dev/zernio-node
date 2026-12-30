@@ -12584,6 +12584,10 @@ export type ManagedAdAccountResource = {
     canKeep: boolean;
     canPause: boolean;
     canResume: boolean;
+    /**
+     * Only where ads run as your own social account: pending until you approve it (`GET /v2/ads/managed-ad-accounts/{id}/page` has the step left), then approved. While you change to another social account it is pending again, and ads keep running as the old one until the new one is approved. Absent elsewhere and before the account opens.
+     */
+    accountApproval?: 'pending' | 'approved';
 };
 
 export type ManagedAdsOnboarding = {
