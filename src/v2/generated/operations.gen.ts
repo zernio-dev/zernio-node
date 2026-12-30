@@ -964,6 +964,8 @@ export const operations = {
   deleteComment: { method: 'DELETE', path: '/comments/{commentId}' },
   likePost: { method: 'POST', path: '/accounts/{accountId}/posts/{postId}/like' },
   unlikePost: { method: 'DELETE', path: '/accounts/{accountId}/posts/{postId}/like' },
+  reportComment: { method: 'POST', path: '/comments/{commentId}/reports', idempotencyRequired: true },
+  reportPost: { method: 'POST', path: '/accounts/{accountId}/posts/{postId}/reports', idempotencyRequired: true },
   listMentions: { method: 'GET', path: '/mentions', cursor: 'query' },
   syncMentions: { method: 'POST', path: '/mentions/syncs', idempotencyRequired: true, job: true },
   createMentionReply: { method: 'POST', path: '/mentions/{mentionId}/replies', idempotencyRequired: true },

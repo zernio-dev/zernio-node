@@ -5155,7 +5155,7 @@ export type AccountCapabilities = {
             /**
              * What the inbox can do with a comment of this account. delete reaches the account's own comments, and those of others only where the platform lets the post owner remove them (a Facebook Page, a LinkedIn organization). Empty when comments are unavailable.
              */
-            actions: Array<'reply' | 'delete' | 'hide' | 'pin' | 'like' | 'private_reply' | 'edit' | 'moderate'>;
+            actions: Array<'reply' | 'delete' | 'hide' | 'pin' | 'like' | 'private_reply' | 'edit' | 'moderate' | 'report'>;
         };
         reviews: {
             available: boolean;
@@ -30828,6 +30828,29 @@ export type PostLike = {
     likeUri?: string;
     alreadyReacted?: boolean;
     reactionType?: string;
+};
+
+export type CommentReport = {
+    commentId: string;
+    platform: string;
+    reason: 'spam' | 'misleading' | 'sexual' | 'harassment' | 'hate' | 'violence' | 'other';
+    /**
+     * Bluesky: the id of the report. YouTube answers none.
+     */
+    reportId?: string;
+};
+
+export type PostReport = {
+    /**
+     * The post id on the platform.
+     */
+    postId: string;
+    platform: string;
+    reason: 'spam' | 'misleading' | 'sexual' | 'harassment' | 'hate' | 'violence' | 'other';
+    /**
+     * Bluesky: the id of the report. YouTube answers none.
+     */
+    reportId?: string;
 };
 
 export type StoredMention = {
@@ -163633,6 +163656,231 @@ export type LikePostResponses = {
 };
 
 export type LikePostResponse = LikePostResponses[keyof LikePostResponses];
+
+export type ReportCommentData = {
+    body: {
+        reason: 'spam' | 'misleading' | 'sexual' | 'harassment' | 'hate' | 'violence' | 'other';
+        /**
+         * Context for the platform's moderators.
+         */
+        details?: string;
+    };
+    headers: {
+        'idempotency-key': string;
+    };
+    path: {
+        /**
+         * The id a comment listing answers: `{accountId}:{platformPostId}:{platformCommentId}` (each part URL-encoded; the middle part is the post id on the platform, not the Zernio post id; a Meta ad comment carries the Page or Instagram account that reads it and the post of the ad on it), or `{adId}:tiktok:{commentId}` for a TikTok ad comment. URL-encode the whole id again in the path.
+         */
+        commentId: string;
+    };
+    query?: never;
+    url: '/comments/{commentId}/reports';
+};
+
+export type ReportCommentErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `platform_not_supported`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `account_read_only`, `creator_account_read_only`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `account_not_found`, `platform_api_error`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `idempotency_key_reused`, `platform_api_error`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `oauth_apps_unavailable`, `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type ReportCommentError = ReportCommentErrors[keyof ReportCommentErrors];
+
+export type ReportCommentResponses = {
+    /**
+     * Success
+     */
+    201: CommentReport;
+};
+
+export type ReportCommentResponse = ReportCommentResponses[keyof ReportCommentResponses];
+
+export type ReportPostData = {
+    body: {
+        /**
+         * Bluesky takes every reason. YouTube takes `spam` and `misleading`.
+         */
+        reason: 'spam' | 'misleading' | 'sexual' | 'harassment' | 'hate' | 'violence' | 'other';
+        /**
+         * Context for the platform's moderators.
+         */
+        details?: string;
+    };
+    headers: {
+        'idempotency-key': string;
+    };
+    path: {
+        /**
+         * The Bluesky or YouTube account that reports, which need not be the one that published the post.
+         */
+        accountId: string;
+        /**
+         * The post id on the platform (URL-encoded), or a Zernio post id of this account.
+         */
+        postId: string;
+    };
+    query?: never;
+    url: '/accounts/{accountId}/posts/{postId}/reports';
+};
+
+export type ReportPostErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `platform_not_supported`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `account_read_only`, `creator_account_read_only`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `account_not_found`, `platform_api_error`, `post_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `idempotency_conflict`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `idempotency_key_reused`, `platform_api_error`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `oauth_apps_unavailable`, `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type ReportPostError = ReportPostErrors[keyof ReportPostErrors];
+
+export type ReportPostResponses = {
+    /**
+     * Success
+     */
+    201: PostReport;
+};
+
+export type ReportPostResponse = ReportPostResponses[keyof ReportPostResponses];
 
 export type ListMentionsData = {
     body?: never;

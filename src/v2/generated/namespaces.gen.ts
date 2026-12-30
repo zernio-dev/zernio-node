@@ -1293,6 +1293,8 @@ export function createNamespaces(transport: Transport<OperationId>) {
       deleteComment: (options: OperationInput<T.DeleteCommentData>) => transport.send<T.DeleteCommentResponse>('deleteComment', options),
       likePost: (options: OperationInput<T.LikePostData>) => transport.send<T.LikePostResponse>('likePost', options),
       unlikePost: (options: OperationInput<T.UnlikePostData>) => transport.send<T.UnlikePostResponse>('unlikePost', options),
+      reportComment: (options: OperationInput<T.ReportCommentData>) => transport.send<T.ReportCommentResponse>('reportComment', options),
+      reportPost: (options: OperationInput<T.ReportPostData>) => transport.send<T.ReportPostResponse>('reportPost', options),
     },
     mentions: {
       listMentions: (options?: OperationInput<T.ListMentionsData>) => transport.send<T.ListMentionsResponse>('listMentions', options),
