@@ -11509,7 +11509,7 @@ export type ManagedAdsPagePendingWebhook = {
          */
         reasonCode: 'page_facebook_permission_required' | 'page_portfolio_required' | 'page_business_settings_approval_required' | 'page_linkedin_approval_required' | 'page_account_approval_required';
         /**
-         * Page access for a Meta or LinkedIn ad account by Zernio.
+         * Page access for an ad account by Zernio, or the approval of the customer's own social account where ads run as it.
          */
         page: {
             status: 'pending' | 'approved' | 'failed';
@@ -11585,7 +11585,7 @@ export type ManagedAdsPageApprovedWebhook = {
          */
         reasonCode: 'page_approved';
         /**
-         * Page access for a Meta or LinkedIn ad account by Zernio.
+         * Page access for an ad account by Zernio, or the approval of the customer's own social account where ads run as it.
          */
         page: {
             status: 'pending' | 'approved' | 'failed';
@@ -11661,7 +11661,7 @@ export type ManagedAdsPageFailedWebhook = {
          */
         reasonCode: 'page_failed';
         /**
-         * Page access for a Meta or LinkedIn ad account by Zernio.
+         * Page access for an ad account by Zernio, or the approval of the customer's own social account where ads run as it.
          */
         page: {
             status: 'pending' | 'approved' | 'failed';
@@ -13953,7 +13953,7 @@ export type ManagedAdReview = {
      */
     name: string | null;
     /**
-     * metaads or googleads.
+     * The network, such as metaads or tiktokads.
      */
     platform: string;
     /**
@@ -14036,7 +14036,7 @@ export type ManagedAdChange = {
      */
     name: string | null;
     /**
-     * The network, such as metaads or googleads.
+     * The network, such as metaads or tiktokads.
      */
     platform: string;
     /**
@@ -14295,7 +14295,7 @@ export type DisputedManagedAdReview = {
      */
     name: string | null;
     /**
-     * metaads or googleads.
+     * The network, such as metaads or tiktokads.
      */
     platform: string;
     /**
@@ -83492,7 +83492,7 @@ export type ListManagedAdAccountsData = {
          */
         profileId?: string;
         /**
-         * Only the accounts on this network: metaads or googleads. Any other value lists nothing.
+         * Only the accounts on this network: metaads, googleads, microsoftads, linkedinads, pinterestads, snapchatads or tiktokads. Any other value lists nothing.
          */
         platform?: string;
     };
@@ -83581,7 +83581,7 @@ export type ListManagedAdAccountsResponse = ListManagedAdAccountsResponses[keyof
 export type OpenManagedAdAccountData = {
     body: {
         /**
-         * The network the account opens on. microsoftads, linkedinads, pinterestads, snapchatads and tiktokads only where Zernio offers them: 404 elsewhere.
+         * The network the account opens on. microsoftads, linkedinads, pinterestads, snapchatads and tiktokads only where Zernio offers them: 404 elsewhere. tiktokads needs exactly one TikTok account connected on the profile, else 400.
          */
         platform: 'metaads' | 'googleads' | 'microsoftads' | 'linkedinads' | 'pinterestads' | 'snapchatads' | 'tiktokads';
         /**
@@ -83789,7 +83789,7 @@ export type CreateManagedAdsOnboardingData = {
          */
         replaceOnSuspension?: boolean;
         /**
-         * The ad network to open the managed account on. Answers 404 unless that network is offered for the workspace. `linkedinads` needs exactly one LinkedIn company page connected on the profile.
+         * The ad network to open the managed account on. Answers 404 unless that network is offered for the workspace. `linkedinads` needs exactly one LinkedIn company page connected on the profile, and `tiktokads` exactly one TikTok account.
          */
         platform: 'metaads' | 'googleads' | 'microsoftads' | 'linkedinads' | 'pinterestads' | 'snapchatads' | 'tiktokads';
         /**
