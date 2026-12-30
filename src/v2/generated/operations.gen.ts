@@ -427,6 +427,7 @@ export const operations = {
   listAdAccountLiveCampaigns: { method: 'GET', path: '/ad-accounts/{adAccountId}/live-campaigns', cursor: 'query' },
   listAdAccountLiveAdSets: { method: 'GET', path: '/ad-accounts/{adAccountId}/live-ad-sets', cursor: 'query' },
   listAdAccountActivity: { method: 'GET', path: '/ad-accounts/{adAccountId}/activity', cursor: 'query' },
+  listAdAccountCharges: { method: 'GET', path: '/ad-accounts/{adAccountId}/charges', cursor: 'query' },
   listAdAccountValueRuleSets: { method: 'GET', path: '/ad-accounts/{adAccountId}/value-rule-sets', cursor: 'query' },
   createAdAccountValueRuleSet: { method: 'POST', path: '/ad-accounts/{adAccountId}/value-rule-sets', idempotencyRequired: true },
   getAdAccountValueRuleSet: { method: 'GET', path: '/ad-accounts/{adAccountId}/value-rule-sets/{valueRuleSetId}' },

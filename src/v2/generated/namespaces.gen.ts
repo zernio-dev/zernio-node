@@ -630,6 +630,8 @@ export function createNamespaces(transport: Transport<OperationId>) {
       listAdAccountLiveAdSetsAll: (options: OperationInput<T.ListAdAccountLiveAdSetsData>) => transport.paginate<T.ListAdAccountLiveAdSetsResponse>('listAdAccountLiveAdSets', options),
       listAdAccountActivity: (options: OperationInput<T.ListAdAccountActivityData>) => transport.send<T.ListAdAccountActivityResponse>('listAdAccountActivity', options),
       listAdAccountActivityAll: (options: OperationInput<T.ListAdAccountActivityData>) => transport.paginate<T.ListAdAccountActivityResponse>('listAdAccountActivity', options),
+      listAdAccountCharges: (options: OperationInput<T.ListAdAccountChargesData>) => transport.send<T.ListAdAccountChargesResponse>('listAdAccountCharges', options),
+      listAdAccountChargesAll: (options: OperationInput<T.ListAdAccountChargesData>) => transport.paginate<T.ListAdAccountChargesResponse>('listAdAccountCharges', options),
       listAdAccountValueRuleSets: (options: OperationInput<T.ListAdAccountValueRuleSetsData>) => transport.send<T.ListAdAccountValueRuleSetsResponse>('listAdAccountValueRuleSets', options),
       listAdAccountValueRuleSetsAll: (options: OperationInput<T.ListAdAccountValueRuleSetsData>) => transport.paginate<T.ListAdAccountValueRuleSetsResponse>('listAdAccountValueRuleSets', options),
       createAdAccountValueRuleSet: (options: OperationInput<T.CreateAdAccountValueRuleSetData>) => transport.send<T.CreateAdAccountValueRuleSetResponse>('createAdAccountValueRuleSet', options),
