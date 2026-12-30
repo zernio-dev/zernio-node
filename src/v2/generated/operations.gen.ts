@@ -398,6 +398,8 @@ export const operations = {
   cancelManagedAdAccountPageShare: { method: 'DELETE', path: '/ads/managed-ad-accounts/{managedAdAccountId}/page' },
   getManagedAdAccountMerchantCenter: { method: 'GET', path: '/ads/managed-ad-accounts/{managedAdAccountId}/merchant-center' },
   startManagedAdAccountMerchantCenter: { method: 'POST', path: '/ads/managed-ad-accounts/{managedAdAccountId}/merchant-center', idempotencyRequired: true },
+  getManagedAdAccountMerchantCenterConnection: { method: 'GET', path: '/ads/managed-ad-accounts/{managedAdAccountId}/merchant-center/connection' },
+  connectManagedAdAccountMerchantCenter: { method: 'POST', path: '/ads/managed-ad-accounts/{managedAdAccountId}/merchant-center/connection' },
   getAdAccountAppAuthorization: { method: 'GET', path: '/ad-accounts/{adAccountId}/app-authorizations/{appId}' },
   createManagedAdReviewRecheck: { method: 'POST', path: '/ads/managed-reviews/{adId}/rechecks', idempotencyRequired: true, job: true },
   createManagedAdReviewDispute: { method: 'POST', path: '/ads/managed-reviews/{adId}/disputes' },
