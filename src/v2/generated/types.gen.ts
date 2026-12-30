@@ -8114,7 +8114,7 @@ export type AdAccountAdRequest = {
      */
     dsaPayor?: string;
     /**
-     * TikTok only: the name and picture the ad runs under when it has no TikTok account. Needed on the first such ad of a connection; later ads reuse it. TikTok no longer takes new ads under one when they run on TikTok itself: use a TikTok account.
+     * TikTok only: the name and picture the ad runs under when it has no TikTok account. Later ads of the connection reuse it. TikTok no longer takes new ads under one when they run on TikTok itself: use a TikTok account authorized on the ad account.
      */
     brandIdentity?: {
         displayName: string;
@@ -14995,6 +14995,14 @@ export type AdKeyword = {
          * Apple Ads bidding keywords only: what the customers RevenueCat attributes to the keyword, first bought in the same window, have paid to date (renewals added, refunds taken off), in the ad account currency, from RevenueCat purchase events; null without a RevenueCat row or without any such customer.
          */
         lifetimeRevenue?: number | null;
+        /**
+         * Apple Ads bidding keywords only: the installs AppsFlyer attributes to the keyword over the same window (UTC days), from a connected AppsFlyer account with the Master API; null without an AppsFlyer row.
+         */
+        appsflyerInstalls?: number | null;
+        /**
+         * Apple Ads bidding keywords only: the revenue AppsFlyer attributes to the keyword over the same window, in the ad account currency; null without an AppsFlyer row, or when the app reports revenue in another currency.
+         */
+        appsflyerRevenue?: number | null;
     } | null;
 };
 
