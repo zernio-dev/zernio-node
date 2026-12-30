@@ -29515,6 +29515,10 @@ export type PhoneNumberWithEndUser = {
     id: string;
     phoneNumber: string;
     /**
+     * The specific number asked for at purchase, or null when none was picked. On an active number, a value that is not phoneNumber means WhatsApp refused the picked number and a different one was issued.
+     */
+    requestedPhoneNumber: string | null;
+    /**
      * Optional label you set to organize this number (up to 64 characters), or null when unset.
      */
     label: string | null;
@@ -29791,6 +29795,10 @@ export type BrandedCallingIdentity = {
 export type PhoneNumber = {
     id: string;
     phoneNumber: string;
+    /**
+     * The specific number asked for at purchase, or null when none was picked. On an active number, a value that is not phoneNumber means WhatsApp refused the picked number and a different one was issued.
+     */
+    requestedPhoneNumber: string | null;
     /**
      * Optional label you set to organize this number (up to 64 characters), or null when unset.
      */
