@@ -49573,7 +49573,7 @@ export type ConnectImapMailboxErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_account_limit`, `platform_api_error`, `profile_over_limit`.
+     * Error codes: `feature_not_available`, `insufficient_permissions`, `invalid_resource_state`, `platform_account_limit`, `platform_api_error`, `profile_over_limit`.
      */
     403: _Error;
     /**
@@ -50139,7 +50139,7 @@ export type AddEmailSharedMailboxErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `from_not_allowed`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `profile_over_limit`, `shared_mailbox_access_denied`.
+     * Error codes: `feature_not_available`, `from_not_allowed`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `profile_over_limit`, `shared_mailbox_access_denied`.
      */
     403: _Error;
     /**
@@ -59175,7 +59175,7 @@ export type CreateConnectionCodeErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `byok_addon_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_account_limit`, `platform_api_error`, `platform_beta_restricted`, `platform_not_available_yet`, `profile_limit_exceeded`, `profile_over_limit`.
+     * Error codes: `byok_addon_required`, `feature_not_available`, `insufficient_permissions`, `invalid_resource_state`, `platform_account_limit`, `platform_api_error`, `platform_beta_restricted`, `platform_not_available_yet`, `profile_limit_exceeded`, `profile_over_limit`.
      */
     403: _Error;
     /**
@@ -160515,7 +160515,7 @@ export type RegisterImessageSenderErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_account_limit`, `platform_api_error`, `profile_over_limit`.
+     * Error codes: `feature_not_available`, `insufficient_permissions`, `invalid_resource_state`, `platform_account_limit`, `platform_api_error`, `profile_over_limit`.
      */
     403: _Error;
     /**
@@ -180130,7 +180130,7 @@ export type ListConversationMessagesErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `inbox_required`, `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `feature_not_available`, `inbox_required`, `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -180576,7 +180576,7 @@ export type DeleteMessageErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `account_read_only`, `creator_account_read_only`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_read_only`, `creator_account_read_only`, `feature_not_available`, `inbox_required`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -199391,7 +199391,7 @@ export type CreatePostErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `account_not_enabled_for_posting`, `account_read_only`, `creator_account_read_only`, `from_not_allowed`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     * Error codes: `account_not_enabled_for_posting`, `account_read_only`, `creator_account_read_only`, `feature_not_available`, `from_not_allowed`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -199908,7 +199908,7 @@ export type UpdatePostErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `account_not_enabled_for_posting`, `account_read_only`, `creator_account_read_only`, `from_not_allowed`, `insufficient_permissions`, `invalid_resource_state`, `missing_scope`, `platform_api_error`.
+     * Error codes: `account_not_enabled_for_posting`, `account_read_only`, `creator_account_read_only`, `feature_not_available`, `from_not_allowed`, `insufficient_permissions`, `invalid_resource_state`, `missing_scope`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -200708,7 +200708,7 @@ export type CreatePostRetryErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `account_not_enabled_for_posting`, `account_read_only`, `creator_account_read_only`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `profile_over_limit`.
+     * Error codes: `account_not_enabled_for_posting`, `account_read_only`, `creator_account_read_only`, `feature_not_available`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `profile_over_limit`.
      */
     403: _Error;
     /**
@@ -200908,7 +200908,7 @@ export type DeletePostRecyclingErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `account_not_enabled_for_posting`, `account_read_only`, `creator_account_read_only`, `insufficient_permissions`, `invalid_resource_state`, `missing_scope`, `platform_api_error`.
+     * Error codes: `account_not_enabled_for_posting`, `account_read_only`, `creator_account_read_only`, `feature_not_available`, `insufficient_permissions`, `invalid_resource_state`, `missing_scope`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -201009,7 +201009,7 @@ export type UpdatePostRecyclingErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `account_not_enabled_for_posting`, `account_read_only`, `creator_account_read_only`, `insufficient_permissions`, `invalid_resource_state`, `missing_scope`, `platform_api_error`.
+     * Error codes: `account_not_enabled_for_posting`, `account_read_only`, `creator_account_read_only`, `feature_not_available`, `insufficient_permissions`, `invalid_resource_state`, `missing_scope`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -202033,7 +202033,7 @@ export type CreateProfileErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `usage_limit_reached`.
+     * Error codes: `feature_not_available`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `usage_limit_reached`.
      */
     403: _Error;
     /**
