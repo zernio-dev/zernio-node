@@ -13387,6 +13387,10 @@ export type AdCreateJob = {
              */
             platformError?: {};
             /**
+             * Meta only: why Meta refused, when Zernio recognizes the cause, such as ad_account_payment_required, budget_too_low or meta_security_check_required. The message then says what to do next. New values appear over time.
+             */
+            refusalCode?: string;
+            /**
              * On rate_limited, when Zernio itself did not send the write. ad_account_busy: another ad write kept this Meta ad account busy for too long. ad_account_write_cap: Zernio sent as many ad writes to it as it allows in 5 minutes.
              */
             reason?: 'ad_account_busy' | 'ad_account_write_cap';
@@ -13893,6 +13897,10 @@ export type AdVideoUploadJob = {
              * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
              */
             platformError?: {};
+            /**
+             * Meta only: why Meta refused, when Zernio recognizes the cause, such as ad_account_payment_required, budget_too_low or meta_security_check_required. The message then says what to do next. New values appear over time.
+             */
+            refusalCode?: string;
             /**
              * On rate_limited, when Zernio itself did not send the write. ad_account_busy: another ad write kept this Meta ad account busy for too long. ad_account_write_cap: Zernio sent as many ad writes to it as it allows in 5 minutes.
              */
@@ -15746,6 +15754,10 @@ export type CreativeTestJob = {
              */
             platformError?: {};
             /**
+             * Meta only: why Meta refused, when Zernio recognizes the cause, such as ad_account_payment_required, budget_too_low or meta_security_check_required. The message then says what to do next. New values appear over time.
+             */
+            refusalCode?: string;
+            /**
              * On rate_limited, when Zernio itself did not send the write. ad_account_busy: another ad write kept this Meta ad account busy for too long. ad_account_write_cap: Zernio sent as many ad writes to it as it allows in 5 minutes.
              */
             reason?: 'ad_account_busy' | 'ad_account_write_cap';
@@ -15867,6 +15879,10 @@ export type AdBoostJob = {
              */
             platformError?: {};
             /**
+             * Meta only: why Meta refused, when Zernio recognizes the cause, such as ad_account_payment_required, budget_too_low or meta_security_check_required. The message then says what to do next. New values appear over time.
+             */
+            refusalCode?: string;
+            /**
              * On rate_limited, when Zernio itself did not send the write. ad_account_busy: another ad write kept this Meta ad account busy for too long. ad_account_write_cap: Zernio sent as many ad writes to it as it allows in 5 minutes.
              */
             reason?: 'ad_account_busy' | 'ad_account_write_cap';
@@ -15955,6 +15971,10 @@ export type AdMessagingJob = {
              * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
              */
             platformError?: {};
+            /**
+             * Meta only: why Meta refused, when Zernio recognizes the cause, such as ad_account_payment_required, budget_too_low or meta_security_check_required. The message then says what to do next. New values appear over time.
+             */
+            refusalCode?: string;
             /**
              * On rate_limited, when Zernio itself did not send the write. ad_account_busy: another ad write kept this Meta ad account busy for too long. ad_account_write_cap: Zernio sent as many ad writes to it as it allows in 5 minutes.
              */
@@ -19487,6 +19507,10 @@ export type AdCopyJob = {
              */
             platformError?: {};
             /**
+             * Meta only: why Meta refused, when Zernio recognizes the cause, such as ad_account_payment_required, budget_too_low or meta_security_check_required. The message then says what to do next. New values appear over time.
+             */
+            refusalCode?: string;
+            /**
              * On rate_limited, when Zernio itself did not send the write. ad_account_busy: another ad write kept this Meta ad account busy for too long. ad_account_write_cap: Zernio sent as many ad writes to it as it allows in 5 minutes.
              */
             reason?: 'ad_account_busy' | 'ad_account_write_cap';
@@ -19528,6 +19552,10 @@ export type AdSetCopyJob = {
              * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
              */
             platformError?: {};
+            /**
+             * Meta only: why Meta refused, when Zernio recognizes the cause, such as ad_account_payment_required, budget_too_low or meta_security_check_required. The message then says what to do next. New values appear over time.
+             */
+            refusalCode?: string;
             /**
              * On rate_limited, when Zernio itself did not send the write. ad_account_busy: another ad write kept this Meta ad account busy for too long. ad_account_write_cap: Zernio sent as many ad writes to it as it allows in 5 minutes.
              */
@@ -19583,6 +19611,10 @@ export type CampaignStatusChangeJob = {
              */
             platformError?: {};
             /**
+             * Meta only: why Meta refused, when Zernio recognizes the cause, such as ad_account_payment_required, budget_too_low or meta_security_check_required. The message then says what to do next. New values appear over time.
+             */
+            refusalCode?: string;
+            /**
              * On rate_limited, when Zernio itself did not send the write. ad_account_busy: another ad write kept this Meta ad account busy for too long. ad_account_write_cap: Zernio sent as many ad writes to it as it allows in 5 minutes.
              */
             reason?: 'ad_account_busy' | 'ad_account_write_cap';
@@ -19637,6 +19669,10 @@ export type CampaignCopyJob = {
              * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
              */
             platformError?: {};
+            /**
+             * Meta only: why Meta refused, when Zernio recognizes the cause, such as ad_account_payment_required, budget_too_low or meta_security_check_required. The message then says what to do next. New values appear over time.
+             */
+            refusalCode?: string;
             /**
              * On rate_limited, when Zernio itself did not send the write. ad_account_busy: another ad write kept this Meta ad account busy for too long. ad_account_write_cap: Zernio sent as many ad writes to it as it allows in 5 minutes.
              */
@@ -43228,6 +43264,10 @@ export type FinishedAdCopyJob = {
              */
             platformError?: {};
             /**
+             * Meta only: why Meta refused, when Zernio recognizes the cause, such as ad_account_payment_required, budget_too_low or meta_security_check_required. The message then says what to do next. New values appear over time.
+             */
+            refusalCode?: string;
+            /**
              * On rate_limited, when Zernio itself did not send the write. ad_account_busy: another ad write kept this Meta ad account busy for too long. ad_account_write_cap: Zernio sent as many ad writes to it as it allows in 5 minutes.
              */
             reason?: 'ad_account_busy' | 'ad_account_write_cap';
@@ -43276,6 +43316,10 @@ export type FinishedAdSetCopyJob = {
              * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
              */
             platformError?: {};
+            /**
+             * Meta only: why Meta refused, when Zernio recognizes the cause, such as ad_account_payment_required, budget_too_low or meta_security_check_required. The message then says what to do next. New values appear over time.
+             */
+            refusalCode?: string;
             /**
              * On rate_limited, when Zernio itself did not send the write. ad_account_busy: another ad write kept this Meta ad account busy for too long. ad_account_write_cap: Zernio sent as many ad writes to it as it allows in 5 minutes.
              */
@@ -43339,6 +43383,10 @@ export type FinishedCampaignCopyJob = {
              */
             platformError?: {};
             /**
+             * Meta only: why Meta refused, when Zernio recognizes the cause, such as ad_account_payment_required, budget_too_low or meta_security_check_required. The message then says what to do next. New values appear over time.
+             */
+            refusalCode?: string;
+            /**
              * On rate_limited, when Zernio itself did not send the write. ad_account_busy: another ad write kept this Meta ad account busy for too long. ad_account_write_cap: Zernio sent as many ad writes to it as it allows in 5 minutes.
              */
             reason?: 'ad_account_busy' | 'ad_account_write_cap';
@@ -43399,6 +43447,10 @@ export type FinishedCampaignStatusChangeJob = {
              * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
              */
             platformError?: {};
+            /**
+             * Meta only: why Meta refused, when Zernio recognizes the cause, such as ad_account_payment_required, budget_too_low or meta_security_check_required. The message then says what to do next. New values appear over time.
+             */
+            refusalCode?: string;
             /**
              * On rate_limited, when Zernio itself did not send the write. ad_account_busy: another ad write kept this Meta ad account busy for too long. ad_account_write_cap: Zernio sent as many ad writes to it as it allows in 5 minutes.
              */
@@ -44045,6 +44097,10 @@ export type FinishedAdCreateJob = {
              */
             platformError?: {};
             /**
+             * Meta only: why Meta refused, when Zernio recognizes the cause, such as ad_account_payment_required, budget_too_low or meta_security_check_required. The message then says what to do next. New values appear over time.
+             */
+            refusalCode?: string;
+            /**
              * On rate_limited, when Zernio itself did not send the write. ad_account_busy: another ad write kept this Meta ad account busy for too long. ad_account_write_cap: Zernio sent as many ad writes to it as it allows in 5 minutes.
              */
             reason?: 'ad_account_busy' | 'ad_account_write_cap';
@@ -44140,6 +44196,10 @@ export type FinishedAdBoostJob = {
              * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
              */
             platformError?: {};
+            /**
+             * Meta only: why Meta refused, when Zernio recognizes the cause, such as ad_account_payment_required, budget_too_low or meta_security_check_required. The message then says what to do next. New values appear over time.
+             */
+            refusalCode?: string;
             /**
              * On rate_limited, when Zernio itself did not send the write. ad_account_busy: another ad write kept this Meta ad account busy for too long. ad_account_write_cap: Zernio sent as many ad writes to it as it allows in 5 minutes.
              */
@@ -44237,6 +44297,10 @@ export type FinishedAdMessagingJob = {
              */
             platformError?: {};
             /**
+             * Meta only: why Meta refused, when Zernio recognizes the cause, such as ad_account_payment_required, budget_too_low or meta_security_check_required. The message then says what to do next. New values appear over time.
+             */
+            refusalCode?: string;
+            /**
              * On rate_limited, when Zernio itself did not send the write. ad_account_busy: another ad write kept this Meta ad account busy for too long. ad_account_write_cap: Zernio sent as many ad writes to it as it allows in 5 minutes.
              */
             reason?: 'ad_account_busy' | 'ad_account_write_cap';
@@ -44297,6 +44361,10 @@ export type FinishedAdVideoUploadJob = {
              * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
              */
             platformError?: {};
+            /**
+             * Meta only: why Meta refused, when Zernio recognizes the cause, such as ad_account_payment_required, budget_too_low or meta_security_check_required. The message then says what to do next. New values appear over time.
+             */
+            refusalCode?: string;
             /**
              * On rate_limited, when Zernio itself did not send the write. ad_account_busy: another ad write kept this Meta ad account busy for too long. ad_account_write_cap: Zernio sent as many ad writes to it as it allows in 5 minutes.
              */
@@ -45098,6 +45166,10 @@ export type FinishedCreativeTestJob = {
              * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
              */
             platformError?: {};
+            /**
+             * Meta only: why Meta refused, when Zernio recognizes the cause, such as ad_account_payment_required, budget_too_low or meta_security_check_required. The message then says what to do next. New values appear over time.
+             */
+            refusalCode?: string;
             /**
              * On rate_limited, when Zernio itself did not send the write. ad_account_busy: another ad write kept this Meta ad account busy for too long. ad_account_write_cap: Zernio sent as many ad writes to it as it allows in 5 minutes.
              */
