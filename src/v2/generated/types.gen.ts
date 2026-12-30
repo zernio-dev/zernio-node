@@ -21110,7 +21110,7 @@ export type Ad = {
         lastSyncedAt: string | null;
     };
     /**
-     * With include=details: every other stored field of the ad, as v1 returns them (creative, targeting, budgets, schedule, tracking, sync state). When the ad has no targeting of its own, targeting is the one stored on its ad set, in the format of the ad network, and targetingSource is ad_set.
+     * With include=details: every other stored field of the ad, as v1 returns them (creative, targeting, budgets, schedule, tracking, sync state). When the ad has no targeting of its own, targeting is the one stored on its ad set, in the format of the ad network, and targetingSource is ad_set. When neither a Facebook ad nor its ad set stores targeting, GET /ads/{adId} asks Meta for the targeting of its ad set and, when Meta answers one, answers it and stores it on the ad, as v1 does. Meta is not asked for an ad with no ad set, for 24 hours after Meta answered an ad set with no targeting, or without a usable token; when Meta errors or does not answer within 5 seconds, targeting stays empty.
      */
     details?: {};
 };
@@ -84636,7 +84636,7 @@ export type ListAdAccountAdsResponses = {
                 };
             };
             /**
-             * With include=details: every other stored field of the ad, as v1 returns them (creative, targeting, budgets, schedule, tracking, sync state). When the ad has no targeting of its own, targeting is the one stored on its ad set, in the format of the ad network, and targetingSource is ad_set.
+             * With include=details: every other stored field of the ad, as v1 returns them (creative, targeting, budgets, schedule, tracking, sync state). When the ad has no targeting of its own, targeting is the one stored on its ad set, in the format of the ad network, and targetingSource is ad_set. When neither a Facebook ad nor its ad set stores targeting, GET /ads/{adId} asks Meta for the targeting of its ad set and, when Meta answers one, answers it and stores it on the ad, as v1 does. Meta is not asked for an ad with no ad set, for 24 hours after Meta answered an ad set with no targeting, or without a usable token; when Meta errors or does not answer within 5 seconds, targeting stays empty.
              */
             details?: {};
         }>;
