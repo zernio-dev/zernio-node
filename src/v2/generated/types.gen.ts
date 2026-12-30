@@ -13399,11 +13399,11 @@ export type AdCreateJob = {
              */
             refusalCode?: string;
             /**
-             * On rate_limited, when Zernio itself did not send the write. ad_account_busy: another ad write kept this Meta ad account busy for too long. ad_account_write_cap: Zernio sent as many ad writes to it as it allows in 5 minutes.
+             * Why Zernio itself did not send the write. On rate_limited, ad_account_busy: another ad write kept this Meta ad account busy for too long. ad_account_write_cap: Zernio sent as many ad writes to it as it allows in 5 minutes. On invalid_resource_state, for an ad account by Zernio, tiktok_account_approval_required: the TikTok account the ads run as is not approved yet. linkedin_page_approval_required: a Page super admin must still approve the poster of its ads. The message says what to do. New values appear over time.
              */
-            reason?: 'ad_account_busy' | 'ad_account_write_cap';
+            reason?: 'ad_account_busy' | 'ad_account_write_cap' | 'tiktok_account_approval_required' | 'linkedin_page_approval_required';
             /**
-             * How many seconds to wait before you start the write again. Set with reason.
+             * How many seconds to wait before you start the write again. Set with ad_account_busy and ad_account_write_cap.
              */
             retryAfterSeconds?: number;
             /**
@@ -13910,11 +13910,11 @@ export type AdVideoUploadJob = {
              */
             refusalCode?: string;
             /**
-             * On rate_limited, when Zernio itself did not send the write. ad_account_busy: another ad write kept this Meta ad account busy for too long. ad_account_write_cap: Zernio sent as many ad writes to it as it allows in 5 minutes.
+             * Why Zernio itself did not send the write. On rate_limited, ad_account_busy: another ad write kept this Meta ad account busy for too long. ad_account_write_cap: Zernio sent as many ad writes to it as it allows in 5 minutes. On invalid_resource_state, for an ad account by Zernio, tiktok_account_approval_required: the TikTok account the ads run as is not approved yet. linkedin_page_approval_required: a Page super admin must still approve the poster of its ads. The message says what to do. New values appear over time.
              */
-            reason?: 'ad_account_busy' | 'ad_account_write_cap';
+            reason?: 'ad_account_busy' | 'ad_account_write_cap' | 'tiktok_account_approval_required' | 'linkedin_page_approval_required';
             /**
-             * How many seconds to wait before you start the write again. Set with reason.
+             * How many seconds to wait before you start the write again. Set with ad_account_busy and ad_account_write_cap.
              */
             retryAfterSeconds?: number;
             /**
@@ -15774,11 +15774,11 @@ export type CreativeTestJob = {
              */
             refusalCode?: string;
             /**
-             * On rate_limited, when Zernio itself did not send the write. ad_account_busy: another ad write kept this Meta ad account busy for too long. ad_account_write_cap: Zernio sent as many ad writes to it as it allows in 5 minutes.
+             * Why Zernio itself did not send the write. On rate_limited, ad_account_busy: another ad write kept this Meta ad account busy for too long. ad_account_write_cap: Zernio sent as many ad writes to it as it allows in 5 minutes. On invalid_resource_state, for an ad account by Zernio, tiktok_account_approval_required: the TikTok account the ads run as is not approved yet. linkedin_page_approval_required: a Page super admin must still approve the poster of its ads. The message says what to do. New values appear over time.
              */
-            reason?: 'ad_account_busy' | 'ad_account_write_cap';
+            reason?: 'ad_account_busy' | 'ad_account_write_cap' | 'tiktok_account_approval_required' | 'linkedin_page_approval_required';
             /**
-             * How many seconds to wait before you start the write again. Set with reason.
+             * How many seconds to wait before you start the write again. Set with ad_account_busy and ad_account_write_cap.
              */
             retryAfterSeconds?: number;
             /**
@@ -15899,11 +15899,11 @@ export type AdBoostJob = {
              */
             refusalCode?: string;
             /**
-             * On rate_limited, when Zernio itself did not send the write. ad_account_busy: another ad write kept this Meta ad account busy for too long. ad_account_write_cap: Zernio sent as many ad writes to it as it allows in 5 minutes.
+             * Why Zernio itself did not send the write. On rate_limited, ad_account_busy: another ad write kept this Meta ad account busy for too long. ad_account_write_cap: Zernio sent as many ad writes to it as it allows in 5 minutes. On invalid_resource_state, for an ad account by Zernio, tiktok_account_approval_required: the TikTok account the ads run as is not approved yet. linkedin_page_approval_required: a Page super admin must still approve the poster of its ads. The message says what to do. New values appear over time.
              */
-            reason?: 'ad_account_busy' | 'ad_account_write_cap';
+            reason?: 'ad_account_busy' | 'ad_account_write_cap' | 'tiktok_account_approval_required' | 'linkedin_page_approval_required';
             /**
-             * How many seconds to wait before you start the write again. Set with reason.
+             * How many seconds to wait before you start the write again. Set with ad_account_busy and ad_account_write_cap.
              */
             retryAfterSeconds?: number;
             /**
@@ -15992,11 +15992,11 @@ export type AdMessagingJob = {
              */
             refusalCode?: string;
             /**
-             * On rate_limited, when Zernio itself did not send the write. ad_account_busy: another ad write kept this Meta ad account busy for too long. ad_account_write_cap: Zernio sent as many ad writes to it as it allows in 5 minutes.
+             * Why Zernio itself did not send the write. On rate_limited, ad_account_busy: another ad write kept this Meta ad account busy for too long. ad_account_write_cap: Zernio sent as many ad writes to it as it allows in 5 minutes. On invalid_resource_state, for an ad account by Zernio, tiktok_account_approval_required: the TikTok account the ads run as is not approved yet. linkedin_page_approval_required: a Page super admin must still approve the poster of its ads. The message says what to do. New values appear over time.
              */
-            reason?: 'ad_account_busy' | 'ad_account_write_cap';
+            reason?: 'ad_account_busy' | 'ad_account_write_cap' | 'tiktok_account_approval_required' | 'linkedin_page_approval_required';
             /**
-             * How many seconds to wait before you start the write again. Set with reason.
+             * How many seconds to wait before you start the write again. Set with ad_account_busy and ad_account_write_cap.
              */
             retryAfterSeconds?: number;
             /**
@@ -19515,7 +19515,7 @@ export type AdCopyJob = {
         code: string;
         message: string;
         /**
-         * Set when the platform answered the call that failed the job with its own error, or when Zernio did not send the write to spare the ad account.
+         * Set when the platform answered the call that failed the job with its own error, or when Zernio did not send the write: to spare the ad account, or because an approval is missing.
          */
         details?: {
             /**
@@ -19527,11 +19527,11 @@ export type AdCopyJob = {
              */
             refusalCode?: string;
             /**
-             * On rate_limited, when Zernio itself did not send the write. ad_account_busy: another ad write kept this Meta ad account busy for too long. ad_account_write_cap: Zernio sent as many ad writes to it as it allows in 5 minutes.
+             * Why Zernio itself did not send the write. On rate_limited, ad_account_busy: another ad write kept this Meta ad account busy for too long. ad_account_write_cap: Zernio sent as many ad writes to it as it allows in 5 minutes. On invalid_resource_state, for an ad account by Zernio, tiktok_account_approval_required: the TikTok account the ads run as is not approved yet. linkedin_page_approval_required: a Page super admin must still approve the poster of its ads. The message says what to do. New values appear over time.
              */
-            reason?: 'ad_account_busy' | 'ad_account_write_cap';
+            reason?: 'ad_account_busy' | 'ad_account_write_cap' | 'tiktok_account_approval_required' | 'linkedin_page_approval_required';
             /**
-             * How many seconds to wait before you start the write again. Set with reason.
+             * How many seconds to wait before you start the write again. Set with ad_account_busy and ad_account_write_cap.
              */
             retryAfterSeconds?: number;
         };
@@ -19561,7 +19561,7 @@ export type AdSetCopyJob = {
         code: string;
         message: string;
         /**
-         * Set when the platform answered the call that failed the job with its own error, or when Zernio did not send the write to spare the ad account.
+         * Set when the platform answered the call that failed the job with its own error, or when Zernio did not send the write: to spare the ad account, or because an approval is missing.
          */
         details?: {
             /**
@@ -19573,11 +19573,11 @@ export type AdSetCopyJob = {
              */
             refusalCode?: string;
             /**
-             * On rate_limited, when Zernio itself did not send the write. ad_account_busy: another ad write kept this Meta ad account busy for too long. ad_account_write_cap: Zernio sent as many ad writes to it as it allows in 5 minutes.
+             * Why Zernio itself did not send the write. On rate_limited, ad_account_busy: another ad write kept this Meta ad account busy for too long. ad_account_write_cap: Zernio sent as many ad writes to it as it allows in 5 minutes. On invalid_resource_state, for an ad account by Zernio, tiktok_account_approval_required: the TikTok account the ads run as is not approved yet. linkedin_page_approval_required: a Page super admin must still approve the poster of its ads. The message says what to do. New values appear over time.
              */
-            reason?: 'ad_account_busy' | 'ad_account_write_cap';
+            reason?: 'ad_account_busy' | 'ad_account_write_cap' | 'tiktok_account_approval_required' | 'linkedin_page_approval_required';
             /**
-             * How many seconds to wait before you start the write again. Set with reason.
+             * How many seconds to wait before you start the write again. Set with ad_account_busy and ad_account_write_cap.
              */
             retryAfterSeconds?: number;
         };
@@ -19619,7 +19619,7 @@ export type CampaignStatusChangeJob = {
         code: string;
         message: string;
         /**
-         * Set when the platform answered the call that failed the job with its own error, or when Zernio did not send the write to spare the ad account.
+         * Set when the platform answered the call that failed the job with its own error, or when Zernio did not send the write: to spare the ad account, or because an approval is missing.
          */
         details?: {
             /**
@@ -19631,11 +19631,11 @@ export type CampaignStatusChangeJob = {
              */
             refusalCode?: string;
             /**
-             * On rate_limited, when Zernio itself did not send the write. ad_account_busy: another ad write kept this Meta ad account busy for too long. ad_account_write_cap: Zernio sent as many ad writes to it as it allows in 5 minutes.
+             * Why Zernio itself did not send the write. On rate_limited, ad_account_busy: another ad write kept this Meta ad account busy for too long. ad_account_write_cap: Zernio sent as many ad writes to it as it allows in 5 minutes. On invalid_resource_state, for an ad account by Zernio, tiktok_account_approval_required: the TikTok account the ads run as is not approved yet. linkedin_page_approval_required: a Page super admin must still approve the poster of its ads. The message says what to do. New values appear over time.
              */
-            reason?: 'ad_account_busy' | 'ad_account_write_cap';
+            reason?: 'ad_account_busy' | 'ad_account_write_cap' | 'tiktok_account_approval_required' | 'linkedin_page_approval_required';
             /**
-             * How many seconds to wait before you start the write again. Set with reason.
+             * How many seconds to wait before you start the write again. Set with ad_account_busy and ad_account_write_cap.
              */
             retryAfterSeconds?: number;
         };
@@ -19678,7 +19678,7 @@ export type CampaignCopyJob = {
         code: string;
         message: string;
         /**
-         * Set when the platform answered the call that failed the job with its own error, or when Zernio did not send the write to spare the ad account.
+         * Set when the platform answered the call that failed the job with its own error, or when Zernio did not send the write: to spare the ad account, or because an approval is missing.
          */
         details?: {
             /**
@@ -19690,11 +19690,11 @@ export type CampaignCopyJob = {
              */
             refusalCode?: string;
             /**
-             * On rate_limited, when Zernio itself did not send the write. ad_account_busy: another ad write kept this Meta ad account busy for too long. ad_account_write_cap: Zernio sent as many ad writes to it as it allows in 5 minutes.
+             * Why Zernio itself did not send the write. On rate_limited, ad_account_busy: another ad write kept this Meta ad account busy for too long. ad_account_write_cap: Zernio sent as many ad writes to it as it allows in 5 minutes. On invalid_resource_state, for an ad account by Zernio, tiktok_account_approval_required: the TikTok account the ads run as is not approved yet. linkedin_page_approval_required: a Page super admin must still approve the poster of its ads. The message says what to do. New values appear over time.
              */
-            reason?: 'ad_account_busy' | 'ad_account_write_cap';
+            reason?: 'ad_account_busy' | 'ad_account_write_cap' | 'tiktok_account_approval_required' | 'linkedin_page_approval_required';
             /**
-             * How many seconds to wait before you start the write again. Set with reason.
+             * How many seconds to wait before you start the write again. Set with ad_account_busy and ad_account_write_cap.
              */
             retryAfterSeconds?: number;
         };
@@ -43280,7 +43280,7 @@ export type FinishedAdCopyJob = {
         code: string;
         message: string;
         /**
-         * Set when the platform answered the call that failed the job with its own error, or when Zernio did not send the write to spare the ad account.
+         * Set when the platform answered the call that failed the job with its own error, or when Zernio did not send the write: to spare the ad account, or because an approval is missing.
          */
         details?: {
             /**
@@ -43292,11 +43292,11 @@ export type FinishedAdCopyJob = {
              */
             refusalCode?: string;
             /**
-             * On rate_limited, when Zernio itself did not send the write. ad_account_busy: another ad write kept this Meta ad account busy for too long. ad_account_write_cap: Zernio sent as many ad writes to it as it allows in 5 minutes.
+             * Why Zernio itself did not send the write. On rate_limited, ad_account_busy: another ad write kept this Meta ad account busy for too long. ad_account_write_cap: Zernio sent as many ad writes to it as it allows in 5 minutes. On invalid_resource_state, for an ad account by Zernio, tiktok_account_approval_required: the TikTok account the ads run as is not approved yet. linkedin_page_approval_required: a Page super admin must still approve the poster of its ads. The message says what to do. New values appear over time.
              */
-            reason?: 'ad_account_busy' | 'ad_account_write_cap';
+            reason?: 'ad_account_busy' | 'ad_account_write_cap' | 'tiktok_account_approval_required' | 'linkedin_page_approval_required';
             /**
-             * How many seconds to wait before you start the write again. Set with reason.
+             * How many seconds to wait before you start the write again. Set with ad_account_busy and ad_account_write_cap.
              */
             retryAfterSeconds?: number;
         };
@@ -43333,7 +43333,7 @@ export type FinishedAdSetCopyJob = {
         code: string;
         message: string;
         /**
-         * Set when the platform answered the call that failed the job with its own error, or when Zernio did not send the write to spare the ad account.
+         * Set when the platform answered the call that failed the job with its own error, or when Zernio did not send the write: to spare the ad account, or because an approval is missing.
          */
         details?: {
             /**
@@ -43345,11 +43345,11 @@ export type FinishedAdSetCopyJob = {
              */
             refusalCode?: string;
             /**
-             * On rate_limited, when Zernio itself did not send the write. ad_account_busy: another ad write kept this Meta ad account busy for too long. ad_account_write_cap: Zernio sent as many ad writes to it as it allows in 5 minutes.
+             * Why Zernio itself did not send the write. On rate_limited, ad_account_busy: another ad write kept this Meta ad account busy for too long. ad_account_write_cap: Zernio sent as many ad writes to it as it allows in 5 minutes. On invalid_resource_state, for an ad account by Zernio, tiktok_account_approval_required: the TikTok account the ads run as is not approved yet. linkedin_page_approval_required: a Page super admin must still approve the poster of its ads. The message says what to do. New values appear over time.
              */
-            reason?: 'ad_account_busy' | 'ad_account_write_cap';
+            reason?: 'ad_account_busy' | 'ad_account_write_cap' | 'tiktok_account_approval_required' | 'linkedin_page_approval_required';
             /**
-             * How many seconds to wait before you start the write again. Set with reason.
+             * How many seconds to wait before you start the write again. Set with ad_account_busy and ad_account_write_cap.
              */
             retryAfterSeconds?: number;
         };
@@ -43399,7 +43399,7 @@ export type FinishedCampaignCopyJob = {
         code: string;
         message: string;
         /**
-         * Set when the platform answered the call that failed the job with its own error, or when Zernio did not send the write to spare the ad account.
+         * Set when the platform answered the call that failed the job with its own error, or when Zernio did not send the write: to spare the ad account, or because an approval is missing.
          */
         details?: {
             /**
@@ -43411,11 +43411,11 @@ export type FinishedCampaignCopyJob = {
              */
             refusalCode?: string;
             /**
-             * On rate_limited, when Zernio itself did not send the write. ad_account_busy: another ad write kept this Meta ad account busy for too long. ad_account_write_cap: Zernio sent as many ad writes to it as it allows in 5 minutes.
+             * Why Zernio itself did not send the write. On rate_limited, ad_account_busy: another ad write kept this Meta ad account busy for too long. ad_account_write_cap: Zernio sent as many ad writes to it as it allows in 5 minutes. On invalid_resource_state, for an ad account by Zernio, tiktok_account_approval_required: the TikTok account the ads run as is not approved yet. linkedin_page_approval_required: a Page super admin must still approve the poster of its ads. The message says what to do. New values appear over time.
              */
-            reason?: 'ad_account_busy' | 'ad_account_write_cap';
+            reason?: 'ad_account_busy' | 'ad_account_write_cap' | 'tiktok_account_approval_required' | 'linkedin_page_approval_required';
             /**
-             * How many seconds to wait before you start the write again. Set with reason.
+             * How many seconds to wait before you start the write again. Set with ad_account_busy and ad_account_write_cap.
              */
             retryAfterSeconds?: number;
         };
@@ -43464,7 +43464,7 @@ export type FinishedCampaignStatusChangeJob = {
         code: string;
         message: string;
         /**
-         * Set when the platform answered the call that failed the job with its own error, or when Zernio did not send the write to spare the ad account.
+         * Set when the platform answered the call that failed the job with its own error, or when Zernio did not send the write: to spare the ad account, or because an approval is missing.
          */
         details?: {
             /**
@@ -43476,11 +43476,11 @@ export type FinishedCampaignStatusChangeJob = {
              */
             refusalCode?: string;
             /**
-             * On rate_limited, when Zernio itself did not send the write. ad_account_busy: another ad write kept this Meta ad account busy for too long. ad_account_write_cap: Zernio sent as many ad writes to it as it allows in 5 minutes.
+             * Why Zernio itself did not send the write. On rate_limited, ad_account_busy: another ad write kept this Meta ad account busy for too long. ad_account_write_cap: Zernio sent as many ad writes to it as it allows in 5 minutes. On invalid_resource_state, for an ad account by Zernio, tiktok_account_approval_required: the TikTok account the ads run as is not approved yet. linkedin_page_approval_required: a Page super admin must still approve the poster of its ads. The message says what to do. New values appear over time.
              */
-            reason?: 'ad_account_busy' | 'ad_account_write_cap';
+            reason?: 'ad_account_busy' | 'ad_account_write_cap' | 'tiktok_account_approval_required' | 'linkedin_page_approval_required';
             /**
-             * How many seconds to wait before you start the write again. Set with reason.
+             * How many seconds to wait before you start the write again. Set with ad_account_busy and ad_account_write_cap.
              */
             retryAfterSeconds?: number;
         };
@@ -44125,11 +44125,11 @@ export type FinishedAdCreateJob = {
              */
             refusalCode?: string;
             /**
-             * On rate_limited, when Zernio itself did not send the write. ad_account_busy: another ad write kept this Meta ad account busy for too long. ad_account_write_cap: Zernio sent as many ad writes to it as it allows in 5 minutes.
+             * Why Zernio itself did not send the write. On rate_limited, ad_account_busy: another ad write kept this Meta ad account busy for too long. ad_account_write_cap: Zernio sent as many ad writes to it as it allows in 5 minutes. On invalid_resource_state, for an ad account by Zernio, tiktok_account_approval_required: the TikTok account the ads run as is not approved yet. linkedin_page_approval_required: a Page super admin must still approve the poster of its ads. The message says what to do. New values appear over time.
              */
-            reason?: 'ad_account_busy' | 'ad_account_write_cap';
+            reason?: 'ad_account_busy' | 'ad_account_write_cap' | 'tiktok_account_approval_required' | 'linkedin_page_approval_required';
             /**
-             * How many seconds to wait before you start the write again. Set with reason.
+             * How many seconds to wait before you start the write again. Set with ad_account_busy and ad_account_write_cap.
              */
             retryAfterSeconds?: number;
             /**
@@ -44225,11 +44225,11 @@ export type FinishedAdBoostJob = {
              */
             refusalCode?: string;
             /**
-             * On rate_limited, when Zernio itself did not send the write. ad_account_busy: another ad write kept this Meta ad account busy for too long. ad_account_write_cap: Zernio sent as many ad writes to it as it allows in 5 minutes.
+             * Why Zernio itself did not send the write. On rate_limited, ad_account_busy: another ad write kept this Meta ad account busy for too long. ad_account_write_cap: Zernio sent as many ad writes to it as it allows in 5 minutes. On invalid_resource_state, for an ad account by Zernio, tiktok_account_approval_required: the TikTok account the ads run as is not approved yet. linkedin_page_approval_required: a Page super admin must still approve the poster of its ads. The message says what to do. New values appear over time.
              */
-            reason?: 'ad_account_busy' | 'ad_account_write_cap';
+            reason?: 'ad_account_busy' | 'ad_account_write_cap' | 'tiktok_account_approval_required' | 'linkedin_page_approval_required';
             /**
-             * How many seconds to wait before you start the write again. Set with reason.
+             * How many seconds to wait before you start the write again. Set with ad_account_busy and ad_account_write_cap.
              */
             retryAfterSeconds?: number;
             /**
@@ -44325,11 +44325,11 @@ export type FinishedAdMessagingJob = {
              */
             refusalCode?: string;
             /**
-             * On rate_limited, when Zernio itself did not send the write. ad_account_busy: another ad write kept this Meta ad account busy for too long. ad_account_write_cap: Zernio sent as many ad writes to it as it allows in 5 minutes.
+             * Why Zernio itself did not send the write. On rate_limited, ad_account_busy: another ad write kept this Meta ad account busy for too long. ad_account_write_cap: Zernio sent as many ad writes to it as it allows in 5 minutes. On invalid_resource_state, for an ad account by Zernio, tiktok_account_approval_required: the TikTok account the ads run as is not approved yet. linkedin_page_approval_required: a Page super admin must still approve the poster of its ads. The message says what to do. New values appear over time.
              */
-            reason?: 'ad_account_busy' | 'ad_account_write_cap';
+            reason?: 'ad_account_busy' | 'ad_account_write_cap' | 'tiktok_account_approval_required' | 'linkedin_page_approval_required';
             /**
-             * How many seconds to wait before you start the write again. Set with reason.
+             * How many seconds to wait before you start the write again. Set with ad_account_busy and ad_account_write_cap.
              */
             retryAfterSeconds?: number;
             /**
@@ -44390,11 +44390,11 @@ export type FinishedAdVideoUploadJob = {
              */
             refusalCode?: string;
             /**
-             * On rate_limited, when Zernio itself did not send the write. ad_account_busy: another ad write kept this Meta ad account busy for too long. ad_account_write_cap: Zernio sent as many ad writes to it as it allows in 5 minutes.
+             * Why Zernio itself did not send the write. On rate_limited, ad_account_busy: another ad write kept this Meta ad account busy for too long. ad_account_write_cap: Zernio sent as many ad writes to it as it allows in 5 minutes. On invalid_resource_state, for an ad account by Zernio, tiktok_account_approval_required: the TikTok account the ads run as is not approved yet. linkedin_page_approval_required: a Page super admin must still approve the poster of its ads. The message says what to do. New values appear over time.
              */
-            reason?: 'ad_account_busy' | 'ad_account_write_cap';
+            reason?: 'ad_account_busy' | 'ad_account_write_cap' | 'tiktok_account_approval_required' | 'linkedin_page_approval_required';
             /**
-             * How many seconds to wait before you start the write again. Set with reason.
+             * How many seconds to wait before you start the write again. Set with ad_account_busy and ad_account_write_cap.
              */
             retryAfterSeconds?: number;
             /**
@@ -45195,11 +45195,11 @@ export type FinishedCreativeTestJob = {
              */
             refusalCode?: string;
             /**
-             * On rate_limited, when Zernio itself did not send the write. ad_account_busy: another ad write kept this Meta ad account busy for too long. ad_account_write_cap: Zernio sent as many ad writes to it as it allows in 5 minutes.
+             * Why Zernio itself did not send the write. On rate_limited, ad_account_busy: another ad write kept this Meta ad account busy for too long. ad_account_write_cap: Zernio sent as many ad writes to it as it allows in 5 minutes. On invalid_resource_state, for an ad account by Zernio, tiktok_account_approval_required: the TikTok account the ads run as is not approved yet. linkedin_page_approval_required: a Page super admin must still approve the poster of its ads. The message says what to do. New values appear over time.
              */
-            reason?: 'ad_account_busy' | 'ad_account_write_cap';
+            reason?: 'ad_account_busy' | 'ad_account_write_cap' | 'tiktok_account_approval_required' | 'linkedin_page_approval_required';
             /**
-             * How many seconds to wait before you start the write again. Set with reason.
+             * How many seconds to wait before you start the write again. Set with ad_account_busy and ad_account_write_cap.
              */
             retryAfterSeconds?: number;
             /**
