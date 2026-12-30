@@ -9872,7 +9872,7 @@ export type AdChangeSummary = {
      */
     changedSinceCheck: boolean;
     /**
-     * The job a confirmed long write started: follow it at GET /v2/jobs/{jobId}. Always null on a change staged in the dashboard or through API v1, which confirms in the request.
+     * The job a confirmed long write started: follow it at GET /v2/jobs/{jobId}. When that job fails the change stays confirmed, and it can be staged again while the job can be read (72 hours). Always null on a change staged in the dashboard or through API v1, which confirms in the request.
      */
     job: {
         id: string;
@@ -13180,7 +13180,7 @@ export type AdChange = {
      */
     changedSinceCheck: boolean;
     /**
-     * The job a confirmed long write started: follow it at GET /v2/jobs/{jobId}. Always null on a change staged in the dashboard or through API v1, which confirms in the request.
+     * The job a confirmed long write started: follow it at GET /v2/jobs/{jobId}. When that job fails the change stays confirmed, and it can be staged again while the job can be read (72 hours). Always null on a change staged in the dashboard or through API v1, which confirms in the request.
      */
     job: {
         id: string;
@@ -13269,7 +13269,7 @@ export type AdChange = {
         removed?: Array<unknown>;
     }> | null;
     /**
-     * The objects a failed create made on the ad network and did not remove, as the failure recorded them. Staging the change again would make them a second time. Empty for every other change, and when the failure recorded none.
+     * The objects a failed create made on the ad network and did not remove, as the failure recorded them, or as the failed job of a confirmed create did (a job is kept for 72 hours, so the list is empty after that). Staging the change again would make them a second time. Empty for every other change, and when the failure recorded none: that alone does not prove that nothing was made.
      */
     leftBehind: Array<{
         /**
@@ -13282,7 +13282,7 @@ export type AdChange = {
         id: string;
     }>;
     /**
-     * True when this failed or expired change was already staged again as a new change.
+     * True when this change was already staged again as a new change: a failed or expired one, or a confirmed one whose job failed.
      */
     restaged: boolean;
 };
@@ -13339,17 +13339,32 @@ export type AdCreateJob = {
              */
             platformError?: {};
             /**
+             * On rate_limited, when Zernio itself did not send the write. ad_account_busy: another ad write kept this Meta ad account busy for too long. ad_account_write_cap: Zernio sent as many ad writes to it as it allows in 5 minutes.
+             */
+            reason?: 'ad_account_busy' | 'ad_account_write_cap';
+            /**
+             * How many seconds to wait before you start the write again. Set with reason.
+             */
+            retryAfterSeconds?: number;
+            /**
              * The step that failed. Set when a Meta ad creation, boost, messaging ad or video upload failed for good.
              */
             stage?: 'media' | 'campaign' | 'adset' | 'creative' | 'ad' | 'activation' | 'other';
             /**
-             * Every object the job had made on the platform, and whether it was deleted after the failure. Images are shared by content, so they are kept. Set with stage.
+             * Every object the job had made on the platform, and whether it was deleted after the failure. kept: an image, which every upload of the same file shares, or an object that Meta wrote despite answering with an error and that is still on Meta. Set with stage.
              */
             createdObjects?: Array<{
                 type: 'campaign' | 'adset' | 'creative' | 'ad' | 'video' | 'image';
                 id: string;
                 cleanup: 'deleted' | 'left_behind' | 'kept';
             }>;
+            /**
+             * A create that Meta did not confirm, so the object may exist: list parentId on Meta before you create it again. Null when Meta confirmed or refused every campaign, ad set, creative and ad that the last attempt sent. Absent when that is not known.
+             */
+            unconfirmedWrite?: {
+                type: 'campaign' | 'adset' | 'creative' | 'ad' | 'video' | 'image';
+                parentId: string;
+            } | null;
         };
     }>;
 };
@@ -13831,17 +13846,32 @@ export type AdVideoUploadJob = {
              */
             platformError?: {};
             /**
+             * On rate_limited, when Zernio itself did not send the write. ad_account_busy: another ad write kept this Meta ad account busy for too long. ad_account_write_cap: Zernio sent as many ad writes to it as it allows in 5 minutes.
+             */
+            reason?: 'ad_account_busy' | 'ad_account_write_cap';
+            /**
+             * How many seconds to wait before you start the write again. Set with reason.
+             */
+            retryAfterSeconds?: number;
+            /**
              * The step that failed. Set when a Meta ad creation, boost, messaging ad or video upload failed for good.
              */
             stage?: 'media' | 'campaign' | 'adset' | 'creative' | 'ad' | 'activation' | 'other';
             /**
-             * Every object the job had made on the platform, and whether it was deleted after the failure. Images are shared by content, so they are kept. Set with stage.
+             * Every object the job had made on the platform, and whether it was deleted after the failure. kept: an image, which every upload of the same file shares, or an object that Meta wrote despite answering with an error and that is still on Meta. Set with stage.
              */
             createdObjects?: Array<{
                 type: 'campaign' | 'adset' | 'creative' | 'ad' | 'video' | 'image';
                 id: string;
                 cleanup: 'deleted' | 'left_behind' | 'kept';
             }>;
+            /**
+             * A create that Meta did not confirm, so the object may exist: list parentId on Meta before you create it again. Null when Meta confirmed or refused every campaign, ad set, creative and ad that the last attempt sent. Absent when that is not known.
+             */
+            unconfirmedWrite?: {
+                type: 'campaign' | 'adset' | 'creative' | 'ad' | 'video' | 'image';
+                parentId: string;
+            } | null;
         };
     }>;
 };
@@ -15615,13 +15645,40 @@ export type CreativeTestJob = {
         code: string;
         message: string;
         /**
-         * Set when the platform answered the call that failed the job with its own error.
+         * Set when the platform answered the call that failed the job with its own error, or when a Meta ad creation, boost, messaging ad or video upload failed for good.
          */
         details?: {
             /**
              * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
              */
             platformError?: {};
+            /**
+             * On rate_limited, when Zernio itself did not send the write. ad_account_busy: another ad write kept this Meta ad account busy for too long. ad_account_write_cap: Zernio sent as many ad writes to it as it allows in 5 minutes.
+             */
+            reason?: 'ad_account_busy' | 'ad_account_write_cap';
+            /**
+             * How many seconds to wait before you start the write again. Set with reason.
+             */
+            retryAfterSeconds?: number;
+            /**
+             * The step that failed. Set when a Meta ad creation, boost, messaging ad or video upload failed for good.
+             */
+            stage?: 'media' | 'campaign' | 'adset' | 'creative' | 'ad' | 'activation' | 'other';
+            /**
+             * Every object the job had made on the platform, and whether it was deleted after the failure. kept: an image, which every upload of the same file shares, or an object that Meta wrote despite answering with an error and that is still on Meta. Set with stage.
+             */
+            createdObjects?: Array<{
+                type: 'campaign' | 'adset' | 'creative' | 'ad' | 'video' | 'image';
+                id: string;
+                cleanup: 'deleted' | 'left_behind' | 'kept';
+            }>;
+            /**
+             * A create that Meta did not confirm, so the object may exist: list parentId on Meta before you create it again. Null when Meta confirmed or refused every campaign, ad set, creative and ad that the last attempt sent. Absent when that is not known.
+             */
+            unconfirmedWrite?: {
+                type: 'campaign' | 'adset' | 'creative' | 'ad' | 'video' | 'image';
+                parentId: string;
+            } | null;
         };
     }>;
 };
@@ -15710,17 +15767,32 @@ export type AdBoostJob = {
              */
             platformError?: {};
             /**
+             * On rate_limited, when Zernio itself did not send the write. ad_account_busy: another ad write kept this Meta ad account busy for too long. ad_account_write_cap: Zernio sent as many ad writes to it as it allows in 5 minutes.
+             */
+            reason?: 'ad_account_busy' | 'ad_account_write_cap';
+            /**
+             * How many seconds to wait before you start the write again. Set with reason.
+             */
+            retryAfterSeconds?: number;
+            /**
              * The step that failed. Set when a Meta ad creation, boost, messaging ad or video upload failed for good.
              */
             stage?: 'media' | 'campaign' | 'adset' | 'creative' | 'ad' | 'activation' | 'other';
             /**
-             * Every object the job had made on the platform, and whether it was deleted after the failure. Images are shared by content, so they are kept. Set with stage.
+             * Every object the job had made on the platform, and whether it was deleted after the failure. kept: an image, which every upload of the same file shares, or an object that Meta wrote despite answering with an error and that is still on Meta. Set with stage.
              */
             createdObjects?: Array<{
                 type: 'campaign' | 'adset' | 'creative' | 'ad' | 'video' | 'image';
                 id: string;
                 cleanup: 'deleted' | 'left_behind' | 'kept';
             }>;
+            /**
+             * A create that Meta did not confirm, so the object may exist: list parentId on Meta before you create it again. Null when Meta confirmed or refused every campaign, ad set, creative and ad that the last attempt sent. Absent when that is not known.
+             */
+            unconfirmedWrite?: {
+                type: 'campaign' | 'adset' | 'creative' | 'ad' | 'video' | 'image';
+                parentId: string;
+            } | null;
         };
     }>;
 };
@@ -15777,17 +15849,32 @@ export type AdMessagingJob = {
              */
             platformError?: {};
             /**
+             * On rate_limited, when Zernio itself did not send the write. ad_account_busy: another ad write kept this Meta ad account busy for too long. ad_account_write_cap: Zernio sent as many ad writes to it as it allows in 5 minutes.
+             */
+            reason?: 'ad_account_busy' | 'ad_account_write_cap';
+            /**
+             * How many seconds to wait before you start the write again. Set with reason.
+             */
+            retryAfterSeconds?: number;
+            /**
              * The step that failed. Set when a Meta ad creation, boost, messaging ad or video upload failed for good.
              */
             stage?: 'media' | 'campaign' | 'adset' | 'creative' | 'ad' | 'activation' | 'other';
             /**
-             * Every object the job had made on the platform, and whether it was deleted after the failure. Images are shared by content, so they are kept. Set with stage.
+             * Every object the job had made on the platform, and whether it was deleted after the failure. kept: an image, which every upload of the same file shares, or an object that Meta wrote despite answering with an error and that is still on Meta. Set with stage.
              */
             createdObjects?: Array<{
                 type: 'campaign' | 'adset' | 'creative' | 'ad' | 'video' | 'image';
                 id: string;
                 cleanup: 'deleted' | 'left_behind' | 'kept';
             }>;
+            /**
+             * A create that Meta did not confirm, so the object may exist: list parentId on Meta before you create it again. Null when Meta confirmed or refused every campaign, ad set, creative and ad that the last attempt sent. Absent when that is not known.
+             */
+            unconfirmedWrite?: {
+                type: 'campaign' | 'adset' | 'creative' | 'ad' | 'video' | 'image';
+                parentId: string;
+            } | null;
         };
     }>;
 };
@@ -19285,13 +19372,21 @@ export type AdCopyJob = {
         code: string;
         message: string;
         /**
-         * Set when the platform answered the call that failed the job with its own error.
+         * Set when the platform answered the call that failed the job with its own error, or when Zernio did not send the write to spare the ad account.
          */
         details?: {
             /**
              * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
              */
             platformError?: {};
+            /**
+             * On rate_limited, when Zernio itself did not send the write. ad_account_busy: another ad write kept this Meta ad account busy for too long. ad_account_write_cap: Zernio sent as many ad writes to it as it allows in 5 minutes.
+             */
+            reason?: 'ad_account_busy' | 'ad_account_write_cap';
+            /**
+             * How many seconds to wait before you start the write again. Set with reason.
+             */
+            retryAfterSeconds?: number;
         };
     }>;
 };
@@ -19319,13 +19414,21 @@ export type AdSetCopyJob = {
         code: string;
         message: string;
         /**
-         * Set when the platform answered the call that failed the job with its own error.
+         * Set when the platform answered the call that failed the job with its own error, or when Zernio did not send the write to spare the ad account.
          */
         details?: {
             /**
              * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
              */
             platformError?: {};
+            /**
+             * On rate_limited, when Zernio itself did not send the write. ad_account_busy: another ad write kept this Meta ad account busy for too long. ad_account_write_cap: Zernio sent as many ad writes to it as it allows in 5 minutes.
+             */
+            reason?: 'ad_account_busy' | 'ad_account_write_cap';
+            /**
+             * How many seconds to wait before you start the write again. Set with reason.
+             */
+            retryAfterSeconds?: number;
         };
     }>;
 };
@@ -19365,13 +19468,21 @@ export type CampaignStatusChangeJob = {
         code: string;
         message: string;
         /**
-         * Set when the platform answered the call that failed the job with its own error.
+         * Set when the platform answered the call that failed the job with its own error, or when Zernio did not send the write to spare the ad account.
          */
         details?: {
             /**
              * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
              */
             platformError?: {};
+            /**
+             * On rate_limited, when Zernio itself did not send the write. ad_account_busy: another ad write kept this Meta ad account busy for too long. ad_account_write_cap: Zernio sent as many ad writes to it as it allows in 5 minutes.
+             */
+            reason?: 'ad_account_busy' | 'ad_account_write_cap';
+            /**
+             * How many seconds to wait before you start the write again. Set with reason.
+             */
+            retryAfterSeconds?: number;
         };
     }>;
 };
@@ -19412,13 +19523,21 @@ export type CampaignCopyJob = {
         code: string;
         message: string;
         /**
-         * Set when the platform answered the call that failed the job with its own error.
+         * Set when the platform answered the call that failed the job with its own error, or when Zernio did not send the write to spare the ad account.
          */
         details?: {
             /**
              * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
              */
             platformError?: {};
+            /**
+             * On rate_limited, when Zernio itself did not send the write. ad_account_busy: another ad write kept this Meta ad account busy for too long. ad_account_write_cap: Zernio sent as many ad writes to it as it allows in 5 minutes.
+             */
+            reason?: 'ad_account_busy' | 'ad_account_write_cap';
+            /**
+             * How many seconds to wait before you start the write again. Set with reason.
+             */
+            retryAfterSeconds?: number;
         };
     }>;
 };
@@ -21322,7 +21441,7 @@ export type AdChangeSummaryOutput = {
      */
     changedSinceCheck: boolean;
     /**
-     * The job a confirmed long write started: follow it at GET /v2/jobs/{jobId}. Always null on a change staged in the dashboard or through API v1, which confirms in the request.
+     * The job a confirmed long write started: follow it at GET /v2/jobs/{jobId}. When that job fails the change stays confirmed, and it can be staged again while the job can be read (72 hours). Always null on a change staged in the dashboard or through API v1, which confirms in the request.
      */
     job: {
         id: string;
@@ -42905,13 +43024,21 @@ export type FinishedAdCopyJob = {
         code: string;
         message: string;
         /**
-         * Set when the platform answered the call that failed the job with its own error.
+         * Set when the platform answered the call that failed the job with its own error, or when Zernio did not send the write to spare the ad account.
          */
         details?: {
             /**
              * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
              */
             platformError?: {};
+            /**
+             * On rate_limited, when Zernio itself did not send the write. ad_account_busy: another ad write kept this Meta ad account busy for too long. ad_account_write_cap: Zernio sent as many ad writes to it as it allows in 5 minutes.
+             */
+            reason?: 'ad_account_busy' | 'ad_account_write_cap';
+            /**
+             * How many seconds to wait before you start the write again. Set with reason.
+             */
+            retryAfterSeconds?: number;
         };
     }>;
     /**
@@ -42946,13 +43073,21 @@ export type FinishedAdSetCopyJob = {
         code: string;
         message: string;
         /**
-         * Set when the platform answered the call that failed the job with its own error.
+         * Set when the platform answered the call that failed the job with its own error, or when Zernio did not send the write to spare the ad account.
          */
         details?: {
             /**
              * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
              */
             platformError?: {};
+            /**
+             * On rate_limited, when Zernio itself did not send the write. ad_account_busy: another ad write kept this Meta ad account busy for too long. ad_account_write_cap: Zernio sent as many ad writes to it as it allows in 5 minutes.
+             */
+            reason?: 'ad_account_busy' | 'ad_account_write_cap';
+            /**
+             * How many seconds to wait before you start the write again. Set with reason.
+             */
+            retryAfterSeconds?: number;
         };
     }>;
     /**
@@ -43000,13 +43135,21 @@ export type FinishedCampaignCopyJob = {
         code: string;
         message: string;
         /**
-         * Set when the platform answered the call that failed the job with its own error.
+         * Set when the platform answered the call that failed the job with its own error, or when Zernio did not send the write to spare the ad account.
          */
         details?: {
             /**
              * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
              */
             platformError?: {};
+            /**
+             * On rate_limited, when Zernio itself did not send the write. ad_account_busy: another ad write kept this Meta ad account busy for too long. ad_account_write_cap: Zernio sent as many ad writes to it as it allows in 5 minutes.
+             */
+            reason?: 'ad_account_busy' | 'ad_account_write_cap';
+            /**
+             * How many seconds to wait before you start the write again. Set with reason.
+             */
+            retryAfterSeconds?: number;
         };
     }>;
     /**
@@ -43053,13 +43196,21 @@ export type FinishedCampaignStatusChangeJob = {
         code: string;
         message: string;
         /**
-         * Set when the platform answered the call that failed the job with its own error.
+         * Set when the platform answered the call that failed the job with its own error, or when Zernio did not send the write to spare the ad account.
          */
         details?: {
             /**
              * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
              */
             platformError?: {};
+            /**
+             * On rate_limited, when Zernio itself did not send the write. ad_account_busy: another ad write kept this Meta ad account busy for too long. ad_account_write_cap: Zernio sent as many ad writes to it as it allows in 5 minutes.
+             */
+            reason?: 'ad_account_busy' | 'ad_account_write_cap';
+            /**
+             * How many seconds to wait before you start the write again. Set with reason.
+             */
+            retryAfterSeconds?: number;
         };
     }>;
     /**
@@ -43691,17 +43842,32 @@ export type FinishedAdCreateJob = {
              */
             platformError?: {};
             /**
+             * On rate_limited, when Zernio itself did not send the write. ad_account_busy: another ad write kept this Meta ad account busy for too long. ad_account_write_cap: Zernio sent as many ad writes to it as it allows in 5 minutes.
+             */
+            reason?: 'ad_account_busy' | 'ad_account_write_cap';
+            /**
+             * How many seconds to wait before you start the write again. Set with reason.
+             */
+            retryAfterSeconds?: number;
+            /**
              * The step that failed. Set when a Meta ad creation, boost, messaging ad or video upload failed for good.
              */
             stage?: 'media' | 'campaign' | 'adset' | 'creative' | 'ad' | 'activation' | 'other';
             /**
-             * Every object the job had made on the platform, and whether it was deleted after the failure. Images are shared by content, so they are kept. Set with stage.
+             * Every object the job had made on the platform, and whether it was deleted after the failure. kept: an image, which every upload of the same file shares, or an object that Meta wrote despite answering with an error and that is still on Meta. Set with stage.
              */
             createdObjects?: Array<{
                 type: 'campaign' | 'adset' | 'creative' | 'ad' | 'video' | 'image';
                 id: string;
                 cleanup: 'deleted' | 'left_behind' | 'kept';
             }>;
+            /**
+             * A create that Meta did not confirm, so the object may exist: list parentId on Meta before you create it again. Null when Meta confirmed or refused every campaign, ad set, creative and ad that the last attempt sent. Absent when that is not known.
+             */
+            unconfirmedWrite?: {
+                type: 'campaign' | 'adset' | 'creative' | 'ad' | 'video' | 'image';
+                parentId: string;
+            } | null;
         };
     }>;
     /**
@@ -43765,17 +43931,32 @@ export type FinishedAdBoostJob = {
              */
             platformError?: {};
             /**
+             * On rate_limited, when Zernio itself did not send the write. ad_account_busy: another ad write kept this Meta ad account busy for too long. ad_account_write_cap: Zernio sent as many ad writes to it as it allows in 5 minutes.
+             */
+            reason?: 'ad_account_busy' | 'ad_account_write_cap';
+            /**
+             * How many seconds to wait before you start the write again. Set with reason.
+             */
+            retryAfterSeconds?: number;
+            /**
              * The step that failed. Set when a Meta ad creation, boost, messaging ad or video upload failed for good.
              */
             stage?: 'media' | 'campaign' | 'adset' | 'creative' | 'ad' | 'activation' | 'other';
             /**
-             * Every object the job had made on the platform, and whether it was deleted after the failure. Images are shared by content, so they are kept. Set with stage.
+             * Every object the job had made on the platform, and whether it was deleted after the failure. kept: an image, which every upload of the same file shares, or an object that Meta wrote despite answering with an error and that is still on Meta. Set with stage.
              */
             createdObjects?: Array<{
                 type: 'campaign' | 'adset' | 'creative' | 'ad' | 'video' | 'image';
                 id: string;
                 cleanup: 'deleted' | 'left_behind' | 'kept';
             }>;
+            /**
+             * A create that Meta did not confirm, so the object may exist: list parentId on Meta before you create it again. Null when Meta confirmed or refused every campaign, ad set, creative and ad that the last attempt sent. Absent when that is not known.
+             */
+            unconfirmedWrite?: {
+                type: 'campaign' | 'adset' | 'creative' | 'ad' | 'video' | 'image';
+                parentId: string;
+            } | null;
         };
     }>;
     /**
@@ -43839,17 +44020,32 @@ export type FinishedAdMessagingJob = {
              */
             platformError?: {};
             /**
+             * On rate_limited, when Zernio itself did not send the write. ad_account_busy: another ad write kept this Meta ad account busy for too long. ad_account_write_cap: Zernio sent as many ad writes to it as it allows in 5 minutes.
+             */
+            reason?: 'ad_account_busy' | 'ad_account_write_cap';
+            /**
+             * How many seconds to wait before you start the write again. Set with reason.
+             */
+            retryAfterSeconds?: number;
+            /**
              * The step that failed. Set when a Meta ad creation, boost, messaging ad or video upload failed for good.
              */
             stage?: 'media' | 'campaign' | 'adset' | 'creative' | 'ad' | 'activation' | 'other';
             /**
-             * Every object the job had made on the platform, and whether it was deleted after the failure. Images are shared by content, so they are kept. Set with stage.
+             * Every object the job had made on the platform, and whether it was deleted after the failure. kept: an image, which every upload of the same file shares, or an object that Meta wrote despite answering with an error and that is still on Meta. Set with stage.
              */
             createdObjects?: Array<{
                 type: 'campaign' | 'adset' | 'creative' | 'ad' | 'video' | 'image';
                 id: string;
                 cleanup: 'deleted' | 'left_behind' | 'kept';
             }>;
+            /**
+             * A create that Meta did not confirm, so the object may exist: list parentId on Meta before you create it again. Null when Meta confirmed or refused every campaign, ad set, creative and ad that the last attempt sent. Absent when that is not known.
+             */
+            unconfirmedWrite?: {
+                type: 'campaign' | 'adset' | 'creative' | 'ad' | 'video' | 'image';
+                parentId: string;
+            } | null;
         };
     }>;
     /**
@@ -43885,17 +44081,32 @@ export type FinishedAdVideoUploadJob = {
              */
             platformError?: {};
             /**
+             * On rate_limited, when Zernio itself did not send the write. ad_account_busy: another ad write kept this Meta ad account busy for too long. ad_account_write_cap: Zernio sent as many ad writes to it as it allows in 5 minutes.
+             */
+            reason?: 'ad_account_busy' | 'ad_account_write_cap';
+            /**
+             * How many seconds to wait before you start the write again. Set with reason.
+             */
+            retryAfterSeconds?: number;
+            /**
              * The step that failed. Set when a Meta ad creation, boost, messaging ad or video upload failed for good.
              */
             stage?: 'media' | 'campaign' | 'adset' | 'creative' | 'ad' | 'activation' | 'other';
             /**
-             * Every object the job had made on the platform, and whether it was deleted after the failure. Images are shared by content, so they are kept. Set with stage.
+             * Every object the job had made on the platform, and whether it was deleted after the failure. kept: an image, which every upload of the same file shares, or an object that Meta wrote despite answering with an error and that is still on Meta. Set with stage.
              */
             createdObjects?: Array<{
                 type: 'campaign' | 'adset' | 'creative' | 'ad' | 'video' | 'image';
                 id: string;
                 cleanup: 'deleted' | 'left_behind' | 'kept';
             }>;
+            /**
+             * A create that Meta did not confirm, so the object may exist: list parentId on Meta before you create it again. Null when Meta confirmed or refused every campaign, ad set, creative and ad that the last attempt sent. Absent when that is not known.
+             */
+            unconfirmedWrite?: {
+                type: 'campaign' | 'adset' | 'creative' | 'ad' | 'video' | 'image';
+                parentId: string;
+            } | null;
         };
     }>;
     /**
@@ -44656,13 +44867,40 @@ export type FinishedCreativeTestJob = {
         code: string;
         message: string;
         /**
-         * Set when the platform answered the call that failed the job with its own error.
+         * Set when the platform answered the call that failed the job with its own error, or when a Meta ad creation, boost, messaging ad or video upload failed for good.
          */
         details?: {
             /**
              * The platform's own error for the call that failed the job. For Meta: message, type, code, error_subcode, error_user_title, error_user_msg, fbtrace_id.
              */
             platformError?: {};
+            /**
+             * On rate_limited, when Zernio itself did not send the write. ad_account_busy: another ad write kept this Meta ad account busy for too long. ad_account_write_cap: Zernio sent as many ad writes to it as it allows in 5 minutes.
+             */
+            reason?: 'ad_account_busy' | 'ad_account_write_cap';
+            /**
+             * How many seconds to wait before you start the write again. Set with reason.
+             */
+            retryAfterSeconds?: number;
+            /**
+             * The step that failed. Set when a Meta ad creation, boost, messaging ad or video upload failed for good.
+             */
+            stage?: 'media' | 'campaign' | 'adset' | 'creative' | 'ad' | 'activation' | 'other';
+            /**
+             * Every object the job had made on the platform, and whether it was deleted after the failure. kept: an image, which every upload of the same file shares, or an object that Meta wrote despite answering with an error and that is still on Meta. Set with stage.
+             */
+            createdObjects?: Array<{
+                type: 'campaign' | 'adset' | 'creative' | 'ad' | 'video' | 'image';
+                id: string;
+                cleanup: 'deleted' | 'left_behind' | 'kept';
+            }>;
+            /**
+             * A create that Meta did not confirm, so the object may exist: list parentId on Meta before you create it again. Null when Meta confirmed or refused every campaign, ad set, creative and ad that the last attempt sent. Absent when that is not known.
+             */
+            unconfirmedWrite?: {
+                type: 'campaign' | 'adset' | 'creative' | 'ad' | 'video' | 'image';
+                parentId: string;
+            } | null;
         };
     }>;
     /**
@@ -121932,7 +122170,7 @@ export type ConfirmAdChangeResponse = ConfirmAdChangeResponses[keyof ConfirmAdCh
 export type RestageAdChangeData = {
     body: {
         /**
-         * True to stage again a failed change that may have made objects on the ad network, after a 409 with param acknowledge that listed them in details.leftBehind or said its outcome is unknown. Check the ad account first: confirming the new change makes them a second time.
+         * True to stage again a failed change, or a confirmed one whose job failed, that may have made objects on the ad network, after a 409 with param acknowledge that listed them in details.leftBehind or said its outcome is unknown. Check the ad account first: confirming the new change makes them a second time.
          */
         acknowledge?: boolean;
     };
