@@ -25479,7 +25479,7 @@ export type TargetingSearchResult = {
      */
     name: string;
     /**
-     * What the result is. Equals the requested dimension (interest, interestSuggestion, interestKeyword, behavior, hashtag, income, language, workPosition, workEmployer, workIndustry, industry, jobFunction, jobTitle, seniority, companySize, skill, community, conversationKeyword), or the location level for geo (country, region, city, zip, metro, ...).
+     * What the result is. Equals the requested dimension (interest, interestSuggestion, interestKeyword, behavior, hashtag, income, language, workPosition, workEmployer, workIndustry, industry, jobFunction, jobTitle, seniority, companySize, skill, community, conversationKeyword, adCategory), or the location level for geo (country, region, city, zip, metro, ...).
      */
     type: string;
     /**
@@ -103720,8 +103720,9 @@ export type SearchAdTargetingData = {
          * - `language`: resolves Google's targetable language_constant table (Google only).
          * - `workPosition`/`workEmployer`/`workIndustry`: resolve Meta work demographics.
          * - `industry`/`jobFunction`/`jobTitle`/`seniority`/`companySize`/`skill`: resolve LinkedIn B2B facets (LinkedIn only). `jobTitle` returns `urn:li:title:*` URNs for `targeting.jobTitles`.
+         * - `adCategory`: resolves Spotify's ad categories for `platformSpecificData.category` (Spotify only).
          */
-        dimension?: 'geo' | 'interest' | 'interestSuggestion' | 'interestKeyword' | 'behavior' | 'hashtag' | 'income' | 'language' | 'workPosition' | 'workEmployer' | 'workIndustry' | 'industry' | 'jobFunction' | 'jobTitle' | 'seniority' | 'companySize' | 'skill' | 'community' | 'conversationKeyword';
+        dimension?: 'geo' | 'interest' | 'interestSuggestion' | 'interestKeyword' | 'behavior' | 'hashtag' | 'income' | 'language' | 'workPosition' | 'workEmployer' | 'workIndustry' | 'industry' | 'jobFunction' | 'jobTitle' | 'seniority' | 'companySize' | 'skill' | 'community' | 'conversationKeyword' | 'adCategory';
         /**
          * Only used when `dimension=geo`. The kind of location to resolve. `all` searches every type in one relevance-ranked call. Defaults to `city`.
          */

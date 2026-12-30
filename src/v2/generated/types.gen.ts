@@ -85497,7 +85497,7 @@ export type SearchAdAccountTargetingData = {
         /**
          * What kind of targeting to search. A dimension the ad account platform cannot search answers 400.
          */
-        dimension: 'geo' | 'interest' | 'interestSuggestion' | 'interestKeyword' | 'behavior' | 'hashtag' | 'income' | 'language' | 'workPosition' | 'workEmployer' | 'workIndustry' | 'industry' | 'jobFunction' | 'jobTitle' | 'seniority' | 'companySize' | 'skill' | 'community' | 'conversationKeyword';
+        dimension: 'geo' | 'interest' | 'interestSuggestion' | 'interestKeyword' | 'behavior' | 'hashtag' | 'income' | 'language' | 'workPosition' | 'workEmployer' | 'workIndustry' | 'industry' | 'jobFunction' | 'jobTitle' | 'seniority' | 'companySize' | 'skill' | 'community' | 'conversationKeyword' | 'adCategory';
         /**
          * dimension=geo: the location type, city by default; all searches every type.
          */
