@@ -8158,7 +8158,7 @@ export type AdAccountAdRequest = {
      */
     dsaPayor?: string;
     /**
-     * TikTok only: the name and picture the ad runs under when it has no TikTok account. Needed on the first such ad of a connection; later ads reuse it.
+     * TikTok only: the name and picture the ad runs under when it has no TikTok account. Needed on the first such ad of a connection; later ads reuse it. TikTok no longer takes new ads under one when they run on TikTok itself: use a TikTok account.
      */
     brandIdentity?: {
         displayName: string;
