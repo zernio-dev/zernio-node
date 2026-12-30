@@ -2047,7 +2047,7 @@ export type _Error = {
              */
             fbtraceId?: string;
             /**
-             * On invalid_resource_state with reason enrollment_exists: the business of the workspace that already applied or is approved.
+             * On invalid_resource_state with reason enrollment_exists: the business of the workspace that already applied or is approved. With reason pinterest_profile_agreement_required: the saved application, whose Pinterest profile is not agreed to yet.
              */
             enrollmentId?: string;
             /**
@@ -33850,6 +33850,10 @@ export type Message = {
     attachments?: Array<{
         id?: string;
         type: string;
+        /**
+         * Instagram and Facebook: the attachment type Meta uses, only when it differs from type. ig_reel and reel become video; ig_post, post, ig_story and story_mention become share. like_heart, the heart sticker sent through Zernio, becomes sticker. unsupported_type is a share Meta did not classify: download its url on receipt, it cannot be refreshed.
+         */
+        originalType?: string;
         url?: string;
         /**
          * Instagram and Facebook: the path of GET /conversations/{conversationId}/messages/{messageId}/attachments/{index}, which answers a URL that works now. url expires; store this instead.
@@ -34944,6 +34948,10 @@ export type MessageOutput = {
     attachments?: Array<{
         id?: string;
         type: string;
+        /**
+         * Instagram and Facebook: the attachment type Meta uses, only when it differs from type. ig_reel and reel become video; ig_post, post, ig_story and story_mention become share. like_heart, the heart sticker sent through Zernio, becomes sticker. unsupported_type is a share Meta did not classify: download its url on receipt, it cannot be refreshed.
+         */
+        originalType?: string;
         url?: string;
         /**
          * Instagram and Facebook: the path of GET /conversations/{conversationId}/messages/{messageId}/attachments/{index}, which answers a URL that works now. url expires; store this instead.
