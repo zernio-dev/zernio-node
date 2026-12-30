@@ -97845,6 +97845,10 @@ export type GetAdAccountFinanceResponse = ({
          */
         type?: number;
     } | null;
+    /**
+     * Fields Meta refused to show this connection, so their value is unknown. fundingSource needs a login that manages the ad account. Absent when everything was read.
+     */
+    unavailableFields?: Array<('fundingSource')>;
 });
 
 export type GetAdAccountFinanceError = (ErrorResponse | {
@@ -98453,6 +98457,10 @@ export type UpdateAdAccountResponse = ({
             displayString?: string;
             type?: number;
         } | null;
+        /**
+         * Fields Meta refused to show this connection, so their value is unknown. Absent when everything was read.
+         */
+        unavailableFields?: Array<('fundingSource')>;
     };
 } | {
     change: StagedAdChange;
