@@ -12261,7 +12261,7 @@ export type ManagedBusinessCreateResponse = {
      */
     reused?: boolean;
     /**
-     * Returned when the workspace is unfunded (omitted for internal-billing workspaces and owners already funded for opening). Direct the owner to url so approval opens the account straight away.
+     * Returned when the workspace is unfunded (omitted for internal-billing workspaces, owners already funded for opening, and while new accounts are paused on every network the business asked for; the ad account then says so in its message). Direct the owner to url so approval opens the account straight away.
      */
     nextAction?: ManagedFundingNextAction;
 };
@@ -12514,7 +12514,7 @@ export type OpenedManagedAdAccount = {
         };
     };
     /**
-     * enrollment: the business's application; funding: prepaid balance required to open; ach_hold: ACH bank transfer clearing; platform: network currently paused; capacity: the account is queued and opens on its own; provisioning: the account's creation or pending network billing approval (account reads report reasonCode=awaiting_billing; no customer nextAction is required while billing approval or 3-D Secure is pending).
+     * enrollment: the business's application; funding: prepaid balance required to open; ach_hold: ACH bank transfer clearing; platform: network currently paused; capacity: the account is queued and nothing is needed now (without enough balance it can change to funding when its turn comes); provisioning: the account's creation or pending network billing approval (account reads report reasonCode=awaiting_billing; no customer nextAction is required while billing approval or 3-D Secure is pending).
      */
     waitingFor: 'enrollment' | 'capacity' | 'provisioning' | 'funding' | 'ach_hold' | 'platform';
     takingLonger: boolean;
@@ -12847,7 +12847,7 @@ export type ManagedAdsOnboarding = {
             };
         };
         /**
-         * enrollment: the business's application; funding: prepaid balance required to open; ach_hold: ACH bank transfer clearing; platform: network currently paused; capacity: the account is queued and opens on its own; provisioning: the account's creation or pending network billing approval (account reads report reasonCode=awaiting_billing; no customer nextAction is required while billing approval or 3-D Secure is pending).
+         * enrollment: the business's application; funding: prepaid balance required to open; ach_hold: ACH bank transfer clearing; platform: network currently paused; capacity: the account is queued and nothing is needed now (without enough balance it can change to funding when its turn comes); provisioning: the account's creation or pending network billing approval (account reads report reasonCode=awaiting_billing; no customer nextAction is required while billing approval or 3-D Secure is pending).
          */
         waitingFor: 'enrollment' | 'capacity' | 'provisioning' | 'funding' | 'ach_hold' | 'platform';
         takingLonger: boolean;

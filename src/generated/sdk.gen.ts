@@ -4386,7 +4386,7 @@ export const connectAds = <ThrowOnError extends boolean = false>(options: Option
  * Google Ads (`googleads`) is available to every workspace. Meta (`metaads`) is not offered yet and answers 404.
  *
  * - 201 `state: open`: the account is open. `account.accountId` is the ads account id to use with the other ads endpoints.
- * - 202 `state: requested`: check `waitingFor` for `enrollment` (pending approval), `funding` (add the amount in `message`), `capacity` (waiting for room) or `provisioning` (being created). Follow the saved account with `GET /v1/ads/budget` until its `state` is `open`.
+ * - 202 `state: requested`: check `waitingFor` for `enrollment` (pending approval), `funding` (add the amount in `message`), `capacity` (queued, nothing needed now) or `provisioning` (being created). Follow the saved account with `GET /v1/ads/budget` until its `state` is `open`.
  *
  * On Meta, ads run as one of your Facebook Pages shared with Zernio's portfolio: `account.pageConnection` is that step (see `POST /v1/connect/metaads/zernio-managed/{managedAdAccountId}/page`).
  *

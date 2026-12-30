@@ -19844,7 +19844,9 @@ export type ManagedAdAccountState = {
      */
     state: 'requested' | 'open' | 'failed' | 'paused' | 'suspended' | 'settling' | 'closed';
     /**
-     * While `requested`: `enrollment` (the workspace's application is not approved yet), `funding` (add the amount in `message` to open the saved request), `capacity` (the network has no room for a new account yet) or `provisioning` (being created, usually minutes). Null otherwise.
+     * While `requested`: `enrollment` (the workspace's application is not approved yet), `funding` (add the amount in `message` to open the saved request), `capacity` (queued, nothing needed now) or `provisioning` (being created, usually minutes). Null otherwise.
+     *
+     * Without enough balance, `capacity` can change to `funding` when its turn comes.
      */
     waitingFor: ('enrollment' | 'capacity' | 'provisioning' | 'funding') | null;
     /**
@@ -19891,7 +19893,9 @@ export type ManagedAdAccountState = {
 export type state2 = 'requested' | 'open' | 'failed' | 'paused' | 'suspended' | 'settling' | 'closed';
 
 /**
- * While `requested`: `enrollment` (the workspace's application is not approved yet), `funding` (add the amount in `message` to open the saved request), `capacity` (the network has no room for a new account yet) or `provisioning` (being created, usually minutes). Null otherwise.
+ * While `requested`: `enrollment` (the workspace's application is not approved yet), `funding` (add the amount in `message` to open the saved request), `capacity` (queued, nothing needed now) or `provisioning` (being created, usually minutes). Null otherwise.
+ *
+ * Without enough balance, `capacity` can change to `funding` when its turn comes.
  */
 export type waitingFor = 'enrollment' | 'capacity' | 'provisioning' | 'funding';
 
@@ -21606,7 +21610,9 @@ export type OpenedManagedAdAccount = {
         reason?: string;
     };
     /**
-     * `enrollment`: the workspace's application is not approved yet. `funding`: the request is saved. Add the amount in `message` to open the account automatically. `capacity`: the network has no room for a new account yet. `provisioning`: being created, usually minutes.
+     * `enrollment`: the workspace's application is not approved yet. `funding`: the request is saved. Add the amount in `message` to open the account automatically. `capacity`: queued, nothing needed now. `provisioning`: being created, usually minutes.
+     *
+     * Without enough balance, `capacity` can change to `funding` when its turn comes.
      */
     waitingFor?: 'enrollment' | 'capacity' | 'provisioning' | 'funding';
     /**
@@ -98684,6 +98690,8 @@ export type CreateManagedAdsEnrollmentResponse = ({
     };
     /**
      * Returned when funding is needed before the approved account can open. Omitted for already-funded owners, internal-billing workspaces, and rejected applications. The one-day link is bound to the enrollment and billing owner; one top-up is accepted, with same-payment retries safe.
+     *
+     * Also omitted while new accounts are paused on every network the business asked for. The ad account's `message` then says it waits.
      */
     next_action?: {
         /**
