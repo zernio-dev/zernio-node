@@ -48286,7 +48286,9 @@ export type ConnectAdsData = {
         /**
          * Force a fresh OAuth even when an account already exists.
          *
-         * Normally the endpoint returns `alreadyConnected: true` whenever a connected account is found, keyed off its active state rather than token liveness. Set `force=true` to bypass that and always receive an `authUrl`. Completing the returned OAuth refreshes the stored token on the existing posting and ads accounts in place.
+         * Normally the endpoint returns `alreadyConnected: true` whenever a connected account is found, keyed off its active state rather than token liveness. On linkedin, a login without the ads permissions gets an `authUrl` instead.
+         *
+         * Set `force=true` to skip that check and always receive an `authUrl`. Completing the returned OAuth refreshes the stored token on the existing posting and ads accounts in place.
          *
          * An `alreadyConnected` response re-runs ad discovery and webhook subscriptions in the background at most once every 15 minutes per ads account (always when the call changes the ad-account scope), so it is not a sync trigger.
          *

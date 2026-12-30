@@ -5287,7 +5287,29 @@ export type ProfileLookup = {
     };
     media: Array<{
         id: string;
-        [key: string]: unknown | string;
+        /**
+         * The accessibility text of an image post. null when Instagram returns none, as for Reels. Left out when Instagram refuses to share alt text for the lookup.
+         */
+        altText?: string | null;
+        /**
+         * The images and videos of a carousel, null on any other post.
+         */
+        children?: Array<{
+            id: string;
+            /**
+             * The accessibility text of this image, with the same rules as the altText of the post.
+             */
+            altText?: string | null;
+            [key: string]: unknown | string | (string | null) | undefined;
+        }> | null;
+        [key: string]: unknown | string | (string | null) | (Array<{
+            id: string;
+            /**
+             * The accessibility text of this image, with the same rules as the altText of the post.
+             */
+            altText?: string | null;
+            [key: string]: unknown | string | (string | null) | undefined;
+        }> | null) | undefined;
     }>;
     /**
      * Instagram: send nextCursor as cursor, with the same username and limit, to read the older media after this page. null when Instagram gives no further page.
@@ -5305,7 +5327,29 @@ export type ProfileLookup = {
         [key: string]: unknown | string;
     } | Array<{
         id: string;
-        [key: string]: unknown | string;
+        /**
+         * The accessibility text of an image post. null when Instagram returns none, as for Reels. Left out when Instagram refuses to share alt text for the lookup.
+         */
+        altText?: string | null;
+        /**
+         * The images and videos of a carousel, null on any other post.
+         */
+        children?: Array<{
+            id: string;
+            /**
+             * The accessibility text of this image, with the same rules as the altText of the post.
+             */
+            altText?: string | null;
+            [key: string]: unknown | string | (string | null) | undefined;
+        }> | null;
+        [key: string]: unknown | string | (string | null) | (Array<{
+            id: string;
+            /**
+             * The accessibility text of this image, with the same rules as the altText of the post.
+             */
+            altText?: string | null;
+            [key: string]: unknown | string | (string | null) | undefined;
+        }> | null) | undefined;
     }> | {
         /**
          * Send it as cursor, with the same query, to read the next page; null on the last page. To go back, send again a cursor received earlier: it reads from that point. Cursors do not expire, except where the list says so (changedSince) and where a list relays a platform cursor the platform expires.
@@ -8834,6 +8878,10 @@ export type AdAccountBoostRequest = {
             key: string;
             radius?: number;
             distance_unit?: 'mile' | 'kilometer';
+        }>;
+        zips?: Array<{
+            key: string;
+            name?: string;
         }>;
         customLocations?: Array<{
             latitude: number;

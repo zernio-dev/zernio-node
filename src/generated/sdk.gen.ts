@@ -4264,11 +4264,13 @@ export const handleOAuthCallback = <ThrowOnError extends boolean = false>(option
  * The ads SocialAccount (metaads, linkedinads, pinterestads) reuses the OAuth token of the parent posting account, but only when:
  *
  * - an active parent exists, and
- * - for facebook and instagram, its stored token carries ads_management and ads_read (linkedin and pinterest need no extra scope).
+ * - its login asked for the ads permissions: ads_management and ads_read for facebook and instagram, r_ads and rw_ads for linkedin, ads:read and ads:write for pinterest. A read-only ads connection needs only the read one.
  *
  * In that case no extra OAuth happens and the response is alreadyConnected: true.
  *
  * When no such parent exists, or the scopes are missing, the endpoint returns an authUrl and a full OAuth round trip is required.
+ *
+ * The exception is a linkedin or pinterest ads account that already works: it keeps its own login and answers alreadyConnected, unless accountId names another posting account or scopes asks for more access than it has.
  *
  * Errors:
  *
