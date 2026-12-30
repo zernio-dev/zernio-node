@@ -100442,7 +100442,10 @@ export type BoostPostData = {
          */
         adStatus?: AdActivationStatus;
         /**
-         * Meta, and TikTok with `smartPlus` (where omitted means campaign). Same semantics as POST /v1/ads/create: campaign = Advantage campaign budget (CBO), the budget and bid strategy sit on the campaign and the ad set inherits them. Default adset on Meta. Not allowed with adSetId.
+         * Meta, and TikTok on Smart+ campaigns. Same semantics as POST /v1/ads/create: campaign = Advantage campaign budget (CBO), the budget and bid strategy sit on the campaign and the ad set inherits them. Default adset on Meta. Not allowed with adSetId.
+         *
+         * On TikTok, omitted means campaign with `smartPlus: true`, and adset when Zernio builds the boost as Smart+ on its own.
+         *
          */
         budgetLevel?: 'adset' | 'campaign';
         /**
@@ -101242,7 +101245,7 @@ export type CreateStandaloneAdData = {
          *
          * Google Demand Gen also reads it. A new Demand Gen campaign accepts only `campaign` or no value. With `existingCampaignId` or `adSetId`, omit it: the budget stays on the existing campaign.
          *
-         * TikTok reads it with `smartPlus: true`, where omitted means `campaign`. Other platforms ignore it.
+         * TikTok reads it on Smart+ campaigns. Omitted means `campaign` with `smartPlus: true`, and `adset` when Zernio builds the ad as Smart+ on its own. Other platforms ignore it.
          *
          */
         budgetLevel?: 'adset' | 'campaign';

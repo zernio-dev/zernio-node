@@ -5715,11 +5715,31 @@ export type DestinationSubreddit = {
     isDefault: boolean;
     kind: 'subreddit';
     /**
-     * Null when the subreddit was named with id and is not one the account subscribes to.
+     * Null when the subreddit was named with id, unless include=about.
      */
     title: string | null;
     url: string | null;
     over18: boolean | null;
+    /**
+     * With id and include=about: the public description, empty when it has none.
+     */
+    description?: string;
+    /**
+     * With id and include=about. Null when Reddit does not say.
+     */
+    subscribers?: number | null;
+    /**
+     * With id and include=about: who can take part, such as public, restricted or private.
+     */
+    type?: string;
+    /**
+     * With id and include=about: whether posts can carry images.
+     */
+    allowImages?: boolean;
+    /**
+     * With id and include=about: whether posts can carry videos.
+     */
+    allowVideos?: boolean;
     /**
      * With id and include=rules.
      */
@@ -28963,6 +28983,95 @@ export type DiscordDirectMessage = {
     url: string;
     timestamp: string | null;
     userId: string;
+};
+
+export type RedditPost = {
+    id: string;
+    /**
+     * The id with its Reddit type prefix, `t3_` for a post.
+     */
+    fullname: string;
+    title?: string;
+    author?: string;
+    subreddit?: string;
+    /**
+     * What the post links to. On a text post, the post itself.
+     */
+    url?: string;
+    permalink?: string;
+    /**
+     * The text of the post, empty on a link post.
+     */
+    selftext?: string;
+    /**
+     * When it was posted, in Unix seconds.
+     */
+    createdUtc?: number;
+    score?: number;
+    numComments?: number;
+    over18?: boolean;
+    stickied?: boolean;
+    flairText: string | null;
+    isGallery: boolean;
+    /**
+     * On a gallery post, its images in order.
+     */
+    galleryImages?: Array<string>;
+};
+
+export type RedditComment = {
+    id: string;
+    /**
+     * The id with its Reddit type prefix, `t1_` for a comment.
+     */
+    fullname: string;
+    /**
+     * What the comment answers: the post (`t3_`) or another comment (`t1_`).
+     */
+    parentId: string;
+    author: string;
+    body: string;
+    permalink: string;
+    /**
+     * When it was written, in Unix seconds.
+     */
+    createdUtc: number;
+    score: number;
+    /**
+     * The direct replies in this answer. Replies Reddit left out are in `meta.more`.
+     */
+    numReplies: number;
+    /**
+     * 0 for a comment on the post, 1 for a reply to it, and so on.
+     */
+    depth: number;
+    /**
+     * Whether the author of the post wrote it.
+     */
+    isSubmitter: boolean;
+    edited: boolean;
+    stickied: boolean;
+    /**
+     * `moderator` or `admin` when written in that role.
+     */
+    distinguished: string | null;
+};
+
+export type RedditVote = {
+    /**
+     * The post (`t3_`) or comment (`t1_`) voted on.
+     */
+    thingId: string;
+    direction: 1 | 0 | -1;
+};
+
+export type RedditPostFlair = {
+    postId: string;
+    flairId: string;
+    /**
+     * The text sent for the flair. Null when it keeps its own.
+     */
+    text: string | null;
 };
 
 export type XTweet = {
@@ -65593,7 +65702,7 @@ export type ListAccountDestinationsData = {
          */
         id?: string;
         /**
-         * Reddit, with id: rules, flairs, or both. Google Business: rating, businessAuthority, or both, read from Google location by location, with limit at most 50.
+         * Reddit, with id: any of rules, flairs and about. Google Business: rating, businessAuthority, or both, read from Google location by location, with limit at most 50.
          */
         include?: string;
     };
@@ -65649,6 +65758,12 @@ export type ListAccountDestinationsErrors = {
      * Error codes: `internal_error`.
      */
     500: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
@@ -142280,6 +142395,468 @@ export type SendDiscordDirectMessageResponses = {
 };
 
 export type SendDiscordDirectMessageResponse = SendDiscordDirectMessageResponses[keyof SendDiscordDirectMessageResponses];
+
+export type ListRedditPostsData = {
+    body?: never;
+    path: {
+        /**
+         * A Reddit account connected through your own Reddit app.
+         */
+        accountId: string;
+    };
+    query?: {
+        /**
+         * Posts per page, 1 to 100. Defaults to 25.
+         */
+        limit?: number;
+        /**
+         * pagination.nextCursor of the previous page, sent with the same query.
+         */
+        cursor?: string;
+        /**
+         * Search posts with these words, in all of Reddit or in `subreddit`. Without it, the answer is a feed.
+         */
+        search?: string;
+        /**
+         * Only this subreddit, by name. Without it, a feed is the home feed of the account.
+         */
+        subreddit?: string;
+        /**
+         * A feed takes hot, new, top, rising (hot by default). A search takes relevance, hot, top, new, comments (new by default).
+         */
+        sort?: 'hot' | 'new' | 'top' | 'rising' | 'relevance' | 'comments';
+        /**
+         * Only on a feed with sort=top: how far back the top goes.
+         */
+        period?: 'hour' | 'day' | 'week' | 'month' | 'year' | 'all';
+    };
+    url: '/channels/reddit/{accountId}/posts';
+};
+
+export type ListRedditPostsErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `platform_api_error`, `platform_not_supported`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `account_not_found`, `platform_api_error`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `oauth_apps_unavailable`, `platform_disabled`, `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type ListRedditPostsError = ListRedditPostsErrors[keyof ListRedditPostsErrors];
+
+export type ListRedditPostsResponses = {
+    /**
+     * Success
+     */
+    200: {
+        data: Array<RedditPost>;
+        pagination: {
+            /**
+             * Send it as cursor, with the same query, to read the next page; null on the last page. To go back, send again a cursor received earlier: it reads from that point. Cursors do not expire, except where the list says so (changedSince) and where a list relays a platform cursor the platform expires.
+             */
+            nextCursor: string | null;
+            hasMore: boolean;
+        };
+    };
+};
+
+export type ListRedditPostsResponse = ListRedditPostsResponses[keyof ListRedditPostsResponses];
+
+export type ListRedditPostCommentsData = {
+    body?: never;
+    path: {
+        /**
+         * A Reddit account connected through your own Reddit app.
+         */
+        accountId: string;
+        /**
+         * The post id on Reddit, with or without the t3_ prefix.
+         */
+        postId: string;
+    };
+    query?: {
+        /**
+         * The most comments Reddit answers, 1 to 100. Defaults to 25.
+         */
+        limit?: number;
+        sort?: 'new' | 'top' | 'best' | 'controversial' | 'old' | 'qa';
+        /**
+         * Only the thread of this comment, such as one listed in `meta.more`.
+         */
+        commentId?: string;
+    };
+    url: '/channels/reddit/{accountId}/posts/{postId}/comments';
+};
+
+export type ListRedditPostCommentsErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `platform_api_error`, `platform_not_supported`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `account_not_found`, `platform_api_error`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `oauth_apps_unavailable`, `platform_disabled`, `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type ListRedditPostCommentsError = ListRedditPostCommentsErrors[keyof ListRedditPostCommentsErrors];
+
+export type ListRedditPostCommentsResponses = {
+    /**
+     * Success
+     */
+    200: {
+        data: Array<RedditComment>;
+        meta: {
+            /**
+             * The post the comments belong to. Null when Reddit leaves it out.
+             */
+            post: RedditPost | null;
+            /**
+             * The ids of comments Reddit left out. Read each with `commentId`.
+             */
+            more: Array<string>;
+        };
+    };
+};
+
+export type ListRedditPostCommentsResponse = ListRedditPostCommentsResponses[keyof ListRedditPostCommentsResponses];
+
+export type VoteOnRedditData = {
+    body: {
+        /**
+         * The `fullname` of the post (`t3_`) or comment (`t1_`). An id without a prefix is a post.
+         */
+        thingId: string;
+        /**
+         * 1 votes up, -1 votes down, 0 clears the vote.
+         */
+        direction: 1 | 0 | -1;
+    };
+    path: {
+        /**
+         * A Reddit account connected through your own Reddit app.
+         */
+        accountId: string;
+    };
+    query?: never;
+    url: '/channels/reddit/{accountId}/votes';
+};
+
+export type VoteOnRedditErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `platform_not_supported`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `account_not_found`, `platform_api_error`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `oauth_apps_unavailable`, `platform_disabled`, `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type VoteOnRedditError = VoteOnRedditErrors[keyof VoteOnRedditErrors];
+
+export type VoteOnRedditResponses = {
+    /**
+     * Success
+     */
+    200: RedditVote;
+};
+
+export type VoteOnRedditResponse = VoteOnRedditResponses[keyof VoteOnRedditResponses];
+
+export type UpdateRedditPostFlairData = {
+    body: {
+        /**
+         * The subreddit the post is in, by name.
+         */
+        subreddit: string;
+        /**
+         * A flair id from `GET /accounts/{accountId}/destinations?id={subreddit}&include=flairs`.
+         */
+        flairId: string;
+        /**
+         * Your own text, for a flair whose text can be edited.
+         */
+        text?: string;
+    };
+    path: {
+        /**
+         * A Reddit account connected through your own Reddit app.
+         */
+        accountId: string;
+        /**
+         * The post id on Reddit, with or without the t3_ prefix.
+         */
+        postId: string;
+    };
+    query?: never;
+    url: '/channels/reddit/{accountId}/posts/{postId}/flair';
+};
+
+export type UpdateRedditPostFlairErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `missing_required_field`, `platform_api_error`, `platform_not_supported`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `account_not_found`, `platform_api_error`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `oauth_apps_unavailable`, `platform_disabled`, `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type UpdateRedditPostFlairError = UpdateRedditPostFlairErrors[keyof UpdateRedditPostFlairErrors];
+
+export type UpdateRedditPostFlairResponses = {
+    /**
+     * Success
+     */
+    200: RedditPostFlair;
+};
+
+export type UpdateRedditPostFlairResponse = UpdateRedditPostFlairResponses[keyof UpdateRedditPostFlairResponses];
 
 export type SearchXTweetsData = {
     body?: never;

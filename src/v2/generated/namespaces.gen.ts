@@ -1071,6 +1071,13 @@ export function createNamespaces(transport: Transport<OperationId>) {
       createDiscordThread: (options: OperationInput<T.CreateDiscordThreadData>) => transport.send<T.CreateDiscordThreadResponse>('createDiscordThread', options),
       sendDiscordDirectMessage: (options: OperationInput<T.SendDiscordDirectMessageData>) => transport.send<T.SendDiscordDirectMessageResponse>('sendDiscordDirectMessage', options),
     },
+    reddit: {
+      listRedditPosts: (options: OperationInput<T.ListRedditPostsData>) => transport.send<T.ListRedditPostsResponse>('listRedditPosts', options),
+      listRedditPostsAll: (options: OperationInput<T.ListRedditPostsData>) => transport.paginate<T.ListRedditPostsResponse>('listRedditPosts', options),
+      listRedditPostComments: (options: OperationInput<T.ListRedditPostCommentsData>) => transport.send<T.ListRedditPostCommentsResponse>('listRedditPostComments', options),
+      voteOnReddit: (options: OperationInput<T.VoteOnRedditData>) => transport.send<T.VoteOnRedditResponse>('voteOnReddit', options),
+      updateRedditPostFlair: (options: OperationInput<T.UpdateRedditPostFlairData>) => transport.send<T.UpdateRedditPostFlairResponse>('updateRedditPostFlair', options),
+    },
     x: {
       searchXTweets: (options: OperationInput<T.SearchXTweetsData>) => transport.send<T.SearchXTweetsResponse>('searchXTweets', options),
       searchXTweetsAll: (options: OperationInput<T.SearchXTweetsData>) => transport.paginate<T.SearchXTweetsResponse>('searchXTweets', options),
