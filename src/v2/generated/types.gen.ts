@@ -102648,6 +102648,10 @@ export type GetAdAccountHealthResponses = {
             };
         }>;
         /**
+         * Whether Meta says a Facebook Page has authorized this ad account to run ads with political content. Meta names neither the Page nor a country. Null when Meta did not answer or the stored facts predate this field. It never changes `ready`, `status` or `blockers`.
+         */
+        politicalAdsPageAuthorized?: boolean | null;
+        /**
          * When Zernio last read these facts from Meta.
          */
         checkedAt: string;
@@ -102797,6 +102801,10 @@ export type CreateAdAccountHealthCheckResponses = {
                 url: string;
             };
         }>;
+        /**
+         * Whether Meta says a Facebook Page has authorized this ad account to run ads with political content. Meta names neither the Page nor a country. Null when Meta did not answer or the stored facts predate this field. It never changes `ready`, `status` or `blockers`.
+         */
+        politicalAdsPageAuthorized?: boolean | null;
         /**
          * When Zernio last read these facts from Meta.
          */
