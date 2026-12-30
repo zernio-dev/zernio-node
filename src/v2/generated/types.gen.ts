@@ -14101,6 +14101,10 @@ export type ManagedAdAccountPage = {
          */
         pickedAutomatically: boolean;
         /**
+         * TikTok only: the username ads run as, when TikTok confirmed it.
+         */
+        approvedHandle?: string;
+        /**
          * The Page super admin opens url and follows instructions to give memberName the Sponsored Content poster role.
          */
         linkedinApproval?: {
