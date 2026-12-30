@@ -84206,11 +84206,11 @@ export type GetManagedAdSpendStatementData = {
     path?: never;
     query: {
         /**
-         * Start, included (ISO 8601).
+         * Start, included: a date (2026-12-01, midnight UTC) or an ISO 8601 date and time with Z or an offset.
          */
         from: string;
         /**
-         * End, excluded (ISO 8601). After from.
+         * End, excluded: a date (2027-01-01, midnight UTC) or an ISO 8601 date and time with Z or an offset. After from.
          */
         to: string;
         /**
