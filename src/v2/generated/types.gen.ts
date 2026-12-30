@@ -12514,7 +12514,7 @@ export type OpenedManagedAdAccount = {
         };
     };
     /**
-     * enrollment: the business's application; funding: prepaid balance required to open; ach_hold: ACH bank transfer clearing; platform: network currently paused; capacity: room at the network; provisioning: the account's creation or pending network billing approval (account reads report reasonCode=awaiting_billing; no customer nextAction is required while billing approval or 3-D Secure is pending).
+     * enrollment: the business's application; funding: prepaid balance required to open; ach_hold: ACH bank transfer clearing; platform: network currently paused; capacity: the account is queued and opens on its own; provisioning: the account's creation or pending network billing approval (account reads report reasonCode=awaiting_billing; no customer nextAction is required while billing approval or 3-D Secure is pending).
      */
     waitingFor: 'enrollment' | 'capacity' | 'provisioning' | 'funding' | 'ach_hold' | 'platform';
     takingLonger: boolean;
@@ -12847,7 +12847,7 @@ export type ManagedAdsOnboarding = {
             };
         };
         /**
-         * enrollment: the business's application; funding: prepaid balance required to open; ach_hold: ACH bank transfer clearing; platform: network currently paused; capacity: room at the network; provisioning: the account's creation or pending network billing approval (account reads report reasonCode=awaiting_billing; no customer nextAction is required while billing approval or 3-D Secure is pending).
+         * enrollment: the business's application; funding: prepaid balance required to open; ach_hold: ACH bank transfer clearing; platform: network currently paused; capacity: the account is queued and opens on its own; provisioning: the account's creation or pending network billing approval (account reads report reasonCode=awaiting_billing; no customer nextAction is required while billing approval or 3-D Secure is pending).
          */
         waitingFor: 'enrollment' | 'capacity' | 'provisioning' | 'funding' | 'ach_hold' | 'platform';
         takingLonger: boolean;
