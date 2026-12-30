@@ -13367,6 +13367,13 @@ export type AdCreateJob = {
          * Notes on ads that were created, present only when there is one, in plain words. Some start with a code, such as `activation_failed:` (Meta refused to switch part of the new campaign on, and the note names what stays paused) and `tiktok_daily_budget_is_weekly_average:` (Zernio created the TikTok campaign as Smart+, where TikTok can spend up to 125% of the daily budget on one day).
          */
         warnings?: Array<string>;
+        /**
+         * Creates that Meta did not confirm at first. The job ended well, but one extra object of each may exist: list parentId on Meta to find it. Present only when there is one.
+         */
+        unconfirmedWrites?: Array<{
+            type: 'campaign' | 'adset' | 'creative' | 'ad';
+            parentId: string;
+        }>;
     } | null;
     errors: Array<{
         code: string;
@@ -13400,7 +13407,7 @@ export type AdCreateJob = {
                 cleanup: 'deleted' | 'left_behind' | 'kept';
             }>;
             /**
-             * A create that Meta did not confirm, so the object may exist: list parentId on Meta before you create it again. Null when Meta confirmed or refused every campaign, ad set, creative and ad that the last attempt sent. Absent when that is not known.
+             * A create that Meta did not confirm, so the object may exist: list parentId on Meta before you create it again. Zernio does not send a campaign, ad set or ad again in a later attempt when it can not tell: the job then ends with the code outcome_unknown. An unconfirmed creative alone does not cause that code, because an extra creative does not spend. Null when Meta confirmed or refused every campaign, ad set, creative and ad that the job sent. Absent when that is not known.
              */
             unconfirmedWrite?: {
                 type: 'campaign' | 'adset' | 'creative' | 'ad' | 'video' | 'image';
@@ -13907,7 +13914,7 @@ export type AdVideoUploadJob = {
                 cleanup: 'deleted' | 'left_behind' | 'kept';
             }>;
             /**
-             * A create that Meta did not confirm, so the object may exist: list parentId on Meta before you create it again. Null when Meta confirmed or refused every campaign, ad set, creative and ad that the last attempt sent. Absent when that is not known.
+             * A create that Meta did not confirm, so the object may exist: list parentId on Meta before you create it again. Zernio does not send a campaign, ad set or ad again in a later attempt when it can not tell: the job then ends with the code outcome_unknown. An unconfirmed creative alone does not cause that code, because an extra creative does not spend. Null when Meta confirmed or refused every campaign, ad set, creative and ad that the job sent. Absent when that is not known.
              */
             unconfirmedWrite?: {
                 type: 'campaign' | 'adset' | 'creative' | 'ad' | 'video' | 'image';
@@ -15685,6 +15692,13 @@ export type CreativeTestJob = {
              */
             treatmentPercentage: number;
         }>;
+        /**
+         * Creates that Meta did not confirm at first. The job ended well, but one extra object of each may exist: list parentId on Meta to find it. Present only when there is one.
+         */
+        unconfirmedWrites?: Array<{
+            type: 'campaign' | 'adset' | 'creative' | 'ad';
+            parentId: string;
+        }>;
     } | null;
     errors: Array<{
         code: string;
@@ -15718,7 +15732,7 @@ export type CreativeTestJob = {
                 cleanup: 'deleted' | 'left_behind' | 'kept';
             }>;
             /**
-             * A create that Meta did not confirm, so the object may exist: list parentId on Meta before you create it again. Null when Meta confirmed or refused every campaign, ad set, creative and ad that the last attempt sent. Absent when that is not known.
+             * A create that Meta did not confirm, so the object may exist: list parentId on Meta before you create it again. Zernio does not send a campaign, ad set or ad again in a later attempt when it can not tell: the job then ends with the code outcome_unknown. An unconfirmed creative alone does not cause that code, because an extra creative does not spend. Null when Meta confirmed or refused every campaign, ad set, creative and ad that the job sent. Absent when that is not known.
              */
             unconfirmedWrite?: {
                 type: 'campaign' | 'adset' | 'creative' | 'ad' | 'video' | 'image';
@@ -15799,6 +15813,13 @@ export type AdBoostJob = {
          * Notes on ads that were created, present only when there is one, in plain words. Some start with a code, such as `activation_failed:` (Meta refused to switch part of the new campaign on, and the note names what stays paused) and `tiktok_daily_budget_is_weekly_average:` (Zernio created the TikTok campaign as Smart+, where TikTok can spend up to 125% of the daily budget on one day).
          */
         warnings?: Array<string>;
+        /**
+         * Creates that Meta did not confirm at first. The job ended well, but one extra object of each may exist: list parentId on Meta to find it. Present only when there is one.
+         */
+        unconfirmedWrites?: Array<{
+            type: 'campaign' | 'adset' | 'creative' | 'ad';
+            parentId: string;
+        }>;
     } | null;
     errors: Array<{
         code: string;
@@ -15832,7 +15853,7 @@ export type AdBoostJob = {
                 cleanup: 'deleted' | 'left_behind' | 'kept';
             }>;
             /**
-             * A create that Meta did not confirm, so the object may exist: list parentId on Meta before you create it again. Null when Meta confirmed or refused every campaign, ad set, creative and ad that the last attempt sent. Absent when that is not known.
+             * A create that Meta did not confirm, so the object may exist: list parentId on Meta before you create it again. Zernio does not send a campaign, ad set or ad again in a later attempt when it can not tell: the job then ends with the code outcome_unknown. An unconfirmed creative alone does not cause that code, because an extra creative does not spend. Null when Meta confirmed or refused every campaign, ad set, creative and ad that the job sent. Absent when that is not known.
              */
             unconfirmedWrite?: {
                 type: 'campaign' | 'adset' | 'creative' | 'ad' | 'video' | 'image';
@@ -15881,6 +15902,13 @@ export type AdMessagingJob = {
          * Notes on ads that were created, present only when there is one, in plain words. Some start with a code, such as `activation_failed:` (Meta refused to switch part of the new campaign on, and the note names what stays paused) and `tiktok_daily_budget_is_weekly_average:` (Zernio created the TikTok campaign as Smart+, where TikTok can spend up to 125% of the daily budget on one day).
          */
         warnings?: Array<string>;
+        /**
+         * Creates that Meta did not confirm at first. The job ended well, but one extra object of each may exist: list parentId on Meta to find it. Present only when there is one.
+         */
+        unconfirmedWrites?: Array<{
+            type: 'campaign' | 'adset' | 'creative' | 'ad';
+            parentId: string;
+        }>;
     } | null;
     errors: Array<{
         code: string;
@@ -15914,7 +15942,7 @@ export type AdMessagingJob = {
                 cleanup: 'deleted' | 'left_behind' | 'kept';
             }>;
             /**
-             * A create that Meta did not confirm, so the object may exist: list parentId on Meta before you create it again. Null when Meta confirmed or refused every campaign, ad set, creative and ad that the last attempt sent. Absent when that is not known.
+             * A create that Meta did not confirm, so the object may exist: list parentId on Meta before you create it again. Zernio does not send a campaign, ad set or ad again in a later attempt when it can not tell: the job then ends with the code outcome_unknown. An unconfirmed creative alone does not cause that code, because an extra creative does not spend. Null when Meta confirmed or refused every campaign, ad set, creative and ad that the job sent. Absent when that is not known.
              */
             unconfirmedWrite?: {
                 type: 'campaign' | 'adset' | 'creative' | 'ad' | 'video' | 'image';
@@ -43963,6 +43991,13 @@ export type FinishedAdCreateJob = {
          * Notes on ads that were created, present only when there is one, in plain words. Some start with a code, such as `activation_failed:` (Meta refused to switch part of the new campaign on, and the note names what stays paused) and `tiktok_daily_budget_is_weekly_average:` (Zernio created the TikTok campaign as Smart+, where TikTok can spend up to 125% of the daily budget on one day).
          */
         warnings?: Array<string>;
+        /**
+         * Creates that Meta did not confirm at first. The job ended well, but one extra object of each may exist: list parentId on Meta to find it. Present only when there is one.
+         */
+        unconfirmedWrites?: Array<{
+            type: 'campaign' | 'adset' | 'creative' | 'ad';
+            parentId: string;
+        }>;
     } | null;
     errors: Array<{
         code: string;
@@ -43996,7 +44031,7 @@ export type FinishedAdCreateJob = {
                 cleanup: 'deleted' | 'left_behind' | 'kept';
             }>;
             /**
-             * A create that Meta did not confirm, so the object may exist: list parentId on Meta before you create it again. Null when Meta confirmed or refused every campaign, ad set, creative and ad that the last attempt sent. Absent when that is not known.
+             * A create that Meta did not confirm, so the object may exist: list parentId on Meta before you create it again. Zernio does not send a campaign, ad set or ad again in a later attempt when it can not tell: the job then ends with the code outcome_unknown. An unconfirmed creative alone does not cause that code, because an extra creative does not spend. Null when Meta confirmed or refused every campaign, ad set, creative and ad that the job sent. Absent when that is not known.
              */
             unconfirmedWrite?: {
                 type: 'campaign' | 'adset' | 'creative' | 'ad' | 'video' | 'image';
@@ -44052,6 +44087,13 @@ export type FinishedAdBoostJob = {
          * Notes on ads that were created, present only when there is one, in plain words. Some start with a code, such as `activation_failed:` (Meta refused to switch part of the new campaign on, and the note names what stays paused) and `tiktok_daily_budget_is_weekly_average:` (Zernio created the TikTok campaign as Smart+, where TikTok can spend up to 125% of the daily budget on one day).
          */
         warnings?: Array<string>;
+        /**
+         * Creates that Meta did not confirm at first. The job ended well, but one extra object of each may exist: list parentId on Meta to find it. Present only when there is one.
+         */
+        unconfirmedWrites?: Array<{
+            type: 'campaign' | 'adset' | 'creative' | 'ad';
+            parentId: string;
+        }>;
     } | null;
     errors: Array<{
         code: string;
@@ -44085,7 +44127,7 @@ export type FinishedAdBoostJob = {
                 cleanup: 'deleted' | 'left_behind' | 'kept';
             }>;
             /**
-             * A create that Meta did not confirm, so the object may exist: list parentId on Meta before you create it again. Null when Meta confirmed or refused every campaign, ad set, creative and ad that the last attempt sent. Absent when that is not known.
+             * A create that Meta did not confirm, so the object may exist: list parentId on Meta before you create it again. Zernio does not send a campaign, ad set or ad again in a later attempt when it can not tell: the job then ends with the code outcome_unknown. An unconfirmed creative alone does not cause that code, because an extra creative does not spend. Null when Meta confirmed or refused every campaign, ad set, creative and ad that the job sent. Absent when that is not known.
              */
             unconfirmedWrite?: {
                 type: 'campaign' | 'adset' | 'creative' | 'ad' | 'video' | 'image';
@@ -44141,6 +44183,13 @@ export type FinishedAdMessagingJob = {
          * Notes on ads that were created, present only when there is one, in plain words. Some start with a code, such as `activation_failed:` (Meta refused to switch part of the new campaign on, and the note names what stays paused) and `tiktok_daily_budget_is_weekly_average:` (Zernio created the TikTok campaign as Smart+, where TikTok can spend up to 125% of the daily budget on one day).
          */
         warnings?: Array<string>;
+        /**
+         * Creates that Meta did not confirm at first. The job ended well, but one extra object of each may exist: list parentId on Meta to find it. Present only when there is one.
+         */
+        unconfirmedWrites?: Array<{
+            type: 'campaign' | 'adset' | 'creative' | 'ad';
+            parentId: string;
+        }>;
     } | null;
     errors: Array<{
         code: string;
@@ -44174,7 +44223,7 @@ export type FinishedAdMessagingJob = {
                 cleanup: 'deleted' | 'left_behind' | 'kept';
             }>;
             /**
-             * A create that Meta did not confirm, so the object may exist: list parentId on Meta before you create it again. Null when Meta confirmed or refused every campaign, ad set, creative and ad that the last attempt sent. Absent when that is not known.
+             * A create that Meta did not confirm, so the object may exist: list parentId on Meta before you create it again. Zernio does not send a campaign, ad set or ad again in a later attempt when it can not tell: the job then ends with the code outcome_unknown. An unconfirmed creative alone does not cause that code, because an extra creative does not spend. Null when Meta confirmed or refused every campaign, ad set, creative and ad that the job sent. Absent when that is not known.
              */
             unconfirmedWrite?: {
                 type: 'campaign' | 'adset' | 'creative' | 'ad' | 'video' | 'image';
@@ -44235,7 +44284,7 @@ export type FinishedAdVideoUploadJob = {
                 cleanup: 'deleted' | 'left_behind' | 'kept';
             }>;
             /**
-             * A create that Meta did not confirm, so the object may exist: list parentId on Meta before you create it again. Null when Meta confirmed or refused every campaign, ad set, creative and ad that the last attempt sent. Absent when that is not known.
+             * A create that Meta did not confirm, so the object may exist: list parentId on Meta before you create it again. Zernio does not send a campaign, ad set or ad again in a later attempt when it can not tell: the job then ends with the code outcome_unknown. An unconfirmed creative alone does not cause that code, because an extra creative does not spend. Null when Meta confirmed or refused every campaign, ad set, creative and ad that the job sent. Absent when that is not known.
              */
             unconfirmedWrite?: {
                 type: 'campaign' | 'adset' | 'creative' | 'ad' | 'video' | 'image';
@@ -44996,6 +45045,13 @@ export type FinishedCreativeTestJob = {
              */
             treatmentPercentage: number;
         }>;
+        /**
+         * Creates that Meta did not confirm at first. The job ended well, but one extra object of each may exist: list parentId on Meta to find it. Present only when there is one.
+         */
+        unconfirmedWrites?: Array<{
+            type: 'campaign' | 'adset' | 'creative' | 'ad';
+            parentId: string;
+        }>;
     } | null;
     errors: Array<{
         code: string;
@@ -45029,7 +45085,7 @@ export type FinishedCreativeTestJob = {
                 cleanup: 'deleted' | 'left_behind' | 'kept';
             }>;
             /**
-             * A create that Meta did not confirm, so the object may exist: list parentId on Meta before you create it again. Null when Meta confirmed or refused every campaign, ad set, creative and ad that the last attempt sent. Absent when that is not known.
+             * A create that Meta did not confirm, so the object may exist: list parentId on Meta before you create it again. Zernio does not send a campaign, ad set or ad again in a later attempt when it can not tell: the job then ends with the code outcome_unknown. An unconfirmed creative alone does not cause that code, because an extra creative does not spend. Null when Meta confirmed or refused every campaign, ad set, creative and ad that the job sent. Absent when that is not known.
              */
             unconfirmedWrite?: {
                 type: 'campaign' | 'adset' | 'creative' | 'ad' | 'video' | 'image';
@@ -87394,6 +87450,12 @@ export type CreateAdAccountCreativeErrors = {
      */
     501: _Error;
     /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
+    /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
      * Error codes: `platform_api_error`, `temporarily_unavailable`.
@@ -87867,6 +87929,12 @@ export type ValidateAdAccountCreativeErrors = {
      * Error codes: `feature_not_available`.
      */
     501: _Error;
+    /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
