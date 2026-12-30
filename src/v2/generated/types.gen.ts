@@ -159882,7 +159882,7 @@ export type CreateSmsRegistrationErrors = {
     /**
      * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
      *
-     * Error codes: `idempotency_conflict`, `invalid_field_value`, `platform_api_error`.
+     * Error codes: `idempotency_conflict`, `invalid_field_value`, `invalid_resource_state`, `platform_api_error`.
      */
     409: _Error;
     /**
@@ -160647,6 +160647,12 @@ export type ResendSmsRegistrationCodeErrors = {
      */
     404: _Error;
     /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
      * Payload too large: the request body is over the size limit.
      *
      * Error codes: `payload_too_large`.
@@ -160735,6 +160741,12 @@ export type VerifySmsRegistrationCodeErrors = {
      * Error codes: `account_not_found`, `platform_api_error`.
      */
     404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
     /**
      * Payload too large: the request body is over the size limit.
      *
