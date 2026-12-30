@@ -103864,7 +103864,7 @@ export type SearchAdLibraryData = {
          * - Meta CDN links are signed and expire: download what you need before each item's `expires_at`.
          * - `media` and `destination_urls` are `null` when Meta would not render the snapshot for that ad. `media` is `[]` for a text-only ad, `destination_urls` is `[]` for an ad with no outbound link (lead forms, messages).
          * - Every ad is rendered in a browser, so responses take several seconds longer, and `limit` is capped at 25 (`limit` > 25 is a 400).
-         * - With a `fields` override, include `ad_snapshot_url` or no row gets `media` or `destination_urls`.
+         * - With a `fields` override that leaves out `ad_snapshot_url`, rows carry it anyway: the media is rendered from it.
          *
          */
         includeMedia?: boolean;
