@@ -22279,8 +22279,14 @@ export type AutomationTriggerField = {
     type: 'comment.keyword' | 'comment.live' | 'story.reply' | 'story.mention';
     profileId: string;
     accountId: string;
+    /**
+     * The platform id of the post or story it answers. With platformPostId and postId both null, it answers every one on the account.
+     */
     platformPostId?: string | null;
     targetType?: 'post' | 'ad';
+    /**
+     * The id of a Zernio post, to bind one that is still scheduled: leave platformPostId out. It answers nothing until it publishes on accountId, then platformPostId is filled in.
+     */
     postId?: string | null;
     postTitle?: string | null;
     filter: {
@@ -23937,7 +23943,7 @@ export type Automation = {
             [key: string]: unknown | string;
         };
         /**
-         * Comment to DM: the post or story it answers. Null answers every one.
+         * Comment to DM: the post or story it answers. With platformPostId and postId both null, it answers every one on the account. Null with a postId: it answers nothing until that post publishes.
          */
         platformPostId?: string | null;
         /**
@@ -24436,7 +24442,7 @@ export type Automation = {
             [key: string]: unknown | string;
         };
         /**
-         * Comment to DM: the post or story it answers. Null answers every one.
+         * Comment to DM: the post or story it answers. With platformPostId and postId both null, it answers every one on the account. Null with a postId: it answers nothing until that post publishes.
          */
         platformPostId?: string | null;
         /**
@@ -25545,7 +25551,7 @@ export type ActivatedAutomation = {
             [key: string]: unknown | string;
         };
         /**
-         * Comment to DM: the post or story it answers. Null answers every one.
+         * Comment to DM: the post or story it answers. With platformPostId and postId both null, it answers every one on the account. Null with a postId: it answers nothing until that post publishes.
          */
         platformPostId?: string | null;
         /**
@@ -26054,7 +26060,7 @@ export type ActivatedAutomation = {
             [key: string]: unknown | string;
         };
         /**
-         * Comment to DM: the post or story it answers. Null answers every one.
+         * Comment to DM: the post or story it answers. With platformPostId and postId both null, it answers every one on the account. Null with a postId: it answers nothing until that post publishes.
          */
         platformPostId?: string | null;
         /**

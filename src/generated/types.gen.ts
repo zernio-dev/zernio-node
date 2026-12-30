@@ -8982,7 +8982,7 @@ export type CommentAutomationDefinition = {
          */
         accountId: string;
         /**
-         * The platform post or story it answers, or the Meta ad id when targetType is ad. Null answers every one. One active automation per post.
+         * The platform post or story it answers, or the Meta ad id when targetType is ad. With platformPostId and postId both null, it answers every one on the account. Null with a postId: it answers nothing until that post publishes. One active automation per post.
          */
         platformPostId?: (string) | null;
         /**
