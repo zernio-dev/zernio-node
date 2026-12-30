@@ -14029,6 +14029,10 @@ export type ManagedAdReview = {
      */
     expectedBy: string | null;
     /**
+     * Set when a vehicle ad is paused for something you fix in Merchant Center, then ask for a recheck: `merchant_link_gone` (connect it again), `vehicle_store_changed` (its website or vehicle links changed), `vehicle_store_unreadable` (give Zernio read access again) or `vehicle_store_empty` (it has no vehicles). Null for any other pause and stage.
+     */
+    pauseReason: ('merchant_link_gone' | 'vehicle_store_changed' | 'vehicle_store_unreadable' | 'vehicle_store_empty') | null;
+    /**
      * Whether customer edits to reviewed fields are allowed on this ad.
      */
     canEdit: boolean;
@@ -14370,6 +14374,10 @@ export type DisputedManagedAdReview = {
      * With staff_review: when a person should have checked the ad (ISO 8601). Null otherwise.
      */
     expectedBy: string | null;
+    /**
+     * Set when a vehicle ad is paused for something you fix in Merchant Center, then ask for a recheck: `merchant_link_gone` (connect it again), `vehicle_store_changed` (its website or vehicle links changed), `vehicle_store_unreadable` (give Zernio read access again) or `vehicle_store_empty` (it has no vehicles). Null for any other pause and stage.
+     */
+    pauseReason: ('merchant_link_gone' | 'vehicle_store_changed' | 'vehicle_store_unreadable' | 'vehicle_store_empty') | null;
     /**
      * Whether customer edits to reviewed fields are allowed on this ad.
      */
@@ -95847,7 +95855,7 @@ export type GetManagedAdAccountMerchantCenterConnectionResponses = {
             websiteUrl: string;
             connectedAt: string | null;
             /**
-             * What to do next, or why the link stopped. Null while connected.
+             * What to do next, or why the link stopped. Null when there is nothing to do.
              */
             message: string | null;
         } | null;
@@ -95980,9 +95988,13 @@ export type ConnectManagedAdAccountMerchantCenterResponses = {
             websiteUrl: string;
             connectedAt: string | null;
             /**
-             * What to do next, or why the link stopped. Null while connected.
+             * What to do next, or why the link stopped. Null when there is nothing to do.
              */
             message: string | null;
+            /**
+             * Whether Zernio can read the vehicles, which approving a vehicle ad needs. When false, give Zernio read access in Merchant Center and send the same request again. Null until connected, or when Google did not answer.
+             */
+            canReadVehicles: boolean | null;
         };
     };
 };

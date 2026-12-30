@@ -99148,6 +99148,10 @@ export type ListManagedAdReviewsResponse = ({
     platform: 'metaads' | 'googleads';
     managedAdAccountId: string;
     /**
+     * Set when a vehicle ad is paused for something you fix in Merchant Center: `merchant_link_gone`, `vehicle_store_changed`, `vehicle_store_unreadable` or `vehicle_store_empty`. Null for any other pause and stage.
+     */
+    pauseReason?: ('merchant_link_gone' | 'vehicle_store_changed' | 'vehicle_store_unreadable' | 'vehicle_store_empty') | null;
+    /**
      * Whether customer edits to reviewed fields are allowed on this ad.
      */
     canEdit?: boolean;
