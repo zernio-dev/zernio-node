@@ -10877,7 +10877,7 @@ export const getMessageAttachment = <ThrowOnError extends boolean = false>(optio
  * `commentCount` semantics differ by platform:
  *
  * - YouTube's and Instagram's include replies.
- * - Facebook's counts top-level comments only.
+ * - Facebook's counts top-level comments only. On a post with several photos it includes the comments on each photo.
  *
  */
 export const listInboxComments = <ThrowOnError extends boolean = false>(options?: OptionsLegacyParser<ListInboxCommentsData, ThrowOnError>) => {
@@ -10906,6 +10906,8 @@ export const listInboxComments = <ThrowOnError extends boolean = false>(options?
  * ### Facebook order
  *
  * Facebook returns top-level comments oldest first, so on a post with many comments the newest ones are on the last page: follow `cursor` to the end. To act on new comments as they arrive, subscribe to the `comment.received` webhook.
+ *
+ * On a post with several photos, the post's own comments come first, then the comments on each photo.
  *
  * ### Caching
  *
