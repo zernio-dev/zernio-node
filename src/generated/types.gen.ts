@@ -90323,7 +90323,8 @@ export type UpdateAdSetData = {
          * - **X objectives:** X decides which strategy the objective allows (TARGET only on REACH, FOLLOWERS and WEBSITE_CLICKS; MAX not on REACH or FOLLOWERS).
          * - **Reddit:** see the mapping in the description above (LOWEST_COST_WITH_MIN_ROAS returns 422).
          * - **Apple Ads:** `LOWEST_COST_WITH_BID_CAP` with `bidAmount`, the ad group's max cost per tap in the ad account's currency. Any other strategy returns 422.
-         * - **Others** (linkedin, pinterest, google): 501 Not Implemented when bidStrategy is set.
+         * - **LinkedIn:** changes only the amount (`unitCost`) of the bid the LinkedIn campaign already has: `LOWEST_COST_WITH_BID_CAP` with `bidAmount` on a manual bid, `COST_CAP` with `bidAmount` on a cost cap or target cost. Another kind of bid returns 400, and a campaign LinkedIn bids for automatically returns 409.
+         * - **Others** (pinterest, google): 501 Not Implemented when bidStrategy is set.
          *
          */
         bidStrategy?: (BidStrategy);
