@@ -66301,6 +66301,12 @@ export type UpdateDefaultAccountDestinationErrors = {
      */
     500: _Error;
     /**
+     * Bad gateway: the platform behind this request answered with an error.
+     *
+     * Error codes: `platform_api_error`.
+     */
+    502: _Error;
+    /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
      * Error codes: `oauth_apps_unavailable`, `platform_disabled`, `temporarily_unavailable`.
