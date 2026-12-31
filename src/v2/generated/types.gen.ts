@@ -57822,9 +57822,9 @@ export type CreateConnectionData = {
          */
         signup?: 'hosted';
         /**
-         * With signup hosted: the language of the page and its follow-along guide. Defaults to en; the explainer videos stay in English.
+         * With signup hosted: the language of the page and its follow-along guide. he shows them right to left. Defaults to en; the explainer videos stay in English.
          */
-        language?: 'en' | 'es' | 'pt-BR';
+        language?: 'en' | 'es' | 'pt-BR' | 'he';
         /**
          * With signup hosted: business details Meta's popup fills in when the user creates a business portfolio. The user can edit them, and Meta does not use them for a portfolio that already exists. They travel in the fragment of authUrl, so whoever holds the link can read them.
          */
