@@ -152909,7 +152909,7 @@ export type ListSipTrunksErrors = {
     /**
      * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
      *
-     * Error codes: `feature_not_available`, `insufficient_permissions`, `platform_api_error`.
+     * Error codes: `insufficient_permissions`, `platform_api_error`.
      */
     403: _Error;
     /**
@@ -161507,7 +161507,7 @@ export type ListImessageAvailableNumbersErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `unknown_field`.
      */
     400: _Error;
     /**
@@ -161588,7 +161588,7 @@ export type ReserveImessageAvailableNumberErrors = {
     /**
      * Bad request: the request was refused as sent. Fix it, then resend.
      *
-     * Error codes: `invalid_field_value`, `missing_required_field`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
+     * Error codes: `invalid_field_value`, `platform_api_error`, `staging_not_supported`, `unknown_field`.
      */
     400: _Error;
     /**
