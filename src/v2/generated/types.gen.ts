@@ -12115,7 +12115,7 @@ export type ManagedGoogleVerification = {
      */
     platformAdAccountId: string | null;
     /**
-     * Nothing to do for the business.
+     * Nothing to do for the business, unless missingDetails lists something.
      */
     display: 'handled';
     verified: boolean;
@@ -12123,6 +12123,10 @@ export type ManagedGoogleVerification = {
      * not_asked while Google has not asked for verification, in_progress once it has, verified once Google confirmed the advertiser.
      */
     stage: 'not_asked' | 'in_progress' | 'verified';
+    /**
+     * What the application still lacks for Google to verify the business: send it with updateManagedBusiness, as registeredAddress and registrationDocumentKey. Absent when nothing is missing.
+     */
+    missingDetails?: Array<'registered_address' | 'registration_document'>;
 } | {
     /**
      * The ad account by Zernio's id.

@@ -98539,7 +98539,7 @@ export type GetManagedAdsEnrollmentResponse = ({
          */
         platformAdAccountId: (string) | null;
         /**
-         * `handled`: Zernio completes the verification, nothing for you to do. `documents_needed`: upload what `needs` lists. `verify_with_google`: verify at Google, at `link`, which Zernio shared (usually for an individual applicant).
+         * `handled`: Zernio completes the verification, nothing for you to do unless `missingDetails` lists something. `documents_needed`: upload what `needs` lists. `verify_with_google`: verify at Google, at `link`, which Zernio shared (usually for an individual applicant).
          */
         display: 'handled' | 'documents_needed' | 'verify_with_google';
         /**
@@ -98550,6 +98550,10 @@ export type GetManagedAdsEnrollmentResponse = ({
          * With `handled`: `not_asked` while Google has not asked for verification, `in_progress` once it has, `verified` once Google confirmed the advertiser.
          */
         stage?: 'not_asked' | 'in_progress' | 'verified';
+        /**
+         * With `handled`: what the application still lacks for Google to verify the business. Send it with `PATCH /v1/ads/managed/enrollment`, as `registeredAddress` and `registrationDocumentKey`. Absent when nothing is missing.
+         */
+        missingDetails?: Array<('registered_address' | 'registration_document')>;
         /**
          * With `verify_with_google`: Google's verification page.
          */

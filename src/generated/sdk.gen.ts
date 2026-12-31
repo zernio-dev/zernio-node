@@ -21683,6 +21683,7 @@ export const updateAdAccount = <ThrowOnError extends boolean = false>(options: O
  * - `enrollment`: the workspace's main business (the latest approved, else the one in review, else the latest). Null until the workspace applies (`POST /v1/ads/managed/enrollment`).
  * - `enrollments`: every business of the workspace, newest first.
  * - `googleVerifications`: one entry per Google ad account by Zernio. `display: documents_needed` lists the documents to upload (`needs`) before `deadline`; upload them with `POST /v1/ads/managed/enrollment/document`, then attach them with `PATCH /v1/ads/managed/enrollment`. `display: verify_with_google`: once Zernio shares Google's verification link (usually for an individual), verify at `link` before `deadline`.
+ * - `googleVerifications[].missingDetails`: what the application still lacks for Google to verify the business. Send it with `PATCH /v1/ads/managed/enrollment`.
  *
  * Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs a full-access key or a signed-in session (a profile-scoped key answers 403), and the workspace's owner, an admin or a billing admin.
  *
