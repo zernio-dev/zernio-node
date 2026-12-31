@@ -33734,7 +33734,7 @@ export type MessageReceivedWebhook = {
         attribution: MessageSendAttribution;
         workflowTap?: WorkflowButtonTap;
         /**
-         * What the platform sent beside the message: quick reply and postback payloads, an ad referral, a WhatsApp order or location.
+         * What the platform sent beside the message: quick reply and postback payloads, an ad referral, a WhatsApp order or location. On a WhatsApp, Instagram or Facebook Messenger reply that quotes a message, `quotedMessageId` is the quoted message id as the platform sent it. On WhatsApp, when Zernio has the quoted message stored, `quotedMessage` adds `messageId` (Zernio's id) and `platformMessageId` (the stored platform id, which can differ from `quotedMessageId`).
          */
         metadata?: {};
         /**
