@@ -76087,7 +76087,7 @@ export type GetWhatsAppPricingAnalyticsResponse = ({
          */
         volume: (number) | null;
         /**
-         * Approximate charge, in the currency given by `currency`.
+         * Approximate charge, in the currency given by `currency`. Null when Meta withholds it.
          */
         cost: (number) | null;
     }>;

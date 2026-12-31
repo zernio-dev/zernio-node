@@ -13459,6 +13459,8 @@ export const getWhatsAppNumberInfo = <ThrowOnError extends boolean = false>(opti
  * Get pricing analytics
  * Message volume and approximate cost for one connected WhatsApp number. Read live from Meta's `pricing_analytics` on the WhatsApp Business Account and scoped to that account's phone number.
  *
+ * Meta withholds the cost of most numbers connected through Embedded Signup. `cost` is then null, and a query with COST in `metricTypes` can be refused with a 400.
+ *
  * Meta's figures are approximate and can lag; Meta bills from its own invoice.
  *
  * Meta limits how far back and how fine the data goes (for example HALF_HOUR only over short ranges), and answers out-of-range requests with an error.
