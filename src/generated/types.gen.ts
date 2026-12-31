@@ -76741,6 +76741,10 @@ export type PurchasePhoneNumberError = (unknown | {
 } | (ApiKeyRateLimitError | ErrorResponse) | {
     error?: string;
     code?: 'CARRIER_UNAVAILABLE';
+    /**
+     * Always true for this response.
+     */
+    retryable?: boolean;
 });
 
 export type GetPhoneNumberClaimData = {
@@ -77296,6 +77300,10 @@ export type PurchaseWhatsAppPhoneNumberError = (unknown | ErrorResponse | {
 } | (ApiKeyRateLimitError | ErrorResponse) | {
     error?: string;
     code?: 'CARRIER_UNAVAILABLE';
+    /**
+     * Always true for this response.
+     */
+    retryable?: boolean;
 });
 
 export type ListWhatsAppNumberCountriesResponse = ({
