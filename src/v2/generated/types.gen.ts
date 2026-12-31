@@ -34726,6 +34726,10 @@ export type PurgedConversations = {
      * Stored messages deleted from Zernio. Nothing is deleted on the upstream platforms.
      */
     deletedMessages: number;
+    /**
+     * Contacts deleted because they had no channel left. Always 0 without `deleteContacts: true`.
+     */
+    deletedContacts: number;
 };
 
 export type ConversationDetail = {
@@ -180326,6 +180330,10 @@ export type PurgeConversationsData = {
          * Limit the purge to this single connected account.
          */
         accountId?: string;
+        /**
+         * Set to true to also remove the purged accounts from your contacts, and delete each contact left with no channel. This also deletes their marketing opt-outs and blocks. Off by default.
+         */
+        deleteContacts?: boolean;
     };
     headers: {
         'idempotency-key': string;
