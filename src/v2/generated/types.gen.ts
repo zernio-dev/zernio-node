@@ -7951,7 +7951,7 @@ export type AdAccountAdRequest = {
         values: Array<string>;
     }>;
     /**
-     * Google Search only: phone numbers shown with the ad.
+     * Google Search only: phone numbers shown with the ad. Refused with a 400 on an ad account by Zernio until the extra terms Google needs for phone numbers are accepted there.
      */
     callAssets?: Array<{
         countryCode: string;
@@ -21594,6 +21594,10 @@ export type AdAlert = {
     severity: 'error' | 'warning' | 'info';
     title: string;
     message: string;
+    /**
+     * Why a running Google search campaign on an ad account with a prepaid balance spends nothing 48 hours after it could start. Only on a delivery_issue alert about that. few_searches: under 200 searches a month for its keywords in its area. click_limit: most of those searches cost more per click than its limit. ad_rank: other ads show first because of bid or ad quality.
+     */
+    reason?: 'few_searches' | 'click_limit' | 'ad_rank';
     platform: string;
     platformAdAccountId: string;
     entity: {
