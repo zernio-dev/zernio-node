@@ -50806,7 +50806,7 @@ export type SelectInstagramAccountData = {
 export type SelectInstagramAccountResponse = ({
     message?: string;
     /**
-     * Redirect URL if a custom redirect_url was provided. On an ads connect it also carries `adsAccountId`.
+     * Redirect URL if a custom redirect_url was provided. On an ads connect it also carries `adsAccountId`, and `missing_permissions` (comma-separated) when the user left out a requested area.
      */
     redirect_url?: string;
     /**
