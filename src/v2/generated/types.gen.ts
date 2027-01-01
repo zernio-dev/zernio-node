@@ -14091,7 +14091,7 @@ export type ManagedAdChange = {
      */
     id: string;
     /**
-     * pending: in the Zernio check, or being written to the network. applied: passed and written. rejected: refused, never written. failed: passed, but the network refused the write or the account could not take it. Zernio does not retry it by itself: send the edit again.
+     * pending: in the Zernio check, or being written to the network. applied: passed and written. rejected: refused, never written. failed: passed, but the network refused the write or the account could not take it. Zernio does not retry it by itself: send the edit again. Sending it again does not help when the reason says extra terms must be accepted for phone numbers: send it without the phone number.
      */
     status: 'pending' | 'applied' | 'rejected' | 'failed';
     /**
