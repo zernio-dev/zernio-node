@@ -36424,7 +36424,10 @@ export type CreatorCampaign = {
     type: string;
     currency: string;
     platforms: Array<string>;
-    economics: {};
+    economics: {
+        countPinImpressions?: boolean;
+        [key: string]: unknown | boolean | undefined;
+    };
     hasOpenInvite: boolean;
     /**
      * Spent from the budget so far, in cents.
@@ -36581,7 +36584,10 @@ export type CreatorCampaign = {
         reason: ('closed' | 'started' | 'earned' | 'joined') | null;
         [key: string]: unknown | ('open' | 'increase_only' | 'locked') | (('closed' | 'started' | 'earned' | 'joined') | null);
     };
-    [key: string]: unknown | string | ('draft' | 'active' | 'paused' | 'closed') | Array<string> | {} | boolean | number | (string | null) | (string | null) | (string | null) | ('submission' | 'publish') | (number | null) | ('none' | 'external' | 'treasury') | {
+    [key: string]: unknown | string | ('draft' | 'active' | 'paused' | 'closed') | Array<string> | {
+        countPinImpressions?: boolean;
+        [key: string]: unknown | boolean | undefined;
+    } | boolean | number | (string | null) | (string | null) | (string | null) | ('submission' | 'publish') | (number | null) | ('none' | 'external' | 'treasury') | {
         maxParticipants?: number;
         maxSubmissionsPerParticipantPerDay?: number;
         maxAccountsPerParticipant?: number;
@@ -37021,6 +37027,17 @@ export type CreatorCampaignSubmission = {
     reviewedBy: string | null;
     reviewedAt: string | null;
     viewsAtSubmission: number | null;
+    /**
+     * Pinterest counting unit. Static pins report impressions separately. Unknown counts zero until Pinterest confirms the type.
+     */
+    pinMetric?: ('views' | 'impressions' | 'unknown') | null;
+    impressions?: {
+        atSubmission: number | null;
+        latest: number | null;
+        eligible: number | null;
+        lastAccrued: number;
+        [key: string]: unknown | (number | null) | (number | null) | (number | null) | number;
+    };
     viewsLatest: number | null;
     viewsEligible: number | null;
     engagementsLatest: number | null;
@@ -37064,12 +37081,13 @@ export type CreatorCampaignSubmission = {
      */
     samples?: Array<{
         syncedAt: string;
+        impressions?: number;
         views: number;
         likes: number;
         comments: number;
         shares: number;
         saves: number;
-        [key: string]: unknown | string | number;
+        [key: string]: unknown | string | number | undefined;
     }>;
     [key: string]: unknown | string | boolean | {
         id: string;
@@ -37087,7 +37105,13 @@ export type CreatorCampaignSubmission = {
         accountHandle: string | null;
         publishedAt: string;
         [key: string]: unknown | (string | null) | (string | null) | (string | null) | string;
-    } | (string | null) | (string | null) | (string | null) | (string | null) | (string | null) | (number | null) | (number | null) | (number | null) | (number | null) | (number | null) | (string | null) | (string | null) | (string | null) | (number | null) | (number | null) | ({
+    } | (string | null) | (string | null) | (string | null) | (string | null) | (string | null) | (number | null) | (('views' | 'impressions' | 'unknown') | null) | {
+        atSubmission: number | null;
+        latest: number | null;
+        eligible: number | null;
+        lastAccrued: number;
+        [key: string]: unknown | (number | null) | (number | null) | (number | null) | number;
+    } | (number | null) | (number | null) | (number | null) | (number | null) | (string | null) | (string | null) | (string | null) | (number | null) | (number | null) | ({
         score: number;
         confidence: number | null;
         reasons: Array<unknown>;
@@ -37099,12 +37123,13 @@ export type CreatorCampaignSubmission = {
         [key: string]: unknown | string;
     }> | (string | null) | Array<{
         syncedAt: string;
+        impressions?: number;
         views: number;
         likes: number;
         comments: number;
         shares: number;
         saves: number;
-        [key: string]: unknown | string | number;
+        [key: string]: unknown | string | number | undefined;
     }> | undefined;
 };
 
@@ -37438,6 +37463,11 @@ export type CreatorCampaignMetricsTotals = {
         settledCents: number;
         [key: string]: unknown | number;
     };
+    impressions?: {
+        eligible: number;
+        total: number;
+        [key: string]: unknown | number;
+    };
     views: {
         eligible: number;
         total: number;
@@ -37495,6 +37525,10 @@ export type CreatorCampaignMetricsTotals = {
         budgetCents: number;
         consumedCents: number;
         settledCents: number;
+        [key: string]: unknown | number;
+    } | {
+        eligible: number;
+        total: number;
         [key: string]: unknown | number;
     } | {
         eligible: number;
@@ -37639,6 +37673,17 @@ export type CreatorCampaignMetricsPost = {
     status: string;
     submittedAt: string;
     viewsEligible: number | null;
+    /**
+     * Pinterest counting unit. Static pins report impressions separately. Unknown counts zero until Pinterest confirms the type.
+     */
+    pinMetric?: ('views' | 'impressions' | 'unknown') | null;
+    impressions?: {
+        atSubmission: number | null;
+        latest: number | null;
+        eligible: number | null;
+        lastAccrued: number;
+        [key: string]: unknown | (number | null) | (number | null) | (number | null) | number;
+    };
     viewsLatest: number | null;
     engagementsLatest: number | null;
     earnedCents: number;
@@ -37666,7 +37711,13 @@ export type CreatorCampaignMetricsPost = {
         displayName: string;
         avatarUrl: string | null;
         [key: string]: unknown | string | (string | null);
-    } | (number | null) | (number | null) | (number | null) | number | {
+    } | (number | null) | (('views' | 'impressions' | 'unknown') | null) | {
+        atSubmission: number | null;
+        latest: number | null;
+        eligible: number | null;
+        lastAccrued: number;
+        [key: string]: unknown | (number | null) | (number | null) | (number | null) | number;
+    } | (number | null) | (number | null) | number | {
         spendCents: number;
         impressions: number;
         clicks: number;
@@ -38132,7 +38183,10 @@ export type CreatorPortal = {
         /**
          * The pay terms without the budget; type picks the shape. A pool shows poolCents.
          */
-        economics: {};
+        economics: {
+            countPinImpressions?: boolean;
+            [key: string]: unknown | boolean | undefined;
+        };
         maxPostAgeMinutes: number | null;
         holdDays: number;
         trackingDays: number;
@@ -38162,7 +38216,10 @@ export type CreatorPortal = {
             }>;
         }>;
         sampleContentDueDays: number;
-        [key: string]: unknown | string | (string | null) | ({} | null) | Array<string> | (string | null) | (string | null) | (string | null) | {} | (number | null) | number | ('submission' | 'publish') | (number | null) | ('auto' | 'manual') | boolean | Array<{
+        [key: string]: unknown | string | (string | null) | ({} | null) | Array<string> | (string | null) | (string | null) | (string | null) | {
+            countPinImpressions?: boolean;
+            [key: string]: unknown | boolean | undefined;
+        } | (number | null) | number | ('submission' | 'publish') | (number | null) | ('auto' | 'manual') | boolean | Array<{
             productId: string;
             title: string;
             imageUrl: string | null;
@@ -38326,7 +38383,10 @@ export type CreatorPortal = {
         /**
          * The pay terms without the budget; type picks the shape. A pool shows poolCents.
          */
-        economics: {};
+        economics: {
+            countPinImpressions?: boolean;
+            [key: string]: unknown | boolean | undefined;
+        };
         maxPostAgeMinutes: number | null;
         holdDays: number;
         trackingDays: number;
@@ -38356,7 +38416,10 @@ export type CreatorPortal = {
             }>;
         }>;
         sampleContentDueDays: number;
-        [key: string]: unknown | string | (string | null) | ({} | null) | Array<string> | (string | null) | (string | null) | (string | null) | {} | (number | null) | number | ('submission' | 'publish') | (number | null) | ('auto' | 'manual') | boolean | Array<{
+        [key: string]: unknown | string | (string | null) | ({} | null) | Array<string> | (string | null) | (string | null) | (string | null) | {
+            countPinImpressions?: boolean;
+            [key: string]: unknown | boolean | undefined;
+        } | (number | null) | number | ('submission' | 'publish') | (number | null) | ('auto' | 'manual') | boolean | Array<{
             productId: string;
             title: string;
             imageUrl: string | null;
@@ -38486,6 +38549,11 @@ export type CreatorPortalSubmission = {
     earnedCents: number;
     hasSparkCode: boolean;
     publishedAt: string | null;
+    /**
+     * Pinterest counting unit. Static pins report impressions separately. Unknown counts zero until Pinterest confirms the type.
+     */
+    pinMetric?: ('views' | 'impressions' | 'unknown') | null;
+    impressions?: number;
     views: number;
     engagements: number | null;
     viewsFromAds: number | null;
@@ -38497,7 +38565,7 @@ export type CreatorPortalSubmission = {
     flags: Array<string>;
     trackingEndsAt: string | null;
     draftId: string | null;
-    [key: string]: unknown | string | (string | null) | number | boolean | (string | null) | (number | null) | (number | null) | (string | null) | Array<string> | (string | null) | (string | null);
+    [key: string]: unknown | string | (string | null) | number | boolean | (string | null) | (('views' | 'impressions' | 'unknown') | null) | (number | null) | (number | null) | (string | null) | Array<string> | (string | null) | (string | null) | undefined;
 };
 
 export type CreatorPortalDraft = {
@@ -183385,6 +183453,10 @@ export type CreateCreatorCampaignData = {
         brandName: string;
         economics: {
             type: 'cpm';
+            /**
+             * Count static Pinterest pin impressions at the video view rate. Omit or set false for video views only.
+             */
+            countPinImpressions?: boolean;
             metric?: 'views' | 'engagements';
             engagementTypes?: Array<'likes' | 'comments' | 'shares' | 'saves'>;
             ratePer1kCents: number;
@@ -183394,6 +183466,10 @@ export type CreateCreatorCampaignData = {
             budgetCents: number;
         } | {
             type: 'per_post';
+            /**
+             * Count static Pinterest pin impressions at the video view rate. Omit or set false for video views only.
+             */
+            countPinImpressions?: boolean;
             perApprovedPostCents: number;
             maxPostsPerParticipant?: number;
             maxPostsPeriod?: 'campaign' | 'week';
@@ -183425,6 +183501,10 @@ export type CreateCreatorCampaignData = {
             budgetCents: number;
         } | {
             type: 'pool';
+            /**
+             * Count static Pinterest pin impressions at the video view rate. Omit or set false for video views only.
+             */
+            countPinImpressions?: boolean;
             budgetCents: number;
             minViewsToQualify: number;
             organicViewsOnly?: boolean;
@@ -183691,6 +183771,10 @@ export type UpdateCreatorCampaignData = {
         settlement?: 'none' | 'external' | 'treasury';
         economics?: {
             type: 'cpm';
+            /**
+             * Count static Pinterest pin impressions at the video view rate. Omit or set false for video views only.
+             */
+            countPinImpressions?: boolean;
             metric?: 'views' | 'engagements';
             engagementTypes?: Array<'likes' | 'comments' | 'shares' | 'saves'>;
             ratePer1kCents: number;
@@ -183700,6 +183784,10 @@ export type UpdateCreatorCampaignData = {
             budgetCents: number;
         } | {
             type: 'per_post';
+            /**
+             * Count static Pinterest pin impressions at the video view rate. Omit or set false for video views only.
+             */
+            countPinImpressions?: boolean;
             perApprovedPostCents: number;
             maxPostsPerParticipant?: number;
             maxPostsPeriod?: 'campaign' | 'week';
@@ -183731,6 +183819,10 @@ export type UpdateCreatorCampaignData = {
             budgetCents: number;
         } | {
             type: 'pool';
+            /**
+             * Count static Pinterest pin impressions at the video view rate. Omit or set false for video views only.
+             */
+            countPinImpressions?: boolean;
             budgetCents: number;
             minViewsToQualify: number;
             organicViewsOnly?: boolean;

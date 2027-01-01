@@ -8660,6 +8660,19 @@ export type CampaignSettlement = {
 };
 
 export type CampaignSubmission = {
+    /**
+     * Pinterest counting unit. Unknown counts zero until Pinterest confirms the type.
+     */
+    pinMetric?: ('views' | 'impressions' | 'unknown') | null;
+    /**
+     * Static Pinterest pin counts. The corresponding view fields are null.
+     */
+    impressions?: {
+        atSubmission?: (number) | null;
+        latest?: (number) | null;
+        eligible?: (number) | null;
+        lastAccrued?: number;
+    };
     id: string;
     campaignId: string;
     participantId: string;
@@ -8786,6 +8799,11 @@ export type CampaignSubmission = {
         publishedAt: string;
     };
 };
+
+/**
+ * Pinterest counting unit. Unknown counts zero until Pinterest confirms the type.
+ */
+export type pinMetric = 'views' | 'impressions' | 'unknown';
 
 export type platform5 = 'tiktok' | 'instagram' | 'youtube' | 'threads' | 'pinterest' | 'facebook' | 'twitter';
 
@@ -12189,6 +12207,10 @@ export type CreatorCampaignEconomicsCommission = {
 export type type18 = 'commission';
 
 export type CreatorCampaignEconomicsCpm = {
+    /**
+     * Count image and carousel pin impressions at the video view rate. Applies to view CPM, post bonuses and pool shares. Defaults to false.
+     */
+    countPinImpressions?: boolean;
     type: 'cpm';
     /**
      * What the rate pays on. `engagements` counts the `engagementTypes` as each platform reports them, and `minViewsToEarn` then applies to engagements. Fixed once the campaign leaves draft.
@@ -12217,6 +12239,10 @@ export type CreatorCampaignEconomicsCpm = {
 export type metric3 = 'views' | 'engagements';
 
 export type CreatorCampaignEconomicsPerPost = {
+    /**
+     * Count image and carousel pin impressions at the video view rate. Applies to view CPM, post bonuses and pool shares. Defaults to false.
+     */
+    countPinImpressions?: boolean;
     type: 'per_post';
     /**
      * Base pay per approved post in cents. May be 0 when `viewBonuses` is set (view-bonus-only per-post campaign).
@@ -12246,6 +12272,10 @@ export type CreatorCampaignEconomicsPerPost = {
 export type maxPostsPeriod = 'campaign' | 'week';
 
 export type CreatorCampaignEconomicsPool = {
+    /**
+     * Count image and carousel pin impressions at the video view rate. Applies to view CPM, post bonuses and pool shares. Defaults to false.
+     */
+    countPinImpressions?: boolean;
     type: 'pool';
     budgetCents: number;
     minViewsToQualify: number;
