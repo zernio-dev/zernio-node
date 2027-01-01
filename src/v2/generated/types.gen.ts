@@ -1938,6 +1938,10 @@ export type _Error = {
              */
             googleError?: {};
             /**
+             * On invalid_field_value for a Google Ads query that leaves a field out of SELECT: your query with the field added. Google can then return more rows, with the numbers split between them.
+             */
+            correctedQuery?: string;
+            /**
              * On audience_in_use: how many uses the list has, also past the 100 in uses.
              */
             useCount?: number;
