@@ -275,6 +275,7 @@ export function createNamespaces(transport: Transport<OperationId>) {
       listAccountBlockedUsersAll: (options: OperationInput<T.ListAccountBlockedUsersData>) => transport.paginate<T.ListAccountBlockedUsersResponse>('listAccountBlockedUsers', options),
       blockAccountUser: (options: OperationInput<T.BlockAccountUserData>) => transport.send<T.BlockAccountUserResponse>('blockAccountUser', options),
       unblockAccountUser: (options: OperationInput<T.UnblockAccountUserData>) => transport.send<T.UnblockAccountUserResponse>('unblockAccountUser', options),
+      createCatalogAccess: (options: OperationInput<T.CreateCatalogAccessData>) => transport.send<T.CreateCatalogAccessResponse>('createCatalogAccess', options),
     },
     accountGroups: {
       listAccountGroups: (options?: OperationInput<T.ListAccountGroupsData>) => transport.send<T.ListAccountGroupsResponse>('listAccountGroups', options),

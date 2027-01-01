@@ -21948,7 +21948,7 @@ export type ParameterCatalogId = string;
 export type ParameterCatalogProductId = string;
 
 /**
- * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet
+ * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. Add the permission once per login with Connect catalogs, in the Catalogs tab of the dashboard
  */
 export type ParameterCatalogTokenAccountId = string;
 
@@ -75343,7 +75343,7 @@ export type ListWhatsAppCatalogsData = {
          */
         accountId: string;
         /**
-         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet
+         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. Add the permission once per login with Connect catalogs, in the Catalogs tab of the dashboard
          */
         catalogAccountId?: string;
     };
@@ -75413,7 +75413,7 @@ export type UnlinkWhatsAppCatalogData = {
          */
         accountId: string;
         /**
-         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet
+         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. Add the permission once per login with Connect catalogs, in the Catalogs tab of the dashboard
          */
         catalogAccountId?: string;
         /**
@@ -75448,7 +75448,7 @@ export type GetWhatsAppCommerceSettingsData = {
          */
         accountId: string;
         /**
-         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet
+         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. Add the permission once per login with Connect catalogs, in the Catalogs tab of the dashboard
          */
         catalogAccountId?: string;
     };
@@ -104255,7 +104255,7 @@ export type ListAdCatalogsData = {
          */
         businessId?: string;
         /**
-         * A facebook, instagram or metaads account whose token is used instead of the account's own (needed for WhatsApp connections, whose token cannot manage catalogs). It works only when its Meta login carries catalog_management, and catalog_management is pending Meta App Review, so your connections do not hold it yet.
+         * A facebook, instagram or metaads account whose token is used instead of the account's own (needed for WhatsApp connections, whose token cannot manage catalogs). It works only when its Meta login carries catalog_management, added once per login with Connect catalogs, in the Catalogs tab of the dashboard.
          */
         catalogAccountId?: string;
     };
@@ -104333,7 +104333,7 @@ export type GetAdCatalogData = {
          */
         accountId: string;
         /**
-         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet
+         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. Add the permission once per login with Connect catalogs, in the Catalogs tab of the dashboard
          */
         catalogAccountId?: string;
     };
@@ -104368,7 +104368,7 @@ export type DeleteAdCatalogData = {
          */
         accountId: string;
         /**
-         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet
+         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. Add the permission once per login with Connect catalogs, in the Catalogs tab of the dashboard
          */
         catalogAccountId?: string;
     };
@@ -104408,7 +104408,7 @@ export type ListAdCatalogProductsData = {
          */
         after?: string;
         /**
-         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet
+         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. Add the permission once per login with Connect catalogs, in the Catalogs tab of the dashboard
          */
         catalogAccountId?: string;
         limit?: number;
@@ -104521,7 +104521,7 @@ export type GetAdCatalogBatchData = {
          */
         accountId: string;
         /**
-         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet
+         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. Add the permission once per login with Connect catalogs, in the Catalogs tab of the dashboard
          */
         catalogAccountId?: string;
     };
@@ -104571,7 +104571,7 @@ export type GetAdCatalogProductData = {
          */
         accountId: string;
         /**
-         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet
+         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. Add the permission once per login with Connect catalogs, in the Catalogs tab of the dashboard
          */
         catalogAccountId?: string;
     };
@@ -104644,7 +104644,7 @@ export type DeleteAdCatalogProductData = {
          */
         accountId: string;
         /**
-         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet
+         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. Add the permission once per login with Connect catalogs, in the Catalogs tab of the dashboard
          */
         catalogAccountId?: string;
     };
@@ -104680,7 +104680,7 @@ export type ListAdCatalogFeedsData = {
          */
         accountId: string;
         /**
-         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet
+         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. Add the permission once per login with Connect catalogs, in the Catalogs tab of the dashboard
          */
         catalogAccountId?: string;
     };
@@ -104752,7 +104752,7 @@ export type ListAdCatalogFeedUploadsData = {
          */
         accountId: string;
         /**
-         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet
+         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. Add the permission once per login with Connect catalogs, in the Catalogs tab of the dashboard
          */
         catalogAccountId?: string;
     };
@@ -104820,7 +104820,7 @@ export type ListAdCatalogProductSetsData = {
          */
         accountId: string;
         /**
-         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet
+         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. Add the permission once per login with Connect catalogs, in the Catalogs tab of the dashboard
          */
         catalogAccountId?: string;
     };
@@ -104930,7 +104930,7 @@ export type DeleteAdCatalogProductSetData = {
          */
         accountId: string;
         /**
-         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet
+         * A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. Add the permission once per login with Connect catalogs, in the Catalogs tab of the dashboard
          */
         catalogAccountId?: string;
     };

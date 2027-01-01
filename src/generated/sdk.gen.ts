@@ -13179,7 +13179,7 @@ export const getWhatsAppLibraryTemplate = <ThrowOnError extends boolean = false>
  * List the catalogs linked to a WhatsApp number
  * Lists the Meta Commerce catalogs connected to the number's WhatsApp Business Account.
  *
- * Pass `catalogAccountId`. The WhatsApp connection's own (embedded signup) token answers an empty list even when a catalog is linked; only a Meta login with catalog_management sees the link, and catalog_management is pending Meta App Review, so your connections do not hold it yet.
+ * Pass `catalogAccountId`. The WhatsApp connection's own (embedded signup) token answers an empty list even when a catalog is linked; only a Meta login with catalog_management sees the link. Add the permission once per login with Connect catalogs, in the Catalogs tab of the dashboard.
  *
  * A linked catalog is what product, product_list and catalog_message interactive messages sell from (see POST /v1/inbox/conversations/{conversationId}/messages). It is also what customers browse in the WhatsApp app.
  *
@@ -13197,7 +13197,7 @@ export const listWhatsAppCatalogs = <ThrowOnError extends boolean = false>(optio
  * Link a catalog to a WhatsApp number
  * Connects a Meta Commerce catalog (owned by the same business portfolio as the WhatsApp Business Account) to the number's WABA. The WhatsApp connection's own token cannot do this, so it needs `catalogAccountId` naming a facebook, instagram or metaads account whose Meta login carries catalog_management.
  *
- * catalog_management is pending Meta App Review, so your connections do not hold it yet.
+ * Add that permission once per login with Connect catalogs, in the Catalogs tab of the dashboard.
  */
 export const linkWhatsAppCatalog = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<LinkWhatsAppCatalogData, ThrowOnError>) => {
     return (options?.client ?? client).post<LinkWhatsAppCatalogResponse, LinkWhatsAppCatalogError, ThrowOnError>({
@@ -23442,7 +23442,7 @@ export const getLinkedInSupplyForecast = <ThrowOnError extends boolean = false>(
  *
  * ### Permission
  *
- * Listing catalogs needs catalog_management on the Meta login. The permission is pending Meta App Review: until it is approved, Meta grants it only to people with a role on Zernio's Meta app.
+ * Listing catalogs needs catalog_management on the Meta login. A normal connect does not ask for it: add it once per login with Connect catalogs, in the Catalogs tab of the dashboard.
  *
  * So your connections get the 403 below (Meta's code 100 "This application has not been approved to use this api"), and neither reconnecting nor passing catalogAccountId changes that.
  *
@@ -28649,7 +28649,7 @@ export const listCommerceCatalogSyncs = <ThrowOnError extends boolean = false>(o
  *
  * ### Catalog account
  *
- * `catalogAccountId` is a connected facebook, instagram or metaads account whose Meta login can manage the catalog (the catalog_management permission). catalog_management is pending Meta App Review, so your connections do not hold it yet. Find catalogs with `GET /v1/ads/catalogs`.
+ * `catalogAccountId` is a connected facebook, instagram or metaads account whose Meta login can manage the catalog (the catalog_management permission, added once per login with Connect catalogs, in the Catalogs tab of the dashboard). Find catalogs with `GET /v1/ads/catalogs`.
  *
  */
 export const createCommerceCatalogSync = <ThrowOnError extends boolean = false>(options: OptionsLegacyParser<CreateCommerceCatalogSyncData, ThrowOnError>) => {

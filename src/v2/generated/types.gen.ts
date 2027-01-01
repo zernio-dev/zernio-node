@@ -6253,6 +6253,21 @@ export type FacebookBlockedUser = {
     name: string | null;
 };
 
+export type CatalogAccess = {
+    /**
+     * The Facebook or Meta Ads connection whose login gets the permission. For an Instagram account it is the one its catalog calls run on.
+     */
+    accountId: string;
+    /**
+     * The Meta login to open for the person who connected the account.
+     */
+    authUrl: string;
+    /**
+     * When authUrl stops working.
+     */
+    expiresAt: string;
+};
+
 export type PickerSession = {
     id: string;
     url: string;
@@ -73677,6 +73692,108 @@ export type BlockAccountUserResponses = {
 
 export type BlockAccountUserResponse = BlockAccountUserResponses[keyof BlockAccountUserResponses];
 
+export type CreateCatalogAccessData = {
+    body: {
+        /**
+         * Where the person lands afterwards, with catalog_access=granted and accountId added to it, or error and error_message when catalogs were not connected.
+         */
+        redirectUrl: string;
+    };
+    path: {
+        accountId: string;
+    };
+    query?: never;
+    url: '/accounts/{accountId}/catalog-access';
+};
+
+export type CreateCatalogAccessErrors = {
+    /**
+     * Bad request: the request was refused as sent. Fix it, then resend.
+     *
+     * Error codes: `invalid_field_value`, `invalid_json_body`, `invalid_redirect_url`, `missing_required_field`, `platform_api_error`, `unknown_field`.
+     */
+    400: _Error;
+    /**
+     * Unauthorized: the API key or OAuth access token is missing, invalid, revoked or expired, or the connected account must be reconnected, or the connected platform refused the stored credentials. The error code says which.
+     *
+     * Error codes: `invalid_credentials`, `platform_api_error`, `reconnect_required`.
+     */
+    401: _Error;
+    /**
+     * Payment required: the account is paused, or this action needs a payment that did not go through.
+     *
+     * Error codes: `payment_required`, `platform_api_error`.
+     */
+    402: _Error;
+    /**
+     * Forbidden: the credential lacks the scope, plan or access this request needs, or the connected platform refused the action.
+     *
+     * Error codes: `ads_connection_read_only`, `feature_not_available`, `insufficient_permissions`, `invalid_resource_state`, `platform_api_error`, `profile_over_limit`.
+     */
+    403: _Error;
+    /**
+     * Not found: the resource does not exist, or the caller cannot see it.
+     *
+     * Error codes: `account_not_found`, `invalid_resource_state`, `platform_api_error`, `profile_not_found`, `user_not_found`.
+     */
+    404: _Error;
+    /**
+     * Conflict: the resource, or a request sent with the same Idempotency-Key, is in a state that refuses this request.
+     *
+     * Error codes: `account_parked`, `ads_connection_required`, `ambiguous_account`, `invalid_resource_state`, `platform_api_error`.
+     */
+    409: _Error;
+    /**
+     * Payload too large: the request body is over the size limit.
+     *
+     * Error codes: `payload_too_large`.
+     */
+    413: _Error;
+    /**
+     * Unprocessable: the request is well formed, but its content was refused.
+     *
+     * Error codes: `linked_account_required`, `platform_api_error`.
+     */
+    422: _Error;
+    /**
+     * Too many requests: a rate limit, budget or cap was reached, or the connected platform refused the call for now. Retry after the Retry-After header when it is sent; details.scope names the Zernio limit that refused it, when one did.
+     *
+     * Error codes: `platform_api_error`, `rate_limited`.
+     */
+    429: _Error;
+    /**
+     * Internal error: an unexpected failure on our side.
+     *
+     * Error codes: `internal_error`.
+     */
+    500: _Error;
+    /**
+     * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
+     *
+     * Error codes: `feature_not_available`, `internal_error`, `invalid_resource_state`, `temporarily_unavailable`.
+     */
+    503: _Error;
+    /**
+     * Another client error: a refusal from a connected platform may be relayed with the status the platform answered, with an error code such as platform_api_error.
+     */
+    '4XX': _Error;
+    /**
+     * Another server error: an upstream failure may be relayed, such as platform_api_error when a connected platform answers with a 5xx.
+     */
+    '5XX': _Error;
+};
+
+export type CreateCatalogAccessError = CreateCatalogAccessErrors[keyof CreateCatalogAccessErrors];
+
+export type CreateCatalogAccessResponses = {
+    /**
+     * Success
+     */
+    201: CatalogAccess;
+};
+
+export type CreateCatalogAccessResponse = CreateCatalogAccessResponses[keyof CreateCatalogAccessResponses];
+
 export type CreatePickerSessionData = {
     body: {
         accountId: string;
@@ -91794,7 +91911,7 @@ export type ListAccountCatalogsData = {
     };
     query?: {
         /**
-         * A second connection whose Meta login holds catalog_management, when accountId alone cannot read the catalog. catalog_management is pending Meta App Review, so your connections do not hold it yet.
+         * A second connection whose Meta login holds catalog_management, when accountId alone cannot read the catalog. Add it once per login with POST /v2/accounts/{accountId}/catalog-access.
          */
         catalogAccountId?: string;
         /**
@@ -91918,7 +92035,7 @@ export type CreateCatalogData = {
     };
     query?: {
         /**
-         * A second connection whose Meta login holds catalog_management, when accountId alone cannot read the catalog. catalog_management is pending Meta App Review, so your connections do not hold it yet.
+         * A second connection whose Meta login holds catalog_management, when accountId alone cannot read the catalog. Add it once per login with POST /v2/accounts/{accountId}/catalog-access.
          */
         catalogAccountId?: string;
         /**
@@ -92038,7 +92155,7 @@ export type DeleteCatalogData = {
          */
         accountId: string;
         /**
-         * A second connection whose Meta login holds catalog_management, when accountId alone cannot read the catalog. catalog_management is pending Meta App Review, so your connections do not hold it yet.
+         * A second connection whose Meta login holds catalog_management, when accountId alone cannot read the catalog. Add it once per login with POST /v2/accounts/{accountId}/catalog-access.
          */
         catalogAccountId?: string;
         /**
@@ -92152,7 +92269,7 @@ export type GetCatalogData = {
          */
         accountId: string;
         /**
-         * A second connection whose Meta login holds catalog_management, when accountId alone cannot read the catalog. catalog_management is pending Meta App Review, so your connections do not hold it yet.
+         * A second connection whose Meta login holds catalog_management, when accountId alone cannot read the catalog. Add it once per login with POST /v2/accounts/{accountId}/catalog-access.
          */
         catalogAccountId?: string;
     };
@@ -92260,7 +92377,7 @@ export type ListCatalogProductsData = {
          */
         accountId: string;
         /**
-         * A second connection whose Meta login holds catalog_management, when accountId alone cannot read the catalog. catalog_management is pending Meta App Review, so your connections do not hold it yet.
+         * A second connection whose Meta login holds catalog_management, when accountId alone cannot read the catalog. Add it once per login with POST /v2/accounts/{accountId}/catalog-access.
          */
         catalogAccountId?: string;
         /**
@@ -92408,7 +92525,7 @@ export type CreateCatalogProductData = {
          */
         accountId: string;
         /**
-         * A second connection whose Meta login holds catalog_management, when accountId alone cannot read the catalog. catalog_management is pending Meta App Review, so your connections do not hold it yet.
+         * A second connection whose Meta login holds catalog_management, when accountId alone cannot read the catalog. Add it once per login with POST /v2/accounts/{accountId}/catalog-access.
          */
         catalogAccountId?: string;
         /**
@@ -92529,7 +92646,7 @@ export type DeleteCatalogProductData = {
          */
         accountId: string;
         /**
-         * A second connection whose Meta login holds catalog_management, when accountId alone cannot read the catalog. catalog_management is pending Meta App Review, so your connections do not hold it yet.
+         * A second connection whose Meta login holds catalog_management, when accountId alone cannot read the catalog. Add it once per login with POST /v2/accounts/{accountId}/catalog-access.
          */
         catalogAccountId?: string;
         /**
@@ -92644,7 +92761,7 @@ export type GetCatalogProductData = {
          */
         accountId: string;
         /**
-         * A second connection whose Meta login holds catalog_management, when accountId alone cannot read the catalog. catalog_management is pending Meta App Review, so your connections do not hold it yet.
+         * A second connection whose Meta login holds catalog_management, when accountId alone cannot read the catalog. Add it once per login with POST /v2/accounts/{accountId}/catalog-access.
          */
         catalogAccountId?: string;
     };
@@ -92782,7 +92899,7 @@ export type UpdateCatalogProductData = {
          */
         accountId: string;
         /**
-         * A second connection whose Meta login holds catalog_management, when accountId alone cannot read the catalog. catalog_management is pending Meta App Review, so your connections do not hold it yet.
+         * A second connection whose Meta login holds catalog_management, when accountId alone cannot read the catalog. Add it once per login with POST /v2/accounts/{accountId}/catalog-access.
          */
         catalogAccountId?: string;
         /**
@@ -92896,7 +93013,7 @@ export type ListCatalogProductSetsData = {
          */
         accountId: string;
         /**
-         * A second connection whose Meta login holds catalog_management, when accountId alone cannot read the catalog. catalog_management is pending Meta App Review, so your connections do not hold it yet.
+         * A second connection whose Meta login holds catalog_management, when accountId alone cannot read the catalog. Add it once per login with POST /v2/accounts/{accountId}/catalog-access.
          */
         catalogAccountId?: string;
     };
@@ -93004,7 +93121,7 @@ export type CreateCatalogProductSetData = {
          */
         accountId: string;
         /**
-         * A second connection whose Meta login holds catalog_management, when accountId alone cannot read the catalog. catalog_management is pending Meta App Review, so your connections do not hold it yet.
+         * A second connection whose Meta login holds catalog_management, when accountId alone cannot read the catalog. Add it once per login with POST /v2/accounts/{accountId}/catalog-access.
          */
         catalogAccountId?: string;
         /**
@@ -93132,7 +93249,7 @@ export type ListCatalogFeedsData = {
          */
         accountId: string;
         /**
-         * A second connection whose Meta login holds catalog_management, when accountId alone cannot read the catalog. catalog_management is pending Meta App Review, so your connections do not hold it yet.
+         * A second connection whose Meta login holds catalog_management, when accountId alone cannot read the catalog. Add it once per login with POST /v2/accounts/{accountId}/catalog-access.
          */
         catalogAccountId?: string;
     };
@@ -93245,7 +93362,7 @@ export type CreateCatalogFeedData = {
          */
         accountId: string;
         /**
-         * A second connection whose Meta login holds catalog_management, when accountId alone cannot read the catalog. catalog_management is pending Meta App Review, so your connections do not hold it yet.
+         * A second connection whose Meta login holds catalog_management, when accountId alone cannot read the catalog. Add it once per login with POST /v2/accounts/{accountId}/catalog-access.
          */
         catalogAccountId?: string;
         /**
@@ -93360,7 +93477,7 @@ export type GetCatalogBatchData = {
          */
         accountId: string;
         /**
-         * A second connection whose Meta login holds catalog_management, when accountId alone cannot read the catalog. catalog_management is pending Meta App Review, so your connections do not hold it yet.
+         * A second connection whose Meta login holds catalog_management, when accountId alone cannot read the catalog. Add it once per login with POST /v2/accounts/{accountId}/catalog-access.
          */
         catalogAccountId?: string;
     };
@@ -93500,7 +93617,7 @@ export type CreateCatalogProductOperationsData = {
          */
         accountId: string;
         /**
-         * A second connection whose Meta login holds catalog_management, when accountId alone cannot read the catalog. catalog_management is pending Meta App Review, so your connections do not hold it yet.
+         * A second connection whose Meta login holds catalog_management, when accountId alone cannot read the catalog. Add it once per login with POST /v2/accounts/{accountId}/catalog-access.
          */
         catalogAccountId?: string;
         /**
@@ -93615,7 +93732,7 @@ export type ListCatalogFeedUploadsData = {
          */
         accountId: string;
         /**
-         * A second connection whose Meta login holds catalog_management, when accountId alone cannot read the catalog. catalog_management is pending Meta App Review, so your connections do not hold it yet.
+         * A second connection whose Meta login holds catalog_management, when accountId alone cannot read the catalog. Add it once per login with POST /v2/accounts/{accountId}/catalog-access.
          */
         catalogAccountId?: string;
     };
@@ -93723,7 +93840,7 @@ export type CreateCatalogFeedUploadData = {
          */
         accountId: string;
         /**
-         * A second connection whose Meta login holds catalog_management, when accountId alone cannot read the catalog. catalog_management is pending Meta App Review, so your connections do not hold it yet.
+         * A second connection whose Meta login holds catalog_management, when accountId alone cannot read the catalog. Add it once per login with POST /v2/accounts/{accountId}/catalog-access.
          */
         catalogAccountId?: string;
         /**
@@ -93844,7 +93961,7 @@ export type DeleteCatalogProductSetData = {
          */
         accountId: string;
         /**
-         * A second connection whose Meta login holds catalog_management, when accountId alone cannot read the catalog. catalog_management is pending Meta App Review, so your connections do not hold it yet.
+         * A second connection whose Meta login holds catalog_management, when accountId alone cannot read the catalog. Add it once per login with POST /v2/accounts/{accountId}/catalog-access.
          */
         catalogAccountId?: string;
         /**
@@ -93968,7 +94085,7 @@ export type UpdateCatalogProductSetData = {
          */
         accountId: string;
         /**
-         * A second connection whose Meta login holds catalog_management, when accountId alone cannot read the catalog. catalog_management is pending Meta App Review, so your connections do not hold it yet.
+         * A second connection whose Meta login holds catalog_management, when accountId alone cannot read the catalog. Add it once per login with POST /v2/accounts/{accountId}/catalog-access.
          */
         catalogAccountId?: string;
         /**
@@ -147744,7 +147861,7 @@ export type GetWhatsAppCommerceSettingsData = {
     };
     query?: {
         /**
-         * A facebook, instagram or metaads account whose Meta login holds catalog_management. Its token is used instead of the WhatsApp number's, which does not carry that permission. catalog_management is pending Meta App Review, so your connections do not hold it yet.
+         * A facebook, instagram or metaads account whose Meta login holds catalog_management. Its token is used instead of the WhatsApp number's, which does not carry that permission. Add it once per login with POST /v2/accounts/{accountId}/catalog-access.
          */
         catalogAccountId?: string;
     };
@@ -147847,7 +147964,7 @@ export type UpdateWhatsAppCommerceSettingsData = {
         isCartEnabled?: boolean;
         isCatalogVisible?: boolean;
         /**
-         * A facebook, instagram or metaads account whose Meta login holds catalog_management. Its token is used instead of the WhatsApp number's, which does not carry that permission. catalog_management is pending Meta App Review, so your connections do not hold it yet.
+         * A facebook, instagram or metaads account whose Meta login holds catalog_management. Its token is used instead of the WhatsApp number's, which does not carry that permission. Add it once per login with POST /v2/accounts/{accountId}/catalog-access.
          */
         catalogAccountId?: string;
     };
@@ -147968,7 +148085,7 @@ export type ListWhatsAppCatalogsData = {
     };
     query?: {
         /**
-         * A facebook, instagram or metaads account whose Meta login holds catalog_management. Its token is used instead of the WhatsApp number's, which does not carry that permission. catalog_management is pending Meta App Review, so your connections do not hold it yet.
+         * A facebook, instagram or metaads account whose Meta login holds catalog_management. Its token is used instead of the WhatsApp number's, which does not carry that permission. Add it once per login with POST /v2/accounts/{accountId}/catalog-access.
          */
         catalogAccountId?: string;
     };
@@ -148069,7 +148186,7 @@ export type LinkWhatsAppCatalogData = {
     body: {
         catalogId: string;
         /**
-         * A facebook, instagram or metaads account whose Meta login holds catalog_management. Its token is used instead of the WhatsApp number's, which does not carry that permission. catalog_management is pending Meta App Review, so your connections do not hold it yet.
+         * A facebook, instagram or metaads account whose Meta login holds catalog_management. Its token is used instead of the WhatsApp number's, which does not carry that permission. Add it once per login with POST /v2/accounts/{accountId}/catalog-access.
          */
         catalogAccountId?: string;
     };
@@ -148190,7 +148307,7 @@ export type UnlinkWhatsAppCatalogData = {
     };
     query?: {
         /**
-         * A facebook, instagram or metaads account whose Meta login holds catalog_management. Its token is used instead of the WhatsApp number's, which does not carry that permission. catalog_management is pending Meta App Review, so your connections do not hold it yet.
+         * A facebook, instagram or metaads account whose Meta login holds catalog_management. Its token is used instead of the WhatsApp number's, which does not carry that permission. Add it once per login with POST /v2/accounts/{accountId}/catalog-access.
          */
         catalogAccountId?: string;
     };

@@ -210,6 +210,7 @@ export const operations = {
   listAccountBlockedUsers: { method: 'GET', path: '/accounts/{accountId}/blocked-users', cursor: 'query' },
   blockAccountUser: { method: 'POST', path: '/accounts/{accountId}/blocked-users' },
   unblockAccountUser: { method: 'DELETE', path: '/accounts/{accountId}/blocked-users' },
+  createCatalogAccess: { method: 'POST', path: '/accounts/{accountId}/catalog-access' },
   createPickerSession: { method: 'POST', path: '/files/picker-sessions' },
   listFiles: { method: 'GET', path: '/files', cursor: 'query' },
   uploadFile: { method: 'POST', path: '/files', idempotencyRequired: true },
