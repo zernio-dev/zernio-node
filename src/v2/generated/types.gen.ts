@@ -12143,9 +12143,9 @@ export type ManagedGoogleVerification = {
      */
     stage: 'not_asked' | 'in_progress' | 'verified';
     /**
-     * What the application still lacks for Google to verify the business: send it with updateManagedBusiness, as registeredAddress and registrationDocumentKey. Absent when nothing is missing.
+     * What the application still lacks for Google to verify the business: send it with updateManagedBusiness, as businessKind, registeredAddress and registrationDocumentKey. New values can be added. Absent when nothing is missing.
      */
-    missingDetails?: Array<'registered_address' | 'registration_document'>;
+    missingDetails?: Array<'business_kind' | 'registered_address' | 'registration_document'>;
 } | {
     /**
      * The ad account by Zernio's id.
@@ -82965,6 +82965,14 @@ export type UpdateManagedBusinessData = {
          * Up to 20 extra landing domains. These are an allowlist for landing checks; domain ownership proof is a signal only and is never required to add a domain.
          */
         allowedDomains?: Array<string>;
+        /**
+         * Whether the business is a registered company or a sole trader. Send it when missingDetails lists business_kind. A company also needs registeredName, and registeredAddress and registrationDocumentKey when they are not on file. It can change until verification starts at Google.
+         */
+        businessKind?: 'company' | 'sole_trader';
+        /**
+         * The full registered name of the company with its ending, such as LLC, Ltd or SARL. Required with businessKind company and refused otherwise. It must be the legal name or brand name on the application, or a longer version of one of them, and replaces the legal name.
+         */
+        registeredName?: string;
         registeredAddress?: string;
         /**
          * Optional VAT ID, EIN or national tax ID. You may apply without it and add it later. If Google asks for business verification documents and no registry can be reached without the number, provide it or a registration document by the deadline when Google provides one (usually about 30 days).
