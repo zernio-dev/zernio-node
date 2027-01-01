@@ -40709,6 +40709,10 @@ export type WorkspaceManagedAdsWhiteLabel = {
      * Workspace-owned email address where neutral managed-ads operational alerts are sent while white-label mode is enabled. Null suppresses optional alerts while required notices fall back to the workspace owner in neutral form.
      */
     alertEmail: string | null;
+    /**
+     * Whether mail to alertEmail permanently bounces. When true, that address counts as not set. False when alertEmail is null. Null when it could not be checked; read it again later.
+     */
+    alertEmailUndeliverable: boolean | null;
 };
 
 export type WorkspaceNotificationSettings = {
