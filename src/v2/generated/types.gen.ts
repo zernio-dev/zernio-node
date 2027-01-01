@@ -37423,6 +37423,10 @@ export type CreatorAdsLaunchJob = {
 };
 
 export type CreatorCampaignMetricsTotals = {
+    /**
+     * Clicks from Pinterest pins to their links at the latest sync. Null when unreported. Only for Pinterest campaigns and pins. Does not affect earnings.
+     */
+    outboundClicks?: number | null;
     currency: string;
     spend: {
         budgetCents: number;
@@ -37483,7 +37487,7 @@ export type CreatorCampaignMetricsTotals = {
         commissionCents: number;
         [key: string]: unknown | number;
     };
-    [key: string]: unknown | string | {
+    [key: string]: unknown | (number | null) | string | {
         budgetCents: number;
         consumedCents: number;
         settledCents: number;
@@ -37527,6 +37531,10 @@ export type CreatorCampaignMetricsTotals = {
 };
 
 export type CreatorCampaignMetricsParticipant = {
+    /**
+     * Clicks from Pinterest pins to their links at the latest sync. Null when unreported. Only for Pinterest campaigns and pins. Does not affect earnings.
+     */
+    outboundClicks?: number | null;
     participantId: string;
     creator: {
         id: string;
@@ -37575,7 +37583,7 @@ export type CreatorCampaignMetricsParticipant = {
         commissionCents: number;
         [key: string]: unknown | number;
     };
-    [key: string]: unknown | string | {
+    [key: string]: unknown | (number | null) | string | {
         id: string;
         displayName: string;
         [key: string]: unknown | string;
@@ -37610,6 +37618,10 @@ export type CreatorCampaignMetricsParticipant = {
 };
 
 export type CreatorCampaignMetricsPost = {
+    /**
+     * Clicks from Pinterest pins to their links at the latest sync. Null when unreported. Only for Pinterest campaigns and pins. Does not affect earnings.
+     */
+    outboundClicks?: number | null;
     submissionId: string;
     participantId: string;
     creator: {
@@ -37645,7 +37657,7 @@ export type CreatorCampaignMetricsPost = {
         ads: number;
         [key: string]: unknown | number | (number | null) | (number | null) | (number | null);
     };
-    [key: string]: unknown | string | {
+    [key: string]: unknown | (number | null) | string | {
         id: string;
         displayName: string;
         avatarUrl: string | null;
@@ -131271,7 +131283,7 @@ export type GetPostMetricsData = {
          */
         profileId?: string;
         /**
-         * Comma-separated metric names from the catalog. Defaults to every metric. Names: impressions, reach, likes, comments, shares, saves, clicks, views, engagement, engagementRate, follows, profileViews, websiteClicks, sends, replays, reposts, averageWatchTime, totalWatchTime, skipRate, completionRate, viewsIncludingPaid, likesIncludingPaid, commentsIncludingPaid, authenticityScore. Only with granularity=total: authenticityScore.
+         * Comma-separated metric names from the catalog. Defaults to every metric. Names: impressions, reach, likes, comments, shares, saves, clicks, views, engagement, engagementRate, follows, profileViews, websiteClicks, sends, replays, reposts, averageWatchTime, totalWatchTime, skipRate, completionRate, viewsIncludingPaid, likesIncludingPaid, commentsIncludingPaid, authenticityScore, outboundClicks. Only with granularity=total: authenticityScore, outboundClicks.
          */
         metrics?: string;
         /**
@@ -187687,7 +187699,7 @@ export type GetCreatorCampaignMetricsData = {
         cursor?: string;
         campaignId: string;
         /**
-         * campaign answers one row of totals; participant ranks every participant who earned, by earnings, followed with include=ads by those whose posts ran as ads without earnings, by ads.rank; post ranks the posts by earnings.
+         * campaign answers one row of totals; participant ranks every participant who earned, by earnings, followed with include=ads by those whose posts ran as ads without earnings, by ads.rank, then by any remaining creators with counted Pinterest pins; post ranks the posts by earnings.
          */
         groupBy?: 'campaign' | 'participant' | 'post';
         /**
