@@ -2677,6 +2677,10 @@ export type AdRuleAutomationCheck = {
      * Objects judged.
      */
     evaluated: number;
+    /**
+     * When the numbers were last read from the ad network. Present only when that was over 24 hours before the check: such numbers count as unknown, except for a pause on spend, impressions or clicks already past their limit.
+     */
+    oldNumbersFrom?: string;
     subjects: Array<{
         subject?: {
             id?: string;
@@ -6003,6 +6007,10 @@ export type AutomationPreview = {
      * Where the hourly windows (`last_complete_hour`, `last_3h`, `today_so_far`) ended: the end of the latest hour a sync has settled. Null when the rule has none or they could not be read.
      */
     hourlyThrough?: (string) | null;
+    /**
+     * When the numbers were last read from the ad network. Present only when that was over 24 hours ago: such numbers count as unknown, except for a pause on spend, impressions or clicks already past their limit.
+     */
+    oldNumbersFrom?: string;
     evaluated: number;
     matched: number;
     /**

@@ -23053,6 +23053,10 @@ export type AutomationRun = {
         currency?: string | null;
         hourlyThrough?: string | null;
         /**
+         * Ad rules: when the numbers were last read from the ad network, present only when that was over 24 hours before the check. Such numbers count as unknown, except for a pause on spend, impressions or clicks that are already past their limit.
+         */
+        oldNumbersFrom?: string;
+        /**
          * Event automations: the event that started the check.
          */
         event?: unknown;
@@ -23247,6 +23251,10 @@ export type AutomationRun = {
         timezoneAssumed?: boolean;
         currency?: string | null;
         hourlyThrough?: string | null;
+        /**
+         * Ad rules: when the numbers were last read from the ad network, present only when that was over 24 hours before the check. Such numbers count as unknown, except for a pause on spend, impressions or clicks that are already past their limit.
+         */
+        oldNumbersFrom?: string;
         /**
          * Event automations: the event that started the check.
          */
@@ -25346,6 +25354,10 @@ export type AutomationDraftPreview = {
     currency: string | null;
     hourlyThrough: string | null;
     /**
+     * When the numbers were last read from the ad network. Present only when that was over 24 hours ago: such numbers count as unknown, except for a pause on spend, impressions or clicks already past their limit.
+     */
+    oldNumbersFrom?: string;
+    /**
      * How many objects the rule judged.
      */
     evaluated: number;
@@ -26773,6 +26785,10 @@ export type AutomationPreview = {
     currency: string | null;
     hourlyThrough: string | null;
     /**
+     * When the numbers were last read from the ad network. Present only when that was over 24 hours ago: such numbers count as unknown, except for a pause on spend, impressions or clicks already past their limit.
+     */
+    oldNumbersFrom?: string;
+    /**
      * How many objects the rule judged.
      */
     evaluated: number;
@@ -27306,6 +27322,10 @@ export type AutomationRunDetail = {
         currency?: string | null;
         hourlyThrough?: string | null;
         /**
+         * Ad rules: when the numbers were last read from the ad network, present only when that was over 24 hours before the check. Such numbers count as unknown, except for a pause on spend, impressions or clicks that are already past their limit.
+         */
+        oldNumbersFrom?: string;
+        /**
          * Event automations: the event that started the check.
          */
         event?: unknown;
@@ -27511,6 +27531,10 @@ export type AutomationRunDetail = {
         timezoneAssumed?: boolean;
         currency?: string | null;
         hourlyThrough?: string | null;
+        /**
+         * Ad rules: when the numbers were last read from the ad network, present only when that was over 24 hours before the check. Such numbers count as unknown, except for a pause on spend, impressions or clicks that are already past their limit.
+         */
+        oldNumbersFrom?: string;
         /**
          * Event automations: the event that started the check.
          */
@@ -27827,6 +27851,10 @@ export type AutomationRunOutput = {
         currency?: string | null;
         hourlyThrough?: string | null;
         /**
+         * Ad rules: when the numbers were last read from the ad network, present only when that was over 24 hours before the check. Such numbers count as unknown, except for a pause on spend, impressions or clicks that are already past their limit.
+         */
+        oldNumbersFrom?: string;
+        /**
          * Event automations: the event that started the check.
          */
         event?: unknown;
@@ -28021,6 +28049,10 @@ export type AutomationRunOutput = {
         timezoneAssumed?: boolean;
         currency?: string | null;
         hourlyThrough?: string | null;
+        /**
+         * Ad rules: when the numbers were last read from the ad network, present only when that was over 24 hours before the check. Such numbers count as unknown, except for a pause on spend, impressions or clicks that are already past their limit.
+         */
+        oldNumbersFrom?: string;
         /**
          * Event automations: the event that started the check.
          */
