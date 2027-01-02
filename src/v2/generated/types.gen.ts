@@ -13068,6 +13068,10 @@ export type ManagedAdBudget = {
          */
         createdAt: string;
         /**
+         * When the ad network opened the account. Null until then.
+         */
+        openedAt?: string | null;
+        /**
          * Where the account's conversion tracking stands. Null unless state is open or paused, or when it could not be read.
          */
         conversions: ({
