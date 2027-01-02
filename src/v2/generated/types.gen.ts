@@ -11865,7 +11865,7 @@ export type ManagedAdsChangeReviewWebhook = {
              */
             status: 'held' | 'approved' | 'rejected' | 'failed';
             /**
-             * The policy reason or platform refusal. Null on an approval or hold.
+             * The policy reason or platform refusal. On an approval: what was left out, such as a budget you changed again after you sent it, or null. Null on a hold.
              */
             reason: string | null;
         };
@@ -14099,7 +14099,7 @@ export type ManagedAdChange = {
      */
     status: 'pending' | 'applied' | 'rejected' | 'failed';
     /**
-     * Why it was rejected or failed. Null otherwise.
+     * Why it was rejected or failed. On an applied change: what was left out, such as a budget you changed again after you sent it. Null otherwise.
      */
     reason: string | null;
     /**
