@@ -129113,7 +129113,7 @@ export type UpdateAdSetErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_field_value`, `invalid_resource_state`, `linked_account_required`, `platform_api_error`.
+     * Error codes: `ad_account_payment_required`, `ads_connection_required`, `idempotency_key_reused`, `invalid_field_value`, `invalid_resource_state`, `linked_account_required`, `platform_api_error`.
      */
     422: _Error;
     /**
