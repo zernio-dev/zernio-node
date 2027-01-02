@@ -99244,6 +99244,23 @@ export type ListManagedAdReviewsResponse = ({
         reason?: (string) | null;
         submittedAt?: string;
     } | null;
+    /**
+     * What Meta holds against an ad it did not refuse: why it does not show everywhere, or does not run. A problem outside the ad itself reads "We're looking into it": Zernio is checking it. Empty when there is nothing, and on other networks.
+     */
+    networkIssues?: Array<{
+        /**
+         * The problem, in the network's words.
+         */
+        title: string;
+        /**
+         * The network's explanation. Null when it gave none.
+         */
+        detail: (string) | null;
+        /**
+         * The placement the problem is about, such as `instagram`. Null when it is not about one placement.
+         */
+        placement: (string) | null;
+    }>;
 })>;
     pagination?: {
         /**
