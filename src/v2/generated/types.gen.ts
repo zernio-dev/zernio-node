@@ -123916,7 +123916,7 @@ export type UpdateCampaignErrors = {
     /**
      * Unprocessable: the request is well formed, but its content was refused.
      *
-     * Error codes: `ads_connection_required`, `idempotency_key_reused`, `invalid_field_value`, `linked_account_required`, `platform_api_error`, `query_too_large`.
+     * Error codes: `ad_account_payment_required`, `ads_connection_required`, `idempotency_key_reused`, `invalid_field_value`, `linked_account_required`, `platform_api_error`, `query_too_large`.
      */
     422: _Error;
     /**
