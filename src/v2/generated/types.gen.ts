@@ -2175,6 +2175,10 @@ export type _Error = {
              */
             eventIds?: Array<string>;
             /**
+             * On invalid_field_value with reason phone_numbers_unavailable: where the owner or an admin confirms Google's call ads terms for this ad account in the Zernio dashboard. Absent when there is nothing to confirm.
+             */
+            confirmationUrl?: string;
+            /**
              * On invalid_field_value with param accountId: the profile the account is connected on.
              */
             accountProfileId?: string;
@@ -14102,6 +14106,10 @@ export type ManagedAdChange = {
      * Why it was rejected or failed. On an applied change: what was left out, such as a budget you changed again after you sent it. Null otherwise.
      */
     reason: string | null;
+    /**
+     * On a failed edit with a phone number: where the account owner or an admin confirms Google's call ads terms in the Zernio dashboard. Left out when there is nothing to confirm.
+     */
+    confirmationUrl?: string;
     /**
      * The type of edit.
      */
