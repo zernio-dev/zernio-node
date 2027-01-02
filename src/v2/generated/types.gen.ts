@@ -12143,6 +12143,10 @@ export type ManagedGoogleVerification = {
      */
     stage: 'not_asked' | 'in_progress' | 'verified';
     /**
+     * When Google pauses the account if it is not done (ISO 8601). Null when Zernio has read none.
+     */
+    deadline: string | null;
+    /**
      * What the application still lacks for Google to verify the business: send it with updateManagedBusiness, as businessKind, registeredAddress and registrationDocumentKey. New values can be added. Absent when nothing is missing.
      */
     missingDetails?: Array<'business_kind' | 'registered_address' | 'registration_document'>;

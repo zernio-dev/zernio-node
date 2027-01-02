@@ -98601,7 +98601,7 @@ export type GetManagedAdsEnrollmentResponse = ({
          */
         needs?: Array<('representative_id' | 'registration_document')>;
         /**
-         * With `documents_needed` or `verify_with_google`: Google's deadline.
+         * Google's deadline while the verification is not finished. Null when there is none.
          */
         deadline?: (string) | null;
     }>;
