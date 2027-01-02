@@ -7318,9 +7318,11 @@ export const createPinterestBoard = <ThrowOnError extends boolean = false>(optio
  *
  * ### Caching
  *
- * We store the transcript on first read and serve it from there afterwards, so you do not need to cache it yourself. A cached read costs no YouTube quota and does not call YouTube at all.
+ * We store the transcript on first read and serve it from there for 30 days, so you do not need to cache it yourself. A cached read costs no YouTube quota and does not call YouTube at all.
  *
- * - `source` tells you which happened: `youtube` on the first read, `cache` after.
+ * The first read after 30 days downloads it from YouTube again, and answers an error when YouTube refuses.
+ *
+ * - `source` tells you which happened: `youtube` when this read downloaded it, `cache` when it came from the stored copy.
  * - Pass `refresh=true` only when the captions actually changed on YouTube, since that re-downloads.
  *
  * ### Notes
