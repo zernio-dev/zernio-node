@@ -84154,7 +84154,7 @@ export type OpenManagedAdAccountErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `feature_not_available`, `invalid_resource_state`, `platform_api_error`, `platform_disabled`, `temporarily_unavailable`.
+     * Error codes: `feature_not_available`, `invalid_resource_state`, `oauth_apps_unavailable`, `platform_api_error`, `platform_disabled`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -84342,7 +84342,7 @@ export type CreateManagedAdsOnboardingErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `feature_not_available`, `invalid_resource_state`, `platform_api_error`, `platform_disabled`, `temporarily_unavailable`.
+     * Error codes: `feature_not_available`, `invalid_resource_state`, `oauth_apps_unavailable`, `platform_api_error`, `platform_disabled`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -95658,7 +95658,7 @@ export type GetManagedAdAccountPageErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `feature_not_available`, `invalid_resource_state`, `platform_api_error`, `temporarily_unavailable`.
+     * Error codes: `feature_not_available`, `invalid_resource_state`, `oauth_apps_unavailable`, `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
@@ -97351,7 +97351,7 @@ export type GetManagedAccountPageErrors = {
     /**
      * Temporarily unavailable: a dependency is busy or down, and the request can be retried after the Retry-After header.
      *
-     * Error codes: `feature_not_available`, `invalid_resource_state`, `platform_api_error`, `temporarily_unavailable`.
+     * Error codes: `feature_not_available`, `invalid_resource_state`, `oauth_apps_unavailable`, `platform_api_error`, `temporarily_unavailable`.
      */
     503: _Error;
     /**
